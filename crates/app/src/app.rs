@@ -279,6 +279,14 @@ const INTERVALS_SET: &str = "intervals_set";
 pub const BARS_STYLE_FAVS: &str = "bars_style";
 
 impl App {
+    /// Settings → Drawings: after drawing, back to the cursor or not.
+    pub(crate) fn set_after_drawing(&mut self, cursor: bool) {
+        self.back_to_cursor = cursor;
+        let _ = self
+            .store
+            .set_value(crate::settings::AFTER_DRAWING, if cursor { "cursor" } else { "keep" });
+    }
+
     pub fn new(cc: &eframe::CreationContext<'_>, store: Store, demo: bool) -> App {
         let layout: Arrangement = cc
             .storage

@@ -206,16 +206,6 @@ impl App {
         (Grid::new(tick, group), choices)
     }
 
-    /// Shows the panel, on `tab` if given.
-    pub(crate) fn dom_open(&mut self, tab: Option<DomTab>) {
-        self.layout.widget = Some(crate::shell::Widget::Dom);
-        if let Some(tab) = tab {
-            let mut set = self.dom_settings();
-            set.tab = tab;
-            self.save_dom_settings(set);
-        }
-    }
-
     pub(crate) fn dom_widget(&mut self, ui: &mut Ui, t: &Theme) {
         let sym = self.chart.symbol.clone();
         let last = self.last_price(&sym.id).unwrap_or(f64::NAN);
