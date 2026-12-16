@@ -425,9 +425,7 @@ impl Transfer {
                 .max_rect(Rect::from_min_max(pos2(r.left(), r.top() + 100.0), r.max))
                 .layout(egui::Layout::top_down(egui::Align::Center)),
         );
-        if widgets::button(&mut c, Kind::Secondary, idle, None, tr("Choose file")).clicked()
-            && idle
-        {
+        if widgets::button(&mut c, Kind::Secondary, idle, None, tr("Choose file")).clicked() && idle {
             open = true;
         }
         if open {
