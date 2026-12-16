@@ -23,7 +23,8 @@ impl Default for Settings {
             theme: "Tern Dark".into(),
             font: "Inter".into(),
             red_up: false,
-            check_updates: true,
+            // Fork: no update checks against the upstream feed by default.
+            check_updates: false,
         }
     }
 }
