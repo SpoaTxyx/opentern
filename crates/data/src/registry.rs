@@ -49,6 +49,43 @@ fn provenance(
 /// keys are set (else Yahoo, labelled unofficial), futures/commodities
 /// delayed on free sources, macro from FRED.
 pub fn provenance_for(sym: &Symbol) -> Provenance {
+    provenance_depth(sym, 0)
+}
+
+fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
+    // A formula or custom index inherits its legs': the chip names the
+    // components and their sources, and the delay is the worst leg's —
+    // never a default label. Depth guards an index inside an index.
+    let legs = crate::expr::legs_of(&sym.id);
+    if !legs.is_empty() && depth < 4 {
+        let custom = crate::expr::is_custom(&sym.id);
+        let parts: Vec<(String, Provenance)> = legs
+            .iter()
+            .map(|id| {
+                let leg = Symbol {
+                    timezone: crate::expr::guess_tz(id),
+                    ..Symbol::bare(id)
+                };
+                (id.clone(), provenance_depth(&leg, depth + 1))
+            })
+            .collect();
+        let delay = parts.iter().map(|(_, p)| p.delay).fold(Delay::RealTime, worst_delay);
+        let endpoint = parts
+            .iter()
+            .map(|(id, p)| format!("{id} ({})", p.provider))
+            .collect::<Vec<_>>()
+            .join(", ");
+        return provenance(
+            if custom { "Custom index" } else { "Formula" },
+            &endpoint,
+            delay,
+            if custom { "index points" } else { "ratio" },
+            "components' calendars",
+            "as each component",
+            "Built on this computer from the components above; \
+             each keeps its own source and terms.",
+        );
+    }
     let ex = sym.exchange();
     if let Some((_, name)) = CRYPTO.iter().find(|(e, _)| *e == ex) {
         return provenance(
@@ -132,6 +169,21 @@ pub fn provenance_for(sym: &Symbol) -> Provenance {
     }
 }
 
+/// The worse of two delays, for a composite: unknown beats a known
+/// delay, a known delay beats a publication schedule, and any of those
+/// beats real-time. A composite is only as fresh as its stalest leg.
+fn worst_delay(a: Delay, b: Delay) -> Delay {
+    fn rank(d: Delay) -> (u8, u32) {
+        match d {
+            Delay::RealTime => (0, 0),
+            Delay::Scheduled => (1, 0),
+            Delay::Minutes(m) => (2, m),
+            Delay::Unknown => (3, 0),
+        }
+    }
+    if rank(b) > rank(a) { b } else { a }
+}
+
 fn yahoo(sym: &Symbol) -> Provenance {
     let delay = delayed_minutes(sym).map_or(Delay::Unknown, Delay::Minutes);
     provenance(
@@ -155,7 +207,15 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
         } else {
             sym.description.clone()
         },
-        kind: InstrumentKind::Asset,
+        kind: if crate::expr::is_custom(&sym.id) {
+            InstrumentKind::CustomIndex
+        } else if crate::expr::is_expr(&sym.id) {
+            InstrumentKind::Formula
+        } else if sym.exchange() == "FRED" {
+            InstrumentKind::MacroSeries
+        } else {
+            InstrumentKind::Asset
+        },
         provenance: provenance_for(sym),
     }
 }
@@ -192,6 +252,39 @@ mod tests {
         let p = provenance_for(&Symbol::bare("NASDAQ:AAPL"));
         assert_eq!(p.provider, "Yahoo Finance");
         assert!(p.detail().contains("unofficial"));
+    }
+
+    #[test]
+    fn ratio_inherits_components_and_worst_delay() {
+        // Crypto (real-time) over a US stock without keys (Yahoo,
+        // delay unknown): the ratio must not claim real-time.
+        let p = provenance_for(&Symbol::bare("BINANCE:BTCUSDT/NASDAQ:AAPL"));
+        assert_eq!(p.provider, "Formula");
+        assert_eq!(p.delay, Delay::Unknown);
+        assert!(p.endpoint.contains("BINANCE:BTCUSDT (Binance)"));
+        assert!(p.endpoint.contains("NASDAQ:AAPL (Yahoo Finance)"));
+        assert_eq!(p.units, "ratio");
+        // Both legs live: the ratio is live too.
+        let p = provenance_for(&Symbol::bare("BINANCE:BTCUSDT/BINANCE:ETHUSDT"));
+        assert_eq!(p.delay, Delay::RealTime);
+        // A macro leg makes it a publication schedule, not live.
+        let p = provenance_for(&Symbol::bare("BINANCE:BTCUSDT/FRED:DGS10"));
+        assert_eq!(p.delay, Delay::Scheduled);
+        assert!(p.endpoint.contains("FRED:DGS10 (FRED)"));
+    }
+
+    #[test]
+    fn custom_index_registers_as_itself_not_yahoo() {
+        crate::expr::set_customs([(
+            "CUSTOM:TESTIDX".to_string(),
+            vec![(i64::MIN, "0.5*BINANCE:BTCUSDT + 0.5*BINANCE:ETHUSDT".to_string())],
+        )]);
+        let i = instrument_for(&Symbol::bare("CUSTOM:TESTIDX"));
+        assert_eq!(i.kind, InstrumentKind::CustomIndex);
+        assert_eq!(i.provenance.provider, "Custom index");
+        assert_eq!(i.provenance.delay, Delay::RealTime);
+        assert_eq!(i.provenance.units, "index points");
+        crate::expr::set_customs([]);
     }
 
     #[test]

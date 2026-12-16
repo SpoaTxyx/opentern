@@ -777,6 +777,9 @@ msgstr "每个品种的 K 线数"
 msgid "Bars style"
 msgstr "K 线样式"
 
+msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
+msgstr ""
+
 msgid "Base Line"
 msgstr "基准线"
 
@@ -1713,6 +1716,9 @@ msgstr "光标"
 msgid "Custom"
 msgstr "自定义"
 
+msgid "Custom index"
+msgstr ""
+
 msgid "Custom indices"
 msgstr "自定义指数"
 
@@ -2294,6 +2300,10 @@ msgstr ""
 msgid "FRED · US macro and cycle data"
 msgstr ""
 
+#, message
+msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
+msgstr ""
+
 msgid "Factor"
 msgstr "系数"
 
@@ -2422,6 +2432,9 @@ msgstr "外汇K线已修复"
 
 msgid "Forex sessions"
 msgstr "外汇时段"
+
+msgid "Formula"
+msgstr ""
 
 msgid "Forward one bar"
 msgstr "前进一根 K 线"
@@ -4945,6 +4958,9 @@ msgstr "变动率"
 msgid "Ratio avg win / avg loss"
 msgstr "平均盈利 / 平均亏损"
 
+msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
+msgstr ""
+
 msgid "Ratios"
 msgstr "比率"
 
@@ -6183,6 +6199,9 @@ msgstr "文件已损坏，请重新导出。"
 msgid "That file is too big to import."
 msgstr "文件太大，无法导入。"
 
+msgid "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist."
+msgstr ""
+
 #, message
 msgid "That isn't an OpenDesk Terminal export file."
 msgstr ""
@@ -6279,6 +6298,9 @@ msgstr "网关 URL 应类似 https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "连接中断时，安装命令会自动重试；临时文件夹已满时，会改为下载到其他位置。"
+
+msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
+msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "市场概览和指数页新增图表：表现、领涨领跌、轮动、相关性、估值等。在热力图旁选择。"

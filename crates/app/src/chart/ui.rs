@@ -4548,7 +4548,12 @@ fn legend(
                 };
                 let warn = matches!(prov.delay, Delay::Minutes(_) | Delay::Unknown);
                 let col = if warn { t.warn } else { t.text3 };
-                let g = painter.layout_no_wrap(format!("{} · {}", prov.provider, delay), theme::regular(11.0), col);
+                let provider = match prov.provider.as_str() {
+                    "Custom index" => tr("Custom index").to_string(),
+                    "Formula" => tr("Formula").to_string(),
+                    other => other.to_string(),
+                };
+                let g = painter.layout_no_wrap(format!("{provider} · {delay}"), theme::regular(11.0), col);
                 let r = Rect::from_min_size(pos2(xx + 4.0, pos.y + 1.0), g.size() + vec2(10.0, 2.0));
                 painter.rect_filled(r, CornerRadius::same(4), col.gamma_multiply(0.14));
                 painter.galley(r.min + vec2(5.0, 1.0), g, col);

@@ -777,6 +777,9 @@ msgstr "Баров на символ"
 msgid "Bars style"
 msgstr "Стиль баров"
 
+msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
+msgstr ""
+
 msgid "Base Line"
 msgstr "Базовая линия"
 
@@ -1713,6 +1716,9 @@ msgstr "Курсоры"
 msgid "Custom"
 msgstr "Свой"
 
+msgid "Custom index"
+msgstr ""
+
 msgid "Custom indices"
 msgstr "Свои индексы"
 
@@ -2294,6 +2300,10 @@ msgstr ""
 msgid "FRED · US macro and cycle data"
 msgstr ""
 
+#, message
+msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
+msgstr ""
+
 msgid "Factor"
 msgstr "Фактор"
 
@@ -2422,6 +2432,9 @@ msgstr "Свечи форекса исправлены"
 
 msgid "Forex sessions"
 msgstr "Сессии Форекс"
+
+msgid "Formula"
+msgstr ""
 
 msgid "Forward one bar"
 msgstr "Вперёд на один бар"
@@ -4945,6 +4958,9 @@ msgstr "Скорость изменения"
 msgid "Ratio avg win / avg loss"
 msgstr "Средняя прибыль / средний убыток"
 
+msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
+msgstr ""
+
 msgid "Ratios"
 msgstr "Коэффициенты"
 
@@ -6183,6 +6199,9 @@ msgstr "Файл повреждён. Экспортируйте его зано�
 msgid "That file is too big to import."
 msgstr "Файл слишком велик для импорта."
 
+msgid "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist."
+msgstr ""
+
 #, message
 msgid "That isn't an OpenDesk Terminal export file."
 msgstr ""
@@ -6279,6 +6298,9 @@ msgstr "URL шлюза должен быть вида https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "Команда установки повторяет попытку при обрыве соединения и загружает в другое место, если временная папка заполнена."
+
+msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
+msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "Обзор рынка и вкладка «Индексы» получили графики: доходность, лидеры и аутсайдеры, ротация, корреляция, оценка и другое. Выберите рядом с тепловой картой."

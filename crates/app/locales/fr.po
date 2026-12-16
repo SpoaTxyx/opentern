@@ -777,6 +777,9 @@ msgstr "Barres par symbole"
 msgid "Bars style"
 msgstr "Style des barres"
 
+msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
+msgstr ""
+
 msgid "Base Line"
 msgstr "Ligne de base"
 
@@ -1713,6 +1716,9 @@ msgstr "Curseurs"
 msgid "Custom"
 msgstr "Personnalisé"
 
+msgid "Custom index"
+msgstr ""
+
 msgid "Custom indices"
 msgstr "Indices personnalisés"
 
@@ -2294,6 +2300,10 @@ msgstr ""
 msgid "FRED · US macro and cycle data"
 msgstr ""
 
+#, message
+msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
+msgstr ""
+
 msgid "Factor"
 msgstr "Facteur"
 
@@ -2422,6 +2432,9 @@ msgstr "Bougies forex corrigées"
 
 msgid "Forex sessions"
 msgstr "Sessions Forex"
+
+msgid "Formula"
+msgstr ""
 
 msgid "Forward one bar"
 msgstr "Avancer d'une barre"
@@ -4945,6 +4958,9 @@ msgstr "Taux de variation"
 msgid "Ratio avg win / avg loss"
 msgstr "Ratio gain moyen / perte moyenne"
 
+msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
+msgstr ""
+
 msgid "Ratios"
 msgstr "Ratios"
 
@@ -6183,6 +6199,9 @@ msgstr "Ce fichier est endommagé. Exportez-le à nouveau."
 msgid "That file is too big to import."
 msgstr "Ce fichier est trop volumineux pour être importé."
 
+msgid "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist."
+msgstr ""
+
 #, message
 msgid "That isn't an OpenDesk Terminal export file."
 msgstr ""
@@ -6279,6 +6298,9 @@ msgstr "L'URL de la passerelle doit ressembler à https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "La commande d'installation réessaie quand la connexion se coupe et télécharge ailleurs quand le dossier temporaire est plein."
+
+msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
+msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "L'aperçu des marchés et l'onglet Indices ont des graphiques : performance, meilleurs et pires, rotation, corrélation, valorisation et plus. Choisissez-en un à côté de la carte de chaleur."

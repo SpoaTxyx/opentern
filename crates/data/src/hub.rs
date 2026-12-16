@@ -729,6 +729,11 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
+    if sym.exchange() == "FRED" {
+        // A macro series charts from the local historical database
+        // (and can be a ratio's leg); no network on this path.
+        return Arc::new(crate::history::FredSeries);
+    }
     if demo {
         return Arc::new(Demo);
     }
@@ -2313,6 +2318,15 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
         known.extend(opentern_core::indices());
         known.extend(opentern_core::b3::symbols());
         known.extend(crate::overview::listed_stocks());
+        // The user's own indices and the FRED macro catalogue are
+        // searchable like any symbol (and usable in formulas).
+        known.extend(crate::expr::custom_symbols());
+        known.extend(crate::registry::macro_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         if let Some(c) = cache {
             known.extend(c.symbols().unwrap_or_default());
         }
@@ -2493,6 +2507,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             }
             if fresh_rx.try_recv().is_ok() {
                 known = load(&cache);
+            }
+            // Indices created since the lists loaded are searchable now.
+            for s in crate::expr::custom_symbols() {
+                if !known.iter().any(|k| k.id == s.id) {
+                    known.push(s);
+                }
             }
             let (seq, query, filter) = req;
             if seq < SEARCH_ALL {
