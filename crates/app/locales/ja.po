@@ -229,6 +229,9 @@ msgstr "ADX 平滑化"
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr "APIキーとパスワードは含まれません。"
 
@@ -339,6 +342,9 @@ msgstr "ウォッチリストに追加"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "ウォッチリストに追加 (Shift+Enter)"
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -570,6 +576,9 @@ msgstr "売り板"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "直近{win}に追加 (+) または取り消し (−) された売り注文"
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr "アテネ"
 
@@ -662,9 +671,6 @@ msgstr "平均勝ちトレード"
 
 msgid "Awesome Oscillator"
 msgstr "オーサムオシレーター"
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
-msgstr "Yahoo の B3 の価格は取引所より 15 分遅れています。"
 
 msgid "BBPower"
 msgstr ""
@@ -1396,6 +1402,9 @@ msgstr "商品"
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr "比較"
 
@@ -1680,8 +1689,8 @@ msgstr "上に交差"
 msgid "Crypto"
 msgstr "暗号資産"
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
-msgstr "暗号資産(Binance、Bybit、OKX、Coinbase、Kraken)とYahooは設定不要です。口座が必要なデータ元を使うにはキーを追加します。キーはシステムのキーチェーンに保存されます。"
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
+msgstr ""
 
 msgid "Crypto majors"
 msgstr "主要な暗号資産"
@@ -1793,9 +1802,6 @@ msgstr "既定の見た目"
 
 msgid "Defaults  {0}"
 msgstr "既定  {0}"
-
-msgid "Delayed {min} min"
-msgstr "{min}分遅延"
 
 msgid "Delete"
 msgstr "削除"
@@ -2281,6 +2287,13 @@ msgstr "延長線"
 msgid "Extended trading hours"
 msgstr "時間外取引"
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr "係数"
 
@@ -2419,6 +2432,9 @@ msgstr "フランクフルト"
 msgid "Free float"
 msgstr "浮動株"
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "無料のリアルタイム価格 (IEX)。キー: app.alpaca.markets → API keys。"
 
@@ -2464,9 +2480,6 @@ msgstr "ファンド"
 
 msgid "Futures"
 msgstr "先物"
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
-msgstr "無料データ元の先物価格は取引所より約10分遅れます。日足の終値は公式の清算値です。"
 
 msgid "GDP"
 msgstr "GDP"
@@ -3854,6 +3867,9 @@ msgstr "純損益 (全実行)"
 msgid "Net Volume"
 msgstr "純出来高"
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr "純利益"
 
@@ -4254,6 +4270,9 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "評価損益"
+
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "銘柄を新しいワークスペースで開く"
@@ -4781,6 +4800,10 @@ msgstr "価格とポジションサイズ"
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "市場が閉まっている間は 5 分ごとに価格を取得し、Yahoo がリクエストを制限したときは Opentern が間隔をあけます。"
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "{0}からの価格"
 
@@ -5169,6 +5192,9 @@ msgstr "期間別リターン"
 msgid "Rev growth"
 msgstr "増収率"
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr "増収率"
 
@@ -5264,6 +5290,10 @@ msgstr ""
 
 msgid "SCALE"
 msgstr "スケール"
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: IEXだけでなく全米取引所の価格"
@@ -6594,6 +6624,9 @@ msgstr "米国株価指数先物"
 msgid "US large caps"
 msgstr "米国大型株"
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr "米国"
 
@@ -7205,6 +7238,12 @@ msgstr "上抜け"
 msgid "crossed below"
 msgstr "下抜け"
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr "例: Nifty Auto"
 
@@ -7256,11 +7295,17 @@ msgstr "対数"
 msgid "low"
 msgstr "安値"
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
 msgstr "始値"
+
+msgid "real-time"
+msgstr ""
 
 msgid "sell"
 msgstr "売り"

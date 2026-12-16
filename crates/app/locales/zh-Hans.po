@@ -229,6 +229,9 @@ msgstr "ADX 平滑"
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr "不包含 API 密钥和密码。"
 
@@ -339,6 +342,9 @@ msgstr "加入自选"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "加入自选 (Shift+Enter)"
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -570,6 +576,9 @@ msgstr "卖盘"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "最近{win}内新增 (+) 或撤销 (−) 的卖单"
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr "雅典"
 
@@ -662,9 +671,6 @@ msgstr "平均盈利交易"
 
 msgid "Awesome Oscillator"
 msgstr "动量震荡指标 (AO)"
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
-msgstr "来自 Yahoo 的 B3 价格比交易所晚 15 分钟。"
 
 msgid "BBPower"
 msgstr ""
@@ -1396,6 +1402,9 @@ msgstr "大宗商品"
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr "对比"
 
@@ -1680,8 +1689,8 @@ msgstr "上穿"
 msgid "Crypto"
 msgstr "加密货币"
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
-msgstr "加密货币（Binance、Bybit、OKX、Coinbase、Kraken）和 Yahoo 无需设置。要使用需要账户的数据源，请添加密钥。密钥保存在系统钥匙串中。"
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
+msgstr ""
 
 msgid "Crypto majors"
 msgstr "主流加密货币"
@@ -1793,9 +1802,6 @@ msgstr "默认外观"
 
 msgid "Defaults  {0}"
 msgstr "默认  {0}"
-
-msgid "Delayed {min} min"
-msgstr "延迟 {min} 分钟"
 
 msgid "Delete"
 msgstr "删除"
@@ -2281,6 +2287,13 @@ msgstr "延长线"
 msgid "Extended trading hours"
 msgstr "延长交易时段"
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr "系数"
 
@@ -2419,6 +2432,9 @@ msgstr "法兰克福"
 msgid "Free float"
 msgstr "自由流通"
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "免费实时价格 (IEX)。密钥：app.alpaca.markets → API keys。"
 
@@ -2464,9 +2480,6 @@ msgstr "基金"
 
 msgid "Futures"
 msgstr "期货"
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
-msgstr "免费数据源的期货价格比交易所晚约 10 分钟。日收盘价为官方结算价。"
 
 msgid "GDP"
 msgstr "GDP"
@@ -3854,6 +3867,9 @@ msgstr "净盈亏（每次运行）"
 msgid "Net Volume"
 msgstr "净成交量"
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr "净利润"
 
@@ -4254,6 +4270,9 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "浮动盈亏"
+
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "在新工作区中打开品种"
@@ -4781,6 +4800,10 @@ msgstr "价格和仓位大小"
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "休市期间每 5 分钟获取一次价格，Yahoo 限制请求时 Opentern 会主动退让。"
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "{0} 起的价格"
 
@@ -5169,6 +5192,9 @@ msgstr "各期间收益"
 msgid "Rev growth"
 msgstr "营收增长"
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr "营收增长"
 
@@ -5264,6 +5290,10 @@ msgstr ""
 
 msgid "SCALE"
 msgstr "刻度"
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP：来自全美交易所的价格，不只是 IEX"
@@ -6594,6 +6624,9 @@ msgstr "美国股指期货"
 msgid "US large caps"
 msgstr "美国大盘股"
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr "美国"
 
@@ -7205,6 +7238,12 @@ msgstr "上穿"
 msgid "crossed below"
 msgstr "下穿"
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr "如 Nifty Auto"
 
@@ -7256,11 +7295,17 @@ msgstr "对数"
 msgid "low"
 msgstr "最低"
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
 msgstr "开盘"
+
+msgid "real-time"
+msgstr ""
 
 msgid "sell"
 msgstr "卖出"

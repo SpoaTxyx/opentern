@@ -229,6 +229,9 @@ msgstr "ADX स्मूदिंग"
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr "API कुंजियाँ और पासवर्ड शामिल नहीं हैं।"
 
@@ -339,6 +342,9 @@ msgstr "वॉचलिस्ट में जोड़ें"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "वॉचलिस्ट में जोड़ें (Shift+Enter)"
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -570,6 +576,9 @@ msgstr "आस्क"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "पिछले {win} में जोड़े (+) या हटाए (−) गए आस्क"
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr "एथेंस"
 
@@ -662,9 +671,6 @@ msgstr "औसत लाभ वाला ट्रेड"
 
 msgid "Awesome Oscillator"
 msgstr "ऑसम ऑसिलेटर"
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
-msgstr "Yahoo से B3 के भाव एक्सचेंज से 15 मिनट पीछे होते हैं।"
 
 msgid "BBPower"
 msgstr ""
@@ -1396,6 +1402,9 @@ msgstr "कमोडिटी"
 msgid "Commodity Channel Index"
 msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr "तुलना"
 
@@ -1680,8 +1689,8 @@ msgstr "ऊपर पार करे"
 msgid "Crypto"
 msgstr "क्रिप्टो"
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
-msgstr "क्रिप्टो (Binance, Bybit, OKX, Coinbase, Kraken) और Yahoo के लिए कुछ नहीं चाहिए। खाते वाले स्रोत के लिए कुंजी जोड़ें। कुंजियाँ सिस्टम कीचेन में रहती हैं।"
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
+msgstr ""
 
 msgid "Crypto majors"
 msgstr "प्रमुख क्रिप्टो"
@@ -1793,9 +1802,6 @@ msgstr "डिफ़ॉल्ट रूप"
 
 msgid "Defaults  {0}"
 msgstr "डिफ़ॉल्ट  {0}"
-
-msgid "Delayed {min} min"
-msgstr "{min} मिनट की देरी"
 
 msgid "Delete"
 msgstr "हटाएँ"
@@ -2281,6 +2287,13 @@ msgstr "विस्तारित रेखा"
 msgid "Extended trading hours"
 msgstr "विस्तारित ट्रेडिंग घंटे"
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr "फ़ैक्टर"
 
@@ -2419,6 +2432,9 @@ msgstr "फ़्रैंकफ़र्ट"
 msgid "Free float"
 msgstr "फ़्री फ़्लोट"
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "मुफ़्त रियल-टाइम भाव (IEX)। कुंजियाँ: app.alpaca.markets → API keys।"
 
@@ -2464,9 +2480,6 @@ msgstr "फ़ंड"
 
 msgid "Futures"
 msgstr "फ़्यूचर्स"
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
-msgstr "मुफ़्त स्रोतों के फ़्यूचर्स भाव एक्सचेंज से लगभग 10 मिनट पीछे हैं। दैनिक बंद भाव आधिकारिक सेटलमेंट हैं।"
 
 msgid "GDP"
 msgstr "GDP"
@@ -3854,6 +3867,9 @@ msgstr "शुद्ध लाभ-हानि (हर रन)"
 msgid "Net Volume"
 msgstr "शुद्ध वॉल्यूम"
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr "शुद्ध लाभ"
 
@@ -4254,6 +4270,9 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "खुला लाभ-हानि"
+
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "सिंबल को नए वर्कस्पेस में खोलें"
@@ -4781,6 +4800,10 @@ msgstr "भाव और पोज़िशन का आकार"
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "बाज़ार बंद रहने पर भाव हर 5 मिनट में माँगे जाते हैं, और Yahoo के अनुरोध सीमित करने पर Opentern रुककर चलता है।"
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "{0} से भाव"
 
@@ -5169,6 +5192,9 @@ msgstr "अवधि अनुसार रिटर्न"
 msgid "Rev growth"
 msgstr "आय वृद्धि"
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr "आय वृद्धि"
 
@@ -5264,6 +5290,10 @@ msgstr ""
 
 msgid "SCALE"
 msgstr "स्केल"
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: केवल IEX नहीं, सभी अमेरिकी एक्सचेंजों के भाव"
@@ -6594,6 +6624,9 @@ msgstr "अमेरिकी इंडेक्स फ़्यूचर्स"
 msgid "US large caps"
 msgstr "अमेरिकी लार्ज कैप"
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr "अमेरिका"
 
@@ -7205,6 +7238,12 @@ msgstr "ऊपर पार किया"
 msgid "crossed below"
 msgstr "नीचे पार किया"
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr "जैसे Nifty Auto"
 
@@ -7256,11 +7295,17 @@ msgstr "लॉग"
 msgid "low"
 msgstr "निम्न"
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
 msgstr "खुला"
+
+msgid "real-time"
+msgstr ""
 
 msgid "sell"
 msgstr "बिक्री"

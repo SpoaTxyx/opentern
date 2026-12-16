@@ -16,10 +16,12 @@ pub mod demo;
 pub mod earnings;
 pub mod expr;
 pub mod feeds;
+pub mod fred;
 pub mod fundamentals;
 #[cfg(test)]
 mod fuzz;
 pub mod gemini;
+pub mod history;
 pub mod hub;
 pub mod hyperliquid;
 pub mod ibkr;
@@ -33,7 +35,9 @@ pub mod okx;
 pub mod overview;
 mod pricefeed;
 pub mod provider;
+pub mod registry;
 pub mod resample;
+pub mod sec;
 pub mod upstox;
 pub mod yahoo;
 

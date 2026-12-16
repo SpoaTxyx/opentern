@@ -1,0 +1,206 @@
+//! The instrument registry: every symbol the terminal shows, resolved
+//! to an `Instrument` with its provenance — which source actually
+//! serves it (the same routing `hub::provider_for` uses), how far
+//! behind it runs, its units/calendar and the attribution asked for.
+//! Macro series from the FRED catalogue register alongside traded
+//! assets, so Research and the chart legend read one truth.
+
+use crate::fred;
+use crate::hub::delayed_minutes;
+use opentern_core::Symbol;
+use opentern_core::instrument::{Delay, Instrument, InstrumentKind, Provenance};
+
+/// Crypto exchanges whose public streams are the price itself: live,
+/// but that exchange's price, not a consolidated feed.
+const CRYPTO: &[(&str, &str)] = &[
+    ("BINANCE", "Binance"),
+    ("BYBIT", "Bybit"),
+    ("OKX", "OKX"),
+    ("COINBASE", "Coinbase"),
+    ("KRAKEN", "Kraken"),
+    ("BITFINEX", "Bitfinex"),
+    ("GEMINI", "Gemini"),
+    ("HYPERLIQUID", "Hyperliquid"),
+];
+
+fn provenance(
+    provider: &str,
+    endpoint: &str,
+    delay: Delay,
+    units: &str,
+    calendar: &str,
+    adjustments: &str,
+    attribution: &str,
+) -> Provenance {
+    Provenance {
+        provider: provider.into(),
+        endpoint: endpoint.into(),
+        delay,
+        units: units.into(),
+        calendar: calendar.into(),
+        adjustments: adjustments.into(),
+        attribution: attribution.into(),
+        fetched_at: 0,
+    }
+}
+
+/// The provenance of a traded symbol, following the hub's routing:
+/// crypto from its exchange, US stocks from Alpaca when the user's
+/// keys are set (else Yahoo, labelled unofficial), futures/commodities
+/// delayed on free sources, macro from FRED.
+pub fn provenance_for(sym: &Symbol) -> Provenance {
+    let ex = sym.exchange();
+    if let Some((_, name)) = CRYPTO.iter().find(|(e, _)| *e == ex) {
+        return provenance(
+            name,
+            "public market data, no key",
+            Delay::RealTime,
+            if sym.currency.is_empty() {
+                "quote currency"
+            } else {
+                &sym.currency
+            },
+            "24/7",
+            "unadjusted",
+            &format!("Prices are {name}'s own, not a consolidated feed."),
+        );
+    }
+    match ex {
+        "FRED" => {
+            let id = sym.ticker();
+            match fred::series(id) {
+                Some(s) => provenance(
+                    "FRED",
+                    &format!("FRED series {id}"),
+                    Delay::Scheduled,
+                    s.units,
+                    s.frequency,
+                    if s.adjusted {
+                        "seasonally adjusted"
+                    } else {
+                        "not seasonally adjusted"
+                    },
+                    "Source: FRED, Federal Reserve Bank of St. Louis.",
+                ),
+                None => provenance(
+                    "FRED",
+                    &format!("FRED series {id}"),
+                    Delay::Scheduled,
+                    "",
+                    "",
+                    "",
+                    "Source: FRED, Federal Reserve Bank of St. Louis.",
+                ),
+            }
+        }
+        "NASDAQ" | "NYSE" | "AMEX" => {
+            let c = crate::hub::credentials();
+            if c.alpaca.is_some() {
+                let sip = c.alpaca.map(|(_, _, sip)| sip).unwrap_or(false);
+                provenance(
+                    "Alpaca",
+                    if sip { "SIP feed (all US exchanges)" } else { "IEX feed" },
+                    Delay::RealTime,
+                    "USD",
+                    "US market",
+                    "split-adjusted",
+                    "Market data by Alpaca, with your own keys.",
+                )
+            } else {
+                yahoo(sym)
+            }
+        }
+        "OANDA" => provenance(
+            "OANDA",
+            "your OANDA account",
+            Delay::RealTime,
+            &sym.currency,
+            "forex week",
+            "unadjusted",
+            "Prices are OANDA's, from your own account.",
+        ),
+        "NYFED" => provenance(
+            "NY Fed",
+            "SOFR publication",
+            Delay::Scheduled,
+            "percent",
+            "daily",
+            "not seasonally adjusted",
+            "Source: Federal Reserve Bank of New York.",
+        ),
+        _ => yahoo(sym),
+    }
+}
+
+fn yahoo(sym: &Symbol) -> Provenance {
+    let delay = delayed_minutes(sym).map_or(Delay::Unknown, Delay::Minutes);
+    provenance(
+        "Yahoo Finance",
+        "unofficial public endpoints",
+        delay,
+        if sym.currency.is_empty() { "" } else { &sym.currency },
+        "exchange calendar",
+        "split-adjusted",
+        "Yahoo Finance data is unofficial and may be delayed; \
+         add Alpaca keys (free) for real-time US stocks.",
+    )
+}
+
+/// A traded symbol as a registered instrument.
+pub fn instrument_for(sym: &Symbol) -> Instrument {
+    Instrument {
+        id: sym.id.clone(),
+        name: if sym.description.is_empty() {
+            sym.ticker().to_string()
+        } else {
+            sym.description.clone()
+        },
+        kind: InstrumentKind::Asset,
+        provenance: provenance_for(sym),
+    }
+}
+
+/// The FRED catalogue as registered instruments (`FRED:DGS10`, …).
+pub fn macro_catalog() -> Vec<Instrument> {
+    fred::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(&format!("FRED:{}", s.id));
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn binance_is_real_time_and_labelled_its_own() {
+        let p = provenance_for(&Symbol::bare("BINANCE:BTCUSDT"));
+        assert_eq!(p.label(), "Binance · real-time");
+        assert!(p.detail().contains("not a consolidated feed"));
+    }
+
+    #[test]
+    fn us_stock_without_keys_is_yahoo_and_says_so() {
+        let p = provenance_for(&Symbol::bare("NASDAQ:AAPL"));
+        assert_eq!(p.provider, "Yahoo Finance");
+        assert!(p.detail().contains("unofficial"));
+    }
+
+    #[test]
+    fn macro_catalog_registers_with_provenance() {
+        let cat = macro_catalog();
+        assert_eq!(cat.len(), fred::CATALOG.len());
+        let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
+        assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
+        assert_eq!(dgs10.provenance.label(), "FRED · official releases");
+        assert_eq!(dgs10.provenance.units, "percent");
+    }
+}

@@ -9,6 +9,7 @@ pub mod db;
 pub mod economy;
 #[doc(hidden)]
 pub mod fuzzing;
+pub mod instrument;
 pub mod model;
 pub mod net;
 pub mod secrets;

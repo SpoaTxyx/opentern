@@ -229,6 +229,9 @@ msgstr "Сглаживание ADX"
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr "Ключи API и пароли не включаются."
 
@@ -339,6 +342,9 @@ msgstr "Добавить в список"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Добавить в список (Shift+Enter)"
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -570,6 +576,9 @@ msgstr "Аски"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "Аски, добавленные (+) или снятые (−) за последние {win}"
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr "Афины"
 
@@ -662,9 +671,6 @@ msgstr "Средняя прибыльная сделка"
 
 msgid "Awesome Oscillator"
 msgstr "Чудесный осциллятор"
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
-msgstr "Цены B3 из Yahoo отстают от биржи на 15 минут."
 
 msgid "BBPower"
 msgstr ""
@@ -1396,6 +1402,9 @@ msgstr "Сырьё"
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr "Сравнить"
 
@@ -1680,8 +1689,8 @@ msgstr "Пересекает вверх"
 msgid "Crypto"
 msgstr "Крипто"
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
-msgstr "Крипто (Binance, Bybit, OKX, Coinbase, Kraken) и Yahoo работают без ключей. Добавьте ключ для источника, которому нужен счёт. Ключи хранятся в системной связке ключей."
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
+msgstr ""
 
 msgid "Crypto majors"
 msgstr "Основные криптовалюты"
@@ -1793,9 +1802,6 @@ msgstr "Вид по умолчанию"
 
 msgid "Defaults  {0}"
 msgstr "Умолчания  {0}"
-
-msgid "Delayed {min} min"
-msgstr "Задержка {min} мин"
 
 msgid "Delete"
 msgstr "Удалить"
@@ -2281,6 +2287,13 @@ msgstr "Продолженная линия"
 msgid "Extended trading hours"
 msgstr "Расширенные торговые часы"
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr "Фактор"
 
@@ -2419,6 +2432,9 @@ msgstr "Франкфурт"
 msgid "Free float"
 msgstr "Free float"
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "Бесплатные цены в реальном времени (IEX). Ключи: app.alpaca.markets → API keys."
 
@@ -2464,9 +2480,6 @@ msgstr "Фонды"
 
 msgid "Futures"
 msgstr "Фьючерсы"
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
-msgstr "Цены фьючерсов из бесплатных источников отстают от биржи примерно на 10 минут. Дневные закрытия — официальные расчётные цены."
 
 msgid "GDP"
 msgstr "ВВП"
@@ -3854,6 +3867,9 @@ msgstr "Чистая P&L (все прогоны)"
 msgid "Net Volume"
 msgstr "Чистый объём"
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr "Чистая прибыль"
 
@@ -4254,6 +4270,9 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "Открытая P&L"
+
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "Открыть символ в новой рабочей области"
@@ -4781,6 +4800,10 @@ msgstr "Цены и размер позиции"
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "Пока рынок закрыт, цены запрашиваются раз в 5 минут, а когда Yahoo ограничивает запросы, Opentern делает паузу."
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "Цены с {0}"
 
@@ -5169,6 +5192,9 @@ msgstr "Доходность по периодам"
 msgid "Rev growth"
 msgstr "Рост выручки"
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr "Рост выручки"
 
@@ -5264,6 +5290,10 @@ msgstr ""
 
 msgid "SCALE"
 msgstr "ШКАЛА"
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: цены со всех бирж США, а не только IEX"
@@ -6594,6 +6624,9 @@ msgstr "Фьючерсы на индексы США"
 msgid "US large caps"
 msgstr "Крупные компании США"
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr "США"
 
@@ -7205,6 +7238,12 @@ msgstr "пересёк вверх"
 msgid "crossed below"
 msgstr "пересёк вниз"
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr "напр. Nifty Auto"
 
@@ -7256,11 +7295,17 @@ msgstr "лог"
 msgid "low"
 msgstr "минимум"
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
 msgstr "открытие"
+
+msgid "real-time"
+msgstr ""
 
 msgid "sell"
 msgstr "продажа"
