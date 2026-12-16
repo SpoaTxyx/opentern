@@ -1,5 +1,4 @@
-//! Strategies on the chart: their broker runs (a Pine strategy's own broker,
-//! or a Python strategy's orders replayed through one), the trades drawn on
+//! Strategies on the chart: their broker runs, the trades drawn on
 //! the chart, and the Strategy Report tab with TradingView's layout and
 //! metrics (`opentern_engine::Report`; formulas in `docs/metrics.md`).
 
@@ -10,7 +9,7 @@ use crate::shell::small_button;
 use crate::theme::{self, Theme};
 use egui::{Align, Align2, Color32, CornerRadius, Layout, Sense, Stroke, Ui, pos2, vec2};
 use opentern_core::{Bar, Symbol, Timeframe};
-use opentern_engine::{Broker, Order, OrderKind, Props, Report, Trade};
+use opentern_engine::{Broker, Report, Trade};
 use opentern_pine::PineStudy;
 use opentern_series::study::Instance;
 use std::sync::Arc;
@@ -71,7 +70,7 @@ impl ReportTab {
 #[derive(Default)]
 pub struct Strategies {
     pub runs: Vec<StrategyRun>,
-    pub(crate) key: (u64, u64, u64, bool),
+    pub(crate) key: (u64, u64, bool),
     pub selected: Option<u64>,
     pub tab: ReportTab,
     pub status: String,
@@ -148,67 +147,6 @@ pub(crate) fn closed_broker(inst: &Instance, bars: &[Bar], forming: bool) -> Opt
     Some(b)
 }
 
-/// A Python strategy's per-bar orders, filled bar by bar by the broker
-/// (orders from a still-forming last bar are left out, as above).
-pub fn replay(props: Props, intents: &[serde_json::Value], bars: &[Bar], forming: bool) -> Broker {
-    let last = if forming {
-        bars.len().saturating_sub(1)
-    } else {
-        bars.len()
-    };
-    let mut by_bar: Vec<Vec<&serde_json::Value>> = vec![Vec::new(); bars.len()];
-    for it in intents {
-        if let Some(i) = it.get("bar").and_then(|b| b.as_u64())
-            && let Some(v) = by_bar.get_mut(i as usize)
-            && (i as usize) < last
-        {
-            v.push(it);
-        }
-    }
-    let mut b = Broker::new(props);
-    let num = |it: &serde_json::Value, k: &str| it.get(k).and_then(|x| x.as_f64());
-    let text = |it: &serde_json::Value, k: &str| it.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
-    for (i, bar) in bars.iter().enumerate() {
-        b.open_bar(i, bar);
-        for it in &by_bar[i] {
-            let id = text(it, "id");
-            let long = it.get("long").and_then(|x| x.as_bool()).unwrap_or(true);
-            let kind = match it.get("type").and_then(|x| x.as_str()) {
-                Some("entry") => OrderKind::Entry,
-                Some("order") => OrderKind::Order,
-                Some("exit") => OrderKind::Exit,
-                Some("close") | Some("close_all") => OrderKind::Close,
-                _ => continue,
-            };
-            if kind == OrderKind::Close && !b.lots.iter().any(|l| id.is_empty() || l.id == id) {
-                continue;
-            }
-            // A size that's given and isn't more than 0 orders nothing.
-            if ["qty", "qty_percent"]
-                .iter()
-                .any(|k| num(it, k).is_some_and(|q| q <= 0.0))
-            {
-                continue;
-            }
-            let mut o = Order::market(&id, kind, long);
-            o.qty = num(it, "qty");
-            o.limit = num(it, "limit");
-            o.stop = num(it, "stop");
-            o.from_entry = text(it, "from_entry");
-            o.qty_percent = num(it, "qty_percent").unwrap_or(100.0);
-            o.profit_ticks = num(it, "profit");
-            o.loss_ticks = num(it, "loss");
-            o.comment = text(it, "comment");
-            if o.comment.is_empty() {
-                o.comment = id.clone();
-            }
-            b.submit(o);
-        }
-        b.close_bar(bar);
-    }
-    b
-}
-
 pub(crate) fn qty_text(q: f64) -> String {
     let s = format!("{:.6}", q.abs());
     s.trim_end_matches('0').trim_end_matches('.').to_string()
@@ -252,43 +190,24 @@ pub fn marks(b: &Broker) -> TradeMarks {
 }
 
 impl App {
-    /// Rebuilds the strategy runs when the data, the studies or a Python
-    /// result changed (never every frame), and the chart's trade marks.
+    /// Rebuilds the strategy runs when the data or the studies changed
+    /// (never every frame), and the chart's trade marks.
     pub(crate) fn refresh_strategies(&mut self) {
-        let py: u64 = self.scripts.iter().map(|r| r.out_seq).sum();
         let forming = last_bar_forming(
             &self.chart.symbol,
             self.chart.tf,
             &self.chart.bars,
             self.chart.replay.is_some(),
         );
-        let key = (self.chart.data_version, self.chart.changed, py, forming);
+        let key = (self.chart.data_version, self.chart.changed, forming);
         if key == self.strategies.key {
             return;
         }
         self.strategies.key = key;
         let mut runs = Vec::new();
         for s in &self.chart.studies {
-            let pine = closed_broker(&s.inst, &self.chart.bars, forming);
-            let broker = match pine {
-                Some(b) => b,
-                None => {
-                    let Some(run) = self
-                        .scripts
-                        .iter()
-                        .find(|r| r.uid == Some(s.uid) && r.kind == "strategy")
-                    else {
-                        continue;
-                    };
-                    let Some(out) = &run.output else { continue };
-                    let over = self.strategy_overrides(&run.file);
-                    let props = Props::from_json(
-                        &opentern_engine::merge_json(&run.props, &over),
-                        self.chart.symbol.tick_size,
-                        crate::pine_host::min_qty_of(&self.chart.symbol),
-                    );
-                    replay(props, &out.intents, &self.chart.bars, forming)
-                }
+            let Some(broker) = closed_broker(&s.inst, &self.chart.bars, forming) else {
+                continue;
             };
             let report = Report::new(&broker, &self.chart.bars);
             let curves = crate::equity::Curves::new(&broker, &self.chart.bars);
@@ -336,7 +255,7 @@ impl App {
                                 .clicked()
                             {
                                 self.strategies.selected = Some(r.uid);
-                                self.strategies.key = (0, 0, 0, false);
+                                self.strategies.key = (0, 0, false);
                             }
                         }
                     });
@@ -1508,36 +1427,5 @@ if barstate.isrealtime and strategy.position_size > 0
         assert_eq!(grouped(-12.5, 2), "−12.50");
         assert_eq!(grouped(-0.001, 2), "0.00");
         assert_eq!(pct(f64::NAN), "—");
-    }
-
-    #[test]
-    fn python_intents_replay_through_the_broker() {
-        let bars: Vec<Bar> = (0..6)
-            .map(|i| Bar {
-                time: i * 60_000,
-                open: 10.0 + i as f64,
-                high: 11.0 + i as f64,
-                low: 9.0 + i as f64,
-                close: 10.5 + i as f64,
-                quote_volume: None,
-                volume: 1.0,
-            })
-            .collect();
-        let intents = vec![
-            serde_json::json!({"bar": 0, "type": "entry", "id": "L", "long": true, "qty": 2.0}),
-            serde_json::json!({"bar": 3, "type": "close", "id": "L"}),
-        ];
-        let zero = vec![serde_json::json!({"bar": 0, "type": "entry", "id": "L", "long": true, "qty": 0.0})];
-        assert!(replay(Props::default(), &zero, &bars, false).lots.is_empty());
-        let b = replay(Props::default(), &intents, &bars, false);
-        assert_eq!(b.trades.len(), 1);
-        assert_eq!((b.trades[0].entry_price, b.trades[0].exit_price), (11.0, 14.0));
-        assert_eq!(b.trades[0].qty, 2.0);
-        let m = marks(&b);
-        assert_eq!(m.fills.len(), 2);
-        assert_eq!((m.fills[0].signal(), m.fills[0].qty), ("L", 2.0));
-        let csv = trades_csv(&b, &jiff::tz::TimeZone::UTC);
-        assert_eq!(csv.lines().count(), 3);
-        assert!(csv.lines().nth(1).unwrap().starts_with("1,Entry long,\"L\""));
     }
 }

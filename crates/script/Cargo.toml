@@ -10,7 +10,6 @@ homepage.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-crossbeam-channel = "0.5.15"
 jiff = "0.2.37"
 rquickjs = { version = "0.14.0", features = ["parallel"] }
 swc_common = "26.0.0"

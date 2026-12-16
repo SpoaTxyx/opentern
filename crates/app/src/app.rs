@@ -222,10 +222,6 @@ pub struct App {
     pub(crate) folders: crate::settings::Folders,
     /// The routine backup to a folder (Settings → Export and import).
     pub(crate) backup: crate::backup::Routine,
-    /// Watches the scripts folder for a first Python script (the one-time
-    /// notice); `None` once it has shown on this computer, or in headless,
-    /// still and test runs.
-    pub(crate) python_notice: Option<crate::pywatch::PyWatch>,
     /// Which proxy isn't answering, as last shown (`proxywatch`).
     pub(crate) proxy_down: Option<crate::proxywatch::Down>,
     /// Per-tool default drawing styles ("Save as default" on the drawing bar).
@@ -458,7 +454,6 @@ impl App {
             logos,
             backup,
             folders,
-            python_notice: None,
             proxy_down: None,
             egui_ctx: ctx.clone(),
             draw_styles: HashMap::new(),
@@ -516,7 +511,6 @@ impl App {
             app.saved = app.layout_version();
         }
         app.onboarding = crate::onboarding::wanted(&mut app.store, fresh);
-        app.python_notice = crate::pywatch::PyWatch::at_launch(app.scripts_dir(), &app.egui_ctx);
         crate::proxywatch::start(&app.egui_ctx);
         crate::chart::jobs::set_waker(&app.egui_ctx);
         // After an update: what changed (a new workspace has onboarding instead).
@@ -1011,7 +1005,6 @@ impl App {
             w if w.starts_with("search:") => Some(Modal::Symbol(crate::dialogs::SymbolSearch::new(
                 &w["search:".len()..].to_uppercase(),
             ))),
-            "python-notice" => Some(Modal::PythonNotice),
             // A strategy's Properties (put one on with `script:<file>` first).
             "strategy-props" => {
                 if let Some(uid) = self.scripts.iter().find_map(|r| r.uid) {
@@ -3324,7 +3317,6 @@ impl App {
             return;
         }
         self.poll_scripts();
-        self.python_notice();
         self.refresh_strategies();
         self.poll_paper();
         self.dom_tick();

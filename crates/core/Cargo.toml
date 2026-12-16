@@ -10,13 +10,7 @@ homepage.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-# Device-to-device transfer: a short code becomes a shared key (SPAKE2), and
-# everything after it is encrypted.
-chacha20poly1305 = "0.10.1"
-getrandom = "0.3.4"
 hostname = "0.4.2"
-if-addrs = "0.15"
-spake2 = "0.4.0"
 # Secrets live in the OS keychain; pure-Rust D-Bus on Linux.
 keyring = { version = "3", features = ["apple-native", "windows-native", "async-secret-service", "crypto-rust", "async-io"] }
 directories = "6.0.0"
@@ -29,8 +23,6 @@ thiserror = "2.0.21"
 ureq = { version = "3.4.2", features = ["socks-proxy"] }
 # Unpacks Windows update zips without `tar`.
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
-snow = { version = "0.10.3", default-features = false, features = ["default-resolver", "use-chacha20poly1305", "use-sha2", "use-curve25519", "use-getrandom", "std"] }
-x25519-dalek = { version = "2", features = ["static_secrets"] }
 
 [dev-dependencies]
 tempfile = "3.27.0"

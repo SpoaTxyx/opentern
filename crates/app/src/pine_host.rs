@@ -72,7 +72,6 @@ impl Compiled {
 pub(crate) fn lang_key(l: Lang) -> &'static str {
     match l {
         Lang::Pine => "pine",
-        Lang::Python => "py",
         Lang::Luau => "luau",
         Lang::Js => "js",
         Lang::Ts => "ts",
@@ -138,8 +137,7 @@ pub(crate) fn libraries_in(dir: &std::path::Path) -> Vec<(String, String)> {
 }
 
 /// Compiles a script in `dir` with no chart (alerts watched in the
-/// background): its study with `inputs`, run as on `sym`. Python scripts
-/// need the app (they run in a worker it owns).
+/// background): its study with `inputs`, run as on `sym`.
 pub(crate) fn instance_for_file(
     dir: &std::path::Path,
     file: &str,
@@ -147,9 +145,6 @@ pub(crate) fn instance_for_file(
     inputs: &opentern_series::study::Inputs,
 ) -> Result<Instance, String> {
     let lang = Lang::of(file).ok_or_else(|| msg!("{file} isn't a script"))?;
-    if !lang.in_process() {
-        return Err(nt!("Python scripts' alerts need Opentern open.").into());
-    }
     if !opentern_core::transfer::stays_inside(file) {
         return Err(msg!("{file} isn't in the scripts folder"));
     }

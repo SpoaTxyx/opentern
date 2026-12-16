@@ -149,9 +149,6 @@ msgstr ""
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr ""
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr ""
-
 msgid "A cross on any of the last this many bars"
 msgstr ""
 
@@ -2802,9 +2799,6 @@ msgstr ""
 msgid "Import from {0}"
 msgstr ""
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr ""
-
 msgid "Importing"
 msgstr ""
 
@@ -4523,9 +4517,6 @@ msgstr ""
 msgid "Pause alerts"
 msgstr ""
 
-msgid "Paused until the chart is back on {0}"
-msgstr ""
-
 msgid "Peace Memorial Day"
 msgstr ""
 
@@ -4612,9 +4603,6 @@ msgid "Pine inputs as on TradingView"
 msgstr ""
 
 msgid "Pine plots as on TradingView"
-msgstr ""
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr ""
 
 msgid "Ping"
@@ -4821,18 +4809,6 @@ msgid "Put the best inputs on the chart's strategy"
 msgstr ""
 
 msgid "Pyramiding"
-msgstr ""
-
-msgid "Python script not started"
-msgstr ""
-
-msgid "Python scripts run on your computer"
-msgstr ""
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr ""
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
 msgstr ""
 
 msgid "Qatar"
@@ -6331,13 +6307,7 @@ msgstr ""
 msgid "This drawing and new ones go back to the standard style"
 msgstr ""
 
-msgid "This file has a Python script"
-msgstr ""
-
 msgid "This file has nothing in it to import."
-msgstr ""
-
-msgid "This file has {0} Python scripts"
 msgstr ""
 
 #, message
@@ -6352,6 +6322,9 @@ msgid "This is a library: import it from another script."
 msgstr ""
 
 msgid "This strategy can't be compiled for other symbols."
+msgstr ""
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
 msgstr ""
 
 msgid "This strategy has no inputs to vary."
@@ -7491,14 +7464,6 @@ msgstr ""
 msgid "{file} isn't in the scripts folder"
 msgstr ""
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr ""
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr ""
-
 msgid "{here} and above"
 msgstr ""
 
@@ -7528,7 +7493,6 @@ msgstr ""
 msgid "{n} days"
 msgstr ""
 
-#, message
 msgid "{n} drawings"
 msgstr ""
 
@@ -7608,9 +7572,6 @@ msgstr ""
 
 #, message
 msgid "{what} placed."
-msgstr ""
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
 msgstr ""
 
 msgid "{word} · made-up book (demo)"

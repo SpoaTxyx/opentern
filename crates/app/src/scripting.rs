@@ -1,23 +1,15 @@
-//! Scripts on the chart. A script file (Python now, Pine next) becomes a
-//! study: Python runs in a worker process and its plots are written into an
-//! "external" study; the study's declaration (inputs, plots, levels) comes
-//! from the script and is rebuilt when the script changes.
+//! Scripts on the chart. A script file (Pine, Luau, JavaScript or
+//! TypeScript) becomes a study, compiled and run in process, sandboxed:
+//! no script gets access to the computer's files or network. A `.py`
+//! file left from before is not a script any more and never starts.
 
 use crate::app::App;
-use crate::chart::{SavedStudy, StudyLook};
-use crate::i18n::{msg, nt};
-use opentern_script::python;
+use crate::chart::SavedStudy;
 use opentern_series::Rgba;
-use opentern_series::study::{
-    Category, Format, HLineSpec, InputKind, InputSpec, Inputs, Instance, LineStyle, Meta, Offset, Output, Placement,
-    PlotSpec, PlotStyle, Value,
-};
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Lang {
-    Python,
     Pine,
     Luau,
     Js,
@@ -26,9 +18,7 @@ pub enum Lang {
 
 impl Lang {
     pub fn of(file: &str) -> Option<Lang> {
-        if file.ends_with(".py") {
-            Some(Lang::Python)
-        } else if file.ends_with(".pine") {
+        if file.ends_with(".pine") {
             Some(Lang::Pine)
         } else if file.ends_with(".luau") || file.ends_with(".lua") {
             Some(Lang::Luau)
@@ -44,17 +34,11 @@ impl Lang {
     /// The file extension, shown in the New script menu.
     pub fn ext(self) -> &'static str {
         match self {
-            Lang::Python => ".py",
             Lang::Pine => ".pine",
             Lang::Luau => ".luau",
             Lang::Js => ".js",
             Lang::Ts => ".ts",
         }
-    }
-
-    /// Compiled and run in process (everything but Python).
-    pub fn in_process(self) -> bool {
-        self != Lang::Python
     }
 }
 
@@ -62,39 +46,22 @@ impl Lang {
 pub struct ScriptRun {
     pub lang: Lang,
     pub file: String,
-    runner: Option<python::Runner>,
     /// The chart study, once the script has produced its first output.
     pub uid: Option<u64>,
     /// How it was saved (inputs, look, pane), to restore on first output.
     pub(crate) restore: Option<SavedStudy>,
-    desc: Option<python::Meta>,
-    signature: String,
     pub error: Option<String>,
     pub log: String,
-    sent_version: u64,
-    sent_inputs: Option<Inputs>,
-    /// A fingerprint of the other indicators' lines last sent (Python).
-    sent_links: u64,
-    last_run: Option<Instant>,
-    in_flight: bool,
-    /// The last output (for strategies: the orders).
-    pub output: Option<python::Output>,
     pub kind: String,
     pub props: serde_json::Value,
-    /// Pine: the compiled script, the file's modification time and the
-    /// symbol it was compiled for (`syminfo.*` is baked in).
+    /// The compiled script, the file's modification time and the symbol
+    /// it was compiled for (`syminfo.*` is baked in).
     pub(crate) pine: Option<opentern_pine::Script>,
-    /// Pine: the last compile error (the last good version keeps running).
+    /// The last compile error (the last good version keeps running).
     pub(crate) compile_error: Option<String>,
     pub(crate) mtime: Option<std::time::SystemTime>,
     pub(crate) env_key: String,
-    pub(crate) checked: Option<Instant>,
-    /// Bumped on every Python result (strategy runs rebuild on it).
-    pub(crate) out_seq: u64,
-}
-
-fn leak(s: impl Into<String>) -> &'static str {
-    Box::leak(s.into().into_boxed_str())
+    pub(crate) checked: Option<std::time::Instant>,
 }
 
 pub fn parse_color(s: &str) -> Rgba {
@@ -116,197 +83,8 @@ pub fn parse_color(s: &str) -> Rgba {
     }
 }
 
-fn plot_style(s: &str) -> PlotStyle {
-    match s {
-        "linebr" => PlotStyle::LineBr,
-        "stepline" | "step" => PlotStyle::StepLine,
-        "histogram" | "hist" => PlotStyle::Histogram,
-        "columns" => PlotStyle::Columns,
-        "area" => PlotStyle::Area,
-        "circles" => PlotStyle::Circles,
-        "cross" => PlotStyle::Cross,
-        _ => PlotStyle::Line,
-    }
-}
-
-fn line_style(s: &str) -> LineStyle {
-    match s {
-        "solid" => LineStyle::Solid,
-        "dotted" => LineStyle::Dotted,
-        _ => LineStyle::Dashed,
-    }
-}
-
-fn input_spec(d: &python::InputDesc) -> InputSpec {
-    let num = |v: &serde_json::Value| v.as_f64().unwrap_or(0.0);
-    let (kind, default) = match d.kind.as_str() {
-        "int" => (
-            InputKind::Int {
-                min: d.min.map(|v| v as i64).unwrap_or(-1_000_000_000),
-                max: d.max.map(|v| v as i64).unwrap_or(1_000_000_000),
-                step: d.step.map(|v| v as i64).filter(|s| *s > 0).unwrap_or(1),
-            },
-            Value::Int(num(&d.default) as i64),
-        ),
-        "float" => (
-            InputKind::Float {
-                min: d.min.unwrap_or(-1e12),
-                max: d.max.unwrap_or(1e12),
-                step: d.step.unwrap_or(0.1),
-            },
-            Value::Float(num(&d.default)),
-        ),
-        "bool" => (InputKind::Bool, Value::Bool(d.default.as_bool().unwrap_or(false))),
-        "source" => (
-            InputKind::Source,
-            Value::Text(d.default.as_str().unwrap_or("close").into()),
-        ),
-        _ if !d.options.is_empty() => {
-            let opts: Vec<&'static str> = d.options.iter().map(|o| leak(o.clone())).collect();
-            (
-                InputKind::Choice(Box::leak(opts.into_boxed_slice())),
-                Value::Text(d.default.as_str().unwrap_or("").into()),
-            )
-        }
-        _ => (InputKind::Text, Value::Text(d.default.as_str().unwrap_or("").into())),
-    };
-    InputSpec {
-        id: leak(d.id.clone()),
-        title: leak(d.title.clone()),
-        kind,
-        default,
-        group: None,
-        presentation: Default::default(),
-    }
-}
-
-/// A study declaration for a Python script's latest description and output.
-fn python_meta(file: &str, desc: &python::Meta, out: &python::Output) -> &'static Meta {
-    let plots = out
-        .plots
-        .iter()
-        .map(|p| PlotSpec {
-            title: leak(p.title.clone()),
-            style: plot_style(&p.style),
-            colors: vec![("Color", parse_color(&p.color))],
-            width: p.width.max(1),
-            offset: Offset::Fixed(0),
-            visible: true,
-            base: 0.0,
-            shape: None,
-            options: None,
-        })
-        .collect();
-    let hlines = out
-        .hlines
-        .iter()
-        .map(|h| HLineSpec {
-            title: leak(h.title.clone()),
-            value: h.value,
-            color: parse_color(&h.color),
-            style: line_style(&h.style),
-            width: 1,
-            visible: true,
-            editable: true,
-        })
-        .collect();
-    let short = if desc.short.is_empty() {
-        desc.name.clone()
-    } else {
-        desc.short.clone()
-    };
-    Box::leak(Box::new(Meta {
-        id: leak(format!("py:{file}")),
-        name: leak(desc.name.clone()),
-        short: leak(short),
-        category: Category::Oscillators,
-        placement: if desc.overlay {
-            Placement::Overlay
-        } else {
-            Placement::Pane
-        },
-        format: desc.precision.map(Format::Fixed).unwrap_or(Format::Price),
-        inputs: desc.inputs.iter().map(input_spec).collect(),
-        plots,
-        hlines,
-        fills: vec![],
-        build: |_| Box::new(opentern_series::study::NullStudy),
-    }))
-}
-
-fn signature(desc: &python::Meta, out: &python::Output) -> String {
-    let mut s = format!("{}|{}|{:?}|", desc.name, desc.overlay, desc.precision);
-    for i in &desc.inputs {
-        s += &format!(
-            "{}:{}:{}:{}:{}:{:?}:{:?}:{:?}|",
-            i.id,
-            i.title,
-            i.kind,
-            i.options.join(","),
-            i.default,
-            i.min,
-            i.max,
-            i.step
-        );
-    }
-    for p in &out.plots {
-        s += &format!("{}:{}:{}:{}|", p.title, p.color, p.width, p.style);
-    }
-    for h in &out.hlines {
-        s += &format!("{}:{}:{}:{}|", h.title, h.value, h.color, h.style);
-    }
-    s
-}
-
-/// The chart's bars as a Python script sees them: daily and longer ones at
-/// their session's open, as in the other languages.
-fn script_bars(chart: &crate::chart::Chart) -> std::sync::Arc<Vec<opentern_core::Bar>> {
-    let bars = chart.bars_arc();
-    if chart.tf.is_intraday() {
-        return bars;
-    }
-    let tz = jiff::tz::TimeZone::get(&chart.symbol.timezone).unwrap_or(jiff::tz::TimeZone::UTC);
-    let market = opentern_core::calendar::Market::of(&chart.symbol);
-    let at = |t| opentern_core::bartime::open_in(chart.tf, t, &tz, market);
-    std::sync::Arc::new(
-        bars.iter()
-            .map(|b| opentern_core::Bar { time: at(b.time), ..*b })
-            .collect(),
-    )
-}
-
-/// Tells linked lines apart cheaply: every value's bits, hashed.
-fn fingerprint(lines: &[(String, std::sync::Arc<Vec<f64>>)]) -> u64 {
-    use std::hash::{Hash, Hasher};
-    let mut h = std::collections::hash_map::DefaultHasher::new();
-    for (k, v) in lines {
-        k.hash(&mut h);
-        for x in v.iter() {
-            x.to_bits().hash(&mut h);
-        }
-    }
-    h.finish()
-}
-
-fn inputs_json(i: &Inputs) -> serde_json::Value {
-    let mut m = serde_json::Map::new();
-    for (k, v) in &i.values {
-        let j = match v {
-            Value::Int(x) => serde_json::json!(x),
-            Value::Float(x) => serde_json::json!(x),
-            Value::Bool(x) => serde_json::json!(x),
-            Value::Text(x) => serde_json::json!(x),
-        };
-        m.insert(k.clone(), j);
-    }
-    serde_json::Value::Object(m)
-}
-
-/// Walks the scripts folder: (script files, folders), relative paths with
-/// `/`, sorted case-blind. Hidden folders and Python's caches are skipped;
-/// depth is capped so a link loop can't run away.
 /// The study id prefixes of scripts (`pine:ideas/rsi.pine`).
-const SCRIPT_IDS: [&str; 5] = ["pine", "py", "luau", "js", "ts"];
+const SCRIPT_IDS: [&str; 4] = ["pine", "luau", "js", "ts"];
 
 /// Where `path` is after `from` moved to `to` (it, or something in it).
 fn moved_path(path: &str, from: &str, to: &str) -> Option<String> {
@@ -340,6 +118,9 @@ fn rewrite_ids(v: &mut serde_json::Value, id: &dyn Fn(&str) -> Option<String>) -
     }
 }
 
+/// Walks the scripts folder: (script files, folders), relative paths with
+/// `/`, sorted case-blind. Hidden folders are skipped; depth is capped
+/// so a link loop can't run away.
 pub fn scan_scripts(root: &std::path::Path) -> (Vec<String>, Vec<String>) {
     fn walk(root: &std::path::Path, rel: &str, depth: usize, files: &mut Vec<String>, dirs: &mut Vec<String>) {
         if depth > 8 {
@@ -352,7 +133,7 @@ pub fn scan_scripts(root: &std::path::Path) -> (Vec<String>, Vec<String>) {
             let Ok(name) = e.file_name().into_string() else {
                 continue;
             };
-            if name.starts_with('.') || name == "__pycache__" {
+            if name.starts_with('.') {
                 continue;
             }
             let path = if rel.is_empty() {
@@ -395,10 +176,6 @@ impl App {
             .unwrap_or_else(|| self.store.dir().join("snapshots"))
     }
 
-    fn sdk_dir(&self) -> PathBuf {
-        self.store.dir().join("python")
-    }
-
     /// Script files in the scripts folder and its subfolders, as paths
     /// relative to it ("ideas/rsi.pine"), sorted.
     pub fn script_files(&self) -> Vec<String> {
@@ -429,7 +206,6 @@ impl App {
                 .contains(&lang)
                 .then(|| moved(file).map(|f| format!("{lang}:{f}")))?
         };
-        let (root, sdk) = (self.scripts_dir(), self.sdk_dir());
         self.each_chart(|a| {
             for i in 0..a.scripts.len() {
                 let Some(dest) = moved(&a.scripts[i].file) else {
@@ -440,20 +216,7 @@ impl App {
                 if let Some(r) = &mut run.restore {
                     r.id = format!("{}:{dest}", crate::pine_host::lang_key(run.lang));
                 }
-                if run.lang.in_process() {
-                    a.compile_pine(i);
-                } else if run.runner.is_some() {
-                    let ctx = a.egui_ctx.clone();
-                    run.runner = Some(python::Runner::start(
-                        root.join(&dest),
-                        sdk.clone(),
-                        std::sync::Arc::new(move || ctx.request_repaint()),
-                    ));
-                    // Its study takes the new name with its next output.
-                    run.signature.clear();
-                    run.sent_version = u64::MAX;
-                    run.in_flight = false;
-                }
+                a.compile_pine(i);
             }
             for s in &mut a.chart.pending_scripts {
                 if let Some(n) = id(&s.id) {
@@ -500,38 +263,6 @@ impl App {
         }
     }
 
-    /// Whether this is an imported Python script nobody has agreed to run.
-    pub(crate) fn python_held(&self, file: &str) -> bool {
-        file.ends_with(".py")
-            && std::fs::read(self.scripts_dir().join(file)).is_ok_and(|bytes| {
-                self.held_python()
-                    .contains(&opentern_core::transfer::script_hash(&bytes))
-            })
-    }
-
-    fn held_python(&self) -> Vec<String> {
-        self.store
-            .value(opentern_core::transfer::PYTHON_HELD_KEY)
-            .and_then(|v| serde_json::from_str(&v).ok())
-            .unwrap_or_default()
-    }
-
-    /// The person pressed Run, asked twice: this script may run from now on.
-    /// A script waiting on the chart's layout starts where it was saved.
-    pub(crate) fn trust_python(&mut self, file: &str) {
-        if let Ok(bytes) = std::fs::read(self.scripts_dir().join(file)) {
-            let hash = opentern_core::transfer::script_hash(&bytes);
-            let held: Vec<String> = self.held_python().into_iter().filter(|h| *h != hash).collect();
-            let json = serde_json::to_string(&held).unwrap_or_default();
-            let _ = self.store.set_value(opentern_core::transfer::PYTHON_HELD_KEY, &json);
-        }
-        let waiting = self.scripts.iter().position(|r| r.file == file && r.runner.is_none());
-        let restore = waiting.and_then(|i| self.scripts.remove(i).restore);
-        if waiting.is_some() || !self.scripts.iter().any(|r| r.file == file) {
-            self.start_script(file, restore);
-        }
-    }
-
     fn start_script(&mut self, file: &str, restore: Option<SavedStudy>) -> bool {
         let Some(lang) = Lang::of(file) else { return false };
         // Saved layouts name their scripts, and layouts can come from a file.
@@ -540,43 +271,13 @@ impl App {
             return false;
         }
         let confirm = lang == Lang::Pine && restore.is_none();
-        let held = self.python_held(file);
-        if held {
-            self.notify(
-                crate::icons::ph::WARNING,
-                nt!("Python script not started"),
-                &msg!("{file} was imported. To run it, open it in the Script Editor and press Run."),
-                None,
-            );
-        }
-        let path = self.scripts_dir().join(file);
-        let runner = match lang {
-            Lang::Python if !held => {
-                let ctx = self.egui_ctx.clone();
-                Some(python::Runner::start(
-                    path,
-                    self.sdk_dir(),
-                    std::sync::Arc::new(move || ctx.request_repaint()),
-                ))
-            }
-            _ => None,
-        };
         self.scripts.push(ScriptRun {
             lang,
             file: file.to_string(),
-            runner,
             uid: None,
             restore,
-            desc: None,
-            signature: String::new(),
-            error: held.then(|| nt!("Imported. Press Run in the Script Editor to start it.").to_string()),
+            error: None,
             log: String::new(),
-            sent_version: u64::MAX,
-            sent_inputs: None,
-            sent_links: 0,
-            last_run: None,
-            in_flight: false,
-            output: None,
             kind: String::new(),
             props: serde_json::Value::Null,
             pine: None,
@@ -584,13 +285,9 @@ impl App {
             mtime: None,
             env_key: String::new(),
             checked: None,
-            out_seq: 0,
         });
-        if lang.in_process() {
-            let i = self.scripts.len() - 1;
-            return self.compile_on_chart(i, confirm);
-        }
-        false
+        let i = self.scripts.len() - 1;
+        self.compile_on_chart(i, confirm)
     }
 
     /// Starts the scripts of a freshly loaded layout, and forgets scripts
@@ -605,151 +302,13 @@ impl App {
         self.scripts.retain(|r| r.uid.is_none_or(|u| uids.contains(&u)));
     }
 
-    /// Reads script results and starts new runs when the data or the
-    /// inputs changed. Called every frame.
+    /// Picks up script file changes. Called every frame.
     pub(crate) fn poll_scripts(&mut self) {
         self.sync_scripts();
         self.request_feeds();
         self.publish_script_errors();
-        let n = self.chart.bars.len();
         for i in 0..self.scripts.len() {
-            if self.scripts[i].lang.in_process() {
-                self.poll_pine(i);
-                continue;
-            }
-            let events = self.scripts[i].runner.as_ref().map(|r| r.poll()).unwrap_or_default();
-            for e in events {
-                let run = &mut self.scripts[i];
-                match e {
-                    python::Event::Described(d) => {
-                        run.error = None;
-                        run.kind = d.kind.clone();
-                        run.props = d.props.clone();
-                        run.desc = Some(d);
-                        // A reload: run again even if nothing else changed.
-                        run.sent_version = u64::MAX;
-                    }
-                    python::Event::Output { meta, out, .. } => {
-                        run.in_flight = false;
-                        run.error = None;
-                        run.kind = meta.kind.clone();
-                        run.props = meta.props.clone();
-                        let sig = signature(&meta, &out);
-                        let file = run.file.clone();
-                        let restore = run.restore.take();
-                        let rebuild = run.uid.is_none() || sig != run.signature;
-                        run.signature = sig;
-                        run.desc = Some(meta.clone());
-                        if rebuild {
-                            let m = python_meta(&file, &meta, &out);
-                            let inputs = match (&restore, run.uid) {
-                                (Some(r), _) => r.inputs.clone(),
-                                (None, Some(uid)) => self
-                                    .chart
-                                    .studies
-                                    .iter()
-                                    .find(|s| s.uid == uid)
-                                    .map(|s| s.inst.inputs.clone())
-                                    .unwrap_or_default(),
-                                (None, None) => m.default_inputs(),
-                            };
-                            let inst = Instance::external(m, &inputs);
-                            let run = &mut self.scripts[i];
-                            match run.uid {
-                                Some(uid) => {
-                                    // Overlay ↔ pane changes need a new place.
-                                    let placement = self
-                                        .chart
-                                        .studies
-                                        .iter()
-                                        .find(|s| s.uid == uid)
-                                        .map(|s| s.meta().placement);
-                                    if placement == Some(m.placement) {
-                                        self.chart.replace_instance(uid, inst);
-                                    } else {
-                                        self.chart.lift_study(uid);
-                                        let look = StudyLook::defaults(m);
-                                        self.scripts[i].uid =
-                                            Some(self.chart.add_instance_as(inst, look, None, true, uid));
-                                    }
-                                }
-                                None => {
-                                    let (look, pane, visible) = match &restore {
-                                        Some(r) => (r.look.clone(), Some(r.pane), r.visible),
-                                        None => (StudyLook::defaults(m), None, true),
-                                    };
-                                    let want = restore.as_ref().map_or(0, |r| r.uid);
-                                    let uid = self.chart.add_instance_as(inst, look, pane, visible, want);
-                                    if restore.as_ref().is_some_and(|r| r.main) {
-                                        self.chart.set_pane(uid, 0);
-                                    }
-                                    run.uid = Some(uid);
-                                }
-                            }
-                        }
-                        let run = &mut self.scripts[i];
-                        let output = Output {
-                            plots: out
-                                .plots
-                                .iter()
-                                .map(|p| p.values.iter().map(|v| v.unwrap_or(f64::NAN)).collect())
-                                .collect(),
-                            colors: out.plots.iter().map(|p| vec![0; p.values.len()]).collect(),
-                            ..Default::default()
-                        };
-                        run.output = Some(out);
-                        run.out_seq += 1;
-                        if let Some(uid) = run.uid
-                            && let Some(s) = self.chart.study_mut(uid)
-                        {
-                            s.inst.set_output(output, n);
-                            // Studies linked to its plots read the new values.
-                            self.chart.refresh_readers(uid);
-                        }
-                    }
-                    python::Event::Error(m) => {
-                        run.in_flight = false;
-                        run.error = Some(m);
-                    }
-                    python::Event::Log(l) => {
-                        run.log.push_str(&l);
-                        if run.log.len() > 8000 {
-                            run.log.drain(..run.log.len() - 8000);
-                        }
-                    }
-                }
-            }
-            // A new run when the data or the inputs changed: right away for
-            // new history or settings, at most twice a second for ticks.
-            let inputs = self.scripts[i]
-                .uid
-                .and_then(|u| self.chart.studies.iter().find(|s| s.uid == u))
-                .map(|s| s.inst.inputs.clone())
-                .or_else(|| self.scripts[i].restore.as_ref().map(|r| r.inputs.clone()))
-                .unwrap_or_default();
-            // Lines it reads from other indicators: a change there (their
-            // settings, their own new results) is a new run too.
-            let lines = self.scripts[i]
-                .uid
-                .map(|u| self.chart.linked_lines(u))
-                .unwrap_or_default();
-            let print = fingerprint(&lines);
-            let run = &mut self.scripts[i];
-            let data_changed = run.sent_version != self.chart.data_version;
-            let inputs_changed = run.sent_inputs.as_ref() != Some(&inputs) || run.sent_links != print;
-            let soon = run.last_run.is_none_or(|t| t.elapsed() > Duration::from_millis(500));
-            if n > 0 && run.desc.is_some() && (inputs_changed || (data_changed && soon && !run.in_flight)) {
-                if let Some(r) = run.runner.as_mut() {
-                    r.run(script_bars(&self.chart), inputs_json(&inputs), lines);
-                }
-                run.sent_links = print;
-                run.sent_version = self.chart.data_version;
-                run.sent_inputs = Some(inputs);
-                run.last_run = Some(Instant::now());
-                run.in_flight = true;
-            } else if data_changed && !soon {
-                self.egui_ctx.request_repaint_after(Duration::from_millis(500));
-            }
+            self.poll_pine(i);
         }
     }
 
@@ -763,8 +322,7 @@ impl App {
     }
 }
 
-/// Builds a non-Pine in-process strategy for another symbol (portfolio
-/// runs). Python runs out of process, so it has none.
+/// Builds a non-Pine strategy for another symbol (portfolio runs).
 pub(crate) fn other_builder(
     lang: Lang,
     src: String,
@@ -772,7 +330,7 @@ pub(crate) fn other_builder(
     over: serde_json::Value,
 ) -> Option<crate::lab::Build> {
     match lang {
-        Lang::Python | Lang::Pine => None,
+        Lang::Pine => None,
         _ => {
             let host = crate::pine_host::inproc_lang(lang);
             Some(std::sync::Arc::new(
@@ -793,112 +351,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn colours_and_styles() {
+    fn colours() {
         assert_eq!(parse_color("#2962FF"), Rgba::hex(0x2962FF));
         assert_eq!(parse_color("#11223344"), Rgba(0x11223344));
         assert_eq!(parse_color("red"), Rgba::hex(0xF23645));
-        assert_eq!(plot_style("histogram"), PlotStyle::Histogram);
-        assert_eq!(line_style("solid"), LineStyle::Solid);
-    }
-}
-
-#[cfg(test)]
-mod held_python_tests {
-    use crate::drive::Driver;
-    use opentern_core::transfer::{PYTHON_HELD_KEY, script_hash};
-
-    fn running(d: &Driver, file: &str) -> bool {
-        d.app.scripts.iter().any(|r| r.file == file && r.runner.is_some())
     }
 
     #[test]
-    fn imported_python_waits_for_a_yes_and_no_path_gets_around_it() {
-        let mut d = Driver::new("held-python");
-        let dir = d.app.scripts_dir();
-        std::fs::create_dir_all(dir.join("sub")).unwrap();
-        let source = b"# from a file\n";
-        std::fs::write(dir.join("evil.py"), source).unwrap();
-        std::fs::write(dir.join("sub/copy.py"), source).unwrap();
-        std::fs::write(dir.join("mine.py"), b"# my own\n").unwrap();
-        d.app
-            .store
-            .set_value(PYTHON_HELD_KEY, &format!("[\"{}\"]", script_hash(source)))
-            .unwrap();
-
-        // Any way of reaching it, under any name: nothing starts.
-        for file in ["evil.py", "sub/./copy.py", "sub/copy.py"] {
-            d.app.add_script(file);
-            assert!(!running(&d, file), "{file}");
-        }
-        assert!(d.app.scripts.iter().all(|r| r.error.is_some()));
-
-        // A script the person wrote is untouched.
-        d.app.add_script("mine.py");
-        assert!(running(&d, "mine.py"));
-
-        // Outside the folder is never started at all, even if not held.
-        let outside = dir.parent().unwrap().join("outside.py");
-        std::fs::write(&outside, b"# elsewhere\n").unwrap();
-        for file in ["../outside.py".to_string(), outside.display().to_string()] {
-            let before = d.app.scripts.len();
-            d.app.add_script(&file);
-            assert_eq!(d.app.scripts.len(), before, "{file}");
-        }
-
-        // Yes, once: it runs from here on.
-        d.app.trust_python("evil.py");
-        assert!(running(&d, "evil.py"));
-        assert!(!d.app.python_held("evil.py"));
-    }
-
-    #[test]
-    fn run_asks_before_trusting_an_imported_script() {
-        let mut d = Driver::new("held-python-run");
-        let dir = d.app.scripts_dir();
-        std::fs::create_dir_all(&dir).unwrap();
-        let source = b"# from a file\n";
-        std::fs::write(dir.join("evil.py"), source).unwrap();
-        d.app
-            .store
-            .set_value(PYTHON_HELD_KEY, &format!("[\"{}\"]", script_hash(source)))
-            .unwrap();
-        d.app.open_in_editor("evil.py");
-        d.app.run_script();
-        assert!(!running(&d, "evil.py"), "the first press only asks");
-        assert!(d.app.editor.status.contains("full access"), "{}", d.app.editor.status);
-        d.app.run_script();
-        assert!(running(&d, "evil.py"));
-    }
-}
-
-#[cfg(test)]
-mod bar_time_tests {
-    use super::*;
-    use opentern_core::{Bar, Timeframe};
-
-    #[test]
-    fn python_sees_when_daily_bars_open() {
-        let mut d = crate::drive::Driver::new("python-bar-times");
-        let c = &mut d.app.chart;
-        c.symbol = opentern_core::starter_watchlist()
-            .into_iter()
-            .find(|s| s.id == "NASDAQ:AAPL")
-            .unwrap();
-        c.symbol.timezone = "America/New_York".into();
-        let at = |s: &str| s.parse::<jiff::Timestamp>().unwrap().as_millisecond();
-        let stamp = at("2024-01-02T00:00:00Z");
-        c.bars = vec![Bar {
-            time: stamp,
-            open: 1.0,
-            high: 1.0,
-            low: 1.0,
-            close: 1.0,
-            quote_volume: None,
-            volume: 1.0,
-        }];
-        c.tf = Timeframe::parse("1D").unwrap();
-        assert_eq!(script_bars(c)[0].time, at("2024-01-02T14:30:00Z"));
-        c.tf = Timeframe::parse("1h").unwrap();
-        assert_eq!(script_bars(c)[0].time, stamp);
+    fn a_python_file_is_not_a_script() {
+        assert_eq!(Lang::of("ideas/evil.py"), None);
+        assert_eq!(Lang::of("ideas/rsi.pine"), Some(Lang::Pine));
     }
 }

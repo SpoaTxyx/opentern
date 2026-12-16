@@ -1,6 +1,5 @@
 //! Scripts can arrive in a file from someone else, so these try to break out
-//! of Luau and JavaScript the way a hostile script would. (Python isn't
-//! sandboxed: it never starts without being agreed to. See `transfer.rs`.)
+//! of Luau and JavaScript the way a hostile script would.
 
 use opentern_script::SymInfo;
 use opentern_script::inproc::{Lang, compile};

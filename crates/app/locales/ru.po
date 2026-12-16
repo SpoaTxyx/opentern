@@ -149,9 +149,6 @@ msgstr "Доходность 6М"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "Длинная или короткая позиция показывает блок размера, когда она выбрана или под указателем, или всегда с «Всегда показывать статистику»."
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Скрипт Python запускается в Python вашей системы. В зависимости от кода он может читать и менять ваши файлы и выходить в интернет, в том числе код, который пишет для вас агент. Запускайте только те, которым доверяете."
-
 msgid "A cross on any of the last this many bars"
 msgstr "Пересечение на любом из последних указанных баров"
 
@@ -2802,9 +2799,6 @@ msgstr "Импорт завершён"
 msgid "Import from {0}"
 msgstr "Импорт из {0}"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "Импортировано. Нажмите «Запустить» в редакторе скриптов."
-
 msgid "Importing"
 msgstr "Импорт"
 
@@ -4523,9 +4517,6 @@ msgstr "Пауза"
 msgid "Pause alerts"
 msgstr "Приостановить оповещения"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "На паузе, пока на графике снова не будет {0}"
-
 msgid "Peace Memorial Day"
 msgstr "День мира"
 
@@ -4613,9 +4604,6 @@ msgstr "Входные параметры Pine как в TradingView"
 
 msgid "Pine plots as on TradingView"
 msgstr "Графики Pine как в TradingView"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Скрипты Pine, Luau и JavaScript изолированы внутри Opentern. Это более безопасный вариант."
 
 msgid "Ping"
 msgstr "Пинг"
@@ -4822,18 +4810,6 @@ msgstr "Применить лучшие параметры к стратегии
 
 msgid "Pyramiding"
 msgstr "Пирамидинг"
-
-msgid "Python script not started"
-msgstr "Скрипт Python не запущен"
-
-msgid "Python scripts run on your computer"
-msgstr "Скрипты Python выполняются на вашем компьютере"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Оповещениям скриптов Python нужен открытый Opentern."
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Стратегии Python выполняются в отдельном процессе, поэтому лаборатория пока не может их перезапускать. Pine, Luau и JavaScript работают."
 
 msgid "Qatar"
 msgstr "Катар"
@@ -6331,14 +6307,8 @@ msgstr "Этот сервис данных не работает в вашем �
 msgid "This drawing and new ones go back to the standard style"
 msgstr "Этот и новые рисунки вернутся к стандартному стилю"
 
-msgid "This file has a Python script"
-msgstr "В этом файле есть скрипт Python"
-
 msgid "This file has nothing in it to import."
 msgstr "В этом файле нечего импортировать."
-
-msgid "This file has {0} Python scripts"
-msgstr "Скриптов Python в этом файле: {0}"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "Это библиотека: импортируйте её из друг
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Эту стратегию нельзя скомпилировать для других символов."
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "У этой стратегии нет параметров для перебора."
@@ -7491,14 +7464,6 @@ msgstr "{file} — не скрипт"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} не в папке скриптов"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file} импортирован, а у Python полный доступ к этому компьютеру. Нажмите «Запустить» ещё раз, если доверяете ему."
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file} импортирован. Чтобы запустить, откройте его в редакторе скриптов и нажмите «Запустить»."
-
 msgid "{here} and above"
 msgstr "{here} и выше"
 
@@ -7528,7 +7493,6 @@ msgstr "Графиков: {n}"
 msgid "{n} days"
 msgstr "{n} дн."
 
-#, message
 msgid "{n} drawings"
 msgstr "Рисунков: {n}"
 
@@ -7609,9 +7573,6 @@ msgstr "Скриптов с несохранёнными изменениями:
 #, message
 msgid "{what} placed."
 msgstr "{what}: выставлено."
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}, а у Python полный доступ к этому компьютеру. Ничего не запустится, пока вы не нажмёте «Запустить» в редакторе скриптов."
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · выдуманный стакан (демо)"

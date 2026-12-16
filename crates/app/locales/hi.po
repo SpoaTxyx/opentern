@@ -149,9 +149,6 @@ msgstr "6 माह रिटर्न"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "लॉन्ग या शॉर्ट पोज़िशन अपना साइज़ बॉक्स तब दिखाती है जब वह चुनी हो या पॉइंटर उस पर हो, या हमेशा, आँकड़े हमेशा दिखाएँ के साथ।"
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Python स्क्रिप्ट आपके सिस्टम के Python में चलती है। कोड के अनुसार यह आपकी फ़ाइलें पढ़ और बदल सकती है और इंटरनेट पर जा सकती है; एजेंट का लिखा कोड भी। केवल भरोसेमंद स्क्रिप्ट चलाएँ।"
-
 msgid "A cross on any of the last this many bars"
 msgstr "पिछले इतने बार में से किसी पर भी पार करना"
 
@@ -2802,9 +2799,6 @@ msgstr "आयात पूरा"
 msgid "Import from {0}"
 msgstr "{0} से आयात"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "आयात हुआ। शुरू करने के लिए स्क्रिप्ट एडिटर में चलाएँ दबाएँ।"
-
 msgid "Importing"
 msgstr "आयात हो रहा है"
 
@@ -4523,9 +4517,6 @@ msgstr "रोकें"
 msgid "Pause alerts"
 msgstr "अलर्ट रोकें"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "चार्ट के फिर से {0} पर आने तक रुका है"
-
 msgid "Peace Memorial Day"
 msgstr "शांति स्मृति दिवस"
 
@@ -4613,9 +4604,6 @@ msgstr "TradingView जैसे Pine इनपुट"
 
 msgid "Pine plots as on TradingView"
 msgstr "TradingView जैसे Pine प्लॉट"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Pine, Luau और JavaScript स्क्रिप्ट Opentern के भीतर सीमित रहती हैं। ये ज़्यादा सुरक्षित विकल्प हैं।"
 
 msgid "Ping"
 msgstr "पिंग"
@@ -4822,18 +4810,6 @@ msgstr "सर्वोत्तम इनपुट चार्ट की स�
 
 msgid "Pyramiding"
 msgstr "पिरामिडिंग"
-
-msgid "Python script not started"
-msgstr "Python स्क्रिप्ट शुरू नहीं हुई"
-
-msgid "Python scripts run on your computer"
-msgstr "Python स्क्रिप्ट आपके कंप्यूटर पर चलती हैं"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Python स्क्रिप्ट के अलर्ट के लिए Opentern खुला होना चाहिए।"
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Python स्ट्रैटेजी अलग प्रोसेस में चलती हैं, इसलिए लैब उन्हें अभी दोबारा नहीं चला सकती। Pine, Luau और JavaScript चलती हैं।"
 
 msgid "Qatar"
 msgstr "क़तर"
@@ -6331,14 +6307,8 @@ msgstr "यह डेटा सेवा आपके क्षेत्र म�
 msgid "This drawing and new ones go back to the standard style"
 msgstr "यह और नई ड्रॉइंग मानक शैली पर लौट आएँगी"
 
-msgid "This file has a Python script"
-msgstr "इस फ़ाइल में एक Python स्क्रिप्ट है"
-
 msgid "This file has nothing in it to import."
 msgstr "इस फ़ाइल में आयात के लिए कुछ नहीं है।"
-
-msgid "This file has {0} Python scripts"
-msgstr "इस फ़ाइल में {0} Python स्क्रिप्ट हैं"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "यह लाइब्रेरी है: दूसरी स्क्�
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "यह स्ट्रैटेजी दूसरे सिंबल के लिए कंपाइल नहीं हो सकती।"
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "इस स्ट्रैटेजी में बदलने योग्य इनपुट नहीं हैं।"
@@ -7491,14 +7464,6 @@ msgstr "{file} स्क्रिप्ट नहीं है"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} स्क्रिप्ट फ़ोल्डर में नहीं है"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file} आयात की गई थी, और Python की इस कंप्यूटर पर पूरी पहुँच है। भरोसा हो तो फिर चलाएँ दबाएँ।"
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file} आयात की गई। चलाने के लिए स्क्रिप्ट एडिटर में खोलकर चलाएँ दबाएँ।"
-
 msgid "{here} and above"
 msgstr "{here} और ऊपर"
 
@@ -7528,7 +7493,6 @@ msgstr "{n} चार्ट"
 msgid "{n} days"
 msgstr "{n} दिन"
 
-#, message
 msgid "{n} drawings"
 msgstr "{n} ड्रॉइंग"
 
@@ -7609,9 +7573,6 @@ msgstr "{unsaved} स्क्रिप्ट में बिना सहे�
 #, message
 msgid "{what} placed."
 msgstr "{what} लगाया गया।"
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}, और Python की इस कंप्यूटर पर पूरी पहुँच है। स्क्रिप्ट एडिटर में चलाएँ दबाने तक कुछ नहीं चलेगा।"
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · काल्पनिक बुक (डेमो)"

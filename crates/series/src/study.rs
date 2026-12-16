@@ -1029,7 +1029,7 @@ impl Output {
 pub type Factory = std::sync::Arc<dyn Fn(&Inputs) -> Box<dyn Study> + Send + Sync>;
 
 /// A study that computes nothing itself (its outputs are filled from
-/// outside, e.g. by a Python process).
+/// outside the study).
 #[derive(Clone)]
 pub struct NullStudy;
 

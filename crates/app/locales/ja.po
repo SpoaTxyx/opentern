@@ -149,9 +149,6 @@ msgstr "6か月リターン"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "買いポジションと売りポジションは、選択中かポインターが上にあるときにサイズの枠を表示します。統計を常に表示をオンにすると常に表示します。"
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Pythonスクリプトはお使いのシステムのPythonで動きます。コードによってはファイルの読み書きやインターネット接続ができ、エージェントが書いたコードも同様です。信頼できるものだけを実行してください。"
-
 msgid "A cross on any of the last this many bars"
 msgstr "直近この本数のどこかで抜けたもの"
 
@@ -2802,9 +2799,6 @@ msgstr "インポート完了"
 msgid "Import from {0}"
 msgstr "{0}からインポート"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "インポートしました。スクリプトエディターで「実行」を押すと開始します。"
-
 msgid "Importing"
 msgstr "インポート中"
 
@@ -4523,9 +4517,6 @@ msgstr "一時停止"
 msgid "Pause alerts"
 msgstr "アラートを停止"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "チャートが {0} に戻るまで一時停止"
-
 msgid "Peace Memorial Day"
 msgstr "平和記念日"
 
@@ -4613,9 +4604,6 @@ msgstr "TradingView と同じ Pine の入力"
 
 msgid "Pine plots as on TradingView"
 msgstr "TradingView と同じ Pine のプロット"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Pine、Luau、JavaScriptのスクリプトはOpentern内に隔離されます。より安全な選択肢です。"
 
 msgid "Ping"
 msgstr "ピン"
@@ -4822,18 +4810,6 @@ msgstr "最良の入力をチャートのストラテジーに適用"
 
 msgid "Pyramiding"
 msgstr "ピラミッディング"
-
-msgid "Python script not started"
-msgstr "Pythonスクリプトは開始されていません"
-
-msgid "Python scripts run on your computer"
-msgstr "Pythonスクリプトはこのコンピューターで動きます"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Pythonスクリプトのアラートには、Openternを開いておく必要があります。"
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Pythonのストラテジーは別プロセスで動くため、ラボではまだ再実行できません。Pine、Luau、JavaScriptは使えます。"
 
 msgid "Qatar"
 msgstr "カタール"
@@ -6331,14 +6307,8 @@ msgstr "このデータサービスはお使いの地域では提供されてい
 msgid "This drawing and new ones go back to the standard style"
 msgstr "この描画と新しい描画が標準のスタイルに戻ります"
 
-msgid "This file has a Python script"
-msgstr "このファイルにはPythonスクリプトが1個あります"
-
 msgid "This file has nothing in it to import."
 msgstr "このファイルにはインポートするものがありません。"
-
-msgid "This file has {0} Python scripts"
-msgstr "このファイルにはPythonスクリプトが{0}個あります"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "これはライブラリです。別のスクリプトからインポー
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "このストラテジーは他の銘柄向けにコンパイルできません。"
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "このストラテジーには変化させる入力がありません。"
@@ -7491,14 +7464,6 @@ msgstr "{file}はスクリプトではありません"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file}はスクリプトフォルダーにありません"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file}はインポートされたもので、Pythonはこのコンピューターに完全にアクセスできます。信頼できる場合はもう一度「実行」を押してください。"
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file}をインポートしました。実行するにはスクリプトエディターで開いて「実行」を押してください。"
-
 msgid "{here} and above"
 msgstr "{here} 以上"
 
@@ -7528,7 +7493,6 @@ msgstr "{n}チャート"
 msgid "{n} days"
 msgstr "{n}日"
 
-#, message
 msgid "{n} drawings"
 msgstr "描画{n}件"
 
@@ -7609,9 +7573,6 @@ msgstr "{unsaved}個のスクリプトに未保存の変更があります。含
 #, message
 msgid "{what} placed."
 msgstr "{what}を発注しました。"
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}。Pythonはこのコンピューターに完全にアクセスできます。スクリプトエディターで「実行」を押すまで何も実行されません。"
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · 架空の板 (デモ)"

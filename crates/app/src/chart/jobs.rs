@@ -61,8 +61,7 @@ pub fn available() -> bool {
 pub const BUILTIN_BARS: usize = 5_000;
 
 /// Whether `inst`'s whole-history runs go off the UI thread on a chart of
-/// `bars` bars: scripts always, built-ins on long histories. Python
-/// scripts run in their own process anyway.
+/// `bars` bars: scripts always, built-ins on long histories.
 pub fn goes_elsewhere(inst: &Instance, bars: usize) -> bool {
     inst.runs_elsewhere() || (!inst.is_external() && inst.factory().is_none() && bars >= BUILTIN_BARS)
 }
