@@ -1375,7 +1375,16 @@ mod tests {
         use opentern_data::feeds::HotRow;
         use opentern_data::overview::{Market, Period};
         let mut d = Driver::new("map-hotlist-price");
-        let button = d.app.overview.drawn.borrow().button.expect("the top-bar button");
+        let button = d
+            .app
+            .overview
+            .drawn
+            .borrow()
+            .mode
+            .iter()
+            .find(|(m, _)| *m == crate::shell::Mode::Research)
+            .map(|(_, r)| *r)
+            .expect("the Research selector");
         d.click(button.center());
         d.wait(|a| a.overview.boards.contains_key(&Market::Us));
         // Demo boards aren't refreshed between rebuilds, so they have no keys.
@@ -1532,9 +1541,19 @@ mod tests {
     fn market_overview_opens_zooms_and_opens_a_chart() {
         use opentern_data::overview::{Market, Period};
         let mut d = Driver::new("overview");
-        let button = d.app.overview.drawn.borrow().button.expect("the top-bar button");
+        let button = d
+            .app
+            .overview
+            .drawn
+            .borrow()
+            .mode
+            .iter()
+            .find(|(m, _)| *m == crate::shell::Mode::Research)
+            .map(|(_, r)| *r)
+            .expect("the Research selector");
         d.click(button.center());
         assert!(d.app.layout.overview);
+        assert_eq!(d.app.mode(), crate::shell::Mode::Research);
         d.wait(|a| a.overview.boards.contains_key(&Market::Us));
         d.frame(vec![]);
         let tiles = d.app.overview.drawn.borrow().tiles.clone();
@@ -1583,11 +1602,12 @@ mod tests {
         d.app.save_overview();
         let again = crate::overview::Overview::load(&d.app.store);
         assert_eq!((again.market, again.period), (Market::Us, Period::Month));
-        // A click on a tile opens its chart and leaves the overview.
+        // A click on a tile opens its chart and leaves Research.
         d.frame(vec![]);
         let (id, r) = d.app.overview.drawn.borrow().tiles[0].clone();
         d.click(r.center());
         assert!(!d.app.layout.overview);
+        assert_eq!(d.app.mode(), crate::shell::Mode::Charts);
         assert_eq!(d.app.chart.symbol.id, id);
         d.wait(|a| !a.chart.bars.is_empty());
         // Esc closes it too; the other markets load.
@@ -1622,6 +1642,40 @@ mod tests {
         d.frame(vec![]);
         d.key(Key::Escape, Modifiers::NONE);
         assert!(!d.app.layout.overview);
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn switching_modes_keeps_the_symbol_and_layout() {
+        let mut d = Driver::new("modes");
+        let symbol = d.app.chart.symbol.id.clone();
+        let widget = d.app.layout.widget;
+        let pick = |d: &Driver, want: crate::shell::Mode| {
+            d.app
+                .overview
+                .drawn
+                .borrow()
+                .mode
+                .iter()
+                .find(|(m, _)| *m == want)
+                .map(|(_, r)| *r)
+                .expect("the mode selector")
+        };
+        // Into Research and back: nothing underneath moves.
+        let r = pick(&d, crate::shell::Mode::Research);
+        d.click(r.center());
+        assert_eq!(d.app.mode(), crate::shell::Mode::Research);
+        assert_eq!(d.app.chart.symbol.id, symbol);
+        let r = pick(&d, crate::shell::Mode::Charts);
+        d.click(r.center());
+        assert_eq!(d.app.mode(), crate::shell::Mode::Charts);
+        assert_eq!(d.app.chart.symbol.id, symbol);
+        assert_eq!(d.app.layout.widget, widget);
+        // The mode is remembered in the arrangement (what eframe saves).
+        d.app.set_mode(crate::shell::Mode::Research);
+        let saved = serde_json::to_string(&d.app.layout).unwrap();
+        let again: crate::shell::Arrangement = serde_json::from_str(&saved).unwrap();
+        assert_eq!(again.effective_mode(), crate::shell::Mode::Research);
         assert_eq!(d.app.panics, 0);
     }
 

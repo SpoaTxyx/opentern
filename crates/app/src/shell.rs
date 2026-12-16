@@ -126,6 +126,40 @@ impl Tab {
     }
 }
 
+/// The app's two modes, sharing symbols, watchlists and layouts:
+/// Research (markets, search, lists) and Charts (the chart workspace).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Mode {
+    Research,
+    #[default]
+    Charts,
+}
+
+impl Mode {
+    pub const ALL: [Mode; 2] = [Mode::Research, Mode::Charts];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Mode::Research => nt!("Research"),
+            Mode::Charts => nt!("Charts"),
+        }
+    }
+
+    fn icon(self) -> &'static str {
+        match self {
+            Mode::Research => ph::GLOBE,
+            Mode::Charts => ph::CHART_LINE_UP,
+        }
+    }
+
+    fn tip(self) -> &'static str {
+        match self {
+            Mode::Research => tr("Markets, search and watchlists"),
+            Mode::Charts => tr("Layouts, drawings and indicators"),
+        }
+    }
+}
+
 /// Everything about the arrangement that's remembered between launches.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
@@ -147,7 +181,13 @@ pub struct Arrangement {
     /// The drawing toolbar on the left is showing.
     pub toolbar: bool,
     /// The market overview has the chart area (and the bottom panel's).
+    /// Legacy mirror of `mode == Mode::Research`, kept so arrangements
+    /// saved before modes existed still open where they left off.
     pub overview: bool,
+    /// Research or Charts, remembered between launches. Arrangements
+    /// saved before modes existed read as Charts (or Research, when
+    /// their legacy `overview` was on: see `effective_mode`).
+    pub mode: Mode,
     /// The favourite drawings toolbar floats over the charts (off until
     /// turned on in the drawing toolbar).
     pub fav_toolbar: bool,
@@ -209,12 +249,21 @@ impl Default for Arrangement {
             panel_max: false,
             toolbar: true,
             overview: false,
+            mode: Mode::Charts,
             fav_toolbar: false,
             fav_toolbar_vertical: false,
             fav_toolbar_at: None,
             fav_toolbar_collapsed: false,
             new_chart: crate::multi::NewChart::default(),
         }
+    }
+}
+
+impl Arrangement {
+    /// The mode in force, honouring the legacy `overview` flag of
+    /// arrangements saved before modes existed.
+    pub fn effective_mode(&self) -> Mode {
+        if self.overview { Mode::Research } else { self.mode }
     }
 }
 
@@ -262,8 +311,8 @@ impl App {
         // on the darker frame, with a small gap between them: the regions
         // read apart at a glance (docs/design.md §4a).
         let mut cards: Vec<Rect> = Vec::new();
-        // The market overview takes the charts' place and the bottom
-        // panel's; the side panel stays.
+        // Research takes the charts' place and the bottom panel's;
+        // the side panel (watchlists and friends) stays, shared.
         let ov = self.overview_open();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
@@ -374,7 +423,7 @@ impl App {
                 if self.settings.is_some() {
                     self.settings_page(ui, &t);
                 } else if ov {
-                    self.overview_page(ui, &t);
+                    self.research_page(ui, &t);
                 } else {
                     self.chart_grid(ui, &t)
                 }
@@ -470,12 +519,6 @@ impl App {
         egui::Popup::menu(&resp)
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
             .show(|ui| self.grid_menu(ui, t));
-        let ov = self.overview_open();
-        let resp = crate::overview::button(ui, t, ov, &self.keys);
-        self.overview.drawn.borrow_mut().button = Some(resp.rect);
-        if resp.clicked() {
-            self.set_overview(!ov);
-        }
     }
 
     fn top_bar(&mut self, ui: &mut Ui, t: &Theme) {
@@ -600,6 +643,27 @@ impl App {
                     }};
                 }
 
+                // The mode selector: Research / Charts, sharing the
+                // symbol, watchlists and layout underneath.
+                let mode = self.mode();
+                let mut drawn_modes = Vec::new();
+                for m in Mode::ALL {
+                    let resp = w::bar_toggle(
+                        ui,
+                        t,
+                        Some(m.icon()),
+                        if compact { "" } else { tr(m.title()) },
+                        m.tip(),
+                        mode == m,
+                    );
+                    drawn_modes.push((m, resp.rect));
+                    if resp.clicked() {
+                        self.set_mode(m);
+                    }
+                }
+                self.overview.drawn.borrow_mut().mode = drawn_modes;
+                w::vdivider(ui, t);
+
                 // Symbol search: TradingView opens it when you start typing.
                 let ticker = self.chart.symbol.ticker().to_string();
                 measured!("ticker", {
@@ -616,8 +680,8 @@ impl App {
                         self.modal = Some(Modal::Symbol(crate::dialogs::SymbolSearch::new("")));
                     }
                 });
-                // The chart's own controls stand down while the overview
-                // shows (search stays: picking a symbol opens its chart).
+                // The chart's own controls stand down in Research
+                // (search stays: picking a symbol opens its chart).
                 if self.overview_open() {
                     ui.disable();
                 }
@@ -1968,4 +2032,42 @@ fn tool_menu_row(
     };
     let star = star.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(tip);
     (resp, star)
+}
+
+#[cfg(test)]
+mod mode_tests {
+    use super::{Arrangement, Mode};
+
+    #[test]
+    fn an_arrangement_saved_before_modes_opens_in_charts() {
+        let old: Arrangement = serde_json::from_str("{}").unwrap();
+        assert_eq!(old.effective_mode(), Mode::Charts);
+        // As eframe stores it (RON), without the new field.
+        let ron_saved = "(widget_w:300.0,panel_h:333.0,toolbar:true)";
+        let a: Arrangement = ron::from_str(ron_saved).unwrap();
+        assert_eq!(a.effective_mode(), Mode::Charts);
+        assert_eq!((a.widget_w, a.panel_h, a.toolbar), (300.0, 333.0, true));
+    }
+
+    #[test]
+    fn a_legacy_overview_arrangement_opens_in_research() {
+        let old: Arrangement = serde_json::from_str(r#"{"overview":true}"#).unwrap();
+        assert_eq!(old.effective_mode(), Mode::Research);
+        let ron_saved = "(overview:true,toolbar:true)";
+        let a: Arrangement = ron::from_str(ron_saved).unwrap();
+        assert_eq!(a.effective_mode(), Mode::Research);
+    }
+
+    #[test]
+    fn the_mode_round_trips() {
+        for mode in Mode::ALL {
+            let a = Arrangement {
+                mode,
+                overview: mode == Mode::Research,
+                ..Default::default()
+            };
+            let b: Arrangement = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+            assert_eq!(b.effective_mode(), mode);
+        }
+    }
 }

@@ -1,9 +1,10 @@
-//! The market overview: a heatmap of a whole market (the S&P 500, the
-//! NIFTY 500 or the largest coins) that takes the place of the charts and
-//! the bottom panel. Tiles are sized by market cap, grouped by sector and
-//! coloured by the change over the picked period; a click opens the chart,
-//! a sector's name zooms into it, Esc goes back. Data from
-//! `opentern_data::overview` (`Request::Overview`).
+//! Research mode's market page: a heatmap of a whole market (the S&P 500,
+//! the NIFTY 500 or the largest coins) that takes the place of the charts
+//! and the bottom panel, with the watchlist panel and symbol search shared
+//! with Charts. Tiles are sized by market cap, grouped by sector and
+//! coloured by the change over the picked period; a click opens the chart
+//! (and switches to Charts), a sector's name zooms into it, Esc goes back.
+//! Data from `opentern_data::overview` (`Request::Overview`).
 
 use crate::analysis::{self, Chart, ChartState, Item, Set};
 use crate::app::App;
@@ -58,7 +59,7 @@ pub struct Overview {
     /// Screenshots: the tile to show as hovered (`overview-hover:<ticker>`).
     pub still_hover: Option<String>,
     /// Where last frame drew each tile (symbol id) and sector title, and
-    /// the top-bar button (tests click them).
+    /// the top bar's mode selector (tests click them).
     pub(crate) drawn: std::cell::RefCell<Drawn>,
 }
 
@@ -66,7 +67,7 @@ pub struct Overview {
 pub(crate) struct Drawn {
     pub tiles: Vec<(String, Rect)>,
     pub sectors: Vec<(String, Rect)>,
-    pub button: Option<Rect>,
+    pub mode: Vec<(crate::shell::Mode, Rect)>,
 }
 
 impl Overview {
@@ -279,18 +280,6 @@ pub fn weighted(members: &[(&Member, f64)], p: Period, sizing: Sizing) -> f64 {
     if w > 0.0 { s / w } else { f64::NAN }
 }
 
-/// The overview's top-bar button.
-pub fn button(ui: &mut Ui, t: &Theme, active: bool, keys: &crate::keys::Keymap) -> egui::Response {
-    w::bar_toggle(
-        ui,
-        t,
-        Some(ph::PRESENTATION_CHART),
-        "",
-        &keys.tip(tr("Market overview"), crate::keys::Action::Overview),
-        active,
-    )
-}
-
 /// A button with the overview's little treemap. While `active` (the
 /// heatmap is showing) it keeps its hover wash, like `w::bar_toggle`.
 pub fn map_button(ui: &mut Ui, t: &Theme, active: bool, size: f32, tip: &str) -> egui::Response {
@@ -320,16 +309,34 @@ pub fn map_button(ui: &mut Ui, t: &Theme, active: bool, size: f32, tip: &str) ->
 }
 
 impl App {
-    pub(crate) fn overview_open(&self) -> bool {
-        self.layout.overview && self.settings.is_none()
+    /// The mode in force (Research or Charts).
+    pub(crate) fn mode(&self) -> crate::shell::Mode {
+        self.layout.effective_mode()
     }
 
-    pub(crate) fn set_overview(&mut self, open: bool) {
-        self.layout.overview = open;
-        if open {
+    /// Switches mode without touching the chart, layout, watchlists or
+    /// active symbol underneath: both modes share that state.
+    pub(crate) fn set_mode(&mut self, mode: crate::shell::Mode) {
+        self.layout.mode = mode;
+        // Keep the legacy mirror in step, so older builds reading this
+        // arrangement still open where the user left off.
+        self.layout.overview = mode == crate::shell::Mode::Research;
+        if mode == crate::shell::Mode::Research {
             self.settings = None;
             self.overview_fetch(self.overview.market);
         }
+    }
+
+    pub(crate) fn overview_open(&self) -> bool {
+        self.mode() == crate::shell::Mode::Research && self.settings.is_none()
+    }
+
+    pub(crate) fn set_overview(&mut self, open: bool) {
+        self.set_mode(if open {
+            crate::shell::Mode::Research
+        } else {
+            crate::shell::Mode::Charts
+        });
     }
 
     pub(crate) fn save_overview(&mut self) {
@@ -555,8 +562,8 @@ impl App {
         ctx.request_repaint_after(next.max(Duration::from_secs(1)));
     }
 
-    /// The page, in the chart area.
-    pub(crate) fn overview_page(&mut self, ui: &mut Ui, t: &Theme) {
+    /// Research mode's page, in the chart area.
+    pub(crate) fn research_page(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
         let head = Rect::from_min_size(area.min, vec2(area.width(), HEADER_H));
