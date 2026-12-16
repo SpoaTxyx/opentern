@@ -878,7 +878,7 @@ impl App {
     /// symbol is synced.
     pub fn open_symbol_synced(&mut self, symbol: opentern_core::Symbol) {
         // Picking a symbol anywhere shows its chart.
-        self.layout.overview = false;
+        self.set_mode(crate::shell::Mode::Charts);
         if self.multi.sync.symbol {
             let s = symbol.clone();
             self.each_chart(move |a| a.open_symbol(s.clone()));

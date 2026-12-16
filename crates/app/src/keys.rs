@@ -193,7 +193,7 @@ impl Action {
             Action::ResetView => nt!("Reset the chart view"),
             Action::Snapshot => nt!("Save a snapshot"),
             Action::Watch => nt!("Add to watchlist"),
-            Action::Overview => nt!("Market overview"),
+            Action::Overview => nt!("Research"),
             Action::FullScreen => nt!("Full screen"),
             Action::Undo => nt!("Undo"),
             Action::Redo => nt!("Redo"),

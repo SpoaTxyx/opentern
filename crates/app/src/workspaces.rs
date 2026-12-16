@@ -323,7 +323,7 @@ impl App {
         self.price_menu = None;
         self.alert_menu = None;
         self.chart_menu = None;
-        self.layout.overview = false;
+        self.set_mode(crate::shell::Mode::Charts);
         self.save_if_auto();
         let state = self.layout_state();
         let clean = self.layout_clean.take();

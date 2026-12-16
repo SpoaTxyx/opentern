@@ -1267,7 +1267,7 @@ impl App {
             .filter(|a| a.condition.on_study())
             .and_then(|a| Timeframe::parse(&a.tf));
         let fits = |c: &crate::chart::ChartState| c.symbol.id == sym.id && tf.is_none_or(|tf| tf == c.tf);
-        self.layout.overview = false;
+        self.set_mode(crate::shell::Mode::Charts);
         if self.chart.symbol.id == sym.id && tf.is_none_or(|tf| tf == self.chart.tf) {
             return;
         }
