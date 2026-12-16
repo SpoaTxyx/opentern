@@ -1123,11 +1123,6 @@ pub const RELEASES: &[Notes] = &[
         ],
     },
     Notes {
-        version: "0.2.10",
-        items: &[
-        ],
-    },
-    Notes {
         version: "0.2.9",
         items: &[
             Item {
