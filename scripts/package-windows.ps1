@@ -1,5 +1,8 @@
-# Builds Opentern for Windows: an x64 and an ARM64 zip, plus one installer
-# (Opentern-windows-setup.exe) that installs the right build for the PC.
+# Builds OpenDesk Terminal for Windows: an x64 and an ARM64 zip (the
+# portable build is the x64 zip: opentern.exe at its root, no install),
+# plus one installer (Opentern-windows-setup.exe) that installs the right
+# build for the PC. The installer is unsigned, so Windows SmartScreen
+# warns on first run; the README explains the click-through in Spanish.
 # Adapted from Magpie's. The zip names are a contract with the in-app
 # updater (crates/core/src/update.rs): opentern.exe at the zip's root.
 #
@@ -17,6 +20,14 @@ $Version = $Version.TrimStart('v')
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
     $Version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
 }
+
+# Regenerate the binary icons from the SVG design (pure Python, no
+# dependencies): the committed .ico predates the fork's own icon.
+$python = (Get-Command python -ErrorAction SilentlyContinue).Source
+if (-not $python) { $python = (Get-Command py -ErrorAction SilentlyContinue).Source }
+if (-not $python) { throw "Python 3 is needed to regenerate the icons (scripts/make-icons.py)" }
+& $python scripts/make-icons.py
+if ($LASTEXITCODE -ne 0) { throw "scripts/make-icons.py failed" }
 
 $targets = [ordered]@{ 'x64' = 'x86_64-pc-windows-msvc'; 'arm64' = 'aarch64-pc-windows-msvc' }
 New-Item -ItemType Directory -Force dist | Out-Null

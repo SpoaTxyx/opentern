@@ -9,6 +9,8 @@ VERSION="${1:-$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)}"
 OUT=dist
 APP="$OUT/Opentern.app"
 
+# Regenerate the binary icons from the SVG design (pure Python).
+python3 scripts/make-icons.py
 rustup target add aarch64-apple-darwin x86_64-apple-darwin >/dev/null
 for t in aarch64-apple-darwin x86_64-apple-darwin; do
     MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --release --locked --target "$t" -p opentern

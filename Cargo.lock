@@ -3089,7 +3089,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "opentern"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "arboard",
  "base64 0.22.1",
@@ -3134,7 +3134,7 @@ dependencies = [
 
 [[package]]
 name = "opentern-core"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "directories",
  "hostname",
@@ -3152,7 +3152,7 @@ dependencies = [
 
 [[package]]
 name = "opentern-data"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "crc32fast",
  "crossbeam-channel",
@@ -3168,7 +3168,7 @@ dependencies = [
 
 [[package]]
 name = "opentern-engine"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "jiff",
  "opentern-core",
@@ -3179,11 +3179,11 @@ dependencies = [
 
 [[package]]
 name = "opentern-i18n-macros"
-version = "0.3.24"
+version = "0.1.0"
 
 [[package]]
 name = "opentern-pine"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "jiff",
  "opentern-core",
@@ -3196,7 +3196,7 @@ dependencies = [
 
 [[package]]
 name = "opentern-script"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "jiff",
  "mlua",
@@ -3213,7 +3213,7 @@ dependencies = [
 
 [[package]]
 name = "opentern-series"
-version = "0.3.24"
+version = "0.1.0"
 dependencies = [
  "jiff",
  "opentern-core",

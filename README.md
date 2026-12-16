@@ -62,8 +62,65 @@ alertas, índices propios y claves se quedan en tu PC.
 
 En desarrollo activo. Identidad, interfaz en español, modos Investigación y
 Gráficos, registro de instrumentos con procedencia, las fuentes anteriores,
-el índice propio y la fórmula ratio ya están; sigue el instalador de
-Windows.
+el índice propio, la fórmula ratio y el instalador de Windows ya están. La
+primera versión propia es la **0.1.0**.
+
+## Instalar en Windows
+
+Hay dos formas, ambas para Windows x64 y sin firmar (ver SmartScreen más
+abajo):
+
+- **Instalador**: `Opentern-windows-setup.exe`. Instala solo para tu
+  usuario, sin pedir permisos de administrador, en
+  `%LOCALAPPDATA%\Programs\Opentern`, con acceso en el menú Inicio.
+  Actualizar es instalar encima: tus datos no se tocan.
+- **Portable**: `Opentern-windows-x64.zip`. Descomprime donde quieras y
+  ejecuta `opentern.exe`; no instala nada. Tus datos se guardan igual en
+  `%APPDATA%\opentern`, así que portable e instalador comparten espacio de
+  trabajo.
+
+Dónde descargarlos:
+
+1. **Releases** del repositorio
+   (https://github.com/SpoaTxyx/opentern/releases), cuando haya una versión
+   publicada. Cada release lleva `SHA256SUMS` para comprobar la descarga.
+2. Antes de la primera release, desde **Actions → Release → Run workflow**
+   en GitHub (compila sin publicar): al terminar, el artefacto `windows`
+   de esa ejecución contiene el instalador y los zips. Requiere iniciar
+   sesión en GitHub y el artefacto caduca a los 90 días.
+
+### SmartScreen
+
+El instalador y el ejecutable **no están firmados** con un certificado de
+pago, así que Windows SmartScreen avisará la primera vez («Windows protegió
+tu PC»). Si descargaste el archivo de este repositorio, pulsa **Más
+información → Ejecutar de todas formas**. Es el aviso habitual de cualquier
+programa nuevo sin firma; el código es abierto y puedes compilarlo tú.
+
+### Primera prueba
+
+- Al abrirla arranca en **español**. Arriba tienes el selector
+  **Investigación / Gráficos** (también Alt+M); el símbolo y las listas se
+  comparten entre modos.
+- La cripto funciona sin claves. Para la macro de EE. UU., crea una clave
+  gratuita en https://fredaccount.stlouisfed.org (API Keys) y pégala en
+  **Ajustes → Proveedores de datos**. Se guarda solo en el llavero de tu
+  PC y solo se envía a FRED; sin clave, todo lo demás funciona igual.
+- Cada gráfico etiqueta su **fuente y retraso**. Qué sale de tu PC y a
+  quién está en «Fuentes de datos y privacidad», más arriba: en resumen,
+  cada proveedor recibe tu IP y los símbolos o series que consultas; tus
+  listas, layouts, alertas, índices y claves no salen del PC. Sin cuenta
+  y sin telemetría.
+- Prueba tu **índice propio** (Índices → Nuevo índice) y un **ratio**
+  escribiendo `AAPL/SPY` o `BTCUSDT/ETHUSDT` en el buscador.
+
+### Desinstalar
+
+Desde Configuración → Aplicaciones → OpenDesk Terminal, o borrando la
+carpeta del portable. Desinstalar **conserva** tu espacio de trabajo en
+`%APPDATA%\opentern` (layouts, listas, base histórica `history.db`); borra
+esa carpeta a mano si quieres eliminarlo todo. Las claves API están en el
+llavero de Windows (Administrador de credenciales), no en esa carpeta.
 
 ## Índice propio y ratio
 
@@ -89,7 +146,12 @@ Requiere Rust estable ≥ 1.89:
 cargo build --release --locked
 ```
 
-El instalador de Windows (Inno Setup) está en `packaging/windows/`.
+El instalador de Windows (Inno Setup) está en `packaging/windows/` y lo
+genera `scripts/package-windows.ps1`, que antes regenera los iconos
+binarios desde el diseño SVG con `scripts/make-icons.py` (Python puro, sin
+dependencias). El workflow `Release` de GitHub Actions compila instalador
+y portables sin publicar si se lanza a mano, y publica una release al
+subir un tag `v*`.
 
 ## English summary
 

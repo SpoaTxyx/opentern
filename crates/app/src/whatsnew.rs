@@ -1321,6 +1321,35 @@ pub const RELEASES: &[Notes] = &[
             },
         ],
     },
+    Notes {
+        version: "0.1.0",
+        items: &[
+            Item {
+                icon: ph::CHART_BAR,
+                title: nt!("First OpenDesk Terminal"),
+                body: nt!(
+                    "Research and charts in one window, in Spanish: markets, crypto, US macro and fundamentals, with every source and delay labelled."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::SQUARES_FOUR,
+                title: nt!("Your own index and ratios"),
+                body: nt!(
+                    "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::WINDOWS_LOGO,
+                title: nt!("Installer and portable for Windows"),
+                body: nt!(
+                    "Installs per user with no admin prompt, or runs from a folder. Your workspace and keys stay on your PC."
+                ),
+                image: None,
+            },
+        ],
+    },
 ];
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -1332,7 +1361,7 @@ pub const UPDATED_FROM_ENV: &str = "OPENTERN_UPDATED_FROM";
 const SEEN_KEY: &str = "seen_version";
 
 pub fn release_url(version: &str) -> String {
-    format!("https://github.com/ahaan-shah/opentern/releases/tag/v{version}")
+    format!("https://github.com/SpoaTxyx/opentern/releases/tag/v{version}")
 }
 
 /// The notes to show on this launch: every release newer than the one this

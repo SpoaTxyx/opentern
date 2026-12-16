@@ -1,7 +1,7 @@
 #!/bin/sh
-# Opentern installer for Linux and macOS (adapted from Magpie's).
+# OpenDesk Terminal installer for Linux and macOS (adapted from Magpie's).
 #
-#   curl -fsSL https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/SpoaTxyx/opentern/main/install.sh | sh
 #
 # To uninstall (your workspace is kept): add `-s -- --uninstall` after `sh`.
 # Windows: install.ps1, or Opentern-windows-setup.exe from the releases.
@@ -12,7 +12,7 @@
 #   OPENTERN_BASE_URL     download from a mirror instead of GitHub releases
 set -eu
 
-REPO="ahaan-shah/opentern"
+REPO="SpoaTxyx/opentern"
 VERSION="${OPENTERN_VERSION:-latest}"
 
 # A terminal gets the logo and a drawn progress bar; a pipe or a log gets plain lines.
@@ -51,7 +51,7 @@ banner() {
             colour="$(printf '\033[38;2;%d;%d;%dm' $((52 - i * 45 / 7)) $((211 - i * 80 / 7)) $((130 - i * 56 / 7)))"
         fi
         case $i in
-        3) text="      ${BOLD}Opentern${RESET}" ;;
+        3) text="      ${BOLD}OpenDesk Terminal${RESET}" ;;
         4) text="      ${DIM}installer${RESET}" ;;
         *) text="" ;;
         esac
@@ -138,11 +138,11 @@ if [ "$VERSION" = "latest" ] && [ -z "${OPENTERN_BASE_URL:-}" ]; then
 fi
 if [ "$VERSION" = "latest" ]; then
     BASE="https://github.com/$REPO/releases/latest/download"
-    SHOWN="Opentern"
+    SHOWN="OpenDesk Terminal"
 else
     VERSION="${VERSION#v}"
     BASE="https://github.com/$REPO/releases/download/v$VERSION"
-    SHOWN="Opentern $VERSION"
+    SHOWN="OpenDesk Terminal $VERSION"
 fi
 BASE="${OPENTERN_BASE_URL:-$BASE}"
 
@@ -338,7 +338,7 @@ Linux)
     [ -n "$FANCY" ] && printf '\n'
     case ":$PATH:" in
     *":$BIN_DIR:"*) say "Run it with ${BOLD}opentern${RESET}, or open it from your app menu" ;;
-    *) say "$(tilde "$BIN_DIR") isn't on your PATH: add it, or open Opentern from your app menu" ;;
+    *) say "$(tilde "$BIN_DIR") isn't on your PATH: add it, or open OpenDesk Terminal from your app menu" ;;
     esac
     [ -n "$FANCY" ] && printf '\n'
     true
