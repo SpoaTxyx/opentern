@@ -11,20 +11,16 @@
 //!   "50" for the Nifty 50); other countries' indices, Treasury yields and
 //!   the dollar index show their country's flag (`assets/flags/`,
 //!   flag-icons, MIT).
-//! - Companies and funds: theSVG's brand marks (`@thesvg/icons`, MIT; the
-//!   marks stay their owners' trademarks), found by the symbol's name. The
-//!   one-colour "mono" mark is drawn white on the brand colour (or on a dark
-//!   disc when the brand colour is very light); marks with no mono version
-//!   go on a white disc as they are.
-//! - Stocks theSVG lacks: logoapi.sh's ticker logos (free, no key; its
-//!   terms allow keeping them in an app), real icons only. Indian
-//!   companies: public-domain Commons logos, bundled.
+//! - Companies and funds: the bundled brand marks (the one-colour "mono"
+//!   mark drawn white on the brand colour, or on a dark disc when the brand
+//!   colour is very light; marks with no mono version go on a white disc as
+//!   they are). Indian companies: public-domain Commons logos, bundled.
 //! - Anything else: a coloured disc with the first letter.
 //!
-//! A background thread finds and fetches each logo once, keeps the SVG in
-//! `<workspace>/logos/` (a miss as an empty file), and renders the disc with
-//! resvg. Off in Settings → Symbol logos. Demo mode shows only the bundled
-//! ones: no requests.
+//! Fork: bundled-only. Logos are never downloaded from a CDN and files
+//! kept from earlier downloads are not read; a symbol without a bundled
+//! logo gets the letter disc. A background thread renders each disc with
+//! resvg. Off in Settings → Symbol logos.
 
 use crate::icons::ph;
 use crate::theme::Theme;
@@ -33,14 +29,11 @@ use egui::{Color32, Pos2, TextureHandle, pos2};
 use opentern_core::{AssetKind, Symbol};
 use resvg::{tiny_skia, usvg};
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::collections::HashMap;
+use std::path::PathBuf;
 
 /// The disc's size in pixels (sharp up to ~24 px radius on a 2× screen).
 const SIZE: u32 = 96;
-const THESVG: &str = "@thesvg/icons@3.3.14";
-const COINS: &str = "cryptocurrency-icons@0.18.1";
-const W3: &str = "@web3icons/core@4.0.58";
 
 /// A rendered disc: width, height, premultiplied RGBA.
 type Image = (usize, usize, Vec<u8>);
@@ -53,12 +46,11 @@ enum Slot {
 
 pub struct Logos {
     pub enabled: bool,
-    /// Demo mode: only the logos bundled in the app, never a request.
-    offline: bool,
+    /// Where earlier versions kept downloaded logos; only `clear` uses it.
     dir: PathBuf,
     // Interior mutability: the chart paints logos through `&Logos`.
     slots: RefCell<HashMap<String, Slot>>,
-    ask: RefCell<Option<Sender<(String, Symbol)>>>,
+    ask: RefCell<Option<Sender<String>>>,
     got: Receiver<(String, Option<Image>)>,
     got_tx: Sender<(String, Option<Image>)>,
 }
@@ -576,333 +568,6 @@ fn coin(ticker: &str) -> Option<String> {
     (!base.is_empty() && base.chars().all(|c| c.is_ascii_alphanumeric())).then(|| base.to_lowercase())
 }
 
-/// Words that say what kind of company, not which.
-const FILLER: [&str; 22] = [
-    "inc",
-    "incorporated",
-    "corp",
-    "corporation",
-    "co",
-    "company",
-    "ltd",
-    "limited",
-    "plc",
-    "holdings",
-    "holding",
-    "group",
-    "sa",
-    "ag",
-    "nv",
-    "se",
-    "the",
-    "class",
-    "etf",
-    "trust",
-    "fund",
-    "shares",
-];
-
-/// Names too general to stand alone as a brand.
-const GENERIC: [&str; 14] = [
-    "bank",
-    "first",
-    "american",
-    "united",
-    "general",
-    "national",
-    "international",
-    "global",
-    "new",
-    "royal",
-    "state",
-    "the",
-    "great",
-    "china",
-];
-
-/// Tickers whose company name doesn't lead to their brand.
-fn alias(ticker: &str) -> Option<&'static str> {
-    Some(match ticker {
-        "GOOGL" | "GOOG" => "google",
-        "META" => "meta",
-        "BRKB" | "BRKA" => "berkshire-hathaway",
-        "TCS" => "tata-consultancy-services",
-        "HDFCBANK" => "hdfc-bank",
-        "ICICIBANK" => "icici-bank",
-        "SBIN" => "state-bank-of-india",
-        "INFY" => "infosys",
-        _ => return None,
-    })
-}
-
-/// theSVG slugs to try for a company, best first, from its name. With a
-/// slug list, only slugs in it.
-fn candidates(s: &Symbol, slugs: &HashSet<String>) -> Vec<String> {
-    let ticker: String = s.ticker().chars().filter(|c| c.is_ascii_alphanumeric()).collect();
-    let mut out = Vec::new();
-    if let Some(a) = alias(&ticker.to_uppercase()) {
-        out.push(a.to_string());
-    }
-    let name = s.description.to_lowercase().replace('&', " and ");
-    let words: Vec<&str> = name
-        .split(|c: char| !c.is_ascii_alphanumeric())
-        .filter(|w| !w.is_empty() && !FILLER.contains(w))
-        .collect();
-    for n in (1..=words.len().min(4)).rev() {
-        let slug = words[..n].join("-");
-        if n == 1 && (slug.len() < 3 || GENERIC.contains(&slug.as_str())) {
-            continue;
-        }
-        // "Reliance Industries" is "reliance-industries-limited" there.
-        for tail in ["limited", "inc", "corporation", "group"] {
-            out.push(format!("{slug}-{tail}"));
-        }
-        out.insert(out.len() - 4, slug);
-    }
-    out.retain(|c| slugs.is_empty() || slugs.contains(c));
-    let mut seen = HashSet::new();
-    out.retain(|c| seen.insert(c.clone()));
-    out
-}
-
-fn agent() -> ureq::Agent {
-    opentern_core::net::agent_builder()
-        .timeout_global(Some(std::time::Duration::from_secs(5)))
-        .http_status_as_error(false)
-        .build()
-        .into()
-}
-
-/// The package mirrors, and which have failed this session (a mirror that
-/// times out once isn't asked again: it can hang on every request).
-struct Mirrors([std::sync::atomic::AtomicBool; 2]);
-
-/// GETs a package file from jsDelivr, or unpkg when jsDelivr is down.
-fn fetch(agent: &ureq::Agent, m: &Mirrors, path: &str) -> Option<String> {
-    for (k, base) in ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"]
-        .into_iter()
-        .enumerate()
-    {
-        if m.0[k].load(std::sync::atomic::Ordering::Relaxed) {
-            continue;
-        }
-        match agent.get(&format!("{base}{path}")).call() {
-            Ok(mut r) if r.status() == 200 => {
-                return r.body_mut().with_config().limit(1 << 20).read_to_string().ok();
-            }
-            Ok(r) if r.status() == 404 => return None,
-            _ => m.0[k].store(true, std::sync::atomic::Ordering::Relaxed),
-        }
-    }
-    None
-}
-
-/// theSVG's slugs (fetched once, kept as a text file).
-fn slug_list(dir: &Path, agent: &ureq::Agent) -> HashSet<String> {
-    let path = dir.join("thesvg-slugs.txt");
-    if let Ok(text) = std::fs::read_to_string(&path)
-        && !text.is_empty()
-    {
-        return text.lines().map(str::to_string).collect();
-    }
-    let url = format!("https://data.jsdelivr.com/v1/package/npm/{THESVG}/flat");
-    let mut list: Vec<String> = agent
-        .get(&url)
-        .call()
-        .ok()
-        .filter(|r| r.status() == 200)
-        .and_then(|mut r| r.body_mut().with_config().limit(8 << 20).read_to_string().ok())
-        .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
-        .and_then(|v| v["files"].as_array().cloned())
-        .map(|files| {
-            files
-                .iter()
-                .filter_map(|f| {
-                    f["name"]
-                        .as_str()?
-                        .strip_prefix("/dist/")?
-                        .strip_suffix(".js")
-                        .map(str::to_string)
-                })
-                .filter(|s| s != "index")
-                .collect()
-        })
-        .unwrap_or_default();
-    list.sort();
-    if !list.is_empty() {
-        let _ = std::fs::write(&path, list.join("\n"));
-    }
-    list.into_iter().collect()
-}
-
-/// The SVG (and how to draw it) kept for one logo: "coin\n<svg>", or
-/// "mark\n<hex>\n<mono|default>\n<svg>". None when there's none.
-fn find(
-    s: &Symbol,
-    agent: &ureq::Agent,
-    m: &Mirrors,
-    slugs: &std::sync::OnceLock<HashSet<String>>,
-    dir: &Path,
-) -> Option<String> {
-    if s.kind == AssetKind::Crypto {
-        let c = coin(&s.ticker().to_uppercase())?;
-        let w3 = format!("{W3}/dist/svgs/tokens/background/{}.svg.js", c.to_uppercase());
-        if let Some(svg) = fetch(agent, m, &w3).and_then(|js| js_string(&js)) {
-            return Some(format!("square\n{svg}"));
-        }
-        if let Some(svg) = fetch(agent, m, &format!("{COINS}/svg/color/{c}.svg")) {
-            return Some(format!("coin\n{svg}"));
-        }
-    }
-    let slugs = slugs.get_or_init(|| slug_list(dir, agent));
-    if slugs.is_empty() {
-        // No list (offline): try again next time rather than keep a miss.
-        return Some(String::new());
-    }
-    let mut sym = s.clone();
-    if s.kind == AssetKind::Crypto {
-        // "Bitcoin / TetherUS" → Bitcoin.
-        sym.description = s.description.split('/').next().unwrap_or_default().trim().to_string();
-    }
-    for slug in candidates(&sym, slugs) {
-        let Some(js) = fetch(agent, m, &format!("{THESVG}/dist/{slug}.js")) else {
-            continue;
-        };
-        let hex = js
-            .split("export const hex = \"")
-            .nth(1)
-            .and_then(|r| r.split('"').next())
-            .unwrap_or("")
-            .to_string();
-        let literal = |at: &str| {
-            js.split(at)
-                .nth(1)
-                .and_then(|r| r.split('`').next())
-                .map(str::to_string)
-        };
-        if let Some(svg) = literal("\"mono\": `") {
-            return Some(format!("mark\n{hex}\nmono\n{svg}"));
-        }
-        if let Some(svg) = literal("export const svg = `") {
-            return Some(format!("mark\n{hex}\ndefault\n{svg}"));
-        }
-    }
-    match logoapi(agent, s) {
-        Got::Logo(k) => Some(k),
-        Got::Later => Some(String::new()),
-        Got::None => None,
-    }
-}
-
-/// What a source answered: a logo, none, or ask again another time (it
-/// failed or asked us to slow down).
-enum Got {
-    Logo(String),
-    None,
-    Later,
-}
-
-/// logoapi.sh's ticker logos (free, no key; its terms allow using and
-/// keeping them in an app). US listings, and NSE/BSE's largest companies.
-/// Only real icons: its stand-ins (a favicon, a name tile, a wordmark too
-/// wide for a disc) come with `X-Logo-Fallback` and count as none.
-fn logoapi(agent: &ureq::Agent, s: &Symbol) -> Got {
-    if !matches!(s.kind, AssetKind::Stock | AssetKind::Fund) {
-        return Got::None;
-    }
-    let t = s.ticker().to_uppercase();
-    if t.is_empty() || !t.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '.') {
-        return Got::None;
-    }
-    let tickers = match s.exchange() {
-        e @ ("NASDAQ" | "NYSE" | "AMEX" | "NSE") => vec![format!("{e}:{t}")],
-        "BSE" => vec![format!("{t}.BO")],
-        // A share whose US exchange we don't know (a Hyperliquid market's).
-        "US" => ["NASDAQ", "NYSE", "AMEX"].map(|e| format!("{e}:{t}")).to_vec(),
-        _ => return Got::None,
-    };
-    let mut later = false;
-    for ticker in tickers {
-        match logoapi_one(agent, &ticker) {
-            Got::None => {}
-            Got::Later => later = true,
-            got => return got,
-        }
-    }
-    if later { Got::Later } else { Got::None }
-}
-
-/// One logoapi.sh ticker (`NASDAQ:TSLA`, `RELIANCE.BO`).
-fn logoapi_one(agent: &ureq::Agent, ticker: &str) -> Got {
-    let url = format!("https://logoapi.sh/ticker/{ticker}.svg?fallback=none");
-    let mut r = match agent.get(&url).call() {
-        Ok(r) => r,
-        Err(_) => return Got::Later,
-    };
-    match r.status().as_u16() {
-        200 => {}
-        404 => return Got::None,
-        _ => return Got::Later,
-    }
-    if r.headers().contains_key("x-logo-fallback") {
-        return Got::None;
-    }
-    let Ok(svg) = r.body_mut().with_config().limit(1 << 20).read_to_string() else {
-        return Got::Later;
-    };
-    from_logoapi(&svg).map_or(Got::None, Got::Logo)
-}
-
-/// How to draw a logoapi.sh answer: a one-colour Simple Icons mark (24 px,
-/// a root fill) in white on its colour, a picture wrapped in an SVG as an
-/// image on white, anything else on white as it is.
-fn from_logoapi(svg: &str) -> Option<String> {
-    let start = svg.find("<svg")?;
-    let svg = &svg[start..];
-    let head = &svg[..svg.find('>')?];
-    if let Some(b64) = svg
-        .split("data:image/png;base64,")
-        .nth(1)
-        .and_then(|r| r.split(['"', '\'']).next())
-    {
-        return Some(format!("image\nmark\n{b64}"));
-    }
-    let fill = head
-        .split("fill=\"#")
-        .nth(1)
-        .and_then(|r| r.split('"').next())
-        .filter(|h| h.len() == 6 && h.chars().all(|c| c.is_ascii_hexdigit()));
-    match fill {
-        Some(hex) if head.contains("viewBox=\"0 0 24 24\"") => {
-            // The mark is recoloured white, which sets the root's fill.
-            let svg = svg.replacen(&format!(" fill=\"#{hex}\""), "", 1);
-            Some(format!("mark\n{hex}\nmono\n{svg}"))
-        }
-        _ => Some(format!("mark\n\ndefault\n{svg}")),
-    }
-}
-
-/// The SVG in a web3icons module: `var X = '<svg …>'`, unescaped.
-fn js_string(js: &str) -> Option<String> {
-    let start = js.find('=')? + 1;
-    let rest = js[start..].trim_start();
-    let q = rest.chars().next().filter(|c| matches!(c, '\'' | '"' | '`'))?;
-    let mut out = String::new();
-    let mut chars = rest[1..].chars();
-    while let Some(c) = chars.next() {
-        match c {
-            '\\' => match chars.next()? {
-                'n' => out.push('\n'),
-                't' => out.push('\t'),
-                o => out.push(o),
-            },
-            c if c == q => return out.contains("<svg").then_some(out),
-            c => out.push(c),
-        }
-    }
-    None
-}
-
 fn parse_hex(h: &str) -> Option<Color32> {
     let h = h.trim_start_matches('#');
     let h: String = if h.len() == 3 {
@@ -1099,18 +764,9 @@ fn render(kept: &str) -> Option<Image> {
     Some((SIZE as usize, SIZE as usize, pm.take()))
 }
 
-/// Logo downloads at once (each is a few small requests to a CDN).
-const NET_WORKERS: usize = 4;
-
-/// Where a fetched logo (or a miss, as an empty file) is kept.
-/// v3: logoapi.sh added, so misses are tried again (older files are ignored).
-fn kept_path(dir: &Path, key: &str) -> PathBuf {
-    dir.join(format!("{key}.v3.logo"))
-}
-
-/// A logo from the machine: bundled, our drawings, or kept from an earlier
-/// fetch (Some("") = known to have none). None: ask the network.
-fn local(key: &str, dir: &Path) -> Option<String> {
+/// A logo from the machine: bundled or our drawings. None: letter disc.
+/// Fork: files kept from earlier downloads are not read.
+fn local(key: &str) -> Option<String> {
     // A BSE listing shares its NSE twin's logo.
     let twin = key.strip_prefix("co-bse-").map(|t| format!("co-nse-{t}"));
     let ours = |k: &str| k == key || Some(k) == twin.as_deref();
@@ -1124,15 +780,16 @@ fn local(key: &str, dir: &Path) -> Option<String> {
             base64::engine::general_purpose::STANDARD.encode(png)
         ));
     }
-    commodity_icon(key).or_else(|| std::fs::read_to_string(kept_path(dir, key)).ok())
+    commodity_icon(key)
 }
 
 impl Logos {
-    pub fn new(dir: PathBuf, enabled: bool, offline: bool) -> Logos {
+    /// `_offline` was demo mode's no-requests switch; the fork never
+    /// downloads logos, so it no longer changes anything.
+    pub fn new(dir: PathBuf, enabled: bool, _offline: bool) -> Logos {
         let (got_tx, got) = unbounded();
         Logos {
             enabled,
-            offline,
             dir,
             slots: RefCell::new(HashMap::new()),
             ask: RefCell::new(None),
@@ -1141,7 +798,7 @@ impl Logos {
         }
     }
 
-    /// Forgets every kept logo (they're fetched again as needed).
+    /// Deletes logos downloaded by earlier versions and forgets the rest.
     pub fn clear(&self) {
         if let Ok(d) = std::fs::read_dir(&self.dir) {
             for e in d.flatten() {
@@ -1151,63 +808,26 @@ impl Logos {
         self.slots.borrow_mut().clear();
     }
 
-    /// One thread answers from what's on the machine (bundled logos, our
-    /// drawings, kept files) at once; `NET_WORKERS` find and fetch the
-    /// rest, a few at a time, so a long watchlist doesn't fire a burst of
-    /// requests. Split so a bundled logo never waits behind slow lookups
-    /// (150 coins on the market overview queued minutes of them).
-    fn ask(&self, ctx: &egui::Context, key: String, sym: Symbol) {
+    /// One thread renders discs from what's on the machine (bundled
+    /// logos and our drawings). Nothing is fetched: a symbol without a
+    /// bundled logo answers None and paints its letter disc.
+    fn ask(&self, ctx: &egui::Context, key: String) {
         let mut ask = self.ask.borrow_mut();
         if ask.is_none() {
-            let (tx, rx) = unbounded::<(String, Symbol)>();
-            let (net_tx, net_rx) = unbounded::<(String, Symbol)>();
-            let dir = self.dir.clone();
-            let offline = self.offline;
-            {
-                let out = self.got_tx.clone();
-                let ctx = ctx.clone();
-                let dir = dir.clone();
-                let _ = std::thread::Builder::new().name("logos".into()).spawn(move || {
-                    while let Ok((key, sym)) = rx.recv() {
-                        let kept = local(&key, &dir);
-                        if kept.is_none() && !offline {
-                            let _ = net_tx.send((key, sym));
-                            continue;
-                        }
-                        let img = kept.filter(|k| !k.is_empty()).and_then(|k| render(&k));
-                        let _ = out.send((key, img));
-                        ctx.request_repaint();
-                    }
-                });
-            }
-            let _ = std::fs::create_dir_all(&dir);
-            let agent = agent();
-            let slugs = std::sync::Arc::new(std::sync::OnceLock::new());
-            let mirrors = std::sync::Arc::new(Mirrors(Default::default()));
-            for _ in 0..NET_WORKERS {
-                let (out, ctx, dir, net_rx) = (self.got_tx.clone(), ctx.clone(), dir.clone(), net_rx.clone());
-                let (agent, slugs, mirrors) = (agent.clone(), slugs.clone(), mirrors.clone());
-                let _ = std::thread::Builder::new().name("logos-net".into()).spawn(move || {
-                    while let Ok((key, sym)) = net_rx.recv() {
-                        let kept = match find(&sym, &agent, &mirrors, &slugs, &dir) {
-                            // Offline: nothing kept, so it's tried again.
-                            Some(k) if k.is_empty() => k,
-                            found => {
-                                let k = found.unwrap_or_default();
-                                let _ = std::fs::write(kept_path(&dir, &key), &k);
-                                k
-                            }
-                        };
-                        let img = (!kept.is_empty()).then(|| render(&kept)).flatten();
-                        let _ = out.send((key, img));
-                        ctx.request_repaint();
-                    }
-                });
-            }
+            let (tx, rx) = unbounded::<String>();
+            let out = self.got_tx.clone();
+            let ctx = ctx.clone();
+            let _ = std::thread::Builder::new().name("logos".into()).spawn(move || {
+                while let Ok(key) = rx.recv() {
+                    let img = local(&key).and_then(|k| render(&k));
+                    let _ = out.send((key, img));
+                    ctx.request_repaint();
+                }
+            });
             *ask = Some(tx);
         }
         if let Some(tx) = ask.as_ref() {
-            let _ = tx.send((key, sym));
+            let _ = tx.send(key);
         }
     }
 
@@ -1227,10 +847,10 @@ impl Logos {
     }
 
     fn texture(&self, ctx: &egui::Context, s: &Symbol) -> Option<TextureHandle> {
-        self.texture_key(ctx, key(s)?, s)
+        self.texture_key(ctx, key(s)?)
     }
 
-    fn texture_key(&self, ctx: &egui::Context, key: String, s: &Symbol) -> Option<TextureHandle> {
+    fn texture_key(&self, ctx: &egui::Context, key: String) -> Option<TextureHandle> {
         if !self.enabled {
             return None;
         }
@@ -1241,15 +861,14 @@ impl Logos {
             };
         }
         self.slots.borrow_mut().insert(key.clone(), Slot::Loading);
-        self.ask(ctx, key, s.clone());
+        self.ask(ctx, key);
         None
     }
 
     /// Paints a country's flag (flag-icons' code, `us`) as a disc of radius
     /// `r` at `c`; its letters while it loads, or with logos off.
     pub fn paint_flag(&self, p: &egui::Painter, t: &Theme, code: &str, c: Pos2, r: f32) {
-        let s = Symbol::bare(&format!("FLAG:{code}"));
-        match self.texture_key(p.ctx(), format!("flag-{code}"), &s) {
+        match self.texture_key(p.ctx(), format!("flag-{code}")) {
             Some(tex) => {
                 let rect = egui::Rect::from_center_size(c, egui::vec2(r * 2.0, r * 2.0));
                 p.image(
@@ -1292,8 +911,8 @@ impl Logos {
         }
         // A currency pair: its two flags, the base in front (as TradingView).
         if let Some((base, quote)) = forex_flags(s) {
-            let tb = self.texture_key(p.ctx(), format!("flag-{base}"), s);
-            let tq = self.texture_key(p.ctx(), format!("flag-{quote}"), s);
+            let tb = self.texture_key(p.ctx(), format!("flag-{base}"));
+            let tq = self.texture_key(p.ctx(), format!("flag-{quote}"));
             if let (Some(tb), Some(tq)) = (tb, tq) {
                 let d = r * 0.3;
                 let rr = r * 0.72;
@@ -1413,13 +1032,6 @@ mod tests {
         assert_eq!(coin("1MBABYDOGEUSDT").as_deref(), Some("babydoge"));
         assert_eq!(coin("1INCHUSDT").as_deref(), Some("1inch"));
         assert_eq!(coin("BTCUSDT.P").as_deref(), Some("btc"));
-        let slugs: HashSet<String> = ["apple", "nvidia", "reliance-industries-limited", "reliance"]
-            .into_iter()
-            .map(String::from)
-            .collect();
-        assert_eq!(candidates(&sym("AAPL"), &slugs), ["apple"]);
-        assert_eq!(candidates(&sym("NVDA"), &slugs), ["nvidia"]);
-        assert_eq!(candidates(&sym("RELIANCE"), &slugs)[0], "reliance-industries-limited");
     }
 
     #[test]
@@ -1440,10 +1052,6 @@ mod tests {
             .find(|(k, _)| *k == "co-nasdaq-aapl")
             .unwrap();
         assert!(render(&aapl.replace('\n', "\r\n")).is_some());
-        assert_eq!(
-            js_string("var X =\n  '<svg a=\\'1\\'>\\n</svg>';").as_deref(),
-            Some("<svg a='1'>\n</svg>")
-        );
         // Every commodity, futures and spot, has a drawing that renders.
         for c in opentern_core::commodities()
             .iter()
@@ -1515,7 +1123,7 @@ mod tests {
         assert_eq!(badge(&es).map(|b| b.1), Some("500"));
     }
 
-    /// Downloaded logos, mangled: every kind still gives a picture or
+    /// Bundled logos, mangled: every kind still gives a picture or
     /// nothing, never a crash.
     #[test]
     fn mangled_logos_never_crash() {
@@ -1526,15 +1134,6 @@ mod tests {
                 let _ = render(&format!("{kind}\n{s}"));
             });
         }
-        text_target(
-            "logoapi",
-            r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D1AB66"><path d="M0 0h24v24H0z"/></svg>"##,
-            |s| {
-                if let Some(k) = from_logoapi(s) {
-                    let _ = render(&k);
-                }
-            },
-        );
         let png = png_of(16, 8, [10, 200, 30, 255]);
         bytes_target("png", &png, |b| {
             let _ = raster_pixmap(b);
@@ -1569,7 +1168,6 @@ mod tests {
     /// never queued behind network lookups.
     #[test]
     fn bundled_logos_are_local() {
-        let dir = std::env::temp_dir().join("opentern-no-logos-here");
         for key in [
             "coin-xrp",
             "coin-zec",
@@ -1578,21 +1176,20 @@ mod tests {
             "cmdty-gold",
             "flag-jp",
         ] {
-            let kept = local(key, &dir).unwrap_or_else(|| panic!("{key} isn't local"));
+            let kept = local(key).unwrap_or_else(|| panic!("{key} isn't local"));
             assert!(render(&kept).is_some(), "{key} doesn't render");
         }
         for s in opentern_core::commodities() {
             let k = key(&s).unwrap_or_else(|| panic!("{} has no key", s.id));
-            assert!(local(&k, &dir).is_some(), "{} isn't local", s.id);
+            assert!(local(&k).is_some(), "{} isn't local", s.id);
         }
-        assert!(local("coin-notacoinxyz", &dir).is_none());
+        assert!(local("coin-notacoinxyz").is_none());
     }
 
     /// HYPE has no web3icons token icon; it ships its HyperEVM network icon
     /// (the same Hyperliquid mark), on every exchange and as a perpetual.
     #[test]
     fn hype_has_its_logo() {
-        let dir = std::env::temp_dir().join("opentern-no-logos-here");
         for id in [
             "BINANCE:HYPEUSDT",
             "BYBIT:HYPEUSDT.P",
@@ -1606,14 +1203,13 @@ mod tests {
             let k = stand_in(&s).and_then(|t| key(&t)).or_else(|| key(&s));
             assert_eq!(k.as_deref(), Some("coin-hype"), "{id}");
         }
-        assert!(local("coin-hype", &dir).and_then(|l| render(&l)).is_some());
+        assert!(local("coin-hype").and_then(|l| render(&l)).is_some());
     }
 
     /// Chains' own coins with no token icon draw their network's mark (as
     /// HYPE does), and coins only cryptocurrency-icons has ship too.
     #[test]
     fn network_coins_ship_their_logo() {
-        let dir = std::env::temp_dir().join("opentern-no-logos-here");
         for (id, want) in [
             ("BINANCE:BERAUSDT", "coin-bera"),
             ("OKX:TON-USDT", "coin-ton"),
@@ -1627,7 +1223,7 @@ mod tests {
             };
             let k = stand_in(&s).and_then(|t| key(&t)).or_else(|| key(&s));
             assert_eq!(k.as_deref(), Some(want), "{id}");
-            assert!(local(want, &dir).and_then(|l| render(&l)).is_some(), "{want} renders");
+            assert!(local(want).and_then(|l| render(&l)).is_some(), "{want} renders");
         }
     }
 
@@ -1744,11 +1340,10 @@ mod tests {
         assert_eq!(forex_flags(&fx("FX:EURUSD")), Some(("eu", "us")));
         assert_eq!(forex_flags(&fx("FX:INR")), Some(("us", "in")));
         assert_eq!(forex_flags(&fx("OANDA:GBP_JPY")), Some(("gb", "jp")));
-        let dir = std::env::temp_dir().join("opentern-no-logos-here");
         for (_, f) in FLAGS {
             assert!(render(&format!("square\n{f}")).is_some());
         }
-        assert!(local("flag-in", &dir).is_some());
+        assert!(local("flag-in").is_some());
     }
 
     #[test]
@@ -1756,59 +1351,6 @@ mod tests {
         assert!(!crate::logos_bundled::BUNDLED_IMAGES.is_empty());
         for (k, png) in crate::logos_bundled::BUNDLED_IMAGES {
             assert!(raster_pixmap(png).is_some(), "{k}");
-        }
-    }
-
-    #[test]
-    fn logoapi_answers_become_discs() {
-        let simple = r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D1AB66"><path d="M0 0h24v24H0z"/></svg>"##;
-        let kept = from_logoapi(simple).unwrap();
-        assert!(kept.starts_with("mark\nD1AB66\nmono\n<svg"), "{kept}");
-        let full = r##"<?xml version="1.0"?><svg viewBox="0 0 256 315" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M0 0h9v9H0z"/></svg>"##;
-        assert!(from_logoapi(full).unwrap().starts_with("mark\n\ndefault\n<svg"));
-        use base64::Engine;
-        let b64 = base64::engine::general_purpose::STANDARD.encode(png_of(4, 4, [0, 0, 0, 255]));
-        let wrapped =
-            format!(r#"<svg xmlns="http://www.w3.org/2000/svg"><image href="data:image/png;base64,{b64}"/></svg>"#);
-        assert_eq!(from_logoapi(&wrapped).unwrap(), format!("image\nmark\n{b64}"));
-        for k in [kept, from_logoapi(full).unwrap(), from_logoapi(&wrapped).unwrap()] {
-            assert!(render(&k).is_some(), "{k}");
-        }
-    }
-
-    /// Real logoapi.sh lookups (network):
-    /// `cargo test -p opentern --bin opentern live_logo_sources -- --ignored --nocapture`
-    #[test]
-    #[ignore]
-    fn live_logo_sources() {
-        let agent = agent();
-        let s = |id: &str, kind| Symbol {
-            id: id.into(),
-            description: String::new(),
-            kind,
-            currency: "USD".into(),
-            tick_size: 0.01,
-            min_qty: 0.0,
-            timezone: "UTC".into(),
-        };
-        for id in [
-            "NASDAQ:MNDY",
-            "NYSE:KO",
-            "NSE:RELIANCE",
-            "BSE:TCS",
-            "NSE:HDFCLIFE",
-            "NASDAQ:ZZZZQ",
-        ] {
-            let got = match logoapi(&agent, &s(id, AssetKind::Stock)) {
-                Got::Logo(k) => format!(
-                    "logo ({}), renders: {}",
-                    k.lines().next().unwrap(),
-                    render(&k).is_some()
-                ),
-                Got::None => "none".into(),
-                Got::Later => "later".into(),
-            };
-            println!("logoapi {id}: {got}");
         }
     }
 
