@@ -2451,8 +2451,8 @@ msgstr ""
 msgid "Free float"
 msgstr "Capital flotante"
 
-msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
-msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de tipos, inflación, empleo y spreads de EE. UU., actualizada por sí sola. Sin ella, todo lo demás funciona como antes."
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 33 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de 33 series de ciclo de EE. UU. (recesión, empleo, inflación, tipos, crédito, vivienda, liquidez), actualizada por sí sola solo en este ordenador: los datos y tu clave nunca salen de él, y nada se comparte ni se republica. Sin ella, todo lo demás funciona como antes."
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "Precios en tiempo real gratis (IEX). Claves: app.alpaca.markets → API keys."
@@ -3523,8 +3523,8 @@ msgstr "Día del Mar"
 msgid "Market"
 msgstr "Mercado"
 
-msgid "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected."
-msgstr "Los datos de mercado y macroeconomía pertenecen a sus proveedores. Las atribuciones de cada fuente (BCE, Eurostat, FRED, SEC) aparecerán aquí a medida que se conecten."
+msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
+msgstr "Los datos de mercado y economía pertenecen a sus proveedores; cada serie muestra su fuente original y su licencia. Esta es una terminal personal y local: no se distribuye ni se vende, y tus datos y claves se quedan en este ordenador."
 
 msgid "Market cap"
 msgstr "Capitalización"

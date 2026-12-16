@@ -315,10 +315,13 @@ impl Providers {
             t,
             tr(
                 "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local \
-                 historical database of US rates, inflation, jobs and spreads, updated by itself. \
-                 Without it, everything else works as before.",
+                 historical database of 33 US cycle series (recession, jobs, inflation, rates, \
+                 credit, housing, liquidity), updated by itself on this computer only: the data \
+                 and your key never leave it, and nothing is shared or republished. Without it, \
+                 everything else works as before.",
             ),
         );
+        note(ui, t, opentern_data::fred::NOTICE);
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.fred_key, self.have[4], "")
         });

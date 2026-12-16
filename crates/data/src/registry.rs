@@ -108,7 +108,7 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             match fred::series(id) {
                 Some(s) => provenance(
                     "FRED",
-                    &format!("FRED series {id}"),
+                    &format!("FRED series {id} · {}", s.category),
                     Delay::Scheduled,
                     s.units,
                     s.frequency,
@@ -117,7 +117,16 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                     } else {
                         "not seasonally adjusted"
                     },
-                    "Source: FRED, Federal Reserve Bank of St. Louis.",
+                    &format!(
+                        "Source: {} via FRED, Federal Reserve Bank of St. Louis. {}{}",
+                        s.source,
+                        s.licence,
+                        if s.note.is_empty() {
+                            String::new()
+                        } else {
+                            format!(" {}", s.note)
+                        }
+                    ),
                 ),
                 None => provenance(
                     "FRED",
@@ -290,10 +299,17 @@ mod tests {
     #[test]
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
+        assert_eq!(cat.len(), 33);
         assert_eq!(cat.len(), fred::CATALOG.len());
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
         assert_eq!(dgs10.provenance.label(), "FRED · official releases");
         assert_eq!(dgs10.provenance.units, "percent");
+        // Original source, licence and the history warning travel with
+        // the series into the chart legend.
+        let hy = cat.iter().find(|i| i.id == "FRED:BAMLH0A0HYM2").unwrap();
+        assert!(hy.provenance.detail().contains("ICE BofA"));
+        assert!(hy.provenance.detail().contains("3 years"));
+        assert!(hy.provenance.endpoint.contains("Credit and stress"));
     }
 }
