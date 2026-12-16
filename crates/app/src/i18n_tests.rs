@@ -219,8 +219,6 @@ const ERRORS: &[&str] = &[
     "engine/src/quant/montecarlo.rs",
     "engine/src/quant/portfolio.rs",
     "core/src/transfer.rs",
-    "core/src/handoff.rs",
-    "core/src/nearby.rs",
     "core/src/update.rs",
     "data/src",
 ];

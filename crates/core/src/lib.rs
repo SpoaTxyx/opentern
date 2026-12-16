@@ -9,9 +9,7 @@ pub mod db;
 pub mod economy;
 #[doc(hidden)]
 pub mod fuzzing;
-pub mod handoff;
 pub mod model;
-pub mod nearby;
 pub mod net;
 pub mod relay;
 pub mod secrets;
@@ -78,4 +76,16 @@ pub fn data_dir() -> std::path::PathBuf {
     directories::ProjectDirs::from("dev", "opentern", app_name())
         .map(|d| d.data_dir().to_path_buf())
         .unwrap_or_else(|| std::path::PathBuf::from(".opentern"))
+}
+
+/// This computer's name, only to label its backups (routine backups carry
+/// it so copies from different computers can be told apart). It is not
+/// sent anywhere: there is no device-to-device transfer.
+pub fn device_name() -> String {
+    let name = hostname::get()
+        .ok()
+        .and_then(|h| h.into_string().ok())
+        .unwrap_or_default();
+    let name = name.split('.').next().unwrap_or("").trim().to_string();
+    if name.is_empty() { "Other device".into() } else { name }
 }
