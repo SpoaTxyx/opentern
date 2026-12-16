@@ -10,9 +10,6 @@ msgstr "\n超预期 {0}{1}%"
 msgid "\nVol {0}"
 msgstr "\n成交量 {0}"
 
-msgid " What can I help you with?"
-msgstr " 有什么可以帮你？"
-
 msgid " · opens {0}"
 msgstr " · {0} 开市"
 
@@ -70,9 +67,6 @@ msgstr "%y年%-m月%-d日 %a %H:%M"
 
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日 %a %H:%M:%S"
-
-msgid "%b %-d"
-msgstr "%-m月%-d日"
 
 msgid "%b '%y"
 msgstr "%y年%-m月"
@@ -146,9 +140,6 @@ msgstr "24h 成交量"
 msgid "3M return"
 msgstr "3 个月收益"
 
-msgid "5-hour limit"
-msgstr "5 小时限额"
-
 msgid "50 SMA"
 msgstr "50 SMA"
 
@@ -188,9 +179,6 @@ msgstr "三个标签页中的实时订单簿：Book、Delta 和 DOM。打开 Tra
 #, message
 msgid "A market order has no price to move."
 msgstr "市价单没有可移动的价格。"
-
-msgid "A new agent panel"
-msgstr "全新的智能体面板"
 
 msgid "A sharper, calmer look"
 msgstr "更清晰、更沉静的外观"
@@ -246,9 +234,6 @@ msgstr ""
 
 msgid "API keys and passwords aren't included."
 msgstr "不包含 API 密钥和密码。"
-
-msgid "API price equivalent"
-msgstr "等值 API 价格"
 
 msgid "API token"
 msgstr "API 令牌"
@@ -359,22 +344,6 @@ msgid "Add to watchlist (Shift+Enter)"
 msgstr "加入自选 (Shift+Enter)"
 
 #, message
-msgid "Add {0}"
-msgstr "添加 {0}"
-
-#, message
-msgid "Add {0} to the chart"
-msgstr "将 {0} 添加到图表"
-
-#, message
-msgid "Added {0}"
-msgstr "已添加 {0}"
-
-#, message
-msgid "Added {0} to the chart"
-msgstr "已将 {0} 添加到图表"
-
-#, message
 msgid "Added {file} to the chart."
 msgstr "已将 {file} 添加到图表。"
 
@@ -398,12 +367,6 @@ msgstr "用于市价、止损和跟踪成交；限价按其价格成交"
 
 msgid "Against {0}"
 msgstr "相对 {0}"
-
-msgid "Agent"
-msgstr "代理"
-
-msgid "Agent panel"
-msgstr "代理面板"
 
 msgid "Alarm"
 msgstr "警报"
@@ -438,10 +401,6 @@ msgstr "价格刻度上的警报"
 msgid "Alerts only fire while Opentern is open."
 msgstr "只有 Opentern 打开时警报才会触发。"
 
-#, message
-msgid "Alerts: {0}"
-msgstr "警报：{0}"
-
 msgid "All"
 msgstr "全部"
 
@@ -462,15 +421,6 @@ msgstr "所有板块 (Esc)"
 
 msgid "All types"
 msgstr "全部类型"
-
-msgid "Allow"
-msgstr "允许"
-
-msgid "Allow for this chat"
-msgstr "在此对话中允许"
-
-msgid "Allowed"
-msgstr "已允许"
 
 msgid "Almaty"
 msgstr "阿拉木图"
@@ -548,30 +498,6 @@ msgstr "锚定成交量分布"
 msgid "Annotation tools"
 msgstr "注释工具"
 
-msgid "Answer a prompt"
-msgstr "回答提示"
-
-msgid "Antigravity asks before it edits files or runs commands."
-msgstr "Antigravity 在编辑文件或运行命令前会先询问。"
-
-msgid "Antigravity couldn't be started."
-msgstr "无法启动 Antigravity。"
-
-msgid "Antigravity didn't share your usage."
-msgstr "Antigravity 没有提供你的用量。"
-
-msgid "Antigravity in the agent panel"
-msgstr "代理面板支持 Antigravity"
-
-msgid "Antigravity took too long to answer."
-msgstr "Antigravity 响应时间过长。"
-
-msgid "Antigravity's answer couldn't be read."
-msgstr "无法读取 Antigravity 的响应。"
-
-msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
-msgstr "Antigravity 的自动模式：它自行判断哪些操作安全，不安全时会询问。"
-
 msgid "Any alert() call"
 msgstr "任意 alert() 调用"
 
@@ -581,14 +507,8 @@ msgstr "任选喜欢的颜色"
 msgid "Anzac Day"
 msgstr "澳新军团日"
 
-msgid "Applied a lab result"
-msgstr "已应用实验室结果"
-
 msgid "Applied to the chart."
 msgstr "已应用到图表。"
-
-msgid "Apply a lab result"
-msgstr "应用实验室结果"
 
 msgid "Apply best"
 msgstr "应用最佳"
@@ -647,9 +567,6 @@ msgstr "耶稣升天节"
 msgid "Asia-Pacific"
 msgstr "亚太"
 
-msgid "Ask first"
-msgstr "先询问"
-
 msgid "Asks"
 msgstr "卖盘"
 
@@ -658,9 +575,6 @@ msgstr "最近{win}内新增 (+) 或撤销 (−) 的卖单"
 
 msgid "Athens"
 msgstr "雅典"
-
-msgid "Attach files"
-msgstr "附加文件"
 
 msgid "Aug"
 msgstr "8月"
@@ -1216,27 +1130,8 @@ msgstr "较前收盘涨跌"
 msgid "Change the interval"
 msgstr "更改周期"
 
-msgid "Change the strategy settings"
-msgstr "更改策略设置"
-
-#, message
-msgid "Change the {what}"
-msgstr "更改{what}"
-
 msgid "Change {0}"
 msgstr "更改 {0}"
-
-#, message
-msgid "Change {0}'s inputs"
-msgstr "更改 {0} 的参数"
-
-#, message
-msgid "Changed the {what}"
-msgstr "已更改{what}"
-
-#, message
-msgid "Changed {0}'s inputs"
-msgstr "已更改 {0} 的参数"
 
 msgid "Change|button"
 msgstr "更改"
@@ -1295,25 +1190,11 @@ msgstr "聊天 ID"
 msgid "Chatham Islands"
 msgstr "查塔姆群岛"
 
-msgid "Chats"
-msgstr "对话"
-
-msgid "Check again"
-msgstr "重新检查"
-
 msgid "Check for updates"
 msgstr "检查更新"
 
 msgid "Check for updates automatically"
 msgstr "自动检查更新"
-
-#, message
-msgid "Check {0}"
-msgstr "检查 {0}"
-
-#, message
-msgid "Checked {0}"
-msgstr "已检查 {0}"
 
 msgid "Checking"
 msgstr "正在检查"
@@ -1380,12 +1261,6 @@ msgstr "公民日"
 
 msgid "Classic"
 msgstr "经典"
-
-msgid "Claude Code decides what's safe and asks only when it isn't sure."
-msgstr "由 Claude Code 判断是否安全，仅在不确定时询问。"
-
-msgid "Claude asks before it edits files or runs commands."
-msgstr "Claude 在编辑文件或运行命令前会询问。"
 
 msgid "Cleaner candles"
 msgstr "更清爽的 K 线"
@@ -1472,12 +1347,6 @@ msgstr "平仓"
 msgid "Close|price"
 msgstr "收盘"
 
-msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
-msgstr "Codex 在编辑文件或运行不确定是否安全的内容前会询问。"
-
-msgid "Codex works freely in your scripts folder and asks before going outside it."
-msgstr "Codex 可在脚本文件夹内自由工作，超出范围前会询问。"
-
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase 没有 {0} K 线"
@@ -1542,12 +1411,6 @@ msgstr "对比或添加品种"
 msgid "Compare symbol"
 msgstr "对比品种"
 
-msgid "Compare the indices"
-msgstr "对比指数"
-
-msgid "Compared the indices"
-msgstr "已对比指数"
-
 msgid "Completions in the Script Editor"
 msgstr "脚本编辑器中的自动补全"
 
@@ -1574,9 +1437,6 @@ msgstr "宪法日"
 
 msgid "Constitution Memorial Day"
 msgstr "宪法纪念日"
-
-msgid "Context now"
-msgstr "当前上下文"
 
 msgid "Continue"
 msgstr "继续"
@@ -1605,9 +1465,6 @@ msgstr "已复制到 {name}。"
 
 msgid "Coppock Curve"
 msgstr "科普克曲线"
-
-msgid "Copy"
-msgstr "复制"
 
 msgid "Copy entry"
 msgstr "复制入场价"
@@ -1687,10 +1544,6 @@ msgstr "无法创建文件夹：{e}"
 #, message
 msgid "Couldn't move it: {e}"
 msgstr "无法移动：{e}"
-
-#, message
-msgid "Couldn't open the clipboard: {e}"
-msgstr "无法打开剪贴板：{e}"
 
 #, message
 msgid "Couldn't paste it: {e}"
@@ -1775,10 +1628,6 @@ msgstr "无法启动调试器：{e}"
 msgid "Couldn't start the run."
 msgstr "无法开始运行。"
 
-#, message
-msgid "Couldn't start {0}: {e}"
-msgstr "无法启动 {0}：{e}"
-
 msgid "Couldn't update: {0}. Click to try again."
 msgstr "无法更新：{0}。点击重试。"
 
@@ -1809,10 +1658,6 @@ msgstr "创建警报 (Alt+A)"
 
 msgid "Create an alert"
 msgstr "创建警报"
-
-#, message
-msgid "Create {0}"
-msgstr "创建 {0}"
 
 msgid "Cross"
 msgstr "十字"
@@ -1937,9 +1782,6 @@ msgstr "12月"
 msgid "December"
 msgstr "十二月"
 
-msgid "Declined"
-msgstr "已拒绝"
-
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "更分明的层次、纤细的边框、更清新的绿色，对话框、菜单和控件也在深色与浅色下重新绘制。"
 
@@ -1992,20 +1834,12 @@ msgid "Delete this account"
 msgstr "删除此账户"
 
 #, message
-msgid "Delete {0}"
-msgstr "删除 {0}"
-
-#, message
 msgid "Delete {f}? Choose Delete again to confirm."
 msgstr "删除 {f}？再次选择“删除”以确认。"
 
 #, message
 msgid "Deleted the folder {dir}."
 msgstr "已删除文件夹 {dir}。"
-
-#, message
-msgid "Deleted {0}"
-msgstr "已删除 {0}"
 
 #, message
 msgid "Deleted {0}."
@@ -2020,9 +1854,6 @@ msgstr "差值"
 
 msgid "Denver"
 msgstr "丹佛"
-
-msgid "Deny"
-msgstr "拒绝"
 
 msgid "Depth"
 msgstr "深度"
@@ -2145,10 +1976,6 @@ msgstr "在 {0} 画水平线"
 msgid "Draw with replacement"
 msgstr "有放回抽样"
 
-#, message
-msgid "Draw {what}"
-msgstr "绘制{what}"
-
 msgid "Drawdown"
 msgstr "回撤"
 
@@ -2163,13 +1990,6 @@ msgstr "绘图"
 
 msgid "Drawings on the intervals you pick"
 msgstr "只在所选周期显示绘图"
-
-#, message
-msgid "Drew {what}"
-msgstr "已绘制{what}"
-
-msgid "Drop files to attach"
-msgstr "拖放文件以附加"
 
 msgid "Dubai"
 msgstr "迪拜"
@@ -2261,22 +2081,11 @@ msgstr "编辑警报"
 msgid "Edit index"
 msgstr "编辑指数"
 
-#, message
-msgid "Edit {0}"
-msgstr "编辑 {0}"
-
-#, message
-msgid "Edited {0}"
-msgstr "已编辑 {0}"
-
 msgid "Efficiency"
 msgstr "效率"
 
 msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
 msgstr "效率：样本外每根 K 线利润与样本内之比。高于 50% 通常视为稳健。"
-
-msgid "Effort"
-msgstr "思考强度"
 
 msgid "Elder Force Index"
 msgstr "艾达尔力度指数"
@@ -2307,12 +2116,6 @@ msgstr "天皇诞辰"
 
 msgid "End of Year Holiday"
 msgstr "年末假日"
-
-msgid "End the replay"
-msgstr "结束回放"
-
-msgid "Ended the replay"
-msgstr "已结束回放"
 
 msgid "Enter Opentern"
 msgstr "进入 Opentern"
@@ -2481,9 +2284,6 @@ msgstr "延长线"
 msgid "Extended trading hours"
 msgstr "延长交易时段"
 
-msgid "Extra high"
-msgstr "超高"
-
 msgid "Factor"
 msgstr "系数"
 
@@ -2562,10 +2362,6 @@ msgstr "筛选"
 msgid "Filters in symbol search"
 msgstr "品种搜索中的筛选"
 
-#, message
-msgid "Find files: {0}"
-msgstr "查找文件：{0}"
-
 msgid "First trade"
 msgstr "首笔交易"
 
@@ -2619,10 +2415,6 @@ msgstr "外汇时段"
 
 msgid "Forward one bar"
 msgstr "前进一根 K 线"
-
-#, message
-msgid "Found files: {0}"
-msgstr "已查找文件：{0}"
 
 msgid "Frankfurt"
 msgstr "法兰克福"
@@ -2851,9 +2643,6 @@ msgstr "隐藏侧栏"
 msgid "Hide toolbar"
 msgstr "隐藏工具栏"
 
-msgid "High"
-msgstr "高"
-
 msgid "High-low"
 msgstr "高低图"
 
@@ -3028,9 +2817,6 @@ msgstr "窗口较小时，先隐藏收藏的按钮，再一个一个隐藏其他
 msgid "In a pane of its own, below"
 msgstr "在下方独立窗格中"
 
-msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
-msgstr "采用智能体自己的配色，一键查看使用限额，并可用滑块调节思考深度。"
-
 msgid "In-sample P&L"
 msgstr "样本内盈亏"
 
@@ -3088,9 +2874,6 @@ msgstr "指数"
 msgid "Initial capital"
 msgstr "初始资金"
 
-msgid "Input"
-msgstr "输入"
-
 msgid "Inputs"
 msgstr "参数"
 
@@ -3099,9 +2882,6 @@ msgstr "输入可以共用一行、显示帮助，并在另一个输入开启前
 
 msgid "Inside"
 msgstr "内部"
-
-msgid "Install {0}"
-msgstr "安装 {0}"
 
 msgid "Installing {0}"
 msgstr "正在安装 {0}"
@@ -3123,9 +2903,6 @@ msgstr "反转刻度"
 
 msgid "Istanbul"
 msgstr "伊斯坦布尔"
-
-msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
-msgstr "它可以查询市场假日、分红、拆股和财报，并读取订单簿。"
 
 msgid "Italic"
 msgstr "斜体"
@@ -3339,10 +3116,6 @@ msgstr "先行线 B 长度"
 msgid "Least Squares Moving Average"
 msgstr "最小二乘移动平均线"
 
-#, message
-msgid "Leave members out of {0}"
-msgstr "将成分移出 {0}"
-
 msgid "Leave out of the index"
 msgstr "移出指数"
 
@@ -3354,10 +3127,6 @@ msgstr "左"
 
 msgid "Left Bars"
 msgstr "左侧 K 线数"
-
-#, message
-msgid "Left members out of {0}"
-msgstr "已将成分移出 {0}"
 
 msgid "Left shoulder"
 msgstr "左肩"
@@ -3440,20 +3209,8 @@ msgstr "列表菜单（双击重命名）"
 msgid "List of trades"
 msgstr "交易列表"
 
-msgid "List the indices"
-msgstr "列出指数"
-
-msgid "List your scripts"
-msgstr "列出你的脚本"
-
 msgid "List {0}"
 msgstr "列表 {0}"
-
-msgid "Listed the indices"
-msgstr "已列出指数"
-
-msgid "Listed your scripts"
-msgstr "已列出你的脚本"
 
 msgid "Live"
 msgstr "实时"
@@ -3467,9 +3224,6 @@ msgstr "第 {line} 行，第 {col} 列      空格：{0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "已加载 {0}/{1}…"
-
-msgid "Loading models"
-msgstr "正在加载模型"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3532,38 +3286,6 @@ msgstr "多头持仓"
 msgid "Long {0}"
 msgstr "多头 {0}"
 
-msgid "Look at the chart"
-msgstr "查看图表"
-
-msgid "Look at the drawings"
-msgstr "查看绘图"
-
-msgid "Look at the paper account"
-msgstr "查看模拟账户"
-
-#, message
-msgid "Look at {0}"
-msgstr "查看 {0}"
-
-msgid "Look up indicators"
-msgstr "查找指标"
-
-msgid "Looked at the chart"
-msgstr "已查看图表"
-
-msgid "Looked at the drawings"
-msgstr "已查看绘图"
-
-msgid "Looked at the paper account"
-msgstr "已查看模拟账户"
-
-#, message
-msgid "Looked at {0}"
-msgstr "已查看 {0}"
-
-msgid "Looked up indicators"
-msgstr "已查找指标"
-
 msgid "Los Angeles"
 msgstr "洛杉矶"
 
@@ -3581,9 +3303,6 @@ msgstr "亏损交易"
 
 msgid "Lot size"
 msgstr "手数"
-
-msgid "Low"
-msgstr "低"
 
 msgid "Lower"
 msgstr "下轨"
@@ -3673,10 +3392,6 @@ msgid "MR"
 msgstr ""
 
 #, message
-msgid "Made the index {0}"
-msgstr "已创建指数 {0}"
-
-#, message
 msgid "Made {name}."
 msgstr "已创建 {name}。"
 
@@ -3715,10 +3430,6 @@ msgstr "创建副本以编辑"
 
 msgid "Make another account first"
 msgstr "请先创建另一个账户"
-
-#, message
-msgid "Make the index {0}"
-msgstr "创建指数 {0}"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "拉高面板即可查看权益曲线。"
@@ -3795,9 +3506,6 @@ msgstr "马丁·路德·金纪念日"
 msgid "Mass Index"
 msgstr "质量指数"
 
-msgid "Max"
-msgstr "最大"
-
 msgid "Max DD"
 msgstr "最大回撤"
 
@@ -3867,9 +3575,6 @@ msgstr "盈亏中位数"
 msgid "Median max drawdown"
 msgstr "最大回撤中位数"
 
-msgid "Medium"
-msgstr "中"
-
 msgid "Memorial Day"
 msgstr "阵亡将士纪念日"
 
@@ -3909,17 +3614,11 @@ msgstr "中间"
 msgid "Millions, billions"
 msgstr "万、亿"
 
-msgid "Minimal"
-msgstr "最小"
-
 msgid "Minimize|window"
 msgstr "最小化"
 
 msgid "Minutes"
 msgstr "分钟"
-
-msgid "Model"
-msgstr "模型"
 
 msgid "Modified Schiff"
 msgstr "改良希夫"
@@ -3954,9 +3653,6 @@ msgstr "每月"
 
 msgid "Monthly charts everywhere"
 msgstr "所有交易所都有月线"
-
-msgid "Monthly limit"
-msgstr "每月限额"
 
 msgid "Months"
 msgstr "月"
@@ -4185,9 +3881,6 @@ msgstr "新西兰"
 msgid "New account"
 msgstr "新建账户"
 
-msgid "New chat"
-msgstr "新对话"
-
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -4196,9 +3889,6 @@ msgstr "新建指数"
 
 msgid "New layout"
 msgstr "新建布局"
-
-msgid "New line"
-msgstr "换行"
 
 msgid "New list"
 msgstr "新建列表"
@@ -4257,12 +3947,6 @@ msgstr "暂无警报"
 
 msgid "No bars came back."
 msgstr "未返回 K 线。"
-
-msgid "No chat mentions that."
-msgstr "没有对话提到它。"
-
-msgid "No chats yet"
-msgstr "暂无对话"
 
 msgid "No closed trades yet."
 msgstr "暂无已平仓交易。"
@@ -4386,14 +4070,8 @@ msgstr "暂无 {0}/{1} 汇率。"
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "暂无 {0}/{1} 汇率，请稍后重试。"
 
-msgid "None"
-msgstr "无"
-
 msgid "Norfolk Island"
 msgstr "诺福克岛"
-
-msgid "Not answered"
-msgstr "未回答"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4406,9 +4084,6 @@ msgstr "购买力不足，无法下单。"
 msgid "Not enough weeks of history yet"
 msgstr "历史周数尚不足"
 
-msgid "Not installed"
-msgstr "未安装"
-
 msgid "Not set up"
 msgstr "未设置"
 
@@ -4420,9 +4095,6 @@ msgstr "近期没有安排"
 
 msgid "Nothing defined yet."
 msgstr "尚无定义。"
-
-msgid "Nothing found"
-msgstr "未找到"
 
 msgid "Nothing has fired yet"
 msgstr "尚未触发"
@@ -4520,9 +4192,6 @@ msgstr "偏移"
 msgid "Ok"
 msgstr "确定"
 
-msgid "Older"
-msgstr "更早"
-
 msgid "On"
 msgstr "开"
 
@@ -4570,9 +4239,6 @@ msgstr "持仓量"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "电脑启动时自动打开 Opentern"
-
-msgid "Open Order flow"
-msgstr "打开订单流"
 
 msgid "Open P&L"
 msgstr "浮动盈亏"
@@ -4622,27 +4288,8 @@ msgstr "打开脚本文件夹"
 msgid "Open this formula"
 msgstr "打开此公式"
 
-#, message
-msgid "Open {0}"
-msgstr "打开 {0}"
-
-#, message
-msgid "Open {0} in the editor"
-msgstr "在编辑器中打开 {0}"
-
 msgid "Open, high, low and close values"
 msgstr "开、高、低、收数值"
-
-msgid "Opened Order flow"
-msgstr "已打开订单流"
-
-#, message
-msgid "Opened {0}"
-msgstr "已打开 {0}"
-
-#, message
-msgid "Opened {0} in the editor"
-msgstr "已在编辑器中打开 {0}"
 
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "电脑启动时可以自动打开 Opentern：设置 → 常规 → 启动。"
@@ -4764,9 +4411,6 @@ msgstr "样本外 K 线数"
 msgid "Outline"
 msgstr "大纲"
 
-msgid "Output"
-msgstr "输出"
-
 msgid "Outputs"
 msgstr "输出"
 
@@ -4833,14 +4477,6 @@ msgstr "模拟账户"
 msgid "Paper trading"
 msgstr "模拟交易"
 
-#, message
-msgid "Paper trading: {a}"
-msgstr "模拟交易：{a}"
-
-#, message
-msgid "Paper {0} {1} {2}"
-msgstr "模拟 {0} {1} {2}"
-
 msgid "Parabolic SAR"
 msgstr "抛物线 SAR"
 
@@ -4858,9 +4494,6 @@ msgstr "密码"
 
 msgid "Password saved in your keychain"
 msgstr "密码已保存在钥匙串中"
-
-msgid "Paste an image"
-msgstr "粘贴图片"
 
 msgid "Paste it anywhere."
 msgstr "可粘贴到任何地方。"
@@ -4965,9 +4598,6 @@ msgstr "选择要关注的市场"
 
 msgid "Pick two different inputs."
 msgstr "请选择两个不同的参数。"
-
-msgid "Pick your agent"
-msgstr "选择你的代理"
 
 msgid "Pick your first chart"
 msgstr "选择你的第一张图表"
@@ -5079,9 +4709,6 @@ msgstr "按 Enter 切换到 {0}"
 
 msgid "Press keys"
 msgstr "请按键"
-
-msgid "Previous 7 days"
-msgstr "过去 7 天"
 
 msgid "Previous bar"
 msgstr "上一根 K 线"
@@ -5280,16 +4907,6 @@ msgstr ""
 msgid "RVI"
 msgstr ""
 
-msgid "Ran the Strategy Lab"
-msgstr "已运行策略实验室"
-
-msgid "Ran the screener"
-msgstr "已运行筛选器"
-
-#, message
-msgid "Ran {0}"
-msgstr "已运行 {0}"
-
 msgid "Random"
 msgstr "随机"
 
@@ -5314,37 +4931,6 @@ msgstr "比率"
 msgid "Ray"
 msgstr "射线"
 
-msgid "Read from cache"
-msgstr "从缓存读取"
-
-msgid "Read the Strategy Report"
-msgstr "读取策略报告"
-
-msgid "Read the calendar"
-msgstr "读取日历"
-
-msgid "Read the chart's bars"
-msgstr "读取图表 K 线"
-
-msgid "Read the order book"
-msgstr "读取订单簿"
-
-msgid "Read the order book's changes"
-msgstr "读取订单簿变化"
-
-msgid "Read the scripting guide"
-msgstr "读取脚本指南"
-
-msgid "Read the seasonality"
-msgstr "读取季节性"
-
-msgid "Read the trades"
-msgstr "读取成交"
-
-#, message
-msgid "Read {0}"
-msgstr "读取 {0}"
-
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "使用 Upstox 账户获取印度实时价格。在 upstox.com/developer 创建应用并粘贴访问令牌（有效期至次日早晨）。"
 
@@ -5353,14 +4939,6 @@ msgstr "已实现"
 
 msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
 msgstr "立即再平衡：获取今日股本并据此设定权重，指数点位不变"
-
-#, message
-msgid "Rebalance {0}"
-msgstr "再平衡 {0}"
-
-#, message
-msgid "Rebalanced {0}"
-msgstr "已再平衡 {0}"
 
 msgid "Rebalances"
 msgstr "再平衡"
@@ -5468,10 +5046,6 @@ msgstr "移除指标"
 msgid "Remove section"
 msgstr "移除分组"
 
-#, message
-msgid "Remove {0}"
-msgstr "移除 {0}"
-
 msgid "Remove {0} indicators"
 msgstr "移除 {0} 个指标"
 
@@ -5480,13 +5054,6 @@ msgstr "移除 {k} 个指标"
 
 msgid "Remove {n} drawings"
 msgstr "移除 {n} 个绘图"
-
-msgid "Removed drawings"
-msgstr "已移除绘图"
-
-#, message
-msgid "Removed {0}"
-msgstr "已移除 {0}"
 
 msgid "Removes what's here for the items ticked above. A backup is saved first."
 msgstr "删除上方勾选项目的现有内容。会先保存备份。"
@@ -5514,10 +5081,6 @@ msgstr "替换并重启"
 
 msgid "Replay"
 msgstr "回放"
-
-#, message
-msgid "Replay: {a}"
-msgstr "回放：{a}"
 
 msgid "Republic Day"
 msgstr "共和国日"
@@ -5683,18 +5246,6 @@ msgstr "运行"
 
 msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
 msgstr "运行 IBKR 的 Client Portal 网关并登录，然后使用 IBKR:AAPL 这样的代码。需要 IBKR 行情订阅。"
-
-msgid "Run a command"
-msgstr "运行命令"
-
-msgid "Run the Strategy Lab"
-msgstr "运行策略实验室"
-
-msgid "Run the screener"
-msgstr "运行筛选器"
-
-msgid "Run this in a terminal"
-msgstr "在终端中运行此命令"
 
 msgid "Run-up"
 msgstr "上涨"
@@ -5887,38 +5438,11 @@ msgstr "滚动到最新 K 线"
 msgid "Search"
 msgstr "搜索"
 
-msgid "Search chats"
-msgstr "搜索对话"
-
-#, message
-msgid "Search for {0}"
-msgstr "搜索 {0}"
-
 msgid "Search lists"
 msgstr "搜索列表"
 
 msgid "Search shows prices"
 msgstr "搜索显示价格"
-
-#, message
-msgid "Search symbols: {0}"
-msgstr "搜索品种：{0}"
-
-#, message
-msgid "Search the web: {0}"
-msgstr "搜索网页：{0}"
-
-#, message
-msgid "Searched for {0}"
-msgstr "已搜索 {0}"
-
-#, message
-msgid "Searched symbols: {0}"
-msgstr "已搜索品种：{0}"
-
-#, message
-msgid "Searched the web: {0}"
-msgstr "已搜索网页：{0}"
 
 msgid "Seasonality"
 msgstr "季节性"
@@ -5955,9 +5479,6 @@ msgstr "卖出"
 
 msgid "Sell order filled."
 msgstr "卖单已成交。"
-
-msgid "Send"
-msgstr "发送"
 
 msgid "Send a test email"
 msgstr "发送测试邮件"
@@ -6149,9 +5670,6 @@ msgstr "昭和日"
 msgid "Showing {te}'s {td} instead."
 msgstr "改为显示 {te} 的 {td}。"
 
-msgid "Shows after your first message."
-msgstr "发送第一条消息后显示。"
-
 msgid "Shri Mahavir Jayanti"
 msgstr ""
 
@@ -6169,9 +5687,6 @@ msgstr "方向"
 
 msgid "Sigma"
 msgstr "西格玛"
-
-msgid "Sign in to {0}"
-msgstr "登录 {0}"
 
 msgid "Signal"
 msgstr "信号"
@@ -6351,22 +5866,6 @@ msgstr "起点"
 msgid "Start Sold and Bought again from now"
 msgstr "从现在起重新统计卖出和买入"
 
-#, message
-msgid "Start a helper: {0}"
-msgstr "启动助手：{0}"
-
-#, message
-msgid "Start a replay at {0}"
-msgstr "从 {0} 开始回放"
-
-#, message
-msgid "Started a helper: {0}"
-msgstr "已启动助手：{0}"
-
-#, message
-msgid "Started a replay at {0}"
-msgstr "已从 {0} 开始回放"
-
 msgid "Starting capital"
 msgstr "起始资金"
 
@@ -6402,12 +5901,6 @@ msgstr "带斜方形标记的阶梯线"
 
 msgid "Step one bar"
 msgstr "前进一根 K 线"
-
-msgid "Step the replay"
-msgstr "推进回放"
-
-msgid "Stepped the replay"
-msgstr "已推进回放"
 
 msgid "Stochastic"
 msgstr "随机指标"
@@ -6484,9 +5977,6 @@ msgstr "策略实验室设置"
 msgid "Strategy Report"
 msgstr "策略报告"
 
-msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
-msgstr "策略入场为蓝色或红色，出场为洋红色，下方显示订单名称和数量。在策略的属性中选择显示内容。"
-
 msgid "Strategy outperformance"
 msgstr "策略超额收益"
 
@@ -6520,22 +6010,11 @@ msgstr "色板"
 msgid "Swiss National Day"
 msgstr "瑞士国庆日"
 
-msgid "Switch agent"
-msgstr "切换代理"
-
 msgid "Switch to dark theme"
 msgstr "切换到深色主题"
 
 msgid "Switch to light theme"
 msgstr "切换到浅色主题"
-
-#, message
-msgid "Switch to {0}"
-msgstr "切换到 {0}"
-
-#, message
-msgid "Switched to {0}"
-msgstr "已切换到 {0}"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "切换品种不再重连整个自选列表，交易所不会再限制你，价格也持续更新。"
@@ -6596,9 +6075,6 @@ msgstr "台湾光复节"
 
 msgid "Taiwan Stock Exchange"
 msgstr ""
-
-msgid "Take a picture of the chart"
-msgstr "截取图表图片"
 
 msgid "Take a snapshot (Alt+S)"
 msgstr "截取快照 (Alt+S)"
@@ -6726,9 +6202,6 @@ msgstr "未能加载纽约联储的利率。"
 msgid "The account was reset."
 msgstr "账户已重置。"
 
-msgid "The agent knows more"
-msgstr "智能体知道得更多"
-
 msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
 msgstr "“运行”旁边的虫子按钮让脚本逐根 K 线执行，并显示每根 K 线上每个变量的值。"
 
@@ -6848,12 +6321,6 @@ msgstr "那里已有名为 {name} 的项目。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "此市场没有免费的订单簿。加密货币交易所有。"
 
-msgid "There's no image or file on the clipboard."
-msgstr "剪贴板中没有图片或文件。"
-
-msgid "Thinking"
-msgstr "思考中"
-
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "该数据服务不在你所在地区提供服务。换一个代理或 VPN 服务器可能有用。"
@@ -6896,16 +6363,8 @@ msgstr "周四"
 msgid "Thursday"
 msgstr "星期四"
 
-#, message
-msgid "Tick members of {0}"
-msgstr "勾选 {0} 的成分"
-
 msgid "Tick the inputs to vary."
 msgstr "请勾选要变化的参数。"
-
-#, message
-msgid "Ticked members of {0}"
-msgstr "已勾选 {0} 的成分"
 
 msgid "Tidier positions"
 msgstr "更简明的持仓"
@@ -6955,9 +6414,6 @@ msgstr "明天"
 msgid "Tone"
 msgstr "提示音"
 
-msgid "Took a picture of the chart"
-msgstr "已截取图表图片"
-
 msgid "Top"
 msgstr "顶部"
 
@@ -6993,9 +6449,6 @@ msgstr "交易已开启：点击买盘在该价买入，点击卖盘在该价卖
 
 msgid "Trade links"
 msgstr "交易连线"
-
-msgid "Trade marks as on TradingView"
-msgstr "与 TradingView 相同的交易标记"
 
 msgid "Trade {0} · {1}"
 msgstr "交易 {0} · {1}"
@@ -7147,9 +6600,6 @@ msgstr "美国"
 msgid "Ultimate Oscillator"
 msgstr "终极震荡指标"
 
-msgid "Ultra"
-msgstr "Ultra"
-
 msgid "Undo"
 msgstr "撤销"
 
@@ -7191,9 +6641,6 @@ msgstr "涨跌长度"
 
 msgid "Upcoming"
 msgstr "即将到来"
-
-msgid "Update Antigravity to see your usage here."
-msgstr "更新 Antigravity 以在此查看用量。"
 
 msgid "Update available"
 msgstr "有可用更新"
@@ -7281,14 +6728,8 @@ msgstr "上升趋势高亮"
 msgid "Use Exponential MA"
 msgstr "使用指数均线"
 
-msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
-msgstr "在 Claude 和 Codex 旁使用 Google 的 Antigravity CLI。它用你自己的登录运行你自己的 agy，能看到图表并使用相同的工具。"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "请使用类似 socks5://127.0.0.1:7890 或 http://127.0.0.1:7890 的地址"
-
-msgid "Use the Strategy Lab"
-msgstr "使用策略实验室"
 
 msgid "Use the default folder"
 msgstr "使用默认文件夹"
@@ -7296,26 +6737,11 @@ msgstr "使用默认文件夹"
 msgid "Use the gateway"
 msgstr "使用网关"
 
-msgid "Use the indices"
-msgstr "使用指数"
-
-msgid "Use the screener"
-msgstr "使用筛选器"
-
 msgid "Use the system's title bar"
 msgstr "使用系统标题栏"
 
 msgid "Use this style for new drawings of this kind"
 msgstr "将此样式用于同类新绘图"
-
-msgid "Used the Strategy Lab"
-msgstr "已使用策略实验室"
-
-msgid "Used the indices"
-msgstr "已使用指数"
-
-msgid "Used the screener"
-msgstr "已使用筛选器"
 
 msgid "Using your computer's proxy: {u}"
 msgstr "正在使用电脑的代理：{u}"
@@ -7441,9 +6867,6 @@ msgstr "WMA 长度"
 msgid "Waiting at this price"
 msgstr "在此价位等待"
 
-msgid "Waiting for your answer"
-msgstr "正在等待你的回答"
-
 msgid "Waiting to buy"
 msgstr "等待买入"
 
@@ -7477,10 +6900,6 @@ msgstr "监视前 {MAX_LIST} 个品种。"
 msgid "Watchlist"
 msgstr "自选"
 
-#, message
-msgid "Watchlist: {0}"
-msgstr "自选：{0}"
-
 msgid "Watchlists"
 msgstr "自选列表"
 
@@ -7504,15 +6923,6 @@ msgstr "周"
 
 msgid "Weekly"
 msgstr "每周"
-
-msgid "Weekly (Opus)"
-msgstr "每周 (Opus)"
-
-msgid "Weekly (Sonnet)"
-msgstr "每周 (Sonnet)"
-
-msgid "Weekly limit"
-msgstr "每周限额"
 
 msgid "Weeks"
 msgstr "周"
@@ -7601,9 +7011,6 @@ msgstr "伍迪"
 msgid "Woodies CCI"
 msgstr "伍迪 CCI"
 
-msgid "Working"
-msgstr "工作中"
-
 msgid "Workspace 1"
 msgstr "工作区 1"
 
@@ -7636,10 +7043,6 @@ msgstr "工作区"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "工作区就像浏览器的标签页：每个都有自己的布局和绘图。新工作区从空白开始，自动保存可在布局菜单中关闭。"
-
-#, message
-msgid "Wrote {0}"
-msgstr "已写入 {0}"
 
 msgid "XABCD pattern"
 msgstr "XABCD 形态"
@@ -7739,9 +7142,6 @@ msgstr "电脑的代理（{u}）没有响应：直接连接"
 msgid "Your computer's proxy isn't answering"
 msgstr "电脑的代理没有响应"
 
-msgid "Your conversations with your agents show up here."
-msgstr "你与代理的对话会显示在这里。"
-
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "你的常用图表样式。它适用于整个应用中的所有图表"
 
@@ -7778,9 +7178,6 @@ msgstr "苏黎世"
 msgid "[Ln {l}]"
 msgstr "[第 {l} 行]"
 
-msgid "a drawing"
-msgstr "一个绘图"
-
 msgid "above"
 msgstr "高于"
 
@@ -7798,16 +7195,6 @@ msgstr "买入"
 
 msgid "by"
 msgstr "步长"
-
-msgid "chart layout"
-msgstr "图表布局"
-
-#, message
-msgid "chart type to {0}"
-msgstr "图表类型为 {0}"
-
-msgid "chart view"
-msgstr "图表视图"
 
 msgid "close"
 msgstr "收盘"
@@ -7881,10 +7268,6 @@ msgstr "卖出"
 msgid "to"
 msgstr "到"
 
-#, message
-msgid "view to {0}"
-msgstr "视图到 {0}"
-
 msgid "vs 200 SMA"
 msgstr "较 200 SMA"
 
@@ -7938,10 +7321,6 @@ msgstr "此品种没有 {0} K 线。"
 msgid "{0} bars aren't available for {1}."
 msgstr "{1} 没有 {0} K 线。"
 
-#, message
-msgid "{0} comparison"
-msgstr "与 {0} 对比"
-
 msgid "{0} contracts"
 msgstr "{0} 张合约"
 
@@ -7968,9 +7347,6 @@ msgstr "{0} 没有可尝试的值。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} 有未保存的更改：再次关闭将放弃。"
 
-msgid "{0} isn't installed"
-msgstr "{0} 未安装"
-
 msgid "{0} left"
 msgstr "剩余{0}"
 
@@ -7995,9 +7371,6 @@ msgstr "{took} 内运行 {0} 次。"
 
 msgid "{0} starts at {1}"
 msgstr "{0}从 {1} 起"
-
-msgid "{0} steps"
-msgstr "{0} 步"
 
 msgid "{0} symbols"
 msgstr "{0} 个品种"
@@ -8037,12 +7410,6 @@ msgstr "{0}% 不透明度"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}，基点 {1}。"
-
-msgid "{0}-day limit"
-msgstr "{0} 天限额"
-
-msgid "{0}-hour limit"
-msgstr "{0} 小时限额"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}：Yahoo 已没有此品种，可能已更名或退市。按最后价格计算。可通过“编辑”替换。"
@@ -8141,27 +7508,12 @@ msgstr "剩余 {left}"
 msgid "{mm} min"
 msgstr "{mm}分钟"
 
-msgid "{m}-minute limit"
-msgstr "{m} 分钟限额"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name} 正在限制请求，{min} 分钟后重试。"
 
-#, message
-msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
-msgstr "{name} 未登录。请在终端运行一次 {cmd} 登录，然后重试。"
-
 msgid "{name} refused the key. Check it and save again."
 msgstr "{name} 拒绝了密钥。请检查后重新保存。"
-
-#, message
-msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
-msgstr "{name} 意外停止。重新发送消息即可继续。"
-
-#, message
-msgid "{name} stopped: {err}"
-msgstr "{name} 已停止：{err}"
 
 #, message
 msgid "{n} alerts fired while Opentern was closed"

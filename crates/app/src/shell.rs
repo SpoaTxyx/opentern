@@ -46,11 +46,10 @@ pub enum Widget {
     Calendar,
     News,
     Notifications,
-    Claude,
 }
 
 impl Widget {
-    pub const ALL: [Widget; 9] = [
+    pub const ALL: [Widget; 8] = [
         Widget::Watchlist,
         Widget::Alerts,
         Widget::ObjectTree,
@@ -59,7 +58,6 @@ impl Widget {
         Widget::Calendar,
         Widget::News,
         Widget::Notifications,
-        Widget::Claude,
     ];
 
     pub(crate) fn icon(self) -> &'static str {
@@ -72,7 +70,6 @@ impl Widget {
             Widget::Calendar => ph::CALENDAR_DOTS,
             Widget::News => ph::NEWSPAPER,
             Widget::Notifications => ph::BELL_SIMPLE,
-            Widget::Claude => ph::SPARKLE,
         }
     }
 
@@ -86,7 +83,6 @@ impl Widget {
             Widget::Calendar => nt!("Calendar"),
             Widget::News => nt!("News"),
             Widget::Notifications => nt!("Notifications"),
-            Widget::Claude => nt!("Agent"),
         }
     }
 }
@@ -134,6 +130,7 @@ impl Tab {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Arrangement {
+    #[serde(deserialize_with = "known_widget")]
     pub widget: Option<Widget>,
     pub widget_w: f32,
     #[serde(deserialize_with = "known_tab")]
@@ -165,6 +162,21 @@ pub struct Arrangement {
     /// What a cell that was never shown, or a chart in its own window,
     /// starts with (the layout menu's "New charts").
     pub new_chart: crate::multi::NewChart,
+}
+
+/// A widget that's gone (the agent panel, removed in this fork) reads as
+/// none, so the rest of the arrangement is kept.
+fn known_widget<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<Widget>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Saved {
+        Widget(Widget),
+        Gone(serde::de::IgnoredAny),
+    }
+    Ok(match Option::<Saved>::deserialize(d)? {
+        Some(Saved::Widget(w)) => Some(w),
+        _ => None,
+    })
 }
 
 /// A tab that's gone (the Alerts log, now in the Alerts panel) reads as
@@ -1238,18 +1250,7 @@ impl App {
             ui.spacing_mut().item_spacing.y = 4.0;
             for wd in Widget::ALL {
                 let active = self.layout.widget == Some(wd);
-                let resp = if wd == Widget::Claude {
-                    crate::claude::mark::rail_button(ui, t, tr(wd.title()), active, 34.0)
-                } else {
-                    w::tool_button(ui, t, wd.icon(), tr(wd.title()), active, 34.0)
-                };
-                // An agent waiting for an answer, or done meanwhile.
-                if wd == Widget::Claude
-                    && let Some(c) = self.claude.dot(t)
-                {
-                    let dot = resp.rect.right_top() + vec2(-8.0, 8.0);
-                    ui.painter().circle_filled(dot, 3.5, c);
-                }
+                let resp = w::tool_button(ui, t, wd.icon(), tr(wd.title()), active, 34.0);
                 if wd == Widget::Notifications && self.notes.unread > 0 {
                     let dot = resp.rect.right_top() + vec2(-8.0, 8.0);
                     ui.painter().circle_filled(dot, 3.5, t.accent);
@@ -1400,7 +1401,7 @@ impl App {
             .inner_margin(Margin::symmetric(12, 10))
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                if !matches!(widget, Widget::Watchlist | Widget::Alerts | Widget::Claude) {
+                if !matches!(widget, Widget::Watchlist | Widget::Alerts) {
                     ui.horizontal(|ui| {
                         ui.set_height(26.0);
                         ui.label(egui::RichText::new(tr(widget.title())).font(theme::semibold(14.0)));
@@ -1424,7 +1425,6 @@ impl App {
                     Widget::ObjectTree => self.objects_widget(ui, t),
                     Widget::Alerts => self.alerts_widget(ui, t),
                     Widget::Notifications => self.notifications_widget(ui, t),
-                    Widget::Claude => self.claude_widget(ui, t),
                     Widget::Hotlists => self.hotlists_widget(ui, t),
                     Widget::Dom => self.dom_widget(ui, t),
                     Widget::News => self.news_widget(ui, t),

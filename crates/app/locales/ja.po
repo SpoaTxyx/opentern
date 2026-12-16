@@ -10,9 +10,6 @@ msgstr "\nサプライズ {0}{1}%"
 msgid "\nVol {0}"
 msgstr "\n出来高 {0}"
 
-msgid " What can I help you with?"
-msgstr " ご用件をどうぞ"
-
 msgid " · opens {0}"
 msgstr " · 開場 {0}"
 
@@ -70,9 +67,6 @@ msgstr "%y年%-m月%-d日(%a) %H:%M"
 
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日(%a) %H:%M:%S"
-
-msgid "%b %-d"
-msgstr "%-m月%-d日"
 
 msgid "%b '%y"
 msgstr "%y年%-m月"
@@ -146,9 +140,6 @@ msgstr "24時間出来高"
 msgid "3M return"
 msgstr "3か月リターン"
 
-msgid "5-hour limit"
-msgstr "5時間の上限"
-
 msgid "50 SMA"
 msgstr "50 SMA"
 
@@ -188,9 +179,6 @@ msgstr "ライブの板を3つのタブで：Book、Delta、DOM。Tradeをオン
 #, message
 msgid "A market order has no price to move."
 msgstr "成行注文には動かす価格がありません。"
-
-msgid "A new agent panel"
-msgstr "新しいエージェントパネル"
 
 msgid "A sharper, calmer look"
 msgstr "よりくっきり、落ち着いた見た目"
@@ -246,9 +234,6 @@ msgstr ""
 
 msgid "API keys and passwords aren't included."
 msgstr "APIキーとパスワードは含まれません。"
-
-msgid "API price equivalent"
-msgstr "API料金換算"
 
 msgid "API token"
 msgstr "APIトークン"
@@ -359,22 +344,6 @@ msgid "Add to watchlist (Shift+Enter)"
 msgstr "ウォッチリストに追加 (Shift+Enter)"
 
 #, message
-msgid "Add {0}"
-msgstr "{0}を追加"
-
-#, message
-msgid "Add {0} to the chart"
-msgstr "{0}をチャートに追加"
-
-#, message
-msgid "Added {0}"
-msgstr "{0}を追加しました"
-
-#, message
-msgid "Added {0} to the chart"
-msgstr "{0}をチャートに追加しました"
-
-#, message
 msgid "Added {file} to the chart."
 msgstr "{file}をチャートに追加しました。"
 
@@ -398,12 +367,6 @@ msgstr "成行・逆指値・トレーリングの約定に適用。指値は指
 
 msgid "Against {0}"
 msgstr "{0}比"
-
-msgid "Agent"
-msgstr "エージェント"
-
-msgid "Agent panel"
-msgstr "エージェントパネル"
 
 msgid "Alarm"
 msgstr "アラーム"
@@ -438,10 +401,6 @@ msgstr "価格スケールにアラート"
 msgid "Alerts only fire while Opentern is open."
 msgstr "アラートはOpenternを開いている間だけ発動します。"
 
-#, message
-msgid "Alerts: {0}"
-msgstr "アラート: {0}"
-
 msgid "All"
 msgstr "すべて"
 
@@ -462,15 +421,6 @@ msgstr "全セクター (Esc)"
 
 msgid "All types"
 msgstr "すべての種類"
-
-msgid "Allow"
-msgstr "許可"
-
-msgid "Allow for this chat"
-msgstr "このチャットで許可"
-
-msgid "Allowed"
-msgstr "許可済み"
 
 msgid "Almaty"
 msgstr "アルマトイ"
@@ -548,30 +498,6 @@ msgstr "アンカー出来高プロファイル"
 msgid "Annotation tools"
 msgstr "注釈ツール"
 
-msgid "Answer a prompt"
-msgstr "質問に答える"
-
-msgid "Antigravity asks before it edits files or runs commands."
-msgstr "Antigravity はファイルの編集やコマンドの実行の前に確認します。"
-
-msgid "Antigravity couldn't be started."
-msgstr "Antigravity を起動できませんでした。"
-
-msgid "Antigravity didn't share your usage."
-msgstr "Antigravity から使用量を取得できませんでした。"
-
-msgid "Antigravity in the agent panel"
-msgstr "エージェントパネルに Antigravity"
-
-msgid "Antigravity took too long to answer."
-msgstr "Antigravity の応答に時間がかかりすぎました。"
-
-msgid "Antigravity's answer couldn't be read."
-msgstr "Antigravity の応答を読み取れませんでした。"
-
-msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
-msgstr "Antigravity の自動モード：安全かどうかを自分で判断し、安全でないときは確認します。"
-
 msgid "Any alert() call"
 msgstr "任意のalert()呼び出し"
 
@@ -581,14 +507,8 @@ msgstr "好きな色を選べます"
 msgid "Anzac Day"
 msgstr "アンザック・デー"
 
-msgid "Applied a lab result"
-msgstr "ラボの結果を適用しました"
-
 msgid "Applied to the chart."
 msgstr "チャートに適用しました。"
-
-msgid "Apply a lab result"
-msgstr "ラボの結果を適用"
 
 msgid "Apply best"
 msgstr "最良を適用"
@@ -647,9 +567,6 @@ msgstr "キリスト昇天祭"
 msgid "Asia-Pacific"
 msgstr "アジア太平洋"
 
-msgid "Ask first"
-msgstr "先に確認"
-
 msgid "Asks"
 msgstr "売り板"
 
@@ -658,9 +575,6 @@ msgstr "直近{win}に追加 (+) または取り消し (−) された売り注�
 
 msgid "Athens"
 msgstr "アテネ"
-
-msgid "Attach files"
-msgstr "ファイルを添付"
 
 msgid "Aug"
 msgstr "8月"
@@ -1216,27 +1130,8 @@ msgstr "前回終値からの変化"
 msgid "Change the interval"
 msgstr "時間足を変更"
 
-msgid "Change the strategy settings"
-msgstr "ストラテジー設定を変更"
-
-#, message
-msgid "Change the {what}"
-msgstr "{what}を変更"
-
 msgid "Change {0}"
 msgstr "{0}を変更"
-
-#, message
-msgid "Change {0}'s inputs"
-msgstr "{0}の入力を変更"
-
-#, message
-msgid "Changed the {what}"
-msgstr "{what}を変更しました"
-
-#, message
-msgid "Changed {0}'s inputs"
-msgstr "{0}の入力を変更しました"
 
 msgid "Change|button"
 msgstr "変更"
@@ -1295,25 +1190,11 @@ msgstr "チャット ID"
 msgid "Chatham Islands"
 msgstr "チャタム諸島"
 
-msgid "Chats"
-msgstr "チャット"
-
-msgid "Check again"
-msgstr "再確認"
-
 msgid "Check for updates"
 msgstr "更新を確認"
 
 msgid "Check for updates automatically"
 msgstr "自動で更新を確認"
-
-#, message
-msgid "Check {0}"
-msgstr "{0}を確認"
-
-#, message
-msgid "Checked {0}"
-msgstr "{0}を確認しました"
 
 msgid "Checking"
 msgstr "確認中"
@@ -1380,12 +1261,6 @@ msgstr "シビック・ホリデー"
 
 msgid "Classic"
 msgstr "クラシック"
-
-msgid "Claude Code decides what's safe and asks only when it isn't sure."
-msgstr "Claude Codeが安全性を判断し、確信がないときだけ確認します。"
-
-msgid "Claude asks before it edits files or runs commands."
-msgstr "Claudeはファイル編集やコマンド実行の前に確認します。"
 
 msgid "Cleaner candles"
 msgstr "すっきりしたローソク足"
@@ -1472,12 +1347,6 @@ msgstr "決済"
 msgid "Close|price"
 msgstr "終値"
 
-msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
-msgstr "Codexはファイル編集や安全か不明なものの実行前に確認します。"
-
-msgid "Codex works freely in your scripts folder and asks before going outside it."
-msgstr "Codexはスクリプトフォルダー内で自由に作業し、外に出る前に確認します。"
-
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbaseに{0}足はありません"
@@ -1542,12 +1411,6 @@ msgstr "比較または銘柄を追加"
 msgid "Compare symbol"
 msgstr "銘柄を比較"
 
-msgid "Compare the indices"
-msgstr "指数を比較"
-
-msgid "Compared the indices"
-msgstr "指数を比較しました"
-
 msgid "Completions in the Script Editor"
 msgstr "スクリプトエディターの入力補完"
 
@@ -1574,9 +1437,6 @@ msgstr "憲法記念日"
 
 msgid "Constitution Memorial Day"
 msgstr "憲法記念日"
-
-msgid "Context now"
-msgstr "現在のコンテキスト"
 
 msgid "Continue"
 msgstr "続ける"
@@ -1605,9 +1465,6 @@ msgstr "{name}にコピーしました。"
 
 msgid "Coppock Curve"
 msgstr "コポック曲線"
-
-msgid "Copy"
-msgstr "コピー"
 
 msgid "Copy entry"
 msgstr "エントリーをコピー"
@@ -1687,10 +1544,6 @@ msgstr "フォルダーを作成できません: {e}"
 #, message
 msgid "Couldn't move it: {e}"
 msgstr "移動できません: {e}"
-
-#, message
-msgid "Couldn't open the clipboard: {e}"
-msgstr "クリップボードを開けません: {e}"
 
 #, message
 msgid "Couldn't paste it: {e}"
@@ -1775,10 +1628,6 @@ msgstr "デバッガーを開始できませんでした: {e}"
 msgid "Couldn't start the run."
 msgstr "実行を開始できません。"
 
-#, message
-msgid "Couldn't start {0}: {e}"
-msgstr "{0}を起動できません: {e}"
-
 msgid "Couldn't update: {0}. Click to try again."
 msgstr "更新できません: {0}。クリックしてもう一度試してください。"
 
@@ -1809,10 +1658,6 @@ msgstr "アラートを作成 (Alt+A)"
 
 msgid "Create an alert"
 msgstr "アラートを作成"
-
-#, message
-msgid "Create {0}"
-msgstr "{0}を作成"
 
 msgid "Cross"
 msgstr "十字"
@@ -1937,9 +1782,6 @@ msgstr "12月"
 msgid "December"
 msgstr "12月"
 
-msgid "Declined"
-msgstr "拒否しました"
-
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "奥行きのあるレイヤー、細い境界線、より鮮やかな緑。ダイアログ、メニュー、操作部もダークとライトで描き直しました。"
 
@@ -1992,20 +1834,12 @@ msgid "Delete this account"
 msgstr "この口座を削除"
 
 #, message
-msgid "Delete {0}"
-msgstr "{0}を削除"
-
-#, message
 msgid "Delete {f}? Choose Delete again to confirm."
 msgstr "{f}を削除しますか? もう一度「削除」を選ぶと確定します。"
 
 #, message
 msgid "Deleted the folder {dir}."
 msgstr "フォルダー{dir}を削除しました。"
-
-#, message
-msgid "Deleted {0}"
-msgstr "{0}を削除しました"
 
 #, message
 msgid "Deleted {0}."
@@ -2020,9 +1854,6 @@ msgstr "デルタ"
 
 msgid "Denver"
 msgstr "デンバー"
-
-msgid "Deny"
-msgstr "拒否"
 
 msgid "Depth"
 msgstr "板"
@@ -2145,10 +1976,6 @@ msgstr "{0} に水平線を引く"
 msgid "Draw with replacement"
 msgstr "復元抽出"
 
-#, message
-msgid "Draw {what}"
-msgstr "{what}を描く"
-
 msgid "Drawdown"
 msgstr "ドローダウン"
 
@@ -2163,13 +1990,6 @@ msgstr "描画"
 
 msgid "Drawings on the intervals you pick"
 msgstr "選んだ時間足だけに描画を表示"
-
-#, message
-msgid "Drew {what}"
-msgstr "{what}を描きました"
-
-msgid "Drop files to attach"
-msgstr "ファイルをドロップして添付"
 
 msgid "Dubai"
 msgstr "ドバイ"
@@ -2261,22 +2081,11 @@ msgstr "アラートを編集"
 msgid "Edit index"
 msgstr "指数を編集"
 
-#, message
-msgid "Edit {0}"
-msgstr "{0}を編集"
-
-#, message
-msgid "Edited {0}"
-msgstr "{0}を編集しました"
-
 msgid "Efficiency"
 msgstr "効率"
 
 msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
 msgstr "効率: アウトオブサンプルの足あたり利益をインサンプルと比べた割合。50%超なら一般に堅牢とされます。"
-
-msgid "Effort"
-msgstr "思考レベル"
 
 msgid "Elder Force Index"
 msgstr "エルダー勢力指数"
@@ -2307,12 +2116,6 @@ msgstr "天皇誕生日"
 
 msgid "End of Year Holiday"
 msgstr "年末休業日"
-
-msgid "End the replay"
-msgstr "リプレイを終了"
-
-msgid "Ended the replay"
-msgstr "リプレイを終了しました"
 
 msgid "Enter Opentern"
 msgstr "Openternに入る"
@@ -2481,9 +2284,6 @@ msgstr "延長線"
 msgid "Extended trading hours"
 msgstr "時間外取引"
 
-msgid "Extra high"
-msgstr "最高"
-
 msgid "Factor"
 msgstr "係数"
 
@@ -2562,10 +2362,6 @@ msgstr "フィルター"
 msgid "Filters in symbol search"
 msgstr "銘柄検索のフィルター"
 
-#, message
-msgid "Find files: {0}"
-msgstr "ファイルを検索: {0}"
-
 msgid "First trade"
 msgstr "最初のトレード"
 
@@ -2619,10 +2415,6 @@ msgstr "FXセッション"
 
 msgid "Forward one bar"
 msgstr "1本進める"
-
-#, message
-msgid "Found files: {0}"
-msgstr "ファイルを検索しました: {0}"
 
 msgid "Frankfurt"
 msgstr "フランクフルト"
@@ -2851,9 +2643,6 @@ msgstr "サイドバーを隠す"
 msgid "Hide toolbar"
 msgstr "ツールバーを隠す"
 
-msgid "High"
-msgstr "高"
-
 msgid "High-low"
 msgstr "高値-安値"
 
@@ -3028,9 +2817,6 @@ msgstr "狭いウィンドウでは、まずお気に入りのボタンが、次
 msgid "In a pane of its own, below"
 msgstr "下の専用ペイン"
 
-msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
-msgstr "エージェントの色で表示され、使用量の上限はワンクリックで確認でき、どれだけ深く考えるかをスライダーで選べます。"
-
 msgid "In-sample P&L"
 msgstr "インサンプル損益"
 
@@ -3088,9 +2874,6 @@ msgstr "指数"
 msgid "Initial capital"
 msgstr "初期資金"
 
-msgid "Input"
-msgstr "入力"
-
 msgid "Inputs"
 msgstr "入力"
 
@@ -3099,9 +2882,6 @@ msgstr "入力は行を共有し、ヘルプを表示し、別の入力がオン
 
 msgid "Inside"
 msgstr "内側"
-
-msgid "Install {0}"
-msgstr "{0}をインストール"
 
 msgid "Installing {0}"
 msgstr "{0} をインストールしています"
@@ -3123,9 +2903,6 @@ msgstr "スケールを反転"
 
 msgid "Istanbul"
 msgstr "イスタンブール"
-
-msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
-msgstr "市場の休日、配当、株式分割、決算を調べ、板を読めます。"
 
 msgid "Italic"
 msgstr "斜体"
@@ -3339,10 +3116,6 @@ msgstr "先行スパンBの期間"
 msgid "Least Squares Moving Average"
 msgstr "最小二乗移動平均"
 
-#, message
-msgid "Leave members out of {0}"
-msgstr "{0}の構成銘柄を除外"
-
 msgid "Leave out of the index"
 msgstr "指数から除外"
 
@@ -3354,10 +3127,6 @@ msgstr "左"
 
 msgid "Left Bars"
 msgstr "左の足数"
-
-#, message
-msgid "Left members out of {0}"
-msgstr "{0}の構成銘柄を除外しました"
 
 msgid "Left shoulder"
 msgstr "左肩"
@@ -3440,20 +3209,8 @@ msgstr "リストメニュー (ダブルクリックで名前を変更)"
 msgid "List of trades"
 msgstr "トレード一覧"
 
-msgid "List the indices"
-msgstr "指数を一覧表示"
-
-msgid "List your scripts"
-msgstr "スクリプトを一覧表示"
-
 msgid "List {0}"
 msgstr "リスト {0}"
-
-msgid "Listed the indices"
-msgstr "指数を一覧表示しました"
-
-msgid "Listed your scripts"
-msgstr "スクリプトを一覧表示しました"
 
 msgid "Live"
 msgstr "ライブ"
@@ -3467,9 +3224,6 @@ msgstr "{line}行、{col}列      スペース: {0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{1}件中{0}件を読み込み済み…"
-
-msgid "Loading models"
-msgstr "モデルを読み込み中"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3532,38 +3286,6 @@ msgstr "買いポジション"
 msgid "Long {0}"
 msgstr "ロング {0}"
 
-msgid "Look at the chart"
-msgstr "チャートを見る"
-
-msgid "Look at the drawings"
-msgstr "描画を見る"
-
-msgid "Look at the paper account"
-msgstr "デモ口座を見る"
-
-#, message
-msgid "Look at {0}"
-msgstr "{0}を見る"
-
-msgid "Look up indicators"
-msgstr "インジケーターを調べる"
-
-msgid "Looked at the chart"
-msgstr "チャートを見ました"
-
-msgid "Looked at the drawings"
-msgstr "描画を見ました"
-
-msgid "Looked at the paper account"
-msgstr "デモ口座を見ました"
-
-#, message
-msgid "Looked at {0}"
-msgstr "{0}を見ました"
-
-msgid "Looked up indicators"
-msgstr "インジケーターを調べました"
-
 msgid "Los Angeles"
 msgstr "ロサンゼルス"
 
@@ -3581,9 +3303,6 @@ msgstr "負けトレード"
 
 msgid "Lot size"
 msgstr "ロットサイズ"
-
-msgid "Low"
-msgstr "低"
 
 msgid "Lower"
 msgstr "下限"
@@ -3673,10 +3392,6 @@ msgid "MR"
 msgstr ""
 
 #, message
-msgid "Made the index {0}"
-msgstr "指数{0}を作成しました"
-
-#, message
 msgid "Made {name}."
 msgstr "{name}を作成しました。"
 
@@ -3715,10 +3430,6 @@ msgstr "編集用のコピーを作成"
 
 msgid "Make another account first"
 msgstr "先に別の口座を作成してください"
-
-#, message
-msgid "Make the index {0}"
-msgstr "指数{0}を作成"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "パネルを高くすると資産曲線が表示されます。"
@@ -3795,9 +3506,6 @@ msgstr "キング牧師記念日"
 msgid "Mass Index"
 msgstr "マスインデックス"
 
-msgid "Max"
-msgstr "最大"
-
 msgid "Max DD"
 msgstr "最大DD"
 
@@ -3867,9 +3575,6 @@ msgstr "損益の中央値"
 msgid "Median max drawdown"
 msgstr "最大ドローダウンの中央値"
 
-msgid "Medium"
-msgstr "中"
-
 msgid "Memorial Day"
 msgstr "戦没将兵追悼記念日"
 
@@ -3909,17 +3614,11 @@ msgstr "中央"
 msgid "Millions, billions"
 msgstr "百万、十億"
 
-msgid "Minimal"
-msgstr "最小"
-
 msgid "Minimize|window"
 msgstr "最小化"
 
 msgid "Minutes"
 msgstr "分"
-
-msgid "Model"
-msgstr "モデル"
 
 msgid "Modified Schiff"
 msgstr "修正シフ"
@@ -3954,9 +3653,6 @@ msgstr "月次"
 
 msgid "Monthly charts everywhere"
 msgstr "どこでも月足チャート"
-
-msgid "Monthly limit"
-msgstr "月間の上限"
 
 msgid "Months"
 msgstr "月"
@@ -4185,9 +3881,6 @@ msgstr "ニュージーランド"
 msgid "New account"
 msgstr "新しい口座"
 
-msgid "New chat"
-msgstr "新しいチャット"
-
 msgid "New folder"
 msgstr "新しいフォルダー"
 
@@ -4196,9 +3889,6 @@ msgstr "新しい指数"
 
 msgid "New layout"
 msgstr "新しいレイアウト"
-
-msgid "New line"
-msgstr "改行"
 
 msgid "New list"
 msgstr "新しいリスト"
@@ -4257,12 +3947,6 @@ msgstr "アラートはまだありません"
 
 msgid "No bars came back."
 msgstr "足が届きませんでした。"
-
-msgid "No chat mentions that."
-msgstr "該当するチャットはありません。"
-
-msgid "No chats yet"
-msgstr "チャットはまだありません"
 
 msgid "No closed trades yet."
 msgstr "決済済みトレードはまだありません。"
@@ -4386,14 +4070,8 @@ msgstr "{0}/{1}の為替レートはまだありません。"
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "{0}/{1}の為替レートはまだありません。少し待ってお試しください。"
 
-msgid "None"
-msgstr "なし"
-
 msgid "Norfolk Island"
 msgstr "ノーフォーク島"
-
-msgid "Not answered"
-msgstr "未回答"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4406,9 +4084,6 @@ msgstr "この注文には買付余力が足りません。"
 msgid "Not enough weeks of history yet"
 msgstr "まだ十分な週数の履歴がありません"
 
-msgid "Not installed"
-msgstr "未インストール"
-
 msgid "Not set up"
 msgstr "未設定"
 
@@ -4420,9 +4095,6 @@ msgstr "予定はありません"
 
 msgid "Nothing defined yet."
 msgstr "まだ定義がありません。"
-
-msgid "Nothing found"
-msgstr "見つかりません"
 
 msgid "Nothing has fired yet"
 msgstr "まだ発動していません"
@@ -4520,9 +4192,6 @@ msgstr "オフセット"
 msgid "Ok"
 msgstr "OK"
 
-msgid "Older"
-msgstr "それ以前"
-
 msgid "On"
 msgstr "オン"
 
@@ -4570,9 +4239,6 @@ msgstr "オープンインタレスト"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "コンピューターの起動時に Opentern を自動で開く"
-
-msgid "Open Order flow"
-msgstr "オーダーフローを開く"
 
 msgid "Open P&L"
 msgstr "評価損益"
@@ -4622,27 +4288,8 @@ msgstr "スクリプトフォルダーを開く"
 msgid "Open this formula"
 msgstr "この式を開く"
 
-#, message
-msgid "Open {0}"
-msgstr "{0}を開く"
-
-#, message
-msgid "Open {0} in the editor"
-msgstr "{0}をエディターで開く"
-
 msgid "Open, high, low and close values"
 msgstr "始値、高値、安値、終値"
-
-msgid "Opened Order flow"
-msgstr "オーダーフローを開いた"
-
-#, message
-msgid "Opened {0}"
-msgstr "{0}を開きました"
-
-#, message
-msgid "Opened {0} in the editor"
-msgstr "{0}をエディターで開きました"
 
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "コンピューターの起動時に Opentern を開けます: 設定 → 一般 → 起動。"
@@ -4764,9 +4411,6 @@ msgstr "アウトオブサンプル足数"
 msgid "Outline"
 msgstr "アウトライン"
 
-msgid "Output"
-msgstr "出力"
-
 msgid "Outputs"
 msgstr "出力"
 
@@ -4833,14 +4477,6 @@ msgstr "デモ口座"
 msgid "Paper trading"
 msgstr "デモ取引"
 
-#, message
-msgid "Paper trading: {a}"
-msgstr "デモ取引: {a}"
-
-#, message
-msgid "Paper {0} {1} {2}"
-msgstr "デモ {0} {1} {2}"
-
 msgid "Parabolic SAR"
 msgstr "パラボリックSAR"
 
@@ -4858,9 +4494,6 @@ msgstr "パスワード"
 
 msgid "Password saved in your keychain"
 msgstr "パスワードはキーチェーンに保存済み"
-
-msgid "Paste an image"
-msgstr "画像を貼り付け"
 
 msgid "Paste it anywhere."
 msgstr "どこにでも貼り付けられます。"
@@ -4965,9 +4598,6 @@ msgstr "フォローする市場を選択"
 
 msgid "Pick two different inputs."
 msgstr "異なる入力を2つ選んでください。"
-
-msgid "Pick your agent"
-msgstr "エージェントを選択"
 
 msgid "Pick your first chart"
 msgstr "最初のチャートを選択"
@@ -5079,9 +4709,6 @@ msgstr "Enterで{0}に変更"
 
 msgid "Press keys"
 msgstr "キーを押してください"
-
-msgid "Previous 7 days"
-msgstr "過去7日間"
 
 msgid "Previous bar"
 msgstr "前の足"
@@ -5280,16 +4907,6 @@ msgstr ""
 msgid "RVI"
 msgstr ""
 
-msgid "Ran the Strategy Lab"
-msgstr "ストラテジーラボを実行しました"
-
-msgid "Ran the screener"
-msgstr "スクリーナーを実行しました"
-
-#, message
-msgid "Ran {0}"
-msgstr "{0}を実行しました"
-
 msgid "Random"
 msgstr "ランダム"
 
@@ -5314,37 +4931,6 @@ msgstr "比率"
 msgid "Ray"
 msgstr "レイ"
 
-msgid "Read from cache"
-msgstr "キャッシュから読み込み"
-
-msgid "Read the Strategy Report"
-msgstr "ストラテジーレポートを読む"
-
-msgid "Read the calendar"
-msgstr "カレンダーを読む"
-
-msgid "Read the chart's bars"
-msgstr "チャートの足を読む"
-
-msgid "Read the order book"
-msgstr "板を読む"
-
-msgid "Read the order book's changes"
-msgstr "板の変化を読む"
-
-msgid "Read the scripting guide"
-msgstr "スクリプトガイドを読む"
-
-msgid "Read the seasonality"
-msgstr "季節性を読む"
-
-msgid "Read the trades"
-msgstr "約定を読む"
-
-#, message
-msgid "Read {0}"
-msgstr "{0}を読む"
-
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
 
@@ -5353,14 +4939,6 @@ msgstr "実現"
 
 msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
 msgstr "今すぐリバランス: 本日の株式数を取得してウェイトを設定し、指数値は維持します"
-
-#, message
-msgid "Rebalance {0}"
-msgstr "{0}をリバランス"
-
-#, message
-msgid "Rebalanced {0}"
-msgstr "{0}をリバランスしました"
 
 msgid "Rebalances"
 msgstr "リバランス"
@@ -5468,10 +5046,6 @@ msgstr "インジケーターを削除"
 msgid "Remove section"
 msgstr "セクションを削除"
 
-#, message
-msgid "Remove {0}"
-msgstr "{0}を削除"
-
 msgid "Remove {0} indicators"
 msgstr "{0} 個のインジケーターを削除"
 
@@ -5480,13 +5054,6 @@ msgstr "インジケーターを{k}件削除"
 
 msgid "Remove {n} drawings"
 msgstr "描画を{n}件削除"
-
-msgid "Removed drawings"
-msgstr "描画を削除しました"
-
-#, message
-msgid "Removed {0}"
-msgstr "{0}を削除しました"
 
 msgid "Removes what's here for the items ticked above. A backup is saved first."
 msgstr "上でチェックした項目の既存データを削除します。先にバックアップを保存します。"
@@ -5514,10 +5081,6 @@ msgstr "置き換えて再起動"
 
 msgid "Replay"
 msgstr "リプレイ"
-
-#, message
-msgid "Replay: {a}"
-msgstr "リプレイ: {a}"
 
 msgid "Republic Day"
 msgstr "共和国記念日"
@@ -5683,18 +5246,6 @@ msgstr "実行"
 
 msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
 msgstr "IBKRのClient Portalゲートウェイを起動してログインし、IBKR:AAPL のような銘柄を使います。IBKRの市場データ契約が必要です。"
-
-msgid "Run a command"
-msgstr "コマンドを実行"
-
-msgid "Run the Strategy Lab"
-msgstr "ストラテジーラボを実行"
-
-msgid "Run the screener"
-msgstr "スクリーナーを実行"
-
-msgid "Run this in a terminal"
-msgstr "ターミナルで実行してください"
 
 msgid "Run-up"
 msgstr "ランアップ"
@@ -5887,38 +5438,11 @@ msgstr "最新の足へスクロール"
 msgid "Search"
 msgstr "検索"
 
-msgid "Search chats"
-msgstr "チャットを検索"
-
-#, message
-msgid "Search for {0}"
-msgstr "{0}を検索"
-
 msgid "Search lists"
 msgstr "リストを検索"
 
 msgid "Search shows prices"
 msgstr "検索に価格を表示"
-
-#, message
-msgid "Search symbols: {0}"
-msgstr "銘柄を検索: {0}"
-
-#, message
-msgid "Search the web: {0}"
-msgstr "ウェブを検索: {0}"
-
-#, message
-msgid "Searched for {0}"
-msgstr "{0}を検索しました"
-
-#, message
-msgid "Searched symbols: {0}"
-msgstr "銘柄を検索しました: {0}"
-
-#, message
-msgid "Searched the web: {0}"
-msgstr "ウェブを検索しました: {0}"
 
 msgid "Seasonality"
 msgstr "季節性"
@@ -5955,9 +5479,6 @@ msgstr "売り"
 
 msgid "Sell order filled."
 msgstr "売り注文が約定しました。"
-
-msgid "Send"
-msgstr "送信"
 
 msgid "Send a test email"
 msgstr "テストメールを送信"
@@ -6149,9 +5670,6 @@ msgstr "昭和の日"
 msgid "Showing {te}'s {td} instead."
 msgstr "代わりに{te}の{td}を表示しています。"
 
-msgid "Shows after your first message."
-msgstr "最初のメッセージの後に表示されます。"
-
 msgid "Shri Mahavir Jayanti"
 msgstr ""
 
@@ -6169,9 +5687,6 @@ msgstr "売買"
 
 msgid "Sigma"
 msgstr "シグマ"
-
-msgid "Sign in to {0}"
-msgstr "{0}にサインイン"
 
 msgid "Signal"
 msgstr "シグナル"
@@ -6351,22 +5866,6 @@ msgstr "開始"
 msgid "Start Sold and Bought again from now"
 msgstr "売られた・買われたを今からやり直す"
 
-#, message
-msgid "Start a helper: {0}"
-msgstr "ヘルパーを起動: {0}"
-
-#, message
-msgid "Start a replay at {0}"
-msgstr "{0}からリプレイを開始"
-
-#, message
-msgid "Started a helper: {0}"
-msgstr "ヘルパーを起動しました: {0}"
-
-#, message
-msgid "Started a replay at {0}"
-msgstr "{0}からリプレイを開始しました"
-
 msgid "Starting capital"
 msgstr "開始資金"
 
@@ -6402,12 +5901,6 @@ msgstr "ひし形付きステップライン"
 
 msgid "Step one bar"
 msgstr "1本進める"
-
-msgid "Step the replay"
-msgstr "リプレイを進める"
-
-msgid "Stepped the replay"
-msgstr "リプレイを進めました"
 
 msgid "Stochastic"
 msgstr "ストキャスティクス"
@@ -6484,9 +5977,6 @@ msgstr "ストラテジーラボ設定"
 msgid "Strategy Report"
 msgstr "ストラテジーレポート"
 
-msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
-msgstr "ストラテジーのエントリーは青か赤、エグジットはマゼンタで、その下に注文名と数量が表示されます。表示内容はストラテジーのプロパティで選べます。"
-
 msgid "Strategy outperformance"
 msgstr "ストラテジーの超過収益"
 
@@ -6520,22 +6010,11 @@ msgstr "スウォッチ"
 msgid "Swiss National Day"
 msgstr "スイス建国記念日"
 
-msgid "Switch agent"
-msgstr "エージェントを切り替え"
-
 msgid "Switch to dark theme"
 msgstr "ダークテーマに切り替え"
 
 msgid "Switch to light theme"
 msgstr "ライトテーマに切り替え"
-
-#, message
-msgid "Switch to {0}"
-msgstr "{0}に切り替え"
-
-#, message
-msgid "Switched to {0}"
-msgstr "{0}に切り替えました"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "銘柄を切り替えてもウォッチリスト全体が再接続されなくなりました。取引所に制限されず、価格も途切れません。"
@@ -6596,9 +6075,6 @@ msgstr "台湾光復節"
 
 msgid "Taiwan Stock Exchange"
 msgstr ""
-
-msgid "Take a picture of the chart"
-msgstr "チャートの画像を撮る"
 
 msgid "Take a snapshot (Alt+S)"
 msgstr "スナップショットを撮る (Alt+S)"
@@ -6726,9 +6202,6 @@ msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
 msgid "The account was reset."
 msgstr "口座をリセットしました。"
 
-msgid "The agent knows more"
-msgstr "エージェントがもっと詳しく"
-
 msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
 msgstr "「実行」の隣の虫のボタンで、スクリプトをバーごとに進め、各バーでの全変数の値を表示します。"
 
@@ -6848,12 +6321,6 @@ msgstr "{name}という名前のものがすでにあります。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "この市場には無料の板情報がありません。暗号資産の取引所にはあります。"
 
-msgid "There's no image or file on the clipboard."
-msgstr "クリップボードに画像もファイルもありません。"
-
-msgid "Thinking"
-msgstr "考え中"
-
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "このデータサービスはお使いの地域では提供されていません。別のプロキシまたは VPN サーバーなら利用できる場合があります。"
@@ -6896,16 +6363,8 @@ msgstr "木"
 msgid "Thursday"
 msgstr "木曜日"
 
-#, message
-msgid "Tick members of {0}"
-msgstr "{0}の構成銘柄を選択"
-
 msgid "Tick the inputs to vary."
 msgstr "変化させる入力にチェックを入れてください。"
-
-#, message
-msgid "Ticked members of {0}"
-msgstr "{0}の構成銘柄を選択しました"
 
 msgid "Tidier positions"
 msgstr "すっきりしたポジション"
@@ -6955,9 +6414,6 @@ msgstr "明日"
 msgid "Tone"
 msgstr "トーン"
 
-msgid "Took a picture of the chart"
-msgstr "チャートの画像を撮りました"
-
 msgid "Top"
 msgstr "上"
 
@@ -6993,9 +6449,6 @@ msgstr "取引オン: 買い板をクリックでその価格で買い、売り�
 
 msgid "Trade links"
 msgstr "取引の連結線"
-
-msgid "Trade marks as on TradingView"
-msgstr "TradingView と同じ売買マーク"
 
 msgid "Trade {0} · {1}"
 msgstr "トレード {0} · {1}"
@@ -7147,9 +6600,6 @@ msgstr "米国"
 msgid "Ultimate Oscillator"
 msgstr "アルティメットオシレーター"
 
-msgid "Ultra"
-msgstr "ウルトラ"
-
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -7191,9 +6641,6 @@ msgstr "UpDown 期間"
 
 msgid "Upcoming"
 msgstr "今後の予定"
-
-msgid "Update Antigravity to see your usage here."
-msgstr "ここで使用量を見るには Antigravity を更新してください。"
 
 msgid "Update available"
 msgstr "更新があります"
@@ -7281,14 +6728,8 @@ msgstr "上昇トレンドの強調"
 msgid "Use Exponential MA"
 msgstr "指数MAを使う"
 
-msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
-msgstr "Claude や Codex と並べて Google の Antigravity CLI を使えます。あなた自身のサインインで自分の agy を動かし、チャートを見て同じツールを使います。"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "socks5://127.0.0.1:7890 や http://127.0.0.1:7890 のようなアドレスを入力してください"
-
-msgid "Use the Strategy Lab"
-msgstr "ストラテジーラボを使う"
 
 msgid "Use the default folder"
 msgstr "既定のフォルダーを使う"
@@ -7296,26 +6737,11 @@ msgstr "既定のフォルダーを使う"
 msgid "Use the gateway"
 msgstr "ゲートウェイを使う"
 
-msgid "Use the indices"
-msgstr "指数を使う"
-
-msgid "Use the screener"
-msgstr "スクリーナーを使う"
-
 msgid "Use the system's title bar"
 msgstr "システムのタイトルバーを使う"
 
 msgid "Use this style for new drawings of this kind"
 msgstr "この種類の新しい描画にこのスタイルを使う"
-
-msgid "Used the Strategy Lab"
-msgstr "ストラテジーラボを使いました"
-
-msgid "Used the indices"
-msgstr "指数を使いました"
-
-msgid "Used the screener"
-msgstr "スクリーナーを使いました"
 
 msgid "Using your computer's proxy: {u}"
 msgstr "コンピューターのプロキシを使用中: {u}"
@@ -7441,9 +6867,6 @@ msgstr "WMA 期間"
 msgid "Waiting at this price"
 msgstr "この価格で待機中"
 
-msgid "Waiting for your answer"
-msgstr "回答を待っています"
-
 msgid "Waiting to buy"
 msgstr "買い待ち"
 
@@ -7477,10 +6900,6 @@ msgstr "最初の {MAX_LIST} 銘柄を監視します。"
 msgid "Watchlist"
 msgstr "ウォッチリスト"
 
-#, message
-msgid "Watchlist: {0}"
-msgstr "ウォッチリスト: {0}"
-
 msgid "Watchlists"
 msgstr "ウォッチリスト"
 
@@ -7504,15 +6923,6 @@ msgstr "週"
 
 msgid "Weekly"
 msgstr "週次"
-
-msgid "Weekly (Opus)"
-msgstr "週 (Opus)"
-
-msgid "Weekly (Sonnet)"
-msgstr "週 (Sonnet)"
-
-msgid "Weekly limit"
-msgstr "週間の上限"
 
 msgid "Weeks"
 msgstr "週"
@@ -7601,9 +7011,6 @@ msgstr "ウッディー"
 msgid "Woodies CCI"
 msgstr "ウッディーズCCI"
 
-msgid "Working"
-msgstr "作業中"
-
 msgid "Workspace 1"
 msgstr "ワークスペース 1"
 
@@ -7636,10 +7043,6 @@ msgstr "ワークスペース"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "ワークスペースはブラウザのタブのように使えます。それぞれに専用のレイアウトと描画があり、新しいワークスペースは空の状態から始まります。自動保存はレイアウトメニューでオフにできます。"
-
-#, message
-msgid "Wrote {0}"
-msgstr "{0}を書き込みました"
 
 msgid "XABCD pattern"
 msgstr "XABCDパターン"
@@ -7739,9 +7142,6 @@ msgstr "コンピューターのプロキシ ({u}) が応答しません: 直接
 msgid "Your computer's proxy isn't answering"
 msgstr "コンピューターのプロキシが応答しません"
 
-msgid "Your conversations with your agents show up here."
-msgstr "エージェントとの会話がここに表示されます。"
-
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
 
@@ -7778,9 +7178,6 @@ msgstr "チューリッヒ"
 msgid "[Ln {l}]"
 msgstr "[{l}行]"
 
-msgid "a drawing"
-msgstr "描画"
-
 msgid "above"
 msgstr "上"
 
@@ -7798,16 +7195,6 @@ msgstr "買い"
 
 msgid "by"
 msgstr "刻み"
-
-msgid "chart layout"
-msgstr "チャート配置"
-
-#, message
-msgid "chart type to {0}"
-msgstr "チャートタイプを{0}に"
-
-msgid "chart view"
-msgstr "チャート表示"
 
 msgid "close"
 msgstr "終値"
@@ -7881,10 +7268,6 @@ msgstr "売り"
 msgid "to"
 msgstr "終了"
 
-#, message
-msgid "view to {0}"
-msgstr "表示を{0}に"
-
 msgid "vs 200 SMA"
 msgstr "対 200 SMA"
 
@@ -7938,10 +7321,6 @@ msgstr "この銘柄では{0}足を利用できません。"
 msgid "{0} bars aren't available for {1}."
 msgstr "{1}では{0}足を利用できません。"
 
-#, message
-msgid "{0} comparison"
-msgstr "{0}との比較"
-
 msgid "{0} contracts"
 msgstr "{0}枚"
 
@@ -7968,9 +7347,6 @@ msgstr "{0}に試す値がありません。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0}に未保存の変更があります。もう一度閉じると破棄します。"
 
-msgid "{0} isn't installed"
-msgstr "{0}はインストールされていません"
-
 msgid "{0} left"
 msgstr "残り{0}"
 
@@ -7995,9 +7371,6 @@ msgstr "{took}で{0}回実行。"
 
 msgid "{0} starts at {1}"
 msgstr "{0}は{1}から"
-
-msgid "{0} steps"
-msgstr "{0}ステップ"
 
 msgid "{0} symbols"
 msgstr "{0}銘柄"
@@ -8037,12 +7410,6 @@ msgstr "不透明度 {0}%"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}、基準値 {1}。"
-
-msgid "{0}-day limit"
-msgstr "{0}日間の上限"
-
-msgid "{0}-hour limit"
-msgstr "{0}時間の上限"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahooにこの銘柄がなくなりました。名称変更または上場廃止の可能性があります。最後の価格で計算しています。編集から置き換えてください。"
@@ -8141,27 +7508,12 @@ msgstr "残り{left}"
 msgid "{mm} min"
 msgstr "{mm}分"
 
-msgid "{m}-minute limit"
-msgstr "{m}分間の上限"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name}がリクエストを制限しています。{min}分後に再試行します。"
 
-#, message
-msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
-msgstr "{name}はサインインしていません。ターミナルで{cmd}を一度実行してサインインし、再度お試しください。"
-
 msgid "{name} refused the key. Check it and save again."
 msgstr "{name} がキーを拒否しました。確認して、もう一度保存してください。"
-
-#, message
-msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
-msgstr "{name}が予期せず停止しました。もう一度メッセージを送ると続きから再開します。"
-
-#, message
-msgid "{name} stopped: {err}"
-msgstr "{name}が停止しました: {err}"
 
 #, message
 msgid "{n} alerts fired while Opentern was closed"
