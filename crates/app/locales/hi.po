@@ -777,6 +777,9 @@ msgstr "प्रति सिंबल बार"
 msgid "Bars style"
 msgstr "बार शैली"
 
+msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
+msgstr ""
+
 msgid "Base Line"
 msgstr "बेस लाइन"
 
@@ -1713,6 +1716,9 @@ msgstr "कर्सर"
 msgid "Custom"
 msgstr "कस्टम"
 
+msgid "Custom index"
+msgstr ""
+
 msgid "Custom indices"
 msgstr "कस्टम सूचकांक"
 
@@ -2294,6 +2300,10 @@ msgstr ""
 msgid "FRED · US macro and cycle data"
 msgstr ""
 
+#, message
+msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
+msgstr ""
+
 msgid "Factor"
 msgstr "फ़ैक्टर"
 
@@ -2422,6 +2432,9 @@ msgstr "फ़ॉरेक्स कैंडल ठीक"
 
 msgid "Forex sessions"
 msgstr "फ़ॉरेक्स सत्र"
+
+msgid "Formula"
+msgstr ""
 
 msgid "Forward one bar"
 msgstr "एक बार आगे"
@@ -4945,6 +4958,9 @@ msgstr "परिवर्तन दर"
 msgid "Ratio avg win / avg loss"
 msgstr "औसत लाभ / औसत हानि अनुपात"
 
+msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
+msgstr ""
+
 msgid "Ratios"
 msgstr "अनुपात"
 
@@ -6183,6 +6199,9 @@ msgstr "फ़ाइल खराब है। फिर निर्यात �
 msgid "That file is too big to import."
 msgstr "फ़ाइल आयात के लिए बहुत बड़ी है।"
 
+msgid "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist."
+msgstr ""
+
 #, message
 msgid "That isn't an OpenDesk Terminal export file."
 msgstr ""
@@ -6279,6 +6298,9 @@ msgstr "गेटवे URL https://localhost:5000 जैसा होना च
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "कनेक्शन टूटने पर इंस्टॉल कमांड फिर से कोशिश करता है, और अस्थायी फ़ोल्डर भर जाने पर कहीं और डाउनलोड करता है।"
+
+msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
+msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "मार्केट ओवरव्यू और इंडेक्स टैब में चार्ट आए: प्रदर्शन, सबसे आगे और पीछे, रोटेशन, सहसंबंध, मूल्यांकन और भी। हीटमैप के पास से चुनें।"

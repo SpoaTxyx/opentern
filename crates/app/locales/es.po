@@ -777,6 +777,9 @@ msgstr "Barras por símbolo"
 msgid "Bars style"
 msgstr "Estilo de barras"
 
+msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
+msgstr "Base 100 el primer día con precio de todos los componentes. Un componente sin precio un día cuenta a su último cierre; cambiar los componentes después mantiene el nivel continuo (sin saltos)."
+
 msgid "Base Line"
 msgstr "Línea base"
 
@@ -1713,6 +1716,9 @@ msgstr "Cursores"
 msgid "Custom"
 msgstr "Personalizado"
 
+msgid "Custom index"
+msgstr "Índice propio"
+
 msgid "Custom indices"
 msgstr "Índices personalizados"
 
@@ -2294,6 +2300,10 @@ msgstr "FRED rechazó la clave. Revísala en Ajustes → Proveedores de datos."
 msgid "FRED · US macro and cycle data"
 msgstr "FRED · Macro y ciclo económico de EE. UU."
 
+#, message
+msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
+msgstr "FRED:{id} aún no tiene datos guardados. Añade tu clave gratuita de FRED en Ajustes → Proveedores de datos y la app lo descargará."
+
 msgid "Factor"
 msgstr "Factor"
 
@@ -2422,6 +2432,9 @@ msgstr "Velas de forex corregidas"
 
 msgid "Forex sessions"
 msgstr "Sesiones de Forex"
+
+msgid "Formula"
+msgstr "Fórmula"
 
 msgid "Forward one bar"
 msgstr "Avanzar una barra"
@@ -4945,6 +4958,9 @@ msgstr "Tasa de cambio"
 msgid "Ratio avg win / avg loss"
 msgstr "Ratio ganancia media / pérdida media"
 
+msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
+msgstr "Ratio: A/B grafica un símbolo dividido entre otro, p. ej. AAPL/SPY, BTCUSDT/ETHUSDT o tu índice entre SPY. Ambas patas necesitan datos en los mismos instantes."
+
 msgid "Ratios"
 msgstr "Ratios"
 
@@ -6183,6 +6199,9 @@ msgstr "El archivo está dañado. Expórtalo otra vez."
 msgid "That file is too big to import."
 msgstr "El archivo es demasiado grande para importarlo."
 
+msgid "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist."
+msgstr "Esa fórmula no se entiende. Un ratio es A/B, p. ej. AAPL/SPY o BTCUSDT/ETHUSDT; ambas patas deben ser símbolos que existan."
+
 #, message
 msgid "That isn't an OpenDesk Terminal export file."
 msgstr "No es un archivo exportado de OpenDesk Terminal."
@@ -6279,6 +6298,9 @@ msgstr "La URL de la pasarela debe ser como https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "El comando de instalación vuelve a intentarlo cuando se corta la conexión y descarga en otro lugar cuando la carpeta temporal está llena."
+
+msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
+msgstr "El nivel parte de la base el primer día con precio de todos los componentes. Un componente sin precio un día cuenta a su último cierre. Cambiar los componentes o la ponderación inicia un nuevo tramo escalado para que el nivel no salte. Precios ajustados por splits; dividendos no incluidos."
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "El resumen del mercado y la pestaña Índices tienen gráficos: rendimiento, ganadores y perdedores, rotación, correlación, valoración y más. Elige uno junto al mapa de calor."

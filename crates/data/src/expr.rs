@@ -409,6 +409,43 @@ pub fn custom_formula(id: &str) -> Option<String> {
     custom_segments(id)?.pop().map(|(_, f)| f)
 }
 
+/// The custom indices as chart symbols (id, name), so symbol search can
+/// offer them and a formula can name one by its ticker. Registered by
+/// the app alongside the segments (`set_customs`).
+fn custom_syms() -> &'static std::sync::RwLock<Vec<Symbol>> {
+    static C: std::sync::OnceLock<std::sync::RwLock<Vec<Symbol>>> = std::sync::OnceLock::new();
+    C.get_or_init(Default::default)
+}
+
+/// Replaces the custom indices' symbols.
+pub fn set_custom_symbols(all: Vec<Symbol>) {
+    if let Ok(mut m) = custom_syms().write() {
+        *m = all;
+    }
+}
+
+/// The custom indices' symbols, as registered.
+pub fn custom_symbols() -> Vec<Symbol> {
+    custom_syms().read().map(|m| m.clone()).unwrap_or_default()
+}
+
+/// The legs of a formula or custom index, as full ids (empty for a plain
+/// symbol): a ratio's two sides, an index's current members. For the
+/// registry's provenance and for error messages that name the leg.
+pub fn legs_of(id: &str) -> Vec<String> {
+    let formula = if is_custom(id) {
+        custom_formula(id)
+    } else if is_expr(id) {
+        Some(id.to_string())
+    } else {
+        None
+    };
+    match formula.and_then(|f| parse(&f)) {
+        Some((_, legs)) => legs,
+        None => Vec::new(),
+    }
+}
+
 /// `e` with its legs renumbered through `map`.
 fn remap(e: &Expr, map: &[usize]) -> Expr {
     match e {
@@ -1019,6 +1056,31 @@ mod tests {
         assert_eq!(out.len(), 2);
         assert_eq!(out[0].close, 2.0);
         assert_eq!(out[1].close, 4.0);
+    }
+
+    #[test]
+    fn ratio_needs_aligned_times_and_survives_zero() {
+        let (e, _) = parse("A/B").unwrap();
+        // No shared time: no bar, rather than a made-up one.
+        let a = vec![bar(0, 10.0, 10.0, 10.0, 10.0)];
+        let b = vec![bar(1, 2.0, 2.0, 2.0, 2.0)];
+        assert!(combine(&e, &[a.clone(), b]).is_empty());
+        // A zero denominator is a gap, not infinity.
+        let b0 = vec![bar(0, 0.0, 0.0, 0.0, 0.0)];
+        assert!(combine(&e, &[a, b0]).is_empty());
+        assert!(e.eval(&[1.0, 0.0]).is_nan());
+    }
+
+    #[test]
+    fn legs_of_names_formula_and_index_members() {
+        assert_eq!(legs_of("NASDAQ:AAPL/NYSE:SPY"), ["NASDAQ:AAPL", "NYSE:SPY"]);
+        assert!(legs_of("NASDAQ:AAPL").is_empty());
+        set_customs([(
+            "CUSTOM:TESTIDX".to_string(),
+            vec![(i64::MIN, "0.5*NASDAQ:AAPL + 0.5*NYSE:SPY".to_string())],
+        )]);
+        assert_eq!(legs_of("CUSTOM:TESTIDX"), ["NASDAQ:AAPL", "NYSE:SPY"]);
+        set_customs([]);
     }
 
     #[test]

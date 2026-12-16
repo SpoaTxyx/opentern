@@ -12,7 +12,8 @@
 //! twice a day, spaced out; the UI never waits for them.
 
 use crate::fred::{self, Observation};
-use crate::provider::{Error, Result};
+use crate::provider::{Error, Live, Provider, Result};
+use opentern_core::{Bar, Symbol, Timeframe};
 use rusqlite::{Connection, params};
 use std::path::{Path, PathBuf};
 
@@ -137,6 +138,37 @@ impl History {
             .ok()
     }
 
+    /// Every period of a series, oldest first, each at its latest
+    /// vintage (the value as last published).
+    pub fn observations(&self, series_id: &str) -> Vec<Observation> {
+        let Ok(mut stmt) = self.conn.prepare(
+            "SELECT date, value, published FROM observations
+             WHERE series_id = ?1 ORDER BY date, published",
+        ) else {
+            return Vec::new();
+        };
+        let rows = stmt.query_map(params![series_id], |r| {
+            Ok(Observation {
+                date: r.get(0)?,
+                value: r.get(1)?,
+                published: r.get(2)?,
+            })
+        });
+        let mut out: Vec<Observation> = Vec::new();
+        if let Ok(rows) = rows {
+            for o in rows.flatten() {
+                // Ordered by vintage within a date: the last row of a
+                // date replaces the earlier ones.
+                if out.last().is_some_and(|l: &Observation| l.date == o.date) {
+                    *out.last_mut().expect("checked") = o;
+                } else {
+                    out.push(o);
+                }
+            }
+        }
+        out
+    }
+
     /// When a series was last updated (ms), 0 if never.
     pub fn updated_at(&self, series_id: &str) -> i64 {
         self.conn
@@ -180,6 +212,107 @@ fn db_err(e: rusqlite::Error) -> Error {
     Error::Bad(format!("history database: {e}"))
 }
 
+/// A FRED series as chart bars, from the local historical database:
+/// one bar per published period (open = high = low = close = value),
+/// so a macro series charts on its own and can be a ratio's leg
+/// (`NASDAQ:AAPL/FRED:DGS10`). No network here: the background update
+/// keeps `history.db` fresh, and without a FRED key there is simply
+/// nothing stored yet, which the error says plainly.
+pub struct FredSeries;
+
+fn date_ms(date: &str) -> Option<i64> {
+    // "YYYY-MM-DD" at UTC midnight, by civil arithmetic (no timezone:
+    // a macro period is a date, not a moment).
+    let mut it = date.split('-');
+    let (y, m, d): (i64, i64, i64) = (
+        it.next()?.parse().ok()?,
+        it.next()?.parse().ok()?,
+        it.next()?.parse().ok()?,
+    );
+    if it.next().is_some() || !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    // Days from civil (Howard Hinnant's algorithm).
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let days = era * 146_097 + doe - 719_468;
+    Some(days * 86_400_000)
+}
+
+fn obs_bars(obs: &[Observation]) -> Vec<Bar> {
+    obs.iter()
+        .filter_map(|o| {
+            Some(Bar {
+                time: date_ms(&o.date)?,
+                open: o.value,
+                high: o.value,
+                low: o.value,
+                close: o.value,
+                quote_volume: None,
+                volume: 0.0,
+            })
+        })
+        .collect()
+}
+
+impl FredSeries {
+    fn all(&self, sym: &Symbol) -> Result<Vec<Bar>> {
+        let id = sym.ticker();
+        let h = History::open()?;
+        let bars = obs_bars(&h.observations(id));
+        if bars.is_empty() {
+            return Err(Error::Bad(format!(
+                "FRED:{id} has no stored data yet. Add your free FRED key in \
+                 Settings → Data providers and the app will download it."
+            )));
+        }
+        Ok(bars)
+    }
+}
+
+impl Provider for FredSeries {
+    fn natives(&self) -> Vec<Timeframe> {
+        ["1D", "1W", "1M"].iter().filter_map(|t| Timeframe::parse(t)).collect()
+    }
+
+    fn latest(&self, sym: &Symbol, _tf: Timeframe, n: usize) -> Result<Vec<Bar>> {
+        let all = self.all(sym)?;
+        Ok(all[all.len().saturating_sub(n)..].to_vec())
+    }
+
+    fn since(&self, sym: &Symbol, _tf: Timeframe, start: i64) -> Result<Vec<Bar>> {
+        Ok(self.all(sym)?.into_iter().filter(|b| b.time >= start).collect())
+    }
+
+    fn before(&self, sym: &Symbol, _tf: Timeframe, end: i64, n: usize) -> Result<Vec<Bar>> {
+        let all: Vec<Bar> = self.all(sym)?.into_iter().filter(|b| b.time < end).collect();
+        Ok(all[all.len().saturating_sub(n)..].to_vec())
+    }
+
+    fn stream(&self, sym: &Symbol, tf: Timeframe, sink: &mut dyn FnMut(Live) -> bool) -> Result<()> {
+        // Official releases, not a live feed: show the latest stored
+        // value and re-check now and then (the background update may
+        // land a new release while the chart is open).
+        loop {
+            if let Some(b) = self.latest(sym, tf, 1)?.pop()
+                && !sink(Live::Bar(b))
+            {
+                return Ok(());
+            }
+            for _ in 0..240 {
+                std::thread::sleep(std::time::Duration::from_millis(500));
+                if !sink(Live::Idle) {
+                    return Ok(());
+                }
+            }
+        }
+    }
+}
+
 /// Updates the FRED catalogue if it is stale: one spaced request per
 /// series, incremental from the newest stored period (minus a year of
 /// overlap, so revisions land as new vintages). Runs on the caller's
@@ -211,6 +344,42 @@ pub fn update_fred(key: &str) -> Result<usize> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn fred_observations_become_bars_at_latest_vintage() {
+        let dir = std::env::temp_dir().join(format!("opendesk-hist-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut h = History::open_at(&dir.join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        let obs = vec![
+            Observation {
+                date: "2026-01-01".into(),
+                value: 4.0,
+                published: Some("2026-01-02".into()),
+            },
+            Observation {
+                date: "2026-01-01".into(),
+                value: 4.5,
+                published: Some("2026-02-01".into()),
+            },
+            Observation {
+                date: "2026-02-01".into(),
+                value: 5.0,
+                published: Some("2026-02-02".into()),
+            },
+        ];
+        h.store("DGS10", &obs, 1).unwrap();
+        let got = h.observations("DGS10");
+        assert_eq!(got.len(), 2);
+        assert_eq!(got[0].value, 4.5, "latest vintage wins");
+        let bars = obs_bars(&got);
+        assert_eq!(bars.len(), 2);
+        assert_eq!(bars[0].close, 4.5);
+        assert_eq!(bars[1].time - bars[0].time, 31 * 86_400_000);
+        assert_eq!(date_ms("1970-01-01"), Some(0));
+        assert_eq!(date_ms("2026-13-01"), None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     use super::*;
 
     fn obs(date: &str, value: f64, published: Option<&str>) -> Observation {

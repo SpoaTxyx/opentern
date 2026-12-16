@@ -424,11 +424,34 @@ impl SymbolSearch {
                 self.moved = false;
                 if completing.is_none()
                     && opentern_data::expr::is_expr(&self.query)
-                    && let Some(f) = opentern_data::expr::symbol(&self.query, &opentern_core::starter_watchlist())
+                    && let Some(f) = opentern_data::expr::symbol(&self.query, &known_for_formula(app))
                 {
                     self.results = vec![f];
                     self.got = self.seq;
                 }
+            }
+            ui.add_space(6.0);
+            // Ratio help, and a plain error when a formula doesn't read.
+            {
+                let q = self.query.trim();
+                let looks_formula = q.contains(['/', '+', '*', '(']) || q.contains(" - ");
+                let bad = looks_formula && opentern_data::expr::symbol(q, &known_for_formula(app)).is_none();
+                let (text, col) = if bad {
+                    (
+                        tr(
+                            "That formula doesn't read. A ratio is A/B, e.g. AAPL/SPY or BTCUSDT/ETHUSDT; both sides must be symbols that exist.",
+                        ),
+                        t.warn,
+                    )
+                } else {
+                    (
+                        tr(
+                            "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times.",
+                        ),
+                        t.text3,
+                    )
+                };
+                ui.label(egui::RichText::new(text).font(theme::regular(12.0)).color(col));
             }
             ui.add_space(6.0);
             if let Pick::Compare { mode } = &mut self.purpose {
@@ -465,7 +488,7 @@ impl SymbolSearch {
             // finish its last term with.
             let formula = completing
                 .as_ref()
-                .and_then(|_| opentern_data::expr::symbol(&self.query, &opentern_core::starter_watchlist()));
+                .and_then(|_| opentern_data::expr::symbol(&self.query, &known_for_formula(app)));
             let mut shown: Vec<Row> = Vec::new();
             if let Some(f) = formula {
                 shown.push(Row::Formula(f));
@@ -1010,6 +1033,14 @@ fn marked(
     }
     job.append(&text[at..], 0.0, fmt(color));
     job
+}
+
+/// Symbols a formula's bare tickers resolve against: the starter list
+/// plus the user's own indices, so `MYINDEX/SPY` reads.
+fn known_for_formula(app: &App) -> Vec<opentern_core::Symbol> {
+    let mut known = opentern_core::starter_watchlist();
+    known.extend(app.indices.symbols());
+    known
 }
 
 #[cfg(test)]

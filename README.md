@@ -61,9 +61,24 @@ alertas, índices propios y claves se quedan en tu PC.
 ## Estado
 
 En desarrollo activo. Identidad, interfaz en español, modos Investigación y
-Gráficos, registro de instrumentos con procedencia y las fuentes anteriores
-ya están; siguen el índice propio y la fórmula ratio graficables y el
-instalador de Windows. El binario y las carpetas de datos conservan de
+Gráficos, registro de instrumentos con procedencia, las fuentes anteriores,
+el índice propio y la fórmula ratio ya están; sigue el instalador de
+Windows.
+
+## Índice propio y ratio
+
+- **Índice propio**: en Índices → Nuevo índice, nombre y componentes
+  (buscador o una lista entera). Equiponderado por defecto —también
+  capitalización flotante o total—, base 100 el primer día con precio de
+  todos los componentes; un componente sin precio un día cuenta a su
+  último cierre, y cambiar componentes o ponderación no hace saltar el
+  nivel. Se grafica, busca y alerta como cualquier símbolo, con su
+  metodología y procedencia visibles.
+- **Ratio**: en el buscador, `A/B` —por ejemplo `AAPL/SPY`,
+  `BTCUSDT/ETHUSDT`, tu índice entre `SPY` o una acción entre una serie
+  macro `FRED:DGS10`—. Ambas patas necesitan datos en los mismos
+  instantes; la etiqueta de fuente muestra los componentes y el retraso
+  heredado, el peor de las patas. El binario y las carpetas de datos conservan de
 momento el nombre interno `opentern` por compatibilidad.
 
 ## Compilar

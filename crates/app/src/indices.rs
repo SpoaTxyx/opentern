@@ -7,7 +7,8 @@
 //! - **Free-float market cap.** Each member counts its public float
 //!   (Yahoo's `floatShares`, promoters' and locked-in holdings left out),
 //!   or all its shares, or equally; picked per index.
-//! - **Base 1000** on the first day every member has a price.
+//! - **Base 100** on the first day every member has a price (indices
+//!   saved with another base keep it). Equal weight by default.
 //! - **A divisor that keeps the level continuous.** Weights hold for a
 //!   segment of time; a rebalance (1 April and 1 October, NSE's schedule,
 //!   when the app sees the date pass; or any edit to the members, or
@@ -61,10 +62,12 @@ const SPLIT_TOLERANCE: f64 = 0.02;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Weighting {
     /// Public float only, as NSE.
-    #[default]
     FreeFloat,
     /// All shares outstanding.
     MarketCap,
+    /// Every member starts with the same weight: the default for a new
+    /// index (no share counts needed, nothing hidden).
+    #[default]
     Equal,
 }
 
@@ -143,8 +146,8 @@ impl Default for IndexDef {
             ticker: String::new(),
             name: String::new(),
             members: Vec::new(),
-            weighting: Weighting::FreeFloat,
-            base: 1000.0,
+            weighting: Weighting::Equal,
+            base: 100.0,
             segments: Vec::new(),
             pending: false,
             equal_fallback: false,
@@ -1445,7 +1448,8 @@ impl Indices {
         ix
     }
 
-    /// Tells the hub every index's segments.
+    /// Tells the hub every index's segments (and symbols, so search
+    /// offers them and formulas can name them).
     fn register(&self) {
         opentern_data::expr::set_customs(
             self.defs
@@ -1453,6 +1457,7 @@ impl Indices {
                 .filter(|d| d.ready())
                 .map(|d| (d.id(), d.hub_segments())),
         );
+        opentern_data::expr::set_custom_symbols(self.symbols());
     }
 
     pub fn by_ticker(&self, t: &str) -> Option<&IndexDef> {
@@ -2809,6 +2814,13 @@ pub(crate) fn method_note(def: &IndexDef) -> String {
             .unwrap_or_default()
     };
     let mut s = msg!("{}, base {}.", def.weighting.name(), def.base);
+    s.push('\n');
+    s.push_str(nt!(
+        "The level starts at the base on the first day every member has a price. \
+         A member with no price on a day counts at its last close. Changing the \
+         members or the weighting starts a new segment scaled so the level does \
+         not jump. Prices are split-adjusted; dividends are not included."
+    ));
     if def.equal_fallback {
         s.push('\n');
         s.push_str(nt!("Weighted equally for now: a member has no share count."));
@@ -3721,10 +3733,18 @@ impl IndexEditor {
                 t,
                 &mut self.weighting,
                 &[
+                    (Weighting::Equal, tr("Equal")),
                     (Weighting::FreeFloat, tr("Free float")),
                     (Weighting::MarketCap, tr("Full market cap")),
-                    (Weighting::Equal, tr("Equal")),
                 ],
+            );
+            ui.add_space(8.0);
+            ui.label(
+                egui::RichText::new(tr("Base 100 on the first day every member has a price. A member \
+                     with no price on a day counts at its last close; changing the \
+                     members later keeps the level continuous (no jump)."))
+                .font(theme::regular(12.0))
+                .color(t.text3),
             );
             ui.add_space(16.0);
             ui.horizontal(|ui| {
@@ -3945,8 +3965,19 @@ mod tests {
             name: "T".into(),
             members: ids.iter().map(|id| Symbol::bare(id)).collect(),
             weighting: w,
+            // The level expectations below are written at base 1000;
+            // a new index defaults to equal weight, base 100.
+            base: 1000.0,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn a_new_index_is_equal_weight_base_100() {
+        let d = IndexDef::default();
+        assert_eq!(d.weighting, Weighting::Equal);
+        assert_eq!(d.base, 100.0);
+        assert_eq!(Weighting::default(), Weighting::Equal);
     }
 
     #[test]
