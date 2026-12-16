@@ -536,7 +536,7 @@ fn write_zip(conn: &Connection, dir: &Path, items: &[Item], part: &Path) -> Resu
 // ------------------------------------------------------------------ importing
 
 fn not_ours() -> Error {
-    Error::Msg("That isn't an Opentern export file.".into())
+    Error::Msg("That isn't an OpenDesk Terminal export file.".into())
 }
 
 /// The file's table of contents, or a plain error saying why it can't be
@@ -554,7 +554,7 @@ pub fn read_manifest(path: &Path) -> Result<Manifest> {
     let m: Manifest = serde_json::from_str(&text).map_err(|_| not_ours())?;
     if m.format > FORMAT {
         return Err(Error::Msg(
-            "This file was made by a newer version of Opentern. Update Opentern to import it.".into(),
+            "This file was made by a newer version of OpenDesk Terminal. Update OpenDesk Terminal to import it.".into(),
         ));
     }
     Ok(m)
@@ -2077,13 +2077,13 @@ mod tests {
         std::fs::write(&junk, b"not a zip").unwrap();
         assert_eq!(
             read_manifest(&junk).unwrap_err().to_string(),
-            "That isn't an Opentern export file."
+            "That isn't an OpenDesk Terminal export file."
         );
         let other = tmp.path().join("other.zip");
         zip_of(&other, &[("hello.txt", b"hi")]);
         assert_eq!(
             read_manifest(&other).unwrap_err().to_string(),
-            "That isn't an Opentern export file."
+            "That isn't an OpenDesk Terminal export file."
         );
         let newer = tmp.path().join("newer.opentern");
         zip_of(&newer, &[(MANIFEST, &manifest_json(FORMAT + 1, "{}"))]);

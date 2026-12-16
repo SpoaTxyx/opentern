@@ -114,7 +114,7 @@ impl App {
         ui.add_space(4.0);
         self.sound_settings(ui, t);
         ui.add_space(22.0);
-        section(ui, t, tr("When Opentern is closed"));
+        section(ui, t, tr("When OpenDesk Terminal is closed"));
         ui.add_space(4.0);
         self.alert_settings(ui, t);
         ui.add_space(22.0);
@@ -212,7 +212,10 @@ impl App {
                             ui.ctx().clone(),
                         );
                         let _ = std::thread::Builder::new().name("test-telegram".into()).spawn(move || {
-                            let r = crate::alerts::telegram_send(Some(&chat), "Opentern test\nTelegram alerts work.");
+                            let r = crate::alerts::telegram_send(
+                                Some(&chat),
+                                "OpenDesk Terminal test\nTelegram alerts work.",
+                            );
                             set(
                                 &status,
                                 match r {
@@ -278,7 +281,8 @@ impl App {
                             set(&page.email_status, nt!("Sending"));
                             let (status, ctx) = (page.email_status.clone(), ui.ctx().clone());
                             let _ = std::thread::Builder::new().name("test-email".into()).spawn(move || {
-                                let r = crate::alerts::send_email(&to, &pw, "Opentern test", "Email alerts work.");
+                                let r =
+                                    crate::alerts::send_email(&to, &pw, "OpenDesk Terminal test", "Email alerts work.");
                                 set(
                                     &status,
                                     match r {
@@ -327,7 +331,7 @@ mod tests {
         d.frame(vec![]);
         let texts = d.texts().join("\n");
         assert!(
-            !texts.contains("When Opentern is closed"),
+            !texts.contains("When OpenDesk Terminal is closed"),
             "moved out of General: {texts}"
         );
         d.app.open_settings(Cat::Notifications);
@@ -339,7 +343,7 @@ mod tests {
             "Repeat",
             "Volume",
             "Until I stop it",
-            "When Opentern is closed",
+            "When OpenDesk Terminal is closed",
             "Keep checking, even after your computer restarts",
             "Bot token",
             "SMTP server",

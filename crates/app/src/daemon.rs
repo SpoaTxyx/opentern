@@ -6,7 +6,7 @@
 //! it runs; the background process holds `alerts.lock`, looks at
 //! `app.lock` a few times a second and leaves as soon as the app opens
 //! (the app waits for it, then takes over). Closing the app starts it
-//! again when Settings → Alerts → "When Opentern is closed" is "Keep
+//! again when Settings → Alerts → "When OpenDesk Terminal is closed" is "Keep
 //! checking alerts" and an alert is active; "Keep checking, even after a
 //! restart" also adds it to the system's login items. It exits by itself once
 //! no alert is active.
@@ -269,9 +269,9 @@ impl Login {
     #[cfg(any(target_os = "linux", windows))]
     fn title(self) -> String {
         let app = if opentern_core::dev_copy() {
-            "Opentern Dev"
+            "OpenDesk Terminal Dev"
         } else {
-            "Opentern"
+            "OpenDesk Terminal"
         };
         match self {
             Login::Alerts => format!("{app} alerts"),
@@ -342,8 +342,8 @@ mod login {
         }
         let name = what.title();
         let comment = match what {
-            Login::Alerts => "Keeps your Opentern alerts running",
-            Login::App => "Opens Opentern",
+            Login::Alerts => "Keeps your OpenDesk Terminal alerts running",
+            Login::App => "Opens OpenDesk Terminal",
         };
         let text = format!(
             "[Desktop Entry]\nType=Application\nName={name}\nComment={comment}\nExec={exec}\nIcon=opentern\nTerminal=false\nNoDisplay=true\nX-GNOME-Autostart-enabled=true\n"
@@ -563,7 +563,7 @@ mod tests {
         assert!(app.ends_with("autostart/opentern.desktop"), "{app:?}");
         let text = std::fs::read_to_string(&app).unwrap();
         assert!(text.contains("Exec=\"/opt/Open tern/opentern\"\n"), "{text}");
-        assert!(text.contains("Name=Opentern\n"), "{text}");
+        assert!(text.contains("Name=OpenDesk Terminal\n"), "{text}");
         login::set(Login::Alerts, exe, &[], false).unwrap();
         assert!(!path.exists());
         assert!(app.exists());

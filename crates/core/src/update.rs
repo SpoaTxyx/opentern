@@ -31,10 +31,10 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-const REPO: &str = "ahaan-shah/opentern";
-const LATEST: &str = "https://api.github.com/repos/ahaan-shah/opentern/releases/latest";
+const REPO: &str = "SpoaTxyx/opentern";
+const LATEST: &str = "https://api.github.com/repos/SpoaTxyx/opentern/releases/latest";
 /// The release pages (not the API).
-const PAGES: &str = "https://github.com/ahaan-shah/opentern/releases";
+const PAGES: &str = "https://github.com/SpoaTxyx/opentern/releases";
 const AGENT: &str = concat!("opentern/", env!("CARGO_PKG_VERSION"));
 
 #[derive(Clone, Debug, PartialEq)]
@@ -324,13 +324,13 @@ pub fn plan() -> Plan {
         return Plan::Manual("Updates aren't available for this platform".into());
     };
     let Ok(exe) = std::env::current_exe().and_then(|p| p.canonicalize()) else {
-        return Plan::Manual("Couldn't find where Opentern is installed".into());
+        return Plan::Manual("Couldn't find where OpenDesk Terminal is installed".into());
     };
     let target = if cfg!(target_os = "macos") {
         // .../Opentern.app/Contents/MacOS/opentern
         match exe.ancestors().nth(3) {
             Some(app) if app.extension().is_some_and(|e| e == "app") => app.to_path_buf(),
-            _ => return Plan::Manual("This copy of Opentern isn't an app bundle".into()),
+            _ => return Plan::Manual("This copy of OpenDesk Terminal isn't an app bundle".into()),
         }
     } else {
         exe
@@ -339,11 +339,11 @@ pub fn plan() -> Plan {
         .iter()
         .any(|p| target.starts_with(p));
     if cfg!(target_os = "linux") && in_system {
-        return Plan::Manual("Opentern was installed by your package manager; update it there".into());
+        return Plan::Manual("OpenDesk Terminal was installed by your package manager; update it there".into());
     }
     let dir = target.parent().unwrap_or(Path::new("."));
     if !writable_dir(dir) {
-        return Plan::Manual(format!("Opentern can't write to {}", shown(dir)));
+        return Plan::Manual(format!("OpenDesk Terminal can't write to {}", shown(dir)));
     }
     Plan::Replace { asset, target }
 }
@@ -594,7 +594,7 @@ pub fn install(release: &Release, step: &dyn Fn(Step)) -> Result<()> {
             unzip(&file, &unpacked)?;
         }
         let fresh = find(&unpacked, target.file_name().unwrap_or_default())
-            .ok_or_else(|| Error::Msg("the download doesn't contain Opentern".into()))?;
+            .ok_or_else(|| Error::Msg("the download doesn't contain OpenDesk Terminal".into()))?;
         swap(&fresh, &target)
     })();
     let _ = std::fs::remove_dir_all(&work);
@@ -1069,7 +1069,7 @@ mod tests {
     #[ignore]
     fn live_release_download() {
         let base = std::env::var("RELEASE_BASE")
-            .unwrap_or_else(|_| "https://github.com/ahaan-shah/opentern/releases/latest/download".into());
+            .unwrap_or_else(|_| "https://github.com/SpoaTxyx/opentern/releases/latest/download".into());
         let dir = tempfile::tempdir().unwrap();
         let name = "opentern-x86_64-unknown-linux-gnu.tar.gz";
         let t = std::time::Instant::now();
@@ -1111,8 +1111,8 @@ mod tests {
     #[test]
     fn shown_drops_verbatim_prefix() {
         assert_eq!(
-            shown(Path::new(r"\\?\C:\Program Files\Opentern")),
-            r"C:\Program Files\Opentern"
+            shown(Path::new(r"\\?\C:\Program Files\OpenDesk Terminal")),
+            r"C:\Program Files\OpenDesk Terminal"
         );
         assert_eq!(shown(Path::new("/usr/bin")), "/usr/bin");
     }

@@ -475,7 +475,11 @@ impl App {
         use crate::daemon::{Login, OPEN_AT_LOGIN};
         let was = self.store.value(OPEN_AT_LOGIN).as_deref() == Some("on");
         let mut on = was;
-        crate::widgets::checkbox(ui, &mut on, tr("Open Opentern automatically when your computer starts"));
+        crate::widgets::checkbox(
+            ui,
+            &mut on,
+            tr("Open OpenDesk Terminal automatically when your computer starts"),
+        );
         let err_id = egui::Id::new("open-at-login-error");
         if on != was {
             let dir = self.store.dir().to_path_buf();
@@ -487,7 +491,7 @@ impl App {
                 }
                 Err(e) => {
                     ui.data_mut(|d| {
-                        d.insert_temp(err_id, msg!("Couldn't set Opentern to start at login: {e}"));
+                        d.insert_temp(err_id, msg!("Couldn't set OpenDesk Terminal to start at login: {e}"));
                     });
                 }
             }
@@ -512,13 +516,17 @@ impl App {
         };
         let mut pick = was;
         let choices: [(u8, &str, &str); 3] = [
-            (0, nt!("Pause alerts"), nt!("Alerts only fire while Opentern is open.")),
+            (
+                0,
+                nt!("Pause alerts"),
+                nt!("Alerts only fire while OpenDesk Terminal is open."),
+            ),
             (
                 1,
                 nt!("Keep checking alerts"),
                 nt!(
                     "A small helper keeps checking your alerts and notifies you. It stops when you open \
-                 Opentern again, or when no alert is left."
+                 OpenDesk Terminal again, or when no alert is left."
                 ),
             ),
             (
@@ -548,7 +556,7 @@ impl App {
                     }
                     Err(e) => {
                         ui.data_mut(|d| {
-                            d.insert_temp(err_id, msg!("Couldn't set Opentern to start at login: {e}"));
+                            d.insert_temp(err_id, msg!("Couldn't set OpenDesk Terminal to start at login: {e}"));
                         });
                     }
                 }
@@ -708,28 +716,31 @@ impl App {
         self.font_picker(ui);
     }
 
-    /// The interface's language: the system's, or one picked here.
+    /// The interface's language: Spanish by default, the system's, or
+    /// one picked here. The stored value is "" (default), "system", or a
+    /// language code; unset also means the default.
     fn language_settings(&mut self, ui: &mut Ui) {
         use crate::i18n::{self, Lang};
-        let saved = self.store.value(i18n::KEY).and_then(|c| Lang::from_code(&c));
-        let name = |l: Option<Lang>| match l {
-            Some(l) => l.name().to_string(),
-            None => trf!("System ({})", Lang::system().name()),
+        let saved = self.store.value(i18n::KEY).unwrap_or_default();
+        let name = |v: &str| match v {
+            "" => trf!("Default ({})", Lang::Spanish.name()),
+            "system" => trf!("System ({})", Lang::system().name()),
+            code => Lang::from_code(code).map_or_else(String::new, |l| l.name().to_string()),
         };
-        let mut pick = saved;
+        let mut pick = saved.clone();
         crate::widgets::combo("settings-language")
             .width(220.0)
-            .selected_text(name(saved))
+            .selected_text(name(&saved))
             .show_ui(ui, |ui| {
-                for l in std::iter::once(None).chain(Lang::ALL.map(Some)) {
-                    crate::widgets::option_value(ui, &mut pick, l, name(l));
+                for v in ["", "system"].into_iter().chain(Lang::ALL.map(Lang::code)) {
+                    crate::widgets::option_value(ui, &mut pick, v.to_string(), name(v));
                 }
             });
         if pick != saved {
-            if let Err(e) = self.store.set_value(i18n::KEY, pick.map_or("system", Lang::code)) {
+            if let Err(e) = self.store.set_value(i18n::KEY, &pick) {
                 crate::diag::crumb(format!("couldn't save the language: {e}"));
             }
-            self.set_language(pick.unwrap_or_else(Lang::system), ui.ctx());
+            self.set_language(Lang::saved(&self.store), ui.ctx());
         }
     }
 
@@ -872,14 +883,16 @@ impl App {
             ui.vertical(|ui| {
                 ui.add_space(4.0);
                 ui.label(
-                    egui::RichText::new(trf!("Opentern {}", env!("CARGO_PKG_VERSION")))
+                    egui::RichText::new(trf!("OpenDesk Terminal {}", env!("CARGO_PKG_VERSION")))
                         .font(theme::semibold(16.0))
                         .color(t.text),
                 );
                 ui.label(
-                    egui::RichText::new(tr("A fast, local-first market analysis terminal."))
-                        .font(theme::regular(13.0))
-                        .color(t.text2),
+                    egui::RichText::new(tr(
+                        "A free, open-source market terminal: research and charts on your own computer.",
+                    ))
+                    .font(theme::regular(13.0))
+                    .color(t.text2),
                 );
             });
         });
@@ -933,10 +946,13 @@ impl App {
                     ui.label(subtle(trm(why).into_owned()));
                 }
                 Phase::Ready(r) => {
-                    if crate::widgets::primary(ui, tr("Restart Opentern")).clicked() {
+                    if crate::widgets::primary(ui, tr("Restart OpenDesk Terminal")).clicked() {
                         self.update_action(ui.ctx());
                     }
-                    ui.label(subtle(trf!("Opentern {} is installed. Restart to use it.", r.version)));
+                    ui.label(subtle(trf!(
+                        "OpenDesk Terminal {} is installed. Restart to use it.",
+                        r.version
+                    )));
                 }
                 _ => {
                     let checking = phase == Phase::Checking;
@@ -950,7 +966,7 @@ impl App {
                     }
                     match &phase {
                         Phase::UpToDate => {
-                            ui.label(subtle(tr("Opentern is up to date").into()));
+                            ui.label(subtle(tr("OpenDesk Terminal is up to date").into()));
                         }
                         Phase::Failed(m) => {
                             ui.label(subtle(trm(m).into_owned()));
@@ -980,12 +996,43 @@ impl App {
                 )));
             }
             if crate::widgets::secondary(ui, tr("Release notes")).clicked() {
-                crate::app::open_url("https://github.com/ahaan-shah/opentern/releases");
+                crate::app::open_url("https://github.com/SpoaTxyx/opentern/releases");
             }
             if crate::widgets::secondary(ui, tr("Source code")).clicked() {
-                crate::app::open_url("https://github.com/ahaan-shah/opentern");
+                crate::app::open_url("https://github.com/SpoaTxyx/opentern");
             }
         });
+        ui.add_space(18.0);
+        crate::dialogs::section(ui, t, tr("Licenses and attributions"));
+        ui.add_space(4.0);
+        for text in [
+            tr("OpenDesk Terminal is free and open source under the MIT License."),
+            tr(
+                "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file.",
+            ),
+            tr("It is not affiliated with Bloomberg, TradingView or OpenBB."),
+            tr(
+                "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected.",
+            ),
+        ] {
+            ui.label(egui::RichText::new(text).font(theme::regular(12.5)).color(t.text2));
+            ui.add_space(2.0);
+        }
+        ui.add_space(6.0);
+        egui::CollapsingHeader::new(tr("Third-party licenses"))
+            .id_salt("about-third-party-licenses")
+            .show(ui, |ui| {
+                egui::ScrollArea::vertical()
+                    .id_salt("about-licenses-text")
+                    .max_height(320.0)
+                    .show(ui, |ui| {
+                        ui.label(
+                            egui::RichText::new(crate::LICENSES)
+                                .font(egui::FontId::monospace(11.0))
+                                .color(t.text2),
+                        );
+                    });
+            });
     }
 }
 

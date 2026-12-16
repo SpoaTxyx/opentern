@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Opentern\n"
+"Project-Id-Version: OpenDesk Terminal\n"
 "Language: zh-Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -161,8 +161,8 @@ msgstr "更深入的权益图"
 msgid "A drawing tool stays picked after each drawing. Esc puts it down."
 msgstr "绘图工具在每次绘制后保持选中。按 Esc 取消。"
 
-msgid "A fast, local-first market analysis terminal."
-msgstr "快速、本地优先的市场分析终端。"
+msgid "A free, open-source market terminal: research and charts on your own computer."
+msgstr ""
 
 msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
 msgstr "全面检查了 Pine 引擎和其他语言，修复了许多错误，并补充了 80 多个缺失的函数。"
@@ -180,8 +180,8 @@ msgstr "市价单没有可移动的价格。"
 msgid "A sharper, calmer look"
 msgstr "更清晰、更沉静的外观"
 
-msgid "A small helper keeps checking your alerts and notifies you. It stops when you open Opentern again, or when no alert is left."
-msgstr "一个小助手会继续检查你的警报并通知你。再次打开 Opentern 或没有警报时，它就会停止。"
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open OpenDesk Terminal again, or when no alert is left."
+msgstr ""
 
 msgid "A smaller grid keeps its charts"
 msgstr "网格变小也不丢图表"
@@ -395,8 +395,8 @@ msgstr "涨跌幅与自选列表警报"
 msgid "Alerts on the price scale"
 msgstr "价格刻度上的警报"
 
-msgid "Alerts only fire while Opentern is open."
-msgstr "只有 Opentern 打开时警报才会触发。"
+msgid "Alerts only fire while OpenDesk Terminal is open."
+msgstr ""
 
 msgid "All"
 msgstr "全部"
@@ -453,8 +453,8 @@ msgstr "数量单位"
 msgid "Amsterdam"
 msgstr "阿姆斯特丹"
 
-msgid "An alert fired while Opentern was closed"
-msgstr "Opentern 关闭期间触发了一个警报"
+msgid "An alert fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "An app password, not your login"
 msgstr "应用专用密码，不是登录密码"
@@ -1615,8 +1615,8 @@ msgid "Couldn't send"
 msgstr "无法发送"
 
 #, message
-msgid "Couldn't set Opentern to start at login: {e}"
-msgstr "无法将 Opentern 设为登录时启动：{e}"
+msgid "Couldn't set OpenDesk Terminal to start at login: {e}"
+msgstr ""
 
 #, message
 msgid "Couldn't start the debugger: {e}"
@@ -2114,8 +2114,8 @@ msgstr "天皇诞辰"
 msgid "End of Year Holiday"
 msgstr "年末假日"
 
-msgid "Enter Opentern"
-msgstr "进入 Opentern"
+msgid "Enter OpenDesk Terminal"
+msgstr ""
 
 #, message
 msgid "Enter a price."
@@ -2251,8 +2251,8 @@ msgstr "导出与导入"
 msgid "Export: save the list of trades as a CSV file"
 msgstr "导出：将交易列表保存为 CSV 文件"
 
-msgid "Exported {when} · Opentern {0}"
-msgstr "导出于 {when} · Opentern {0}"
+msgid "Exported {when} · OpenDesk Terminal {0}"
+msgstr ""
 
 msgid "Exporting"
 msgstr "正在导出"
@@ -2898,6 +2898,12 @@ msgstr "反转刻度"
 msgid "Istanbul"
 msgstr "伊斯坦布尔"
 
+msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
+msgstr ""
+
+msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
 msgid "Italic"
 msgstr "斜体"
 
@@ -3142,6 +3148,9 @@ msgstr "价位格式"
 
 msgid "Leverage"
 msgstr "杠杆"
+
+msgid "Licenses and attributions"
+msgstr ""
 
 msgid "Like 15, 4h, D, W or 3M"
 msgstr "如 15、4h、D、W 或 3M"
@@ -3472,6 +3481,9 @@ msgstr "海之日"
 
 msgid "Market"
 msgstr "市价"
+
+msgid "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected."
+msgstr ""
 
 msgid "Market cap"
 msgstr "市值"
@@ -4234,8 +4246,8 @@ msgstr "不透明度"
 msgid "Open Interest"
 msgstr "持仓量"
 
-msgid "Open Opentern automatically when your computer starts"
-msgstr "电脑启动时自动打开 Opentern"
+msgid "Open OpenDesk Terminal automatically when your computer starts"
+msgstr ""
 
 msgid "Open P&L"
 msgstr "浮动盈亏"
@@ -4288,58 +4300,61 @@ msgstr "打开此公式"
 msgid "Open, high, low and close values"
 msgstr "开、高、低、收数值"
 
+msgid "OpenDesk Terminal couldn't start"
+msgstr ""
+
+msgid "OpenDesk Terminal export"
+msgstr ""
+
+msgid "OpenDesk Terminal hit an internal error running this script."
+msgstr ""
+
+msgid "OpenDesk Terminal is already open."
+msgstr ""
+
+msgid "OpenDesk Terminal is free and open source under the MIT License."
+msgstr ""
+
+msgid "OpenDesk Terminal is open in another window. Close it, then import."
+msgstr ""
+
+msgid "OpenDesk Terminal is up to date"
+msgstr ""
+
+msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal {0}"
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. Click to update."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. {why}."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is installed. Click to restart."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is installed. Restart to use it."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is ready to install from the rail."
+msgstr ""
+
+msgid "OpenDesk Terminal {version}"
+msgstr ""
+
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "电脑启动时可以自动打开 Opentern：设置 → 常规 → 启动。"
-
-msgid "Opentern couldn't start"
-msgstr "Opentern 无法启动"
-
-msgid "Opentern export"
-msgstr "Opentern 导出文件"
-
-msgid "Opentern hit an internal error running this script."
-msgstr "Opentern 运行此脚本时出现内部错误。"
 
 msgid "Opentern in your language"
 msgstr "Opentern 支持您的语言"
 
-msgid "Opentern is already open."
-msgstr "Opentern 已经打开。"
-
-msgid "Opentern is open in another window. Close it, then import."
-msgstr "Opentern 已在另一个窗口打开。请关闭后再导入。"
-
-msgid "Opentern is up to date"
-msgstr "Opentern 已是最新版本"
-
-msgid "Opentern isn't allowed to replace itself where it's installed."
-msgstr "Opentern 没有权限在其安装位置替换自身。"
-
 msgid "Opentern now looks for a new release every 6 hours, not only when it starts."
 msgstr "Opentern 现在每 6 小时检查一次新版本，而不仅在启动时。"
-
-msgid "Opentern {0}"
-msgstr ""
-
-msgid "Opentern {0} is available. Click to update."
-msgstr "Opentern {0} 可用。点击更新。"
-
-msgid "Opentern {0} is available. {why}."
-msgstr "Opentern {0} 可用。{why}。"
-
-msgid "Opentern {0} is installed. Click to restart."
-msgstr "Opentern {0} 已安装。点击重启。"
-
-#, message
-msgid "Opentern {0} is installed. Restart to use it."
-msgstr "Opentern {0} 已安装。重启后生效。"
-
-#, message
-msgid "Opentern {0} is ready to install from the rail."
-msgstr "Opentern {0} 可从侧边栏安装。"
-
-msgid "Opentern {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "开盘"
@@ -5109,8 +5124,8 @@ msgstr "调整图表大小并最大化"
 msgid "Respect for the Aged Day"
 msgstr "敬老日"
 
-msgid "Restart Opentern"
-msgstr "重启 Opentern"
+msgid "Restart OpenDesk Terminal"
+msgstr ""
 
 msgid "Restarting"
 msgstr "正在重启"
@@ -6133,8 +6148,8 @@ msgid "That file is too big to import."
 msgstr "文件太大，无法导入。"
 
 #, message
-msgid "That isn't an Opentern export file."
-msgstr "这不是 Opentern 导出文件。"
+msgid "That isn't an OpenDesk Terminal export file."
+msgstr ""
 
 msgid "That list has no symbols."
 msgstr "该列表没有品种。"
@@ -6300,6 +6315,9 @@ msgstr "那里已有名为 {name} 的项目。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "此市场没有免费的订单簿。加密货币交易所有。"
 
+msgid "Third-party licenses"
+msgstr ""
+
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "该数据服务不在你所在地区提供服务。换一个代理或 VPN 服务器可能有用。"
@@ -6311,8 +6329,8 @@ msgid "This file has nothing in it to import."
 msgstr "此文件没有可导入的内容。"
 
 #, message
-msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
-msgstr "此文件由更新版本的 Opentern 生成。请更新 Opentern 后导入。"
+msgid "This file was made by a newer version of OpenDesk Terminal. Update OpenDesk Terminal to import it."
+msgstr ""
 
 #, message
 msgid "This is a development copy: it doesn't update itself."
@@ -6924,8 +6942,8 @@ msgstr "原有内容已保存在备份文件夹中。"
 msgid "What's new"
 msgstr "新功能"
 
-msgid "When Opentern is closed"
-msgstr "Opentern 关闭时"
+msgid "When OpenDesk Terminal is closed"
+msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "当 Webhook、Telegram 消息或邮件没有送达时，警报所在行会显示原因，直到恢复正常。"
@@ -7484,8 +7502,8 @@ msgid "{name} refused the key. Check it and save again."
 msgstr "{name} 拒绝了密钥。请检查后重新保存。"
 
 #, message
-msgid "{n} alerts fired while Opentern was closed"
-msgstr "Opentern 关闭期间触发了 {n} 个警报"
+msgid "{n} alerts fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "{n} charts"
 msgstr "{n} 张图表"

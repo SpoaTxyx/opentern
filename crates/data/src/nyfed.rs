@@ -33,7 +33,7 @@ const DAY: i64 = 86_400_000;
 /// The credit and disclaimer their terms ask for, wherever the rate shows.
 pub const NOTICE: &str = "Source: Federal Reserve Bank of New York. The Effective Federal Funds Rate is \
      subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for its \
-     publication here and does not endorse Opentern, which is not affiliated with it.";
+     publication here and does not endorse OpenDesk Terminal, which is not affiliated with it.";
 
 /// What a chart says when a reply has no rates in it, or can't be read.
 pub const NO_RATES: &str = "The New York Fed sent no rates.";

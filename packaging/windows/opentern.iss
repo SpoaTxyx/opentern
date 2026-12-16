@@ -24,17 +24,17 @@
 [Setup]
 ; Never change AppId: it's how Windows recognises an upgrade.
 AppId={{6B43380A-7DA8-43A5-98A1-57609724C945}
-AppName=Opentern
+AppName=OpenDesk Terminal
 AppVersion={#Version}
-AppVerName=Opentern {#Version}
-AppPublisher=Ahaan Shah
-AppPublisherURL=https://github.com/ahaan-shah/opentern
-AppSupportURL=https://github.com/ahaan-shah/opentern/issues
-AppUpdatesURL=https://github.com/ahaan-shah/opentern/releases
+AppVerName=OpenDesk Terminal {#Version}
+AppPublisher=OpenDesk Terminal contributors
+AppPublisherURL=https://github.com/SpoaTxyx/opentern
+AppSupportURL=https://github.com/SpoaTxyx/opentern/issues
+AppUpdatesURL=https://github.com/SpoaTxyx/opentern/releases
 VersionInfoVersion={#Version}
-VersionInfoProductName=Opentern
+VersionInfoProductName=OpenDesk Terminal
 DefaultDirName={autopf}\Opentern
-DefaultGroupName=Opentern
+DefaultGroupName=OpenDesk Terminal
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 DisableReadyPage=yes
@@ -47,7 +47,7 @@ OutputDir={#OutDir}
 OutputBaseFilename=Opentern-windows-setup
 SetupIconFile=..\..\crates\app\assets\opentern.ico
 UninstallDisplayIcon={app}\opentern.exe
-UninstallDisplayName=Opentern
+UninstallDisplayName=OpenDesk Terminal
 WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
@@ -69,8 +69,8 @@ Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Opentern"; Filename: "{app}\opentern.exe"; Comment: "Market analysis terminal"
-Name: "{autodesktop}\Opentern"; Filename: "{app}\opentern.exe"; Tasks: desktopicon
+Name: "{autoprograms}\OpenDesk Terminal"; Filename: "{app}\opentern.exe"; Comment: "Market analysis terminal"
+Name: "{autodesktop}\OpenDesk Terminal"; Filename: "{app}\opentern.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\opentern.exe"; Description: "{cm:LaunchProgram,Opentern}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\opentern.exe"; Description: "{cm:LaunchProgram,OpenDesk Terminal}"; Flags: nowait postinstall skipifsilent

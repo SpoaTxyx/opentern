@@ -274,7 +274,10 @@ impl Updater {
                     }
                     Msg::Installed(Ok(())) => {
                         if let Phase::Installing(r) = &self.phase {
-                            note = Some(Ok(msg!("Opentern {} is installed. Restart to use it.", r.version)));
+                            note = Some(Ok(msg!(
+                                "OpenDesk Terminal {} is installed. Restart to use it.",
+                                r.version
+                            )));
                             self.phase = Phase::Ready(r.clone());
                         }
                     }
@@ -339,7 +342,7 @@ pub fn reason(e: &str) -> String {
     } else if l.contains("checksum") || l.contains("corrupted") {
         nt!("The download came through damaged. Try again.").into()
     } else if l.contains("permission denied") || l.contains("os error 13") {
-        nt!("Opentern isn't allowed to replace itself where it's installed.").into()
+        nt!("OpenDesk Terminal isn't allowed to replace itself where it's installed.").into()
     } else {
         e.trim_start_matches("network: ").to_string()
     }

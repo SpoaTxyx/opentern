@@ -3244,7 +3244,7 @@ impl App {
             self.notify(crate::icons::ph::ARROW_CIRCLE_UP, title, &body, None);
         }
         if !was_prompt && let crate::updater::Phase::Available(r) = &self.updater.phase {
-            let body = msg!("Opentern {} is ready to install from the rail.", r.version);
+            let body = msg!("OpenDesk Terminal {} is ready to install from the rail.", r.version);
             self.notify(crate::icons::ph::ARROW_CIRCLE_UP, nt!("Update available"), &body, None);
         }
         self.updater.background_check(&ctx, self.store.settings().check_updates);
@@ -3549,7 +3549,7 @@ mod link_tests {
     #[test]
     fn only_web_pages_are_handed_to_the_system() {
         for good in [
-            "https://github.com/ahaan-shah/opentern",
+            "https://github.com/SpoaTxyx/opentern",
             "HTTPS://Example.com",
             "http://example.com/a?b=c&d=e#f",
             MACOS_LOCAL_NETWORK,

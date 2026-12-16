@@ -1290,8 +1290,8 @@ impl App {
     fn update_button(&mut self, ui: &mut Ui, t: &Theme) {
         use crate::updater::Phase;
         let tip = match &self.updater.phase {
-            Phase::Available(r) => trf!("Opentern {} is available. Click to update.", r.version),
-            Phase::Manual(r, why) => trf!("Opentern {} is available. {why}.", r.version, why = trm(why)),
+            Phase::Available(r) => trf!("OpenDesk Terminal {} is available. Click to update.", r.version),
+            Phase::Manual(r, why) => trf!("OpenDesk Terminal {} is available. {why}.", r.version, why = trm(why)),
             Phase::Installing(r) => match self.updater.step {
                 opentern_core::update::Step::Checking => tr("Checking the download").into(),
                 opentern_core::update::Step::Installing => trf!("Installing {}", r.version),
@@ -1302,7 +1302,7 @@ impl App {
                 "Couldn't update: {}. Click to try again.",
                 trm(why).trim_end_matches('.')
             ),
-            Phase::Ready(r) => trf!("Opentern {} is installed. Click to restart.", r.version),
+            Phase::Ready(r) => trf!("OpenDesk Terminal {} is installed. Click to restart.", r.version),
             _ => String::new(),
         };
         let size = 34.0;

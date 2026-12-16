@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Opentern\n"
+"Project-Id-Version: OpenDesk Terminal\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -161,8 +161,8 @@ msgstr "さらに詳しい資産チャート"
 msgid "A drawing tool stays picked after each drawing. Esc puts it down."
 msgstr "描画ツールは描いた後も選ばれたままです。Esc で解除します。"
 
-msgid "A fast, local-first market analysis terminal."
-msgstr "高速でローカルファーストな市場分析ターミナル。"
+msgid "A free, open-source market terminal: research and charts on your own computer."
+msgstr ""
 
 msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
 msgstr "Pine エンジンとほかの言語を全面的に点検し、多くのエラーを修正して、不足していた80以上の関数を追加しました。"
@@ -180,8 +180,8 @@ msgstr "成行注文には動かす価格がありません。"
 msgid "A sharper, calmer look"
 msgstr "よりくっきり、落ち着いた見た目"
 
-msgid "A small helper keeps checking your alerts and notifies you. It stops when you open Opentern again, or when no alert is left."
-msgstr "小さなヘルパーがアラートの監視を続けて通知します。Openternを再び開くか、アラートがなくなると停止します。"
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open OpenDesk Terminal again, or when no alert is left."
+msgstr ""
 
 msgid "A smaller grid keeps its charts"
 msgstr "グリッドを小さくしてもチャートは消えません"
@@ -395,8 +395,8 @@ msgstr "値動きとウォッチリストのアラート"
 msgid "Alerts on the price scale"
 msgstr "価格スケールにアラート"
 
-msgid "Alerts only fire while Opentern is open."
-msgstr "アラートはOpenternを開いている間だけ発動します。"
+msgid "Alerts only fire while OpenDesk Terminal is open."
+msgstr ""
 
 msgid "All"
 msgstr "すべて"
@@ -453,8 +453,8 @@ msgstr "数量の単位"
 msgid "Amsterdam"
 msgstr "アムステルダム"
 
-msgid "An alert fired while Opentern was closed"
-msgstr "Opentern終了中にアラートが発動しました"
+msgid "An alert fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "An app password, not your login"
 msgstr "ログイン用ではなくアプリパスワード"
@@ -1615,8 +1615,8 @@ msgid "Couldn't send"
 msgstr "送信できませんでした"
 
 #, message
-msgid "Couldn't set Opentern to start at login: {e}"
-msgstr "ログイン時にOpenternを起動する設定ができません: {e}"
+msgid "Couldn't set OpenDesk Terminal to start at login: {e}"
+msgstr ""
 
 #, message
 msgid "Couldn't start the debugger: {e}"
@@ -2114,8 +2114,8 @@ msgstr "天皇誕生日"
 msgid "End of Year Holiday"
 msgstr "年末休業日"
 
-msgid "Enter Opentern"
-msgstr "Openternに入る"
+msgid "Enter OpenDesk Terminal"
+msgstr ""
 
 #, message
 msgid "Enter a price."
@@ -2251,8 +2251,8 @@ msgstr "エクスポートとインポート"
 msgid "Export: save the list of trades as a CSV file"
 msgstr "エクスポート: トレード一覧をCSVで保存"
 
-msgid "Exported {when} · Opentern {0}"
-msgstr "{when} エクスポート · Opentern {0}"
+msgid "Exported {when} · OpenDesk Terminal {0}"
+msgstr ""
 
 msgid "Exporting"
 msgstr "エクスポート中"
@@ -2898,6 +2898,12 @@ msgstr "スケールを反転"
 msgid "Istanbul"
 msgstr "イスタンブール"
 
+msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
+msgstr ""
+
+msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
 msgid "Italic"
 msgstr "斜体"
 
@@ -3142,6 +3148,9 @@ msgstr "水準の形式"
 
 msgid "Leverage"
 msgstr "レバレッジ"
+
+msgid "Licenses and attributions"
+msgstr ""
 
 msgid "Like 15, 4h, D, W or 3M"
 msgstr "例: 15, 4h, D, W, 3M"
@@ -3472,6 +3481,9 @@ msgstr "海の日"
 
 msgid "Market"
 msgstr "成行"
+
+msgid "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected."
+msgstr ""
 
 msgid "Market cap"
 msgstr "時価総額"
@@ -4234,8 +4246,8 @@ msgstr "不透明度"
 msgid "Open Interest"
 msgstr "オープンインタレスト"
 
-msgid "Open Opentern automatically when your computer starts"
-msgstr "コンピューターの起動時に Opentern を自動で開く"
+msgid "Open OpenDesk Terminal automatically when your computer starts"
+msgstr ""
 
 msgid "Open P&L"
 msgstr "評価損益"
@@ -4288,58 +4300,61 @@ msgstr "この式を開く"
 msgid "Open, high, low and close values"
 msgstr "始値、高値、安値、終値"
 
+msgid "OpenDesk Terminal couldn't start"
+msgstr ""
+
+msgid "OpenDesk Terminal export"
+msgstr ""
+
+msgid "OpenDesk Terminal hit an internal error running this script."
+msgstr ""
+
+msgid "OpenDesk Terminal is already open."
+msgstr ""
+
+msgid "OpenDesk Terminal is free and open source under the MIT License."
+msgstr ""
+
+msgid "OpenDesk Terminal is open in another window. Close it, then import."
+msgstr ""
+
+msgid "OpenDesk Terminal is up to date"
+msgstr ""
+
+msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal {0}"
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. Click to update."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. {why}."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is installed. Click to restart."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is installed. Restart to use it."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is ready to install from the rail."
+msgstr ""
+
+msgid "OpenDesk Terminal {version}"
+msgstr ""
+
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "コンピューターの起動時に Opentern を開けます: 設定 → 一般 → 起動。"
-
-msgid "Opentern couldn't start"
-msgstr "Openternを起動できませんでした"
-
-msgid "Opentern export"
-msgstr "Openternエクスポート"
-
-msgid "Opentern hit an internal error running this script."
-msgstr "このスクリプトの実行中に Opentern で内部エラーが発生しました。"
 
 msgid "Opentern in your language"
 msgstr "あなたの言語で使える Opentern"
 
-msgid "Opentern is already open."
-msgstr "Opentern はすでに開いています。"
-
-msgid "Opentern is open in another window. Close it, then import."
-msgstr "Openternが別のウィンドウで開いています。閉じてからインポートしてください。"
-
-msgid "Opentern is up to date"
-msgstr "Openternは最新です"
-
-msgid "Opentern isn't allowed to replace itself where it's installed."
-msgstr "Opentern はインストール先で自分自身を置き換える権限がありません。"
-
 msgid "Opentern now looks for a new release every 6 hours, not only when it starts."
 msgstr "Opentern は起動時だけでなく、6 時間ごとに新しいリリースを確認するようになりました。"
-
-msgid "Opentern {0}"
-msgstr ""
-
-msgid "Opentern {0} is available. Click to update."
-msgstr "Opentern {0}が利用できます。クリックで更新します。"
-
-msgid "Opentern {0} is available. {why}."
-msgstr "Opentern {0}が利用できます。{why}。"
-
-msgid "Opentern {0} is installed. Click to restart."
-msgstr "Opentern {0}をインストールしました。クリックで再起動します。"
-
-#, message
-msgid "Opentern {0} is installed. Restart to use it."
-msgstr "Opentern {0}をインストールしました。再起動すると使えます。"
-
-#, message
-msgid "Opentern {0} is ready to install from the rail."
-msgstr "Opentern {0}はサイドのバーからインストールできます。"
-
-msgid "Opentern {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "始値"
@@ -5109,8 +5124,8 @@ msgstr "チャートのサイズ変更と最大化"
 msgid "Respect for the Aged Day"
 msgstr "敬老の日"
 
-msgid "Restart Opentern"
-msgstr "Openternを再起動"
+msgid "Restart OpenDesk Terminal"
+msgstr ""
 
 msgid "Restarting"
 msgstr "再起動中"
@@ -6133,8 +6148,8 @@ msgid "That file is too big to import."
 msgstr "ファイルが大きすぎてインポートできません。"
 
 #, message
-msgid "That isn't an Opentern export file."
-msgstr "Openternのエクスポートファイルではありません。"
+msgid "That isn't an OpenDesk Terminal export file."
+msgstr ""
 
 msgid "That list has no symbols."
 msgstr "そのリストに銘柄がありません。"
@@ -6300,6 +6315,9 @@ msgstr "{name}という名前のものがすでにあります。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "この市場には無料の板情報がありません。暗号資産の取引所にはあります。"
 
+msgid "Third-party licenses"
+msgstr ""
+
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "このデータサービスはお使いの地域では提供されていません。別のプロキシまたは VPN サーバーなら利用できる場合があります。"
@@ -6311,8 +6329,8 @@ msgid "This file has nothing in it to import."
 msgstr "このファイルにはインポートするものがありません。"
 
 #, message
-msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
-msgstr "このファイルは新しいバージョンのOpenternで作られています。Openternを更新するとインポートできます。"
+msgid "This file was made by a newer version of OpenDesk Terminal. Update OpenDesk Terminal to import it."
+msgstr ""
 
 #, message
 msgid "This is a development copy: it doesn't update itself."
@@ -6924,8 +6942,8 @@ msgstr "以前の内容はバックアップフォルダーに保存されてい
 msgid "What's new"
 msgstr "新機能"
 
-msgid "When Opentern is closed"
-msgstr "Opentern終了時"
+msgid "When OpenDesk Terminal is closed"
+msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "Webhook、Telegram メッセージ、メールが届かないと、アラートの行に理由が表示されます。再び届くまで表示されます。"
@@ -7484,8 +7502,8 @@ msgid "{name} refused the key. Check it and save again."
 msgstr "{name} がキーを拒否しました。確認して、もう一度保存してください。"
 
 #, message
-msgid "{n} alerts fired while Opentern was closed"
-msgstr "Opentern終了中に{n}件のアラートが発動しました"
+msgid "{n} alerts fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "{n} charts"
 msgstr "{n}チャート"

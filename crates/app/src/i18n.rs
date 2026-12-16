@@ -126,12 +126,19 @@ impl Lang {
         })
     }
 
-    /// The saved choice, else the system's language.
+    /// The saved choice. Unset (a new install) starts in Spanish, the
+    /// language OpenDesk Terminal is built for; "system" follows the
+    /// computer, and a code is the language picked in Settings. A choice
+    /// already made is never overridden.
     pub fn saved(store: &opentern_core::Store) -> Lang {
-        store
-            .value(KEY)
-            .and_then(|c| Lang::from_code(&c))
-            .unwrap_or_else(Lang::system)
+        match store.value(KEY).as_deref() {
+            // Tests and headless runs read the English interface, as
+            // `system()` already arranges for them.
+            None if cfg!(test) || crate::app::headless() => Lang::English,
+            None => Lang::Spanish,
+            Some("system") => Lang::system(),
+            Some(code) => Lang::from_code(code).unwrap_or(Lang::Spanish),
+        }
     }
 
     fn source(self) -> &'static str {

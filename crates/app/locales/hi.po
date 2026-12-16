@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Opentern\n"
+"Project-Id-Version: OpenDesk Terminal\n"
 "Language: hi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -161,8 +161,8 @@ msgstr "गहरा इक्विटी चार्ट"
 msgid "A drawing tool stays picked after each drawing. Esc puts it down."
 msgstr "हर ड्रॉइंग के बाद ड्रॉइंग टूल चुना रहता है। Esc से उसे हटाएँ।"
 
-msgid "A fast, local-first market analysis terminal."
-msgstr "तेज़, लोकल-फ़र्स्ट मार्केट विश्लेषण टर्मिनल।"
+msgid "A free, open-source market terminal: research and charts on your own computer."
+msgstr ""
 
 msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
 msgstr "Pine इंजन और दूसरी भाषाओं की पूरी जाँच से कई गलतियाँ ठीक हुईं और 80 से ज़्यादा छूटे हुए फ़ंक्शन जुड़े।"
@@ -180,8 +180,8 @@ msgstr "मार्केट ऑर्डर में बदलने के �
 msgid "A sharper, calmer look"
 msgstr "ज़्यादा साफ़ और शांत रूप"
 
-msgid "A small helper keeps checking your alerts and notifies you. It stops when you open Opentern again, or when no alert is left."
-msgstr "एक छोटा सहायक आपके अलर्ट जाँचता रहता है और सूचना देता है। Opentern दोबारा खोलने पर या कोई अलर्ट न बचने पर यह रुक जाता है।"
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open OpenDesk Terminal again, or when no alert is left."
+msgstr ""
 
 msgid "A smaller grid keeps its charts"
 msgstr "छोटा ग्रिड अपने चार्ट रखता है"
@@ -395,8 +395,8 @@ msgstr "चाल और वॉचलिस्ट पर अलर्ट"
 msgid "Alerts on the price scale"
 msgstr "प्राइस स्केल पर अलर्ट"
 
-msgid "Alerts only fire while Opentern is open."
-msgstr "अलर्ट तभी चलते हैं जब Opentern खुला हो।"
+msgid "Alerts only fire while OpenDesk Terminal is open."
+msgstr ""
 
 msgid "All"
 msgstr "सभी"
@@ -453,8 +453,8 @@ msgstr "मात्रा इसमें"
 msgid "Amsterdam"
 msgstr "एम्स्टर्डम"
 
-msgid "An alert fired while Opentern was closed"
-msgstr "Opentern बंद रहते एक अलर्ट चला"
+msgid "An alert fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "An app password, not your login"
 msgstr "ऐप पासवर्ड, आपका लॉगिन नहीं"
@@ -1615,8 +1615,8 @@ msgid "Couldn't send"
 msgstr "भेजा नहीं जा सका"
 
 #, message
-msgid "Couldn't set Opentern to start at login: {e}"
-msgstr "लॉगिन पर Opentern शुरू होना सेट नहीं हो सका: {e}"
+msgid "Couldn't set OpenDesk Terminal to start at login: {e}"
+msgstr ""
 
 #, message
 msgid "Couldn't start the debugger: {e}"
@@ -2114,8 +2114,8 @@ msgstr "सम्राट नारुहितो का जन्मदिन
 msgid "End of Year Holiday"
 msgstr "वर्षांत अवकाश"
 
-msgid "Enter Opentern"
-msgstr "Opentern में जाएँ"
+msgid "Enter OpenDesk Terminal"
+msgstr ""
 
 #, message
 msgid "Enter a price."
@@ -2251,8 +2251,8 @@ msgstr "निर्यात और आयात"
 msgid "Export: save the list of trades as a CSV file"
 msgstr "निर्यात: ट्रेड सूची CSV फ़ाइल में सहेजें"
 
-msgid "Exported {when} · Opentern {0}"
-msgstr "{when} को निर्यात · Opentern {0}"
+msgid "Exported {when} · OpenDesk Terminal {0}"
+msgstr ""
 
 msgid "Exporting"
 msgstr "निर्यात हो रहा है"
@@ -2898,6 +2898,12 @@ msgstr "स्केल उलटें"
 msgid "Istanbul"
 msgstr "इस्तांबुल"
 
+msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
+msgstr ""
+
+msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
 msgid "Italic"
 msgstr "इटैलिक"
 
@@ -3142,6 +3148,9 @@ msgstr "स्तर प्रारूप"
 
 msgid "Leverage"
 msgstr "लीवरेज"
+
+msgid "Licenses and attributions"
+msgstr ""
 
 msgid "Like 15, 4h, D, W or 3M"
 msgstr "जैसे 15, 4h, D, W या 3M"
@@ -3472,6 +3481,9 @@ msgstr "समुद्र दिवस"
 
 msgid "Market"
 msgstr "मार्केट"
+
+msgid "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected."
+msgstr ""
 
 msgid "Market cap"
 msgstr "मार्केट कैप"
@@ -4234,8 +4246,8 @@ msgstr "अपारदर्शिता"
 msgid "Open Interest"
 msgstr "ओपन इंटरेस्ट"
 
-msgid "Open Opentern automatically when your computer starts"
-msgstr "कंप्यूटर चालू होने पर Opentern अपने आप खोलें"
+msgid "Open OpenDesk Terminal automatically when your computer starts"
+msgstr ""
 
 msgid "Open P&L"
 msgstr "खुला लाभ-हानि"
@@ -4288,58 +4300,61 @@ msgstr "यह सूत्र खोलें"
 msgid "Open, high, low and close values"
 msgstr "खुला, उच्च, निम्न और बंद मान"
 
+msgid "OpenDesk Terminal couldn't start"
+msgstr ""
+
+msgid "OpenDesk Terminal export"
+msgstr ""
+
+msgid "OpenDesk Terminal hit an internal error running this script."
+msgstr ""
+
+msgid "OpenDesk Terminal is already open."
+msgstr ""
+
+msgid "OpenDesk Terminal is free and open source under the MIT License."
+msgstr ""
+
+msgid "OpenDesk Terminal is open in another window. Close it, then import."
+msgstr ""
+
+msgid "OpenDesk Terminal is up to date"
+msgstr ""
+
+msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal {0}"
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. Click to update."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. {why}."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is installed. Click to restart."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is installed. Restart to use it."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is ready to install from the rail."
+msgstr ""
+
+msgid "OpenDesk Terminal {version}"
+msgstr ""
+
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "कंप्यूटर चालू होने पर Opentern खुल सकता है: सेटिंग्स → सामान्य → स्टार्टअप।"
-
-msgid "Opentern couldn't start"
-msgstr "Opentern शुरू नहीं हो सका"
-
-msgid "Opentern export"
-msgstr "Opentern निर्यात"
-
-msgid "Opentern hit an internal error running this script."
-msgstr "इस स्क्रिप्ट को चलाते समय Opentern में एक आंतरिक त्रुटि हुई।"
 
 msgid "Opentern in your language"
 msgstr "Opentern आपकी भाषा में"
 
-msgid "Opentern is already open."
-msgstr "Opentern पहले से खुला है।"
-
-msgid "Opentern is open in another window. Close it, then import."
-msgstr "Opentern दूसरी विंडो में खुला है। उसे बंद करके आयात करें।"
-
-msgid "Opentern is up to date"
-msgstr "Opentern अद्यतन है"
-
-msgid "Opentern isn't allowed to replace itself where it's installed."
-msgstr "Opentern को उसकी इंस्टॉल की जगह पर खुद को बदलने की अनुमति नहीं है।"
-
 msgid "Opentern now looks for a new release every 6 hours, not only when it starts."
 msgstr "Opentern अब हर 6 घंटे में नई रिलीज़ देखता है, सिर्फ़ शुरू होने पर नहीं।"
-
-msgid "Opentern {0}"
-msgstr ""
-
-msgid "Opentern {0} is available. Click to update."
-msgstr "Opentern {0} उपलब्ध है। अपडेट के लिए क्लिक करें।"
-
-msgid "Opentern {0} is available. {why}."
-msgstr "Opentern {0} उपलब्ध है। {why}।"
-
-msgid "Opentern {0} is installed. Click to restart."
-msgstr "Opentern {0} इंस्टॉल हुआ। रीस्टार्ट के लिए क्लिक करें।"
-
-#, message
-msgid "Opentern {0} is installed. Restart to use it."
-msgstr "Opentern {0} इंस्टॉल हुआ। इस्तेमाल के लिए रीस्टार्ट करें।"
-
-#, message
-msgid "Opentern {0} is ready to install from the rail."
-msgstr "Opentern {0} साइड बार से इंस्टॉल के लिए तैयार है।"
-
-msgid "Opentern {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "खुला"
@@ -5109,8 +5124,8 @@ msgstr "चार्ट्स का आकार बदलें और बड�
 msgid "Respect for the Aged Day"
 msgstr "वृद्ध सम्मान दिवस"
 
-msgid "Restart Opentern"
-msgstr "Opentern रीस्टार्ट करें"
+msgid "Restart OpenDesk Terminal"
+msgstr ""
 
 msgid "Restarting"
 msgstr "फिर से शुरू हो रहा है"
@@ -6133,8 +6148,8 @@ msgid "That file is too big to import."
 msgstr "फ़ाइल आयात के लिए बहुत बड़ी है।"
 
 #, message
-msgid "That isn't an Opentern export file."
-msgstr "यह Opentern की निर्यात फ़ाइल नहीं है।"
+msgid "That isn't an OpenDesk Terminal export file."
+msgstr ""
 
 msgid "That list has no symbols."
 msgstr "उस सूची में कोई सिंबल नहीं है।"
@@ -6300,6 +6315,9 @@ msgstr "वहाँ {name} नाम से पहले से कुछ ह�
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "इस मार्केट की कोई मुफ़्त ऑर्डर बुक नहीं है। क्रिप्टो एक्सचेंजों की होती है।"
 
+msgid "Third-party licenses"
+msgstr ""
+
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "यह डेटा सेवा आपके क्षेत्र में उपलब्ध नहीं है। कोई दूसरा प्रॉक्सी या VPN सर्वर काम कर सकता है।"
@@ -6311,8 +6329,8 @@ msgid "This file has nothing in it to import."
 msgstr "इस फ़ाइल में आयात के लिए कुछ नहीं है।"
 
 #, message
-msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
-msgstr "यह फ़ाइल Opentern के नए संस्करण से बनी है। आयात के लिए Opentern अपडेट करें।"
+msgid "This file was made by a newer version of OpenDesk Terminal. Update OpenDesk Terminal to import it."
+msgstr ""
 
 #, message
 msgid "This is a development copy: it doesn't update itself."
@@ -6924,8 +6942,8 @@ msgstr "पहले जो था वह बैकअप फ़ोल्डर 
 msgid "What's new"
 msgstr "नया क्या है"
 
-msgid "When Opentern is closed"
-msgstr "जब Opentern बंद हो"
+msgid "When OpenDesk Terminal is closed"
+msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "जब कोई वेबहुक, Telegram संदेश या ईमेल नहीं पहुँचता, तो अलर्ट की पंक्ति बताती है क्यों, जब तक वह फिर से काम न करे।"
@@ -7484,8 +7502,8 @@ msgid "{name} refused the key. Check it and save again."
 msgstr "{name} ने कुंजी अस्वीकार कर दी। उसे जाँचें और फिर से सहेजें।"
 
 #, message
-msgid "{n} alerts fired while Opentern was closed"
-msgstr "Opentern बंद रहते {n} अलर्ट चले"
+msgid "{n} alerts fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "{n} charts"
 msgstr "{n} चार्ट"

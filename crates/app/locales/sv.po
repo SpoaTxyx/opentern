@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Opentern\n"
+"Project-Id-Version: OpenDesk Terminal\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -161,8 +161,8 @@ msgstr "Ett djupare kapitaldiagram"
 msgid "A drawing tool stays picked after each drawing. Esc puts it down."
 msgstr "Ett ritverktyg förblir valt efter varje ritning. Esc lägger undan det."
 
-msgid "A fast, local-first market analysis terminal."
-msgstr "En snabb, lokal terminal för marknadsanalys."
+msgid "A free, open-source market terminal: research and charts on your own computer."
+msgstr ""
 
 msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
 msgstr "En fullständig genomgång av Pine-motorn och de andra språken rättade många fel och lade till över 80 saknade funktioner."
@@ -180,8 +180,8 @@ msgstr "En marknadsorder har inget pris att flytta."
 msgid "A sharper, calmer look"
 msgstr "Ett skarpare, lugnare utseende"
 
-msgid "A small helper keeps checking your alerts and notifies you. It stops when you open Opentern again, or when no alert is left."
-msgstr "En liten hjälpare fortsätter bevaka dina larm och meddelar dig. Den slutar när du öppnar Opentern igen eller när inga larm finns kvar."
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open OpenDesk Terminal again, or when no alert is left."
+msgstr ""
 
 msgid "A smaller grid keeps its charts"
 msgstr "Ett mindre rutnät behåller sina diagram"
@@ -395,8 +395,8 @@ msgstr "Larm på rörelser och bevakningslistor"
 msgid "Alerts on the price scale"
 msgstr "Larm på prisskalan"
 
-msgid "Alerts only fire while Opentern is open."
-msgstr "Larm utlöses bara när Opentern är öppet."
+msgid "Alerts only fire while OpenDesk Terminal is open."
+msgstr ""
 
 msgid "All"
 msgstr "Alla"
@@ -453,8 +453,8 @@ msgstr "Mängder i"
 msgid "Amsterdam"
 msgstr "Amsterdam"
 
-msgid "An alert fired while Opentern was closed"
-msgstr "Ett larm utlöstes medan Opentern var stängt"
+msgid "An alert fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "An app password, not your login"
 msgstr "Ett applösenord, inte din inloggning"
@@ -1615,8 +1615,8 @@ msgid "Couldn't send"
 msgstr "Kunde inte skicka"
 
 #, message
-msgid "Couldn't set Opentern to start at login: {e}"
-msgstr "Det gick inte att låta Opentern starta vid inloggning: {e}"
+msgid "Couldn't set OpenDesk Terminal to start at login: {e}"
+msgstr ""
 
 #, message
 msgid "Couldn't start the debugger: {e}"
@@ -2114,8 +2114,8 @@ msgstr "Kejsar Naruhitos födelsedag"
 msgid "End of Year Holiday"
 msgstr "Helgdag vid årets slut"
 
-msgid "Enter Opentern"
-msgstr "Gå in i Opentern"
+msgid "Enter OpenDesk Terminal"
+msgstr ""
 
 #, message
 msgid "Enter a price."
@@ -2251,8 +2251,8 @@ msgstr "Exportera och importera"
 msgid "Export: save the list of trades as a CSV file"
 msgstr "Exportera: spara affärslistan som CSV-fil"
 
-msgid "Exported {when} · Opentern {0}"
-msgstr "Exporterad {when} · Opentern {0}"
+msgid "Exported {when} · OpenDesk Terminal {0}"
+msgstr ""
 
 msgid "Exporting"
 msgstr "Exporterar"
@@ -2898,6 +2898,12 @@ msgstr "Invertera skala"
 msgid "Istanbul"
 msgstr "Istanbul"
 
+msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
+msgstr ""
+
+msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
 msgid "Italic"
 msgstr "Kursiv"
 
@@ -3142,6 +3148,9 @@ msgstr "Nivåformat"
 
 msgid "Leverage"
 msgstr "Hävstång"
+
+msgid "Licenses and attributions"
+msgstr ""
 
 msgid "Like 15, 4h, D, W or 3M"
 msgstr "Till exempel 15, 4h, D, W eller 3M"
@@ -3472,6 +3481,9 @@ msgstr "Havets dag"
 
 msgid "Market"
 msgstr "Marknad"
+
+msgid "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected."
+msgstr ""
 
 msgid "Market cap"
 msgstr "Börsvärde"
@@ -4234,8 +4246,8 @@ msgstr "Opacitet"
 msgid "Open Interest"
 msgstr "Öppet intresse"
 
-msgid "Open Opentern automatically when your computer starts"
-msgstr "Öppna Opentern automatiskt när datorn startar"
+msgid "Open OpenDesk Terminal automatically when your computer starts"
+msgstr ""
 
 msgid "Open P&L"
 msgstr "Öppet resultat"
@@ -4288,58 +4300,61 @@ msgstr "Öppna den här formeln"
 msgid "Open, high, low and close values"
 msgstr "Öppnings-, högsta, lägsta och stängningsvärden"
 
+msgid "OpenDesk Terminal couldn't start"
+msgstr ""
+
+msgid "OpenDesk Terminal export"
+msgstr ""
+
+msgid "OpenDesk Terminal hit an internal error running this script."
+msgstr ""
+
+msgid "OpenDesk Terminal is already open."
+msgstr ""
+
+msgid "OpenDesk Terminal is free and open source under the MIT License."
+msgstr ""
+
+msgid "OpenDesk Terminal is open in another window. Close it, then import."
+msgstr ""
+
+msgid "OpenDesk Terminal is up to date"
+msgstr ""
+
+msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal {0}"
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. Click to update."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is available. {why}."
+msgstr ""
+
+msgid "OpenDesk Terminal {0} is installed. Click to restart."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is installed. Restart to use it."
+msgstr ""
+
+#, message
+msgid "OpenDesk Terminal {0} is ready to install from the rail."
+msgstr ""
+
+msgid "OpenDesk Terminal {version}"
+msgstr ""
+
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "Opentern kan öppnas när datorn startar: Inställningar → Allmänt → Start."
-
-msgid "Opentern couldn't start"
-msgstr "Opentern kunde inte starta"
-
-msgid "Opentern export"
-msgstr "Opentern-export"
-
-msgid "Opentern hit an internal error running this script."
-msgstr "Opentern stötte på ett internt fel när skriptet kördes."
 
 msgid "Opentern in your language"
 msgstr "Opentern på ditt språk"
 
-msgid "Opentern is already open."
-msgstr "Opentern är redan öppet."
-
-msgid "Opentern is open in another window. Close it, then import."
-msgstr "Opentern är öppet i ett annat fönster. Stäng det och importera sedan."
-
-msgid "Opentern is up to date"
-msgstr "Opentern är uppdaterat"
-
-msgid "Opentern isn't allowed to replace itself where it's installed."
-msgstr "Opentern får inte ersätta sig själv där den är installerad."
-
 msgid "Opentern now looks for a new release every 6 hours, not only when it starts."
 msgstr "Opentern letar nu efter en ny version var 6:e timme, inte bara när den startar."
-
-msgid "Opentern {0}"
-msgstr ""
-
-msgid "Opentern {0} is available. Click to update."
-msgstr "Opentern {0} finns. Klicka för att uppdatera."
-
-msgid "Opentern {0} is available. {why}."
-msgstr "Opentern {0} finns. {why}."
-
-msgid "Opentern {0} is installed. Click to restart."
-msgstr "Opentern {0} är installerat. Klicka för att starta om."
-
-#, message
-msgid "Opentern {0} is installed. Restart to use it."
-msgstr "Opentern {0} är installerat. Starta om för att använda det."
-
-#, message
-msgid "Opentern {0} is ready to install from the rail."
-msgstr "Opentern {0} kan installeras från sidofältet."
-
-msgid "Opentern {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "Öppning"
@@ -5109,8 +5124,8 @@ msgstr "Ändra storlek på och maximera diagram"
 msgid "Respect for the Aged Day"
 msgstr "De äldres dag"
 
-msgid "Restart Opentern"
-msgstr "Starta om Opentern"
+msgid "Restart OpenDesk Terminal"
+msgstr ""
 
 msgid "Restarting"
 msgstr "Startar om"
@@ -6133,8 +6148,8 @@ msgid "That file is too big to import."
 msgstr "Filen är för stor för att importeras."
 
 #, message
-msgid "That isn't an Opentern export file."
-msgstr "Det är ingen exportfil från Opentern."
+msgid "That isn't an OpenDesk Terminal export file."
+msgstr ""
 
 msgid "That list has no symbols."
 msgstr "Listan har inga symboler."
@@ -6300,6 +6315,9 @@ msgstr "Det finns redan något som heter {name} där."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Det finns ingen gratis orderbok för den här marknaden. Kryptobörser har en."
 
+msgid "Third-party licenses"
+msgstr ""
+
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "Den här datatjänsten är inte tillgänglig i din region. En annan proxy- eller VPN-server kan fungera."
@@ -6311,8 +6329,8 @@ msgid "This file has nothing in it to import."
 msgstr "Filen innehåller inget att importera."
 
 #, message
-msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
-msgstr "Filen skapades av en nyare version av Opentern. Uppdatera Opentern för att importera den."
+msgid "This file was made by a newer version of OpenDesk Terminal. Update OpenDesk Terminal to import it."
+msgstr ""
 
 #, message
 msgid "This is a development copy: it doesn't update itself."
@@ -6924,8 +6942,8 @@ msgstr "Det som fanns är sparat i mappen för säkerhetskopior."
 msgid "What's new"
 msgstr "Nyheter"
 
-msgid "When Opentern is closed"
-msgstr "När Opentern är stängt"
+msgid "When OpenDesk Terminal is closed"
+msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "När en webhook, ett Telegram-meddelande eller ett mejl inte går fram säger larmets rad varför tills det fungerar igen."
@@ -7484,8 +7502,8 @@ msgid "{name} refused the key. Check it and save again."
 msgstr "{name} godtog inte nyckeln. Kontrollera den och spara igen."
 
 #, message
-msgid "{n} alerts fired while Opentern was closed"
-msgstr "{n} larm utlöstes medan Opentern var stängt"
+msgid "{n} alerts fired while OpenDesk Terminal was closed"
+msgstr ""
 
 msgid "{n} charts"
 msgstr "{n} diagram"
