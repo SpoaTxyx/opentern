@@ -657,8 +657,6 @@ fn stored_messages_translate_by_their_template() {
     set(Lang::German);
     // A command, a file or a name is never translated, even when it's one
     // of our texts or looks like a template.
-    assert_eq!(trl("Ran Delete chat"), "Delete chat ausgeführt");
-    assert_eq!(trl("Edited Settings {file}.pine"), "Settings {file}.pine bearbeitet");
     // An error inside a message is.
     assert_eq!(
         trm("Couldn't update: Couldn't reach Yahoo."),
@@ -692,7 +690,7 @@ fn values_are_never_read_as_holes() {
 }
 
 /// Picking a language relabels the app at once, is remembered, and leaves
-/// what people named, and what the agent reads, in their own words.
+/// what people named in their own words.
 #[test]
 fn the_language_switches_at_once_and_is_remembered() {
     let mut d = crate::drive::Driver::new("i18n-switch");

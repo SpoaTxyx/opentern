@@ -10,9 +10,6 @@ msgstr "\nÖverraskning {0}{1} %"
 msgid "\nVol {0}"
 msgstr "\nVol {0}"
 
-msgid " What can I help you with?"
-msgstr " Vad kan jag hjälpa dig med?"
-
 msgid " · opens {0}"
 msgstr " · öppnar {0}"
 
@@ -70,9 +67,6 @@ msgstr "%a %-d %b '%y %H:%M"
 
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %-d %b '%y %H:%M:%S"
-
-msgid "%b %-d"
-msgstr "%-d %b"
 
 msgid "%b '%y"
 msgstr "%b '%y"
@@ -146,9 +140,6 @@ msgstr "24h-volym"
 msgid "3M return"
 msgstr "Avkastning 3M"
 
-msgid "5-hour limit"
-msgstr "5-timmarsgräns"
-
 msgid "50 SMA"
 msgstr "SMA 50"
 
@@ -188,9 +179,6 @@ msgstr "En orderbok i realtid i tre flikar: Book, Delta och DOM. Slå på Trade 
 #, message
 msgid "A market order has no price to move."
 msgstr "En marknadsorder har inget pris att flytta."
-
-msgid "A new agent panel"
-msgstr "En ny agentpanel"
 
 msgid "A sharper, calmer look"
 msgstr "Ett skarpare, lugnare utseende"
@@ -246,9 +234,6 @@ msgstr ""
 
 msgid "API keys and passwords aren't included."
 msgstr "API-nycklar och lösenord ingår inte."
-
-msgid "API price equivalent"
-msgstr "Motsvarande API-pris"
 
 msgid "API token"
 msgstr "API-token"
@@ -359,22 +344,6 @@ msgid "Add to watchlist (Shift+Enter)"
 msgstr "Lägg till i bevakningslistan (Skift+Retur)"
 
 #, message
-msgid "Add {0}"
-msgstr "Lägg till {0}"
-
-#, message
-msgid "Add {0} to the chart"
-msgstr "Lägg till {0} i diagrammet"
-
-#, message
-msgid "Added {0}"
-msgstr "Lade till {0}"
-
-#, message
-msgid "Added {0} to the chart"
-msgstr "Lade till {0} i diagrammet"
-
-#, message
 msgid "Added {file} to the chart."
 msgstr "{file} har lagts till i diagrammet."
 
@@ -398,12 +367,6 @@ msgstr "Mot marknads-, stopp- och släpande avslut; limitorder fylls till sitt p
 
 msgid "Against {0}"
 msgstr "Mot {0}"
-
-msgid "Agent"
-msgstr "Agent"
-
-msgid "Agent panel"
-msgstr "Agentpanel"
 
 msgid "Alarm"
 msgstr "Larm"
@@ -438,10 +401,6 @@ msgstr "Larm på prisskalan"
 msgid "Alerts only fire while Opentern is open."
 msgstr "Larm utlöses bara när Opentern är öppet."
 
-#, message
-msgid "Alerts: {0}"
-msgstr "Larm: {0}"
-
 msgid "All"
 msgstr "Alla"
 
@@ -462,15 +421,6 @@ msgstr "Alla sektorer (Esc)"
 
 msgid "All types"
 msgstr "Alla typer"
-
-msgid "Allow"
-msgstr "Tillåt"
-
-msgid "Allow for this chat"
-msgstr "Tillåt för den här chatten"
-
-msgid "Allowed"
-msgstr "Tillåtet"
 
 msgid "Almaty"
 msgstr "Almaty"
@@ -548,30 +498,6 @@ msgstr "Förankrad volymprofil"
 msgid "Annotation tools"
 msgstr "Anteckningsverktyg"
 
-msgid "Answer a prompt"
-msgstr "Svara på en fråga"
-
-msgid "Antigravity asks before it edits files or runs commands."
-msgstr "Antigravity frågar innan det ändrar filer eller kör kommandon."
-
-msgid "Antigravity couldn't be started."
-msgstr "Antigravity kunde inte startas."
-
-msgid "Antigravity didn't share your usage."
-msgstr "Antigravity delade inte din användning."
-
-msgid "Antigravity in the agent panel"
-msgstr "Antigravity i agentpanelen"
-
-msgid "Antigravity took too long to answer."
-msgstr "Antigravity tog för lång tid att svara."
-
-msgid "Antigravity's answer couldn't be read."
-msgstr "Antigravitys svar kunde inte läsas."
-
-msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
-msgstr "Antigravitys autoläge: det avgör vad som är säkert och frågar när det inte är det."
-
 msgid "Any alert() call"
 msgstr "Valfritt alert()-anrop"
 
@@ -581,14 +507,8 @@ msgstr "Vilken färg du vill"
 msgid "Anzac Day"
 msgstr "Anzacdagen"
 
-msgid "Applied a lab result"
-msgstr "Använde ett labbresultat"
-
 msgid "Applied to the chart."
 msgstr "Använt i diagrammet."
-
-msgid "Apply a lab result"
-msgstr "Använd ett labbresultat"
 
 msgid "Apply best"
 msgstr "Använd bästa"
@@ -647,9 +567,6 @@ msgstr "Kristi himmelsfärdsdag"
 msgid "Asia-Pacific"
 msgstr "Asien och Stillahavsområdet"
 
-msgid "Ask first"
-msgstr "Fråga först"
-
 msgid "Asks"
 msgstr "Säljbud"
 
@@ -658,9 +575,6 @@ msgstr "Säljbud tillagda (+) eller borttagna (−) de senaste {win}"
 
 msgid "Athens"
 msgstr "Aten"
-
-msgid "Attach files"
-msgstr "Bifoga filer"
 
 msgid "Aug"
 msgstr "aug"
@@ -1216,27 +1130,8 @@ msgstr "Förändring sedan föregående stängning"
 msgid "Change the interval"
 msgstr "Ändra intervallet"
 
-msgid "Change the strategy settings"
-msgstr "Ändra strategiinställningarna"
-
-#, message
-msgid "Change the {what}"
-msgstr "Ändra: {what}"
-
 msgid "Change {0}"
 msgstr "Ändra {0}"
-
-#, message
-msgid "Change {0}'s inputs"
-msgstr "Ändra indata för {0}"
-
-#, message
-msgid "Changed the {what}"
-msgstr "Ändrade: {what}"
-
-#, message
-msgid "Changed {0}'s inputs"
-msgstr "Ändrade indata för {0}"
 
 msgid "Change|button"
 msgstr "Ändra"
@@ -1295,25 +1190,11 @@ msgstr "Chatt-id"
 msgid "Chatham Islands"
 msgstr "Chathamöarna"
 
-msgid "Chats"
-msgstr "Chattar"
-
-msgid "Check again"
-msgstr "Kontrollera igen"
-
 msgid "Check for updates"
 msgstr "Sök efter uppdateringar"
 
 msgid "Check for updates automatically"
 msgstr "Sök efter uppdateringar automatiskt"
-
-#, message
-msgid "Check {0}"
-msgstr "Kontrollera {0}"
-
-#, message
-msgid "Checked {0}"
-msgstr "Kontrollerade {0}"
 
 msgid "Checking"
 msgstr "Kontrollerar"
@@ -1380,12 +1261,6 @@ msgstr "Civic Holiday"
 
 msgid "Classic"
 msgstr "Klassisk"
-
-msgid "Claude Code decides what's safe and asks only when it isn't sure."
-msgstr "Claude Code avgör vad som är säkert och frågar bara när det är osäkert."
-
-msgid "Claude asks before it edits files or runs commands."
-msgstr "Claude frågar innan det redigerar filer eller kör kommandon."
 
 msgid "Cleaner candles"
 msgstr "Renare ljus"
@@ -1472,12 +1347,6 @@ msgstr "Stäng"
 msgid "Close|price"
 msgstr "Stängning"
 
-msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
-msgstr "Codex frågar innan det redigerar filer eller kör något det inte vet är säkert."
-
-msgid "Codex works freely in your scripts folder and asks before going outside it."
-msgstr "Codex arbetar fritt i din skriptmapp och frågar innan det lämnar den."
-
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase har inga {0}-staplar"
@@ -1542,12 +1411,6 @@ msgstr "Jämför eller lägg till symbol"
 msgid "Compare symbol"
 msgstr "Jämför symbol"
 
-msgid "Compare the indices"
-msgstr "Jämför indexen"
-
-msgid "Compared the indices"
-msgstr "Jämförde indexen"
-
 msgid "Completions in the Script Editor"
 msgstr "Kodförslag i Skriptredigeraren"
 
@@ -1574,9 +1437,6 @@ msgstr "Grundlagsdagen"
 
 msgid "Constitution Memorial Day"
 msgstr "Grundlagsdagen"
-
-msgid "Context now"
-msgstr "Kontext nu"
 
 msgid "Continue"
 msgstr "Fortsätt"
@@ -1605,9 +1465,6 @@ msgstr "Kopierat till {name}."
 
 msgid "Coppock Curve"
 msgstr "Coppock-kurva"
-
-msgid "Copy"
-msgstr "Kopiera"
 
 msgid "Copy entry"
 msgstr "Kopiera ingång"
@@ -1687,10 +1544,6 @@ msgstr "Det gick inte att skapa mappen: {e}"
 #, message
 msgid "Couldn't move it: {e}"
 msgstr "Det gick inte att flytta: {e}"
-
-#, message
-msgid "Couldn't open the clipboard: {e}"
-msgstr "Det gick inte att öppna urklipp: {e}"
 
 #, message
 msgid "Couldn't paste it: {e}"
@@ -1775,10 +1628,6 @@ msgstr "Det gick inte att starta felsökaren: {e}"
 msgid "Couldn't start the run."
 msgstr "Det gick inte att starta körningen."
 
-#, message
-msgid "Couldn't start {0}: {e}"
-msgstr "Det gick inte att starta {0}: {e}"
-
 msgid "Couldn't update: {0}. Click to try again."
 msgstr "Det gick inte att uppdatera: {0}. Klicka för att försöka igen."
 
@@ -1809,10 +1658,6 @@ msgstr "Skapa larm (Alt+A)"
 
 msgid "Create an alert"
 msgstr "Skapa ett larm"
-
-#, message
-msgid "Create {0}"
-msgstr "Skapa {0}"
 
 msgid "Cross"
 msgstr "Kors"
@@ -1937,9 +1782,6 @@ msgstr "dec"
 msgid "December"
 msgstr "december"
 
-msgid "Declined"
-msgstr "Nekat"
-
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "Djupare lager, tunna kanter, en friskare grön, och dialoger, menyer och kontroller omritade så att de passar, i mörkt och ljust."
 
@@ -1992,20 +1834,12 @@ msgid "Delete this account"
 msgstr "Ta bort det här kontot"
 
 #, message
-msgid "Delete {0}"
-msgstr "Ta bort {0}"
-
-#, message
 msgid "Delete {f}? Choose Delete again to confirm."
 msgstr "Ta bort {f}? Välj Ta bort igen för att bekräfta."
 
 #, message
 msgid "Deleted the folder {dir}."
 msgstr "Tog bort mappen {dir}."
-
-#, message
-msgid "Deleted {0}"
-msgstr "Tog bort {0}"
 
 #, message
 msgid "Deleted {0}."
@@ -2020,9 +1854,6 @@ msgstr ""
 
 msgid "Denver"
 msgstr "Denver"
-
-msgid "Deny"
-msgstr "Neka"
 
 msgid "Depth"
 msgstr "Djup"
@@ -2145,10 +1976,6 @@ msgstr "Rita horisontell linje vid {0}"
 msgid "Draw with replacement"
 msgstr "Dragning med återläggning"
 
-#, message
-msgid "Draw {what}"
-msgstr "Rita {what}"
-
 msgid "Drawdown"
 msgstr "Nedgång"
 
@@ -2163,13 +1990,6 @@ msgstr "Ritningar"
 
 msgid "Drawings on the intervals you pick"
 msgstr "Ritningar på de intervall du väljer"
-
-#, message
-msgid "Drew {what}"
-msgstr "Ritade {what}"
-
-msgid "Drop files to attach"
-msgstr "Släpp filer för att bifoga"
 
 msgid "Dubai"
 msgstr "Dubai"
@@ -2261,22 +2081,11 @@ msgstr "Redigera larm"
 msgid "Edit index"
 msgstr "Redigera index"
 
-#, message
-msgid "Edit {0}"
-msgstr "Redigera {0}"
-
-#, message
-msgid "Edited {0}"
-msgstr "Redigerade {0}"
-
 msgid "Efficiency"
 msgstr "Effektivitet"
 
 msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
 msgstr "Effektivitet: vinst per stapel utanför urvalet jämfört med inom urvalet. Över 50 % brukar ses som robust."
-
-msgid "Effort"
-msgstr "Ansträngning"
 
 msgid "Elder Force Index"
 msgstr "Elders kraftindex"
@@ -2307,12 +2116,6 @@ msgstr "Kejsar Naruhitos födelsedag"
 
 msgid "End of Year Holiday"
 msgstr "Helgdag vid årets slut"
-
-msgid "End the replay"
-msgstr "Avsluta reprisen"
-
-msgid "Ended the replay"
-msgstr "Avslutade reprisen"
 
 msgid "Enter Opentern"
 msgstr "Gå in i Opentern"
@@ -2481,9 +2284,6 @@ msgstr "Förlängd linje"
 msgid "Extended trading hours"
 msgstr "Förlängda handelstider"
 
-msgid "Extra high"
-msgstr "Mycket hög"
-
 msgid "Factor"
 msgstr "Faktor"
 
@@ -2562,10 +2362,6 @@ msgstr "Filter"
 msgid "Filters in symbol search"
 msgstr "Filter i symbolsökningen"
 
-#, message
-msgid "Find files: {0}"
-msgstr "Hitta filer: {0}"
-
 msgid "First trade"
 msgstr "Första affären"
 
@@ -2619,10 +2415,6 @@ msgstr "Valutasessioner"
 
 msgid "Forward one bar"
 msgstr "Framåt en stapel"
-
-#, message
-msgid "Found files: {0}"
-msgstr "Hittade filer: {0}"
 
 msgid "Frankfurt"
 msgstr ""
@@ -2851,9 +2643,6 @@ msgstr "Dölj sidofältet"
 msgid "Hide toolbar"
 msgstr "Dölj verktygsfältet"
 
-msgid "High"
-msgstr "Hög"
-
 msgid "High-low"
 msgstr "Högsta-lägsta"
 
@@ -3028,9 +2817,6 @@ msgstr "I ett smalt fönster försvinner först de stjärnmärkta knapparna, sed
 msgid "In a pane of its own, below"
 msgstr "I en egen ruta under"
 
-msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
-msgstr "I din agents egna färger, med användningsgränser ett klick bort och ett reglage för hur mycket den tänker."
-
 msgid "In-sample P&L"
 msgstr "Resultat inom urvalet"
 
@@ -3088,9 +2874,6 @@ msgstr "Index"
 msgid "Initial capital"
 msgstr "Startkapital"
 
-msgid "Input"
-msgstr "Indata"
-
 msgid "Inputs"
 msgstr "Indata"
 
@@ -3099,9 +2882,6 @@ msgstr "Indata delar rad, visar hjälp och blir gråa tills en annan slår på d
 
 msgid "Inside"
 msgstr "Inuti"
-
-msgid "Install {0}"
-msgstr "Installera {0}"
 
 msgid "Installing {0}"
 msgstr "Installerar {0}"
@@ -3123,9 +2903,6 @@ msgstr "Invertera skala"
 
 msgid "Istanbul"
 msgstr "Istanbul"
-
-msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
-msgstr "Den kan slå upp börshelgdagar, utdelningar, splittar och rapporter och läsa orderboken."
 
 msgid "Italic"
 msgstr "Kursiv"
@@ -3339,10 +3116,6 @@ msgstr "Längd på ledande linje B"
 msgid "Least Squares Moving Average"
 msgstr "Minsta kvadrat-medelvärde"
 
-#, message
-msgid "Leave members out of {0}"
-msgstr "Utelämna medlemmar ur {0}"
-
 msgid "Leave out of the index"
 msgstr "Utelämna ur indexet"
 
@@ -3354,10 +3127,6 @@ msgstr "Vänster"
 
 msgid "Left Bars"
 msgstr "Staplar till vänster"
-
-#, message
-msgid "Left members out of {0}"
-msgstr "Utelämnade medlemmar ur {0}"
 
 msgid "Left shoulder"
 msgstr "Vänster skuldra"
@@ -3440,20 +3209,8 @@ msgstr "Listmeny (dubbelklicka för att byta namn)"
 msgid "List of trades"
 msgstr "Affärslista"
 
-msgid "List the indices"
-msgstr "Lista indexen"
-
-msgid "List your scripts"
-msgstr "Lista dina skript"
-
 msgid "List {0}"
 msgstr "Lista {0}"
-
-msgid "Listed the indices"
-msgstr "Listade indexen"
-
-msgid "Listed your scripts"
-msgstr "Listade dina skript"
 
 msgid "Live"
 msgstr "Live"
@@ -3467,9 +3224,6 @@ msgstr "Rad {line}, kol {col}      Blanksteg: {0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "Laddat {0} av {1}…"
-
-msgid "Loading models"
-msgstr "Laddar modeller"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3532,38 +3286,6 @@ msgstr "Lång position"
 msgid "Long {0}"
 msgstr "Lång {0}"
 
-msgid "Look at the chart"
-msgstr "Titta på diagrammet"
-
-msgid "Look at the drawings"
-msgstr "Titta på ritningarna"
-
-msgid "Look at the paper account"
-msgstr "Titta på övningskontot"
-
-#, message
-msgid "Look at {0}"
-msgstr "Titta på {0}"
-
-msgid "Look up indicators"
-msgstr "Slå upp indikatorer"
-
-msgid "Looked at the chart"
-msgstr "Tittade på diagrammet"
-
-msgid "Looked at the drawings"
-msgstr "Tittade på ritningarna"
-
-msgid "Looked at the paper account"
-msgstr "Tittade på övningskontot"
-
-#, message
-msgid "Looked at {0}"
-msgstr "Tittade på {0}"
-
-msgid "Looked up indicators"
-msgstr "Slog upp indikatorer"
-
 msgid "Los Angeles"
 msgstr "Los Angeles"
 
@@ -3581,9 +3303,6 @@ msgstr "Förlustaffärer"
 
 msgid "Lot size"
 msgstr "Lotstorlek"
-
-msgid "Low"
-msgstr "Låg"
 
 msgid "Lower"
 msgstr "Nedre"
@@ -3673,10 +3392,6 @@ msgid "MR"
 msgstr ""
 
 #, message
-msgid "Made the index {0}"
-msgstr "Skapade indexet {0}"
-
-#, message
 msgid "Made {name}."
 msgstr "Skapade {name}."
 
@@ -3715,10 +3430,6 @@ msgstr "Gör en kopia att redigera"
 
 msgid "Make another account first"
 msgstr "Skapa ett annat konto först"
-
-#, message
-msgid "Make the index {0}"
-msgstr "Skapa indexet {0}"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "Gör panelen högre för att se kapitalkurvan."
@@ -3795,9 +3506,6 @@ msgstr "Martin Luther King-dagen"
 msgid "Mass Index"
 msgstr "Mass Index"
 
-msgid "Max"
-msgstr "Max"
-
 msgid "Max DD"
 msgstr "Max nedg."
 
@@ -3867,9 +3575,6 @@ msgstr "Medianresultat"
 msgid "Median max drawdown"
 msgstr "Median av största nedgång"
 
-msgid "Medium"
-msgstr "Medel"
-
 msgid "Memorial Day"
 msgstr "Memorial Day"
 
@@ -3909,17 +3614,11 @@ msgstr "Mitten"
 msgid "Millions, billions"
 msgstr "Miljoner, miljarder"
 
-msgid "Minimal"
-msgstr "Minimal"
-
 msgid "Minimize|window"
 msgstr "Minimera"
 
 msgid "Minutes"
 msgstr "Minuter"
-
-msgid "Model"
-msgstr "Modell"
 
 msgid "Modified Schiff"
 msgstr "Modifierad Schiff"
@@ -3954,9 +3653,6 @@ msgstr "Månadsvis"
 
 msgid "Monthly charts everywhere"
 msgstr "Månadsdiagram överallt"
-
-msgid "Monthly limit"
-msgstr "Månadsgräns"
 
 msgid "Months"
 msgstr "Månader"
@@ -4185,9 +3881,6 @@ msgstr "Nya Zeeland"
 msgid "New account"
 msgstr "Nytt konto"
 
-msgid "New chat"
-msgstr "Ny chatt"
-
 msgid "New folder"
 msgstr "Ny mapp"
 
@@ -4196,9 +3889,6 @@ msgstr "Nytt index"
 
 msgid "New layout"
 msgstr "Ny layout"
-
-msgid "New line"
-msgstr "Ny rad"
 
 msgid "New list"
 msgstr "Ny lista"
@@ -4257,12 +3947,6 @@ msgstr "Inga larm än"
 
 msgid "No bars came back."
 msgstr "Inga staplar kom tillbaka."
-
-msgid "No chat mentions that."
-msgstr "Ingen chatt nämner det."
-
-msgid "No chats yet"
-msgstr "Inga chattar än"
 
 msgid "No closed trades yet."
 msgstr "Inga stängda affärer än."
@@ -4392,9 +4076,6 @@ msgstr "Ingen"
 msgid "Norfolk Island"
 msgstr "Norfolkön"
 
-msgid "Not answered"
-msgstr "Inte besvarat"
-
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "För få staplar: varje steg kräver {0} staplar inom urvalet och några efter dem, och det finns {1}."
@@ -4405,9 +4086,6 @@ msgstr "Inte tillräcklig köpkraft för ordern."
 
 msgid "Not enough weeks of history yet"
 msgstr "Inte tillräckligt många veckors historik än"
-
-msgid "Not installed"
-msgstr "Inte installerat"
 
 msgid "Not set up"
 msgstr "Inte konfigurerat"
@@ -4420,9 +4098,6 @@ msgstr "Inget på gång"
 
 msgid "Nothing defined yet."
 msgstr "Inget definierat än."
-
-msgid "Nothing found"
-msgstr "Inget hittades"
 
 msgid "Nothing has fired yet"
 msgstr "Inget har utlösts än"
@@ -4520,9 +4195,6 @@ msgstr "Förskjutning"
 msgid "Ok"
 msgstr "OK"
 
-msgid "Older"
-msgstr "Äldre"
-
 msgid "On"
 msgstr "På"
 
@@ -4570,9 +4242,6 @@ msgstr "Öppet intresse"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "Öppna Opentern automatiskt när datorn startar"
-
-msgid "Open Order flow"
-msgstr "Öppna orderflöde"
 
 msgid "Open P&L"
 msgstr "Öppet resultat"
@@ -4622,27 +4291,8 @@ msgstr "Öppna skriptmappen"
 msgid "Open this formula"
 msgstr "Öppna den här formeln"
 
-#, message
-msgid "Open {0}"
-msgstr "Öppna {0}"
-
-#, message
-msgid "Open {0} in the editor"
-msgstr "Öppna {0} i redigeraren"
-
 msgid "Open, high, low and close values"
 msgstr "Öppnings-, högsta, lägsta och stängningsvärden"
-
-msgid "Opened Order flow"
-msgstr "Öppnade orderflöde"
-
-#, message
-msgid "Opened {0}"
-msgstr "Öppnade {0}"
-
-#, message
-msgid "Opened {0} in the editor"
-msgstr "Öppnade {0} i redigeraren"
 
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "Opentern kan öppnas när datorn startar: Inställningar → Allmänt → Start."
@@ -4764,9 +4414,6 @@ msgstr "Staplar utanför urvalet"
 msgid "Outline"
 msgstr "Disposition"
 
-msgid "Output"
-msgstr "Utdata"
-
 msgid "Outputs"
 msgstr "Utdata"
 
@@ -4833,14 +4480,6 @@ msgstr "Övningskonton"
 msgid "Paper trading"
 msgstr "Övningshandel"
 
-#, message
-msgid "Paper trading: {a}"
-msgstr "Övningshandel: {a}"
-
-#, message
-msgid "Paper {0} {1} {2}"
-msgstr "Övning {0} {1} {2}"
-
 msgid "Parabolic SAR"
 msgstr "Parabolisk SAR"
 
@@ -4858,9 +4497,6 @@ msgstr "Lösenord"
 
 msgid "Password saved in your keychain"
 msgstr "Lösenordet sparat i din nyckelring"
-
-msgid "Paste an image"
-msgstr "Klistra in en bild"
 
 msgid "Paste it anywhere."
 msgstr "Klistra in den var som helst."
@@ -4965,9 +4601,6 @@ msgstr "Välj marknaderna du följer"
 
 msgid "Pick two different inputs."
 msgstr "Välj två olika indata."
-
-msgid "Pick your agent"
-msgstr "Välj din agent"
 
 msgid "Pick your first chart"
 msgstr "Välj ditt första diagram"
@@ -5079,9 +4712,6 @@ msgstr "Tryck på Retur för {0}"
 
 msgid "Press keys"
 msgstr "Tryck på tangenterna"
-
-msgid "Previous 7 days"
-msgstr "Senaste 7 dagarna"
 
 msgid "Previous bar"
 msgstr "Föregående stapel"
@@ -5280,16 +4910,6 @@ msgstr ""
 msgid "RVI"
 msgstr ""
 
-msgid "Ran the Strategy Lab"
-msgstr "Körde Strategilabbet"
-
-msgid "Ran the screener"
-msgstr "Körde aktiefiltret"
-
-#, message
-msgid "Ran {0}"
-msgstr "Körde {0}"
-
 msgid "Random"
 msgstr "Slumpmässig"
 
@@ -5314,37 +4934,6 @@ msgstr "Nyckeltal"
 msgid "Ray"
 msgstr "Stråle"
 
-msgid "Read from cache"
-msgstr "Läst från cache"
-
-msgid "Read the Strategy Report"
-msgstr "Läs strategirapporten"
-
-msgid "Read the calendar"
-msgstr "Läs kalendern"
-
-msgid "Read the chart's bars"
-msgstr "Läs diagrammets staplar"
-
-msgid "Read the order book"
-msgstr "Läs orderboken"
-
-msgid "Read the order book's changes"
-msgstr "Läs orderbokens ändringar"
-
-msgid "Read the scripting guide"
-msgstr "Läs skriptguiden"
-
-msgid "Read the seasonality"
-msgstr "Läs säsongsmönstret"
-
-msgid "Read the trades"
-msgstr "Läs affärerna"
-
-#, message
-msgid "Read {0}"
-msgstr "Läs {0}"
-
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Indiska realtidspriser med ett Upstox-konto. Skapa en app på upstox.com/developer och klistra in dess åtkomsttoken (den gäller till nästa morgon)."
 
@@ -5353,14 +4942,6 @@ msgstr "Realiserat"
 
 msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
 msgstr "Vikta om nu: hämta dagens antal aktier och sätt vikterna efter dem, med samma nivå"
-
-#, message
-msgid "Rebalance {0}"
-msgstr "Vikta om {0}"
-
-#, message
-msgid "Rebalanced {0}"
-msgstr "Viktade om {0}"
 
 msgid "Rebalances"
 msgstr "Ombalanseringar"
@@ -5468,10 +5049,6 @@ msgstr "Ta bort indikatorer"
 msgid "Remove section"
 msgstr "Ta bort avsnitt"
 
-#, message
-msgid "Remove {0}"
-msgstr "Ta bort {0}"
-
 msgid "Remove {0} indicators"
 msgstr "Ta bort {0} indikatorer"
 
@@ -5480,13 +5057,6 @@ msgstr "Ta bort {k} indikatorer"
 
 msgid "Remove {n} drawings"
 msgstr "Ta bort {n} ritningar"
-
-msgid "Removed drawings"
-msgstr "Tog bort ritningar"
-
-#, message
-msgid "Removed {0}"
-msgstr "Tog bort {0}"
 
 msgid "Removes what's here for the items ticked above. A backup is saved first."
 msgstr "Tar bort det som finns för de markerade posterna ovan. En säkerhetskopia sparas först."
@@ -5514,10 +5084,6 @@ msgstr "Ersätt och starta om"
 
 msgid "Replay"
 msgstr "Repris"
-
-#, message
-msgid "Replay: {a}"
-msgstr "Repris: {a}"
 
 msgid "Republic Day"
 msgstr "Republikens dag"
@@ -5683,18 +5249,6 @@ msgstr "Kör"
 
 msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
 msgstr "Kör IBKR:s Client Portal-gateway och logga in; använd sedan symboler som IBKR:AAPL. Kräver IBKR:s marknadsdataprenumerationer."
-
-msgid "Run a command"
-msgstr "Kör ett kommando"
-
-msgid "Run the Strategy Lab"
-msgstr "Kör Strategilabbet"
-
-msgid "Run the screener"
-msgstr "Kör aktiefiltret"
-
-msgid "Run this in a terminal"
-msgstr "Kör det här i en terminal"
 
 msgid "Run-up"
 msgstr "Uppgång"
@@ -5887,38 +5441,11 @@ msgstr "Rulla till den senaste stapeln"
 msgid "Search"
 msgstr "Sök"
 
-msgid "Search chats"
-msgstr "Sök chattar"
-
-#, message
-msgid "Search for {0}"
-msgstr "Sök efter {0}"
-
 msgid "Search lists"
 msgstr "Sök listor"
 
 msgid "Search shows prices"
 msgstr "Sökningen visar priser"
-
-#, message
-msgid "Search symbols: {0}"
-msgstr "Sök symboler: {0}"
-
-#, message
-msgid "Search the web: {0}"
-msgstr "Sök på webben: {0}"
-
-#, message
-msgid "Searched for {0}"
-msgstr "Sökte efter {0}"
-
-#, message
-msgid "Searched symbols: {0}"
-msgstr "Sökte symboler: {0}"
-
-#, message
-msgid "Searched the web: {0}"
-msgstr "Sökte på webben: {0}"
 
 msgid "Seasonality"
 msgstr "Säsongsmönster"
@@ -5955,9 +5482,6 @@ msgstr "Sälj"
 
 msgid "Sell order filled."
 msgstr "Säljordern utförd."
-
-msgid "Send"
-msgstr "Skicka"
 
 msgid "Send a test email"
 msgstr "Skicka ett testmejl"
@@ -6149,9 +5673,6 @@ msgstr "Showadagen"
 msgid "Showing {te}'s {td} instead."
 msgstr "Visar {te}:s {td} i stället."
 
-msgid "Shows after your first message."
-msgstr "Visas efter ditt första meddelande."
-
 msgid "Shri Mahavir Jayanti"
 msgstr ""
 
@@ -6169,9 +5690,6 @@ msgstr "Sida"
 
 msgid "Sigma"
 msgstr "Sigma"
-
-msgid "Sign in to {0}"
-msgstr "Logga in på {0}"
 
 msgid "Signal"
 msgstr "Signal"
@@ -6351,22 +5869,6 @@ msgstr "Start"
 msgid "Start Sold and Bought again from now"
 msgstr "Börja om Sålt och Köpt från nu"
 
-#, message
-msgid "Start a helper: {0}"
-msgstr "Starta en hjälpare: {0}"
-
-#, message
-msgid "Start a replay at {0}"
-msgstr "Starta en repris vid {0}"
-
-#, message
-msgid "Started a helper: {0}"
-msgstr "Startade en hjälpare: {0}"
-
-#, message
-msgid "Started a replay at {0}"
-msgstr "Startade en repris vid {0}"
-
 msgid "Starting capital"
 msgstr "Startkapital"
 
@@ -6402,12 +5904,6 @@ msgstr "Steglinje med romber"
 
 msgid "Step one bar"
 msgstr "Stega en stapel"
-
-msgid "Step the replay"
-msgstr "Stega reprisen"
-
-msgid "Stepped the replay"
-msgstr "Stegade reprisen"
 
 msgid "Stochastic"
 msgstr "Stokastik"
@@ -6484,9 +5980,6 @@ msgstr "Inställningar för Strategilabbet"
 msgid "Strategy Report"
 msgstr "Strategirapport"
 
-msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
-msgstr "En strategis köp är blå eller röda och avslut magenta, med orderns namn och antal under. Välj vad som visas i strategins egenskaper."
-
 msgid "Strategy outperformance"
 msgstr "Strategins överavkastning"
 
@@ -6520,22 +6013,11 @@ msgstr "Färgprover"
 msgid "Swiss National Day"
 msgstr "Schweiz nationaldag"
 
-msgid "Switch agent"
-msgstr "Byt agent"
-
 msgid "Switch to dark theme"
 msgstr "Byt till mörkt tema"
 
 msgid "Switch to light theme"
 msgstr "Byt till ljust tema"
-
-#, message
-msgid "Switch to {0}"
-msgstr "Byt till {0}"
-
-#, message
-msgid "Switched to {0}"
-msgstr "Bytte till {0}"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "Att byta symbol kopplar inte längre om hela bevakningslistan, så börserna spärrar dig inte och priserna fortsätter strömma."
@@ -6596,9 +6078,6 @@ msgstr "Taiwans återlämnande"
 
 msgid "Taiwan Stock Exchange"
 msgstr ""
-
-msgid "Take a picture of the chart"
-msgstr "Ta en bild av diagrammet"
 
 msgid "Take a snapshot (Alt+S)"
 msgstr "Ta en ögonblicksbild (Alt+S)"
@@ -6726,9 +6205,6 @@ msgstr "New York Feds räntor kunde inte laddas."
 msgid "The account was reset."
 msgstr "Kontot återställdes."
 
-msgid "The agent knows more"
-msgstr "Agenten vet mer"
-
 msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
 msgstr "Insektsknappen bredvid Kör stegar ditt skript genom staplarna och visar varje variabels värde på var och en."
 
@@ -6848,12 +6324,6 @@ msgstr "Det finns redan något som heter {name} där."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Det finns ingen gratis orderbok för den här marknaden. Kryptobörser har en."
 
-msgid "There's no image or file on the clipboard."
-msgstr "Ingen bild eller fil i urklipp."
-
-msgid "Thinking"
-msgstr "Tänker"
-
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "Den här datatjänsten är inte tillgänglig i din region. En annan proxy- eller VPN-server kan fungera."
@@ -6896,16 +6366,8 @@ msgstr "tor"
 msgid "Thursday"
 msgstr "torsdag"
 
-#, message
-msgid "Tick members of {0}"
-msgstr "Markera medlemmar i {0}"
-
 msgid "Tick the inputs to vary."
 msgstr "Markera indata att variera."
-
-#, message
-msgid "Ticked members of {0}"
-msgstr "Markerade medlemmar i {0}"
 
 msgid "Tidier positions"
 msgstr "Snyggare positioner"
@@ -6955,9 +6417,6 @@ msgstr "Imorgon"
 msgid "Tone"
 msgstr "Ton"
 
-msgid "Took a picture of the chart"
-msgstr "Tog en bild av diagrammet"
-
 msgid "Top"
 msgstr "Överkant"
 
@@ -6993,9 +6452,6 @@ msgstr "Handla är på: klicka på ett köpbud för att köpa där, ett säljbud
 
 msgid "Trade links"
 msgstr "Affärslänkar"
-
-msgid "Trade marks as on TradingView"
-msgstr "Affärsmarkeringar som på TradingView"
 
 msgid "Trade {0} · {1}"
 msgstr "Affär {0} · {1}"
@@ -7147,9 +6603,6 @@ msgstr "USA"
 msgid "Ultimate Oscillator"
 msgstr "Ultimate-oscillator"
 
-msgid "Ultra"
-msgstr "Ultra"
-
 msgid "Undo"
 msgstr "Ångra"
 
@@ -7191,9 +6644,6 @@ msgstr "UpDown-längd"
 
 msgid "Upcoming"
 msgstr "Kommande"
-
-msgid "Update Antigravity to see your usage here."
-msgstr "Uppdatera Antigravity för att se din användning här."
 
 msgid "Update available"
 msgstr "Uppdatering finns"
@@ -7281,14 +6731,8 @@ msgstr "Markering av uppåttrend"
 msgid "Use Exponential MA"
 msgstr "Använd exponentiellt MA"
 
-msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
-msgstr "Använd Googles Antigravity CLI bredvid Claude och Codex. Den kör din egen agy med din egen inloggning, ser diagrammet och använder samma verktyg."
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "Använd en adress som socks5://127.0.0.1:7890 eller http://127.0.0.1:7890"
-
-msgid "Use the Strategy Lab"
-msgstr "Använd Strategilabbet"
 
 msgid "Use the default folder"
 msgstr "Använd standardmappen"
@@ -7296,26 +6740,11 @@ msgstr "Använd standardmappen"
 msgid "Use the gateway"
 msgstr "Använd gatewayen"
 
-msgid "Use the indices"
-msgstr "Använd indexen"
-
-msgid "Use the screener"
-msgstr "Använd aktiefiltret"
-
 msgid "Use the system's title bar"
 msgstr "Använd systemets namnlist"
 
 msgid "Use this style for new drawings of this kind"
 msgstr "Använd stilen för nya ritningar av det här slaget"
-
-msgid "Used the Strategy Lab"
-msgstr "Använde Strategilabbet"
-
-msgid "Used the indices"
-msgstr "Använde indexen"
-
-msgid "Used the screener"
-msgstr "Använde aktiefiltret"
 
 msgid "Using your computer's proxy: {u}"
 msgstr "Använder datorns proxy: {u}"
@@ -7441,9 +6870,6 @@ msgstr "WMA-längd"
 msgid "Waiting at this price"
 msgstr "Väntar på det här priset"
 
-msgid "Waiting for your answer"
-msgstr "Väntar på ditt svar"
-
 msgid "Waiting to buy"
 msgstr "Väntar på köp"
 
@@ -7477,10 +6903,6 @@ msgstr "Bevakar de första {MAX_LIST} symbolerna."
 msgid "Watchlist"
 msgstr "Bevakningslista"
 
-#, message
-msgid "Watchlist: {0}"
-msgstr "Bevakningslista: {0}"
-
 msgid "Watchlists"
 msgstr "Bevakningslistor"
 
@@ -7504,15 +6926,6 @@ msgstr "Vecka"
 
 msgid "Weekly"
 msgstr "Veckovis"
-
-msgid "Weekly (Opus)"
-msgstr "Vecka (Opus)"
-
-msgid "Weekly (Sonnet)"
-msgstr "Vecka (Sonnet)"
-
-msgid "Weekly limit"
-msgstr "Veckogräns"
 
 msgid "Weeks"
 msgstr "Veckor"
@@ -7601,9 +7014,6 @@ msgstr "Woodie"
 msgid "Woodies CCI"
 msgstr "Woodies CCI"
 
-msgid "Working"
-msgstr "Arbetar"
-
 msgid "Workspace 1"
 msgstr "Arbetsyta 1"
 
@@ -7636,10 +7046,6 @@ msgstr "Arbetsytor"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "Arbetsytor fungerar som flikar i en webbläsare: var och en har sin egen layout, med sina egna ritningar. En ny börjar tom, och automatisk sparning kan stängas av i layoutmenyn."
-
-#, message
-msgid "Wrote {0}"
-msgstr "Skrev {0}"
 
 msgid "XABCD pattern"
 msgstr "XABCD-mönster"
@@ -7739,9 +7145,6 @@ msgstr "Datorns proxy ({u}) svarar inte: ansluter direkt"
 msgid "Your computer's proxy isn't answering"
 msgstr "Datorns proxy svarar inte"
 
-msgid "Your conversations with your agents show up here."
-msgstr "Dina samtal med agenterna visas här."
-
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Din självklara diagramstil. Den gäller alla diagram i appen"
 
@@ -7778,9 +7181,6 @@ msgstr ""
 msgid "[Ln {l}]"
 msgstr "[Rad {l}]"
 
-msgid "a drawing"
-msgstr "en ritning"
-
 msgid "above"
 msgstr "över"
 
@@ -7798,16 +7198,6 @@ msgstr "köp"
 
 msgid "by"
 msgstr "steg"
-
-msgid "chart layout"
-msgstr "diagramlayout"
-
-#, message
-msgid "chart type to {0}"
-msgstr "diagramtyp till {0}"
-
-msgid "chart view"
-msgstr "diagramvy"
 
 msgid "close"
 msgstr "stängning"
@@ -7881,10 +7271,6 @@ msgstr "sälj"
 msgid "to"
 msgstr "till"
 
-#, message
-msgid "view to {0}"
-msgstr "vy till {0}"
-
 msgid "vs 200 SMA"
 msgstr "mot SMA 200"
 
@@ -7938,10 +7324,6 @@ msgstr "{0}-staplar finns inte för symbolen."
 msgid "{0} bars aren't available for {1}."
 msgstr "{0}-staplar finns inte för {1}."
 
-#, message
-msgid "{0} comparison"
-msgstr "jämförelse med {0}"
-
 msgid "{0} contracts"
 msgstr "{0} kontrakt"
 
@@ -7968,9 +7350,6 @@ msgstr "{0} har inga värden att prova."
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} har osparade ändringar: stäng igen för att kasta dem."
 
-msgid "{0} isn't installed"
-msgstr "{0} är inte installerat"
-
 msgid "{0} left"
 msgstr "{0} kvar"
 
@@ -7995,9 +7374,6 @@ msgstr "{0} körningar på {took}."
 
 msgid "{0} starts at {1}"
 msgstr "{0} börjar vid {1}"
-
-msgid "{0} steps"
-msgstr "{0} steg"
 
 msgid "{0} symbols"
 msgstr "{0} symboler"
@@ -8037,12 +7413,6 @@ msgstr "{0} % opacitet"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, bas {1}."
-
-msgid "{0}-day limit"
-msgstr "{0}-dagarsgräns"
-
-msgid "{0}-hour limit"
-msgstr "{0}-timmarsgräns"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahoo har inte längre symbolen; den kan ha bytt namn eller avnoterats. Den räknas med sitt senaste pris. Ersätt den med Redigera."
@@ -8141,27 +7511,12 @@ msgstr "{left} kvar"
 msgid "{mm} min"
 msgstr "{mm} min"
 
-msgid "{m}-minute limit"
-msgstr "{m}-minutersgräns"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name} begränsar förfrågningarna. Nytt försök om {min} min."
 
-#, message
-msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
-msgstr "{name} är inte inloggat. Kör {cmd} en gång i en terminal för att logga in och försök sedan igen."
-
 msgid "{name} refused the key. Check it and save again."
 msgstr "{name} godtog inte nyckeln. Kontrollera den och spara igen."
-
-#, message
-msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
-msgstr "{name} avslutades oväntat. Skicka meddelandet igen för att fortsätta där det slutade."
-
-#, message
-msgid "{name} stopped: {err}"
-msgstr "{name} avslutades: {err}"
 
 #, message
 msgid "{n} alerts fired while Opentern was closed"

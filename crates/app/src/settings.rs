@@ -1235,15 +1235,6 @@ impl App {
             fixed(nt!("Delete the selected drawing"), nt!("Delete")),
             fixed(nt!("Cancel"), "Esc"),
         ];
-        let agent = [
-            fixed(nt!("Send"), "Enter"),
-            fixed(nt!("New line"), "Shift Enter"),
-            fixed(
-                nt!("Paste an image"),
-                if cfg!(target_os = "macos") { "Cmd V" } else { "Ctrl V" },
-            ),
-            fixed(nt!("Answer a prompt"), "1 2 3"),
-        ];
         let mut clicked = false;
         crate::dialogs::section(ui, t, tr("General"));
         ui.spacing_mut().item_spacing.y = 0.0;
@@ -1286,11 +1277,6 @@ impl App {
         }
         for tool in Tool::ALL.into_iter().filter(|t| *t != Tool::Cross) {
             clicked |= self.shortcut_edit_row(ui, t, Some(tool.icon()), Action::Tool(tool), recording);
-        }
-        ui.add_space(18.0);
-        crate::dialogs::section(ui, t, tr("Agent panel"));
-        for (what, keys) in agent {
-            shortcut_row(ui, t, None, tr(what), keys);
         }
         // A click anywhere else stops waiting.
         if !clicked && recording.is_some() && ui.input(|i| i.pointer.any_click()) {
@@ -1661,7 +1647,7 @@ mod tests {
         assert_eq!(d.app.scripts_dir(), scripts);
         assert_eq!(d.app.snapshots_dir(), snaps);
 
-        // The editor, the chart and the agent all read the new folder.
+        // The editor and the chart read the new folder.
         std::fs::create_dir_all(&scripts).unwrap();
         std::fs::write(
             scripts.join("moved.pine"),
@@ -1669,11 +1655,6 @@ mod tests {
         )
         .unwrap();
         assert_eq!(d.app.script_files(), ["moved.pine"]);
-        assert!(
-            d.app
-                .claude_context()
-                .contains(&format!("Scripts folder: {}.", scripts.display()))
-        );
 
         // Snapshots save there.
         let img = egui::ColorImage::new([4, 4], vec![egui::Color32::WHITE; 16]);

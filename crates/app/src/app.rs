@@ -145,8 +145,6 @@ pub struct App {
     pub feeds_state: crate::feeds::FeedState,
     pub notes: crate::notes::Notes,
     pub side: crate::side::Side,
-    /// The Claude panel's chats and running Claude Code sessions.
-    pub claude: crate::claude::Claude,
     /// The first-run welcome, while it shows (`onboarding.rs`).
     pub onboarding: Option<crate::onboarding::Onboarding>,
     /// macOS, where the workspace row sits in the titlebar: whether a press
@@ -213,8 +211,6 @@ pub struct App {
     still_replay: bool,
     /// `OPENTERN_STILL=colors[:custom]`: the colour picker on its own.
     still_colors: Option<(bool, opentern_series::Rgba)>,
-    /// `OPENTERN_STILL=claude:<message>`: send it once bars are in.
-    still_claude: Option<String>,
     /// The favourite drawings toolbar's state between frames.
     pub(crate) favbar: crate::favbar::FavBar,
     /// The keyboard shortcuts in use (Settings → Keyboard shortcuts).
@@ -283,6 +279,14 @@ const INTERVALS_SET: &str = "intervals_set";
 pub const BARS_STYLE_FAVS: &str = "bars_style";
 
 impl App {
+    /// Settings → Drawings: after drawing, back to the cursor or not.
+    pub(crate) fn set_after_drawing(&mut self, cursor: bool) {
+        self.back_to_cursor = cursor;
+        let _ = self
+            .store
+            .set_value(crate::settings::AFTER_DRAWING, if cursor { "cursor" } else { "keep" });
+    }
+
     pub fn new(cc: &eframe::CreationContext<'_>, store: Store, demo: bool) -> App {
         let layout: Arrangement = cc
             .storage
@@ -421,7 +425,6 @@ impl App {
             feeds_state: Default::default(),
             notes: Default::default(),
             side: Default::default(),
-            claude: Default::default(),
             onboarding: None,
             titlebar_drag: true,
             #[cfg(target_os = "macos")]
@@ -450,7 +453,6 @@ impl App {
             still_price_menu: false,
             still_replay: false,
             still_colors: None,
-            still_claude: None,
             favbar: Default::default(),
             keys,
             logos,
@@ -664,36 +666,6 @@ impl App {
                 if !self.chart.ext {
                     self.toggle_ext();
                 }
-            } else if part == "claude-chats" || part == "claude-new" {
-                self.claude_load();
-                self.layout.widget = Some(crate::shell::Widget::Claude);
-                if part == "claude-new" {
-                    self.claude_new_chat();
-                } else {
-                    self.claude.view = crate::claude::View::Chats;
-                }
-            } else if let Some(f) = part.strip_prefix("claude-attach:") {
-                self.layout.widget = Some(crate::shell::Widget::Claude);
-                self.claude.attached.push(f.to_string());
-            } else if let Some(m) = part.strip_prefix("claude-menu:") {
-                self.layout.widget = Some(crate::shell::Widget::Claude);
-                self.claude.still_menu = Some(m.to_string());
-            } else if let Some(w) = part.strip_prefix("widget-w:").and_then(|w| w.parse().ok()) {
-                self.layout.widget_w = w;
-            } else if let Some(m) = part.strip_prefix("agent:") {
-                // Picks an agent on the panel (skips the picker).
-                let a = match m {
-                    "codex" => crate::claude::Agent::Codex,
-                    "antigravity" | "agy" => crate::claude::Agent::Antigravity,
-                    _ => crate::claude::Agent::Claude,
-                };
-                self.claude_switch(a, None, 0.0);
-            } else if let Some(m) = part.strip_prefix("claude-model:") {
-                self.claude_load();
-                self.claude.model = crate::claude::model_id(m);
-            } else if let Some(m) = part.strip_prefix("claude:") {
-                self.layout.widget = Some(crate::shell::Widget::Claude);
-                self.still_claude = Some(m.to_string());
             } else if let Some(v) = part.strip_prefix("calendar:") {
                 // The Calendar's view: sessions, upcoming, holidays or
                 // symbol.
@@ -2833,11 +2805,6 @@ impl App {
                         }
                     }
                 }
-                Event::Search { seq, results, done } if seq >= crate::claude::tools::SEARCH_BASE => {
-                    if done {
-                        self.claude_search_done(seq, results)
-                    }
-                }
                 // What's known shows at once; the full answer replaces it.
                 // Enter waits for the full one (`got`).
                 Event::Search { seq, results, done } if seq == self.search_seq => match &mut self.modal {
@@ -2957,21 +2924,10 @@ impl App {
             }
             return;
         }
-        // After a click in the agent panel (on a message, selecting its
-        // text), typing goes on in its prompt box, not to symbol search.
-        if self.claude.typing_home
-            && self.claude.prompt_shown
-            && self.layout.widget == Some(crate::shell::Widget::Claude)
-            && self.claude_type_on(ctx)
-        {
-            return;
-        }
         let events = ctx.input(|i| i.events.clone());
         // Text typed with Alt/Ctrl/Cmd held belongs to a shortcut (Alt+A,
         // Alt+T, …), not to symbol search.
         let chord = ctx.input(|i| i.modifiers.alt || i.modifiers.command || i.modifiers.ctrl);
-        // While Claude waits for an answer, 1-3 answer it (claude/mod.rs).
-        let asking = self.layout.widget == Some(crate::shell::Widget::Claude) && self.claude.waiting();
         let mut events = events.into_iter();
         // Once a key opens a dialog, the rest of the frame's keys are the
         // dialog's: what was typed goes into it (several keys share a frame
@@ -2997,7 +2953,6 @@ impl App {
             match e {
                 egui::Event::Text(_) if shortcut_texts > 0 => shortcut_texts -= 1,
                 egui::Event::Text(_) if chord => {}
-                egui::Event::Text(s) if asking && matches!(s.as_str(), "1" | "2" | "3") => {}
                 egui::Event::Text(s) if s == "/" => {
                     let has = !self.store.favorites("indicator").is_empty();
                     let typed = rest(&mut events);
@@ -3135,13 +3090,6 @@ impl App {
         if self.onboarding.as_ref().is_some_and(|o| o.covers(now)) {
             self.onboarding(ui);
             return;
-        }
-        if self.chart.bars.len() > 100
-            && let Some(m) = self.still_claude.take()
-        {
-            self.claude_load();
-            self.claude.input = m;
-            self.claude_send();
         }
         if self.still_replay && self.chart.bars.len() > 1200 {
             self.still_replay = false;
@@ -3307,7 +3255,6 @@ impl App {
             self.notify(crate::icons::ph::ARROW_CIRCLE_UP, nt!("Update available"), &body, None);
         }
         self.updater.background_check(&ctx, self.store.settings().check_updates);
-        self.claude_note_click(&ctx);
         // Menus and dialogs show in the window they were opened from (this
         // one, or a chart's own window).
         let had = self.overlay_open();
@@ -3394,7 +3341,6 @@ impl App {
         self.poll_lab();
         self.poll_alerts();
         self.poll_backup(ctx);
-        self.poll_claude();
         self.poll_overview(ctx);
         self.autosave(false);
         self.save_drawings(false);
@@ -3524,8 +3470,6 @@ impl eframe::App for App {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        // Stops any Claude Code sessions.
-        self.claude.clients.clear();
         self.autosave(true);
         self.each_chart(|a| a.save_drawings(true));
         self.updater.on_exit();

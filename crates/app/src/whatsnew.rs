@@ -436,14 +436,6 @@ pub const RELEASES: &[Notes] = &[
                 image: None,
             },
             Item {
-                icon: ph::ARROWS_DOWN_UP,
-                title: nt!("Trade marks as on TradingView"),
-                body: nt!(
-                    "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
-                ),
-                image: None,
-            },
-            Item {
                 icon: ph::SHAPES,
                 title: nt!("Elliott and XABCD patterns"),
                 body: nt!(
@@ -599,14 +591,6 @@ pub const RELEASES: &[Notes] = &[
         version: "0.3.11",
         items: &[
             Item {
-                icon: ph::ROBOT,
-                title: nt!("Antigravity in the agent panel"),
-                body: nt!(
-                    "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
-                ),
-                image: None,
-            },
-            Item {
                 icon: ph::PENCIL_SIMPLE_LINE,
                 title: nt!("Nine more drawing tools"),
                 body: nt!(
@@ -677,12 +661,6 @@ pub const RELEASES: &[Notes] = &[
                 body: nt!(
                     "The calculator on a Long or Short position opens Entry, Take profit and Stop loss to type in."
                 ),
-                image: None,
-            },
-            Item {
-                icon: ph::ROBOT,
-                title: nt!("The agent knows more"),
-                body: nt!("It can look up market holidays, dividends, splits and earnings, and read the order book."),
                 image: None,
             },
             Item {
@@ -883,15 +861,6 @@ pub const RELEASES: &[Notes] = &[
                 image: None,
             },
             Item {
-                icon: ph::CHAT_CIRCLE,
-                title: nt!("A new agent panel"),
-                body: nt!(
-                    "In your agent's own colours, with usage limits a click away and a slider \
-                   for how hard it thinks."
-                ),
-                image: None,
-            },
-            Item {
                 icon: ph::CODE,
                 title: nt!("More scripts run"),
                 body: nt!(
@@ -947,13 +916,6 @@ pub const RELEASES: &[Notes] = &[
     Notes {
         version: "0.3.3",
         items: &[
-            Item {
-                icon: ph::CHAT_CIRCLE,
-                title: "A smoother agent panel",
-                body: "Queue your next message while the agent works, select and copy text from replies, \
-                   and let the agent pan, zoom and rescale the chart to look at it properly.",
-                image: None,
-            },
             Item {
                 icon: ph::CHART_LINE_UP,
                 title: "6-month and 1-year returns",
@@ -1161,24 +1123,6 @@ pub const RELEASES: &[Notes] = &[
         ],
     },
     Notes {
-        version: "0.2.10",
-        items: &[
-            Item {
-                icon: ph::CHATS_CIRCLE,
-                title: "Send messages while the agent works",
-                body: "Press Enter mid-task and your message waits below the reply. The agent gets it as \
-                       soon as it finishes. Shift+Enter now starts a new line.",
-                image: None,
-            },
-            Item {
-                icon: ph::IMAGE,
-                title: "Ctrl+V pastes an image for the agent",
-                body: "Copy a screenshot and paste it straight into the agent's message box.",
-                image: None,
-            },
-        ],
-    },
-    Notes {
         version: "0.2.9",
         items: &[
             Item {
@@ -1288,13 +1232,6 @@ pub const RELEASES: &[Notes] = &[
                 image: None,
             },
             Item {
-                icon: ph::SPARKLE,
-                title: "The agent knows seasonality and your indices",
-                body: "Ask Claude or Codex about a symbol's monthly returns, or have it make, edit, \
-                       rebalance and compare your custom indices.",
-                image: None,
-            },
-            Item {
                 icon: ph::NEWSPAPER,
                 title: "News that keeps up",
                 body: "A refresh button for headlines, and News and Hotlists try again by themselves \
@@ -1319,13 +1256,6 @@ pub const RELEASES: &[Notes] = &[
                 title: "Seasonality",
                 body: "A new tab shows how the chart's symbol did in every month of every year, with \
                        a slider to pick the years.",
-                image: None,
-            },
-            Item {
-                icon: ph::USERS,
-                title: "Switch agent accounts",
-                body: "If you have more than one Claude Code or Codex account on this computer, pick \
-                       which one the agent panel uses from its menu.",
                 image: None,
             },
         ],
@@ -1377,20 +1307,6 @@ pub const RELEASES: &[Notes] = &[
     Notes {
         version: "0.2.0",
         items: &[
-            Item {
-                icon: ph::SPARKLE,
-                title: "The agent can use the whole app",
-                body: "Ask Claude or Codex to open charts, draw, run the screener, tune a strategy in \
-                   the Strategy Lab, paper trade or set alerts. It does what you'd do with clicks.",
-                image: None,
-            },
-            Item {
-                icon: ph::REWIND,
-                title: "Learn from real examples",
-                body: "Ask the agent to teach you a pattern: it finds one in the chart's history, marks \
-                   it and walks you through it in bar replay.",
-                image: None,
-            },
             Item {
                 icon: ph::WINDOWS_LOGO,
                 title: "Fixed on Windows",

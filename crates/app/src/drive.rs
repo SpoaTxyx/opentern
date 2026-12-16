@@ -38,13 +38,6 @@ impl Driver {
         Driver::open_as(dir, true)
     }
 
-    /// Real data from the real services (ignored tests only).
-    pub fn live(name: &str) -> Driver {
-        let dir = std::env::temp_dir().join(format!("opentern-drive-{name}-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        Driver::open_as(dir, false)
-    }
-
     fn open_as(dir: std::path::PathBuf, demo: bool) -> Driver {
         // SAFETY: tests in this binary share these values and never remove them.
         unsafe {

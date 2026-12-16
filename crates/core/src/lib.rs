@@ -11,7 +11,6 @@ pub mod economy;
 pub mod fuzzing;
 pub mod model;
 pub mod net;
-pub mod relay;
 pub mod secrets;
 pub mod store;
 pub mod transfer;

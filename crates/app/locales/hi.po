@@ -10,9 +10,6 @@ msgstr "\nसरप्राइज़ {0}{1}%"
 msgid "\nVol {0}"
 msgstr "\nवॉल्यूम {0}"
 
-msgid " What can I help you with?"
-msgstr " मैं क्या मदद करूँ?"
-
 msgid " · opens {0}"
 msgstr " · {0} पर खुलेगा"
 
@@ -70,9 +67,6 @@ msgstr "%a %-d %b '%y %H:%M"
 
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %-d %b '%y %H:%M:%S"
-
-msgid "%b %-d"
-msgstr "%-d %b"
 
 msgid "%b '%y"
 msgstr "%b '%y"
@@ -146,9 +140,6 @@ msgstr "24घं वॉल्यूम"
 msgid "3M return"
 msgstr "3 माह रिटर्न"
 
-msgid "5-hour limit"
-msgstr "5 घंटे की सीमा"
-
 msgid "50 SMA"
 msgstr "50 SMA"
 
@@ -188,9 +179,6 @@ msgstr "तीन टैब में लाइव ऑर्डर बुक: Bo
 #, message
 msgid "A market order has no price to move."
 msgstr "मार्केट ऑर्डर में बदलने के लिए कोई भाव नहीं होता।"
-
-msgid "A new agent panel"
-msgstr "नया एजेंट पैनल"
 
 msgid "A sharper, calmer look"
 msgstr "ज़्यादा साफ़ और शांत रूप"
@@ -246,9 +234,6 @@ msgstr ""
 
 msgid "API keys and passwords aren't included."
 msgstr "API कुंजियाँ और पासवर्ड शामिल नहीं हैं।"
-
-msgid "API price equivalent"
-msgstr "API मूल्य के बराबर"
 
 msgid "API token"
 msgstr "API टोकन"
@@ -359,22 +344,6 @@ msgid "Add to watchlist (Shift+Enter)"
 msgstr "वॉचलिस्ट में जोड़ें (Shift+Enter)"
 
 #, message
-msgid "Add {0}"
-msgstr "{0} जोड़ें"
-
-#, message
-msgid "Add {0} to the chart"
-msgstr "{0} को चार्ट पर जोड़ें"
-
-#, message
-msgid "Added {0}"
-msgstr "{0} जोड़ा गया"
-
-#, message
-msgid "Added {0} to the chart"
-msgstr "{0} चार्ट पर जोड़ा गया"
-
-#, message
 msgid "Added {file} to the chart."
 msgstr "{file} चार्ट पर जोड़ी गई।"
 
@@ -398,12 +367,6 @@ msgstr "मार्केट, स्टॉप और ट्रेलिंग �
 
 msgid "Against {0}"
 msgstr "{0} के मुकाबले"
-
-msgid "Agent"
-msgstr "एजेंट"
-
-msgid "Agent panel"
-msgstr "एजेंट पैनल"
 
 msgid "Alarm"
 msgstr "अलार्म"
@@ -438,10 +401,6 @@ msgstr "प्राइस स्केल पर अलर्ट"
 msgid "Alerts only fire while Opentern is open."
 msgstr "अलर्ट तभी चलते हैं जब Opentern खुला हो।"
 
-#, message
-msgid "Alerts: {0}"
-msgstr "अलर्ट: {0}"
-
 msgid "All"
 msgstr "सभी"
 
@@ -462,15 +421,6 @@ msgstr "सभी सेक्टर (Esc)"
 
 msgid "All types"
 msgstr "सभी प्रकार"
-
-msgid "Allow"
-msgstr "अनुमति दें"
-
-msgid "Allow for this chat"
-msgstr "इस चैट के लिए अनुमति दें"
-
-msgid "Allowed"
-msgstr "अनुमति दी गई"
 
 msgid "Almaty"
 msgstr "अल्माटी"
@@ -548,30 +498,6 @@ msgstr "एंकर्ड वॉल्यूम प्रोफ़ाइल"
 msgid "Annotation tools"
 msgstr "टिप्पणी टूल"
 
-msgid "Answer a prompt"
-msgstr "प्रश्न का उत्तर दें"
-
-msgid "Antigravity asks before it edits files or runs commands."
-msgstr "Antigravity फ़ाइलें बदलने या कमांड चलाने से पहले पूछता है।"
-
-msgid "Antigravity couldn't be started."
-msgstr "Antigravity शुरू नहीं हो सका।"
-
-msgid "Antigravity didn't share your usage."
-msgstr "Antigravity ने आपका उपयोग नहीं बताया।"
-
-msgid "Antigravity in the agent panel"
-msgstr "एजेंट पैनल में Antigravity"
-
-msgid "Antigravity took too long to answer."
-msgstr "Antigravity ने जवाब देने में बहुत देर लगाई।"
-
-msgid "Antigravity's answer couldn't be read."
-msgstr "Antigravity का जवाब पढ़ा नहीं जा सका।"
-
-msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
-msgstr "Antigravity का ऑटो मोड: वह तय करता है कि क्या सुरक्षित है, और जब नहीं होता तब पूछता है।"
-
 msgid "Any alert() call"
 msgstr "कोई भी alert() कॉल"
 
@@ -581,14 +507,8 @@ msgstr "जो रंग चाहें"
 msgid "Anzac Day"
 msgstr "एंज़ैक दिवस"
 
-msgid "Applied a lab result"
-msgstr "लैब का परिणाम लागू किया"
-
 msgid "Applied to the chart."
 msgstr "चार्ट पर लागू किया गया।"
-
-msgid "Apply a lab result"
-msgstr "लैब का परिणाम लागू करें"
 
 msgid "Apply best"
 msgstr "सर्वोत्तम लागू करें"
@@ -647,9 +567,6 @@ msgstr "असेंशन दिवस"
 msgid "Asia-Pacific"
 msgstr "एशिया-प्रशांत"
 
-msgid "Ask first"
-msgstr "पहले पूछें"
-
 msgid "Asks"
 msgstr "आस्क"
 
@@ -658,9 +575,6 @@ msgstr "पिछले {win} में जोड़े (+) या हटाए 
 
 msgid "Athens"
 msgstr "एथेंस"
-
-msgid "Attach files"
-msgstr "फ़ाइलें जोड़ें"
 
 msgid "Aug"
 msgstr "अग"
@@ -1216,27 +1130,8 @@ msgstr "पूर्व बंद भाव से बदलाव"
 msgid "Change the interval"
 msgstr "अंतराल बदलें"
 
-msgid "Change the strategy settings"
-msgstr "स्ट्रैटेजी सेटिंग्स बदलें"
-
-#, message
-msgid "Change the {what}"
-msgstr "{what} बदलें"
-
 msgid "Change {0}"
 msgstr "{0} बदलें"
-
-#, message
-msgid "Change {0}'s inputs"
-msgstr "{0} के इनपुट बदलें"
-
-#, message
-msgid "Changed the {what}"
-msgstr "{what} बदला"
-
-#, message
-msgid "Changed {0}'s inputs"
-msgstr "{0} के इनपुट बदले"
 
 msgid "Change|button"
 msgstr "बदलें"
@@ -1295,25 +1190,11 @@ msgstr "चैट आईडी"
 msgid "Chatham Islands"
 msgstr "चैथम द्वीपसमूह"
 
-msgid "Chats"
-msgstr "चैट"
-
-msgid "Check again"
-msgstr "फिर जाँचें"
-
 msgid "Check for updates"
 msgstr "अपडेट जाँचें"
 
 msgid "Check for updates automatically"
 msgstr "अपडेट अपने-आप जाँचें"
-
-#, message
-msgid "Check {0}"
-msgstr "{0} जाँचें"
-
-#, message
-msgid "Checked {0}"
-msgstr "{0} जाँचा"
 
 msgid "Checking"
 msgstr "जाँच रहे हैं"
@@ -1380,12 +1261,6 @@ msgstr "सिविक अवकाश"
 
 msgid "Classic"
 msgstr "क्लासिक"
-
-msgid "Claude Code decides what's safe and asks only when it isn't sure."
-msgstr "Claude Code खुद तय करता है कि क्या सुरक्षित है और शंका होने पर ही पूछता है।"
-
-msgid "Claude asks before it edits files or runs commands."
-msgstr "Claude फ़ाइल बदलने या कमांड चलाने से पहले पूछता है।"
 
 msgid "Cleaner candles"
 msgstr "साफ़ कैंडल"
@@ -1472,12 +1347,6 @@ msgstr "स्क्वेयर ऑफ़"
 msgid "Close|price"
 msgstr "बंद"
 
-msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
-msgstr "Codex फ़ाइल बदलने या अनिश्चित चीज़ चलाने से पहले पूछता है।"
-
-msgid "Codex works freely in your scripts folder and asks before going outside it."
-msgstr "Codex आपके स्क्रिप्ट फ़ोल्डर में खुलकर काम करता है और बाहर जाने से पहले पूछता है।"
-
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase के पास {0} बार नहीं हैं"
@@ -1542,12 +1411,6 @@ msgstr "तुलना करें या सिंबल जोड़ें"
 msgid "Compare symbol"
 msgstr "सिंबल की तुलना"
 
-msgid "Compare the indices"
-msgstr "सूचकांकों की तुलना करें"
-
-msgid "Compared the indices"
-msgstr "सूचकांकों की तुलना की"
-
 msgid "Completions in the Script Editor"
 msgstr "स्क्रिप्ट एडिटर में कम्प्लीशन"
 
@@ -1574,9 +1437,6 @@ msgstr "संविधान दिवस"
 
 msgid "Constitution Memorial Day"
 msgstr "संविधान स्मृति दिवस"
-
-msgid "Context now"
-msgstr "वर्तमान संदर्भ"
 
 msgid "Continue"
 msgstr "जारी रखें"
@@ -1605,9 +1465,6 @@ msgstr "{name} में कॉपी हुआ।"
 
 msgid "Coppock Curve"
 msgstr "कॉपॉक कर्व"
-
-msgid "Copy"
-msgstr "कॉपी करें"
 
 msgid "Copy entry"
 msgstr "एंट्री कॉपी करें"
@@ -1687,10 +1544,6 @@ msgstr "फ़ोल्डर नहीं बन सका: {e}"
 #, message
 msgid "Couldn't move it: {e}"
 msgstr "स्थानांतरित नहीं हो सका: {e}"
-
-#, message
-msgid "Couldn't open the clipboard: {e}"
-msgstr "क्लिपबोर्ड नहीं खुल सका: {e}"
 
 #, message
 msgid "Couldn't paste it: {e}"
@@ -1775,10 +1628,6 @@ msgstr "डीबगर शुरू नहीं हो सका: {e}"
 msgid "Couldn't start the run."
 msgstr "रन शुरू नहीं हो सका।"
 
-#, message
-msgid "Couldn't start {0}: {e}"
-msgstr "{0} शुरू नहीं हो सका: {e}"
-
 msgid "Couldn't update: {0}. Click to try again."
 msgstr "अपडेट नहीं हो सका: {0}। फिर से कोशिश करने के लिए क्लिक करें।"
 
@@ -1809,10 +1658,6 @@ msgstr "अलर्ट बनाएँ (Alt+A)"
 
 msgid "Create an alert"
 msgstr "अलर्ट बनाएँ"
-
-#, message
-msgid "Create {0}"
-msgstr "{0} बनाएँ"
 
 msgid "Cross"
 msgstr "क्रॉस"
@@ -1937,9 +1782,6 @@ msgstr "दिस"
 msgid "December"
 msgstr "दिसंबर"
 
-msgid "Declined"
-msgstr "अस्वीकृत"
-
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "गहरी परतें, बारीक किनारे, ताज़ा हरा रंग, और डार्क व लाइट दोनों में नए सिरे से बने डायलॉग, मेन्यू और कंट्रोल।"
 
@@ -1992,20 +1834,12 @@ msgid "Delete this account"
 msgstr "यह खाता हटाएँ"
 
 #, message
-msgid "Delete {0}"
-msgstr "{0} हटाएँ"
-
-#, message
 msgid "Delete {f}? Choose Delete again to confirm."
 msgstr "{f} हटाएँ? पुष्टि के लिए फिर हटाएँ चुनें।"
 
 #, message
 msgid "Deleted the folder {dir}."
 msgstr "फ़ोल्डर {dir} हटाया गया।"
-
-#, message
-msgid "Deleted {0}"
-msgstr "{0} हटाया"
 
 #, message
 msgid "Deleted {0}."
@@ -2020,9 +1854,6 @@ msgstr "डेल्टा"
 
 msgid "Denver"
 msgstr "डेनवर"
-
-msgid "Deny"
-msgstr "मना करें"
 
 msgid "Depth"
 msgstr "गहराई"
@@ -2145,10 +1976,6 @@ msgstr "{0} पर क्षैतिज रेखा खींचें"
 msgid "Draw with replacement"
 msgstr "वापसी के साथ चयन"
 
-#, message
-msgid "Draw {what}"
-msgstr "{what} बनाएँ"
-
 msgid "Drawdown"
 msgstr "ड्रॉडाउन"
 
@@ -2163,13 +1990,6 @@ msgstr "ड्रॉइंग"
 
 msgid "Drawings on the intervals you pick"
 msgstr "आपके चुने अंतराल पर ड्रॉइंग"
-
-#, message
-msgid "Drew {what}"
-msgstr "{what} बनाई"
-
-msgid "Drop files to attach"
-msgstr "जोड़ने के लिए फ़ाइलें छोड़ें"
 
 msgid "Dubai"
 msgstr "दुबई"
@@ -2261,22 +2081,11 @@ msgstr "अलर्ट संपादित करें"
 msgid "Edit index"
 msgstr "सूचकांक संपादित करें"
 
-#, message
-msgid "Edit {0}"
-msgstr "{0} संपादित करें"
-
-#, message
-msgid "Edited {0}"
-msgstr "{0} संपादित किया"
-
 msgid "Efficiency"
 msgstr "दक्षता"
 
 msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
 msgstr "दक्षता: नमूने के बाहर प्रति बार लाभ, नमूने के भीतर प्रति बार लाभ के अनुपात में। 50% से ऊपर आमतौर पर मज़बूत माना जाता है।"
-
-msgid "Effort"
-msgstr "प्रयास"
 
 msgid "Elder Force Index"
 msgstr "एल्डर फ़ोर्स इंडेक्स"
@@ -2307,12 +2116,6 @@ msgstr "सम्राट नारुहितो का जन्मदिन
 
 msgid "End of Year Holiday"
 msgstr "वर्षांत अवकाश"
-
-msgid "End the replay"
-msgstr "रीप्ले समाप्त करें"
-
-msgid "Ended the replay"
-msgstr "रीप्ले समाप्त किया"
 
 msgid "Enter Opentern"
 msgstr "Opentern में जाएँ"
@@ -2481,9 +2284,6 @@ msgstr "विस्तारित रेखा"
 msgid "Extended trading hours"
 msgstr "विस्तारित ट्रेडिंग घंटे"
 
-msgid "Extra high"
-msgstr "बहुत अधिक"
-
 msgid "Factor"
 msgstr "फ़ैक्टर"
 
@@ -2562,10 +2362,6 @@ msgstr "फ़िल्टर"
 msgid "Filters in symbol search"
 msgstr "सिंबल खोज में फ़िल्टर"
 
-#, message
-msgid "Find files: {0}"
-msgstr "फ़ाइलें खोजें: {0}"
-
 msgid "First trade"
 msgstr "पहला ट्रेड"
 
@@ -2619,10 +2415,6 @@ msgstr "फ़ॉरेक्स सत्र"
 
 msgid "Forward one bar"
 msgstr "एक बार आगे"
-
-#, message
-msgid "Found files: {0}"
-msgstr "फ़ाइलें मिलीं: {0}"
 
 msgid "Frankfurt"
 msgstr "फ़्रैंकफ़र्ट"
@@ -2851,9 +2643,6 @@ msgstr "साइडबार छिपाएँ"
 msgid "Hide toolbar"
 msgstr "टूलबार छिपाएँ"
 
-msgid "High"
-msgstr "अधिक"
-
 msgid "High-low"
 msgstr "उच्च-निम्न"
 
@@ -3028,9 +2817,6 @@ msgstr "संकरी विंडो में पहले स्टार �
 msgid "In a pane of its own, below"
 msgstr "नीचे अपने अलग पेन में"
 
-msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
-msgstr "आपके एजेंट के अपने रंगों में, उपयोग सीमाएँ एक क्लिक पर और वह कितना सोचे इसके लिए एक स्लाइडर।"
-
 msgid "In-sample P&L"
 msgstr "इन-सैंपल लाभ-हानि"
 
@@ -3088,9 +2874,6 @@ msgstr "सूचकांक"
 msgid "Initial capital"
 msgstr "प्रारंभिक पूँजी"
 
-msgid "Input"
-msgstr "इनपुट"
-
 msgid "Inputs"
 msgstr "इनपुट"
 
@@ -3099,9 +2882,6 @@ msgstr "इनपुट एक पंक्ति साझा करते ह�
 
 msgid "Inside"
 msgstr "अंदर"
-
-msgid "Install {0}"
-msgstr "{0} इंस्टॉल करें"
 
 msgid "Installing {0}"
 msgstr "{0} इंस्टॉल हो रहा है"
@@ -3123,9 +2903,6 @@ msgstr "स्केल उलटें"
 
 msgid "Istanbul"
 msgstr "इस्तांबुल"
-
-msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
-msgstr "यह बाज़ार की छुट्टियाँ, डिविडेंड, स्प्लिट और नतीजे देख सकता है, और ऑर्डर बुक पढ़ सकता है।"
 
 msgid "Italic"
 msgstr "इटैलिक"
@@ -3339,10 +3116,6 @@ msgstr "लीडिंग स्पैन B लंबाई"
 msgid "Least Squares Moving Average"
 msgstr "न्यूनतम वर्ग मूविंग एवरेज"
 
-#, message
-msgid "Leave members out of {0}"
-msgstr "{0} के सदस्य छोड़ें"
-
 msgid "Leave out of the index"
 msgstr "सूचकांक से बाहर रखें"
 
@@ -3354,10 +3127,6 @@ msgstr "बाएँ"
 
 msgid "Left Bars"
 msgstr "बाएँ बार"
-
-#, message
-msgid "Left members out of {0}"
-msgstr "{0} के सदस्य छोड़े"
 
 msgid "Left shoulder"
 msgstr "लेफ़्ट शोल्डर"
@@ -3440,20 +3209,8 @@ msgstr "सूची मेन्यू (नाम बदलने के लि
 msgid "List of trades"
 msgstr "ट्रेड की सूची"
 
-msgid "List the indices"
-msgstr "सूचकांक दिखाएँ"
-
-msgid "List your scripts"
-msgstr "अपनी स्क्रिप्ट दिखाएँ"
-
 msgid "List {0}"
 msgstr "सूची {0}"
-
-msgid "Listed the indices"
-msgstr "सूचकांक दिखाए"
-
-msgid "Listed your scripts"
-msgstr "आपकी स्क्रिप्ट दिखाईं"
 
 msgid "Live"
 msgstr "लाइव"
@@ -3467,9 +3224,6 @@ msgstr "पंक्ति {line}, स्तंभ {col}      स्पेस: {
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{1} में से {0} लोड हुए…"
-
-msgid "Loading models"
-msgstr "मॉडल लोड हो रहे हैं"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3532,38 +3286,6 @@ msgstr "लॉन्ग पोज़िशन"
 msgid "Long {0}"
 msgstr "लॉन्ग {0}"
 
-msgid "Look at the chart"
-msgstr "चार्ट देखें"
-
-msgid "Look at the drawings"
-msgstr "ड्रॉइंग देखें"
-
-msgid "Look at the paper account"
-msgstr "पेपर खाता देखें"
-
-#, message
-msgid "Look at {0}"
-msgstr "{0} देखें"
-
-msgid "Look up indicators"
-msgstr "इंडिकेटर खोजें"
-
-msgid "Looked at the chart"
-msgstr "चार्ट देखा"
-
-msgid "Looked at the drawings"
-msgstr "ड्रॉइंग देखीं"
-
-msgid "Looked at the paper account"
-msgstr "पेपर खाता देखा"
-
-#, message
-msgid "Looked at {0}"
-msgstr "{0} देखा"
-
-msgid "Looked up indicators"
-msgstr "इंडिकेटर खोजे"
-
 msgid "Los Angeles"
 msgstr "लॉस एंजिल्स"
 
@@ -3581,9 +3303,6 @@ msgstr "हानि वाले ट्रेड"
 
 msgid "Lot size"
 msgstr "लॉट साइज़"
-
-msgid "Low"
-msgstr "कम"
 
 msgid "Lower"
 msgstr "निचला"
@@ -3673,10 +3392,6 @@ msgid "MR"
 msgstr ""
 
 #, message
-msgid "Made the index {0}"
-msgstr "सूचकांक {0} बनाया"
-
-#, message
 msgid "Made {name}."
 msgstr "{name} बनाया गया।"
 
@@ -3715,10 +3430,6 @@ msgstr "संपादन के लिए प्रति बनाएँ"
 
 msgid "Make another account first"
 msgstr "पहले दूसरा खाता बनाएँ"
-
-#, message
-msgid "Make the index {0}"
-msgstr "सूचकांक {0} बनाएँ"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "इक्विटी कर्व देखने के लिए पैनल ऊँचा करें।"
@@ -3795,9 +3506,6 @@ msgstr "मार्टिन लूथर किंग जूनियर द�
 msgid "Mass Index"
 msgstr "मास इंडेक्स"
 
-msgid "Max"
-msgstr "अधिकतम"
-
 msgid "Max DD"
 msgstr "अधि. DD"
 
@@ -3867,9 +3575,6 @@ msgstr "माध्यिका लाभ-हानि"
 msgid "Median max drawdown"
 msgstr "माध्यिका अधिकतम ड्रॉडाउन"
 
-msgid "Medium"
-msgstr "मध्यम"
-
 msgid "Memorial Day"
 msgstr "मेमोरियल डे"
 
@@ -3909,17 +3614,11 @@ msgstr "मध्य"
 msgid "Millions, billions"
 msgstr "मिलियन, बिलियन"
 
-msgid "Minimal"
-msgstr "न्यूनतम"
-
 msgid "Minimize|window"
 msgstr "छोटा करें"
 
 msgid "Minutes"
 msgstr "मिनट"
-
-msgid "Model"
-msgstr "मॉडल"
 
 msgid "Modified Schiff"
 msgstr "मॉडिफ़ाइड शिफ़"
@@ -3954,9 +3653,6 @@ msgstr "मासिक"
 
 msgid "Monthly charts everywhere"
 msgstr "हर जगह मासिक चार्ट"
-
-msgid "Monthly limit"
-msgstr "मासिक सीमा"
 
 msgid "Months"
 msgstr "महीने"
@@ -4185,9 +3881,6 @@ msgstr "न्यूज़ीलैंड"
 msgid "New account"
 msgstr "नया खाता"
 
-msgid "New chat"
-msgstr "नई चैट"
-
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
 
@@ -4196,9 +3889,6 @@ msgstr "नया सूचकांक"
 
 msgid "New layout"
 msgstr "नया लेआउट"
-
-msgid "New line"
-msgstr "नई पंक्ति"
 
 msgid "New list"
 msgstr "नई सूची"
@@ -4257,12 +3947,6 @@ msgstr "अभी कोई अलर्ट नहीं"
 
 msgid "No bars came back."
 msgstr "कोई बार नहीं आया।"
-
-msgid "No chat mentions that."
-msgstr "किसी चैट में यह नहीं है।"
-
-msgid "No chats yet"
-msgstr "अभी कोई चैट नहीं"
 
 msgid "No closed trades yet."
 msgstr "अभी कोई बंद ट्रेड नहीं।"
@@ -4392,9 +4076,6 @@ msgstr "कोई नहीं"
 msgid "Norfolk Island"
 msgstr "नॉरफ़ॉक द्वीप"
 
-msgid "Not answered"
-msgstr "उत्तर नहीं दिया"
-
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "बार कम हैं: हर चरण को {0} इन-सैंपल बार और उसके बाद कुछ चाहिए, जबकि {1} हैं।"
@@ -4405,9 +4086,6 @@ msgstr "इस ऑर्डर के लिए क्रय शक्ति क
 
 msgid "Not enough weeks of history yet"
 msgstr "अभी पर्याप्त हफ़्तों का इतिहास नहीं"
-
-msgid "Not installed"
-msgstr "इंस्टॉल नहीं"
 
 msgid "Not set up"
 msgstr "सेट नहीं है"
@@ -4420,9 +4098,6 @@ msgstr "आगे कुछ नहीं"
 
 msgid "Nothing defined yet."
 msgstr "अभी कुछ परिभाषित नहीं।"
-
-msgid "Nothing found"
-msgstr "कुछ नहीं मिला"
 
 msgid "Nothing has fired yet"
 msgstr "अभी कुछ नहीं चला"
@@ -4520,9 +4195,6 @@ msgstr "ऑफ़सेट"
 msgid "Ok"
 msgstr "ठीक है"
 
-msgid "Older"
-msgstr "पुराने"
-
 msgid "On"
 msgstr "चालू"
 
@@ -4570,9 +4242,6 @@ msgstr "ओपन इंटरेस्ट"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "कंप्यूटर चालू होने पर Opentern अपने आप खोलें"
-
-msgid "Open Order flow"
-msgstr "ऑर्डर फ़्लो खोलें"
 
 msgid "Open P&L"
 msgstr "खुला लाभ-हानि"
@@ -4622,27 +4291,8 @@ msgstr "स्क्रिप्ट फ़ोल्डर खोलें"
 msgid "Open this formula"
 msgstr "यह सूत्र खोलें"
 
-#, message
-msgid "Open {0}"
-msgstr "{0} खोलें"
-
-#, message
-msgid "Open {0} in the editor"
-msgstr "{0} एडिटर में खोलें"
-
 msgid "Open, high, low and close values"
 msgstr "खुला, उच्च, निम्न और बंद मान"
-
-msgid "Opened Order flow"
-msgstr "ऑर्डर फ़्लो खोला"
-
-#, message
-msgid "Opened {0}"
-msgstr "{0} खोला"
-
-#, message
-msgid "Opened {0} in the editor"
-msgstr "{0} एडिटर में खोला"
 
 msgid "Opentern can open when your computer starts: Settings → General → Startup."
 msgstr "कंप्यूटर चालू होने पर Opentern खुल सकता है: सेटिंग्स → सामान्य → स्टार्टअप।"
@@ -4764,9 +4414,6 @@ msgstr "आउट-ऑफ़-सैंपल बार"
 msgid "Outline"
 msgstr "रूपरेखा"
 
-msgid "Output"
-msgstr "आउटपुट"
-
 msgid "Outputs"
 msgstr "आउटपुट"
 
@@ -4833,14 +4480,6 @@ msgstr "पेपर खाते"
 msgid "Paper trading"
 msgstr "पेपर ट्रेडिंग"
 
-#, message
-msgid "Paper trading: {a}"
-msgstr "पेपर ट्रेडिंग: {a}"
-
-#, message
-msgid "Paper {0} {1} {2}"
-msgstr "पेपर {0} {1} {2}"
-
 msgid "Parabolic SAR"
 msgstr "पैराबोलिक SAR"
 
@@ -4858,9 +4497,6 @@ msgstr "पासवर्ड"
 
 msgid "Password saved in your keychain"
 msgstr "पासवर्ड आपकी कीचेन में सहेजा गया"
-
-msgid "Paste an image"
-msgstr "चित्र पेस्ट करें"
 
 msgid "Paste it anywhere."
 msgstr "कहीं भी पेस्ट करें।"
@@ -4965,9 +4601,6 @@ msgstr "जिन बाज़ारों पर नज़र रखनी ह�
 
 msgid "Pick two different inputs."
 msgstr "दो अलग इनपुट चुनें।"
-
-msgid "Pick your agent"
-msgstr "अपना एजेंट चुनें"
 
 msgid "Pick your first chart"
 msgstr "अपना पहला चार्ट चुनें"
@@ -5079,9 +4712,6 @@ msgstr "{0} के लिए Enter दबाएँ"
 
 msgid "Press keys"
 msgstr "कुंजियाँ दबाएँ"
-
-msgid "Previous 7 days"
-msgstr "पिछले 7 दिन"
 
 msgid "Previous bar"
 msgstr "पिछला बार"
@@ -5280,16 +4910,6 @@ msgstr ""
 msgid "RVI"
 msgstr ""
 
-msgid "Ran the Strategy Lab"
-msgstr "स्ट्रैटेजी लैब चलाई"
-
-msgid "Ran the screener"
-msgstr "स्क्रीनर चलाया"
-
-#, message
-msgid "Ran {0}"
-msgstr "{0} चलाया"
-
 msgid "Random"
 msgstr "यादृच्छिक"
 
@@ -5314,37 +4934,6 @@ msgstr "अनुपात"
 msgid "Ray"
 msgstr "किरण"
 
-msgid "Read from cache"
-msgstr "कैश से पढ़ा"
-
-msgid "Read the Strategy Report"
-msgstr "स्ट्रैटेजी रिपोर्ट पढ़ें"
-
-msgid "Read the calendar"
-msgstr "कैलेंडर पढ़ें"
-
-msgid "Read the chart's bars"
-msgstr "चार्ट के बार पढ़ें"
-
-msgid "Read the order book"
-msgstr "ऑर्डर बुक पढ़ें"
-
-msgid "Read the order book's changes"
-msgstr "ऑर्डर बुक के बदलाव पढ़ें"
-
-msgid "Read the scripting guide"
-msgstr "स्क्रिप्टिंग गाइड पढ़ें"
-
-msgid "Read the seasonality"
-msgstr "मौसमी रुझान पढ़ें"
-
-msgid "Read the trades"
-msgstr "ट्रेड पढ़ें"
-
-#, message
-msgid "Read {0}"
-msgstr "{0} पढ़ें"
-
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox खाते से भारतीय रियल-टाइम भाव। upstox.com/developer पर ऐप बनाकर उसका एक्सेस टोकन पेस्ट करें (अगली सुबह तक चलता है)।"
 
@@ -5353,14 +4942,6 @@ msgstr "प्राप्त"
 
 msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
 msgstr "अभी पुनर्संतुलन: आज की शेयर संख्या लाकर उससे भार तय करें, स्तर वही रहता है"
-
-#, message
-msgid "Rebalance {0}"
-msgstr "{0} पुनर्संतुलित करें"
-
-#, message
-msgid "Rebalanced {0}"
-msgstr "{0} पुनर्संतुलित किया"
 
 msgid "Rebalances"
 msgstr "रीबैलेंस"
@@ -5468,10 +5049,6 @@ msgstr "इंडिकेटर हटाएँ"
 msgid "Remove section"
 msgstr "सेक्शन हटाएँ"
 
-#, message
-msgid "Remove {0}"
-msgstr "{0} हटाएँ"
-
 msgid "Remove {0} indicators"
 msgstr "{0} इंडिकेटर हटाएँ"
 
@@ -5480,13 +5057,6 @@ msgstr "{k} इंडिकेटर हटाएँ"
 
 msgid "Remove {n} drawings"
 msgstr "{n} ड्रॉइंग हटाएँ"
-
-msgid "Removed drawings"
-msgstr "ड्रॉइंग हटाईं"
-
-#, message
-msgid "Removed {0}"
-msgstr "{0} हटाया"
 
 msgid "Removes what's here for the items ticked above. A backup is saved first."
 msgstr "ऊपर चुनी चीज़ों का मौजूदा डेटा हटाता है। पहले बैकअप सहेजा जाता है।"
@@ -5514,10 +5084,6 @@ msgstr "बदलकर फिर शुरू करें"
 
 msgid "Replay"
 msgstr "रीप्ले"
-
-#, message
-msgid "Replay: {a}"
-msgstr "रीप्ले: {a}"
 
 msgid "Republic Day"
 msgstr "गणतंत्र दिवस"
@@ -5683,18 +5249,6 @@ msgstr "चलाएँ"
 
 msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
 msgstr "IBKR का Client Portal गेटवे चलाकर लॉग इन करें; फिर IBKR:AAPL जैसे सिंबल इस्तेमाल करें। IBKR मार्केट-डेटा सदस्यता चाहिए।"
-
-msgid "Run a command"
-msgstr "कमांड चलाएँ"
-
-msgid "Run the Strategy Lab"
-msgstr "स्ट्रैटेजी लैब चलाएँ"
-
-msgid "Run the screener"
-msgstr "स्क्रीनर चलाएँ"
-
-msgid "Run this in a terminal"
-msgstr "इसे टर्मिनल में चलाएँ"
 
 msgid "Run-up"
 msgstr "रन-अप"
@@ -5887,38 +5441,11 @@ msgstr "नवीनतम बार पर जाएँ"
 msgid "Search"
 msgstr "खोजें"
 
-msgid "Search chats"
-msgstr "चैट खोजें"
-
-#, message
-msgid "Search for {0}"
-msgstr "{0} खोजें"
-
 msgid "Search lists"
 msgstr "सूचियाँ खोजें"
 
 msgid "Search shows prices"
 msgstr "खोज में भाव दिखते हैं"
-
-#, message
-msgid "Search symbols: {0}"
-msgstr "सिंबल खोजें: {0}"
-
-#, message
-msgid "Search the web: {0}"
-msgstr "वेब पर खोजें: {0}"
-
-#, message
-msgid "Searched for {0}"
-msgstr "{0} खोजा"
-
-#, message
-msgid "Searched symbols: {0}"
-msgstr "सिंबल खोजे: {0}"
-
-#, message
-msgid "Searched the web: {0}"
-msgstr "वेब पर खोजा: {0}"
 
 msgid "Seasonality"
 msgstr "मौसमी रुझान"
@@ -5955,9 +5482,6 @@ msgstr "बेचें"
 
 msgid "Sell order filled."
 msgstr "बिक्री ऑर्डर भरा गया।"
-
-msgid "Send"
-msgstr "भेजें"
 
 msgid "Send a test email"
 msgstr "परीक्षण ईमेल भेजें"
@@ -6149,9 +5673,6 @@ msgstr "शोवा दिवस"
 msgid "Showing {te}'s {td} instead."
 msgstr "इसके बजाय {te} का {td} दिखा रहे हैं।"
 
-msgid "Shows after your first message."
-msgstr "आपके पहले संदेश के बाद दिखेगा।"
-
 msgid "Shri Mahavir Jayanti"
 msgstr "श्री महावीर जयंती"
 
@@ -6169,9 +5690,6 @@ msgstr "पक्ष"
 
 msgid "Sigma"
 msgstr "सिग्मा"
-
-msgid "Sign in to {0}"
-msgstr "{0} में साइन इन करें"
 
 msgid "Signal"
 msgstr "सिग्नल"
@@ -6351,22 +5869,6 @@ msgstr "प्रारंभ"
 msgid "Start Sold and Bought again from now"
 msgstr "बेचा और खरीदा अभी से फिर शुरू करें"
 
-#, message
-msgid "Start a helper: {0}"
-msgstr "सहायक शुरू करें: {0}"
-
-#, message
-msgid "Start a replay at {0}"
-msgstr "{0} से रीप्ले शुरू करें"
-
-#, message
-msgid "Started a helper: {0}"
-msgstr "सहायक शुरू किया: {0}"
-
-#, message
-msgid "Started a replay at {0}"
-msgstr "{0} से रीप्ले शुरू किया"
-
 msgid "Starting capital"
 msgstr "आरंभिक पूँजी"
 
@@ -6402,12 +5904,6 @@ msgstr "हीरे के साथ स्टेप लाइन"
 
 msgid "Step one bar"
 msgstr "एक बार आगे"
-
-msgid "Step the replay"
-msgstr "रीप्ले आगे बढ़ाएँ"
-
-msgid "Stepped the replay"
-msgstr "रीप्ले आगे बढ़ाया"
 
 msgid "Stochastic"
 msgstr "स्टोकेस्टिक"
@@ -6484,9 +5980,6 @@ msgstr "स्ट्रैटेजी लैब सेटिंग्स"
 msgid "Strategy Report"
 msgstr "स्ट्रैटेजी रिपोर्ट"
 
-msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
-msgstr "स्ट्रैटेजी की एंट्री नीली या लाल और एग्ज़िट मैजेंटा दिखती हैं, नीचे ऑर्डर का नाम और मात्रा के साथ। क्या दिखे, यह स्ट्रैटेजी की प्रॉपर्टीज़ में चुनें।"
-
 msgid "Strategy outperformance"
 msgstr "स्ट्रैटेजी का बेहतर प्रदर्शन"
 
@@ -6520,22 +6013,11 @@ msgstr "स्वॉच"
 msgid "Swiss National Day"
 msgstr "स्विस राष्ट्रीय दिवस"
 
-msgid "Switch agent"
-msgstr "एजेंट बदलें"
-
 msgid "Switch to dark theme"
 msgstr "डार्क थीम पर जाएँ"
 
 msgid "Switch to light theme"
 msgstr "लाइट थीम पर जाएँ"
-
-#, message
-msgid "Switch to {0}"
-msgstr "{0} पर जाएँ"
-
-#, message
-msgid "Switched to {0}"
-msgstr "{0} पर गए"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "सिंबल बदलने पर अब पूरी वॉचलिस्ट दोबारा कनेक्ट नहीं होती, इसलिए एक्सचेंज आपको ब्लॉक नहीं करते और भाव आते रहते हैं।"
@@ -6596,9 +6078,6 @@ msgstr "ताइवान पुनर्स्थापना दिवस"
 
 msgid "Taiwan Stock Exchange"
 msgstr ""
-
-msgid "Take a picture of the chart"
-msgstr "चार्ट का चित्र लें"
 
 msgid "Take a snapshot (Alt+S)"
 msgstr "स्नैपशॉट लें (Alt+S)"
@@ -6726,9 +6205,6 @@ msgstr "न्यूयॉर्क फ़ेड की दरें लोड �
 msgid "The account was reset."
 msgstr "खाता रीसेट हुआ।"
 
-msgid "The agent knows more"
-msgstr "एजेंट अब ज़्यादा जानता है"
-
 msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
 msgstr "चलाएँ के पास वाला कीड़े का बटन आपकी स्क्रिप्ट को हर बार से गुज़ारता है और हर बार पर हर वेरिएबल का मान दिखाता है।"
 
@@ -6848,12 +6324,6 @@ msgstr "वहाँ {name} नाम से पहले से कुछ ह�
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "इस मार्केट की कोई मुफ़्त ऑर्डर बुक नहीं है। क्रिप्टो एक्सचेंजों की होती है।"
 
-msgid "There's no image or file on the clipboard."
-msgstr "क्लिपबोर्ड पर चित्र या फ़ाइल नहीं है।"
-
-msgid "Thinking"
-msgstr "सोच रहा है"
-
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "यह डेटा सेवा आपके क्षेत्र में उपलब्ध नहीं है। कोई दूसरा प्रॉक्सी या VPN सर्वर काम कर सकता है।"
@@ -6896,16 +6366,8 @@ msgstr "गुरु"
 msgid "Thursday"
 msgstr "गुरुवार"
 
-#, message
-msgid "Tick members of {0}"
-msgstr "{0} के सदस्य चुनें"
-
 msgid "Tick the inputs to vary."
 msgstr "बदलने वाले इनपुट चुनें।"
-
-#, message
-msgid "Ticked members of {0}"
-msgstr "{0} के सदस्य चुने"
 
 msgid "Tidier positions"
 msgstr "साफ़-सुथरी पोज़िशन"
@@ -6955,9 +6417,6 @@ msgstr "कल"
 msgid "Tone"
 msgstr "टोन"
 
-msgid "Took a picture of the chart"
-msgstr "चार्ट का चित्र लिया"
-
 msgid "Top"
 msgstr "ऊपर"
 
@@ -6993,9 +6452,6 @@ msgstr "ट्रेड चालू है: बिड पर क्लिक �
 
 msgid "Trade links"
 msgstr "ट्रेड लिंक"
-
-msgid "Trade marks as on TradingView"
-msgstr "TradingView जैसे ट्रेड निशान"
 
 msgid "Trade {0} · {1}"
 msgstr "ट्रेड {0} · {1}"
@@ -7147,9 +6603,6 @@ msgstr "अमेरिका"
 msgid "Ultimate Oscillator"
 msgstr "अल्टीमेट ऑसिलेटर"
 
-msgid "Ultra"
-msgstr "अल्ट्रा"
-
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
@@ -7191,9 +6644,6 @@ msgstr "UpDown लंबाई"
 
 msgid "Upcoming"
 msgstr "आगामी"
-
-msgid "Update Antigravity to see your usage here."
-msgstr "अपना उपयोग यहाँ देखने के लिए Antigravity अपडेट करें।"
 
 msgid "Update available"
 msgstr "अपडेट उपलब्ध"
@@ -7281,14 +6731,8 @@ msgstr "अपट्रेंड हाइलाइटर"
 msgid "Use Exponential MA"
 msgstr "एक्सपोनेंशियल MA इस्तेमाल करें"
 
-msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
-msgstr "Claude और Codex के साथ Google का Antigravity CLI इस्तेमाल करें। यह आपके अपने साइन-इन से आपका अपना agy चलाता है, चार्ट देखता है और वही टूल इस्तेमाल करता है।"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "socks5://127.0.0.1:7890 या http://127.0.0.1:7890 जैसा पता लिखें"
-
-msgid "Use the Strategy Lab"
-msgstr "स्ट्रैटेजी लैब इस्तेमाल करें"
 
 msgid "Use the default folder"
 msgstr "डिफ़ॉल्ट फ़ोल्डर इस्तेमाल करें"
@@ -7296,26 +6740,11 @@ msgstr "डिफ़ॉल्ट फ़ोल्डर इस्तेमाल 
 msgid "Use the gateway"
 msgstr "गेटवे इस्तेमाल करें"
 
-msgid "Use the indices"
-msgstr "सूचकांक इस्तेमाल करें"
-
-msgid "Use the screener"
-msgstr "स्क्रीनर इस्तेमाल करें"
-
 msgid "Use the system's title bar"
 msgstr "सिस्टम का टाइटल बार इस्तेमाल करें"
 
 msgid "Use this style for new drawings of this kind"
 msgstr "इस प्रकार की नई ड्रॉइंग के लिए यह शैली रखें"
-
-msgid "Used the Strategy Lab"
-msgstr "स्ट्रैटेजी लैब इस्तेमाल की"
-
-msgid "Used the indices"
-msgstr "सूचकांक इस्तेमाल किए"
-
-msgid "Used the screener"
-msgstr "स्क्रीनर इस्तेमाल किया"
 
 msgid "Using your computer's proxy: {u}"
 msgstr "आपके कंप्यूटर का प्रॉक्सी इस्तेमाल हो रहा है: {u}"
@@ -7441,9 +6870,6 @@ msgstr "WMA लंबाई"
 msgid "Waiting at this price"
 msgstr "इस भाव पर इंतज़ार"
 
-msgid "Waiting for your answer"
-msgstr "आपके उत्तर की प्रतीक्षा"
-
 msgid "Waiting to buy"
 msgstr "खरीदने का इंतज़ार"
 
@@ -7477,10 +6903,6 @@ msgstr "पहले {MAX_LIST} सिंबल पर नज़र रखता
 msgid "Watchlist"
 msgstr "वॉचलिस्ट"
 
-#, message
-msgid "Watchlist: {0}"
-msgstr "वॉचलिस्ट: {0}"
-
 msgid "Watchlists"
 msgstr "वॉचलिस्ट"
 
@@ -7504,15 +6926,6 @@ msgstr "सप्ताह"
 
 msgid "Weekly"
 msgstr "साप्ताहिक"
-
-msgid "Weekly (Opus)"
-msgstr "साप्ताहिक (Opus)"
-
-msgid "Weekly (Sonnet)"
-msgstr "साप्ताहिक (Sonnet)"
-
-msgid "Weekly limit"
-msgstr "साप्ताहिक सीमा"
 
 msgid "Weeks"
 msgstr "सप्ताह"
@@ -7601,9 +7014,6 @@ msgstr "वुडी"
 msgid "Woodies CCI"
 msgstr "वुडीज़ CCI"
 
-msgid "Working"
-msgstr "काम कर रहा है"
-
 msgid "Workspace 1"
 msgstr "वर्कस्पेस 1"
 
@@ -7636,10 +7046,6 @@ msgstr "वर्कस्पेस"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "वर्कस्पेस अब ब्राउज़र के टैब की तरह काम करते हैं: हर एक का अपना लेआउट और अपनी ड्रॉइंग होती हैं। नया वर्कस्पेस खाली शुरू होता है, और लेआउट मेन्यू में ऑटोसेव बंद किया जा सकता है।"
-
-#, message
-msgid "Wrote {0}"
-msgstr "{0} लिखा"
 
 msgid "XABCD pattern"
 msgstr "XABCD पैटर्न"
@@ -7739,9 +7145,6 @@ msgstr "आपके कंप्यूटर का प्रॉक्सी ({
 msgid "Your computer's proxy isn't answering"
 msgstr "आपके कंप्यूटर का प्रॉक्सी जवाब नहीं दे रहा"
 
-msgid "Your conversations with your agents show up here."
-msgstr "एजेंटों से आपकी बातचीत यहाँ दिखेगी।"
-
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "आपकी पसंदीदा चार्ट स्टाइल। यह पूरे ऐप के सभी चार्ट पर लागू होती है"
 
@@ -7778,9 +7181,6 @@ msgstr "ज़्यूरिख"
 msgid "[Ln {l}]"
 msgstr "[पंक्ति {l}]"
 
-msgid "a drawing"
-msgstr "एक ड्रॉइंग"
-
 msgid "above"
 msgstr "ऊपर"
 
@@ -7798,16 +7198,6 @@ msgstr "खरीद"
 
 msgid "by"
 msgstr "चरण"
-
-msgid "chart layout"
-msgstr "चार्ट लेआउट"
-
-#, message
-msgid "chart type to {0}"
-msgstr "चार्ट प्रकार {0}"
-
-msgid "chart view"
-msgstr "चार्ट दृश्य"
 
 msgid "close"
 msgstr "बंद"
@@ -7881,10 +7271,6 @@ msgstr "बिक्री"
 msgid "to"
 msgstr "तक"
 
-#, message
-msgid "view to {0}"
-msgstr "दृश्य {0} पर"
-
 msgid "vs 200 SMA"
 msgstr "200 SMA से"
 
@@ -7938,10 +7324,6 @@ msgstr "इस सिंबल के लिए {0} बार उपलब्ध
 msgid "{0} bars aren't available for {1}."
 msgstr "{1} के लिए {0} बार उपलब्ध नहीं हैं।"
 
-#, message
-msgid "{0} comparison"
-msgstr "{0} से तुलना"
-
 msgid "{0} contracts"
 msgstr "{0} कॉन्ट्रैक्ट"
 
@@ -7968,9 +7350,6 @@ msgstr "{0} में आज़माने के लिए मान नही
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} में बिना सहेजे बदलाव हैं: छोड़ने के लिए फिर बंद करें।"
 
-msgid "{0} isn't installed"
-msgstr "{0} इंस्टॉल नहीं है"
-
 msgid "{0} left"
 msgstr "{0} बाकी"
 
@@ -7995,9 +7374,6 @@ msgstr "{took} में {0} रन।"
 
 msgid "{0} starts at {1}"
 msgstr "{0} {1} से शुरू होता है"
-
-msgid "{0} steps"
-msgstr "{0} चरण"
 
 msgid "{0} symbols"
 msgstr "{0} सिंबल"
@@ -8037,12 +7413,6 @@ msgstr "{0}% अपारदर्शिता"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, आधार {1}।"
-
-msgid "{0}-day limit"
-msgstr "{0}-दिन की सीमा"
-
-msgid "{0}-hour limit"
-msgstr "{0}-घंटे की सीमा"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahoo के पास यह सिंबल नहीं रहा; नाम बदला या डीलिस्ट हुआ हो सकता है। यह अंतिम भाव पर गिना जाता है। संपादित करें से बदलें।"
@@ -8141,27 +7511,12 @@ msgstr "{left} बाकी"
 msgid "{mm} min"
 msgstr "{mm} मि"
 
-msgid "{m}-minute limit"
-msgstr "{m}-मिनट की सीमा"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name} अनुरोध सीमित कर रहा है। {min} मिनट में फिर कोशिश होगी।"
 
-#, message
-msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
-msgstr "{name} में साइन इन नहीं है। साइन इन के लिए टर्मिनल में एक बार {cmd} चलाएँ, फिर कोशिश करें।"
-
 msgid "{name} refused the key. Check it and save again."
 msgstr "{name} ने कुंजी अस्वीकार कर दी। उसे जाँचें और फिर से सहेजें।"
-
-#, message
-msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
-msgstr "{name} अचानक रुक गया। वहीं से जारी रखने के लिए संदेश फिर भेजें।"
-
-#, message
-msgid "{name} stopped: {err}"
-msgstr "{name} रुक गया: {err}"
 
 #, message
 msgid "{n} alerts fired while Opentern was closed"

@@ -23,7 +23,6 @@ mod analysis;
 mod app;
 mod backup;
 mod chart;
-mod claude;
 mod complete;
 mod daemon;
 mod debugger;

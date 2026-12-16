@@ -134,26 +134,6 @@ impl Field {
         Field::FIXED.into_iter().chain(cols).collect()
     }
 
-    /// The agent's name for it: `rsi`, `perf_week`, `script` (the first
-    /// script column), `script_2`, …
-    pub fn key(self) -> String {
-        match self {
-            Field::Script(0) => "script".into(),
-            Field::Script(i) => format!("script_{}", i + 1),
-            f => {
-                let d = format!("{f:?}");
-                let mut out = String::new();
-                for (k, c) in d.char_indices() {
-                    if c.is_uppercase() && k > 0 {
-                        out.push('_');
-                    }
-                    out.push(c.to_ascii_lowercase());
-                }
-                out
-            }
-        }
-    }
-
     /// A fixed column's name (a script column's comes from its script:
     /// `App::screen_col_name`).
     pub fn name(self) -> &'static str {
@@ -208,16 +188,6 @@ impl Op {
             Op::Below => nt!("below"),
             Op::CrossedAbove => nt!("crossed above"),
             Op::CrossedBelow => nt!("crossed below"),
-        }
-    }
-
-    /// The agent's name for it.
-    pub fn key(self) -> &'static str {
-        match self {
-            Op::Above => "above",
-            Op::Below => "below",
-            Op::CrossedAbove => "crossed_above",
-            Op::CrossedBelow => "crossed_below",
         }
     }
 
@@ -2262,32 +2232,5 @@ mod tests {
             }
         }
         assert!(!m.forming, "old bars are done");
-    }
-
-    #[test]
-    fn field_keys_for_the_agent() {
-        let b = |id: &str| ScriptCol::new(ScreenScript::Builtin(id.into(), 0));
-        // An empty box in the middle has no column; the others keep their place.
-        let boxes = [b("rsi"), ScriptCol::new(ScreenScript::None), b("macd")];
-        let keys: Vec<String> = Field::all(&boxes).iter().map(|f| f.key()).collect();
-        assert_eq!(
-            keys,
-            [
-                "last",
-                "change",
-                "perf_week",
-                "perf_month",
-                "perf_half",
-                "perf_year",
-                "volume",
-                "rel_volume",
-                "rsi",
-                "sma50",
-                "sma200",
-                "atr",
-                "script",
-                "script_3"
-            ]
-        );
     }
 }

@@ -1359,12 +1359,6 @@ pub fn tick(p: &egui::Painter, c: egui::Pos2, size: f32, t: f32, color: Color32)
 /// How long a copy button stays a check.
 const COPIED_FOR: f64 = 1.6;
 
-/// A copy button in `rect`: when pressed, the two squares fade as a check
-/// draws itself in, then it turns back. `id` holds when it was pressed.
-pub fn copy_button(ui: &mut Ui, t: &Theme, text: &str, rect: Rect, id: egui::Id, icon: f32) {
-    copy_button_tip(ui, t, text, rect, id, icon, None);
-}
-
 /// A copy button (`copy_button`) with a tooltip, if `tip` is given.
 pub fn copy_button_tip(ui: &mut Ui, t: &Theme, text: &str, rect: Rect, id: egui::Id, icon: f32, tip: Option<&str>) {
     let mut resp = ui
