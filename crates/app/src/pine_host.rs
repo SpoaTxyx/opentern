@@ -447,7 +447,7 @@ impl App {
             .chart
             .crashed
             .contains_key(&uid)
-            .then(|| nt!("Opentern hit an internal error running this script.").to_string());
+            .then(|| nt!("OpenDesk Terminal hit an internal error running this script.").to_string());
         let run = &mut self.scripts[i];
         // A compile error wins (the last good version is what's running).
         run.error = run.compile_error.clone().or(crashed).or(error);

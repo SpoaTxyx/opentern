@@ -86,7 +86,7 @@ use opentern_core::Store;
 use std::path::PathBuf;
 
 const HELP: &str = "\
-opentern — a fast, local-first market analysis terminal
+OpenDesk Terminal — a fast, local-first market analysis terminal
 
 USAGE:
     opentern [OPTIONS]
@@ -95,7 +95,7 @@ OPTIONS:
     --data-dir <PATH>   Use a different workspace folder
     --demo              Made-up prices, no network: for trying things out
                         (in its own workspace unless --data-dir is given)
-    --daemon            Watch alerts with no window (started by Opentern
+    --daemon            Watch alerts with no window (started by OpenDesk Terminal
                         when it closes, or at login)
     --licenses          Print the licenses of the libraries, fonts and icons it includes
     -V, --version       Print version
@@ -103,7 +103,7 @@ OPTIONS:
 ";
 
 /// Everything bundled and its license (scripts/third-party-licenses.py).
-const LICENSES: &str = include_str!("../../../THIRD-PARTY-LICENSES.txt");
+pub(crate) const LICENSES: &str = include_str!("../../../THIRD-PARTY-LICENSES.txt");
 
 fn main() -> eframe::Result<()> {
     #[cfg(windows)]
@@ -125,7 +125,7 @@ fn main() -> eframe::Result<()> {
                 return Ok(());
             }
             "-V" | "--version" => {
-                println!("opentern {}", env!("CARGO_PKG_VERSION"));
+                println!("OpenDesk Terminal {}", env!("CARGO_PKG_VERSION"));
                 return Ok(());
             }
             // Made absolute: the folder is written into login items and
@@ -172,8 +172,8 @@ fn main() -> eframe::Result<()> {
             // Open, but not answering (still starting, or stuck).
             if !app::headless() {
                 let _ = rfd::MessageDialog::new()
-                    .set_title("Opentern")
-                    .set_description(tr("Opentern is already open."))
+                    .set_title("OpenDesk Terminal")
+                    .set_description(tr("OpenDesk Terminal is already open."))
                     .set_buttons(rfd::MessageButtons::Ok)
                     .show();
             }
@@ -187,12 +187,12 @@ fn main() -> eframe::Result<()> {
     let store = match Store::open(&dir) {
         Ok(s) => s,
         Err(e) => fatal(&format!(
-            "Couldn't open your Opentern workspace in {}:\n{e}\n\nNothing in it has been changed.{}",
+            "Couldn't open your OpenDesk Terminal workspace in {}:\n{e}\n\nNothing in it has been changed.{}",
             dir.display(),
             if dir.join("backups").is_dir() {
                 format!(
                     "\n\nThe last week's backups are in {}. To start from one, move opentern.db out of the \
-                     workspace folder, open Opentern, then Settings → Export and import → From a file.",
+                     workspace folder, open OpenDesk Terminal, then Settings → Export and import → From a file.",
                     dir.join("backups").display()
                 )
             } else {
@@ -240,9 +240,9 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_icon(icon)
             .with_title(if opentern_core::dev_copy() {
-                "Opentern Dev"
+                "OpenDesk Terminal Dev"
             } else {
-                "Opentern"
+                "OpenDesk Terminal"
             })
             .with_app_id(opentern_core::app_name())
             .with_inner_size([1440.0, 900.0])
@@ -306,7 +306,7 @@ fn main() -> eframe::Result<()> {
     alerts::finish_sending(std::time::Duration::from_secs(30));
     if let Err(e) = &result {
         fatal(&format!(
-            "Opentern couldn't open its window:\n{e}\n\nThis usually means the graphics driver is missing or out of date."
+            "OpenDesk Terminal couldn't open its window:\n{e}\n\nThis usually means the graphics driver is missing or out of date."
         ));
     }
     result
@@ -374,7 +374,7 @@ fn fatal(msg: &str) -> ! {
             .unwrap_or_default();
         let _ = rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
-            .set_title(tr("Opentern couldn't start"))
+            .set_title(tr("OpenDesk Terminal couldn't start"))
             .set_description(format!("{msg}{log}"))
             .set_buttons(rfd::MessageButtons::Ok)
             .show();

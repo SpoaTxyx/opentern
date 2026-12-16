@@ -416,7 +416,7 @@ fn write_catalogs(all: &Texts) {
             .map(|l| entries(l.source()).into_iter().map(|e| (e.key, e.text)).collect())
             .unwrap_or_default();
         let mut s = format!(
-            "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: Opentern\\n\"\n\"Language: {}\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n",
+            "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: OpenDesk Terminal\\n\"\n\"Language: {}\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n",
             lang.map_or("", Lang::code)
         );
         for (k, message) in all {

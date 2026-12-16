@@ -36,6 +36,10 @@ pub enum Error {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
+/// The name people see: window title, About, notifications. Internal
+/// names (crates, the `opentern` binary, data folders) stay as they are.
+pub const APP_NAME: &str = "OpenDesk Terminal";
+
 /// Whether this is a development copy: the binary is named
 /// `opentern-dev` (what `scripts/dev-install.sh` installs). It keeps its own
 /// workspace, config and keychain entries, has its own window class, and

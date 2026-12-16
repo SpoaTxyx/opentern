@@ -318,7 +318,7 @@ pub(crate) fn telegram_send(chat: Option<&str>, text: &str) -> Result<(), String
 #[cfg(not(any(windows, target_os = "macos")))]
 fn show_notification(d: &Delivery) -> Result<(), String> {
     let mut n = notify_rust::Notification::new();
-    n.summary(&d.title).body(&d.body).appname("Opentern");
+    n.summary(&d.title).body(&d.body).appname("OpenDesk Terminal");
     {
         if d.away && d.sound.is_some() {
             n.urgency(notify_rust::Urgency::Critical);
@@ -381,7 +381,7 @@ fn show_notification(d: &Delivery) -> Result<(), String> {
     });
     if d.sound.is_none() {
         let mut n = notify_rust::Notification::new();
-        n.summary(&d.title).body(&d.body).appname("Opentern");
+        n.summary(&d.title).body(&d.body).appname("OpenDesk Terminal");
         return n.show().map(|_| ()).map_err(|e| {
             crate::diag::crumb(format!("desktop notification failed: {e}"));
             clip(&e.to_string())
@@ -750,7 +750,7 @@ impl Alerts {
             let email = a.email.then(|| email_to(store)).flatten();
             let _ = tx.send(Delivery {
                 alert_id: a.id,
-                title: format!("Opentern: {name}"),
+                title: format!("OpenDesk Terminal: {name}"),
                 body,
                 notify: a.notify,
                 sound: a.sound.then(|| crate::sound::for_alert(store, &a)),
@@ -1295,9 +1295,9 @@ impl App {
         }
         let _ = self.store.set_value(key, "0");
         let title = if n == 1 {
-            nt!("An alert fired while Opentern was closed").to_string()
+            nt!("An alert fired while OpenDesk Terminal was closed").to_string()
         } else {
-            msg!("{n} alerts fired while Opentern was closed")
+            msg!("{n} alerts fired while OpenDesk Terminal was closed")
         };
         self.notify(crate::icons::ph::ALARM, &title, "", None);
     }

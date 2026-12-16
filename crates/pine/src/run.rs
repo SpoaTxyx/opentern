@@ -2032,7 +2032,7 @@ impl PineStudy {
                     // state; never carry on from one that should have been
                     // undone.
                     return Err(Stop::Err(
-                        "Opentern couldn't recalculate this bar after an order fill.".into(),
+                        "OpenDesk Terminal couldn't recalculate this bar after an order fill.".into(),
                     ));
                 }
                 None if again => committed = Some((study.root.snapshot(), study.g.heap.clone())),

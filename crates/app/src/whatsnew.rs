@@ -1429,7 +1429,7 @@ pub fn card(c: &mut Card, ui: &mut Ui, t: &Theme) -> bool {
                     .color(t.text),
             );
             ui.label(
-                egui::RichText::new(trf!("Opentern {version}"))
+                egui::RichText::new(trf!("OpenDesk Terminal {version}"))
                     .font(theme::regular(12.5))
                     .color(t.text3),
             );

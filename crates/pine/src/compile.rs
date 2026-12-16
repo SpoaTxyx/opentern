@@ -1753,7 +1753,7 @@ impl Cx {
             let publisher_name = path.rsplit_once('/').map_or(path, |(pn, _)| pn);
             if let Some(have) = crate::libs::bundled_versions(publisher_name).first() {
                 return Err(self.err(format!(
-                    "Opentern includes {have}, not {path}. Change the import to {have}."
+                    "OpenDesk Terminal includes {have}, not {path}. Change the import to {have}."
                 )));
             }
             return Err(self.err(format!(

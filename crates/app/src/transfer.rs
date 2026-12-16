@@ -144,7 +144,7 @@ impl Transfer {
         let fut = rfd::AsyncFileDialog::new()
             .set_title(tr("Export"))
             .set_file_name(&name)
-            .add_filter(tr("Opentern export"), &[transfer::EXTENSION])
+            .add_filter(tr("OpenDesk Terminal export"), &[transfer::EXTENSION])
             .save_file();
         let ctx = app.egui_ctx.clone();
         std::thread::spawn(move || {
@@ -184,7 +184,7 @@ impl Transfer {
         let (tx, rx) = bounded(1);
         let fut = rfd::AsyncFileDialog::new()
             .set_title(tr("Import"))
-            .add_filter(tr("Opentern export"), &[transfer::EXTENSION])
+            .add_filter(tr("OpenDesk Terminal export"), &[transfer::EXTENSION])
             .pick_file();
         let ctx = app.egui_ctx.clone();
         std::thread::spawn(move || {
@@ -512,7 +512,7 @@ impl Review {
                     .to_string()
             })
             .unwrap_or_default();
-        line(ui, t, trf!("Exported {when} · Opentern {}", r.manifest.app));
+        line(ui, t, trf!("Exported {when} · OpenDesk Terminal {}", r.manifest.app));
         ui.add_space(14.0);
         let rows = r.manifest.present();
         if rows.is_empty() {
@@ -565,7 +565,11 @@ impl Review {
         let other_window = app.app_lock.is_none() && !crate::app::headless();
         if other_window {
             ui.add_space(10.0);
-            line(ui, t, tr("Opentern is open in another window. Close it, then import."));
+            line(
+                ui,
+                t,
+                tr("OpenDesk Terminal is open in another window. Close it, then import."),
+            );
         }
         ui.add_space(16.0);
         let staging = r.staging.is_some() || r.restarting;
@@ -973,7 +977,10 @@ mod tests {
         with_page(&mut d, |x, _| x.open_file(&bad));
         d.frame(Vec::new());
         let texts = d.texts().join("\n");
-        assert!(texts.contains("That isn't an Opentern export file."), "{texts}");
+        assert!(
+            texts.contains("That isn't an OpenDesk Terminal export file."),
+            "{texts}"
+        );
         assert!(texts.contains("Choose file"), "{texts}");
     }
 

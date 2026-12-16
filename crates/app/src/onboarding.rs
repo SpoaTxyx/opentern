@@ -636,7 +636,7 @@ fn welcome(ui: &mut Ui, t: &Theme, shown: f64) -> Act {
     p.text(
         pos2(c.x, y),
         Align2::CENTER_TOP,
-        "Opentern",
+        "OpenDesk Terminal",
         theme::display(40.0),
         motion::with_alpha(t.text, words),
     );
@@ -892,7 +892,8 @@ fn first_chart(
     }
     let ready = st.pick.is_some();
     let r = Rect::from_center_size(pos2(full.center().x + 50.0, by), vec2(168.0, 44.0));
-    if cta(ui, "onb-enter", r, tr("Enter Opentern"), ready) || (ready && ui.input(|i| i.key_pressed(egui::Key::Enter)))
+    if cta(ui, "onb-enter", r, tr("Enter OpenDesk Terminal"), ready)
+        || (ready && ui.input(|i| i.key_pressed(egui::Key::Enter)))
     {
         act = Act::Enter;
     }
