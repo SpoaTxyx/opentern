@@ -550,19 +550,6 @@ impl Review {
                 });
             };
             let on = |item: Item| r.picks.get(&item).copied().unwrap_or(false);
-            if r.seen.python > 0 && on(Item::Scripts) {
-                let what = if r.seen.python == 1 {
-                    tr("This file has a Python script").to_string()
-                } else {
-                    trf!("This file has {} Python scripts", r.seen.python)
-                };
-                warn(
-                    ui,
-                    trf!(
-                        "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-                    ),
-                );
-            }
             if !r.seen.webhook_hosts.is_empty() && on(Item::Alerts) {
                 warn(
                     ui,

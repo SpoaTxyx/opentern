@@ -149,9 +149,6 @@ msgstr "Rendement 6M"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "Une position longue ou courte affiche son encadré de taille quand elle est sélectionnée ou sous le pointeur, ou tout le temps avec « Toujours afficher les statistiques »."
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Un script Python s'exécute dans le Python de votre système. Selon son code, il peut lire et modifier vos fichiers et aller en ligne, y compris le code qu'un agent écrit pour vous. N'exécutez que ceux auxquels vous faites confiance."
-
 msgid "A cross on any of the last this many bars"
 msgstr "Un croisement sur l'une des dernières barres indiquées"
 
@@ -2802,9 +2799,6 @@ msgstr "Importation terminée"
 msgid "Import from {0}"
 msgstr "Importer depuis {0}"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "Importé. Cliquez sur Exécuter dans l'Éditeur de scripts pour le lancer."
-
 msgid "Importing"
 msgstr "Importation"
 
@@ -4523,9 +4517,6 @@ msgstr "Pause"
 msgid "Pause alerts"
 msgstr "Suspendre les alertes"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "En pause jusqu’à ce que le graphique revienne sur {0}"
-
 msgid "Peace Memorial Day"
 msgstr "Jour de la paix"
 
@@ -4613,9 +4604,6 @@ msgstr "Entrées Pine comme sur TradingView"
 
 msgid "Pine plots as on TradingView"
 msgstr "Les tracés Pine comme sur TradingView"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Les scripts Pine, Luau et JavaScript restent isolés dans Opentern. Ce sont des options plus sûres."
 
 msgid "Ping"
 msgstr "Ping"
@@ -4822,18 +4810,6 @@ msgstr "Appliquer les meilleurs paramètres à la stratégie du graphique"
 
 msgid "Pyramiding"
 msgstr "Pyramidage"
-
-msgid "Python script not started"
-msgstr "Script Python non lancé"
-
-msgid "Python scripts run on your computer"
-msgstr "Les scripts Python s'exécutent sur votre ordinateur"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Les alertes des scripts Python nécessitent qu'Opentern soit ouvert."
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Les stratégies Python s'exécutent dans leur propre processus, le labo ne peut donc pas encore les relancer. Les stratégies Pine, Luau et JavaScript fonctionnent."
 
 msgid "Qatar"
 msgstr "Qatar"
@@ -6331,14 +6307,8 @@ msgstr "Ce service de données n'est pas disponible dans votre région. Un autre
 msgid "This drawing and new ones go back to the standard style"
 msgstr "Ce dessin et les nouveaux reprennent le style standard"
 
-msgid "This file has a Python script"
-msgstr "Ce fichier contient un script Python"
-
 msgid "This file has nothing in it to import."
 msgstr "Ce fichier ne contient rien à importer."
-
-msgid "This file has {0} Python scripts"
-msgstr "Ce fichier contient {0} scripts Python"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "C'est une bibliothèque : importez-la depuis un autre script."
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Cette stratégie ne peut pas être compilée pour d'autres symboles."
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "Cette stratégie n'a aucun paramètre à faire varier."
@@ -7491,14 +7464,6 @@ msgstr "{file} n'est pas un script"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} n'est pas dans le dossier des scripts"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file} a été importé, et Python a un accès complet à cet ordinateur. Cliquez encore sur Exécuter si vous lui faites confiance."
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file} a été importé. Pour l'exécuter, ouvrez-le dans l'Éditeur de scripts et cliquez sur Exécuter."
-
 msgid "{here} and above"
 msgstr "{here} et au-dessus"
 
@@ -7528,7 +7493,6 @@ msgstr "{n} graphiques"
 msgid "{n} days"
 msgstr "{n} jours"
 
-#, message
 msgid "{n} drawings"
 msgstr "{n} dessins"
 
@@ -7609,9 +7573,6 @@ msgstr "{unsaved} scripts ont des modifications non enregistrées. Enregistrez-l
 #, message
 msgid "{what} placed."
 msgstr "{what} : passé."
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}, et Python a un accès complet à cet ordinateur. Rien ne s'exécutera avant que vous cliquiez sur Exécuter dans l'Éditeur de scripts."
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · carnet inventé (démo)"

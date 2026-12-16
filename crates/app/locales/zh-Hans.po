@@ -149,9 +149,6 @@ msgstr "6 个月收益"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "多头或空头持仓在被选中或指针悬停时显示其数量框，开启始终显示统计后则一直显示。"
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Python 脚本在你系统自带的 Python 中运行。视代码而定，它可以读取和修改你的文件并访问网络，代理为你编写的代码也一样。只运行你信任的脚本。"
-
 msgid "A cross on any of the last this many bars"
 msgstr "在最近这么多根 K 线中的任意一根上穿越"
 
@@ -2802,9 +2799,6 @@ msgstr "导入完成"
 msgid "Import from {0}"
 msgstr "从 {0} 导入"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "已导入。在脚本编辑器中点击“运行”即可启动。"
-
 msgid "Importing"
 msgstr "正在导入"
 
@@ -4523,9 +4517,6 @@ msgstr "暂停"
 msgid "Pause alerts"
 msgstr "暂停警报"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "已暂停，直到图表回到 {0}"
-
 msgid "Peace Memorial Day"
 msgstr "和平纪念日"
 
@@ -4613,9 +4604,6 @@ msgstr "与 TradingView 一样的 Pine 输入"
 
 msgid "Pine plots as on TradingView"
 msgstr "与 TradingView 一致的 Pine 绘图"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Pine、Luau 和 JavaScript 脚本被隔离在 Opentern 内，是更安全的选择。"
 
 msgid "Ping"
 msgstr "短音"
@@ -4822,18 +4810,6 @@ msgstr "将最佳参数应用到图表策略"
 
 msgid "Pyramiding"
 msgstr "金字塔加仓"
-
-msgid "Python script not started"
-msgstr "Python 脚本未启动"
-
-msgid "Python scripts run on your computer"
-msgstr "Python 脚本在你的电脑上运行"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Python 脚本的警报需要 Opentern 保持打开。"
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Python 策略在独立进程中运行，实验室暂时无法重新运行。Pine、Luau 和 JavaScript 策略可以。"
 
 msgid "Qatar"
 msgstr "卡塔尔"
@@ -6331,14 +6307,8 @@ msgstr "该数据服务不在你所在地区提供服务。换一个代理或 VP
 msgid "This drawing and new ones go back to the standard style"
 msgstr "此绘图和新绘图恢复为标准样式"
 
-msgid "This file has a Python script"
-msgstr "此文件含有一个 Python 脚本"
-
 msgid "This file has nothing in it to import."
 msgstr "此文件没有可导入的内容。"
-
-msgid "This file has {0} Python scripts"
-msgstr "此文件含有 {0} 个 Python 脚本"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "这是一个库：请从其他脚本导入。"
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "此策略无法为其他品种编译。"
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "此策略没有可变化的参数。"
@@ -7491,14 +7464,6 @@ msgstr "{file} 不是脚本"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} 不在脚本文件夹中"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file} 是导入的，而 Python 可完全访问这台电脑。如果信任它，请再次点击“运行”。"
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file} 已导入。要运行它，请在脚本编辑器中打开并点击“运行”。"
-
 msgid "{here} and above"
 msgstr "{here} 及以上"
 
@@ -7528,7 +7493,6 @@ msgstr "{n} 张图表"
 msgid "{n} days"
 msgstr "{n} 天"
 
-#, message
 msgid "{n} drawings"
 msgstr "{n} 个绘图"
 
@@ -7609,9 +7573,6 @@ msgstr "{unsaved} 个脚本有未保存的更改。保存后才会包含在内�
 #, message
 msgid "{what} placed."
 msgstr "{what}已提交。"
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}，而 Python 可完全访问这台电脑。在脚本编辑器中点击“运行”之前，不会运行任何内容。"
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · 虚构的订单簿（演示）"

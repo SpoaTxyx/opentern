@@ -511,7 +511,6 @@ fn audit_untranslated() {
         "whatsnew",
         "chart-settings",
         "save-template",
-        "python-notice",
         "alert",
     ] {
         d.app.open_still(what);

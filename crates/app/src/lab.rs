@@ -5,8 +5,7 @@
 //! out on rayon) with a progress bar and Stop; the UI never waits.
 //!
 //! Strategies are rerun headlessly from the chart study's own factory, so
-//! any in-process language (Pine, Luau, JS) works. Python strategies run in
-//! their own process and aren't rerun here.
+//! every script language (Pine, Luau, JS) works.
 
 use crate::app::App;
 use crate::i18n::{msg, nt, tr, trf, trm};
@@ -332,8 +331,7 @@ impl App {
             .ok_or(nt!("The strategy isn't on the chart any more."))?;
         let Some(factory) = study.inst.factory() else {
             return Err(
-                nt!("Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work.")
-                    .into(),
+                nt!("This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work.").into(),
             );
         };
         let script = self.scripts.iter().find(|r| r.uid == Some(run.uid));

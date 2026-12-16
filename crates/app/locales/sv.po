@@ -149,9 +149,6 @@ msgstr "Avkastning 6M"
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "En lång eller kort position visar sin storleksruta när den är vald eller under pekaren, eller hela tiden med Visa alltid statistik."
 
-msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
-msgstr "Ett Python-skript körs i ditt eget systems Python. Beroende på koden kan det läsa och ändra dina filer och gå ut på nätet, även kod som en agent skriver åt dig. Kör bara skript du litar på."
-
 msgid "A cross on any of the last this many bars"
 msgstr "En korsning på någon av de senaste staplarna"
 
@@ -2802,9 +2799,6 @@ msgstr "Importen är klar"
 msgid "Import from {0}"
 msgstr "Importera från {0}"
 
-msgid "Imported. Press Run in the Script Editor to start it."
-msgstr "Importerat. Tryck på Kör i Skriptredigeraren för att starta."
-
 msgid "Importing"
 msgstr "Importerar"
 
@@ -4523,9 +4517,6 @@ msgstr "Paus"
 msgid "Pause alerts"
 msgstr "Pausa larm"
 
-msgid "Paused until the chart is back on {0}"
-msgstr "Pausad tills diagrammet är på {0} igen"
-
 msgid "Peace Memorial Day"
 msgstr "Fredens minnesdag"
 
@@ -4613,9 +4604,6 @@ msgstr "Pine-indata som i TradingView"
 
 msgid "Pine plots as on TradingView"
 msgstr "Pine-plottar som på TradingView"
-
-msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
-msgstr "Pine-, Luau- och JavaScript-skript hålls inneslutna i Opentern. De är säkrare alternativ."
 
 msgid "Ping"
 msgstr "Pling"
@@ -4822,18 +4810,6 @@ msgstr "Använd bästa indata i diagrammets strategi"
 
 msgid "Pyramiding"
 msgstr "Pyramidering"
-
-msgid "Python script not started"
-msgstr "Python-skriptet startades inte"
-
-msgid "Python scripts run on your computer"
-msgstr "Python-skript körs på din dator"
-
-msgid "Python scripts' alerts need Opentern open."
-msgstr "Larm från Python-skript kräver att Opentern är öppet."
-
-msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
-msgstr "Python-strategier körs i en egen process, så labbet kan inte köra om dem än. Pine-, Luau- och JavaScript-strategier fungerar."
 
 msgid "Qatar"
 msgstr "Qatar"
@@ -6331,14 +6307,8 @@ msgstr "Den här datatjänsten är inte tillgänglig i din region. En annan prox
 msgid "This drawing and new ones go back to the standard style"
 msgstr "Den här och nya ritningar får standardstilen igen"
 
-msgid "This file has a Python script"
-msgstr "Filen innehåller ett Python-skript"
-
 msgid "This file has nothing in it to import."
 msgstr "Filen innehåller inget att importera."
-
-msgid "This file has {0} Python scripts"
-msgstr "Filen innehåller {0} Python-skript"
 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
@@ -6353,6 +6323,9 @@ msgstr "Det är ett bibliotek: importera det från ett annat skript."
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Strategin kan inte kompileras för andra symboler."
+
+msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
 
 msgid "This strategy has no inputs to vary."
 msgstr "Strategin har inga indata att variera."
@@ -7491,14 +7464,6 @@ msgstr "{file} är inget skript"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} finns inte i skriptmappen"
 
-#, message
-msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-msgstr "{file} importerades, och Python har full åtkomst till datorn. Tryck på Kör igen om du litar på det."
-
-#, message
-msgid "{file} was imported. To run it, open it in the Script Editor and press Run."
-msgstr "{file} importerades. Öppna det i Skriptredigeraren och tryck på Kör för att köra det."
-
 msgid "{here} and above"
 msgstr "{here} och uppåt"
 
@@ -7528,7 +7493,6 @@ msgstr "{n} diagram"
 msgid "{n} days"
 msgstr "{n} dagar"
 
-#, message
 msgid "{n} drawings"
 msgstr "{n} ritningar"
 
@@ -7609,9 +7573,6 @@ msgstr "{unsaved} skript har osparade ändringar. Spara dem för att ta med dem.
 #, message
 msgid "{what} placed."
 msgstr "{what}: lagd."
-
-msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Script Editor."
-msgstr "{what}, och Python har full åtkomst till datorn. Inget körs förrän du trycker på Kör i Skriptredigeraren."
 
 msgid "{word} · made-up book (demo)"
 msgstr "{word} · påhittad orderbok (demo)"

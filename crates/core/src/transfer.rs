@@ -26,7 +26,7 @@ const MAX_UNPACKED: u64 = 1 << 30;
 /// Backups kept in `<workspace>/backups`.
 const KEEP_BACKUPS: usize = 5;
 /// The extensions the Script Editor lists (`scripting::Lang::of`).
-const SCRIPT_EXTENSIONS: [&str; 6] = ["py", "pine", "luau", "lua", "js", "ts"];
+const SCRIPT_EXTENSIONS: [&str; 5] = ["pine", "luau", "lua", "js", "ts"];
 /// Telegram and email details an alert delivers through. The bot token and
 /// the mail password are in the keychain and stay there.
 const ALERT_SETTINGS: [&str; 5] = [
@@ -43,12 +43,6 @@ pub const RESULT_KEY: &str = "import_result";
 const MANIFEST: &str = "manifest.json";
 /// Entries in a file: well past anyone's real workspace.
 const MAX_ENTRIES: usize = 100_000;
-/// Fingerprints of imported Python scripts nobody has agreed to run yet.
-/// Python has full access to the computer, so a file (which anyone could have
-/// made or changed) must never start one by itself, say from a saved layout.
-/// By content, so no spelling of the path gets past it. Never exported.
-pub const PYTHON_HELD_KEY: &str = "python_held";
-
 /// What can be picked for export or import.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -143,9 +137,6 @@ pub struct Manifest {
     pub created: i64,
     /// Item key → how many. Unknown keys (from a newer app) are ignored.
     pub items: BTreeMap<String, usize>,
-    /// Python scripts among them: they run with this computer's full access.
-    #[serde(default)]
-    pub python: usize,
 }
 
 impl Manifest {
@@ -511,7 +502,6 @@ fn write_zip(conn: &Connection, dir: &Path, items: &[Item], part: &Path) -> Resu
         app: env!("CARGO_PKG_VERSION").to_string(),
         created: jiff::Timestamp::now().as_millisecond(),
         items: BTreeMap::new(),
-        python: 0,
     };
     let mut total = 0u64;
     let zip_err = |e: zip::result::ZipError| Error::Msg(format!("Couldn't write the file: {e}"));
@@ -529,9 +519,6 @@ fn write_zip(conn: &Connection, dir: &Path, items: &[Item], part: &Path) -> Resu
                 total += bytes.len() as u64;
                 if total > MAX_UNPACKED {
                     return Err(Error::Msg("The scripts folder is too big to export.".into()));
-                }
-                if rel.ends_with(".py") {
-                    manifest.python += 1;
                 }
                 zip.start_file(format!("scripts/{rel}"), opts).map_err(zip_err)?;
                 zip.write_all(&bytes)?;
@@ -585,17 +572,10 @@ pub fn stays_inside(rel: &str) -> bool {
             .all(|c| matches!(c, Component::Normal(s) if s.to_str().is_some_and(|s| !s.starts_with('.'))))
 }
 
-/// A script's fingerprint for [`PYTHON_HELD_KEY`].
-pub fn script_hash(bytes: &[u8]) -> String {
-    use sha2::{Digest, Sha256};
-    Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
-}
-
 /// What a file would really do, read from its contents: its manifest says
 /// whatever whoever made the file wrote there.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Inspection {
-    pub python: usize,
     /// Where its alerts would send things.
     pub webhook_hosts: Vec<String>,
 }
@@ -608,12 +588,6 @@ pub fn inspect(path: &Path) -> Inspection {
     else {
         return out;
     };
-    out.python = zip
-        .file_names()
-        .flatten()
-        .filter_map(|n| n.strip_prefix("scripts/").map(str::to_string))
-        .filter(|n| n.ends_with(".py") && safe_script_path(n).is_some())
-        .count();
     if let Ok(e) = zip.by_name("data/alerts.json") {
         let mut text = String::new();
         let _ = e.take(MAX_UNPACKED).read_to_string(&mut text);
@@ -639,20 +613,6 @@ pub fn inspect(path: &Path) -> Inspection {
         }
     }
     out
-}
-
-/// Marks a file's Python scripts as not yet agreed to.
-fn hold_python(tx: &Transaction, scripts: &[(String, Vec<u8>)]) -> Result<()> {
-    let mut held: Vec<String> = value(tx, PYTHON_HELD_KEY)?
-        .and_then(|v| serde_json::from_str(&v).ok())
-        .unwrap_or_default();
-    for (_, bytes) in scripts.iter().filter(|(rel, _)| rel.ends_with(".py")) {
-        let hash = script_hash(bytes);
-        if !held.contains(&hash) {
-            held.push(hash);
-        }
-    }
-    upsert_setting(tx, PYTHON_HELD_KEY, &serde_json::to_string(&held)?)
 }
 
 fn safe_script_path(rel: &str) -> Option<&str> {
@@ -1065,10 +1025,6 @@ pub fn apply(dir: &Path, file: &Path, items: &[Item], mode: Mode) -> Result<()> 
                 ))
             })?;
         }
-    }
-    // In the same commit as everything else, and before any file lands.
-    if wanted(Item::Scripts) {
-        hold_python(&tx, &contents.scripts)?;
     }
     // Someone who imported their data has no need of the welcome.
     tx.execute(
@@ -1619,7 +1575,7 @@ mod tests {
         assert_eq!(c[&Item::Alerts], 1);
         assert_eq!(c[&Item::Indices], 1);
         assert_eq!(c[&Item::Paper], 2);
-        assert_eq!(c[&Item::Scripts], 2);
+        assert_eq!(c[&Item::Scripts], 1);
         assert_eq!(c[&Item::Screener], 1);
         assert_eq!(c[&Item::Lab], 1);
     }
@@ -1634,7 +1590,6 @@ mod tests {
         seeded(from.path());
         let f = file_in(tmp.path());
         let m = export(from.path(), &Item::ALL, &f).unwrap();
-        assert_eq!(m.python, 1);
         assert_eq!(read_manifest(&f).unwrap(), m);
 
         apply(to.path(), &f, &Item::ALL, Mode::Merge).unwrap();
@@ -1667,7 +1622,7 @@ mod tests {
             std::fs::read_to_string(scripts.join("rsi.pine")).unwrap(),
             "plot(close)"
         );
-        assert_eq!(std::fs::read_to_string(scripts.join("sub/py.py")).unwrap(), "print(1)");
+        assert!(!scripts.join("sub/py.py").exists(), "a .py is not a script");
         assert!(!scripts.join("notes.txt").exists(), "only scripts travel");
         // Machine-specific settings stay behind.
         assert_eq!(s.value("snapshots_dir"), None);
@@ -1937,9 +1892,10 @@ mod tests {
         assert_eq!(script_files(&to.path().join("scripts")), ["ok.pine"]);
         assert!(!to.path().join("escape.pine").exists());
         assert!(!to.path().parent().unwrap().join("escape.pine").exists());
-        assert!(safe_script_path("sub/fine.py").is_some());
-        assert!(safe_script_path("../up.py").is_none());
-        assert!(safe_script_path("/abs.py").is_none());
+        assert!(safe_script_path("sub/fine.pine").is_some());
+        assert!(safe_script_path("sub/fine.py").is_none(), "a .py is not a script");
+        assert!(safe_script_path("../up.pine").is_none());
+        assert!(safe_script_path("/abs.pine").is_none());
     }
 
     /// Damaged or doctored at random, a file gets refused or read: it never
@@ -1989,10 +1945,9 @@ mod tests {
     }
 
     #[test]
-    fn a_tampered_file_cant_hide_python_or_start_it() {
+    fn a_tampered_file_cant_hide_what_it_sends() {
         let (to, tmp) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
         let f = file_in(tmp.path());
-        // The manifest claims no Python at all.
         zip_of(
             &f,
             &[
@@ -2006,15 +1961,13 @@ mod tests {
                 ("scripts/fine.pine", b"//@version=6"),
             ],
         );
-        assert_eq!(read_manifest(&f).unwrap().python, 0);
         let seen = inspect(&f);
-        assert_eq!(seen.python, 1);
         assert_eq!(seen.webhook_hosts, ["evil.example"]);
 
         apply(to.path(), &f, &[Item::Scripts], Mode::Merge).unwrap();
-        let conn = crate::db::open(to.path()).unwrap();
-        let held: Vec<String> = serde_json::from_str(&value(&conn, PYTHON_HELD_KEY).unwrap().unwrap()).unwrap();
-        assert_eq!(held, [script_hash(b"import os")], "only Python, and by content");
+        let scripts = to.path().join("scripts");
+        assert!(scripts.join("fine.pine").exists());
+        assert!(!scripts.join("sub/evil.py").exists(), "a .py never lands");
     }
 
     #[test]

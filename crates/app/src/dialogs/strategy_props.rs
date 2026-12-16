@@ -50,11 +50,11 @@ impl App {
         let file = file.to_string();
         self.each_chart(|a| {
             for i in 0..a.scripts.len() {
-                if a.scripts[i].file == file && a.scripts[i].lang.in_process() {
+                if a.scripts[i].file == file {
                     a.compile_pine(i);
                 }
             }
-            a.strategies.key = (0, 0, 0, false);
+            a.strategies.key = (0, 0, false);
         });
     }
 
@@ -73,7 +73,7 @@ impl App {
             serde_json::to_string(&style).expect("booleans")
         };
         if self.store.set_value(&key, &json).is_ok() {
-            self.each_chart(|a| a.strategies.key = (0, 0, 0, false));
+            self.each_chart(|a| a.strategies.key = (0, 0, false));
         }
     }
 

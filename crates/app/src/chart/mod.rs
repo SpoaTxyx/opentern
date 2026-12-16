@@ -1120,20 +1120,6 @@ impl Chart {
             .collect()
     }
 
-    /// The other indicators' lines study `uid` reads, by the text of the
-    /// input that names each (`study:<uid>:<plot>`): what a Python script's
-    /// `bars[name]` gives.
-    pub fn linked_lines(&self, uid: u64) -> Vec<(String, std::sync::Arc<Vec<f64>>)> {
-        let Some(i) = self.studies.iter().position(|s| s.uid == uid) else {
-            return Vec::new();
-        };
-        let inputs = &self.studies[i].inst.inputs;
-        self.links_for(i)
-            .into_iter()
-            .map(|(id, v)| (inputs.text(&id).to_string(), v))
-            .collect()
-    }
-
     /// Runs study `i` over the bars, from the first (`full`) or only the
     /// new and forming ones, with the plots it reads as they stand.
     fn run_study(&mut self, i: usize, full: bool) {
@@ -1330,15 +1316,8 @@ impl Chart {
         }
     }
 
-    pub fn bars_arc(&self) -> std::sync::Arc<Vec<Bar>> {
-        std::sync::Arc::new(self.bars.clone())
-    }
-
     fn add_saved(&mut self, s: &SavedStudy) {
-        if ["py:", "pine:", "luau:", "js:", "ts:"]
-            .iter()
-            .any(|p| s.id.starts_with(p))
-        {
+        if ["pine:", "luau:", "js:", "ts:"].iter().any(|p| s.id.starts_with(p)) {
             self.pending_scripts.push(s.clone());
             return;
         }
@@ -1538,8 +1517,7 @@ impl Chart {
     /// New inputs for a study: it recomputes from the first bar.
     pub fn set_inputs(&mut self, uid: u64, inputs: &Inputs) {
         if let Some(i) = self.studies.iter().position(|s| s.uid == uid) {
-            // Keeps how the study is built (a script's factory, or outputs
-            // that come from a Python process).
+            // Keeps how the study is built (a script's factory).
             let was = self.studies[i].inst.levels();
             let fresh = self.studies[i].inst.with_inputs(inputs);
             let old = std::mem::replace(&mut self.studies[i].inst, fresh);

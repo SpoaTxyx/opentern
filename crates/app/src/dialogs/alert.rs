@@ -24,8 +24,7 @@ struct Source {
     /// The condition with a placeholder operator/value.
     cond: Condition,
     /// Whether it can be checked on any symbol (a watchlist alert): a
-    /// change in %, built-ins and in-process scripts; not a price level,
-    /// a line, or a Python script.
+    /// change in %, built-ins and scripts; not a price level or a line.
     anywhere: bool,
 }
 
@@ -116,9 +115,8 @@ impl App {
             let m = s.meta();
             let group = groups.len();
             let first = sources.len();
-            // Python runs only with the app, on the chart's symbol.
             let run = self.scripts.iter().find(|r| r.uid == Some(s.uid));
-            let anywhere = run.is_none_or(|r| r.pine.is_some() || r.lang.in_process());
+            let anywhere = true;
             // Only what's on the chart: plots kept off it (display.none,
             // the data window only) are a script's workings.
             for (k, p) in m.plots.iter().enumerate() {
@@ -163,7 +161,7 @@ impl App {
                     });
                 }
                 sources.push(any(group));
-            } else if run.is_some_and(|r| r.lang.in_process()) {
+            } else if run.is_some() {
                 // Luau and JavaScript have alert() but no alertcondition.
                 sources.push(any(group));
             }
@@ -905,9 +903,7 @@ impl AlertForm {
     }
 
     /// Whether the watched source picks its intervals: a study or a
-    /// script the watcher can run on any bars. A Python one runs only on
-    /// the chart, so its alert stays on the chart's interval (on another
-    /// it would wait for the chart to show it).
+    /// script the watcher can run on any bars.
     fn picks_interval(&self) -> bool {
         let s = &self.sources[self.sel];
         s.anywhere && s.cond.on_study()
@@ -1244,7 +1240,7 @@ mod tests {
         });
         let ids: Vec<_> = edited.iter().map(|a| (a.tf.as_str(), a.id)).collect();
         assert_eq!(ids, [("15m", 7), ("1h", 0)]);
-        // A Python study runs only on the chart: no picker, one alert on
+        // A source that can't move intervals: no picker, one alert on
         // the chart's interval.
         f.sources[f.sel].anywhere = false;
         assert!(!f.picks_interval());

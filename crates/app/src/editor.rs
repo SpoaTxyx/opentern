@@ -40,8 +40,6 @@ pub struct Editor {
     pub docs: Vec<Doc>,
     pub active: usize,
     pub status: String,
-    /// An imported Python script Run has asked about once.
-    pub trust_asked: Option<String>,
     filter: String,
     show_builtins: bool,
     /// (file, new name) while a file is being renamed in the explorer.
@@ -88,7 +86,6 @@ impl Default for Editor {
             docs: Vec::new(),
             active: 0,
             status: String::new(),
-            trust_asked: None,
             filter: String::new(),
             show_builtins: false,
             renaming: None,
@@ -119,17 +116,6 @@ impl Editor {
         self.docs.get(self.active)
     }
 }
-
-pub const PYTHON_TEMPLATE: &str = r##"from opentern import *
-
-indicator("My indicator", overlay=True)
-length = input.int(20, "Length")
-src = input.source("close", "Source")
-
-def compute(bars):
-    basis = ta.sma(bars[src], length)
-    plot(basis, "Basis", color="#2962FF", linewidth=2)
-"##;
 
 pub const PINE_TEMPLATE: &str = r##"//@version=6
 indicator("My script", overlay=true)
@@ -212,10 +198,6 @@ const JS_KEYWORDS: &[&str] = &[
     "import",
 ];
 
-const PY_KEYWORDS: &[&str] = &[
-    "def", "return", "if", "elif", "else", "for", "while", "in", "not", "and", "or", "import", "from", "as", "True",
-    "False", "None", "lambda", "class", "try", "except", "with", "pass", "break", "continue",
-];
 const PINE_KEYWORDS: &[&str] = &[
     "if", "else", "for", "to", "by", "while", "switch", "var", "varip", "and", "or", "not", "true", "false", "na",
     "import", "export", "method", "type", "int", "float", "bool", "string", "color", "series", "simple", "const", "in",
@@ -297,7 +279,6 @@ pub fn code_colors(t: &Theme) -> CodeColors {
 /// Constants each language spells out.
 fn constants(lang: Lang) -> &'static [&'static str] {
     match lang {
-        Lang::Python => &["True", "False", "None"],
         Lang::Pine => &["true", "false", "na"],
         Lang::Luau => &["true", "false", "nil"],
         Lang::Js | Lang::Ts => &["true", "false", "null", "undefined", "NaN", "Infinity"],
@@ -344,7 +325,6 @@ pub fn highlight(text: &str, lang: Lang, t: &Theme, font: FontId) -> LayoutJob {
         ..Default::default()
     };
     let (line_comment, keywords) = match lang {
-        Lang::Python => ("#", PY_KEYWORDS),
         Lang::Pine => ("//", PINE_KEYWORDS),
         Lang::Luau => ("--", LUAU_KEYWORDS),
         Lang::Js | Lang::Ts => ("//", JS_KEYWORDS),
@@ -447,7 +427,6 @@ pub fn highlight(text: &str, lang: Lang, t: &Theme, font: FontId) -> LayoutJob {
 fn file_icon(lang: Lang) -> (&'static str, Color32) {
     match lang {
         Lang::Pine => (ph::TREE_EVERGREEN, Color32::from_rgb(0x4C, 0xB8, 0x7A)),
-        Lang::Python => (ph::FILE_PY, Color32::from_rgb(0x5A, 0x9F, 0xE0)),
         Lang::Luau => (ph::MOON, Color32::from_rgb(0x7A, 0xA2, 0xF7)),
         Lang::Js => (ph::FILE_JS, Color32::from_rgb(0xE5, 0xC0, 0x4B)),
         Lang::Ts => (ph::FILE_TS, Color32::from_rgb(0x3C, 0x8C, 0xE7)),
@@ -457,7 +436,6 @@ fn file_icon(lang: Lang) -> (&'static str, Color32) {
 fn lang_name(lang: Lang) -> &'static str {
     match lang {
         Lang::Pine => "Pine Script",
-        Lang::Python => "Python",
         Lang::Luau => "Luau",
         Lang::Js => "JavaScript",
         Lang::Ts => "TypeScript",
@@ -466,21 +444,20 @@ fn lang_name(lang: Lang) -> &'static str {
 
 fn indent_unit(lang: Lang) -> &'static str {
     match lang {
-        Lang::Pine | Lang::Python => "    ",
+        Lang::Pine => "    ",
         _ => "  ",
     }
 }
 
 fn comment_prefix(lang: Lang) -> &'static str {
     match lang {
-        Lang::Python => "#",
         Lang::Luau => "--",
         _ => "//",
     }
 }
 
-/// The line an error points at (1-based): in a Python traceback the last
-/// frame in this file, else the first "Line N".
+/// The line an error points at (1-based): the last frame in this file,
+/// else the first "Line N".
 pub fn error_line(err: &str, file: &str) -> Option<usize> {
     let num = |s: &str| -> Option<usize> {
         let lower = s.to_lowercase();
@@ -543,7 +520,6 @@ fn next_indent(line: &str, lang: Lang) -> String {
     let s = line.trim_end();
     let first = s.split_whitespace().next().unwrap_or("");
     let opens = match lang {
-        Lang::Python => s.ends_with(':'),
         Lang::Pine => {
             s.ends_with("=>")
                 || matches!(first, "if" | "else" | "for" | "while" | "switch" | "type" | "method")
@@ -732,7 +708,6 @@ impl App {
         let _ = std::fs::create_dir_all(self.scripts_dir().join(&dir));
         let name = self.free_name(&dir, "Untitled", lang.ext());
         let body = match lang {
-            Lang::Python => PYTHON_TEMPLATE,
             Lang::Pine => PINE_TEMPLATE,
             Lang::Luau => LUAU_TEMPLATE,
             Lang::Js => JS_TEMPLATE,
@@ -923,9 +898,9 @@ impl App {
                 d.saved = d.text.clone();
                 d.mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
                 self.editor.status = msg!("Saved {file}.");
-                // In-process scripts recompile on save; Python reloads by itself.
+                // Scripts recompile on save.
                 for i in 0..self.scripts.len() {
-                    if self.scripts[i].file == file && self.scripts[i].lang.in_process() {
+                    if self.scripts[i].file == file {
                         self.compile_pine(i);
                     }
                 }
@@ -941,19 +916,6 @@ impl App {
             return;
         }
         let file = d.key.clone();
-        if self.python_held(&file) {
-            if self.editor.trust_asked.as_deref() != Some(&file) {
-                self.editor.status = msg!(
-                    "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
-                );
-                self.editor.trust_asked = Some(file);
-                return;
-            }
-            self.editor.trust_asked = None;
-            self.trust_python(&file);
-            self.editor.status = msg!("Added {file} to the chart.");
-            return;
-        }
         self.save_script();
         if !self.scripts.iter().any(|r| r.file == file) {
             if self.add_script(&file) {
@@ -982,7 +944,7 @@ impl App {
         for file in changed {
             self.editor.status = msg!("Reloaded {file}: it changed on disk.");
             for i in 0..self.scripts.len() {
-                if self.scripts[i].file == file && self.scripts[i].lang.in_process() {
+                if self.scripts[i].file == file {
                     self.compile_pine(i);
                 }
             }
@@ -1146,7 +1108,7 @@ impl App {
         egui::Popup::menu(&add).show(|ui| {
             ui.set_width(210.0);
             ui.spacing_mut().item_spacing.y = 1.0;
-            for lang in [Lang::Pine, Lang::Python, Lang::Luau, Lang::Js, Lang::Ts] {
+            for lang in [Lang::Pine, Lang::Luau, Lang::Js, Lang::Ts] {
                 let (icon, _) = file_icon(lang);
                 if w::menu_item(ui, t, Some(icon), lang_name(lang), lang.ext(), false).clicked() {
                     self.new_script(lang);
@@ -2422,7 +2384,7 @@ impl App {
                         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                             jump = line;
                         }
-                        // The rest of a long error (a Python traceback).
+                        // The rest of a long error.
                         let more: Vec<&str> = e.lines().skip_while(|l| *l != first).skip(1).collect();
                         if !more.is_empty() {
                             ui.add(
@@ -2854,7 +2816,7 @@ fn folder_menu(ui: &mut Ui, t: &Theme, dir: &str, action: &mut Option<(u8, Strin
     ui.set_width(220.0);
     ui.spacing_mut().item_spacing.y = 1.0;
     w::menu_heading(ui, t, tr("NEW SCRIPT HERE"));
-    for lang in [Lang::Pine, Lang::Python, Lang::Luau, Lang::Js, Lang::Ts] {
+    for lang in [Lang::Pine, Lang::Luau, Lang::Js, Lang::Ts] {
         let (icon, _) = file_icon(lang);
         if w::menu_item(ui, t, Some(icon), lang_name(lang), lang.ext(), false).clicked() {
             *action = Some((14, format!("{dir}\0{}", lang.ext())));
@@ -2993,17 +2955,6 @@ pub fn outline(text: &str, lang: Lang) -> Vec<(usize, String, Outline)> {
                         (rest.starts_with('=') && !rest.starts_with("==") && rest.contains("input"))
                             .then_some((n, Outline::Input))
                     }
-                }
-            }
-            Lang::Python => {
-                if let Some(n) = after("def ") {
-                    Some((n, Outline::Function))
-                } else if let Some(n) = after("class ") {
-                    Some((n, Outline::Type))
-                } else if top && l.contains("= input.") {
-                    Some((ident(l), Outline::Input))
-                } else {
-                    None
                 }
             }
             Lang::Luau => {
@@ -3170,7 +3121,6 @@ mod tests {
     fn highlighting_keeps_every_character() {
         let t = crate::theme::Theme::by_name("Tern Dark");
         for (src, lang) in [
-            (PYTHON_TEMPLATE, Lang::Python),
             (PINE_TEMPLATE, Lang::Pine),
             (LUAU_TEMPLATE, Lang::Luau),
             (JS_TEMPLATE, Lang::Js),

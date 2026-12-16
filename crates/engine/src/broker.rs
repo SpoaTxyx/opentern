@@ -163,7 +163,7 @@ pub fn merge_json(base: &serde_json::Value, over: &serde_json::Value) -> serde_j
 }
 
 impl Props {
-    /// From Pine/Python `strategy(...)` arguments as JSON, for a symbol
+    /// From Pine `strategy(...)` arguments as JSON, for a symbol
     /// with this tick size and minimum quantity ([`min_qty_for`]).
     /// `pine_version` (set by the Pine compiler) picks v5's or v6's rules.
     pub fn from_json(v: &serde_json::Value, mintick: f64, min_qty: f64) -> Props {
