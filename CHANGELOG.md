@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.0 (2026-12-16)
+
+Primera versión propia de **OpenDesk Terminal**, fork de Opentern 0.3.24
+(la numeración empieza de nuevo; las entradas anteriores son del proyecto
+original). Investigación y gráficos en una sola ventana, en español, con
+procedencia de datos visible. Instalador y portable para Windows x64, sin
+firmar.
+
+### Nuevo
+- **Modos Investigación y Gráficos** compartiendo símbolo, listas y
+  layouts (selector en la barra superior o Alt+M).
+- **Registro de instrumentos con procedencia**: cada gráfico etiqueta su
+  fuente y su retraso; la cripto se etiqueta como precio de cada exchange
+  y Yahoo como fuente no oficial.
+- **Macro de EE. UU. (FRED)** con clave gratuita guardada solo en tu PC y
+  base histórica local propia (`history.db`) con fechas de publicación y
+  revisión, actualización automática y exportación a CSV.
+- **Fundamentales de EE. UU. (SEC EDGAR)** sin clave en Investigación.
+- **Índice propio** equiponderado base 100 con metodología visible, y
+  **fórmula ratio** `A/B` graficable, también contra series macro.
+- **Instalador Windows** por usuario sin administrador y **portable** en
+  zip, con icono propio; instrucciones y aviso de SmartScreen en el
+  README.
+
+### Retirado del proyecto original
+- Agente que lanzaba programas de IA externos, Python sin aislar,
+  transferencia por red local, descarga externa de logos y actualizador
+  original (apagado; el feed apunta a este fork).
+
 ## 0.3.24 (2026-12-15)
 
 A small fix release: forex candles drawn right on every interval, grids that copy the chart you're on, icons level with their text, and charts that keep their older history.

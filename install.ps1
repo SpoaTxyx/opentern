@@ -1,9 +1,11 @@
-# Opentern installer for Windows.
+# OpenDesk Terminal installer for Windows.
 #
-#   irm https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/SpoaTxyx/opentern/main/install.ps1 | iex
 #
 # Downloads the latest installer, checks its SHA-256 against the release's
-# SHA256SUMS, and installs Opentern for the current user (no admin prompt).
+# SHA256SUMS, and installs OpenDesk Terminal for the current user (no
+# admin prompt). The installer is unsigned; Windows SmartScreen may warn
+# when it is run by hand (see the README, in Spanish).
 #
 # Environment:
 #   OPENTERN_VERSION   install a specific version (e.g. 0.1.4) instead of the latest
@@ -62,7 +64,7 @@
                 $colour = "$e[38;2;$([int](52 - $i * 45 / 7));$([int](211 - $i * 80 / 7));$([int](130 - $i * 56 / 7))m"
             }
             $text = ''
-            if ($i -eq 3) { $text = "      $bold" + "Opentern$reset" }
+            if ($i -eq 3) { $text = "      $bold" + "OpenDesk Terminal$reset" }
             if ($i -eq 4) { $text = "      $dim" + "installer$reset" }
             Write-Host ("  $colour" + $rows[$i].Replace('#', $block) + "$reset$text")
         }
@@ -89,7 +91,7 @@
         [Console]::Write("`r$e[K  $green$bar$reset  $($pct.PadLeft(4))  $dim$size$reset")
     }
 
-    $repo = 'ahaan-shah/opentern'
+    $repo = 'SpoaTxyx/opentern'
     $version = $null
     if ($env:OPENTERN_VERSION) {
         $version = $env:OPENTERN_VERSION.TrimStart('v')
@@ -109,10 +111,10 @@
     }
     if ($version) {
         $base = "https://github.com/$repo/releases/download/v$version"
-        $shown = "Opentern $version"
+        $shown = "OpenDesk Terminal $version"
     } else {
         $base = "https://github.com/$repo/releases/latest/download"
-        $shown = 'Opentern'
+        $shown = 'OpenDesk Terminal'
     }
     if ($env:OPENTERN_BASE_URL) { $base = $env:OPENTERN_BASE_URL.TrimEnd('/') }
 
@@ -198,7 +200,7 @@
                     continue
                 }
                 $tries++
-                if ($status -eq 404) { throw "couldn't download ${name}: the release doesn't have it" }
+                if ($status -eq 404) { throw "couldn't download ${name}: no published release has it yet (aun no hay version publicada; see the README)" }
                 if ($tries -ge 4) { throw "couldn't download ${name} ($($ex.Message))" }
                 Say "The connection dropped, trying again"
                 Start-Sleep -Seconds $tries

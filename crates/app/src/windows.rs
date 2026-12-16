@@ -13,17 +13,151 @@ use crate::app::App;
 use crate::multi::{ChartWindow, Slot};
 use egui::{Rect, ViewportBuilder, ViewportId};
 
-/// The app's icon, for the windows' title bars and task bar (made by
-/// scripts/make-icons.py). The development copy's is blue
-/// (`theme::dev_blue`).
+/// The app's icon, for the windows' title bars and task bar. Drawn from
+/// the same shapes as packaging/linux/opentern.svg (dark green tile, three
+/// candlesticks, rising line) instead of decoding a committed PNG, so it
+/// is always the fork's own icon; scripts/make-icons.py rasterises the
+/// same design for the installer and the .ico. The development copy's is
+/// blue (`theme::dev_blue`).
 pub(crate) fn window_icon() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {
-        let mut icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-512.png")).unwrap_or_default();
+        let mut icon = draw_icon(256);
         crate::theme::dev_blue(&mut icon.rgba);
         std::sync::Arc::new(icon)
     })
     .clone()
+}
+
+/// Signed distance to a rounded rectangle (centre, half-size, radius).
+fn rrect(x: f32, y: f32, cx: f32, cy: f32, hx: f32, hy: f32, r: f32) -> f32 {
+    let qx = (x - cx).abs() - (hx - r);
+    let qy = (y - cy).abs() - (hy - r);
+    let (ax, ay) = (qx.max(0.0), qy.max(0.0));
+    (ax * ax + ay * ay).sqrt() + qx.max(qy).min(0.0) - r
+}
+
+/// Signed distance to a thick segment (a capsule).
+fn capsule(x: f32, y: f32, ax: f32, ay: f32, bx: f32, by: f32, r: f32) -> f32 {
+    let (pax, pay) = (x - ax, y - ay);
+    let (bax, bay) = (bx - ax, by - ay);
+    let h = ((pax * bax + pay * bay) / (bax * bax + bay * bay)).clamp(0.0, 1.0);
+    let (dx, dy) = (pax - bax * h, pay - bay * h);
+    (dx * dx + dy * dy).sqrt() - r
+}
+
+/// The icon at `size` px, anti-aliased from signed distances in the SVG's
+/// 1024x1024 space. Keep in sync with packaging/linux/opentern.svg and
+/// scripts/make-icons.py.
+fn draw_icon(size: u32) -> egui::IconData {
+    const BG_TOP: [f32; 3] = [0x12 as f32, 0x3B as f32, 0x2A as f32];
+    const BG_BOTTOM: [f32; 3] = [0x0A as f32, 0x1F as f32, 0x16 as f32];
+    const BORDER: [f32; 3] = [0x2E as f32, 0x7D as f32, 0x5B as f32];
+    const LINE: [f32; 3] = [0xE8 as f32, 0xF5 as f32, 0xEE as f32];
+    // (wick x, wick top, wick bottom, body x, body y, body w, body h, colour)
+    type Candle = (f32, f32, f32, f32, f32, f32, f32, [f32; 3]);
+    const CANDLES: [Candle; 3] = [
+        (
+            300.0,
+            300.0,
+            700.0,
+            232.0,
+            400.0,
+            136.0,
+            210.0,
+            [0xE4 as f32, 0x57 as f32, 0x2E as f32],
+        ),
+        (
+            512.0,
+            220.0,
+            640.0,
+            444.0,
+            320.0,
+            136.0,
+            230.0,
+            [0x2F as f32, 0xBF as f32, 0x71 as f32],
+        ),
+        (
+            724.0,
+            330.0,
+            730.0,
+            656.0,
+            430.0,
+            136.0,
+            200.0,
+            [0xF2 as f32, 0xB7 as f32, 0x05 as f32],
+        ),
+    ];
+    const POLYLINE: [(f32, f32); 4] = [(190.0, 760.0), (400.0, 640.0), (560.0, 680.0), (830.0, 430.0)];
+
+    let scale = size as f32 / 1024.0;
+    let mut rgba = vec![0u8; (size * size * 4) as usize];
+    for row in 0..size {
+        let y = (row as f32 + 0.5) / scale;
+        for col in 0..size {
+            let x = (col as f32 + 0.5) / scale;
+            // Premultiplied RGBA, 0..255; shapes blend over in order.
+            let mut px = [0.0f32; 4];
+            let mut blend = |colour: [f32; 3], d: f32| {
+                let a = (0.5 - d * scale).clamp(0.0, 1.0);
+                if a > 0.0 {
+                    for k in 0..3 {
+                        px[k] = colour[k] * a + px[k] * (1.0 - a);
+                    }
+                    px[3] = 255.0 * a + px[3] * (1.0 - a);
+                }
+            };
+            let d = rrect(x, y, 512.0, 512.0, 480.0, 480.0, 208.0);
+            let t = ((x + y) / 2048.0).clamp(0.0, 1.0);
+            let bg = [
+                BG_TOP[0] + (BG_BOTTOM[0] - BG_TOP[0]) * t,
+                BG_TOP[1] + (BG_BOTTOM[1] - BG_TOP[1]) * t,
+                BG_TOP[2] + (BG_BOTTOM[2] - BG_TOP[2]) * t,
+            ];
+            blend(bg, d);
+            blend(BORDER, d.abs() - 5.0);
+            for (wx, top, bottom, bx, by, bw, bh, colour) in CANDLES {
+                blend(colour, capsule(x, y, wx, top, wx, bottom, 13.0));
+                blend(
+                    colour,
+                    rrect(x, y, bx + bw / 2.0, by + bh / 2.0, bw / 2.0, bh / 2.0, 18.0),
+                );
+            }
+            for seg in POLYLINE.windows(2) {
+                blend(LINE, capsule(x, y, seg[0].0, seg[0].1, seg[1].0, seg[1].1, 15.0));
+            }
+            let (dx, dy) = (x - 830.0, y - 430.0);
+            blend(LINE, (dx * dx + dy * dy).sqrt() - 34.0);
+
+            let i = ((row * size + col) * 4) as usize;
+            if px[3] > 0.0 {
+                for k in 0..3 {
+                    rgba[i + k] = (px[k] * 255.0 / px[3]).round().clamp(0.0, 255.0) as u8;
+                }
+                rgba[i + 3] = px[3].round().clamp(0.0, 255.0) as u8;
+            }
+        }
+    }
+    egui::IconData {
+        rgba,
+        width: size,
+        height: size,
+    }
+}
+
+#[cfg(test)]
+mod icon_tests {
+    use super::draw_icon;
+
+    #[test]
+    fn drawn_icon_is_the_opendesk_tile() {
+        let icon = draw_icon(64);
+        assert_eq!(icon.rgba.len(), 64 * 64 * 4);
+        // Corners are transparent, the tile's centre is opaque.
+        assert_eq!(icon.rgba[3], 0);
+        let centre = (32 * 64 + 32) * 4;
+        assert_eq!(icon.rgba[centre + 3], 255);
+    }
 }
 
 impl App {

@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET="${1:-$(rustc -vV | sed -n 's/host: //p')}"
+# Regenerate the binary icons from the SVG design (pure Python).
+python3 scripts/make-icons.py
 cargo build --release --locked --target "$TARGET" -p opentern
 NAME="opentern-$TARGET"
 STAGE="dist/$NAME"
