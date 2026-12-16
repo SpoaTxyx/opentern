@@ -23,7 +23,8 @@ impl Default for Settings {
             theme: "Tern Dark".into(),
             font: "Inter".into(),
             red_up: false,
-            // Fork: no update checks against the upstream feed by default.
+            // Fork: never check the upstream release feed by default;
+            // updates return only with our own signed channel.
             check_updates: false,
         }
     }
