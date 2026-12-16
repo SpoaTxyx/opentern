@@ -14,6 +14,8 @@ pub struct Credentials {
     pub upstox: Option<String>,
     /// Interactive Brokers Client Portal gateway URL.
     pub ibkr: Option<String>,
+    /// FRED (US macro series): the user's free API key.
+    pub fred: Option<String>,
 }
 
 impl std::fmt::Debug for Credentials {
@@ -24,6 +26,7 @@ impl std::fmt::Debug for Credentials {
             .field("oanda", &set(self.oanda.is_some()))
             .field("upstox", &set(self.upstox.is_some()))
             .field("ibkr", &self.ibkr)
+            .field("fred", &set(self.fred.is_some()))
             .finish()
     }
 }
@@ -34,6 +37,7 @@ pub mod keys {
     pub const ALPACA_SECRET: &str = "alpaca-secret";
     pub const OANDA_TOKEN: &str = "oanda-token";
     pub const UPSTOX_TOKEN: &str = "upstox-token";
+    pub const FRED_KEY: &str = "fred-api-key";
     /// The proxy's password, when it has one (its address is a setting).
     pub const PROXY_PASSWORD: &str = "proxy-password";
 }

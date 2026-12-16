@@ -29,6 +29,9 @@ const SECTOR_H: f32 = 18.0;
 /// Space kept for the scrollbar when the map scrolls.
 const SCROLL_GAP: f32 = 14.0;
 
+/// Where the background SEC lookup leaves its result.
+type SecSlot = std::sync::Arc<std::sync::Mutex<Option<(String, Result<opentern_data::sec::CompanyFacts, String>)>>>;
+
 #[derive(Default)]
 pub struct Overview {
     pub market: Market,
@@ -61,6 +64,14 @@ pub struct Overview {
     /// Where last frame drew each tile (symbol id) and sector title, and
     /// the top bar's mode selector (tests click them).
     pub(crate) drawn: std::cell::RefCell<Drawn>,
+    /// Latest macro readings from the local history database, and when
+    /// they were read (refreshed while Research shows).
+    macro_rows: Vec<(String, Option<(String, f64)>)>,
+    macro_at: Option<Instant>,
+    /// SEC EDGAR facts for the chart's US symbol, fetched in the
+    /// background: (ticker, result) once it lands.
+    sec: SecSlot,
+    sec_asked: Option<String>,
 }
 
 #[derive(Default)]
@@ -574,7 +585,20 @@ impl App {
         );
         child.set_clip_rect(head.intersect(ui.clip_rect()));
         self.overview_header(&mut child, t);
-        let map = Rect::from_min_max(pos2(area.left() + 8.0, head.bottom()), area.max - vec2(8.0, 8.0));
+        // The macro/SEC strip keeps the bottom of Research; the map
+        // takes the rest.
+        let strip_h = if area.height() > 520.0 { 118.0 } else { 0.0 };
+        let map = Rect::from_min_max(
+            pos2(area.left() + 8.0, head.bottom()),
+            pos2(area.right() - 8.0, area.bottom() - 8.0 - strip_h),
+        );
+        if strip_h > 0.0 {
+            let strip = Rect::from_min_max(
+                pos2(area.left() + 8.0, area.bottom() - strip_h),
+                area.max - vec2(8.0, 8.0),
+            );
+            self.macro_sec_strip(ui, t, strip);
+        }
         if map.width() < 40.0 || map.height() < 40.0 {
             return;
         }
@@ -636,6 +660,113 @@ impl App {
                 self.set_overview(false);
             }
         }
+    }
+
+    /// US macro (the FRED catalogue's latest readings, from the local
+    /// history database) and SEC EDGAR facts for the chart's symbol.
+    /// Local reads only on this thread; SEC fetches in the background.
+    fn macro_sec_strip(&mut self, ui: &mut Ui, t: &Theme, area: Rect) {
+        if self
+            .overview
+            .macro_at
+            .is_none_or(|at| at.elapsed() > Duration::from_secs(60))
+        {
+            self.overview.macro_at = Some(Instant::now());
+            self.overview.macro_rows = opentern_data::registry::macro_catalog()
+                .into_iter()
+                .map(|i| {
+                    let id = i.id.trim_start_matches("FRED:").to_string();
+                    let latest = opentern_data::history::History::open()
+                        .ok()
+                        .and_then(|h| h.latest(&id))
+                        .map(|o| (o.date, o.value));
+                    (format!("{} ({})", i.name, id), latest)
+                })
+                .collect();
+        }
+        // SEC facts for a US symbol, once per ticker.
+        let sym = self.chart.symbol.clone();
+        let us = matches!(sym.exchange(), "NASDAQ" | "NYSE" | "AMEX");
+        if us && self.overview.sec_asked.as_deref() != Some(sym.ticker()) && !self.demo {
+            self.overview.sec_asked = Some(sym.ticker().to_string());
+            let (out, ticker) = (self.overview.sec.clone(), sym.ticker().to_string());
+            let _ = std::thread::Builder::new().name("sec-edgar".into()).spawn(move || {
+                let r = opentern_data::sec::lookup(&ticker).map_err(|e| e.to_string());
+                *out.lock().unwrap_or_else(|e| e.into_inner()) = Some((ticker, r));
+            });
+        }
+        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
+        c.set_clip_rect(area.intersect(ui.clip_rect()));
+        c.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.set_width(area.width() * 0.62);
+                ui.label(
+                    egui::RichText::new(tr("US macro · FRED (official releases)"))
+                        .font(theme::medium(12.5))
+                        .color(t.text2),
+                );
+                let have = self.overview.macro_rows.iter().any(|(_, v)| v.is_some());
+                if !have {
+                    ui.label(
+                        egui::RichText::new(tr(
+                            "Add your free FRED key in Settings \u{2192} Data providers and the app will keep this database updated by itself.",
+                        ))
+                        .color(t.text3)
+                        .size(11.5),
+                    );
+                } else {
+                    egui::ScrollArea::vertical().max_height(area.height() - 24.0).show(ui, |ui| {
+                        for (name, latest) in &self.overview.macro_rows {
+                            if let Some((date, value)) = latest {
+                                ui.label(
+                                    egui::RichText::new(format!("{name}: {value:.2} ({date})"))
+                                        .color(t.text3)
+                                        .size(11.5),
+                                );
+                            }
+                        }
+                    });
+                }
+            });
+            ui.vertical(|ui| {
+                ui.label(
+                    egui::RichText::new(tr("Company facts · SEC EDGAR"))
+                        .font(theme::medium(12.5))
+                        .color(t.text2),
+                );
+                let sec = self.overview.sec.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                match (us, sec) {
+                    (false, _) => {
+                        ui.label(
+                            egui::RichText::new(tr("Open a US stock to see its filed annual figures."))
+                                .color(t.text3)
+                                .size(11.5),
+                        );
+                    }
+                    (true, None) => {
+                        ui.add(egui::Spinner::new().size(14.0).color(t.text3));
+                    }
+                    (true, Some((_, Err(e)))) => {
+                        ui.label(egui::RichText::new(trm(&e)).color(t.text3).size(11.5));
+                    }
+                    (true, Some((_, Ok(f)))) => {
+                        let money = |v: Option<(f64, i64)>| match v {
+                            Some((x, fy)) => format!("${:.1}B ({fy})", x / 1e9),
+                            None => "—".into(),
+                        };
+                        for line in [
+                            f.name.clone(),
+                            format!("{}: {}", tr("Revenue"), money(f.revenue)),
+                            format!("{}: {}", tr("Net income"), money(f.net_income)),
+                            format!("{}: {}", tr("Assets"), money(f.assets)),
+                            format!("{}: {}", tr("Equity"), money(f.equity)),
+                        ] {
+                            ui.label(egui::RichText::new(line).color(t.text3).size(11.5));
+                        }
+                    }
+                }
+            });
+        });
     }
 
     fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {

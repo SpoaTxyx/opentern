@@ -31,10 +31,11 @@ pub struct Providers {
     oanda_account: String,
     oanda_live: bool,
     upstox_token: String,
+    fred_key: String,
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 4],
+    have: [bool; 5],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -62,6 +63,7 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         oanda,
         upstox: secrets::get(keys::UPSTOX_TOKEN),
         ibkr: get(IBKR_URL).filter(|u| !u.is_empty()),
+        fred: secrets::get(keys::FRED_KEY),
     }
 }
 
@@ -86,6 +88,16 @@ impl App {
                 opentern_core::net::set_typed(Some(&opentern_core::net::join_password(&p, &pass)));
             }
             let c = load_credentials(&settings);
+            // The historical/cycle database updates itself in the
+            // background (at most twice a day, spaced requests); the
+            // UI never waits for it. Without a FRED key, nothing runs.
+            if let Some(key) = c.fred.clone() {
+                let _ = std::thread::Builder::new()
+                    .name("history-update".into())
+                    .spawn(move || {
+                        let _ = opentern_data::history::update_fred(&key);
+                    });
+            }
             let _ = tx.send(opentern_data::Request::Credentials(c));
         });
     }
@@ -102,6 +114,7 @@ impl App {
             secrets::get(keys::ALPACA_SECRET).is_some(),
             secrets::get(keys::OANDA_TOKEN).is_some(),
             secrets::get(keys::UPSTOX_TOKEN).is_some(),
+            secrets::get(keys::FRED_KEY).is_some(),
         ];
         Providers {
             alpaca_key: String::new(),
@@ -111,6 +124,7 @@ impl App {
             oanda_account: v(OANDA_ACCOUNT),
             oanda_live: v(OANDA_LIVE) == "1",
             upstox_token: String::new(),
+            fred_key: String::new(),
             ibkr_on: !v(IBKR_URL).is_empty(),
             ibkr_url: if v(IBKR_URL).is_empty() {
                 "https://localhost:5000".into()
@@ -162,8 +176,10 @@ impl Providers {
                 ui,
                 t,
                 tr(
-                    "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source \
-                 that needs an account. Keys stay in your system keychain.",
+                    "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key \
+                 to use a source that needs an account. Keys stay in your system keychain and are only sent \
+                 to their own provider; each provider receives your IP and the symbols or series you ask for. \
+                 Watchlists, layouts and alerts never leave this computer. No telemetry.",
                 ),
             );
             egui::ScrollArea::vertical()
@@ -293,6 +309,19 @@ impl Providers {
             secret_field(ui, &mut self.upstox_token, self.have[3], "")
         });
         self.problem(ui, t, Keyed::Upstox);
+        super::section_beta(ui, t, tr("FRED · US macro and cycle data"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local \
+                 historical database of US rates, inflation, jobs and spreads, updated by itself. \
+                 Without it, everything else works as before.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.fred_key, self.have[4], "")
+        });
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -319,8 +348,10 @@ impl Providers {
             ui,
             t,
             tr(
-                "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source \
-             that needs an account. Keys stay in your system keychain.",
+                "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key \
+             to use a source that needs an account. Keys stay in your system keychain and are only sent \
+             to their own provider; each provider receives your IP and the symbols or series you ask for. \
+             Watchlists, layouts and alerts never leave this computer. No telemetry.",
             ),
         );
         let before = (
@@ -328,6 +359,7 @@ impl Providers {
             self.alpaca_secret.clone(),
             self.oanda_token.clone(),
             self.upstox_token.clone(),
+            self.fred_key.clone(),
         );
         self.fields(ui, t);
         if before
@@ -336,6 +368,7 @@ impl Providers {
                 self.alpaca_secret.clone(),
                 self.oanda_token.clone(),
                 self.upstox_token.clone(),
+                self.fred_key.clone(),
             )
         {
             self.saved = false;
@@ -373,6 +406,9 @@ impl Providers {
         if !self.upstox_token.trim().is_empty() {
             put(keys::UPSTOX_TOKEN, &self.upstox_token)?;
         }
+        if !self.fred_key.trim().is_empty() {
+            put(keys::FRED_KEY, &self.fred_key)?;
+        }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {
             return Err(nt!("The gateway URL should look like https://localhost:5000").into());
@@ -387,6 +423,7 @@ impl Providers {
             app.store.set_value(k, v).map_err(|e| msg!("Couldn't save: {e}"))?;
         }
         // New keys take effect at once: hand them over and reopen the chart.
+        app.send_credentials();
         let c = load_credentials(&app.provider_settings());
         app.hub.send(opentern_data::Request::Credentials(c));
         app.open_chart_data();

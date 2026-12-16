@@ -36,12 +36,35 @@ No está afiliado a Bloomberg, TradingView ni OpenBB, ni usa su código, marca o
 recursos. Los datos de mercado y macroeconomía pertenecen a sus proveedores;
 cada fuente mostrará su procedencia, retraso y licencia.
 
+## Fuentes de datos y privacidad
+
+Cada instrumento muestra su fuente y su retraso en la leyenda del gráfico y
+en Investigación. Prioridad de la primera versión: EE. UU. + cripto + macro.
+
+- **Cripto**: Binance (y otros exchanges) públicos, sin clave, en tiempo
+  real. Es el precio de ese exchange, no un consolidado. El proveedor recibe
+  tu IP y los símbolos que consultas.
+- **Acciones de EE. UU.**: Alpaca con tus claves gratuitas (tiempo real IEX;
+  SIP si tu plan lo incluye) o, sin claves, Yahoo Finance no oficial, que
+  puede ir retrasado y se etiqueta como tal.
+- **Macro de EE. UU.**: FRED (Reserva Federal de San Luis) con tu clave
+  gratuita, guardada en el llavero del sistema y enviada solo a FRED. La app
+  mantiene una base histórica local propia (`history.db`, separada de ajustes
+  y caché) con tipos, curva, inflación, empleo y spreads, actualizada
+  automáticamente; exportable a CSV.
+- **Fundamentales de EE. UU.**: SEC EDGAR, sin clave; la SEC recibe tu IP y
+  la empresa consultada.
+
+Sin cuenta, sin telemetría y sin puente con terceros: listas, layouts,
+alertas, índices propios y claves se quedan en tu PC.
+
 ## Estado
 
-En desarrollo activo. La identidad, la interfaz en español por defecto y la
-base de gráficos ya están; el modo Investigación y los adaptadores de datos
-(BCE, Eurostat, FRED, SEC) son los siguientes pasos. El binario y las carpetas
-de datos conservan de momento el nombre interno `opentern` por compatibilidad.
+En desarrollo activo. Identidad, interfaz en español, modos Investigación y
+Gráficos, registro de instrumentos con procedencia y las fuentes anteriores
+ya están; siguen el índice propio y la fórmula ratio graficables y el
+instalador de Windows. El binario y las carpetas de datos conservan de
+momento el nombre interno `opentern` por compatibilidad.
 
 ## Compilar
 

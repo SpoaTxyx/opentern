@@ -4534,22 +4534,26 @@ fn legend(
                     .on_hover_text(tip);
                 xx += w + 2.0;
             }
-            // Free prices that run behind the exchange (CME's rule; B3 on Yahoo).
-            if let Some(min) = opentern_data::hub::delayed_minutes(&chart.symbol) {
-                let g = painter.layout_no_wrap(trf!("Delayed {min} min"), theme::regular(11.0), t.warn);
-                let r = Rect::from_min_size(pos2(xx + 4.0, pos.y + 1.0), g.size() + vec2(10.0, 2.0));
-                painter.rect_filled(r, CornerRadius::same(4), t.warn.gamma_multiply(0.14));
-                painter.galley(r.min + vec2(5.0, 1.0), g, t.warn);
-                let tip = if chart.symbol.exchange() == opentern_core::b3::EXCHANGE {
-                    tr("B3 prices from Yahoo are 15 minutes behind the exchange.")
-                } else {
-                    tr(
-                        "Futures prices from free sources are about 10 minutes behind the exchange. \
-                     Daily closes are the official settlements.",
-                    )
+            // Provenance: which source serves this symbol and how far
+            // behind it runs, always visible (free data is only honest
+            // when labelled). The tooltip carries the full detail.
+            {
+                use opentern_core::instrument::Delay;
+                let prov = opentern_data::registry::provenance_for(&chart.symbol);
+                let delay = match prov.delay {
+                    Delay::RealTime => tr("real-time").to_string(),
+                    Delay::Minutes(min) => trf!("delayed ~{min} min"),
+                    Delay::Scheduled => tr("official releases").to_string(),
+                    Delay::Unknown => tr("delay unknown").to_string(),
                 };
-                ui.interact(r, ui.id().with("delayed"), Sense::hover())
-                    .on_hover_text(tip);
+                let warn = matches!(prov.delay, Delay::Minutes(_) | Delay::Unknown);
+                let col = if warn { t.warn } else { t.text3 };
+                let g = painter.layout_no_wrap(format!("{} · {}", prov.provider, delay), theme::regular(11.0), col);
+                let r = Rect::from_min_size(pos2(xx + 4.0, pos.y + 1.0), g.size() + vec2(10.0, 2.0));
+                painter.rect_filled(r, CornerRadius::same(4), col.gamma_multiply(0.14));
+                painter.galley(r.min + vec2(5.0, 1.0), g, col);
+                ui.interact(r, ui.id().with("provenance"), Sense::hover())
+                    .on_hover_text(prov.detail());
                 xx = r.right() + 8.0;
             }
             // After the title: a perpetual's funding, then the bar's values.

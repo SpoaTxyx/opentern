@@ -663,6 +663,12 @@ fn fetch_bars_from(
 }
 
 /// The keys the app handed over (one hub per process).
+/// The credentials in force (for the registry's provenance: which
+/// source actually serves a symbol depends on the keys set).
+pub fn credentials() -> Credentials {
+    creds().read().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
 fn creds() -> &'static RwLock<Credentials> {
     static C: OnceLock<RwLock<Credentials>> = OnceLock::new();
     C.get_or_init(|| RwLock::new(Credentials::default()))

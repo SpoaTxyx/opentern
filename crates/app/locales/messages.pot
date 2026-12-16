@@ -229,6 +229,9 @@ msgstr ""
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr ""
 
@@ -338,6 +341,9 @@ msgid "Add to watchlist"
 msgstr ""
 
 msgid "Add to watchlist (Shift+Enter)"
+msgstr ""
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
 msgstr ""
 
 #, message
@@ -570,6 +576,9 @@ msgstr ""
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr ""
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr ""
 
@@ -661,9 +670,6 @@ msgid "Avg winning trade"
 msgstr ""
 
 msgid "Awesome Oscillator"
-msgstr ""
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
 msgstr ""
 
 msgid "BBPower"
@@ -1396,6 +1402,9 @@ msgstr ""
 msgid "Commodity Channel Index"
 msgstr ""
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr ""
 
@@ -1680,7 +1689,7 @@ msgstr ""
 msgid "Crypto"
 msgstr ""
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
 msgstr ""
 
 msgid "Crypto majors"
@@ -1792,9 +1801,6 @@ msgid "Default look"
 msgstr ""
 
 msgid "Defaults  {0}"
-msgstr ""
-
-msgid "Delayed {min} min"
 msgstr ""
 
 msgid "Delete"
@@ -2281,6 +2287,13 @@ msgstr ""
 msgid "Extended trading hours"
 msgstr ""
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr ""
 
@@ -2419,6 +2432,9 @@ msgstr ""
 msgid "Free float"
 msgstr ""
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr ""
 
@@ -2463,9 +2479,6 @@ msgid "Funds"
 msgstr ""
 
 msgid "Futures"
-msgstr ""
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
 msgstr ""
 
 msgid "GDP"
@@ -3854,6 +3867,9 @@ msgstr ""
 msgid "Net Volume"
 msgstr ""
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr ""
 
@@ -4253,6 +4269,9 @@ msgid "Open OpenDesk Terminal automatically when your computer starts"
 msgstr ""
 
 msgid "Open P&L"
+msgstr ""
+
+msgid "Open a US stock to see its filed annual figures."
 msgstr ""
 
 msgid "Open a symbol in a new workspace"
@@ -4781,6 +4800,10 @@ msgstr ""
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr ""
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr ""
 
@@ -5169,6 +5192,9 @@ msgstr ""
 msgid "Rev growth"
 msgstr ""
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr ""
 
@@ -5263,6 +5289,10 @@ msgid "S&P 500"
 msgstr ""
 
 msgid "SCALE"
+msgstr ""
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
 msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
@@ -6594,6 +6624,9 @@ msgstr ""
 msgid "US large caps"
 msgstr ""
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr ""
 
@@ -7205,6 +7238,12 @@ msgstr ""
 msgid "crossed below"
 msgstr ""
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr ""
 
@@ -7256,10 +7295,16 @@ msgstr ""
 msgid "low"
 msgstr ""
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
+msgstr ""
+
+msgid "real-time"
 msgstr ""
 
 msgid "sell"

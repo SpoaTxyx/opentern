@@ -229,6 +229,9 @@ msgstr "Suavização do ADX"
 msgid "AO"
 msgstr ""
 
+msgid "API key"
+msgstr ""
+
 msgid "API keys and passwords aren't included."
 msgstr "Chaves de API e senhas não são incluídas."
 
@@ -339,6 +342,9 @@ msgstr "Adicionar à lista"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Adicionar à lista (Shift+Enter)"
+
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -570,6 +576,9 @@ msgstr "Vendas"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "Ofertas de venda adicionadas (+) ou retiradas (−) nos últimos {win}"
 
+msgid "Assets"
+msgstr ""
+
 msgid "Athens"
 msgstr "Atenas"
 
@@ -662,9 +671,6 @@ msgstr "Operação vencedora média"
 
 msgid "Awesome Oscillator"
 msgstr "Oscilador Awesome"
-
-msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
-msgstr "Os preços da B3 vindos do Yahoo têm 15 minutos de atraso em relação à bolsa."
 
 msgid "BBPower"
 msgstr ""
@@ -1396,6 +1402,9 @@ msgstr "Commodities"
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
 
+msgid "Company facts · SEC EDGAR"
+msgstr ""
+
 msgid "Compare"
 msgstr "Comparar"
 
@@ -1680,8 +1689,8 @@ msgstr "Cruzando para cima"
 msgid "Crypto"
 msgstr "Cripto"
 
-msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
-msgstr "Cripto (Binance, Bybit, OKX, Coinbase, Kraken) e Yahoo não precisam de nada. Adicione uma chave para usar uma fonte que exige conta. As chaves ficam no chaveiro do sistema."
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
+msgstr ""
 
 msgid "Crypto majors"
 msgstr "Principais criptos"
@@ -1793,9 +1802,6 @@ msgstr "Aparência padrão"
 
 msgid "Defaults  {0}"
 msgstr "Padrões  {0}"
-
-msgid "Delayed {min} min"
-msgstr "Atraso de {min} min"
 
 msgid "Delete"
 msgstr "Excluir"
@@ -2281,6 +2287,13 @@ msgstr "Linha estendida"
 msgid "Extended trading hours"
 msgstr "Horário estendido"
 
+#, message
+msgid "FRED refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "FRED · US macro and cycle data"
+msgstr ""
+
 msgid "Factor"
 msgstr "Fator"
 
@@ -2419,6 +2432,9 @@ msgstr ""
 msgid "Free float"
 msgstr "Free float"
 
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of US rates, inflation, jobs and spreads, updated by itself. Without it, everything else works as before."
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "Preços em tempo real grátis (IEX). Chaves: app.alpaca.markets → API keys."
 
@@ -2464,9 +2480,6 @@ msgstr "Fundos"
 
 msgid "Futures"
 msgstr "Futuros"
-
-msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
-msgstr "Os preços de futuros de fontes gratuitas ficam uns 10 minutos atrás da bolsa. Os fechamentos diários são os ajustes oficiais."
 
 msgid "GDP"
 msgstr "PIB"
@@ -3854,6 +3867,9 @@ msgstr "L&P líquido (todos os testes)"
 msgid "Net Volume"
 msgstr "Volume líquido"
 
+msgid "Net income"
+msgstr ""
+
 msgid "Net profit"
 msgstr "Lucro líquido"
 
@@ -4254,6 +4270,9 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "L&P em aberto"
+
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "Abrir um símbolo em novo espaço"
@@ -4781,6 +4800,10 @@ msgstr "Preços e tamanho da posição"
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "Com o mercado fechado, as cotações são pedidas a cada 5 minutos, e o Opentern recua quando o Yahoo limita as solicitações."
 
+#, message
+msgid "Prices are {name}'s own, not a consolidated feed."
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "Preços desde {0}"
 
@@ -5169,6 +5192,9 @@ msgstr "Retorno por período"
 msgid "Rev growth"
 msgstr "Cresc. rec."
 
+msgid "Revenue"
+msgstr ""
+
 msgid "Revenue growth"
 msgstr "Crescimento da receita"
 
@@ -5264,6 +5290,10 @@ msgstr ""
 
 msgid "SCALE"
 msgstr "ESCALA"
+
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
 
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: preços de todas as bolsas dos EUA, não só IEX"
@@ -6594,6 +6624,9 @@ msgstr "Futuros de índices dos EUA"
 msgid "US large caps"
 msgstr "Grandes empresas dos EUA"
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "USA"
 msgstr "EUA"
 
@@ -7205,6 +7238,12 @@ msgstr "cruzou acima"
 msgid "crossed below"
 msgstr "cruzou abaixo"
 
+msgid "delay unknown"
+msgstr ""
+
+msgid "delayed ~{min} min"
+msgstr ""
+
 msgid "e.g. Nifty Auto"
 msgstr "ex. Nifty Auto"
 
@@ -7256,11 +7295,17 @@ msgstr "log"
 msgid "low"
 msgstr "mínima"
 
+msgid "official releases"
+msgstr ""
+
 msgid "ohlc4"
 msgstr ""
 
 msgid "open"
 msgstr "abertura"
+
+msgid "real-time"
+msgstr ""
 
 msgid "sell"
 msgstr "venda"
