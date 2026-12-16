@@ -300,14 +300,6 @@ pub const RELEASES: &[Notes] = &[
                 image: None,
             },
             Item {
-                icon: ph::DEVICES,
-                title: nt!("Send to a nearby device"),
-                body: nt!(
-                    "Settings → Export and import shows the Opentern apps near you. Pair once, then click one to send your workspace, no code needed."
-                ),
-                image: None,
-            },
-            Item {
                 icon: ph::FUNNEL,
                 title: nt!("Filters in symbol search"),
                 body: nt!(

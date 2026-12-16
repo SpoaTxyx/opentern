@@ -48,7 +48,6 @@ mod logos;
 mod logos_bundled;
 mod motion;
 mod multi;
-mod nearby;
 mod notes;
 mod notify_page;
 mod objects;
@@ -112,14 +111,6 @@ fn main() -> eframe::Result<()> {
     #[cfg(windows)]
     if std::env::args().len() > 1 {
         attach_console();
-    }
-    // Windows Firewall's rule, run as administrator by Settings → Export and
-    // import. Nothing else happens in this run.
-    if std::env::args().nth(1).as_deref() == Some("--allow-firewall") {
-        let done = std::env::current_exe()
-            .map_err(|e| e.to_string())
-            .and_then(|exe| opentern_core::handoff::firewall::allow(&exe));
-        std::process::exit(if done.is_ok() { 0 } else { 1 });
     }
     let mut args = std::env::args().skip(1);
     let mut data_dir: Option<PathBuf> = None;

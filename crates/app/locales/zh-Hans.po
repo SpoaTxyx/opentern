@@ -292,9 +292,6 @@ msgstr "上方"
 msgid "Absolute"
 msgstr "绝对值"
 
-msgid "Accept and restart"
-msgstr "接受并重启"
-
 msgid "Access token"
 msgstr "访问令牌"
 
@@ -380,9 +377,6 @@ msgstr "已将 {0} 添加到图表"
 #, message
 msgid "Added {file} to the chart."
 msgstr "已将 {file} 添加到图表。"
-
-msgid "Address, like 192.168.1.20"
-msgstr "地址，如 192.168.1.20"
 
 msgid "Adelaide"
 msgstr "阿德莱德"
@@ -475,14 +469,8 @@ msgstr "允许"
 msgid "Allow for this chat"
 msgstr "在此对话中允许"
 
-msgid "Allow through Windows Firewall"
-msgstr "在 Windows 防火墙中允许"
-
 msgid "Allowed"
 msgstr "已允许"
-
-msgid "Allowed through Windows Firewall"
-msgstr "已在 Windows 防火墙中允许"
 
 msgid "Almaty"
 msgstr "阿拉木图"
@@ -772,9 +760,6 @@ msgstr ""
 
 msgid "BOP"
 msgstr ""
-
-msgid "Back"
-msgstr "返回"
 
 msgid "Back to alerts"
 msgstr "返回警报"
@@ -1116,9 +1101,6 @@ msgstr "标注气泡"
 msgid "Camarilla"
 msgstr "卡玛利拉"
 
-msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking Opentern."
-msgstr "找不到另一台设备。请保持其代码显示，并确认两台设备在同一网络，且没有防火墙拦截 Opentern。"
-
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "无法连接 IBKR 网关。请启动它并登录。"
 
@@ -1325,9 +1307,6 @@ msgstr "检查更新"
 msgid "Check for updates automatically"
 msgstr "自动检查更新"
 
-msgid "Check that both screens show this code."
-msgstr "请确认两个屏幕显示的是同一个代码。"
-
 #, message
 msgid "Check {0}"
 msgstr "检查 {0}"
@@ -1365,9 +1344,6 @@ msgstr "在 Fib 工具栏上点「价位」选择它的价位，并可把任何�
 
 msgid "Choose a backup folder"
 msgstr "选择备份文件夹"
-
-msgid "Choose a device"
-msgstr "选择设备"
 
 msgid "Choose a scripts folder"
 msgstr "选择脚本文件夹"
@@ -1584,9 +1560,6 @@ msgstr "连接中"
 msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
 msgstr "恢复之前将直接连接。请检查它是否在运行，或在 设置 → 常规 中设置代理。"
 
-msgid "Connecting to {name}"
-msgstr "正在连接 {name}"
-
 msgid "Connection dropped, trying again"
 msgstr "连接已中断，正在重试"
 
@@ -1683,10 +1656,6 @@ msgid "Couldn't connect"
 msgstr "无法连接"
 
 #, message
-msgid "Couldn't connect to {name}. Check that both are on the same network, then try again."
-msgstr "无法连接到 {name}。请确认两台设备在同一网络中，然后重试。"
-
-#, message
 msgid "Couldn't connect. Check your internet connection or proxy (Settings → General)."
 msgstr "无法连接。请检查网络连接或代理（设置 → 常规）。"
 
@@ -1708,26 +1677,12 @@ msgstr "无法导出：{e}"
 msgid "Couldn't get the import ready."
 msgstr "无法准备导入。"
 
-msgid "Couldn't get your data ready."
-msgstr "无法准备你的数据。"
-
-#, message
-msgid "Couldn't get your data ready: {e}"
-msgstr "无法准备你的数据：{e}"
-
 msgid "Couldn't import"
 msgstr "无法导入"
-
-msgid "Couldn't make a code on this computer."
-msgstr "无法在这台电脑上生成代码。"
 
 #, message
 msgid "Couldn't make the folder: {e}"
 msgstr "无法创建文件夹：{e}"
-
-#, message
-msgid "Couldn't make this device's key."
-msgstr "无法创建此设备的密钥。"
 
 #, message
 msgid "Couldn't move it: {e}"
@@ -1830,9 +1785,6 @@ msgstr "无法更新：{0}。点击重试。"
 #, message
 msgid "Couldn't update: {e}"
 msgstr "无法更新：{e}"
-
-msgid "Couldn't use the local network."
-msgstr "无法使用本地网络。"
 
 msgid "Count in the index"
 msgstr "计入指数"
@@ -1985,9 +1937,6 @@ msgstr "12月"
 msgid "December"
 msgstr "十二月"
 
-msgid "Decline"
-msgstr "拒绝"
-
 msgid "Declined"
 msgstr "已拒绝"
 
@@ -2125,9 +2074,6 @@ msgstr "不保存"
 
 msgid "Donchian Channels"
 msgstr "唐奇安通道"
-
-msgid "Done"
-msgstr "完成"
 
 msgid "Done."
 msgstr "完成。"
@@ -2379,9 +2325,6 @@ msgstr "请输入价格。"
 msgid "Enter a quantity above zero."
 msgstr "请输入大于零的数量。"
 
-msgid "Enter address"
-msgstr "输入地址"
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "请输入止损价和限价。"
@@ -2395,12 +2338,6 @@ msgstr "请输入接收警报的 Telegram 聊天 ID。"
 
 msgid "Enter the change in %, more than 0."
 msgstr "请输入涨跌幅 (%)，需大于 0。"
-
-msgid "Enter the code from your other device"
-msgstr "输入另一台设备上的代码"
-
-msgid "Enter this code on your other device"
-msgstr "在另一台设备上输入此代码"
 
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "企业价值与过去十二个月 EBITDA 之比。指数：总 EV 除以总 EBITDA"
@@ -2629,9 +2566,6 @@ msgstr "品种搜索中的筛选"
 msgid "Find files: {0}"
 msgstr "查找文件：{0}"
 
-msgid "Findable by trusted devices"
-msgstr "允许受信任的设备发现"
-
 msgid "First trade"
 msgstr "首笔交易"
 
@@ -2683,9 +2617,6 @@ msgstr "外汇K线已修复"
 msgid "Forex sessions"
 msgstr "外汇时段"
 
-msgid "Forget"
-msgstr "移除"
-
 msgid "Forward one bar"
 msgstr "前进一根 K 线"
 
@@ -2716,9 +2647,6 @@ msgstr "来自 @BotFather"
 
 msgid "From a file"
 msgstr "从文件"
-
-msgid "From another device"
-msgstr "从另一台设备"
 
 msgid "Full Moon"
 msgstr "满月"
@@ -2778,9 +2706,6 @@ msgstr "几何图形"
 
 msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
 msgstr "价格在几根 K 线内涨跌达到某个百分比时提醒你，或为自选列表中的每个品种设一个警报。选择“涨跌幅 (%)”，或在品种处选一个自选列表。"
-
-msgid "Getting your data ready"
-msgstr "正在准备你的数据"
 
 msgid "GitHub couldn't be reached. Check your connection and try again."
 msgstr "无法连接 GitHub。请检查网络连接后重试。"
@@ -3201,10 +3126,6 @@ msgstr "伊斯坦布尔"
 
 msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
 msgstr "它可以查询市场假日、分红、拆股和财报，并读取订单簿。"
-
-#, message
-msgid "It ended with code {n}."
-msgstr "以代码 {n} 结束。"
 
 msgid "Italic"
 msgstr "斜体"
@@ -3642,12 +3563,6 @@ msgstr "已查看 {0}"
 
 msgid "Looked up indicators"
 msgstr "已查找指标"
-
-msgid "Looking for nearby devices"
-msgstr "正在查找附近的设备"
-
-msgid "Looking for your other device"
-msgstr "正在寻找另一台设备"
 
 msgid "Los Angeles"
 msgstr "洛杉矶"
@@ -4273,9 +4188,6 @@ msgstr "新建账户"
 msgid "New chat"
 msgstr "新对话"
 
-msgid "New device? On it, open Export and import → Import → Receive."
-msgstr "新设备？请在该设备上打开 导出与导入 → 导入 → 接收。"
-
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -4394,9 +4306,6 @@ msgstr "暂无指数"
 msgid "No lists match"
 msgstr "没有匹配的列表"
 
-msgid "No longer visible"
-msgstr "已不再可见"
-
 msgid "No matches"
 msgstr "没有匹配项"
 
@@ -4485,9 +4394,6 @@ msgstr "诺福克岛"
 
 msgid "Not answered"
 msgstr "未回答"
-
-msgid "Not connecting? Your other device has to reach this one. Windows will ask for permission."
-msgstr "连不上？另一台设备必须能访问这台设备。Windows 会请求许可。"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4638,9 +4544,6 @@ msgstr "在图表上"
 msgid "On the line"
 msgstr "线上"
 
-msgid "On your other device, open Export and import → Send to another device."
-msgstr "在另一台设备上打开 导出与导入 → 发送到另一台设备。"
-
 msgid "OnBalanceVolume"
 msgstr "能量潮 (OBV)"
 
@@ -4664,9 +4567,6 @@ msgstr "不透明度"
 
 msgid "Open Interest"
 msgstr "持仓量"
-
-msgid "Open Local Network settings"
-msgstr "打开本地网络设置"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "电脑启动时自动打开 Opentern"
@@ -4846,9 +4746,6 @@ msgstr "震荡指标"
 msgid "Oslo"
 msgstr "奥斯陆"
 
-msgid "Other device"
-msgstr "另一台设备"
-
 msgid "Our Lady of Aparecida"
 msgstr "阿帕雷西达圣母日"
 
@@ -4914,12 +4811,6 @@ msgstr ""
 
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "倒计时结束时在多空之间支付。为正时多头付给空头。"
-
-msgid "Pair"
-msgstr "配对"
-
-msgid "Pair with {name}?"
-msgstr "与 {name} 配对？"
 
 msgid "Pane above"
 msgstr "上方窗格"
@@ -5476,12 +5367,6 @@ msgstr "再平衡"
 
 msgid "Rebalancing…"
 msgstr "正在再平衡…"
-
-msgid "Receive"
-msgstr "接收"
-
-msgid "Receiving from {peer}"
-msgstr "正在从 {peer} 接收"
 
 msgid "Reconnecting"
 msgstr "重新连接中"
@@ -6086,29 +5971,11 @@ msgstr "下移一层"
 msgid "Send to"
 msgstr "发送到"
 
-msgid "Send to a nearby device"
-msgstr "发送到附近的设备"
-
-msgid "Send to another device"
-msgstr "发送到另一台设备"
-
 msgid "Send to back"
 msgstr "置于底层"
 
 msgid "Sending"
 msgstr "正在发送"
-
-msgid "Sending to {name}"
-msgstr "正在发送到 {name}"
-
-msgid "Sending to {peer}"
-msgstr "正在发送到 {peer}"
-
-msgid "Sent to {name}"
-msgstr "已发送到 {name}"
-
-msgid "Sent to {peer}"
-msgstr "已发送到 {peer}"
 
 msgid "Sent. Check Telegram."
 msgstr "已发送。请查看 Telegram。"
@@ -6155,14 +6022,8 @@ msgstr "设置 → 图表 → 涨跌配色可在整个应用中对调颜色，�
 msgid "Settings → Drawings sets how new drawings look. Right-click the chart for a quick menu."
 msgstr "设置 → 绘图决定新绘图的样子。右键点击图表打开快捷菜单。"
 
-msgid "Settings → Export and import shows the Opentern apps near you. Pair once, then click one to send your workspace, no code needed."
-msgstr "设置 → 导出与导入 会显示你附近的 Opentern 应用。配对一次后，点击其中一个即可发送你的工作区，无需代码。"
-
 msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
 msgstr "设置 → 导出与导入 → 备份 会每天、每周或每月把所有内容保存到一个文件夹。选一个会在线同步的文件夹。"
-
-msgid "Settings → Export and import → Import → Receive"
-msgstr "设置 → 导出与导入 → 导入 → 接收"
 
 msgid "Several drawings at once"
 msgstr "一次处理多个绘图"
@@ -6409,9 +6270,6 @@ msgstr "实线"
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "部分股票在 1 月 1 日出现突然的下跌或跳涨，原因是 Yahoo 只对拆股或送股做了部分调整。这些图表现已恢复连贯。"
 
-msgid "Someone entered the wrong code."
-msgstr "有人输入了错误的代码。"
-
 msgid "Something to remember"
 msgstr "要记住的内容"
 
@@ -6500,9 +6358,6 @@ msgstr "启动助手：{0}"
 #, message
 msgid "Start a replay at {0}"
 msgstr "从 {0} 开始回放"
-
-msgid "Start again"
-msgstr "重新开始"
 
 #, message
 msgid "Started a helper: {0}"
@@ -6814,9 +6669,6 @@ msgstr "感恩节"
 msgid "Thanksgiving Day"
 msgstr "感恩节"
 
-msgid "That code doesn't match. Check the other device and try again."
-msgstr "代码不匹配。请检查另一台设备后重试。"
-
 #, message
 msgid "That file is damaged. Export it again."
 msgstr "文件已损坏，请重新导出。"
@@ -6898,12 +6750,6 @@ msgstr "在那里保存后图表会重新加载"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "取色器新增“自定义”标签：色谱、色相条、hex 和 RGB。"
 
-msgid "The connection dropped. The code still works."
-msgstr "连接中断，代码仍然有效。"
-
-msgid "The connection dropped. Try again."
-msgstr "连接中断，请重试。"
-
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "数据服务返回错误 ({c})。"
@@ -6933,9 +6779,6 @@ msgstr "连接中断时，安装命令会自动重试；临时文件夹已满时
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "市场概览和指数页新增图表：表现、领涨领跌、轮动、相关性、估值等。在热力图旁选择。"
-
-msgid "The other device runs a different version of Opentern. Update both, then try again."
-msgstr "另一台设备的 Opentern 版本不同。请更新两台设备后重试。"
 
 msgid "The pencil is back"
 msgstr "铅笔回来了"
@@ -7014,9 +6857,6 @@ msgstr "思考中"
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "该数据服务不在你所在地区提供服务。换一个代理或 VPN 服务器可能有用。"
-
-msgid "This device"
-msgstr "此设备"
 
 msgid "This drawing and new ones go back to the standard style"
 msgstr "此绘图和新绘图恢复为标准样式"
@@ -7114,9 +6954,6 @@ msgstr "明天"
 
 msgid "Tone"
 msgstr "提示音"
-
-msgid "Too many wrong codes. Start again."
-msgstr "错误代码过多，请重新开始。"
 
 msgid "Took a picture of the chart"
 msgstr "已截取图表图片"
@@ -7237,18 +7074,6 @@ msgstr "真实波幅"
 
 msgid "True Strength Index"
 msgstr "真实强弱指数"
-
-msgid "Trust"
-msgstr "信任"
-
-msgid "Trust {peer}?"
-msgstr "信任 {peer}？"
-
-msgid "Trusted devices on this network can send to this one while Opentern is open. Nothing else can see it."
-msgstr "Opentern 打开时，此网络上受信任的设备可以发送到这里。其他设备都看不到它。"
-
-msgid "Trusted {when}"
-msgstr "{when} 起受信任"
 
 msgid "Try again"
 msgstr "重试"
@@ -7459,9 +7284,6 @@ msgstr "使用指数均线"
 msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
 msgstr "在 Claude 和 Codex 旁使用 Google 的 Antigravity CLI。它用你自己的登录运行你自己的 agy，能看到图表并使用相同的工具。"
 
-msgid "Use an OTP instead"
-msgstr "改用一次性验证码"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "请使用类似 socks5://127.0.0.1:7890 或 http://127.0.0.1:7890 的地址"
 
@@ -7574,9 +7396,6 @@ msgstr "可见性"
 msgid "Visible Average Price"
 msgstr "可见平均价"
 
-msgid "Visible as {0}"
-msgstr "显示为 {0}"
-
 msgid "Visual order and visibility on intervals"
 msgstr "显示顺序和各周期的可见性"
 
@@ -7622,23 +7441,8 @@ msgstr "WMA 长度"
 msgid "Waiting at this price"
 msgstr "在此价位等待"
 
-msgid "Waiting for Windows"
-msgstr "正在等待 Windows"
-
-msgid "Waiting for the other device"
-msgstr "正在等待另一台设备"
-
 msgid "Waiting for your answer"
 msgstr "正在等待你的回答"
-
-msgid "Waiting for {name}"
-msgstr "正在等待 {name}"
-
-msgid "Waiting for {name} to accept"
-msgstr "正在等待 {name} 接受"
-
-msgid "Waiting for {peer}"
-msgstr "正在等待 {peer}"
 
 msgid "Waiting to buy"
 msgstr "等待买入"
@@ -7778,13 +7582,6 @@ msgstr "胜率 %"
 
 msgid "Window"
 msgstr "窗口"
-
-msgid "Windows didn't allow it. Try again"
-msgstr "Windows 未允许。重试"
-
-#, message
-msgid "Windows refused the rule."
-msgstr "Windows 拒绝了该规则。"
 
 msgid "Winning trades"
 msgstr "盈利交易"
@@ -8072,9 +7869,6 @@ msgstr "对数"
 msgid "low"
 msgstr "最低"
 
-msgid "macOS asks once. If Opentern isn't allowed, turn it on here, then try again."
-msgstr "macOS 只询问一次。如果 Opentern 未获允许，请在此开启后重试。"
-
 msgid "ohlc4"
 msgstr ""
 
@@ -8102,9 +7896,6 @@ msgstr "较 SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "较 SMA 50 %"
-
-msgid "your other device"
-msgstr "另一台设备"
 
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\n已有 {1} 没有新价格"
@@ -8353,13 +8144,6 @@ msgstr "{mm}分钟"
 msgid "{m}-minute limit"
 msgstr "{m} 分钟限额"
 
-msgid "{name} declined"
-msgstr "{name} 已拒绝"
-
-#, message
-msgid "{name} didn't trust this device."
-msgstr "{name} 未信任此设备。"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name} 正在限制请求，{min} 分钟后重试。"
@@ -8422,9 +8206,6 @@ msgstr "{n}{plus} 年"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} 年"
-
-msgid "{peer} stopped sending"
-msgstr "{peer} 已停止发送"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"

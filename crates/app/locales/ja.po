@@ -292,9 +292,6 @@ msgstr "上"
 msgid "Absolute"
 msgstr "絶対値"
 
-msgid "Accept and restart"
-msgstr "受け入れて再起動"
-
 msgid "Access token"
 msgstr "アクセストークン"
 
@@ -380,9 +377,6 @@ msgstr "{0}をチャートに追加しました"
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file}をチャートに追加しました。"
-
-msgid "Address, like 192.168.1.20"
-msgstr "アドレス(例: 192.168.1.20)"
 
 msgid "Adelaide"
 msgstr "アデレード"
@@ -475,14 +469,8 @@ msgstr "許可"
 msgid "Allow for this chat"
 msgstr "このチャットで許可"
 
-msgid "Allow through Windows Firewall"
-msgstr "Windowsファイアウォールで許可"
-
 msgid "Allowed"
 msgstr "許可済み"
-
-msgid "Allowed through Windows Firewall"
-msgstr "Windowsファイアウォールで許可済み"
 
 msgid "Almaty"
 msgstr "アルマトイ"
@@ -772,9 +760,6 @@ msgstr ""
 
 msgid "BOP"
 msgstr ""
-
-msgid "Back"
-msgstr "戻る"
 
 msgid "Back to alerts"
 msgstr "アラートに戻る"
@@ -1116,9 +1101,6 @@ msgstr "吹き出し"
 msgid "Camarilla"
 msgstr "カマリラ"
 
-msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking Opentern."
-msgstr "もう一方のデバイスが見つかりません。コードを表示したまま、両方が同じネットワークにあり、ファイアウォールがOpenternをブロックしていないか確認してください。"
-
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "IBKR ゲートウェイに接続できません。起動してログインしてください。"
 
@@ -1325,9 +1307,6 @@ msgstr "更新を確認"
 msgid "Check for updates automatically"
 msgstr "自動で更新を確認"
 
-msgid "Check that both screens show this code."
-msgstr "両方の画面にこのコードが表示されていることを確認してください。"
-
 #, message
 msgid "Check {0}"
 msgstr "{0}を確認"
@@ -1365,9 +1344,6 @@ msgstr "Fib のバーの「水準」で水準を選び、どの描画のスタ�
 
 msgid "Choose a backup folder"
 msgstr "バックアップ先フォルダーを選択"
-
-msgid "Choose a device"
-msgstr "デバイスを選択"
 
 msgid "Choose a scripts folder"
 msgstr "スクリプトフォルダーを選択"
@@ -1584,9 +1560,6 @@ msgstr "接続中"
 msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
 msgstr "復旧するまで直接接続します。起動しているか確認するか、設定 → 一般でプロキシを設定してください。"
 
-msgid "Connecting to {name}"
-msgstr "{name} に接続中"
-
 msgid "Connection dropped, trying again"
 msgstr "接続が切れました。もう一度試しています"
 
@@ -1683,10 +1656,6 @@ msgid "Couldn't connect"
 msgstr "接続できませんでした"
 
 #, message
-msgid "Couldn't connect to {name}. Check that both are on the same network, then try again."
-msgstr "{name} に接続できませんでした。両方が同じネットワークにあることを確認して、もう一度お試しください。"
-
-#, message
 msgid "Couldn't connect. Check your internet connection or proxy (Settings → General)."
 msgstr "接続できません。インターネット接続またはプロキシを確認してください（設定 → 一般）。"
 
@@ -1708,26 +1677,12 @@ msgstr "エクスポートできません: {e}"
 msgid "Couldn't get the import ready."
 msgstr "インポートの準備ができませんでした。"
 
-msgid "Couldn't get your data ready."
-msgstr "データの準備ができませんでした。"
-
-#, message
-msgid "Couldn't get your data ready: {e}"
-msgstr "データの準備ができませんでした: {e}"
-
 msgid "Couldn't import"
 msgstr "インポートできません"
-
-msgid "Couldn't make a code on this computer."
-msgstr "このコンピューターでコードを作成できませんでした。"
 
 #, message
 msgid "Couldn't make the folder: {e}"
 msgstr "フォルダーを作成できません: {e}"
-
-#, message
-msgid "Couldn't make this device's key."
-msgstr "このデバイスのキーを作成できませんでした。"
 
 #, message
 msgid "Couldn't move it: {e}"
@@ -1830,9 +1785,6 @@ msgstr "更新できません: {0}。クリックしてもう一度試してく�
 #, message
 msgid "Couldn't update: {e}"
 msgstr "更新できません: {e}"
-
-msgid "Couldn't use the local network."
-msgstr "ローカルネットワークを使用できませんでした。"
 
 msgid "Count in the index"
 msgstr "指数に含める"
@@ -1985,9 +1937,6 @@ msgstr "12月"
 msgid "December"
 msgstr "12月"
 
-msgid "Decline"
-msgstr "拒否"
-
 msgid "Declined"
 msgstr "拒否しました"
 
@@ -2125,9 +2074,6 @@ msgstr "保存しない"
 
 msgid "Donchian Channels"
 msgstr "ドンチャンチャネル"
-
-msgid "Done"
-msgstr "完了"
 
 msgid "Done."
 msgstr "完了。"
@@ -2379,9 +2325,6 @@ msgstr "価格を入力してください。"
 msgid "Enter a quantity above zero."
 msgstr "0より大きい数量を入力してください。"
 
-msgid "Enter address"
-msgstr "アドレスを入力"
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "逆指値と指値の両方を入力してください。"
@@ -2395,12 +2338,6 @@ msgstr "アラートの送信先のTelegramチャットIDを入力してくだ�
 
 msgid "Enter the change in %, more than 0."
 msgstr "変化率 (%) を 0 より大きい値で入力してください。"
-
-msgid "Enter the code from your other device"
-msgstr "もう一方のデバイスのコードを入力"
-
-msgid "Enter this code on your other device"
-msgstr "もう一方のデバイスでこのコードを入力"
 
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "企業価値 ÷ 直近12か月のEBITDA。指数では合計EV ÷ 合計EBITDA"
@@ -2629,9 +2566,6 @@ msgstr "銘柄検索のフィルター"
 msgid "Find files: {0}"
 msgstr "ファイルを検索: {0}"
 
-msgid "Findable by trusted devices"
-msgstr "信頼したデバイスから見つけられるようにする"
-
 msgid "First trade"
 msgstr "最初のトレード"
 
@@ -2683,9 +2617,6 @@ msgstr "FXのローソク足を修正"
 msgid "Forex sessions"
 msgstr "FXセッション"
 
-msgid "Forget"
-msgstr "削除"
-
 msgid "Forward one bar"
 msgstr "1本進める"
 
@@ -2716,9 +2647,6 @@ msgstr "@BotFather から"
 
 msgid "From a file"
 msgstr "ファイルから"
-
-msgid "From another device"
-msgstr "別のデバイスから"
 
 msgid "Full Moon"
 msgstr "満月"
@@ -2778,9 +2706,6 @@ msgstr "図形"
 
 msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
 msgstr "数本のバーで価格が一定の割合だけ動いたら通知したり、ウォッチリストの全銘柄に一つのアラートを設定したりできます。「変化率 (%)」を選ぶか、銘柄にウォッチリストを選んでください。"
-
-msgid "Getting your data ready"
-msgstr "データを準備中"
 
 msgid "GitHub couldn't be reached. Check your connection and try again."
 msgstr "GitHub に接続できませんでした。接続を確認して、もう一度お試しください。"
@@ -3201,10 +3126,6 @@ msgstr "イスタンブール"
 
 msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
 msgstr "市場の休日、配当、株式分割、決算を調べ、板を読めます。"
-
-#, message
-msgid "It ended with code {n}."
-msgstr "コード{n}で終了しました。"
 
 msgid "Italic"
 msgstr "斜体"
@@ -3642,12 +3563,6 @@ msgstr "{0}を見ました"
 
 msgid "Looked up indicators"
 msgstr "インジケーターを調べました"
-
-msgid "Looking for nearby devices"
-msgstr "近くのデバイスを探しています"
-
-msgid "Looking for your other device"
-msgstr "もう一方のデバイスを探しています"
 
 msgid "Los Angeles"
 msgstr "ロサンゼルス"
@@ -4273,9 +4188,6 @@ msgstr "新しい口座"
 msgid "New chat"
 msgstr "新しいチャット"
 
-msgid "New device? On it, open Export and import → Import → Receive."
-msgstr "新しいデバイスの場合は、そのデバイスで エクスポートとインポート → インポート → 受信 を開いてください。"
-
 msgid "New folder"
 msgstr "新しいフォルダー"
 
@@ -4394,9 +4306,6 @@ msgstr "指数はまだありません"
 msgid "No lists match"
 msgstr "一致するリストはありません"
 
-msgid "No longer visible"
-msgstr "表示されなくなりました"
-
 msgid "No matches"
 msgstr "一致なし"
 
@@ -4485,9 +4394,6 @@ msgstr "ノーフォーク島"
 
 msgid "Not answered"
 msgstr "未回答"
-
-msgid "Not connecting? Your other device has to reach this one. Windows will ask for permission."
-msgstr "つながりませんか? もう一方のデバイスからこのデバイスに届く必要があります。Windowsが許可を求めます。"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4638,9 +4544,6 @@ msgstr "チャート上"
 msgid "On the line"
 msgstr "線上"
 
-msgid "On your other device, open Export and import → Send to another device."
-msgstr "もう一方のデバイスで エクスポートとインポート → 別のデバイスに送信 を開いてください。"
-
 msgid "OnBalanceVolume"
 msgstr "オンバランスボリューム"
 
@@ -4664,9 +4567,6 @@ msgstr "不透明度"
 
 msgid "Open Interest"
 msgstr "オープンインタレスト"
-
-msgid "Open Local Network settings"
-msgstr "ローカルネットワーク設定を開く"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "コンピューターの起動時に Opentern を自動で開く"
@@ -4846,9 +4746,6 @@ msgstr "オシレーター"
 msgid "Oslo"
 msgstr "オスロ"
 
-msgid "Other device"
-msgstr "もう一方のデバイス"
-
 msgid "Our Lady of Aparecida"
 msgstr "聖母アパレシーダの日"
 
@@ -4914,12 +4811,6 @@ msgstr ""
 
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "カウントダウン終了時にロングとショートの間で支払われます。プラスならロングがショートに支払います。"
-
-msgid "Pair"
-msgstr "ペアリング"
-
-msgid "Pair with {name}?"
-msgstr "{name} とペアリングしますか？"
 
 msgid "Pane above"
 msgstr "上のペイン"
@@ -5476,12 +5367,6 @@ msgstr "リバランス"
 
 msgid "Rebalancing…"
 msgstr "リバランス中…"
-
-msgid "Receive"
-msgstr "受信"
-
-msgid "Receiving from {peer}"
-msgstr "{peer}から受信中"
 
 msgid "Reconnecting"
 msgstr "再接続中"
@@ -6086,29 +5971,11 @@ msgstr "背面へ移動"
 msgid "Send to"
 msgstr "送信先"
 
-msgid "Send to a nearby device"
-msgstr "近くのデバイスに送信"
-
-msgid "Send to another device"
-msgstr "別のデバイスに送信"
-
 msgid "Send to back"
 msgstr "最背面へ移動"
 
 msgid "Sending"
 msgstr "送信中"
-
-msgid "Sending to {name}"
-msgstr "{name} に送信中"
-
-msgid "Sending to {peer}"
-msgstr "{peer}に送信中"
-
-msgid "Sent to {name}"
-msgstr "{name} に送信しました"
-
-msgid "Sent to {peer}"
-msgstr "{peer}に送信しました"
 
 msgid "Sent. Check Telegram."
 msgstr "送信しました。Telegram を確認してください。"
@@ -6155,14 +6022,8 @@ msgstr "設定 → チャート → 上昇・下落の配色で、アプリ全�
 msgid "Settings → Drawings sets how new drawings look. Right-click the chart for a quick menu."
 msgstr "設定 → 描画で新しい描画の見た目を決めます。チャートを右クリックするとメニューが開きます。"
 
-msgid "Settings → Export and import shows the Opentern apps near you. Pair once, then click one to send your workspace, no code needed."
-msgstr "設定 → エクスポートとインポートに、近くの Opentern アプリが表示されます。一度ペアリングすれば、クリックするだけでワークスペースを送れます。コードは不要です。"
-
 msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
 msgstr "設定 → エクスポートとインポート → バックアップで、毎日・毎週・毎月すべてをフォルダーに保存します。オンラインで同期されるフォルダーを選びましょう。"
-
-msgid "Settings → Export and import → Import → Receive"
-msgstr "設定 → エクスポートとインポート → インポート → 受信"
 
 msgid "Several drawings at once"
 msgstr "複数の描画をまとめて"
@@ -6409,9 +6270,6 @@ msgstr "実線"
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Yahoo が株式分割や無償交付を一部しか調整していなかった銘柄で、1月1日に急落や急騰が表示されていました。これらのチャートは正しくつながります。"
 
-msgid "Someone entered the wrong code."
-msgstr "誤ったコードが入力されました。"
-
 msgid "Something to remember"
 msgstr "メモしておきたいこと"
 
@@ -6500,9 +6358,6 @@ msgstr "ヘルパーを起動: {0}"
 #, message
 msgid "Start a replay at {0}"
 msgstr "{0}からリプレイを開始"
-
-msgid "Start again"
-msgstr "最初からやり直す"
 
 #, message
 msgid "Started a helper: {0}"
@@ -6814,9 +6669,6 @@ msgstr "感謝祭"
 msgid "Thanksgiving Day"
 msgstr "感謝祭"
 
-msgid "That code doesn't match. Check the other device and try again."
-msgstr "コードが一致しません。もう一方のデバイスを確認して再度お試しください。"
-
 #, message
 msgid "That file is damaged. Export it again."
 msgstr "ファイルが破損しています。再度エクスポートしてください。"
@@ -6898,12 +6750,6 @@ msgstr "そこで保存するとチャートが再読み込みされます"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "カラーピッカーに「カスタム」タブを追加。スペクトラム、色相バー、hexとRGB。"
 
-msgid "The connection dropped. The code still works."
-msgstr "接続が切れました。コードはまだ有効です。"
-
-msgid "The connection dropped. Try again."
-msgstr "接続が切れました。もう一度お試しください。"
-
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "データサービスがエラーを返しました ({c})。"
@@ -6933,9 +6779,6 @@ msgstr "インストールコマンドは接続が切れると再試行し、一
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "マーケット概要と指数タブにチャートが加わりました: パフォーマンス、上昇・下落ランキング、ローテーション、相関、バリュエーションなど。ヒートマップの横から選べます。"
-
-msgid "The other device runs a different version of Opentern. Update both, then try again."
-msgstr "もう一方のデバイスのOpenternはバージョンが異なります。両方を更新して再度お試しください。"
 
 msgid "The pencil is back"
 msgstr "鉛筆が戻りました"
@@ -7014,9 +6857,6 @@ msgstr "考え中"
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "このデータサービスはお使いの地域では提供されていません。別のプロキシまたは VPN サーバーなら利用できる場合があります。"
-
-msgid "This device"
-msgstr "このデバイス"
 
 msgid "This drawing and new ones go back to the standard style"
 msgstr "この描画と新しい描画が標準のスタイルに戻ります"
@@ -7114,9 +6954,6 @@ msgstr "明日"
 
 msgid "Tone"
 msgstr "トーン"
-
-msgid "Too many wrong codes. Start again."
-msgstr "誤ったコードが多すぎます。最初からやり直してください。"
 
 msgid "Took a picture of the chart"
 msgstr "チャートの画像を撮りました"
@@ -7237,18 +7074,6 @@ msgstr "トゥルーレンジ"
 
 msgid "True Strength Index"
 msgstr "真の強度指数"
-
-msgid "Trust"
-msgstr "信頼する"
-
-msgid "Trust {peer}?"
-msgstr "{peer} を信頼しますか？"
-
-msgid "Trusted devices on this network can send to this one while Opentern is open. Nothing else can see it."
-msgstr "Opentern が開いている間、このネットワーク上の信頼したデバイスはここに送信できます。それ以外からは見えません。"
-
-msgid "Trusted {when}"
-msgstr "{when} に信頼"
 
 msgid "Try again"
 msgstr "再試行"
@@ -7459,9 +7284,6 @@ msgstr "指数MAを使う"
 msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
 msgstr "Claude や Codex と並べて Google の Antigravity CLI を使えます。あなた自身のサインインで自分の agy を動かし、チャートを見て同じツールを使います。"
 
-msgid "Use an OTP instead"
-msgstr "代わりにワンタイムコードを使う"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "socks5://127.0.0.1:7890 や http://127.0.0.1:7890 のようなアドレスを入力してください"
 
@@ -7574,9 +7396,6 @@ msgstr "表示"
 msgid "Visible Average Price"
 msgstr "可視平均価格"
 
-msgid "Visible as {0}"
-msgstr "{0} として表示中"
-
 msgid "Visual order and visibility on intervals"
 msgstr "表示順と時間足ごとの表示"
 
@@ -7622,23 +7441,8 @@ msgstr "WMA 期間"
 msgid "Waiting at this price"
 msgstr "この価格で待機中"
 
-msgid "Waiting for Windows"
-msgstr "Windowsを待っています"
-
-msgid "Waiting for the other device"
-msgstr "もう一方のデバイスを待っています"
-
 msgid "Waiting for your answer"
 msgstr "回答を待っています"
-
-msgid "Waiting for {name}"
-msgstr "{name} を待っています"
-
-msgid "Waiting for {name} to accept"
-msgstr "{name} の受け入れを待っています"
-
-msgid "Waiting for {peer}"
-msgstr "{peer} を待っています"
 
 msgid "Waiting to buy"
 msgstr "買い待ち"
@@ -7778,13 +7582,6 @@ msgstr "勝率 %"
 
 msgid "Window"
 msgstr "期間"
-
-msgid "Windows didn't allow it. Try again"
-msgstr "Windowsが許可しませんでした。再試行"
-
-#, message
-msgid "Windows refused the rule."
-msgstr "Windowsがルールを拒否しました。"
 
 msgid "Winning trades"
 msgstr "勝ちトレード"
@@ -8072,9 +7869,6 @@ msgstr "対数"
 msgid "low"
 msgstr "安値"
 
-msgid "macOS asks once. If Opentern isn't allowed, turn it on here, then try again."
-msgstr "macOSは一度だけ確認します。Openternが許可されていない場合は、ここでオンにして再度お試しください。"
-
 msgid "ohlc4"
 msgstr ""
 
@@ -8102,9 +7896,6 @@ msgstr "対 SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "対 SMA 50 %"
-
-msgid "your other device"
-msgstr "もう一方のデバイス"
 
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\n{1}間、新しい価格がありません"
@@ -8353,13 +8144,6 @@ msgstr "{mm}分"
 msgid "{m}-minute limit"
 msgstr "{m}分間の上限"
 
-msgid "{name} declined"
-msgstr "{name} が拒否しました"
-
-#, message
-msgid "{name} didn't trust this device."
-msgstr "{name} はこのデバイスを信頼しませんでした。"
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name}がリクエストを制限しています。{min}分後に再試行します。"
@@ -8422,9 +8206,6 @@ msgstr "{n}{plus}年"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus}年"
-
-msgid "{peer} stopped sending"
-msgstr "{peer} が送信を中止しました"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"

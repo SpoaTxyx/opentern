@@ -1117,25 +1117,18 @@ fn staged_choice(dir: &Path) -> PathBuf {
     import_dir(dir).join("pending.json")
 }
 
-/// Where a file received from another device waits for its review.
+/// Working copy an import is staged through.
 pub fn incoming_file(dir: &Path) -> PathBuf {
     import_dir(dir).join("incoming.opentern")
 }
 
-/// Where the file being sent to another device is made.
+/// Working copy an export is written through.
 pub fn outgoing_file(dir: &Path) -> PathBuf {
     import_dir(dir).join("outgoing.opentern")
 }
 
-/// Where a file from a nearby device lands. Not one of the page's working
-/// files: it arrives while the app runs, whatever page is open, and goes
-/// when it's declined, imported or the app next starts.
-pub fn nearby_file(dir: &Path) -> PathBuf {
-    import_dir(dir).join("nearby.opentern")
-}
-
-/// Removes the working copies of a file being sent or received. An import
-/// waiting for the next start is kept.
+/// Removes the working copies of an export or import. An import waiting
+/// for the next start is kept.
 pub fn remove_working_files(dir: &Path) {
     for f in [incoming_file(dir), outgoing_file(dir)] {
         let _ = std::fs::remove_file(&f);

@@ -292,9 +292,6 @@ msgstr "Darüber"
 msgid "Absolute"
 msgstr "Absolut"
 
-msgid "Accept and restart"
-msgstr "Annehmen und neu starten"
-
 msgid "Access token"
 msgstr "Zugriffstoken"
 
@@ -380,9 +377,6 @@ msgstr "{0} zum Chart hinzugefügt"
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file} wurde zum Chart hinzugefügt."
-
-msgid "Address, like 192.168.1.20"
-msgstr "Adresse, z. B. 192.168.1.20"
 
 msgid "Adelaide"
 msgstr "Adelaide"
@@ -475,14 +469,8 @@ msgstr "Erlauben"
 msgid "Allow for this chat"
 msgstr "Für diesen Chat erlauben"
 
-msgid "Allow through Windows Firewall"
-msgstr "In der Windows-Firewall erlauben"
-
 msgid "Allowed"
 msgstr "Erlaubt"
-
-msgid "Allowed through Windows Firewall"
-msgstr "In der Windows-Firewall erlaubt"
 
 msgid "Almaty"
 msgstr "Almaty"
@@ -772,9 +760,6 @@ msgstr ""
 
 msgid "BOP"
 msgstr ""
-
-msgid "Back"
-msgstr "Zurück"
 
 msgid "Back to alerts"
 msgstr "Zurück zu den Alarmen"
@@ -1116,9 +1101,6 @@ msgstr "Sprechblase"
 msgid "Camarilla"
 msgstr "Camarilla"
 
-msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking Opentern."
-msgstr "Dein anderes Gerät wurde nicht gefunden. Lass den Code dort angezeigt und prüfe, ob beide im selben Netzwerk sind und keine Firewall Opentern blockiert."
-
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "Das IBKR-Gateway ist nicht erreichbar. Starte es und melde dich an."
 
@@ -1325,9 +1307,6 @@ msgstr "Nach Updates suchen"
 msgid "Check for updates automatically"
 msgstr "Automatisch nach Updates suchen"
 
-msgid "Check that both screens show this code."
-msgstr "Prüfe, dass beide Bildschirme diesen Code zeigen."
-
 #, message
 msgid "Check {0}"
 msgstr "{0} prüfen"
@@ -1365,9 +1344,6 @@ msgstr "Wähle die Niveaus eines Fib mit „Niveaus“ in seiner Leiste und spei
 
 msgid "Choose a backup folder"
 msgstr "Sicherungsordner wählen"
-
-msgid "Choose a device"
-msgstr "Gerät auswählen"
 
 msgid "Choose a scripts folder"
 msgstr "Skriptordner wählen"
@@ -1584,9 +1560,6 @@ msgstr "Verbinde"
 msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
 msgstr "Bis er wieder da ist, wird direkt verbunden. Prüfe, ob er läuft, oder lege einen Proxy unter Einstellungen → Allgemein fest."
 
-msgid "Connecting to {name}"
-msgstr "Verbinde mit {name}"
-
 msgid "Connection dropped, trying again"
 msgstr "Verbindung abgebrochen, neuer Versuch"
 
@@ -1683,10 +1656,6 @@ msgid "Couldn't connect"
 msgstr "Keine Verbindung"
 
 #, message
-msgid "Couldn't connect to {name}. Check that both are on the same network, then try again."
-msgstr "Keine Verbindung zu {name}. Prüfe, dass beide im selben Netzwerk sind, und versuche es erneut."
-
-#, message
 msgid "Couldn't connect. Check your internet connection or proxy (Settings → General)."
 msgstr "Keine Verbindung. Prüfe deine Internetverbindung oder den Proxy (Einstellungen → Allgemein)."
 
@@ -1708,26 +1677,12 @@ msgstr "Export nicht möglich: {e}"
 msgid "Couldn't get the import ready."
 msgstr "Der Import konnte nicht vorbereitet werden."
 
-msgid "Couldn't get your data ready."
-msgstr "Deine Daten konnten nicht vorbereitet werden."
-
-#, message
-msgid "Couldn't get your data ready: {e}"
-msgstr "Deine Daten konnten nicht vorbereitet werden: {e}"
-
 msgid "Couldn't import"
 msgstr "Import nicht möglich"
-
-msgid "Couldn't make a code on this computer."
-msgstr "Auf diesem Computer konnte kein Code erstellt werden."
 
 #, message
 msgid "Couldn't make the folder: {e}"
 msgstr "Ordner konnte nicht erstellt werden: {e}"
-
-#, message
-msgid "Couldn't make this device's key."
-msgstr "Der Schlüssel dieses Geräts konnte nicht erstellt werden."
 
 #, message
 msgid "Couldn't move it: {e}"
@@ -1830,9 +1785,6 @@ msgstr "Aktualisierung nicht möglich: {0}. Klicke, um es erneut zu versuchen."
 #, message
 msgid "Couldn't update: {e}"
 msgstr "Aktualisierung nicht möglich: {e}"
-
-msgid "Couldn't use the local network."
-msgstr "Das lokale Netzwerk ist nicht nutzbar."
 
 msgid "Count in the index"
 msgstr "Im Index zählen"
@@ -1985,9 +1937,6 @@ msgstr "Dez"
 msgid "December"
 msgstr "Dezember"
 
-msgid "Decline"
-msgstr "Ablehnen"
-
 msgid "Declined"
 msgstr "Abgelehnt"
 
@@ -2125,9 +2074,6 @@ msgstr "Nicht speichern"
 
 msgid "Donchian Channels"
 msgstr "Donchian-Kanäle"
-
-msgid "Done"
-msgstr "Fertig"
 
 msgid "Done."
 msgstr "Fertig."
@@ -2379,9 +2325,6 @@ msgstr "Gib einen Preis ein."
 msgid "Enter a quantity above zero."
 msgstr "Gib eine Menge über null ein."
 
-msgid "Enter address"
-msgstr "Adresse eingeben"
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "Gib sowohl den Stop- als auch den Limitpreis ein."
@@ -2395,12 +2338,6 @@ msgstr "Gib die Telegram-Chat-ID ein, an die Alarme gehen sollen."
 
 msgid "Enter the change in %, more than 0."
 msgstr "Gib die Veränderung in % ein, größer als 0."
-
-msgid "Enter the code from your other device"
-msgstr "Gib den Code von deinem anderen Gerät ein"
-
-msgid "Enter this code on your other device"
-msgstr "Gib diesen Code auf deinem anderen Gerät ein"
 
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Unternehmenswert im Verhältnis zum EBITDA der letzten zwölf Monate. Für den Index: gesamter EV zu gesamtem EBITDA"
@@ -2629,9 +2566,6 @@ msgstr "Filter in der Symbolsuche"
 msgid "Find files: {0}"
 msgstr "Dateien suchen: {0}"
 
-msgid "Findable by trusted devices"
-msgstr "Für vertrauenswürdige Geräte auffindbar"
-
 msgid "First trade"
 msgstr "Erster Trade"
 
@@ -2683,9 +2617,6 @@ msgstr "Forex-Kerzen korrigiert"
 msgid "Forex sessions"
 msgstr "Forex-Sitzungen"
 
-msgid "Forget"
-msgstr "Vergessen"
-
 msgid "Forward one bar"
 msgstr "Einen Balken vor"
 
@@ -2716,9 +2647,6 @@ msgstr "Von @BotFather"
 
 msgid "From a file"
 msgstr "Aus einer Datei"
-
-msgid "From another device"
-msgstr "Von einem anderen Gerät"
 
 msgid "Full Moon"
 msgstr "Vollmond"
@@ -2778,9 +2706,6 @@ msgstr "Geometrische Formen"
 
 msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
 msgstr "Lass dich benachrichtigen, wenn sich ein Kurs innerhalb weniger Bars um einen Prozentsatz bewegt, oder setze einen Alarm auf jedes Symbol einer Watchlist. Wähle Veränderung in % oder Jedes Symbol in."
-
-msgid "Getting your data ready"
-msgstr "Deine Daten werden vorbereitet"
 
 msgid "GitHub couldn't be reached. Check your connection and try again."
 msgstr "GitHub ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
@@ -3201,10 +3126,6 @@ msgstr "Istanbul"
 
 msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
 msgstr "Er kann Börsenfeiertage, Dividenden, Splits und Quartalszahlen nachschlagen und das Orderbuch lesen."
-
-#, message
-msgid "It ended with code {n}."
-msgstr "Mit Code {n} beendet."
 
 msgid "Italic"
 msgstr "Kursiv"
@@ -3642,12 +3563,6 @@ msgstr "{0} angesehen"
 
 msgid "Looked up indicators"
 msgstr "Indikatoren nachgeschlagen"
-
-msgid "Looking for nearby devices"
-msgstr "Suche Geräte in der Nähe"
-
-msgid "Looking for your other device"
-msgstr "Dein anderes Gerät wird gesucht"
 
 msgid "Los Angeles"
 msgstr "Los Angeles"
@@ -4273,9 +4188,6 @@ msgstr "Neues Konto"
 msgid "New chat"
 msgstr "Neuer Chat"
 
-msgid "New device? On it, open Export and import → Import → Receive."
-msgstr "Neues Gerät? Öffne dort Export und Import → Import → Empfangen."
-
 msgid "New folder"
 msgstr "Neuer Ordner"
 
@@ -4394,9 +4306,6 @@ msgstr "Noch keine Indizes"
 msgid "No lists match"
 msgstr "Keine passenden Listen"
 
-msgid "No longer visible"
-msgstr "Nicht mehr sichtbar"
-
 msgid "No matches"
 msgstr "Keine Treffer"
 
@@ -4485,9 +4394,6 @@ msgstr "Norfolkinsel"
 
 msgid "Not answered"
 msgstr "Nicht beantwortet"
-
-msgid "Not connecting? Your other device has to reach this one. Windows will ask for permission."
-msgstr "Keine Verbindung? Dein anderes Gerät muss dieses erreichen. Windows fragt um Erlaubnis."
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4638,9 +4544,6 @@ msgstr "Auf dem Chart"
 msgid "On the line"
 msgstr "Auf der Linie"
 
-msgid "On your other device, open Export and import → Send to another device."
-msgstr "Öffne auf deinem anderen Gerät Export und Import → An ein anderes Gerät senden."
-
 msgid "OnBalanceVolume"
 msgstr "On-Balance-Volumen"
 
@@ -4664,9 +4567,6 @@ msgstr "Deckkraft"
 
 msgid "Open Interest"
 msgstr "Open Interest"
-
-msgid "Open Local Network settings"
-msgstr "Einstellungen für lokales Netzwerk öffnen"
 
 msgid "Open Opentern automatically when your computer starts"
 msgstr "Opentern beim Start des Computers automatisch öffnen"
@@ -4846,9 +4746,6 @@ msgstr "Oszillatoren"
 msgid "Oslo"
 msgstr "Oslo"
 
-msgid "Other device"
-msgstr "Anderes Gerät"
-
 msgid "Our Lady of Aparecida"
 msgstr "Unsere Liebe Frau von Aparecida"
 
@@ -4914,12 +4811,6 @@ msgstr ""
 
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Zwischen Longs und Shorts am Ende des Countdowns gezahlt. Positiv: Longs zahlen Shorts."
-
-msgid "Pair"
-msgstr "Koppeln"
-
-msgid "Pair with {name}?"
-msgstr "Mit {name} koppeln?"
 
 msgid "Pane above"
 msgstr "Bereich darüber"
@@ -5476,12 +5367,6 @@ msgstr "Umschichtungen"
 
 msgid "Rebalancing…"
 msgstr "Wird neu gewichtet…"
-
-msgid "Receive"
-msgstr "Empfangen"
-
-msgid "Receiving from {peer}"
-msgstr "Empfange von {peer}"
 
 msgid "Reconnecting"
 msgstr "Verbinde neu"
@@ -6086,29 +5971,11 @@ msgstr "Eine Ebene nach hinten"
 msgid "Send to"
 msgstr "Senden an"
 
-msgid "Send to a nearby device"
-msgstr "An ein Gerät in der Nähe senden"
-
-msgid "Send to another device"
-msgstr "An ein anderes Gerät senden"
-
 msgid "Send to back"
 msgstr "In den Hintergrund"
 
 msgid "Sending"
 msgstr "Wird gesendet"
-
-msgid "Sending to {name}"
-msgstr "Sende an {name}"
-
-msgid "Sending to {peer}"
-msgstr "Sende an {peer}"
-
-msgid "Sent to {name}"
-msgstr "An {name} gesendet"
-
-msgid "Sent to {peer}"
-msgstr "An {peer} gesendet"
 
 msgid "Sent. Check Telegram."
 msgstr "Gesendet. Sieh in Telegram nach."
@@ -6155,14 +6022,8 @@ msgstr "Einstellungen → Chart → Anstiegs-/Fallfarben tauscht sie in der ganz
 msgid "Settings → Drawings sets how new drawings look. Right-click the chart for a quick menu."
 msgstr "Einstellungen → Zeichnungen legt fest, wie neue Zeichnungen aussehen. Rechtsklick auf den Chart öffnet ein schnelles Menü."
 
-msgid "Settings → Export and import shows the Opentern apps near you. Pair once, then click one to send your workspace, no code needed."
-msgstr "Einstellungen → Export und Import zeigt die Opentern-Apps in deiner Nähe. Einmal koppeln, dann eine anklicken, um deinen Arbeitsbereich zu senden, ganz ohne Code."
-
 msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
 msgstr "Einstellungen → Export und Import → Sicherung speichert alles täglich, wöchentlich oder monatlich in einen Ordner. Wähle einen, der online synchronisiert wird."
-
-msgid "Settings → Export and import → Import → Receive"
-msgstr "Einstellungen → Export und Import → Importieren → Empfangen"
 
 msgid "Several drawings at once"
 msgstr "Mehrere Zeichnungen auf einmal"
@@ -6409,9 +6270,6 @@ msgstr "Durchgezogen"
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Manche Aktien zeigten am 1. Januar einen plötzlichen Sprung oder Absturz, wo Yahoo einen Split oder Bonus nur teilweise bereinigt hatte. Diese Charts sind wieder glatt."
 
-msgid "Someone entered the wrong code."
-msgstr "Jemand hat den falschen Code eingegeben."
-
 msgid "Something to remember"
 msgstr "Etwas zum Merken"
 
@@ -6500,9 +6358,6 @@ msgstr "Helfer starten: {0}"
 #, message
 msgid "Start a replay at {0}"
 msgstr "Replay bei {0} starten"
-
-msgid "Start again"
-msgstr "Neu beginnen"
 
 #, message
 msgid "Started a helper: {0}"
@@ -6814,9 +6669,6 @@ msgstr ""
 msgid "Thanksgiving Day"
 msgstr "Thanksgiving"
 
-msgid "That code doesn't match. Check the other device and try again."
-msgstr "Der Code stimmt nicht. Prüfe das andere Gerät und versuche es erneut."
-
 #, message
 msgid "That file is damaged. Export it again."
 msgstr "Diese Datei ist beschädigt. Exportiere sie erneut."
@@ -6898,12 +6750,6 @@ msgstr "Der Chart lädt neu, wenn du dort speicherst"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "Die Farbauswahl hat einen Tab Benutzerdefiniert: Spektrum, Farbtonleiste sowie Hex und RGB."
 
-msgid "The connection dropped. The code still works."
-msgstr "Die Verbindung brach ab. Der Code gilt weiterhin."
-
-msgid "The connection dropped. Try again."
-msgstr "Die Verbindung brach ab. Versuche es erneut."
-
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "Der Datendienst antwortete mit einem Fehler ({c})."
@@ -6933,9 +6779,6 @@ msgstr "Der Installationsbefehl versucht es erneut, wenn eine Verbindung abbrich
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "Die Marktübersicht und der Tab Indizes bekommen Charts: Performance, Gewinner und Verlierer, Rotation, Korrelation, Bewertung und mehr. Wähle einen neben der Heatmap."
-
-msgid "The other device runs a different version of Opentern. Update both, then try again."
-msgstr "Auf dem anderen Gerät läuft eine andere Version von Opentern. Aktualisiere beide und versuche es erneut."
 
 msgid "The pencil is back"
 msgstr "Der Stift ist zurück"
@@ -7014,9 +6857,6 @@ msgstr "Denkt nach"
 #, message
 msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
 msgstr "Dieser Datendienst ist in deiner Region nicht verfügbar. Ein anderer Proxy- oder VPN-Server könnte helfen."
-
-msgid "This device"
-msgstr "Dieses Gerät"
 
 msgid "This drawing and new ones go back to the standard style"
 msgstr "Diese und neue Zeichnungen erhalten wieder den Standardstil"
@@ -7114,9 +6954,6 @@ msgstr "Morgen"
 
 msgid "Tone"
 msgstr "Ton"
-
-msgid "Too many wrong codes. Start again."
-msgstr "Zu viele falsche Codes. Beginne von vorn."
 
 msgid "Took a picture of the chart"
 msgstr "Bild des Charts aufgenommen"
@@ -7237,18 +7074,6 @@ msgstr "True Range"
 
 msgid "True Strength Index"
 msgstr "True Strength Index"
-
-msgid "Trust"
-msgstr "Vertrauen"
-
-msgid "Trust {peer}?"
-msgstr "{peer} vertrauen?"
-
-msgid "Trusted devices on this network can send to this one while Opentern is open. Nothing else can see it."
-msgstr "Vertrauenswürdige Geräte in diesem Netzwerk können hierher senden, solange Opentern geöffnet ist. Andere sehen dieses Gerät nicht."
-
-msgid "Trusted {when}"
-msgstr "Vertraut seit {when}"
 
 msgid "Try again"
 msgstr "Erneut versuchen"
@@ -7459,9 +7284,6 @@ msgstr "Exponentiellen MA verwenden"
 msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
 msgstr "Nutze Googles Antigravity CLI neben Claude und Codex. Es startet dein eigenes agy mit deiner eigenen Anmeldung, sieht den Chart und nutzt dieselben Werkzeuge."
 
-msgid "Use an OTP instead"
-msgstr "Stattdessen Einmalcode verwenden"
-
 msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
 msgstr "Gib eine Adresse wie socks5://127.0.0.1:7890 oder http://127.0.0.1:7890 ein"
 
@@ -7574,9 +7396,6 @@ msgstr "Sichtbarkeit"
 msgid "Visible Average Price"
 msgstr "Sichtbarer Durchschnittspreis"
 
-msgid "Visible as {0}"
-msgstr "Sichtbar als {0}"
-
 msgid "Visual order and visibility on intervals"
 msgstr "Reihenfolge und Sichtbarkeit nach Intervall"
 
@@ -7622,23 +7441,8 @@ msgstr "WMA-Länge"
 msgid "Waiting at this price"
 msgstr "Wartet zu diesem Kurs"
 
-msgid "Waiting for Windows"
-msgstr "Warte auf Windows"
-
-msgid "Waiting for the other device"
-msgstr "Warte auf das andere Gerät"
-
 msgid "Waiting for your answer"
 msgstr "Wartet auf deine Antwort"
-
-msgid "Waiting for {name}"
-msgstr "Warte auf {name}"
-
-msgid "Waiting for {name} to accept"
-msgstr "Warte, bis {name} annimmt"
-
-msgid "Waiting for {peer}"
-msgstr "Warte auf {peer}"
 
 msgid "Waiting to buy"
 msgstr "Wartet auf Kauf"
@@ -7778,13 +7582,6 @@ msgstr "Gewinn %"
 
 msgid "Window"
 msgstr "Zeitfenster"
-
-msgid "Windows didn't allow it. Try again"
-msgstr "Windows hat es nicht erlaubt. Erneut versuchen"
-
-#, message
-msgid "Windows refused the rule."
-msgstr "Windows hat die Regel abgelehnt."
 
 msgid "Winning trades"
 msgstr "Gewinntrades"
@@ -8072,9 +7869,6 @@ msgstr "log"
 msgid "low"
 msgstr "Tief"
 
-msgid "macOS asks once. If Opentern isn't allowed, turn it on here, then try again."
-msgstr "macOS fragt einmal. Falls Opentern nicht erlaubt ist, schalte es hier ein und versuche es erneut."
-
 msgid "ohlc4"
 msgstr "macOS fragt einmal. Falls Opentern nicht erlaubt ist, schalte es hier ein und versuche es erneut."
 
@@ -8102,9 +7896,6 @@ msgstr "ggü. SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "ggü. SMA 50 %"
-
-msgid "your other device"
-msgstr "dein anderes Gerät"
 
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\nKein neuer Preis seit {1}"
@@ -8353,13 +8144,6 @@ msgstr "{mm} Min."
 msgid "{m}-minute limit"
 msgstr "{m}-Minuten-Limit"
 
-msgid "{name} declined"
-msgstr "{name} hat abgelehnt"
-
-#, message
-msgid "{name} didn't trust this device."
-msgstr "{name} hat diesem Gerät nicht vertraut."
-
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
 msgstr "{name} begrenzt die Anfragen. Neuer Versuch in {min} Min."
@@ -8422,9 +8206,6 @@ msgstr "{n}{plus} Jahr"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} Jahre"
-
-msgid "{peer} stopped sending"
-msgstr "{peer} hat das Senden beendet"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} Läufe von {combos} Kombinationen auf den {n} Balken des Charts."

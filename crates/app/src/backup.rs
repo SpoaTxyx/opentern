@@ -120,7 +120,7 @@ impl App {
         self.save_for_transfer();
         let (dir, ctx) = (self.store.dir().to_path_buf(), ctx.clone());
         std::thread::spawn(move || {
-            let device = opentern_core::handoff::device_name();
+            let device = opentern_core::device_name();
             let r = transfer::routine_backup(&dir, &folder, every, &device, today);
             if let Err(e) = &r {
                 crate::diag::note("Routine backup failed", &e.to_string());
