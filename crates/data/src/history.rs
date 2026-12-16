@@ -5,11 +5,16 @@
 //! update adds the observations that are new and keeps the vintage
 //! (when a value was published) the source reports.
 //!
-//! Tables: `series` (the catalogue: source, licence, frequency, units),
-//! `observations` (one row per series/period/vintage) and `events`
-//! (historical events, kept apart from series and market data).
-//! Updates run on a background thread when the app opens, at most
-//! twice a day, spaced out; the UI never waits for them.
+//! Tables: `series` (the catalogue: category, original source,
+//! licence, frequency, units, note), `observations` (one row per
+//! series/period/vintage) and `events` (historical events, kept apart
+//! from series and market data). Updates run on a background thread
+//! when the app opens, at most twice a day, spaced out; the UI never
+//! waits for them.
+//!
+//! Personal and local: the database is the owner's own, on their
+//! computer, for their own analysis. It is not shared, published or
+//! redistributed; the CSV export is for the owner's own use.
 
 use crate::fred::{self, Observation};
 use crate::provider::{Error, Live, Provider, Result};
@@ -67,6 +72,29 @@ impl History {
                 ON observations (series_id, date);",
         )
         .map_err(|e| Error::Bad(e.to_string()))?;
+        // Additive migration: databases from the 16-series catalogue
+        // gain the category/note columns in place. Nothing is dropped:
+        // series that leave the catalogue keep their rows and every
+        // observation already stored; they simply stop updating.
+        for (column, ddl) in [
+            (
+                "category",
+                "ALTER TABLE series ADD COLUMN category TEXT NOT NULL DEFAULT ''",
+            ),
+            ("note", "ALTER TABLE series ADD COLUMN note TEXT NOT NULL DEFAULT ''"),
+        ] {
+            let has: bool = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM pragma_table_info('series') WHERE name = ?1",
+                    params![column],
+                    |r| r.get::<_, i64>(0),
+                )
+                .map(|n| n > 0)
+                .unwrap_or(false);
+            if !has {
+                conn.execute_batch(ddl).map_err(|e| Error::Bad(e.to_string()))?;
+            }
+        }
         Ok(History {
             conn,
             path: path.to_path_buf(),
@@ -81,19 +109,40 @@ impl History {
         &self.path
     }
 
-    /// Registers the FRED catalogue (idempotent; keeps `updated_at`).
+    /// Registers the FRED catalogue (idempotent; refreshes metadata,
+    /// keeps `updated_at` and every stored observation). Series no
+    /// longer in the catalogue are left exactly as they are.
     pub fn register_catalog(&mut self) -> Result<()> {
         let tx = self.conn.transaction().map_err(db_err)?;
         for s in fred::CATALOG {
             tx.execute(
-                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted)
-                 VALUES (?1, ?2, 'FRED', 'FRED terms; cite FRED as source', ?3, ?4, ?5)
-                 ON CONFLICT(id) DO UPDATE SET name=?2, frequency=?3, units=?4, adjusted=?5",
-                params![s.id, s.name, s.frequency, s.units, s.adjusted as i64],
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
             )
             .map_err(db_err)?;
         }
         tx.commit().map_err(db_err)
+    }
+
+    /// How many series the catalogue table holds (the current
+    /// catalogue plus any retired series kept from before).
+    pub fn series_count(&self) -> usize {
+        self.conn
+            .query_row("SELECT COUNT(*) FROM series", [], |r| r.get::<_, i64>(0))
+            .unwrap_or(0) as usize
     }
 
     /// Stores observations, keeping every vintage; returns how many
@@ -179,7 +228,7 @@ impl History {
     }
 
     /// The whole database as CSV text (series, date, value, published),
-    /// for export: the data is the user's, in a format anything reads.
+    /// for the owner's own export and analysis on their computer.
     pub fn export_csv(&self) -> Result<String> {
         let mut stmt = self
             .conn
@@ -388,6 +437,57 @@ mod tests {
             value,
             published: published.map(str::to_string),
         }
+    }
+
+    #[test]
+    fn migrates_from_the_16_series_catalogue_without_losing_data() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        // A database as the 16-series catalogue left it: no
+        // category/note columns, one since-retired series (FEDFUNDS)
+        // with observations, one current series already updated.
+        {
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE series (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL,
+                    licence TEXT NOT NULL, frequency TEXT NOT NULL,
+                    units TEXT NOT NULL, adjusted INTEGER NOT NULL DEFAULT 0,
+                    updated_at INTEGER NOT NULL DEFAULT 0);
+                 CREATE TABLE observations (
+                    series_id TEXT NOT NULL REFERENCES series(id), date TEXT NOT NULL,
+                    value REAL NOT NULL, published TEXT, fetched_at INTEGER NOT NULL,
+                    PRIMARY KEY (series_id, date, published));
+                 INSERT INTO series VALUES ('FEDFUNDS', 'Fed funds effective rate',
+                    'FRED', 'FRED terms; cite FRED as source', 'monthly', 'percent', 0, 42);
+                 INSERT INTO series VALUES ('DGS10', 'US Treasury 10-year yield',
+                    'FRED', 'FRED terms; cite FRED as source', 'daily', 'percent', 0, 43);
+                 INSERT INTO observations VALUES ('FEDFUNDS', '2026-11-01', 4.1, '2026-12-01', 42);
+                 INSERT INTO observations VALUES ('DGS10', '2026-12-01', 4.2, '2026-12-02', 43);",
+            )
+            .unwrap();
+        }
+        let mut h = History::open_at(&path).unwrap();
+        h.register_catalog().unwrap();
+        // 33 current series plus the retired one, kept untouched.
+        assert_eq!(h.series_count(), 34);
+        assert_eq!(h.latest("FEDFUNDS").unwrap().value, 4.1);
+        assert_eq!(h.updated_at("FEDFUNDS"), 42);
+        // Current series keep their data and update stamp, and gain
+        // the new metadata.
+        assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
+        assert_eq!(h.updated_at("DGS10"), 43);
+        let (category, source): (String, String) = h
+            .conn
+            .query_row("SELECT category, source FROM series WHERE id = 'BAA10Y'", [], |r| {
+                Ok((r.get(0)?, r.get(1)?))
+            })
+            .unwrap();
+        assert_eq!(category, "Credit and stress");
+        assert!(source.contains("Moody"));
+        // Registering again changes nothing.
+        h.register_catalog().unwrap();
+        assert_eq!(h.series_count(), 34);
     }
 
     #[test]

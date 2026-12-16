@@ -1012,8 +1012,9 @@ impl App {
             ),
             tr("It is not affiliated with Bloomberg, TradingView or OpenBB."),
             tr(
-                "Market and economic data belong to their providers. Attributions for each source (ECB, Eurostat, FRED, SEC) will be listed here as those sources are connected.",
+                "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer.",
             ),
+            opentern_data::fred::NOTICE,
         ] {
             ui.label(egui::RichText::new(text).font(theme::regular(12.5)).color(t.text2));
             ui.add_space(2.0);

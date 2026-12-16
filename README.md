@@ -4,9 +4,9 @@
 
 # OpenDesk Terminal
 
-**Terminal financiera gratuita y de código abierto: investigación y gráficos en tu propio ordenador.**
+**Terminal financiera personal y local: investigación y gráficos en tu propio ordenador.**
 
-**A free, open-source market terminal: research and charts on your own computer.**
+**A personal, local market terminal: research and charts on your own computer.**
 
 </div>
 
@@ -20,8 +20,12 @@ en Linux) que reúne en una sola ventana:
 - **Modo Gráficos**: múltiples gráficos, temporalidades, dibujos, indicadores,
   scripts Pine/Luau/JavaScript aislados, alertas, replay y paper trading.
 
-Es local: sin cuenta y sin telemetría. Tus datos, listas y claves API se quedan
-en tu PC; solo salen las consultas a los proveedores de datos que uses.
+Es un **proyecto personal, solo para su dueño**: no se distribuye ni se
+comercializa, y no se publican releases públicas. GitHub se usa solo como
+herramienta de trabajo y compilación (CI); el repositorio es público porque
+es un fork de un proyecto público. Es local: sin cuenta y sin telemetría.
+Tus datos, listas y claves API se quedan en tu PC; solo salen las consultas
+a los proveedores de datos que uses.
 
 ## Origen y licencia
 
@@ -50,8 +54,20 @@ en Investigación. Prioridad de la primera versión: EE. UU. + cripto + macro.
 - **Macro de EE. UU.**: FRED (Reserva Federal de San Luis) con tu clave
   gratuita, guardada en el llavero del sistema y enviada solo a FRED. La app
   mantiene una base histórica local propia (`history.db`, separada de ajustes
-  y caché) con tipos, curva, inflación, empleo y spreads, actualizada
-  automáticamente; exportable a CSV.
+  y caché) con **33 series de ciclo** —recesión NBER y regla de Sahm, empleo,
+  crecimiento, inflación, tipos y curva, crédito y estrés, vivienda,
+  liquidez, dólar, petróleo y S&P 500—, cada una con su fuente original,
+  licencia, frecuencia, unidades y notas visibles en la app. Se actualiza
+  automáticamente en segundo plano (con pausas, sin bloquear la interfaz),
+  guarda la fecha de publicación/revisión de cada valor y se puede exportar
+  a CSV para tu propio análisis. Es tu base personal en tu PC: no se
+  comparte ni se republica. Avisos de licencia que conviene saber: el spread
+  high yield de ICE solo tiene unos 3 años en FRED desde abril de 2026 (para
+  historia larga de crédito está el spread Baa de Moody's, desde 1986) y el
+  S&P 500 de FRED ronda los 10 años. This product uses the FRED® API but is
+  not endorsed or certified by the Federal Reserve Bank of St. Louis. Esto
+  describe el uso previsto —personal y local—, no es una garantía jurídica:
+  mandan los términos de FRED y la licencia de cada serie.
 - **Fundamentales de EE. UU.**: SEC EDGAR, sin clave; la SEC recibe tu IP y
   la empresa consultada.
 
@@ -79,15 +95,11 @@ abajo):
   `%APPDATA%\opentern`, así que portable e instalador comparten espacio de
   trabajo.
 
-Dónde descargarlos:
-
-1. **Releases** del repositorio
-   (https://github.com/SpoaTxyx/opentern/releases), cuando haya una versión
-   publicada. Cada release lleva `SHA256SUMS` para comprobar la descarga.
-2. Antes de la primera release, desde **Actions → Release → Run workflow**
-   en GitHub (compila sin publicar): al terminar, el artefacto `windows`
-   de esa ejecución contiene el instalador y los zips. Requiere iniciar
-   sesión en GitHub y el artefacto caduca a los 90 días.
+Cómo obtenerlos (sin publicar nada): desde **Actions → Release → Run
+workflow** en GitHub, que compila sin publicar; al terminar, el artefacto
+`windows` de esa ejecución contiene el instalador y los zips. Requiere
+iniciar sesión en GitHub y el artefacto caduca a los 90 días. No se
+publican releases públicas: es una herramienta personal.
 
 ### SmartScreen
 
@@ -149,18 +161,21 @@ cargo build --release --locked
 El instalador de Windows (Inno Setup) está en `packaging/windows/` y lo
 genera `scripts/package-windows.ps1`, que antes regenera los iconos
 binarios desde el diseño SVG con `scripts/make-icons.py` (Python puro, sin
-dependencias). El workflow `Release` de GitHub Actions compila instalador
-y portables sin publicar si se lanza a mano, y publica una release al
-subir un tag `v*`.
+dependencias). El workflow `Release` de GitHub Actions se lanza a mano
+para compilar instalador y portables como artefacto privado de la
+ejecución, sin publicar releases.
 
 ## English summary
 
-OpenDesk Terminal is a free, open-source desktop market terminal (Windows
-first, also builds on Linux): a research mode (markets, crypto, macro,
-fundamentals, custom indices — in progress) and an advanced charting mode
-(drawings, indicators, sandboxed Pine/Luau/JavaScript scripts, alerts,
-replay, paper trading), sharing symbols, watchlists and layouts. It runs
-locally with no account and no telemetry; API keys stay on your computer.
+OpenDesk Terminal is a personal, local desktop market terminal (Windows
+first, also builds on Linux), built for its owner alone and never
+distributed or sold: a research mode (markets, crypto, macro,
+fundamentals, custom indices) and an advanced charting mode (drawings,
+indicators, sandboxed Pine/Luau/JavaScript scripts, alerts, replay, paper
+trading), sharing symbols, watchlists and layouts. It runs locally with
+no account and no telemetry; data and API keys stay on your computer.
+This product uses the FRED® API but is not endorsed or certified by the
+Federal Reserve Bank of St. Louis.
 
 It is an MIT-licensed fork of [Opentern](https://github.com/ahaan-shah/opentern)
 (original copyright notice kept in `LICENSE`), hardened by removing the

@@ -1,5 +1,17 @@
 # Changelog
 
+## Sin publicar
+
+- **Catálogo de ciclo de 33 series**: el módulo histórico pasa de 16 a 33
+  series de FRED (recesión, empleo, crecimiento, inflación, tipos y curva,
+  crédito y estrés, vivienda, liquidez, dólar, petróleo y S&P 500), cada
+  una con fuente original, licencia, frecuencia, unidades y notas visibles.
+  Migración aditiva: las series que salen del catálogo y sus datos guardados
+  se conservan; solo dejan de actualizarse.
+- **Modo personal local documentado**: sin distribución ni releases
+  públicas; datos y clave solo en tu PC, con atribución y aviso de la API
+  de FRED en la app y el README.
+
 ## 0.1.0 (2026-12-16)
 
 Primera versión propia de **OpenDesk Terminal**, fork de Opentern 0.3.24

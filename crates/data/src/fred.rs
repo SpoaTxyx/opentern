@@ -1,141 +1,414 @@
 //! US macro series from FRED (Federal Reserve Bank of St. Louis), the
-//! official source for the cycle catalogue: policy rates, the yield
-//! curve, inflation, jobs and credit spreads. FRED needs a free API key
-//! of the user's own (Settings → Data providers); it lives in the OS
-//! keychain and is only ever sent to api.stlouisfed.org. Without a key
-//! the app works as before and Research explains how to get one.
+//! source for the cycle catalogue: recession, jobs, growth, inflation,
+//! rates and curve, credit and stress, housing, liquidity and the
+//! market — 33 series that between them tell the whole cycle. FRED
+//! needs a free API key of the user's own (Settings → Data providers);
+//! it lives in the OS keychain and is only ever sent to
+//! api.stlouisfed.org. Without a key the app works as before and
+//! Research explains how to get one.
+//!
+//! Personal, local use: this terminal is built for its owner alone,
+//! never distributed or sold. The catalogue and its observations live
+//! in the owner's own `history.db` on their computer and are not
+//! shared or republished; each series keeps its original source and
+//! licence below so that stays visible. That is the intended use, not
+//! a legal guarantee — the FRED terms and each series' own licence
+//! still govern.
 //!
 //! Privacy: FRED receives the user's IP, their key and the series ids
 //! asked for. Nothing else leaves the computer.
 
 use crate::provider::{self, Error, Result, Shared};
 
-/// One catalogue series: what it is, in plain words, and how FRED
-/// publishes it. The initial cycle catalogue — rates and curve first,
-/// then inflation, jobs and spreads. It grows by adding rows here; the
-/// history module stores whatever the catalogue lists.
+/// The notice the FRED API terms ask applications to carry.
+pub const NOTICE: &str = "This product uses the FRED\u{ae} API but is not \
+    endorsed or certified by the Federal Reserve Bank of St. Louis.";
+
+/// One catalogue series: what it is, in plain words, who originally
+/// publishes it, and under what licence it reaches this computer via
+/// FRED. The 33-series cycle catalogue; it grows by adding rows here
+/// and the history module stores whatever the catalogue lists.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Series {
     pub id: &'static str,
     pub name: &'static str,
+    /// The block of the cycle it belongs to ("Employment", …).
+    pub category: &'static str,
+    /// The original publisher, before FRED.
+    pub source: &'static str,
     pub units: &'static str,
     pub frequency: &'static str,
     /// Seasonally adjusted at source.
     pub adjusted: bool,
+    /// Licence/attribution for this series, as shown in the app.
+    pub licence: &'static str,
+    /// What to know before reading it (history limits, revisions…).
+    pub note: &'static str,
 }
 
 pub const CATALOG: &[Series] = &[
     Series {
-        id: "FEDFUNDS",
-        name: "Fed funds effective rate",
-        units: "percent",
+        id: "USREC",
+        name: "US recession indicator (NBER)",
+        category: "Recession and cycle",
+        source: "National Bureau of Economic Research",
+        units: "1 = recession, 0 = expansion",
         frequency: "monthly",
         adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Shades recessions; announced with a long lag.",
     },
     Series {
-        id: "DGS3MO",
-        name: "US Treasury 3-month yield",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "DGS2",
-        name: "US Treasury 2-year yield",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "DGS10",
-        name: "US Treasury 10-year yield",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "DGS30",
-        name: "US Treasury 30-year yield",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "T10Y2Y",
-        name: "10-year minus 2-year Treasury spread",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "T10Y3M",
-        name: "10-year minus 3-month Treasury spread",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
-    },
-    Series {
-        id: "CPIAUCSL",
-        name: "US consumer prices (CPI)",
-        units: "index",
+        id: "SAHMREALTIME",
+        name: "Sahm rule, real time",
+        category: "Recession and cycle",
+        source: "Claudia Sahm, from Bureau of Labor Statistics data",
+        units: "percentage points",
         frequency: "monthly",
         adjusted: true,
-    },
-    Series {
-        id: "PCEPI",
-        name: "US PCE price index",
-        units: "index",
-        frequency: "monthly",
-        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "0.50 or more has marked the start of recessions.",
     },
     Series {
         id: "UNRATE",
         name: "US unemployment rate",
+        category: "Employment",
+        source: "Bureau of Labor Statistics",
         units: "percent",
         frequency: "monthly",
         adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Revised after first release.",
     },
     Series {
         id: "PAYEMS",
         name: "US nonfarm payrolls",
+        category: "Employment",
+        source: "Bureau of Labor Statistics",
         units: "thousands of jobs",
         frequency: "monthly",
         adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Read the monthly change; revised heavily.",
     },
     Series {
         id: "ICSA",
         name: "US initial jobless claims",
+        category: "Employment",
+        source: "Department of Labor",
         units: "claims",
         frequency: "weekly",
         adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Earliest layoff signal; a 4-week average reads better.",
     },
     Series {
-        id: "BAMLH0A0HYM2",
-        name: "US high-yield credit spread",
-        units: "percent",
-        frequency: "daily",
-        adjusted: false,
+        id: "CCSA",
+        name: "US continued jobless claims",
+        category: "Employment",
+        source: "Department of Labor",
+        units: "claims",
+        frequency: "weekly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Published a week later than initial claims.",
     },
     Series {
-        id: "VIXCLS",
-        name: "VIX volatility index",
-        units: "index",
-        frequency: "daily",
-        adjusted: false,
+        id: "GDPC1",
+        name: "US real GDP",
+        category: "Growth and activity",
+        source: "Bureau of Economic Analysis",
+        units: "billions of chained dollars, annual rate",
+        frequency: "quarterly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Revised several times after first release.",
     },
     Series {
         id: "INDPRO",
         name: "US industrial production",
-        units: "index",
+        category: "Growth and activity",
+        source: "Federal Reserve Board",
+        units: "index 2017=100",
         frequency: "monthly",
         adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Revised after first release.",
+    },
+    Series {
+        id: "RSAFS",
+        name: "US retail sales",
+        category: "Growth and activity",
+        source: "Census Bureau",
+        units: "millions of dollars",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Revised after first release.",
+    },
+    Series {
+        id: "CPIAUCSL",
+        name: "US consumer prices (CPI)",
+        category: "Inflation",
+        source: "Bureau of Labor Statistics",
+        units: "index 1982-84=100",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "An index: chart the year-on-year change for inflation.",
+    },
+    Series {
+        id: "CPILFESL",
+        name: "US core consumer prices (CPI)",
+        category: "Inflation",
+        source: "Bureau of Labor Statistics",
+        units: "index 1982-84=100",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Excludes food and energy; chart the year-on-year change.",
+    },
+    Series {
+        id: "PCEPILFE",
+        name: "US core PCE price index",
+        category: "Inflation",
+        source: "Bureau of Economic Analysis",
+        units: "index 2017=100",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "The Fed's preferred inflation gauge, core version.",
+    },
+    Series {
+        id: "DFF",
+        name: "Federal funds effective rate",
+        category: "Rates and curve",
+        source: "Federal Reserve Board",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "The policy rate in force.",
+    },
+    Series {
+        id: "DGS2",
+        name: "US Treasury 2-year yield",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "",
+    },
+    Series {
+        id: "DGS10",
+        name: "US Treasury 10-year yield",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "",
+    },
+    Series {
+        id: "T10Y2Y",
+        name: "10-year minus 2-year Treasury spread",
+        category: "Rates and curve",
+        source: "FRED, from Federal Reserve Board (H.15) yields",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Negative means the curve is inverted.",
+    },
+    Series {
+        id: "T10Y3M",
+        name: "10-year minus 3-month Treasury spread",
+        category: "Rates and curve",
+        source: "FRED, from Federal Reserve Board (H.15) yields",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "The inversion the Fed watches; negative means inverted.",
+    },
+    Series {
+        id: "DFII10",
+        name: "US 10-year real yield (TIPS)",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Real financial conditions.",
+    },
+    Series {
+        id: "T10YIE",
+        name: "10-year breakeven inflation",
+        category: "Rates and curve",
+        source: "FRED, from Federal Reserve Board (H.15) yields",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Market-implied inflation over 10 years.",
+    },
+    Series {
+        id: "BAA10Y",
+        name: "Moody's Baa corporate bond spread",
+        category: "Credit and stress",
+        source: "Moody's, via FRED",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Moody's data via FRED; personal use on this computer, do not redistribute.",
+        note: "Baa yield minus the 10-year Treasury; history since 1986.",
+    },
+    Series {
+        id: "BAMLH0A0HYM2",
+        name: "US high-yield credit spread (ICE BofA)",
+        category: "Credit and stress",
+        source: "ICE BofA, via FRED",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "ICE BofA data via FRED; personal use on this computer, do not redistribute.",
+        note: "Only about 3 years in FRED since Apr 2026 (ICE licence); use BAA10Y for long credit history.",
+    },
+    Series {
+        id: "NFCI",
+        name: "Chicago Fed financial conditions index",
+        category: "Credit and stress",
+        source: "Federal Reserve Bank of Chicago",
+        units: "index",
+        frequency: "weekly",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "105 indicators in one; 0 is average conditions. Re-estimated.",
+    },
+    Series {
+        id: "STLFSI4",
+        name: "St. Louis Fed financial stress index",
+        category: "Credit and stress",
+        source: "Federal Reserve Bank of St. Louis",
+        units: "index",
+        frequency: "weekly",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "18 stress series in one; 0 is normal stress. Re-estimated.",
+    },
+    Series {
+        id: "VIXCLS",
+        name: "VIX volatility index",
+        category: "Credit and stress",
+        source: "Cboe, via FRED",
+        units: "index",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Cboe data via FRED; personal use on this computer, do not redistribute.",
+        note: "Implied volatility of the S&P 500.",
     },
     Series {
         id: "HOUST",
         name: "US housing starts",
+        category: "Housing and consumer",
+        source: "Census Bureau",
         units: "thousands, annual rate",
         frequency: "monthly",
         adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Classic leading indicator; revised after first release.",
+    },
+    Series {
+        id: "PERMIT",
+        name: "US building permits",
+        category: "Housing and consumer",
+        source: "Census Bureau",
+        units: "thousands, annual rate",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Leads housing starts; revised after first release.",
+    },
+    Series {
+        id: "MORTGAGE30US",
+        name: "US 30-year fixed mortgage rate",
+        category: "Housing and consumer",
+        source: "Freddie Mac, via FRED",
+        units: "percent",
+        frequency: "weekly",
+        adjusted: false,
+        licence: "Freddie Mac data via FRED; personal use on this computer, do not redistribute.",
+        note: "The housing-rates channel.",
+    },
+    Series {
+        id: "UMCSENT",
+        name: "Consumer sentiment (Michigan)",
+        category: "Housing and consumer",
+        source: "University of Michigan, via FRED",
+        units: "index 1966Q1=100",
+        frequency: "monthly",
+        adjusted: false,
+        licence: "University of Michigan data via FRED; personal use on this computer, do not redistribute.",
+        note: "Household sentiment.",
+    },
+    Series {
+        id: "M2SL",
+        name: "US money stock M2",
+        category: "Liquidity, dollar and commodities",
+        source: "Federal Reserve Board",
+        units: "billions of dollars",
+        frequency: "monthly",
+        adjusted: true,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Broad liquidity; chart the year-on-year change.",
+    },
+    Series {
+        id: "WALCL",
+        name: "Federal Reserve balance sheet",
+        category: "Liquidity, dollar and commodities",
+        source: "Federal Reserve Board",
+        units: "millions of dollars",
+        frequency: "weekly",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "QE/QT in one series.",
+    },
+    Series {
+        id: "DTWEXBGS",
+        name: "Nominal broad US dollar index",
+        category: "Liquidity, dollar and commodities",
+        source: "Federal Reserve Board",
+        units: "index Jan 2006=100",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "The dollar against 26 currencies.",
+    },
+    Series {
+        id: "DCOILWTICO",
+        name: "Crude oil WTI",
+        category: "Liquidity, dollar and commodities",
+        source: "Energy Information Administration",
+        units: "dollars per barrel",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Energy and imported inflation.",
+    },
+    Series {
+        id: "SP500",
+        name: "S&P 500",
+        category: "Market",
+        source: "S&P Dow Jones Indices, via FRED",
+        units: "index",
+        frequency: "daily",
+        adjusted: false,
+        licence: "S&P Dow Jones Indices data via FRED; personal use on this computer, do not redistribute.",
+        note: "Only about 10 years in FRED (S&P licence); not a long-run index.",
     },
 ];
 
@@ -173,7 +446,8 @@ pub fn parse_observations(v: &serde_json::Value) -> Vec<Observation> {
 
 /// Fetches one series' observations since `from` (`YYYY-MM-DD`; empty =
 /// FRED's whole history). One request; the caller spaces them out
-/// (FRED allows 120/minute, the catalogue is ~16 series).
+/// (FRED allows 120/minute; the 33-series catalogue is spaced well
+/// under that, one request at a time).
 pub fn fetch(key: &str, id: &str, from: &str) -> Result<Vec<Observation>> {
     let mut url = format!(
         "https://api.stlouisfed.org/fred/series/observations?series_id={id}&api_key={key}&file_type=json&sort_order=asc"
@@ -216,5 +490,40 @@ mod tests {
         ids.dedup();
         assert_eq!(ids.len(), CATALOG.len());
         assert!(series("DGS10").is_some());
+    }
+
+    #[test]
+    fn catalogue_is_the_33_cycle_series_with_metadata() {
+        assert_eq!(CATALOG.len(), 33);
+        // Every block of the cycle is present.
+        for block in [
+            "Recession and cycle",
+            "Employment",
+            "Growth and activity",
+            "Inflation",
+            "Rates and curve",
+            "Credit and stress",
+            "Housing and consumer",
+            "Liquidity, dollar and commodities",
+            "Market",
+        ] {
+            assert!(CATALOG.iter().any(|s| s.category == block), "missing block {block}");
+        }
+        // Metadata is complete enough to show provenance per series.
+        for s in CATALOG {
+            assert!(!s.name.is_empty() && !s.source.is_empty(), "{}", s.id);
+            assert!(!s.units.is_empty() && !s.licence.is_empty(), "{}", s.id);
+            assert!(
+                ["daily", "weekly", "monthly", "quarterly"].contains(&s.frequency),
+                "{}",
+                s.id
+            );
+        }
+        // The licence-limited series carry their warning.
+        assert!(series("BAMLH0A0HYM2").unwrap().note.contains("3 years"));
+        assert!(series("BAA10Y").unwrap().note.contains("1986"));
+        assert!(series("SP500").unwrap().note.contains("10 years"));
+        assert!(series("VIXCLS").unwrap().licence.contains("Cboe"));
+        assert!(NOTICE.contains("FRED"));
     }
 }
