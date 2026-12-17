@@ -1,7 +1,7 @@
 //! US macro series from FRED (Federal Reserve Bank of St. Louis), the
 //! source for the cycle catalogue: recession, jobs, growth, inflation,
 //! rates and curve, credit and stress, housing, liquidity and the
-//! market — 33 series that between them tell the whole cycle. FRED
+//! market — 36 series that between them tell the whole cycle. FRED
 //! needs a free API key of the user's own (Settings → Data providers);
 //! it lives in the OS keychain and is only ever sent to
 //! api.stlouisfed.org. Without a key the app works as before and
@@ -26,7 +26,7 @@ pub const NOTICE: &str = "This product uses the FRED\u{ae} API but is not \
 
 /// One catalogue series: what it is, in plain words, who originally
 /// publishes it, and under what licence it reaches this computer via
-/// FRED. The 33-series cycle catalogue; it grows by adding rows here
+/// FRED. The 36-series cycle catalogue; it grows by adding rows here
 /// and the history module stores whatever the catalogue lists.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Series {
@@ -191,6 +191,17 @@ pub const CATALOG: &[Series] = &[
         note: "The policy rate in force.",
     },
     Series {
+        id: "DGS3MO",
+        name: "US Treasury 3-month yield",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Short end of the curve; the bill the Fed's stance anchors.",
+    },
+    Series {
         id: "DGS2",
         name: "US Treasury 2-year yield",
         category: "Rates and curve",
@@ -202,6 +213,17 @@ pub const CATALOG: &[Series] = &[
         note: "",
     },
     Series {
+        id: "DGS5",
+        name: "US Treasury 5-year yield",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Belly of the curve.",
+    },
+    Series {
         id: "DGS10",
         name: "US Treasury 10-year yield",
         category: "Rates and curve",
@@ -211,6 +233,17 @@ pub const CATALOG: &[Series] = &[
         adjusted: false,
         licence: "Public data via FRED; cite FRED and the original source.",
         note: "",
+    },
+    Series {
+        id: "DGS30",
+        name: "US Treasury 30-year yield",
+        category: "Rates and curve",
+        source: "US Treasury, via the Federal Reserve Board (H.15)",
+        units: "percent",
+        frequency: "daily",
+        adjusted: false,
+        licence: "Public data via FRED; cite FRED and the original source.",
+        note: "Long end: term premium and fiscal supply live here.",
     },
     Series {
         id: "T10Y2Y",
@@ -493,8 +526,8 @@ mod tests {
     }
 
     #[test]
-    fn catalogue_is_the_33_cycle_series_with_metadata() {
-        assert_eq!(CATALOG.len(), 33);
+    fn catalogue_is_the_36_cycle_series_with_metadata() {
+        assert_eq!(CATALOG.len(), 36);
         // Every block of the cycle is present.
         for block in [
             "Recession and cycle",

@@ -27,6 +27,31 @@ pub struct CompanyFacts {
     pub net_income: Option<(f64, i64)>,
     pub assets: Option<(f64, i64)>,
     pub equity: Option<(f64, i64)>,
+    pub gross_profit: Option<(f64, i64)>,
+    pub operating_income: Option<(f64, i64)>,
+    /// Cash and equivalents at the fiscal year end.
+    pub cash: Option<(f64, i64)>,
+    /// Long-term debt, non-current part.
+    pub long_term_debt: Option<(f64, i64)>,
+    /// Diluted earnings per share (USD per share).
+    pub eps_diluted: Option<(f64, i64)>,
+}
+
+impl CompanyFacts {
+    /// Net margin of the latest filed year, when revenue and net
+    /// income belong to the same fiscal year.
+    pub fn net_margin(&self) -> Option<f64> {
+        let (rev, fy) = self.revenue?;
+        let (net, fy2) = self.net_income?;
+        (fy == fy2 && rev != 0.0).then(|| net / rev)
+    }
+
+    /// Return on equity of the latest filed year, same-year only.
+    pub fn roe(&self) -> Option<f64> {
+        let (net, fy) = self.net_income?;
+        let (eq, fy2) = self.equity?;
+        (fy == fy2 && eq != 0.0).then(|| net / eq)
+    }
 }
 
 /// Finds a ticker in EDGAR's `company_tickers.json` reply.
@@ -69,6 +94,11 @@ pub fn parse_facts(v: &serde_json::Value, cik: u64) -> CompanyFacts {
         net_income: annual(v, "NetIncomeLoss"),
         assets: annual(v, "Assets"),
         equity: annual(v, "StockholdersEquity"),
+        gross_profit: annual(v, "GrossProfit"),
+        operating_income: annual(v, "OperatingIncomeLoss"),
+        cash: annual(v, "CashAndCashEquivalentsAtCarryingValue"),
+        long_term_debt: annual(v, "LongTermDebtNoncurrent"),
+        eps_diluted: annual(v, "EarningsPerShareDiluted"),
     }
 }
 
@@ -116,6 +146,12 @@ mod tests {
                 ]}},
                 "NetIncomeLoss": {"units": {"USD": [
                     {"val": 25.0, "fy": 2025, "fp": "FY", "form": "10-K"}
+                ]}},
+                "StockholdersEquity": {"units": {"USD": [
+                    {"val": 50.0, "fy": 2025, "fp": "FY", "form": "10-K"}
+                ]}},
+                "EarningsPerShareDiluted": {"units": {"USD/shares": [
+                    {"val": 6.5, "fy": 2025, "fp": "FY", "form": "10-K"}
                 ]}}
             }}
         });
@@ -124,5 +160,9 @@ mod tests {
         assert_eq!(f.revenue, Some((120.0, 2025)));
         assert_eq!(f.net_income, Some((25.0, 2025)));
         assert_eq!(f.assets, None);
+        assert_eq!(f.eps_diluted, Some((6.5, 2025)));
+        // Derived ratios only from same-year figures.
+        assert!((f.net_margin().unwrap() - 25.0 / 120.0).abs() < 1e-9);
+        assert!((f.roe().unwrap() - 0.5).abs() < 1e-9);
     }
 }

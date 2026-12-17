@@ -54,7 +54,7 @@ en Investigación. Prioridad de la primera versión: EE. UU. + cripto + macro.
 - **Macro de EE. UU.**: FRED (Reserva Federal de San Luis) con tu clave
   gratuita, guardada en el llavero del sistema y enviada solo a FRED. La app
   mantiene una base histórica local propia (`history.db`, separada de ajustes
-  y caché) con **33 series de ciclo** —recesión NBER y regla de Sahm, empleo,
+  y caché) con **36 series de ciclo** —recesión NBER y regla de Sahm, empleo,
   crecimiento, inflación, tipos y curva, crédito y estrés, vivienda,
   liquidez, dólar, petróleo y S&P 500—, cada una con su fuente original,
   licencia, frecuencia, unidades y notas visibles en la app. Se actualiza
@@ -113,7 +113,10 @@ programa nuevo sin firma; el código es abierto y puedes compilarlo tú.
 
 - Al abrirla arranca en **español**. Arriba tienes el selector
   **Investigación / Gráficos** (también Alt+M); el símbolo y las listas se
-  comparten entre modos.
+  comparten entre modos. Para pasarla a **inglés**, pulsa **EN** en la
+  barra superior, junto a Ajustes (vuelve con **ES**); el cambio es al
+  momento, conserva layout y símbolo, y se recuerda entre arranques. El
+  selector completo está en **Ajustes → General → Idioma**.
 - La cripto funciona sin claves. Para la macro de EE. UU., crea una clave
   gratuita en https://fredaccount.stlouisfed.org (API Keys) y pégala en
   **Ajustes → Proveedores de datos**. Se guarda solo en el llavero de tu
@@ -124,7 +127,12 @@ programa nuevo sin firma; el código es abierto y puedes compilarlo tú.
   listas, layouts, alertas, índices y claves no salen del PC. Sin cuenta
   y sin telemetría.
 - Prueba tu **índice propio** (Índices → Nuevo índice) y un **ratio**
-  escribiendo `AAPL/SPY` o `BTCUSDT/ETHUSDT` en el buscador.
+  escribiendo `AAPL/SPY` o `BTCUSDT/ETHUSDT` en el buscador. En
+  Investigación, la franja inferior muestra el panel macro con la
+  variación frente a la lectura anterior, la **curva de tipos** del
+  Tesoro (3M–30Y, con aviso si está invertida) y la ficha SEC del
+  símbolo de EE. UU. abierto. Qué funciones de terminal faltan y en qué
+  orden: `docs/hoja-de-ruta-terminal.md`.
 
 ### Desinstalar
 

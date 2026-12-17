@@ -2045,6 +2045,9 @@ msgstr "Длина EMA"
 msgid "EOM"
 msgstr ""
 
+msgid "EPS (diluted)"
+msgstr ""
+
 msgid "EPS estimate {0}"
 msgstr "Прогноз EPS {0}"
 
@@ -2376,6 +2379,9 @@ msgstr "Исполнять заявки на закрытии бара"
 msgid "Fills"
 msgstr "Заливки"
 
+msgid "Fills in once the FRED database updates."
+msgstr ""
+
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "Исполняет ордера на прошлых барах по меньшим барам внутри них, как увеличение баров в TradingView"
 
@@ -2451,7 +2457,7 @@ msgstr "Франкфурт"
 msgid "Free float"
 msgstr "Free float"
 
-msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 33 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 36 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
 msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
@@ -2921,6 +2927,9 @@ msgstr ""
 msgid "Interactive Brokers"
 msgstr ""
 
+msgid "Interface language"
+msgstr ""
+
 msgid "Interval"
 msgstr "Интервал"
 
@@ -2932,6 +2941,9 @@ msgstr "Перевернуть"
 
 msgid "Invert scale"
 msgstr "Перевернуть шкалу"
+
+msgid "Inverted curve · {date}"
+msgstr ""
 
 msgid "Istanbul"
 msgstr "Стамбул"
@@ -3126,6 +3138,9 @@ msgstr "Последняя ребалансировка: {0}."
 
 msgid "Later"
 msgstr "Позже"
+
+msgid "Latest release · {date}"
+msgstr ""
 
 msgid "Layout {n}"
 msgstr "Макет {n}"
@@ -3329,6 +3344,9 @@ msgstr "Длинная позиция"
 
 msgid "Long {0}"
 msgstr "Лонг {0}"
+
+msgid "Long-term debt"
+msgstr ""
 
 msgid "Los Angeles"
 msgstr "Лос-Анджелес"
@@ -3895,6 +3913,9 @@ msgstr "Чистый объём"
 msgid "Net income"
 msgstr ""
 
+msgid "Net margin"
+msgstr ""
+
 msgid "Net profit"
 msgstr "Чистая прибыль"
 
@@ -4405,6 +4426,9 @@ msgstr "Теперь Opentern ищет новую версию каждые 6 ч
 
 msgid "Open|price"
 msgstr "Открытие"
+
+msgid "Operating income"
+msgstr ""
 
 msgid "Optimize"
 msgstr "Оптимизация"
@@ -5870,6 +5894,9 @@ msgstr "Источник"
 msgid "Source code"
 msgstr "Исходный код"
 
+msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
+msgstr ""
+
 msgid "Special hours"
 msgstr "Особые часы"
 
@@ -6654,6 +6681,9 @@ msgstr ""
 
 msgid "US Markets"
 msgstr "Рынки США"
+
+msgid "US Treasury yield curve · FRED (H.15)"
+msgstr ""
 
 msgid "US index futures"
 msgstr "Фьючерсы на индексы США"

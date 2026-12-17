@@ -2045,6 +2045,9 @@ msgstr "Longitud de la EMA"
 msgid "EOM"
 msgstr ""
 
+msgid "EPS (diluted)"
+msgstr "BPA (diluido)"
+
 msgid "EPS estimate {0}"
 msgstr "EPS estimado {0}"
 
@@ -2376,6 +2379,9 @@ msgstr "Ejecutar órdenes al cierre de barra"
 msgid "Fills"
 msgstr "Rellenos"
 
+msgid "Fills in once the FRED database updates."
+msgstr "Se rellena cuando la base de FRED se actualice."
+
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "Ejecuta las órdenes en barras pasadas siguiendo las barras más pequeñas que contienen, como la lupa de barras de TradingView"
 
@@ -2451,8 +2457,8 @@ msgstr ""
 msgid "Free float"
 msgstr "Capital flotante"
 
-msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 33 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
-msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de 33 series de ciclo de EE. UU. (recesión, empleo, inflación, tipos, crédito, vivienda, liquidez), actualizada por sí sola solo en este ordenador: los datos y tu clave nunca salen de él, y nada se comparte ni se republica. Sin ella, todo lo demás funciona como antes."
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 36 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de 36 series de ciclo de EE. UU. (recesión, empleo, inflación, tipos, crédito, vivienda, liquidez), actualizada por sí sola solo en este ordenador: los datos y tu clave nunca salen de él, y nada se comparte ni se republica. Sin ella, todo lo demás funciona como antes."
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "Precios en tiempo real gratis (IEX). Claves: app.alpaca.markets → API keys."
@@ -2921,6 +2927,9 @@ msgstr "Se instala para tu usuario sin pedir administrador, o funciona desde una
 msgid "Interactive Brokers"
 msgstr ""
 
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
 msgid "Interval"
 msgstr "Intervalo"
 
@@ -2932,6 +2941,9 @@ msgstr "Invertir"
 
 msgid "Invert scale"
 msgstr "Invertir escala"
+
+msgid "Inverted curve · {date}"
+msgstr "Curva invertida · {date}"
 
 msgid "Istanbul"
 msgstr "Estambul"
@@ -3126,6 +3138,9 @@ msgstr "Último reajuste: {0}."
 
 msgid "Later"
 msgstr "Más adelante"
+
+msgid "Latest release · {date}"
+msgstr "Última publicación · {date}"
 
 msgid "Layout {n}"
 msgstr "Diseño {n}"
@@ -3329,6 +3344,9 @@ msgstr "Posición larga"
 
 msgid "Long {0}"
 msgstr "Largo {0}"
+
+msgid "Long-term debt"
+msgstr "Deuda a largo plazo"
 
 msgid "Los Angeles"
 msgstr "Los Ángeles"
@@ -3895,6 +3913,9 @@ msgstr "Volumen neto"
 msgid "Net income"
 msgstr "Beneficio neto"
 
+msgid "Net margin"
+msgstr "Margen neto"
+
 msgid "Net profit"
 msgstr "Beneficio neto"
 
@@ -4405,6 +4426,9 @@ msgstr "Opentern ahora busca una nueva versión cada 6 horas, no solo al iniciar
 
 msgid "Open|price"
 msgstr "Apertura"
+
+msgid "Operating income"
+msgstr "Beneficio operativo"
 
 msgid "Optimize"
 msgstr "Optimizar"
@@ -5870,6 +5894,9 @@ msgstr "Fuente"
 msgid "Source code"
 msgstr "Código fuente"
 
+msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
+msgstr "Español por defecto. ES / EN en la barra superior cambia al momento, conservando tu layout y tu símbolo; la elección se recuerda."
+
 msgid "Special hours"
 msgstr "Horario especial"
 
@@ -6416,7 +6443,7 @@ msgid "This strategy can't be compiled for other symbols."
 msgstr "Esta estrategia no se puede compilar para otros símbolos."
 
 msgid "This strategy can't be rerun in the lab yet. Pine, Luau and JavaScript strategies work."
-msgstr ""
+msgstr "Esta estrategia aún no se puede repetir en el laboratorio. Las de Pine, Luau y JavaScript sí funcionan."
 
 msgid "This strategy has no inputs to vary."
 msgstr "Esta estrategia no tiene parámetros que variar."
@@ -6654,6 +6681,9 @@ msgstr ""
 
 msgid "US Markets"
 msgstr "Mercados de EE. UU."
+
+msgid "US Treasury yield curve · FRED (H.15)"
+msgstr "Curva de tipos del Tesoro de EE. UU. · FRED (H.15)"
 
 msgid "US index futures"
 msgstr "Futuros de índices de EE. UU."

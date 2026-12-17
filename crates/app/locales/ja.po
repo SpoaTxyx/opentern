@@ -2045,6 +2045,9 @@ msgstr "EMA 期間"
 msgid "EOM"
 msgstr ""
 
+msgid "EPS (diluted)"
+msgstr ""
+
 msgid "EPS estimate {0}"
 msgstr "EPS 予想 {0}"
 
@@ -2376,6 +2379,9 @@ msgstr "足の終値で注文を約定"
 msgid "Fills"
 msgstr "塗り"
 
+msgid "Fills in once the FRED database updates."
+msgstr ""
+
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "過去のバーの注文を、その中の小さなバーに従って約定させます（TradingView のバーマグニファイアと同じ）"
 
@@ -2451,7 +2457,7 @@ msgstr "フランクフルト"
 msgid "Free float"
 msgstr "浮動株"
 
-msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 33 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 36 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
 msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
@@ -2921,6 +2927,9 @@ msgstr ""
 msgid "Interactive Brokers"
 msgstr ""
 
+msgid "Interface language"
+msgstr ""
+
 msgid "Interval"
 msgstr "時間足"
 
@@ -2932,6 +2941,9 @@ msgstr "反転"
 
 msgid "Invert scale"
 msgstr "スケールを反転"
+
+msgid "Inverted curve · {date}"
+msgstr ""
 
 msgid "Istanbul"
 msgstr "イスタンブール"
@@ -3126,6 +3138,9 @@ msgstr "前回のリバランス: {0}。"
 
 msgid "Later"
 msgstr "それ以降"
+
+msgid "Latest release · {date}"
+msgstr ""
 
 msgid "Layout {n}"
 msgstr "レイアウト {n}"
@@ -3329,6 +3344,9 @@ msgstr "買いポジション"
 
 msgid "Long {0}"
 msgstr "ロング {0}"
+
+msgid "Long-term debt"
+msgstr ""
 
 msgid "Los Angeles"
 msgstr "ロサンゼルス"
@@ -3895,6 +3913,9 @@ msgstr "純出来高"
 msgid "Net income"
 msgstr ""
 
+msgid "Net margin"
+msgstr ""
+
 msgid "Net profit"
 msgstr "純利益"
 
@@ -4405,6 +4426,9 @@ msgstr "Opentern は起動時だけでなく、6 時間ごとに新しいリリ�
 
 msgid "Open|price"
 msgstr "始値"
+
+msgid "Operating income"
+msgstr ""
 
 msgid "Optimize"
 msgstr "最適化"
@@ -5870,6 +5894,9 @@ msgstr "ソース"
 msgid "Source code"
 msgstr "ソースコード"
 
+msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
+msgstr ""
+
 msgid "Special hours"
 msgstr "特別時間"
 
@@ -6654,6 +6681,9 @@ msgstr ""
 
 msgid "US Markets"
 msgstr "米国市場"
+
+msgid "US Treasury yield curve · FRED (H.15)"
+msgstr ""
 
 msgid "US index futures"
 msgstr "米国株価指数先物"

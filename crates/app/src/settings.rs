@@ -406,6 +406,14 @@ impl App {
         crate::dialogs::section(ui, t, tr("Language"));
         ui.add_space(4.0);
         self.language_settings(ui);
+        ui.add_space(4.0);
+        ui.label(
+            egui::RichText::new(tr(
+                "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered.",
+            ))
+            .color(t.text3)
+            .size(11.5),
+        );
         ui.add_space(22.0);
         crate::dialogs::section(ui, t, tr("Folders"));
         ui.add_space(4.0);

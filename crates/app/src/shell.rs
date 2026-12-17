@@ -489,6 +489,30 @@ impl App {
             crate::titlebar::toggle_fullscreen(ui.ctx(), self.own_titlebar);
         }
         w::vdivider(ui, t);
+        // ES / EN at hand: most market reading is in English, so the
+        // interface language switches here without opening Settings.
+        // The choice is saved and the layout and symbol stay put; the
+        // full picker (system, other languages) lives in Settings.
+        // Drawn right to left, so EN first leaves ES on its left.
+        for lang in [crate::i18n::Lang::English, crate::i18n::Lang::Spanish] {
+            let on = crate::i18n::current() == lang;
+            if w::bar_toggle(
+                ui,
+                t,
+                None,
+                lang.code().to_uppercase().as_str(),
+                tr("Interface language"),
+                on,
+            )
+            .clicked()
+                && !on
+            {
+                if let Err(e) = self.store.set_value(crate::i18n::KEY, lang.code()) {
+                    crate::diag::crumb(format!("couldn't save the language: {e}"));
+                }
+                self.set_language(lang, ui.ctx());
+            }
+        }
         // The layout's name with a caret, as on TradingView; a folder
         // icon when the bar is short of room.
         let name = elide(&self.layout_name, 18);

@@ -2,6 +2,18 @@
 
 ## Sin publicar
 
+- **Inglés de primera clase**: conmutador **ES/EN** en la barra superior
+  (cambio al momento, conserva layout y símbolo, se recuerda); el
+  defecto sigue siendo español y el selector completo sigue en Ajustes.
+- **Curva de tipos y panel de ciclo**: curva del Tesoro 3M–30Y en
+  Investigación desde la base local (entran DGS3MO, DGS5 y DGS30 al
+  catálogo, 36 series), aviso de curva invertida y variación frente a
+  la lectura anterior en cada serie macro.
+- **Ficha SEC ampliada**: beneficio bruto y operativo, caja, deuda a
+  largo plazo, BPA diluido, margen neto y ROE del último ejercicio.
+- **Hoja de ruta de terminal** en `docs/hoja-de-ruta-terminal.md`: qué
+  hay, qué falta con fuente gratuita y qué no es viable gratis.
+
 - **Catálogo de ciclo de 33 series**: el módulo histórico pasa de 16 a 33
   series de FRED (recesión, empleo, crecimiento, inflación, tipos y curva,
   crédito y estrés, vivienda, liquidez, dólar, petróleo y S&P 500), cada
