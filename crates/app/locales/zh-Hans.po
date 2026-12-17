@@ -1356,6 +1356,12 @@ msgstr "平仓"
 msgid "Close|price"
 msgstr "收盘"
 
+msgid "CoinGecko refused the key. Check it is a Demo key and save again."
+msgstr ""
+
+msgid "CoinGecko · crypto breadth (optional)"
+msgstr ""
+
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase 没有 {0} K 线"
@@ -1428,6 +1434,12 @@ msgstr "脚本编辑器中的自动补全"
 
 msgid "Confirm inputs"
 msgstr "确认输入"
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected · last sync {date}"
+msgstr ""
 
 msgid "Connecting"
 msgstr "连接中"
@@ -1767,6 +1779,9 @@ msgstr "数据调整"
 msgid "Data providers"
 msgstr "数据提供商"
 
+msgid "Data sources"
+msgstr ""
+
 msgid "Data window"
 msgstr "数据窗口"
 
@@ -1958,6 +1973,9 @@ msgstr "正在下载 {0}"
 msgid "Downloading {0} ({1}%)"
 msgstr "正在下载 {0}（{1}%）"
 
+msgid "Downloads by itself into the local database; no key needed."
+msgstr ""
+
 msgid "Downtrend Highlighter"
 msgstr "下降趋势高亮"
 
@@ -2090,6 +2108,9 @@ msgstr "简易波动指标"
 msgid "Easter Monday"
 msgstr "复活节星期一"
 
+msgid "Economic calendar"
+msgstr ""
+
 msgid "Edit alert"
 msgstr "编辑警报"
 
@@ -2181,6 +2202,9 @@ msgstr "权益"
 msgid "Eraser"
 msgstr "橡皮擦"
 
+msgid "Error at last check/sync"
+msgstr ""
+
 msgid "Est. {0}"
 msgstr "预期 {0}"
 
@@ -2192,6 +2216,12 @@ msgstr ""
 
 msgid "Europe"
 msgstr "欧洲"
+
+msgid "Europe macro"
+msgstr ""
+
+msgid "Europe macro · ECB and Eurostat (no key)"
+msgstr ""
 
 msgid "Even trades"
 msgstr "持平交易"
@@ -2232,6 +2262,9 @@ msgstr "每次"
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "其余内容已导入，但这台电脑无法保存这些脚本：{0}。请在另一台设备上重命名后重新导出。"
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
 
 msgid "Exact prices and dates for drawings"
 msgstr "绘图的精确价格和日期"
@@ -2304,10 +2337,6 @@ msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
 
 msgid "FRED · US macro and cycle data"
-msgstr ""
-
-#, message
-msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
 msgstr ""
 
 msgid "Factor"
@@ -2454,6 +2483,12 @@ msgstr "前进一根 K 线"
 msgid "Frankfurt"
 msgstr "法兰克福"
 
+msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgstr ""
+
+msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
+msgstr ""
+
 msgid "Free float"
 msgstr "自由流通"
 
@@ -2492,6 +2527,9 @@ msgstr "全屏"
 
 msgid "Fullscreen mode (Shift F)"
 msgstr "全屏模式 (Shift F)"
+
+msgid "Fundamentals"
+msgstr ""
 
 #, message
 msgid "Fundamentals: {e}"
@@ -3044,6 +3082,9 @@ msgstr "肯特纳通道"
 msgid "Key ID"
 msgstr "密钥 ID"
 
+msgid "Key saved · adapter not active yet"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
@@ -3542,6 +3583,9 @@ msgid "Market"
 msgstr "市价"
 
 msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
+msgstr ""
+
+msgid "Market breadth"
 msgstr ""
 
 msgid "Market cap"
@@ -4058,6 +4102,9 @@ msgstr "未来四个月没有假日。"
 msgid "No indices yet"
 msgstr "暂无指数"
 
+msgid "No key saved"
+msgstr ""
+
 msgid "No lists match"
 msgstr "没有匹配的列表"
 
@@ -4157,6 +4204,9 @@ msgstr "购买力不足，无法下单。"
 
 msgid "Not enough weeks of history yet"
 msgstr "历史周数尚不足"
+
+msgid "Not implemented yet"
+msgstr ""
 
 msgid "Not set up"
 msgstr "未设置"
@@ -5003,6 +5053,12 @@ msgstr "比率"
 msgid "Ray"
 msgstr "射线"
 
+msgid "Ready, no key needed"
+msgstr ""
+
+msgid "Ready, no key · last sync {date}"
+msgstr ""
+
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "使用 Upstox 账户获取印度实时价格。在 upstox.com/developer 创建应用并粘贴访问令牌（有效期至次日早晨）。"
 
@@ -5529,6 +5585,9 @@ msgstr "搜索列表"
 msgid "Search shows prices"
 msgstr "搜索显示价格"
 
+msgid "Search sources…"
+msgstr ""
+
 msgid "Seasonality"
 msgstr "季节性"
 
@@ -6008,6 +6067,9 @@ msgstr "斯德哥尔摩"
 msgid "Stocks"
 msgstr "股票"
 
+msgid "Stocks and forex"
+msgstr ""
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "来自 B3 的股票、FII 和 ETF，延迟 15 分钟。搜索 PETR4 这样的代码即可。"
 
@@ -6317,6 +6379,10 @@ msgstr "取色器新增“自定义”标签：色谱、色相条、hex 和 RGB�
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "数据服务返回错误 ({c})。"
+
+#, message
+msgid "The data service answered with an error ({status})."
+msgstr ""
 
 #, message
 msgid "The data service is limiting requests. Trying again in {min} min."
@@ -6655,6 +6721,12 @@ msgstr "成交额（估算）"
 msgid "Turnover on the Volume indicator"
 msgstr "成交量指标显示成交额"
 
+msgid "Twelve Data refused the key. Check it and save again."
+msgstr ""
+
+msgid "Twelve Data · stocks and forex (optional)"
+msgstr ""
+
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
 msgstr "新增两家加密货币交易所，免费实时：图表、自选价格、警报和订单流。"
 
@@ -6690,6 +6762,9 @@ msgstr "美国股指期货"
 
 msgid "US large caps"
 msgstr "美国大盘股"
+
+msgid "US macro and cycle"
+msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
@@ -6741,6 +6816,9 @@ msgstr "涨跌长度"
 
 msgid "Upcoming"
 msgstr "即将到来"
+
+msgid "Upcoming US releases · FRED calendar"
+msgstr ""
 
 msgid "Update available"
 msgstr "有可用更新"
@@ -7311,6 +7389,9 @@ msgstr "下穿"
 msgid "delay unknown"
 msgstr ""
 
+msgid "delayed"
+msgstr ""
+
 msgid "delayed ~{min} min"
 msgstr ""
 
@@ -7325,6 +7406,9 @@ msgstr "从"
 
 msgid "high"
 msgstr "最高"
+
+msgid "historical"
+msgstr ""
 
 msgid "hl2"
 msgstr ""
@@ -7373,6 +7457,9 @@ msgstr ""
 
 msgid "open"
 msgstr "开盘"
+
+msgid "real time"
+msgstr ""
 
 msgid "real-time"
 msgstr ""
@@ -7667,6 +7754,10 @@ msgstr "{n}{plus} 年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} 根K线，{2} · {3}°"

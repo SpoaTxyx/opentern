@@ -71,6 +71,10 @@ pub struct Overview {
     /// Latest macro readings from the local history database, and when
     /// they were read (refreshed while Research shows).
     macro_rows: Vec<MacroRow>,
+    /// Europe macro rows (ECB + Eurostat), read with the US ones.
+    europe_rows: Vec<MacroRow>,
+    /// Upcoming US release dates from the local calendar.
+    releases: Vec<opentern_data::fred::Release>,
     /// The Treasury curve's latest points, read with the macro rows.
     curve: Vec<opentern_data::history::CurvePoint>,
     macro_at: Option<Instant>,
@@ -680,19 +684,30 @@ impl App {
             self.overview.macro_at = Some(Instant::now());
             let history = opentern_data::history::History::open().ok();
             self.overview.curve = history.as_ref().map(|h| h.yield_curve()).unwrap_or_default();
-            self.overview.macro_rows = opentern_data::registry::macro_catalog()
-                .into_iter()
-                .map(|i| {
-                    let id = i.id.trim_start_matches("FRED:").to_string();
-                    let latest = history.as_ref().and_then(|h| {
-                        h.latest(&id).map(|o| {
-                            let prev = h.previous(&id).map(|p| p.value);
-                            (o.date, o.value, prev)
-                        })
-                    });
-                    (format!("{} ({})", i.name, id), latest)
-                })
+            let row = |i: &opentern_core::instrument::Instrument| {
+                // FRED series store under their bare id; Europe under
+                // the full symbol.
+                let key = i.id.trim_start_matches("FRED:").to_string();
+                let latest = history.as_ref().and_then(|h| {
+                    h.latest(&key).map(|o| {
+                        let prev = h.previous(&key).map(|p| p.value);
+                        (o.date, o.value, prev)
+                    })
+                });
+                (format!("{} ({})", i.name, i.id), latest)
+            };
+            let catalog = opentern_data::registry::macro_catalog();
+            self.overview.macro_rows = catalog.iter().filter(|i| i.id.starts_with("FRED:")).map(&row).collect();
+            self.overview.europe_rows = catalog
+                .iter()
+                .filter(|i| !i.id.starts_with("FRED:"))
+                .map(&row)
                 .collect();
+            let today = opentern_data::history::today_utc(opentern_data::provider_now_ms());
+            self.overview.releases = history
+                .as_ref()
+                .map(|h| h.upcoming_releases(&today, 6))
+                .unwrap_or_default();
         }
         // SEC facts for a US symbol, once per ticker.
         let sym = self.chart.symbol.clone();
@@ -709,7 +724,7 @@ impl App {
         c.set_clip_rect(area.intersect(ui.clip_rect()));
         c.horizontal_top(|ui| {
             ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.44);
+                ui.set_width(area.width() * 0.30);
                 ui.label(
                     egui::RichText::new(tr("US macro · FRED (official releases)"))
                         .font(theme::medium(12.5))
@@ -749,7 +764,69 @@ impl App {
                 }
             });
             ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.26);
+                ui.set_width(area.width() * 0.30);
+                ui.label(
+                    egui::RichText::new(tr("Europe macro · ECB and Eurostat (no key)"))
+                        .font(theme::medium(12.5))
+                        .color(t.text2),
+                );
+                let have_eu = self.overview.europe_rows.iter().any(|(_, v)| v.is_some());
+                egui::ScrollArea::vertical()
+                    .id_salt("europe-macro")
+                    .max_height(area.height() - 24.0)
+                    .show(ui, |ui| {
+                        if !have_eu {
+                            ui.label(
+                                egui::RichText::new(tr(
+                                    "Downloads by itself into the local database; no key needed.",
+                                ))
+                                .color(t.text3)
+                                .size(11.5),
+                            );
+                        }
+                        for (name, latest) in &self.overview.europe_rows {
+                            if let Some((date, value, prev)) = latest {
+                                let delta = prev
+                                    .map(|p| {
+                                        let d = value - p;
+                                        let arrow = if d > 0.0 {
+                                            "\u{25b2}"
+                                        } else if d < 0.0 {
+                                            "\u{25bc}"
+                                        } else {
+                                            "="
+                                        };
+                                        format!("  {arrow} {d:+.2}")
+                                    })
+                                    .unwrap_or_default();
+                                ui.label(
+                                    egui::RichText::new(format!(
+                                        "{name}: {value:.2}{delta} ({date})"
+                                    ))
+                                    .color(t.text3)
+                                    .size(11.5),
+                                );
+                            }
+                        }
+                        if !self.overview.releases.is_empty() {
+                            ui.add_space(4.0);
+                            ui.label(
+                                egui::RichText::new(tr("Upcoming US releases · FRED calendar"))
+                                    .font(theme::medium(12.0))
+                                    .color(t.text2),
+                            );
+                            for r in &self.overview.releases {
+                                ui.label(
+                                    egui::RichText::new(format!("{} · {}", r.date, r.name))
+                                        .color(t.text3)
+                                        .size(11.5),
+                                );
+                            }
+                        }
+                    });
+            });
+            ui.vertical(|ui| {
+                ui.set_width(area.width() * 0.18);
                 ui.label(
                     egui::RichText::new(tr("US Treasury yield curve · FRED (H.15)"))
                         .font(theme::medium(12.5))

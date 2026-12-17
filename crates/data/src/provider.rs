@@ -496,7 +496,7 @@ pub(crate) fn read_text(ws: &mut Socket, alive: &mut Alive) -> Result<Option<Str
     Ok(got)
 }
 
-pub(crate) fn now_ms() -> i64 {
+pub fn now_ms() -> i64 {
     jiff::Timestamp::now().as_millisecond()
 }
 
@@ -545,6 +545,51 @@ pub(crate) fn page_back(mut fetch: impl FnMut(i64) -> Result<Vec<Bar>>, end: i64
         out.drain(..out.len() - n);
     }
     Ok(out)
+}
+
+/// A GET whose reply is text (SDMX-CSV from the ECB/Eurostat), in
+/// its turn at the service (`limits`), errors as `get_json`'s do.
+pub(crate) fn get_text(agent: &ureq::Agent, url: &str) -> Result<String> {
+    let svc = limits::service(url);
+    limits::wait(svc)?;
+    let mut resp = agent
+        .get(url)
+        .header("Accept", "text/csv")
+        .config()
+        .http_status_as_error(false)
+        .build()
+        .call()
+        .map_err(|e| match e {
+            ureq::Error::Timeout(_) | ureq::Error::BodyStalled => Error::Offline,
+            ureq::Error::Io(_)
+            | ureq::Error::HostNotFound
+            | ureq::Error::ConnectionFailed
+            | ureq::Error::Tls(_)
+            | ureq::Error::Rustls(_)
+            | ureq::Error::Protocol(_) => Error::Offline,
+            e => Error::Bad(e.to_string()),
+        })?;
+    let status = resp.status().as_u16();
+    if let Some(f) = limited(svc, &resp) {
+        return Err(fail_error(f));
+    }
+    if status == 451 {
+        return Err(Error::Blocked);
+    }
+    if status >= 400 {
+        return Err(Error::Bad(format!(
+            "The data service answered with an error ({status})."
+        )));
+    }
+    let text = resp
+        .body_mut()
+        .with_config()
+        .limit(64 * 1024 * 1024)
+        .read_to_string()
+        .map_err(|_| Error::Offline)?;
+    mark_ok();
+    svc.answered();
+    Ok(text)
 }
 
 /// Up to `n` bars older than `end`, as `page_back`, but asking for several

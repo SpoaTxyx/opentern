@@ -496,6 +496,62 @@ pub fn fetch(key: &str, id: &str, from: &str) -> Result<Vec<Observation>> {
     Ok(parse_observations(&v))
 }
 
+/// One upcoming (or recent) data publication from FRED's release
+/// calendar: which release, and the date it is published. FRED
+/// gives a date only — no hour, no timezone — so the app shows a
+/// date and never invents a time.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Release {
+    pub name: String,
+    /// Publication date, `YYYY-MM-DD`.
+    pub date: String,
+}
+
+/// Parses a `releases/dates` reply, keeping dates from `from`
+/// (`YYYY-MM-DD`) on, oldest first, one row per release per date.
+pub fn parse_releases(v: &serde_json::Value, from: &str) -> Vec<Release> {
+    let Some(rows) = v["release_dates"].as_array() else {
+        return Vec::new();
+    };
+    let mut out: Vec<Release> = rows
+        .iter()
+        .filter_map(|r| {
+            let date = r["date"].as_str()?.to_string();
+            (date.as_str() >= from).then(|| Release {
+                name: r["release_name"].as_str().unwrap_or_default().to_string(),
+                date,
+            })
+        })
+        .filter(|r| !r.name.is_empty())
+        .collect();
+    out.sort_by(|a, b| a.date.cmp(&b.date).then(a.name.cmp(&b.name)));
+    out.dedup();
+    out
+}
+
+/// Fetches the release calendar from `from` to `to` (dates). Needs
+/// `include_release_dates_with_no_data=true`, or future dates with
+/// no data yet are left out — which is the whole point here.
+pub fn fetch_releases(key: &str, from: &str, to: &str) -> Result<Vec<Release>> {
+    let url = format!(
+        "https://api.stlouisfed.org/fred/releases/dates?api_key={key}&file_type=json         &realtime_start={from}&realtime_end={to}         &include_release_dates_with_no_data=true         &order_by=release_date&sort_order=asc&limit=1000"
+    );
+    let v = provider::get_json(&Shared, &url).map_err(|e| match e {
+        Error::Bad(_) => Error::Bad("FRED refused the key. Check it in Settings → Data providers.".into()),
+        e => e,
+    })?;
+    Ok(parse_releases(&v, from))
+}
+
+/// One cheap request proving a FRED key works (Settings check).
+pub fn check(key: &str) -> Result<()> {
+    let url = format!("https://api.stlouisfed.org/fred/releases/dates?api_key={key}&file_type=json&limit=1");
+    provider::get_json(&Shared, &url).map(|_| ()).map_err(|e| match e {
+        Error::Bad(_) => Error::Bad(crate::provider::KEY_REFUSED.into()),
+        e => e,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -514,6 +570,24 @@ mod tests {
         assert_eq!(obs[0].value, 4.12);
         assert_eq!(obs[0].published.as_deref(), Some("2026-12-01"));
         assert_eq!(obs[1].published, None);
+    }
+
+    #[test]
+    fn parses_the_release_calendar_from_a_date_on() {
+        let v: serde_json::Value = serde_json::json!({
+            "release_dates": [
+                {"release_id": 10, "release_name": "Consumer Price Index", "date": "2026-12-10"},
+                {"release_id": 50, "release_name": "Employment Situation", "date": "2027-01-08"},
+                {"release_id": 10, "release_name": "Consumer Price Index", "date": "2027-01-13"},
+                {"release_id": 10, "release_name": "Consumer Price Index", "date": "2027-01-13"},
+                {"release_id": 99, "date": "2027-01-20"}
+            ]
+        });
+        let got = parse_releases(&v, "2026-12-17");
+        assert_eq!(got.len(), 2, "past, duplicate and nameless rows go");
+        assert_eq!(got[0].name, "Employment Situation");
+        assert_eq!(got[1].date, "2027-01-13");
+        assert!(parse_releases(&serde_json::json!({}), "2026-01-01").is_empty());
     }
 
     #[test]

@@ -5,6 +5,7 @@
 //! Macro series from the FRED catalogue register alongside traded
 //! assets, so Research and the chart legend read one truth.
 
+use crate::europe;
 use crate::fred;
 use crate::hub::delayed_minutes;
 use opentern_core::Symbol;
@@ -139,6 +140,34 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 ),
             }
         }
+        "ECB" | "ESTAT" => match europe::series(&sym.id) {
+            Some(s) => provenance(
+                if ex == "ECB" { "ECB" } else { "Eurostat" },
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                if s.adjusted {
+                    "seasonally adjusted"
+                } else {
+                    "not seasonally adjusted"
+                },
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                if ex == "ECB" { "ECB" } else { "Eurostat" },
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                if ex == "ECB" {
+                    "Source: ECB statistics."
+                } else {
+                    "Source: Eurostat."
+                },
+            ),
+        },
         "NASDAQ" | "NYSE" | "AMEX" => {
             let c = crate::hub::credentials();
             if c.alpaca.is_some() {
@@ -220,7 +249,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if sym.exchange() == "FRED" {
+        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT") {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -229,20 +258,28 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
     }
 }
 
-/// The FRED catalogue as registered instruments (`FRED:DGS10`, …).
+/// The macro catalogues as registered instruments: FRED
+/// (`FRED:DGS10`, …) then Europe (`ECB:DFR`, `ESTAT:HICP_EA`, …).
 pub fn macro_catalog() -> Vec<Instrument> {
-    fred::CATALOG
-        .iter()
-        .map(|s| {
-            let sym = Symbol::bare(&format!("FRED:{}", s.id));
-            Instrument {
-                id: sym.id.clone(),
-                name: s.name.to_string(),
-                kind: InstrumentKind::MacroSeries,
-                provenance: provenance_for(&sym),
-            }
-        })
-        .collect()
+    let fred = fred::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(&format!("FRED:{}", s.id));
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    let europe = europe::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(s.id);
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    fred.chain(europe).collect()
 }
 
 #[cfg(test)]
@@ -299,8 +336,8 @@ mod tests {
     #[test]
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
-        assert_eq!(cat.len(), 36);
-        assert_eq!(cat.len(), fred::CATALOG.len());
+        assert_eq!(cat.len(), fred::CATALOG.len() + europe::CATALOG.len());
+        assert_eq!(cat.len(), 49);
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
         assert_eq!(dgs10.provenance.label(), "FRED · official releases");
@@ -311,5 +348,13 @@ mod tests {
         assert!(hy.provenance.detail().contains("ICE BofA"));
         assert!(hy.provenance.detail().contains("3 years"));
         assert!(hy.provenance.endpoint.contains("Credit and stress"));
+        // Europe registers the same way, keyless and attributed.
+        let dfr = cat.iter().find(|i| i.id == "ECB:DFR").unwrap();
+        assert_eq!(dfr.kind, InstrumentKind::MacroSeries);
+        assert_eq!(dfr.provenance.label(), "ECB · official releases");
+        assert!(dfr.provenance.detail().contains("Source: ECB statistics"));
+        let hicp = cat.iter().find(|i| i.id == "ESTAT:HICP_ES").unwrap();
+        assert_eq!(hicp.provenance.provider, "Eurostat");
+        assert!(hicp.provenance.detail().contains("prc_hicp_minr"));
     }
 }

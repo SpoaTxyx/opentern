@@ -24,6 +24,9 @@ pub enum Keyed {
     Oanda,
     Upstox,
     Ibkr,
+    Fred,
+    CoinGecko,
+    TwelveData,
 }
 
 /// What's wrong with a provider's key or its service.
@@ -42,7 +45,15 @@ pub enum Problem {
 }
 
 impl Keyed {
-    pub const ALL: [Keyed; 4] = [Keyed::Alpaca, Keyed::Oanda, Keyed::Upstox, Keyed::Ibkr];
+    pub const ALL: [Keyed; 7] = [
+        Keyed::Alpaca,
+        Keyed::Oanda,
+        Keyed::Upstox,
+        Keyed::Ibkr,
+        Keyed::Fred,
+        Keyed::CoinGecko,
+        Keyed::TwelveData,
+    ];
 
     /// Its name as Settings shows it (a brand: not translated).
     pub fn name(self) -> &'static str {
@@ -51,6 +62,9 @@ impl Keyed {
             Keyed::Oanda => "OANDA",
             Keyed::Upstox => "Upstox",
             Keyed::Ibkr => "IBKR",
+            Keyed::Fred => "FRED",
+            Keyed::CoinGecko => "CoinGecko",
+            Keyed::TwelveData => "Twelve Data",
         }
     }
 
@@ -72,6 +86,9 @@ impl Keyed {
                 Ok(false) => Some(Problem::NotLoggedIn),
                 Err(e) => Some(problem(e)),
             },
+            Keyed::Fred => done(crate::fred::check(c.fred.as_ref()?)),
+            Keyed::CoinGecko => done(crate::sources::check_coingecko(c.coingecko.as_ref()?)),
+            Keyed::TwelveData => done(crate::sources::check_twelvedata(c.twelvedata.as_ref()?)),
         })
     }
 }

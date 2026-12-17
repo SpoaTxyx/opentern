@@ -729,7 +729,7 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
-    if sym.exchange() == "FRED" {
+    if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT") {
         // A macro series charts from the local historical database
         // (and can be a ratio's leg); no network on this path.
         return Arc::new(crate::history::FredSeries);

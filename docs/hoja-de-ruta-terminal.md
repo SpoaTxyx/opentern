@@ -20,29 +20,30 @@ what already exists here, and what free sources can honestly support.*
   (vintages, actualización automática, exportación personal), curva de
   tipos y panel de ciclo en Investigación.
 - Fundamentales SEC EDGAR sin clave en Investigación.
+- Europa sin clave: BCE (tipos, €STR, curva AAA, EUR/USD) y Eurostat
+  (HICP, PIB, desempleo eurozona/España) en la base local.
+- Calendario económico: próximas fechas de publicación EE. UU. (FRED).
+- Catálogo de fuentes en Ajustes → Proveedores de datos, con estado
+  real de conexión/sincronización por fuente.
 - Interfaz en español por defecto, conmutador ES/EN en la barra
   superior y selector completo en Ajustes.
 
 ## Siguiente, por orden / Next, in order
 
-1. **Calendario económico** (próximas publicaciones): fechas de
-   publicación FRED por serie y calendario oficial BLS/BEA/Fed sin
-   clave. Valor alto para el ciclo; riesgo bajo.
-2. **Amplitud de mercado** (breadth): % de valores sobre su media,
+1. **Amplitud de mercado** (breadth): % de valores sobre su media,
    nuevos máximos/mínimos desde el universo del heatmap. Sin fuente
    nueva; cálculo local sobre precios ya pedidos, con retraso visible.
-3. **Europa**: BCE y Eurostat sin clave (tipos, inflación, PIB) en el
-   mismo módulo histórico, con su procedencia.
-4. **Más ciclo**: ampliar el catálogo hacia 100+ métricas (vivienda,
+   CoinGecko (clave guardada) daría la amplitud cripto agregada.
+2. **Más ciclo**: ampliar el catálogo hacia 100+ métricas (vivienda,
    crédito al consumo, inventarios, encuestas regionales Fed) y
    eventos históricos (recesiones sombreadas en gráficos macro).
-5. **Resultados (earnings)**: calendario y sorpresas desde SEC/fuentes
+3. **Resultados (earnings)**: calendario y sorpresas desde SEC/fuentes
    gratuitas con retraso etiquetado; estimaciones de analistas no.
-6. **Renta fija**: bonos del Tesoro por vencimiento ya en la curva;
+4. **Renta fija**: bonos del Tesoro por vencimiento ya en la curva;
    spreads corporativos con historia larga (Baa) ya catalogados.
-7. **Scripts Pine prioritarios** del propietario: probar y corregir
+5. **Scripts Pine prioritarios** del propietario: probar y corregir
    equivalencias concretas.
-8. **Alertas con el PC apagado**: exige un servicio externo; decisión
+6. **Alertas con el PC apagado**: exige un servicio externo; decisión
    pendiente, no antes de necesitarlo de verdad.
 
 ## Fuera por decisión del propietario / Out by owner decision

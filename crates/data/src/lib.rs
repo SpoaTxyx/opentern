@@ -14,6 +14,7 @@ pub mod coinbase;
 pub mod creds;
 pub mod demo;
 pub mod earnings;
+pub mod europe;
 pub mod expr;
 pub mod feeds;
 pub mod fred;
@@ -38,8 +39,10 @@ pub mod provider;
 pub mod registry;
 pub mod resample;
 pub mod sec;
+pub mod sources;
 pub mod upstox;
 pub mod yahoo;
 
 pub use creds::Credentials;
 pub use hub::{Event, Hub, Request, Status, Waker};
+pub use provider::now_ms as provider_now_ms;

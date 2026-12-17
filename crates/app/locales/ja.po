@@ -1356,6 +1356,12 @@ msgstr "決済"
 msgid "Close|price"
 msgstr "終値"
 
+msgid "CoinGecko refused the key. Check it is a Demo key and save again."
+msgstr ""
+
+msgid "CoinGecko · crypto breadth (optional)"
+msgstr ""
+
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbaseに{0}足はありません"
@@ -1428,6 +1434,12 @@ msgstr "スクリプトエディターの入力補完"
 
 msgid "Confirm inputs"
 msgstr "入力を確認"
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected · last sync {date}"
+msgstr ""
 
 msgid "Connecting"
 msgstr "接続中"
@@ -1767,6 +1779,9 @@ msgstr "データの調整"
 msgid "Data providers"
 msgstr "データプロバイダー"
 
+msgid "Data sources"
+msgstr ""
+
 msgid "Data window"
 msgstr "データウィンドウ"
 
@@ -1958,6 +1973,9 @@ msgstr "{0} をダウンロードしています"
 msgid "Downloading {0} ({1}%)"
 msgstr "{0} をダウンロードしています（{1}%）"
 
+msgid "Downloads by itself into the local database; no key needed."
+msgstr ""
+
 msgid "Downtrend Highlighter"
 msgstr "下降トレンドの強調"
 
@@ -2090,6 +2108,9 @@ msgstr "イーズ・オブ・ムーブメント"
 msgid "Easter Monday"
 msgstr "イースターマンデー"
 
+msgid "Economic calendar"
+msgstr ""
+
 msgid "Edit alert"
 msgstr "アラートを編集"
 
@@ -2181,6 +2202,9 @@ msgstr "資産"
 msgid "Eraser"
 msgstr "消しゴム"
 
+msgid "Error at last check/sync"
+msgstr ""
+
 msgid "Est. {0}"
 msgstr "予想 {0}"
 
@@ -2192,6 +2216,12 @@ msgstr ""
 
 msgid "Europe"
 msgstr "ヨーロッパ"
+
+msgid "Europe macro"
+msgstr ""
+
+msgid "Europe macro · ECB and Eurostat (no key)"
+msgstr ""
 
 msgid "Even trades"
 msgstr "損益なしトレード"
@@ -2232,6 +2262,9 @@ msgstr "毎回"
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "ほかはすべて取り込みましたが、このコンピューターでは次のスクリプトを保存できません: {0}。もう一方のデバイスで名前を変えて再度エクスポートしてください。"
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
 
 msgid "Exact prices and dates for drawings"
 msgstr "描画の正確な価格と日付"
@@ -2304,10 +2337,6 @@ msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
 
 msgid "FRED · US macro and cycle data"
-msgstr ""
-
-#, message
-msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
 msgstr ""
 
 msgid "Factor"
@@ -2454,6 +2483,12 @@ msgstr "1本進める"
 msgid "Frankfurt"
 msgstr "フランクフルト"
 
+msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgstr ""
+
+msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
+msgstr ""
+
 msgid "Free float"
 msgstr "浮動株"
 
@@ -2492,6 +2527,9 @@ msgstr "全画面"
 
 msgid "Fullscreen mode (Shift F)"
 msgstr "全画面モード (Shift F)"
+
+msgid "Fundamentals"
+msgstr ""
 
 #, message
 msgid "Fundamentals: {e}"
@@ -3044,6 +3082,9 @@ msgstr "ケルトナーチャネル"
 msgid "Key ID"
 msgstr "キーID"
 
+msgid "Key saved · adapter not active yet"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
@@ -3542,6 +3583,9 @@ msgid "Market"
 msgstr "成行"
 
 msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
+msgstr ""
+
+msgid "Market breadth"
 msgstr ""
 
 msgid "Market cap"
@@ -4058,6 +4102,9 @@ msgstr "今後4か月に休場日はありません。"
 msgid "No indices yet"
 msgstr "指数はまだありません"
 
+msgid "No key saved"
+msgstr ""
+
 msgid "No lists match"
 msgstr "一致するリストはありません"
 
@@ -4157,6 +4204,9 @@ msgstr "この注文には買付余力が足りません。"
 
 msgid "Not enough weeks of history yet"
 msgstr "まだ十分な週数の履歴がありません"
+
+msgid "Not implemented yet"
+msgstr ""
 
 msgid "Not set up"
 msgstr "未設定"
@@ -5003,6 +5053,12 @@ msgstr "比率"
 msgid "Ray"
 msgstr "レイ"
 
+msgid "Ready, no key needed"
+msgstr ""
+
+msgid "Ready, no key · last sync {date}"
+msgstr ""
+
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
 
@@ -5529,6 +5585,9 @@ msgstr "リストを検索"
 msgid "Search shows prices"
 msgstr "検索に価格を表示"
 
+msgid "Search sources…"
+msgstr ""
+
 msgid "Seasonality"
 msgstr "季節性"
 
@@ -6008,6 +6067,9 @@ msgstr "ストックホルム"
 msgid "Stocks"
 msgstr "株式"
 
+msgid "Stocks and forex"
+msgstr ""
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "B3の株式、FII、ETF（15分遅れ）。PETR4のようなティッカーで検索できます。"
 
@@ -6317,6 +6379,10 @@ msgstr "カラーピッカーに「カスタム」タブを追加。スペクト
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "データサービスがエラーを返しました ({c})。"
+
+#, message
+msgid "The data service answered with an error ({status})."
+msgstr ""
 
 #, message
 msgid "The data service is limiting requests. Trying again in {min} min."
@@ -6655,6 +6721,12 @@ msgstr "売買代金（推定）"
 msgid "Turnover on the Volume indicator"
 msgstr "出来高インジケーターに売買代金"
 
+msgid "Twelve Data refused the key. Check it and save again."
+msgstr ""
+
+msgid "Twelve Data · stocks and forex (optional)"
+msgstr ""
+
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
 msgstr "暗号資産の取引所が 2 つ増えました。無料でリアルタイム：チャート、ウォッチリストの価格、アラート、オーダーフロー。"
 
@@ -6690,6 +6762,9 @@ msgstr "米国株価指数先物"
 
 msgid "US large caps"
 msgstr "米国大型株"
+
+msgid "US macro and cycle"
+msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
@@ -6741,6 +6816,9 @@ msgstr "UpDown 期間"
 
 msgid "Upcoming"
 msgstr "今後の予定"
+
+msgid "Upcoming US releases · FRED calendar"
+msgstr ""
 
 msgid "Update available"
 msgstr "更新があります"
@@ -7311,6 +7389,9 @@ msgstr "下抜け"
 msgid "delay unknown"
 msgstr ""
 
+msgid "delayed"
+msgstr ""
+
 msgid "delayed ~{min} min"
 msgstr ""
 
@@ -7325,6 +7406,9 @@ msgstr "開始"
 
 msgid "high"
 msgstr "高値"
+
+msgid "historical"
+msgstr ""
 
 msgid "hl2"
 msgstr ""
@@ -7373,6 +7457,9 @@ msgstr ""
 
 msgid "open"
 msgstr "始値"
+
+msgid "real time"
+msgstr ""
 
 msgid "real-time"
 msgstr ""
@@ -7667,6 +7754,10 @@ msgstr "{n}{plus}年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars}本、{2} · {3}°"

@@ -1356,6 +1356,12 @@ msgstr "स्क्वेयर ऑफ़"
 msgid "Close|price"
 msgstr "बंद"
 
+msgid "CoinGecko refused the key. Check it is a Demo key and save again."
+msgstr ""
+
+msgid "CoinGecko · crypto breadth (optional)"
+msgstr ""
+
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase के पास {0} बार नहीं हैं"
@@ -1428,6 +1434,12 @@ msgstr "स्क्रिप्ट एडिटर में कम्प्ल
 
 msgid "Confirm inputs"
 msgstr "इनपुट की पुष्टि करें"
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected · last sync {date}"
+msgstr ""
 
 msgid "Connecting"
 msgstr "जुड़ रहा है"
@@ -1767,6 +1779,9 @@ msgstr "डेटा संशोधन"
 msgid "Data providers"
 msgstr "डेटा प्रदाता"
 
+msgid "Data sources"
+msgstr ""
+
 msgid "Data window"
 msgstr "डेटा विंडो"
 
@@ -1958,6 +1973,9 @@ msgstr "{0} डाउनलोड हो रहा है"
 msgid "Downloading {0} ({1}%)"
 msgstr "{0} डाउनलोड हो रहा है ({1}%)"
 
+msgid "Downloads by itself into the local database; no key needed."
+msgstr ""
+
 msgid "Downtrend Highlighter"
 msgstr "डाउनट्रेंड हाइलाइटर"
 
@@ -2090,6 +2108,9 @@ msgstr "ईज़ ऑफ़ मूवमेंट"
 msgid "Easter Monday"
 msgstr "ईस्टर सोमवार"
 
+msgid "Economic calendar"
+msgstr ""
+
 msgid "Edit alert"
 msgstr "अलर्ट संपादित करें"
 
@@ -2181,6 +2202,9 @@ msgstr "इक्विटी"
 msgid "Eraser"
 msgstr "रबर"
 
+msgid "Error at last check/sync"
+msgstr ""
+
 msgid "Est. {0}"
 msgstr "अनु. {0}"
 
@@ -2192,6 +2216,12 @@ msgstr ""
 
 msgid "Europe"
 msgstr "यूरोप"
+
+msgid "Europe macro"
+msgstr ""
+
+msgid "Europe macro · ECB and Eurostat (no key)"
+msgstr ""
 
 msgid "Even trades"
 msgstr "बराबरी वाले ट्रेड"
@@ -2232,6 +2262,9 @@ msgstr "हर बार"
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "बाकी सब आ गया, पर यह कंप्यूटर ये स्क्रिप्ट नहीं सहेज सकता: {0}। दूसरे डिवाइस पर नाम बदलकर फिर निर्यात करें।"
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
 
 msgid "Exact prices and dates for drawings"
 msgstr "ड्रॉइंग के लिए सटीक भाव और तारीख"
@@ -2304,10 +2337,6 @@ msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
 
 msgid "FRED · US macro and cycle data"
-msgstr ""
-
-#, message
-msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
 msgstr ""
 
 msgid "Factor"
@@ -2454,6 +2483,12 @@ msgstr "एक बार आगे"
 msgid "Frankfurt"
 msgstr "फ़्रैंकफ़र्ट"
 
+msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgstr ""
+
+msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
+msgstr ""
+
 msgid "Free float"
 msgstr "फ़्री फ़्लोट"
 
@@ -2492,6 +2527,9 @@ msgstr "पूर्ण स्क्रीन"
 
 msgid "Fullscreen mode (Shift F)"
 msgstr "पूर्ण स्क्रीन मोड (Shift F)"
+
+msgid "Fundamentals"
+msgstr ""
 
 #, message
 msgid "Fundamentals: {e}"
@@ -3044,6 +3082,9 @@ msgstr "केल्टनर चैनल"
 msgid "Key ID"
 msgstr "कुंजी आईडी"
 
+msgid "Key saved · adapter not active yet"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
@@ -3542,6 +3583,9 @@ msgid "Market"
 msgstr "मार्केट"
 
 msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
+msgstr ""
+
+msgid "Market breadth"
 msgstr ""
 
 msgid "Market cap"
@@ -4058,6 +4102,9 @@ msgstr "अगले चार महीनों में कोई अवक�
 msgid "No indices yet"
 msgstr "अभी कोई सूचकांक नहीं"
 
+msgid "No key saved"
+msgstr ""
+
 msgid "No lists match"
 msgstr "कोई सूची मेल नहीं खाती"
 
@@ -4157,6 +4204,9 @@ msgstr "इस ऑर्डर के लिए क्रय शक्ति क
 
 msgid "Not enough weeks of history yet"
 msgstr "अभी पर्याप्त हफ़्तों का इतिहास नहीं"
+
+msgid "Not implemented yet"
+msgstr ""
 
 msgid "Not set up"
 msgstr "सेट नहीं है"
@@ -5003,6 +5053,12 @@ msgstr "अनुपात"
 msgid "Ray"
 msgstr "किरण"
 
+msgid "Ready, no key needed"
+msgstr ""
+
+msgid "Ready, no key · last sync {date}"
+msgstr ""
+
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox खाते से भारतीय रियल-टाइम भाव। upstox.com/developer पर ऐप बनाकर उसका एक्सेस टोकन पेस्ट करें (अगली सुबह तक चलता है)।"
 
@@ -5529,6 +5585,9 @@ msgstr "सूचियाँ खोजें"
 msgid "Search shows prices"
 msgstr "खोज में भाव दिखते हैं"
 
+msgid "Search sources…"
+msgstr ""
+
 msgid "Seasonality"
 msgstr "मौसमी रुझान"
 
@@ -6008,6 +6067,9 @@ msgstr "स्टॉकहोम"
 msgid "Stocks"
 msgstr "शेयर"
 
+msgid "Stocks and forex"
+msgstr ""
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "B3 के शेयर, FII और ETF, 15 मिनट की देरी से। PETR4 जैसा टिकर खोजें।"
 
@@ -6317,6 +6379,10 @@ msgstr "रंग चयनकर्ता में कस्टम टैब �
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "डेटा सेवा ने त्रुटि दी ({c})।"
+
+#, message
+msgid "The data service answered with an error ({status})."
+msgstr ""
 
 #, message
 msgid "The data service is limiting requests. Trying again in {min} min."
@@ -6655,6 +6721,12 @@ msgstr "टर्नओवर (अनुमानित)"
 msgid "Turnover on the Volume indicator"
 msgstr "वॉल्यूम इंडिकेटर पर टर्नओवर"
 
+msgid "Twelve Data refused the key. Check it and save again."
+msgstr ""
+
+msgid "Twelve Data · stocks and forex (optional)"
+msgstr ""
+
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
 msgstr "दो और क्रिप्टो एक्सचेंज, मुफ़्त और लाइव: चार्ट, वॉचलिस्ट के भाव, अलर्ट और ऑर्डर फ़्लो।"
 
@@ -6690,6 +6762,9 @@ msgstr "अमेरिकी इंडेक्स फ़्यूचर्स"
 
 msgid "US large caps"
 msgstr "अमेरिकी लार्ज कैप"
+
+msgid "US macro and cycle"
+msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
@@ -6741,6 +6816,9 @@ msgstr "UpDown लंबाई"
 
 msgid "Upcoming"
 msgstr "आगामी"
+
+msgid "Upcoming US releases · FRED calendar"
+msgstr ""
 
 msgid "Update available"
 msgstr "अपडेट उपलब्ध"
@@ -7311,6 +7389,9 @@ msgstr "नीचे पार किया"
 msgid "delay unknown"
 msgstr ""
 
+msgid "delayed"
+msgstr ""
+
 msgid "delayed ~{min} min"
 msgstr ""
 
@@ -7325,6 +7406,9 @@ msgstr "से"
 
 msgid "high"
 msgstr "उच्च"
+
+msgid "historical"
+msgstr ""
 
 msgid "hl2"
 msgstr ""
@@ -7373,6 +7457,9 @@ msgstr ""
 
 msgid "open"
 msgstr "खुला"
+
+msgid "real time"
+msgstr ""
 
 msgid "real-time"
 msgstr ""
@@ -7667,6 +7754,10 @@ msgstr "{n}{plus} वर्ष"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "चार्ट के {n} बार पर {combos} संयोजनों में से {p} रन।"
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} बार, {2} · {3}°"

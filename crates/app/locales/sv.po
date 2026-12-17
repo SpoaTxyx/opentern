@@ -1356,6 +1356,12 @@ msgstr "Stäng"
 msgid "Close|price"
 msgstr "Stängning"
 
+msgid "CoinGecko refused the key. Check it is a Demo key and save again."
+msgstr ""
+
+msgid "CoinGecko · crypto breadth (optional)"
+msgstr ""
+
 #, message
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase har inga {0}-staplar"
@@ -1428,6 +1434,12 @@ msgstr "Kodförslag i Skriptredigeraren"
 
 msgid "Confirm inputs"
 msgstr "Bekräfta inmatningar"
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected · last sync {date}"
+msgstr ""
 
 msgid "Connecting"
 msgstr "Ansluter"
@@ -1767,6 +1779,9 @@ msgstr "Datajustering"
 msgid "Data providers"
 msgstr "Dataleverantörer"
 
+msgid "Data sources"
+msgstr ""
+
 msgid "Data window"
 msgstr "Datafönster"
 
@@ -1958,6 +1973,9 @@ msgstr "Laddar ned {0}"
 msgid "Downloading {0} ({1}%)"
 msgstr "Laddar ned {0} ({1} %)"
 
+msgid "Downloads by itself into the local database; no key needed."
+msgstr ""
+
 msgid "Downtrend Highlighter"
 msgstr "Markering av nedåttrend"
 
@@ -2090,6 +2108,9 @@ msgstr "Ease of Movement"
 msgid "Easter Monday"
 msgstr "Annandag påsk"
 
+msgid "Economic calendar"
+msgstr ""
+
 msgid "Edit alert"
 msgstr "Redigera larm"
 
@@ -2181,6 +2202,9 @@ msgstr "Kapital"
 msgid "Eraser"
 msgstr "Suddgummi"
 
+msgid "Error at last check/sync"
+msgstr ""
+
 msgid "Est. {0}"
 msgstr "Upps. {0}"
 
@@ -2192,6 +2216,12 @@ msgstr ""
 
 msgid "Europe"
 msgstr "Europa"
+
+msgid "Europe macro"
+msgstr ""
+
+msgid "Europe macro · ECB and Eurostat (no key)"
+msgstr ""
 
 msgid "Even trades"
 msgstr "Nollaffärer"
@@ -2232,6 +2262,9 @@ msgstr "Varje gång"
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Allt annat importerades, men den här datorn kan inte spara dessa skript: {0}. Byt namn på dem på den andra enheten och exportera igen."
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
 
 msgid "Exact prices and dates for drawings"
 msgstr "Exakta priser och datum för ritningar"
@@ -2304,10 +2337,6 @@ msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
 
 msgid "FRED · US macro and cycle data"
-msgstr ""
-
-#, message
-msgid "FRED:{id} has no stored data yet. Add your free FRED key in Settings → Data providers and the app will download it."
 msgstr ""
 
 msgid "Factor"
@@ -2454,6 +2483,12 @@ msgstr "Framåt en stapel"
 msgid "Frankfurt"
 msgstr ""
 
+msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgstr ""
+
+msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
+msgstr ""
+
 msgid "Free float"
 msgstr "Fri handel"
 
@@ -2492,6 +2527,9 @@ msgstr "Helskärm"
 
 msgid "Fullscreen mode (Shift F)"
 msgstr "Helskärmsläge (Skift F)"
+
+msgid "Fundamentals"
+msgstr ""
 
 #, message
 msgid "Fundamentals: {e}"
@@ -3044,6 +3082,9 @@ msgstr "Keltnerkanaler"
 msgid "Key ID"
 msgstr "Nyckel-ID"
 
+msgid "Key saved · adapter not active yet"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
@@ -3542,6 +3583,9 @@ msgid "Market"
 msgstr "Marknad"
 
 msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
+msgstr ""
+
+msgid "Market breadth"
 msgstr ""
 
 msgid "Market cap"
@@ -4058,6 +4102,9 @@ msgstr "Inga helgdagar de närmaste fyra månaderna."
 msgid "No indices yet"
 msgstr "Inga index än"
 
+msgid "No key saved"
+msgstr ""
+
 msgid "No lists match"
 msgstr "Inga listor matchar"
 
@@ -4157,6 +4204,9 @@ msgstr "Inte tillräcklig köpkraft för ordern."
 
 msgid "Not enough weeks of history yet"
 msgstr "Inte tillräckligt många veckors historik än"
+
+msgid "Not implemented yet"
+msgstr ""
 
 msgid "Not set up"
 msgstr "Inte konfigurerat"
@@ -5003,6 +5053,12 @@ msgstr "Nyckeltal"
 msgid "Ray"
 msgstr "Stråle"
 
+msgid "Ready, no key needed"
+msgstr ""
+
+msgid "Ready, no key · last sync {date}"
+msgstr ""
+
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Indiska realtidspriser med ett Upstox-konto. Skapa en app på upstox.com/developer och klistra in dess åtkomsttoken (den gäller till nästa morgon)."
 
@@ -5529,6 +5585,9 @@ msgstr "Sök listor"
 msgid "Search shows prices"
 msgstr "Sökningen visar priser"
 
+msgid "Search sources…"
+msgstr ""
+
 msgid "Seasonality"
 msgstr "Säsongsmönster"
 
@@ -6008,6 +6067,9 @@ msgstr "Stockholm"
 msgid "Stocks"
 msgstr "Aktier"
 
+msgid "Stocks and forex"
+msgstr ""
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "Aktier, FII:er och ETF:er från B3, 15 minuter fördröjda. Sök efter en ticker som PETR4."
 
@@ -6317,6 +6379,10 @@ msgstr "Färgväljaren har en flik Anpassad: ett spektrum, en nyansrad, och hex 
 #, message
 msgid "The data service answered with an error ({c})."
 msgstr "Datatjänsten svarade med ett fel ({c})."
+
+#, message
+msgid "The data service answered with an error ({status})."
+msgstr ""
 
 #, message
 msgid "The data service is limiting requests. Trying again in {min} min."
@@ -6655,6 +6721,12 @@ msgstr "Omsättning (uppsk.)"
 msgid "Turnover on the Volume indicator"
 msgstr "Omsättning i volymindikatorn"
 
+msgid "Twelve Data refused the key. Check it and save again."
+msgstr ""
+
+msgid "Twelve Data · stocks and forex (optional)"
+msgstr ""
+
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
 msgstr "Två kryptobörser till, gratis och live: diagram, priser i bevakningslistor, larm och orderflöde."
 
@@ -6690,6 +6762,9 @@ msgstr "Terminer på amerikanska index"
 
 msgid "US large caps"
 msgstr "Stora USA-bolag"
+
+msgid "US macro and cycle"
+msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
@@ -6741,6 +6816,9 @@ msgstr "UpDown-längd"
 
 msgid "Upcoming"
 msgstr "Kommande"
+
+msgid "Upcoming US releases · FRED calendar"
+msgstr ""
 
 msgid "Update available"
 msgstr "Uppdatering finns"
@@ -7311,6 +7389,9 @@ msgstr "korsade nedåt"
 msgid "delay unknown"
 msgstr ""
 
+msgid "delayed"
+msgstr ""
+
 msgid "delayed ~{min} min"
 msgstr ""
 
@@ -7325,6 +7406,9 @@ msgstr "från"
 
 msgid "high"
 msgstr "högsta"
+
+msgid "historical"
+msgstr ""
 
 msgid "hl2"
 msgstr ""
@@ -7373,6 +7457,9 @@ msgstr ""
 
 msgid "open"
 msgstr "öppning"
+
+msgid "real time"
+msgstr ""
 
 msgid "real-time"
 msgstr ""
@@ -7667,6 +7754,10 @@ msgstr "{n}{plus} år"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} staplar, {2} · {3}°"

@@ -32,10 +32,17 @@ pub struct Providers {
     oanda_live: bool,
     upstox_token: String,
     fred_key: String,
+    coingecko_key: String,
+    twelvedata_key: String,
+    /// Filter for the source catalogue at the top.
+    search: String,
+    /// Last sync per source id, read from the local history
+    /// database when the form opens: (source, last ok ms, error).
+    sync: Vec<(String, i64, Option<String>)>,
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 5],
+    have: [bool; 7],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -64,6 +71,8 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         upstox: secrets::get(keys::UPSTOX_TOKEN),
         ibkr: get(IBKR_URL).filter(|u| !u.is_empty()),
         fred: secrets::get(keys::FRED_KEY),
+        coingecko: secrets::get(keys::COINGECKO_KEY),
+        twelvedata: secrets::get(keys::TWELVEDATA_KEY),
     }
 }
 
@@ -88,6 +97,11 @@ impl App {
                 opentern_core::net::set_typed(Some(&opentern_core::net::join_password(&p, &pass)));
             }
             let c = load_credentials(&settings);
+            // Europe (ECB + Eurostat) needs no key: it updates itself
+            // in the background too, into the same local database.
+            let _ = std::thread::Builder::new().name("europe-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_europe();
+            });
             // The historical/cycle database updates itself in the
             // background (at most twice a day, spaced requests); the
             // UI never waits for it. Without a FRED key, nothing runs.
@@ -115,7 +129,20 @@ impl App {
             secrets::get(keys::OANDA_TOKEN).is_some(),
             secrets::get(keys::UPSTOX_TOKEN).is_some(),
             secrets::get(keys::FRED_KEY).is_some(),
+            secrets::get(keys::COINGECKO_KEY).is_some(),
+            secrets::get(keys::TWELVEDATA_KEY).is_some(),
         ];
+        let sync = opentern_data::history::History::open()
+            .map(|h| {
+                ["fred", "fred-calendar", "ecb", "eurostat"]
+                    .iter()
+                    .map(|id| {
+                        let (ok, err) = h.sync_status(id);
+                        (id.to_string(), ok, err)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
         Providers {
             alpaca_key: String::new(),
             alpaca_secret: String::new(),
@@ -125,6 +152,10 @@ impl App {
             oanda_live: v(OANDA_LIVE) == "1",
             upstox_token: String::new(),
             fred_key: String::new(),
+            coingecko_key: String::new(),
+            twelvedata_key: String::new(),
+            search: String::new(),
+            sync,
             ibkr_on: !v(IBKR_URL).is_empty(),
             ibkr_url: if v(IBKR_URL).is_empty() {
                 "https://localhost:5000".into()
@@ -233,6 +264,12 @@ impl Providers {
         };
         let name = which.name();
         let text = match (p, which) {
+            (Problem::Refused, Keyed::CoinGecko) => {
+                tr("CoinGecko refused the key. Check it is a Demo key and save again.").to_string()
+            }
+            (Problem::Refused, Keyed::TwelveData) => {
+                tr("Twelve Data refused the key. Check it and save again.").to_string()
+            }
             (Problem::Refused, Keyed::Upstox) => {
                 tr("Upstox refused the token. It lasts until the next morning: paste a new one.").to_string()
             }
@@ -252,6 +289,7 @@ impl Providers {
     /// The form's sections (shared by the dialog and the Settings page).
     fn fields(&mut self, ui: &mut Ui, t: &Theme) {
         self.start_check(ui.ctx());
+        self.catalogue(ui, t);
         // Labels take less room when the form is narrow (Settings beside
         // the widget panel in a small window).
         let lw = (ui.available_width() * 0.36).clamp(110.0, 170.0);
@@ -325,6 +363,30 @@ impl Providers {
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.fred_key, self.have[4], "")
         });
+        super::section_beta(ui, t, tr("CoinGecko · crypto breadth (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.coingecko_key, self.have[5], "")
+        });
+        self.problem(ui, t, Keyed::CoinGecko);
+        super::section_beta(ui, t, tr("Twelve Data · stocks and forex (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.twelvedata_key, self.have[6], "")
+        });
+        self.problem(ui, t, Keyed::TwelveData);
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -363,6 +425,8 @@ impl Providers {
             self.oanda_token.clone(),
             self.upstox_token.clone(),
             self.fred_key.clone(),
+            self.coingecko_key.clone(),
+            self.twelvedata_key.clone(),
         );
         self.fields(ui, t);
         if before
@@ -372,6 +436,8 @@ impl Providers {
                 self.oanda_token.clone(),
                 self.upstox_token.clone(),
                 self.fred_key.clone(),
+                self.coingecko_key.clone(),
+                self.twelvedata_key.clone(),
             )
         {
             self.saved = false;
@@ -395,6 +461,136 @@ impl Providers {
         });
     }
 
+    /// The source catalogue: every connectable source, grouped by
+    /// block, with its state on this computer derived from saved
+    /// keys, the last check and the last sync — never a manual mark.
+    fn catalogue(&mut self, ui: &mut Ui, t: &Theme) {
+        use opentern_data::sources::{Block, State};
+        super::section_beta(ui, t, tr("Data sources"));
+        note(
+            ui,
+            t,
+            tr(
+                "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here.",
+            ),
+        );
+        ui.add(
+            crate::widgets::field(&mut self.search)
+                .hint_text(tr("Search sources…"))
+                .desired_width(ui.available_width().min(260.0)),
+        );
+        let needle = self.search.trim().to_lowercase();
+        let checks = self.checks.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        let keyed_of = |id: &str| match id {
+            "alpaca" => Some(Keyed::Alpaca),
+            "oanda" => Some(Keyed::Oanda),
+            "upstox" => Some(Keyed::Upstox),
+            "ibkr" => Some(Keyed::Ibkr),
+            "fred" | "fred-calendar" => Some(Keyed::Fred),
+            "coingecko" => Some(Keyed::CoinGecko),
+            "twelvedata" => Some(Keyed::TwelveData),
+            _ => None,
+        };
+        let has_key = |id: &str| match id {
+            "alpaca" => self.have[0] && self.have[1],
+            "oanda" => self.have[2],
+            "upstox" => self.have[3],
+            "fred" | "fred-calendar" => self.have[4],
+            "coingecko" => self.have[5],
+            "twelvedata" => self.have[6],
+            "ibkr" => self.ibkr_on,
+            _ => false,
+        };
+        for block in [
+            Block::Crypto,
+            Block::StocksForex,
+            Block::MacroUs,
+            Block::Europe,
+            Block::Fundamentals,
+            Block::Calendar,
+            Block::Breadth,
+        ] {
+            let rows: Vec<_> = opentern_data::sources::CATALOG
+                .iter()
+                .filter(|s| s.block == block)
+                .filter(|s| {
+                    needle.is_empty()
+                        || s.name.to_lowercase().contains(&needle)
+                        || s.gives.to_lowercase().contains(&needle)
+                        || s.markets.to_lowercase().contains(&needle)
+                })
+                .collect();
+            if rows.is_empty() {
+                continue;
+            }
+            ui.label(
+                egui::RichText::new(tr(block.label()))
+                    .font(crate::theme::medium(12.0))
+                    .color(t.text2),
+            );
+            for s in rows {
+                let check = keyed_of(s.id).and_then(|k| {
+                    checks.iter().find(|(c, _)| *c == k).map(|(_, p)| match p {
+                        None => Ok(()),
+                        Some(_) => Err(String::new()),
+                    })
+                });
+                let (ok_ms, sync_err) = self
+                    .sync
+                    .iter()
+                    .find(|(id, _, _)| id == s.id)
+                    .map(|(_, ok, err)| (*ok, err.clone()))
+                    .unwrap_or((0, None));
+                let state = opentern_data::sources::state(s, has_key(s.id), check, ok_ms, sync_err.as_deref());
+                let (mark, colour) = match &state {
+                    State::Connected { last_ok_ms } if *last_ok_ms > 0 => (
+                        trf!(
+                            "Connected · last sync {date}",
+                            date = opentern_data::history::today_utc(*last_ok_ms)
+                        ),
+                        t.pos,
+                    ),
+                    State::Connected { .. } => (tr("Connected").to_string(), t.pos),
+                    State::ReadyNoKey if ok_ms > 0 => (
+                        trf!(
+                            "Ready, no key · last sync {date}",
+                            date = opentern_data::history::today_utc(ok_ms)
+                        ),
+                        t.pos,
+                    ),
+                    State::ReadyNoKey => (tr("Ready, no key needed").to_string(), t.pos),
+                    State::NoKey => (tr("No key saved").to_string(), t.text3),
+                    State::Error { .. } => (tr("Error at last check/sync").to_string(), t.neg),
+                    State::NotImplemented { key_saved: true } => {
+                        (tr("Key saved · adapter not active yet").to_string(), t.warn)
+                    }
+                    State::NotImplemented { key_saved: false } => (tr("Not implemented yet").to_string(), t.text3),
+                };
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(s.name)
+                            .font(crate::theme::medium(11.5))
+                            .color(t.text),
+                    );
+                    ui.label(egui::RichText::new(mark).color(colour).size(11.5));
+                });
+                note(
+                    ui,
+                    t,
+                    &format!(
+                        "{} · {} · {} · {} · {}",
+                        tr(s.gives),
+                        tr(s.markets),
+                        tr(s.timing.label()),
+                        tr(s.cost),
+                        tr(s.limits)
+                    ),
+                );
+            }
+        }
+        ui.add_space(6.0);
+    }
+
     fn save(&mut self, app: &mut App) -> Result<(), String> {
         let put = |k: &str, v: &str| secrets::set(k, v.trim()).map_err(|e| msg!("Couldn't save to your keychain: {e}"));
         if !self.alpaca_key.trim().is_empty() {
@@ -411,6 +607,12 @@ impl Providers {
         }
         if !self.fred_key.trim().is_empty() {
             put(keys::FRED_KEY, &self.fred_key)?;
+        }
+        if !self.coingecko_key.trim().is_empty() {
+            put(keys::COINGECKO_KEY, &self.coingecko_key)?;
+        }
+        if !self.twelvedata_key.trim().is_empty() {
+            put(keys::TWELVEDATA_KEY, &self.twelvedata_key)?;
         }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {

@@ -16,6 +16,7 @@
 //! computer, for their own analysis. It is not shared, published or
 //! redistributed; the CSV export is for the owner's own use.
 
+use crate::europe;
 use crate::fred::{self, Observation};
 use crate::provider::{Error, Live, Provider, Result};
 use opentern_core::{Bar, Symbol, Timeframe};
@@ -99,7 +100,19 @@ impl History {
                 note TEXT NOT NULL DEFAULT ''
             );
             CREATE INDEX IF NOT EXISTS observations_series_date
-                ON observations (series_id, date);",
+                ON observations (series_id, date);
+            CREATE TABLE IF NOT EXISTS sync_log (
+                source TEXT PRIMARY KEY,
+                last_try_ms INTEGER NOT NULL DEFAULT 0,
+                last_ok_ms INTEGER NOT NULL DEFAULT 0,
+                last_error TEXT
+            );
+            CREATE TABLE IF NOT EXISTS releases (
+                date TEXT NOT NULL,
+                name TEXT NOT NULL,
+                source TEXT NOT NULL,
+                PRIMARY KEY (date, name, source)
+            );",
         )
         .map_err(|e| Error::Bad(e.to_string()))?;
         // Additive migration: databases from the 16-series catalogue
@@ -165,6 +178,90 @@ impl History {
             .map_err(db_err)?;
         }
         tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Europe catalogue (ECB + Eurostat) the same way.
+    pub fn register_europe_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        for s in europe::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        tx.commit().map_err(db_err)
+    }
+
+    /// Records a sync attempt for a source (`fred`, `ecb`, …): the
+    /// catalogue in Settings derives "connected / error" and the
+    /// last-sync date from this, never from a manual mark.
+    pub fn record_sync(&mut self, source: &str, ok: bool, error: Option<&str>) {
+        let now = crate::provider::now_ms();
+        let _ = self.conn.execute(
+            "INSERT INTO sync_log (source, last_try_ms, last_ok_ms, last_error)
+             VALUES (?1, ?2, ?3, ?4)
+             ON CONFLICT(source) DO UPDATE SET last_try_ms=?2,
+                 last_ok_ms=CASE WHEN ?3 > 0 THEN ?3 ELSE last_ok_ms END,
+                 last_error=?4",
+            params![source, now, if ok { now } else { 0 }, error],
+        );
+    }
+
+    /// (last successful sync ms, last error) for a source.
+    pub fn sync_status(&self, source: &str) -> (i64, Option<String>) {
+        self.conn
+            .query_row(
+                "SELECT last_ok_ms, last_error FROM sync_log WHERE source = ?1",
+                params![source],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap_or((0, None))
+    }
+
+    /// Replaces a source's upcoming-release rows with fresh ones.
+    pub fn store_releases(&mut self, source: &str, releases: &[fred::Release]) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        tx.execute("DELETE FROM releases WHERE source = ?1", params![source])
+            .map_err(db_err)?;
+        for r in releases {
+            tx.execute(
+                "INSERT OR IGNORE INTO releases (date, name, source) VALUES (?1, ?2, ?3)",
+                params![r.date, r.name, source],
+            )
+            .map_err(db_err)?;
+        }
+        tx.commit().map_err(db_err)
+    }
+
+    /// Upcoming releases from `from` (`YYYY-MM-DD`) on, soonest first.
+    pub fn upcoming_releases(&self, from: &str, limit: usize) -> Vec<fred::Release> {
+        let Ok(mut stmt) = self
+            .conn
+            .prepare("SELECT date, name FROM releases WHERE date >= ?1 ORDER BY date, name LIMIT ?2")
+        else {
+            return Vec::new();
+        };
+        let rows = stmt.query_map(params![from, limit as i64], |r| {
+            Ok(fred::Release {
+                date: r.get(0)?,
+                name: r.get(1)?,
+            })
+        });
+        rows.map(|rows| rows.flatten().collect()).unwrap_or_default()
     }
 
     /// How many series the catalogue table holds (the current
@@ -378,13 +475,20 @@ fn obs_bars(obs: &[Observation]) -> Vec<Bar> {
 
 impl FredSeries {
     fn all(&self, sym: &Symbol) -> Result<Vec<Bar>> {
-        let id = sym.ticker();
+        // FRED series store under their bare id; Europe series under
+        // their full symbol (`ECB:DFR`, `ESTAT:HICP_EA`).
+        let (key, shown) = if sym.exchange() == "FRED" {
+            (sym.ticker().to_string(), sym.id.clone())
+        } else {
+            (sym.id.clone(), sym.id.clone())
+        };
         let h = History::open()?;
-        let bars = obs_bars(&h.observations(id));
+        let bars = obs_bars(&h.observations(&key));
         if bars.is_empty() {
             return Err(Error::Bad(format!(
-                "FRED:{id} has no stored data yet. Add your free FRED key in \
-                 Settings → Data providers and the app will download it."
+                "{shown} has no stored data yet. The app downloads it by itself \
+                 (FRED needs your free key in Settings → Data providers; \
+                 ECB and Eurostat need none)."
             )));
         }
         Ok(bars)
@@ -437,6 +541,19 @@ impl Provider for FredSeries {
 pub fn update_fred(key: &str) -> Result<usize> {
     let mut h = History::open()?;
     h.register_catalog()?;
+    match update_fred_inner(&mut h, key) {
+        Ok(done) => {
+            h.record_sync("fred", true, None);
+            Ok(done)
+        }
+        Err(e) => {
+            h.record_sync("fred", false, Some(&e.to_string()));
+            Err(e)
+        }
+    }
+}
+
+fn update_fred_inner(h: &mut History, key: &str) -> Result<usize> {
     let now = crate::provider::now_ms();
     let mut done = 0;
     for s in fred::CATALOG {
@@ -455,6 +572,68 @@ pub fn update_fred(key: &str) -> Result<usize> {
         h.store(s.id, &obs, now)?;
         done += 1;
         std::thread::sleep(std::time::Duration::from_millis(600));
+    }
+    // The release calendar for the next two months, same key. A
+    // calendar failure does not fail the data update.
+    let today = today_utc(now);
+    if let Ok(releases) = fred::fetch_releases(key, &today, &add_days(&today, 60)) {
+        let _ = h.store_releases("fred", &releases);
+        h.record_sync("fred-calendar", true, None);
+    }
+    Ok(done)
+}
+
+/// Today in UTC as `YYYY-MM-DD`, from epoch milliseconds.
+pub fn today_utc(now_ms: i64) -> String {
+    // Civil from days (Howard Hinnant's algorithm, inverse of date_ms).
+    let days = now_ms.div_euclid(86_400_000);
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = if m <= 2 { y + 1 } else { y };
+    format!("{y:04}-{m:02}-{d:02}")
+}
+
+fn add_days(date: &str, days: i64) -> String {
+    date_ms(date).map_or_else(|| date.to_string(), |ms| today_utc(ms + days * 86_400_000))
+}
+
+/// Updates the Europe catalogue (ECB + Eurostat, no key) if stale:
+/// one spaced request per series, whole history each time (the
+/// replies are small and revisions then simply overwrite). Runs on
+/// the caller's thread — call it from a background one. Each source
+/// records its own sync result; one failing does not stop the other.
+pub fn update_europe() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_europe_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    for source in ["ecb", "eurostat"] {
+        let mut error: Option<String> = None;
+        for s in europe::CATALOG
+            .iter()
+            .filter(|s| s.id.to_lowercase().starts_with(source) || (source == "eurostat" && s.id.starts_with("ESTAT:")))
+        {
+            if now - h.updated_at(s.id) < STALE_MS {
+                continue;
+            }
+            match europe::fetch(s) {
+                Ok(obs) if !obs.is_empty() => {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+                Ok(_) => error = Some(format!("{} returned no observations", s.id)),
+                Err(e) => error = Some(e.to_string()),
+            }
+            std::thread::sleep(std::time::Duration::from_millis(600));
+        }
+        h.record_sync(source, error.is_none(), error.as_deref());
     }
     Ok(done)
 }
@@ -583,6 +762,48 @@ mod tests {
         assert!(csv.contains("DGS10,2026-12-01,4.2,2026-12-15"));
         // The file is its own, separate from settings/cache.
         assert!(h.file().ends_with("history.db"));
+    }
+
+    #[test]
+    fn sync_log_and_releases_round_trip() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        assert_eq!(h.sync_status("ecb"), (0, None));
+        h.record_sync("ecb", false, Some("503"));
+        let (ok, err) = h.sync_status("ecb");
+        assert_eq!(ok, 0);
+        assert_eq!(err.as_deref(), Some("503"));
+        h.record_sync("ecb", true, None);
+        let (ok, err) = h.sync_status("ecb");
+        assert!(ok > 0 && err.is_none());
+        // A later failure keeps the last success date.
+        h.record_sync("ecb", false, Some("offline"));
+        let (ok2, err) = h.sync_status("ecb");
+        assert_eq!(ok2, ok);
+        assert_eq!(err.as_deref(), Some("offline"));
+        h.store_releases(
+            "fred",
+            &[
+                fred::Release {
+                    name: "CPI".into(),
+                    date: "2027-01-13".into(),
+                },
+                fred::Release {
+                    name: "Jobs".into(),
+                    date: "2027-01-08".into(),
+                },
+            ],
+        )
+        .unwrap();
+        let up = h.upcoming_releases("2027-01-01", 10);
+        assert_eq!(up.len(), 2);
+        assert_eq!(up[0].name, "Jobs");
+        assert_eq!(today_utc(0), "1970-01-01");
+        assert_eq!(add_days("2026-12-17", 60), "2027-02-15");
+        // Europe catalogue registers beside FRED's.
+        h.register_catalog().unwrap();
+        h.register_europe_catalog().unwrap();
+        assert_eq!(h.series_count(), 36 + europe::CATALOG.len());
     }
 
     #[test]
