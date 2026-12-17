@@ -30,6 +30,10 @@ const SECTOR_H: f32 = 18.0;
 const SCROLL_GAP: f32 = 14.0;
 
 /// Where the background SEC lookup leaves its result.
+/// One macro panel row: label, and the latest reading (date, value,
+/// previous period's value) when the local database has it.
+type MacroRow = (String, Option<(String, f64, Option<f64>)>);
+
 type SecSlot = std::sync::Arc<std::sync::Mutex<Option<(String, Result<opentern_data::sec::CompanyFacts, String>)>>>;
 
 #[derive(Default)]
@@ -66,7 +70,9 @@ pub struct Overview {
     pub(crate) drawn: std::cell::RefCell<Drawn>,
     /// Latest macro readings from the local history database, and when
     /// they were read (refreshed while Research shows).
-    macro_rows: Vec<(String, Option<(String, f64)>)>,
+    macro_rows: Vec<MacroRow>,
+    /// The Treasury curve's latest points, read with the macro rows.
+    curve: Vec<opentern_data::history::CurvePoint>,
     macro_at: Option<Instant>,
     /// SEC EDGAR facts for the chart's US symbol, fetched in the
     /// background: (ticker, result) once it lands.
@@ -587,7 +593,7 @@ impl App {
         self.overview_header(&mut child, t);
         // The macro/SEC strip keeps the bottom of Research; the map
         // takes the rest.
-        let strip_h = if area.height() > 520.0 { 118.0 } else { 0.0 };
+        let strip_h = if area.height() > 520.0 { 140.0 } else { 0.0 };
         let map = Rect::from_min_max(
             pos2(area.left() + 8.0, head.bottom()),
             pos2(area.right() - 8.0, area.bottom() - 8.0 - strip_h),
@@ -672,14 +678,18 @@ impl App {
             .is_none_or(|at| at.elapsed() > Duration::from_secs(60))
         {
             self.overview.macro_at = Some(Instant::now());
+            let history = opentern_data::history::History::open().ok();
+            self.overview.curve = history.as_ref().map(|h| h.yield_curve()).unwrap_or_default();
             self.overview.macro_rows = opentern_data::registry::macro_catalog()
                 .into_iter()
                 .map(|i| {
                     let id = i.id.trim_start_matches("FRED:").to_string();
-                    let latest = opentern_data::history::History::open()
-                        .ok()
-                        .and_then(|h| h.latest(&id))
-                        .map(|o| (o.date, o.value));
+                    let latest = history.as_ref().and_then(|h| {
+                        h.latest(&id).map(|o| {
+                            let prev = h.previous(&id).map(|p| p.value);
+                            (o.date, o.value, prev)
+                        })
+                    });
                     (format!("{} ({})", i.name, id), latest)
                 })
                 .collect();
@@ -699,7 +709,7 @@ impl App {
         c.set_clip_rect(area.intersect(ui.clip_rect()));
         c.horizontal_top(|ui| {
             ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.62);
+                ui.set_width(area.width() * 0.44);
                 ui.label(
                     egui::RichText::new(tr("US macro · FRED (official releases)"))
                         .font(theme::medium(12.5))
@@ -717,15 +727,95 @@ impl App {
                 } else {
                     egui::ScrollArea::vertical().max_height(area.height() - 24.0).show(ui, |ui| {
                         for (name, latest) in &self.overview.macro_rows {
-                            if let Some((date, value)) = latest {
+                            if let Some((date, value, prev)) = latest {
+                                // Change vs the previous reading, in
+                                // the series' own units (points for
+                                // rates, jobs for payrolls…).
+                                let delta = prev
+                                    .map(|p| {
+                                        let d = value - p;
+                                        let arrow = if d > 0.0 { "\u{25b2}" } else if d < 0.0 { "\u{25bc}" } else { "=" };
+                                        format!("  {arrow} {d:+.2}")
+                                    })
+                                    .unwrap_or_default();
                                 ui.label(
-                                    egui::RichText::new(format!("{name}: {value:.2} ({date})"))
+                                    egui::RichText::new(format!("{name}: {value:.2}{delta} ({date})"))
                                         .color(t.text3)
                                         .size(11.5),
                                 );
                             }
                         }
                     });
+                }
+            });
+            ui.vertical(|ui| {
+                ui.set_width(area.width() * 0.26);
+                ui.label(
+                    egui::RichText::new(tr("US Treasury yield curve · FRED (H.15)"))
+                        .font(theme::medium(12.5))
+                        .color(t.text2),
+                );
+                let curve = &self.overview.curve;
+                if curve.len() < 2 {
+                    ui.label(
+                        egui::RichText::new(tr("Fills in once the FRED database updates."))
+                            .color(t.text3)
+                            .size(11.5),
+                    );
+                } else {
+                    // Mini curve: tenor on x (log-ish spacing by years),
+                    // yield on y, each point labelled with its value.
+                    let (rect, _) = ui.allocate_exact_size(
+                        vec2(ui.available_width(), area.height() - 52.0),
+                        Sense::hover(),
+                    );
+                    let painter = ui.painter_at(rect);
+                    let (mut lo, mut hi) = (f64::MAX, f64::MIN);
+                    for p in curve {
+                        lo = lo.min(p.value);
+                        hi = hi.max(p.value);
+                    }
+                    if hi - lo < 0.2 {
+                        hi += 0.1;
+                        lo -= 0.1;
+                    }
+                    let x = |years: f32| {
+                        rect.left() + 14.0
+                            + (rect.width() - 28.0) * (years.ln() - 0.25f32.ln()) / (30.0f32.ln() - 0.25f32.ln())
+                    };
+                    let y = |v: f64| {
+                        rect.bottom() - 14.0 - (rect.height() - 28.0) * ((v - lo) / (hi - lo)) as f32
+                    };
+                    let pts: Vec<Pos2> = curve.iter().map(|p| pos2(x(p.years), y(p.value))).collect();
+                    painter.add(egui::Shape::line(pts.clone(), Stroke::new(1.6, t.accent)));
+                    for (p, at) in curve.iter().zip(&pts) {
+                        painter.circle_filled(*at, 2.6, t.accent);
+                        painter.text(
+                            pos2(at.x, rect.bottom() - 2.0),
+                            Align2::CENTER_BOTTOM,
+                            p.label,
+                            theme::medium(10.0),
+                            t.text3,
+                        );
+                        painter.text(
+                            pos2(at.x, at.y - 5.0),
+                            Align2::CENTER_BOTTOM,
+                            format!("{:.2}", p.value),
+                            theme::medium(10.0),
+                            t.text2,
+                        );
+                    }
+                    let date = curve.iter().map(|p| p.date.as_str()).max().unwrap_or_default();
+                    let inverted = opentern_data::history::curve_inverted(curve);
+                    ui.label(
+                        egui::RichText::new(if inverted {
+                            trf!("Inverted curve · {date}", date = date)
+                        } else {
+                            trf!("Latest release · {date}", date = date)
+                        })
+                        .color(if inverted { t.warn } else { t.text3 })
+                        .size(11.5),
+                    );
                 }
             });
             ui.vertical(|ui| {
@@ -754,12 +844,27 @@ impl App {
                             Some((x, fy)) => format!("${:.1}B ({fy})", x / 1e9),
                             None => "—".into(),
                         };
+                        let pct = |v: Option<f64>| match v {
+                            Some(x) => format!("{:.1}%", x * 100.0),
+                            None => "—".into(),
+                        };
+                        let eps = match f.eps_diluted {
+                            Some((x, fy)) => format!("${x:.2} ({fy})"),
+                            None => "—".into(),
+                        };
                         for line in [
                             f.name.clone(),
                             format!("{}: {}", tr("Revenue"), money(f.revenue)),
+                            format!("{}: {}", tr("Gross profit"), money(f.gross_profit)),
+                            format!("{}: {}", tr("Operating income"), money(f.operating_income)),
                             format!("{}: {}", tr("Net income"), money(f.net_income)),
+                            format!("{}: {}", tr("Net margin"), pct(f.net_margin())),
+                            format!("{}: {}", tr("EPS (diluted)"), eps),
+                            format!("{}: {}", tr("Cash"), money(f.cash)),
+                            format!("{}: {}", tr("Long-term debt"), money(f.long_term_debt)),
                             format!("{}: {}", tr("Assets"), money(f.assets)),
                             format!("{}: {}", tr("Equity"), money(f.equity)),
+                            format!("ROE: {}", pct(f.roe())),
                         ] {
                             ui.label(egui::RichText::new(line).color(t.text3).size(11.5));
                         }

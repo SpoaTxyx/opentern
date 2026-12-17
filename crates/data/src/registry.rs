@@ -299,7 +299,7 @@ mod tests {
     #[test]
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
-        assert_eq!(cat.len(), 33);
+        assert_eq!(cat.len(), 36);
         assert_eq!(cat.len(), fred::CATALOG.len());
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);

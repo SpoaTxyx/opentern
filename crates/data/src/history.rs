@@ -25,6 +25,36 @@ use std::path::{Path, PathBuf};
 /// How stale the catalogue may get before an automatic update.
 const STALE_MS: i64 = 12 * 3_600_000;
 
+/// One point of the Treasury curve: tenor label, years to maturity,
+/// yield in percent and the release date it was read from.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CurvePoint {
+    pub label: &'static str,
+    pub years: f32,
+    pub value: f64,
+    pub date: String,
+}
+
+/// The tenors the curve is drawn from, shortest first. All five are
+/// catalogue series, so the curve fills in with the automatic update.
+pub const CURVE_TENORS: &[(&str, &str, f32)] = &[
+    ("DGS3MO", "3M", 0.25),
+    ("DGS2", "2Y", 2.0),
+    ("DGS5", "5Y", 5.0),
+    ("DGS10", "10Y", 10.0),
+    ("DGS30", "30Y", 30.0),
+];
+
+/// Whether a curve is inverted where it matters: the 10-year below
+/// the 2-year or below the 3-month bill.
+pub fn curve_inverted(points: &[CurvePoint]) -> bool {
+    let at = |label: &str| points.iter().find(|p| p.label == label).map(|p| p.value);
+    match at("10Y") {
+        Some(long) => [at("2Y"), at("3M")].into_iter().flatten().any(|s| long < s),
+        None => false,
+    }
+}
+
 pub struct History {
     conn: Connection,
     path: PathBuf,
@@ -185,6 +215,44 @@ impl History {
                 },
             )
             .ok()
+    }
+
+    /// The newest observation of the period before the latest one
+    /// (its latest vintage), for "change vs previous reading".
+    pub fn previous(&self, series_id: &str) -> Option<Observation> {
+        let latest = self.latest(series_id)?;
+        self.conn
+            .query_row(
+                "SELECT date, value, published FROM observations
+                 WHERE series_id = ?1 AND date < ?2
+                 ORDER BY date DESC, published DESC LIMIT 1",
+                params![series_id, latest.date],
+                |r| {
+                    Ok(Observation {
+                        date: r.get(0)?,
+                        value: r.get(1)?,
+                        published: r.get(2)?,
+                    })
+                },
+            )
+            .ok()
+    }
+
+    /// The US Treasury yield curve from the stored catalogue series:
+    /// one point per tenor that has data, shortest first. Official
+    /// daily releases (H.15 via FRED), not a live feed.
+    pub fn yield_curve(&self) -> Vec<CurvePoint> {
+        CURVE_TENORS
+            .iter()
+            .filter_map(|(id, label, years)| {
+                self.latest(id).map(|o| CurvePoint {
+                    label,
+                    years: *years,
+                    value: o.value,
+                    date: o.date,
+                })
+            })
+            .collect()
     }
 
     /// Every period of a series, oldest first, each at its latest
@@ -469,8 +537,8 @@ mod tests {
         }
         let mut h = History::open_at(&path).unwrap();
         h.register_catalog().unwrap();
-        // 33 current series plus the retired one, kept untouched.
-        assert_eq!(h.series_count(), 34);
+        // 36 current series plus the retired one, kept untouched.
+        assert_eq!(h.series_count(), 37);
         assert_eq!(h.latest("FEDFUNDS").unwrap().value, 4.1);
         assert_eq!(h.updated_at("FEDFUNDS"), 42);
         // Current series keep their data and update stamp, and gain
@@ -487,7 +555,7 @@ mod tests {
         assert!(source.contains("Moody"));
         // Registering again changes nothing.
         h.register_catalog().unwrap();
-        assert_eq!(h.series_count(), 34);
+        assert_eq!(h.series_count(), 37);
     }
 
     #[test]
@@ -515,5 +583,43 @@ mod tests {
         assert!(csv.contains("DGS10,2026-12-01,4.2,2026-12-15"));
         // The file is its own, separate from settings/cache.
         assert!(h.file().ends_with("history.db"));
+    }
+
+    #[test]
+    fn previous_and_yield_curve_read_the_stored_series() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        let obs = |date: &str, value: f64| Observation {
+            date: date.into(),
+            value,
+            published: None,
+        };
+        // DGS10 revised: previous must skip the same period's vintage.
+        h.store("DGS10", &[obs("2026-12-15", 4.10), obs("2026-12-16", 4.20)], 1)
+            .unwrap();
+        h.store(
+            "DGS10",
+            &[Observation {
+                date: "2026-12-16".into(),
+                value: 4.25,
+                published: Some("2026-12-17".into()),
+            }],
+            2,
+        )
+        .unwrap();
+        assert_eq!(h.latest("DGS10").unwrap().value, 4.25);
+        assert_eq!(h.previous("DGS10").unwrap().value, 4.10);
+        assert_eq!(h.previous("DGS2"), None);
+        for (id, v) in [("DGS3MO", 4.30), ("DGS2", 4.40), ("DGS5", 4.15), ("DGS30", 4.60)] {
+            h.store(id, &[obs("2026-12-16", v)], 1).unwrap();
+        }
+        let curve = h.yield_curve();
+        assert_eq!(curve.len(), 5);
+        assert_eq!(curve[0].label, "3M");
+        assert_eq!(curve[3].value, 4.25);
+        // 10Y under both 2Y and 3M: inverted.
+        assert!(curve_inverted(&curve));
+        assert!(!curve_inverted(&[]));
     }
 }
