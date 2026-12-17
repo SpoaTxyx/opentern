@@ -125,7 +125,11 @@ fn main() -> eframe::Result<()> {
                 return Ok(());
             }
             "-V" | "--version" => {
-                println!("OpenDesk Terminal {}", env!("CARGO_PKG_VERSION"));
+                // The binary keeps its upstream name (opentern.exe) and
+                // the inherited Release workflow verifies exactly this
+                // "opentern X.Y.Z" shape before uploading the private
+                // Windows artifact; the app itself is OpenDesk Terminal.
+                println!("opentern {}", env!("CARGO_PKG_VERSION"));
                 return Ok(());
             }
             // Made absolute: the folder is written into login items and
