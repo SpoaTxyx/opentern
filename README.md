@@ -101,6 +101,15 @@ workflow** en GitHub, que compila sin publicar; al terminar, el artefacto
 iniciar sesión en GitHub y el artefacto caduca a los 90 días. No se
 publican releases públicas: es una herramienta personal.
 
+La ejecución completa puede salir en rojo aunque el artefacto `windows`
+se haya generado: los jobs de Linux fallan al lanzar
+`scripts/package-linux.sh` (perdió el bit ejecutable en una subida y el
+conector no puede restaurarlo) y el de macOS puede quedarse sin runner.
+Lo que importa es que el job `windows` salga en verde; entonces el
+artefacto `windows` está abajo en la página de la ejecución, listo para
+descargar. El job `publish` no corre en lanzamientos manuales, como debe
+ser.
+
 ### SmartScreen
 
 El instalador y el ejecutable **no están firmados** con un certificado de
