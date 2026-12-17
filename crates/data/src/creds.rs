@@ -16,6 +16,11 @@ pub struct Credentials {
     pub ibkr: Option<String>,
     /// FRED (US macro series): the user's free API key.
     pub fred: Option<String>,
+    /// CoinGecko Demo key (aggregate crypto breadth; adapter not
+    /// wired yet, the key is only validated and kept).
+    pub coingecko: Option<String>,
+    /// Twelve Data Basic key (stocks/forex; adapter not wired yet).
+    pub twelvedata: Option<String>,
 }
 
 impl std::fmt::Debug for Credentials {
@@ -27,6 +32,8 @@ impl std::fmt::Debug for Credentials {
             .field("upstox", &set(self.upstox.is_some()))
             .field("ibkr", &self.ibkr)
             .field("fred", &set(self.fred.is_some()))
+            .field("coingecko", &set(self.coingecko.is_some()))
+            .field("twelvedata", &set(self.twelvedata.is_some()))
             .finish()
     }
 }
@@ -38,6 +45,8 @@ pub mod keys {
     pub const OANDA_TOKEN: &str = "oanda-token";
     pub const UPSTOX_TOKEN: &str = "upstox-token";
     pub const FRED_KEY: &str = "fred-api-key";
+    pub const COINGECKO_KEY: &str = "coingecko-api-key";
+    pub const TWELVEDATA_KEY: &str = "twelvedata-api-key";
     /// The proxy's password, when it has one (its address is a setting).
     pub const PROXY_PASSWORD: &str = "proxy-password";
 }

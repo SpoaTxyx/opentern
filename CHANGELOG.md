@@ -2,6 +2,25 @@
 
 ## Sin publicar
 
+- **Europa sin clave y calendario**: BCE (tipos oficiales, €STR, curva
+  AAA, EUR/USD de referencia) y Eurostat (inflación HICP, PIB y desempleo
+  de eurozona y España) en la misma base local, graficables como
+  `ECB:DFR` o `ESTAT:HICP_ES`, y próximas fechas de publicación de EE. UU.
+  desde el calendario de FRED, en Investigación.
+- **Catálogo de fuentes en la app**: Ajustes → Proveedores de datos lista
+  todas las fuentes conectables por bloque (cripto, acciones/forex, macro
+  EE. UU., Europa, fundamentales, calendario, amplitud) con qué dan,
+  coste, límites, si necesitan clave y su estado real en este ordenador
+  (conectada con fecha de última sincronización, sin clave, error o no
+  implementada aún), con buscador. Interactive Brokers figura como fuente
+  de solo lectura/research, sin ejecución. CoinGecko y Twelve Data quedan
+  preparados como adaptadores opcionales desactivados: la clave se valida
+  y se guarda en el llavero, aún no se descarga nada con ella.
+- **Auditoría de alternativas y mapa de datos** en
+  `docs/alternativas-y-datos.md` (DegenView, TradeX, TickView, OpenCharts,
+  Lightweight/Advanced Charts, webhooks; licencias y qué ideas tomar sin
+  copiar código GPL/AGPL en este fork MIT).
+
 - **Inglés de primera clase**: conmutador **ES/EN** en la barra superior
   (cambio al momento, conserva layout y símbolo, se recuerda); el
   defecto sigue siendo español y el selector completo sigue en Ajustes.

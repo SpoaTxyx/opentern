@@ -215,6 +215,18 @@ static ALPACA: Service = Service::new("Alpaca", 300);
 static OANDA: Service = Service::new("OANDA", 10);
 /// 25 a second, 250 a minute.
 static UPSTOX: Service = Service::new("Upstox", 240);
+/// 120 requests a minute.
+static FRED: Service = Service::new("FRED", 520);
+/// No published limit: be polite, one request a second at most.
+static ECB: Service = Service::new("ECB", 1_000);
+/// No published limit for these extracts: one a second at most.
+static EUROSTAT: Service = Service::new("Eurostat", 1_000);
+/// Fair access: at most 10 requests a second.
+static SEC: Service = Service::new("SEC EDGAR", 120);
+/// Demo plan: 100 calls a minute.
+static COINGECKO: Service = Service::new("CoinGecko", 620);
+/// Basic plan: 8 credits a minute.
+static TWELVEDATA: Service = Service::new("Twelve Data", 7_600);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -249,6 +261,12 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "data.alpaca.markets" => &ALPACA,
         "api-fxtrade.oanda.com" | "api-fxpractice.oanda.com" => &OANDA,
         "api.upstox.com" => &UPSTOX,
+        "api.stlouisfed.org" => &FRED,
+        "data-api.ecb.europa.eu" => &ECB,
+        "ec.europa.eu" => &EUROSTAT,
+        "data.sec.gov" | "www.sec.gov" => &SEC,
+        "api.coingecko.com" => &COINGECKO,
+        "api.twelvedata.com" => &TWELVEDATA,
         _ => other(h),
     }
 }
