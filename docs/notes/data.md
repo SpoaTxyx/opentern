@@ -887,5 +887,9 @@ idempotent); every window is an `od_ingestion_run`, missing final
 slots inside known coverage become `od_gap` (`source_no_data`, never
 filled with an invented price), and the forming bar is stored
 `is_final = 0` until it closes. A PC-off gap reopens the fill down
-to the old coverage. Higher timeframes derive from the 15m bars;
-only the native timeframe is stored.
+to the old coverage. Higher timeframes derive from the 15m bars
+(`derived15.rs`: 1h/4h/1d/1w/2w, UTC-aligned, weekly from Monday
+00:00 UTC, 2-weekly anchored 1970-01-05; computed on read,
+registered as derived series with definition and input; final only
+when the bucket is complete and closed); only the native timeframe
+is stored.
