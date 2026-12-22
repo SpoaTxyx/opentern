@@ -1151,7 +1151,7 @@ fn cooldown_name(mins: u32) -> String {
         0 => tr("No quiet time").to_string(),
         60 => tr("1 hour").to_string(),
         1440 => tr("1 day").to_string(),
-        m if m % 60 == 0 => trf!("{} hours", m / 60),
+        m if m.is_multiple_of(60) => trf!("{} hours", m / 60),
         m => trf!("{m} minutes"),
     }
 }
@@ -1267,7 +1267,7 @@ impl SeriesAlertForm {
         done
     }
 
-    fn form(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) {
+    fn form(&mut self, ui: &mut Ui, _app: &mut App, t: &Theme) {
         use crate::widgets::{field, pair, stacked};
         let full = ui.available_width();
         ui.label(
@@ -1367,7 +1367,6 @@ impl SeriesAlertForm {
         if self.alert.mobile {
             mobile_options(ui, t, &mut self.alert, full);
         }
-        let _ = app;
     }
 
     fn buttons(&mut self, ui: &mut Ui, app: &mut App, editing: bool, done: &mut Done) {
@@ -1499,7 +1498,14 @@ mod tests {
         for _ in 0..30 {
             d.frame(vec![]);
         }
-        let texts = d.texts().join("\n");
+        // The form is taller than the dialog now: gather from top and bottom.
+        let mut texts = d.texts().join("\n");
+        for _ in 0..4 {
+            d.scroll(d.at(0.5, 0.5), -400.0);
+            d.frame(vec![]);
+            texts.push('\n');
+            texts.push_str(&d.texts().join("\n"));
+        }
         assert!(
             texts.contains("Set up Telegram in Settings → Notifications."),
             "{texts}"

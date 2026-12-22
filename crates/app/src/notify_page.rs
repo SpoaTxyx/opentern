@@ -460,7 +460,15 @@ mod tests {
         d.app.open_settings(Cat::Notifications);
         d.frame(vec![]);
         d.frame(vec![]);
-        let texts = d.texts().join("\n");
+        // The page is taller than the window now (sound, closed, mobile,
+        // Telegram, email): gather the texts from the top and the bottom.
+        let mut texts = d.texts().join("\n");
+        for _ in 0..6 {
+            d.scroll(d.at(0.5, 0.5), -400.0);
+            d.frame(vec![]);
+            texts.push('\n');
+            texts.push_str(&d.texts().join("\n"));
+        }
         for want in [
             "Tone",
             "Repeat",

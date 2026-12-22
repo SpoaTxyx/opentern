@@ -44,14 +44,11 @@ pub enum MobileChannel {
 /// Sends one notice through the configured channel. Errors are short
 /// and never hold the topic.
 pub fn send(channel: MobileChannel, m: &MobileMessage) -> Result<(), String> {
-    match channel {
-        MobileChannel::Ntfy => {
-            let topic = opentern_core::secrets::get(NTFY_TOPIC)
-                .filter(|t| valid_topic(t))
-                .ok_or_else(|| nt!("Not set up").to_string())?;
-            send_ntfy(&topic, m)
-        }
-    }
+    let MobileChannel::Ntfy = channel;
+    let topic = opentern_core::secrets::get(NTFY_TOPIC)
+        .filter(|t| valid_topic(t))
+        .ok_or_else(|| nt!("Not set up").to_string())?;
+    send_ntfy(&topic, m)
 }
 
 /// Whether mobile notifications are switched on and set up.
