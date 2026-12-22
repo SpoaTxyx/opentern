@@ -3103,6 +3103,30 @@ msgstr "Clave gratuita: regístrate en portal.bgeometrics.com (sin tarjeta). Con
 msgid "Key saved · first sync pending"
 msgstr "Clave guardada · primera sincronización pendiente"
 
+msgid "DexScreener · live DEX pairs (no key)"
+msgstr "DexScreener · pares DEX en vivo (sin clave)"
+
+msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
+msgstr "Solo en vivo, nada se guarda: busca un token, un par o una dirección y la app pregunta a DexScreener (300 peticiones/minuto, sin clave) y muestra precio, liquidez y volumen de 24 h tal como están ahora, en dólares. DexScreener no envía velas ni histórico de operaciones, así que estos pares no se grafican aquí. Tu búsqueda y tu IP van a DexScreener; nada más sale de tu ordenador."
+
+msgid "Token, pair or address…"
+msgstr "Token, par o dirección…"
+
+msgid "Searching DexScreener…"
+msgstr "Buscando en DexScreener…"
+
+msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr "Fuente: DexScreener · foto en vivo obtenida a las {time} · no se guarda"
+
+msgid "No pairs found for that search."
+msgstr "No se han encontrado pares para esa búsqueda."
+
+msgid "Open in DexScreener"
+msgstr "Abrir en DexScreener"
+
+msgid "Liquidity"
+msgstr "Liquidez"
+
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
@@ -7792,8 +7816,8 @@ msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} pruebas de {combos} combinaciones en las {n} barras del gráfico."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat and Coin Metrics need none)."
-msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED y BGeometrics necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat y Coin Metrics no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED y BGeometrics necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics y DeFiLlama no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"
@@ -8089,8 +8113,8 @@ msgstr "Tan fresco como los precios ya descargados"
 msgid "Computed locally; the underlying prices keep their own licences"
 msgstr "Calculado en local; los precios de base conservan sus licencias"
 
-msgid "DEX pairs and pools: price, liquidity, volume, market cap/FDV"
-msgstr "Pares y pools DEX: precio, liquidez, volumen, capitalización/FDV"
+msgid "Live DEX pair search: price, liquidity, 24 h volume, market cap/FDV; shown live, never stored"
+msgstr "Búsqueda de pares DEX en vivo: precio, liquidez, volumen de 24 h, capitalización/FDV; se muestra en vivo, nunca se guarda"
 
 msgid "Crypto DEX tokens, many chains"
 msgstr "Tokens DEX cripto, muchas cadenas"
@@ -8098,11 +8122,11 @@ msgstr "Tokens DEX cripto, muchas cadenas"
 msgid "300 requests/minute pairs/search/tokens, 60/minute profiles; no candles or trade history"
 msgstr "300 peticiones/minuto en pares/búsqueda/tokens, 60/minuto en perfiles; sin velas ni histórico de operaciones"
 
-msgid "API terms allow personal use; no reselling the API (verify storage terms before archiving)"
-msgstr "Los términos de la API permiten uso personal; sin revender la API (verificar almacenamiento antes de archivar)"
+msgid "API terms: personal use, no reselling or third-party access, no competing product; storage not granted, so live only"
+msgstr "Términos de la API: uso personal, sin revender ni dar acceso a terceros, sin producto competidor; archivo no concedido, así que solo en vivo"
 
-msgid "TVL, protocol fees/revenue, stablecoins, yields, DEX volumes"
-msgstr "TVL, comisiones/ingresos de protocolos, stablecoins, rendimientos, volúmenes DEX"
+msgid "Daily DeFi TVL and USD-stablecoin market cap stored locally (all chains and Ethereum); more on the paid API"
+msgstr "TVL DeFi diario y capitalización de stablecoins USD guardados en local (todas las cadenas y Ethereum); más en la API de pago"
 
 msgid "Crypto DeFi, many chains"
 msgstr "DeFi cripto, muchas cadenas"
@@ -8110,11 +8134,11 @@ msgstr "DeFi cripto, muchas cadenas"
 msgid "Free public API, no key; Pro API paid"
 msgstr "API pública gratuita, sin clave; API Pro de pago"
 
-msgid "Free endpoints rate-limited; 100+ extra endpoints on the paid API"
-msgstr "Endpoints gratuitos con límite; más de 100 endpoints extra en la API de pago"
+msgid "No numeric free limit published; sync asks 4 spaced requests at most twice a day"
+msgstr "Sin límite numérico gratuito publicado; la sincronización pide 4 peticiones espaciadas como máximo dos veces al día"
 
-msgid "Free data with attribution; check terms before storing or redistributing"
-msgstr "Datos gratuitos con atribución; revisar términos antes de guardar o redistribuir"
+msgid "Personal non-commercial use with attribution; local personal storage only, no export or redistribution"
+msgstr "Uso personal no comercial con atribución; almacenamiento local personal, sin exportación ni redistribución"
 
 msgid "On-chain and market metrics: MVRV, active addresses, exchange flows (BTC/ETH)"
 msgstr "Métricas on-chain y de mercado: MVRV, direcciones activas, flujos de exchanges (BTC/ETH)"
@@ -8688,3 +8712,15 @@ msgstr "{m} minutos"
 
 msgid "{m} minutes after"
 msgstr "{m} minutos después"
+
+msgid "DeFi total value locked, all chains (DeFiLlama)"
+msgstr "Valor total bloqueado DeFi, todas las cadenas (DeFiLlama)"
+
+msgid "Ethereum DeFi total value locked (DeFiLlama)"
+msgstr "Valor total bloqueado DeFi en Ethereum (DeFiLlama)"
+
+msgid "Stablecoin market cap, USD-pegged, all chains (DeFiLlama)"
+msgstr "Capitalización de stablecoins con paridad USD, todas las cadenas (DeFiLlama)"
+
+msgid "Stablecoin market cap on Ethereum, USD-pegged (DeFiLlama)"
+msgstr "Capitalización de stablecoins en Ethereum, con paridad USD (DeFiLlama)"
