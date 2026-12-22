@@ -54,7 +54,7 @@ en Investigación. Prioridad de la primera versión: EE. UU. + cripto + macro.
 - **Macro de EE. UU.**: FRED (Reserva Federal de San Luis) con tu clave
   gratuita, guardada en el llavero del sistema y enviada solo a FRED. La app
   mantiene una base histórica local propia (`history.db`, separada de ajustes
-  y caché) con **36 series de ciclo** —recesión NBER y regla de Sahm, empleo,
+  y caché) con **99 series de ciclo** —recesión NBER y regla de Sahm, empleo,
   crecimiento, inflación, tipos y curva, crédito y estrés, vivienda,
   liquidez, dólar, petróleo y S&P 500—, cada una con su fuente original,
   licencia, frecuencia, unidades y notas visibles en la app. Se actualiza
