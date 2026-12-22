@@ -340,14 +340,14 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto, Category::TradFi],
         CostClass::PaidWithFree,
-        "On-chain and market metrics: MVRV, active addresses, exchange flows (BTC/ETH)",
-        "Crypto majors (BTC, ETH, XRP, ADA, LTC)",
+        "Daily on-chain series stored locally: MVRV, realized price and NUPL (derived), active addresses, exchange flows and supply, price and market cap (BTC/ETH)",
+        "Bitcoin and Ethereum",
         Timing::Historical,
         "Free Community API, no key; Pro by sales",
-        "Daily data, 10 requests per 6 seconds per IP",
-        "CC BY-NC 4.0 community data: attribution, non-commercial, local storage allowed",
+        "Daily data, 10 requests per 6 seconds per IP; sync asks once per asset, at most twice a day",
+        "CC BY-NC 4.0 community data: attribution, non-commercial, local personal storage; no export or redistribution",
         false,
-        false,
+        true,
     ),
     src(
         "bgeometrics",
@@ -355,14 +355,14 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::PaidWithFree,
-        "Bitcoin on-chain cycle indicators: MVRV, SOPR, NUPL, realized price, HODL waves",
+        "Bitcoin on-chain cycle indicators stored locally: MVRV and Z-score, NUPL, realized price, SOPR and STH/LTH splits, supply in profit, Puell multiple, hash rate",
         "Bitcoin",
         Timing::Historical,
-        "Free key; Advanced about $18/month",
-        "Free: 15 requests/day, last 4 years; Advanced: full history, exchange/miner flows",
-        "Personal/non-commercial free use; no reselling or competing service",
+        "Free key (registration, no card); paid plans for more history and quota",
+        "Free: 10 requests/hour, 15/day, last 4 years, most series without the recent 7 days; sync asks at most 12 a day, once per series",
+        "Personal free use: local storage without a time limit; no sharing, selling or redistribution, no export",
         true,
-        false,
+        true,
     ),
     src(
         "coinmarketcap",
@@ -974,6 +974,11 @@ pub enum State {
     Connected { last_ok_ms: i64 },
     /// Implemented and needs a key that is not saved yet.
     NoKey,
+    /// Key saved, but nothing has proved it yet: no check and
+    /// no successful sync. Never shown as connected (a source
+    /// whose key is not checked on its own, like BGeometrics
+    /// with its 15/day quota, sits here until its first sync).
+    KeySaved,
     /// Key saved, but the last check or sync failed.
     Error { message: String },
     /// Catalogued but not wired into this build yet. With a key
@@ -1011,6 +1016,9 @@ pub fn state(
         && check.is_none()
     {
         return State::Error { message: m.to_string() };
+    }
+    if check.is_none() && last_sync_ok_ms == 0 {
+        return State::KeySaved;
     }
     State::Connected {
         last_ok_ms: last_sync_ok_ms,
@@ -1174,6 +1182,24 @@ mod tests {
         ));
         assert!(matches!(
             state(fred, true, None, 0, Some("offline")),
+            State::Error { .. }
+        ));
+        // On-chain: Coin Metrics needs no key; BGeometrics is
+        // NoKey without one, KeySaved until a sync proves it
+        // (its key is never checked on its own: 15/day quota),
+        // Connected only after a real sync, Error with the
+        // sync's message when that sync failed.
+        let cm = source("coinmetrics").unwrap();
+        assert!(cm.implemented && !cm.needs_key);
+        assert_eq!(state(cm, false, None, 0, None), State::ReadyNoKey);
+        assert!(matches!(state(cm, false, None, 0, Some("503")), State::Error { .. }));
+        let bgeo = source("bgeometrics").unwrap();
+        assert!(bgeo.implemented && bgeo.needs_key);
+        assert_eq!(state(bgeo, false, None, 0, None), State::NoKey);
+        assert_eq!(state(bgeo, true, None, 0, None), State::KeySaved);
+        assert_eq!(state(bgeo, true, None, 456, None), State::Connected { last_ok_ms: 456 });
+        assert!(matches!(
+            state(bgeo, true, None, 0, Some("refused")),
             State::Error { .. }
         ));
         let ecb = source("ecb").unwrap();

@@ -3094,6 +3094,15 @@ msgstr "Schlüssel-ID"
 msgid "Key saved · adapter not active yet"
 msgstr ""
 
+msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
+msgstr ""
+
+msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
+msgstr ""
+
+msgid "Key saved · first sync pending"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "Tastenkürzel"
 
@@ -7783,7 +7792,7 @@ msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} Läufe von {combos} Kombinationen auf den {n} Balken des Charts."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat and Coin Metrics need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

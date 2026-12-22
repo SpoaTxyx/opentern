@@ -34,6 +34,7 @@ pub struct Providers {
     fred_key: String,
     coingecko_key: String,
     twelvedata_key: String,
+    bgeometrics_key: String,
     /// Filter for the source catalogue at the top.
     search: String,
     /// Catalogue filters: category and cost class (None = all).
@@ -45,7 +46,7 @@ pub struct Providers {
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 7],
+    have: [bool; 8],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -76,6 +77,7 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         fred: secrets::get(keys::FRED_KEY),
         coingecko: secrets::get(keys::COINGECKO_KEY),
         twelvedata: secrets::get(keys::TWELVEDATA_KEY),
+        bgeometrics: secrets::get(keys::BGEOMETRICS_KEY),
     }
 }
 
@@ -105,6 +107,21 @@ impl App {
             let _ = std::thread::Builder::new().name("europe-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_europe();
             });
+            // On-chain daily series: Coin Metrics Community
+            // needs no key and updates itself like Europe;
+            // BGeometrics runs only with the user's free key
+            // (without one, nothing runs and the catalogue says
+            // NoKey, not an error). Both land in history.db.
+            let _ = std::thread::Builder::new().name("coinmetrics-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_coinmetrics();
+            });
+            if let Some(key) = c.bgeometrics.clone() {
+                let _ = std::thread::Builder::new()
+                    .name("bgeometrics-update".into())
+                    .spawn(move || {
+                        let _ = opentern_data::history::update_bgeometrics(&key);
+                    });
+            }
             // BTC 15-minute history (Coinbase BTC-USD, Binance
             // BTCUSDT) backfills and stays current in the local
             // history database, window by window, resuming after
@@ -141,16 +158,26 @@ impl App {
             secrets::get(keys::FRED_KEY).is_some(),
             secrets::get(keys::COINGECKO_KEY).is_some(),
             secrets::get(keys::TWELVEDATA_KEY).is_some(),
+            secrets::get(keys::BGEOMETRICS_KEY).is_some(),
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
-                ["fred", "fred-calendar", "ecb", "eurostat", "coinbase", "binance"]
-                    .iter()
-                    .map(|id| {
-                        let (ok, err) = h.sync_status(id);
-                        (id.to_string(), ok, err)
-                    })
-                    .collect()
+                [
+                    "fred",
+                    "fred-calendar",
+                    "ecb",
+                    "eurostat",
+                    "coinbase",
+                    "binance",
+                    "coinmetrics",
+                    "bgeometrics",
+                ]
+                .iter()
+                .map(|id| {
+                    let (ok, err) = h.sync_status(id);
+                    (id.to_string(), ok, err)
+                })
+                .collect()
             })
             .unwrap_or_default();
         Providers {
@@ -164,6 +191,7 @@ impl App {
             fred_key: String::new(),
             coingecko_key: String::new(),
             twelvedata_key: String::new(),
+            bgeometrics_key: String::new(),
             search: String::new(),
             cat_filter: None,
             cost_filter: None,
@@ -399,6 +427,17 @@ impl Providers {
             secret_field(ui, &mut self.twelvedata_key, self.have[6], "")
         });
         self.problem(ui, t, Keyed::TwelveData);
+        super::section_beta(ui, t, tr("BGeometrics · Bitcoin on-chain cycle (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.bgeometrics_key, self.have[7], "")
+        });
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -439,6 +478,7 @@ impl Providers {
             self.fred_key.clone(),
             self.coingecko_key.clone(),
             self.twelvedata_key.clone(),
+            self.bgeometrics_key.clone(),
         );
         self.fields(ui, t);
         if before
@@ -450,6 +490,7 @@ impl Providers {
                 self.fred_key.clone(),
                 self.coingecko_key.clone(),
                 self.twelvedata_key.clone(),
+                self.bgeometrics_key.clone(),
             )
         {
             self.saved = false;
@@ -546,6 +587,7 @@ impl Providers {
             "fred" | "fred-calendar" => self.have[4],
             "coingecko" => self.have[5],
             "twelvedata" => self.have[6],
+            "bgeometrics" => self.have[7],
             "ibkr" => self.ibkr_on,
             _ => false,
         };
@@ -599,6 +641,7 @@ impl Providers {
                     ),
                     State::ReadyNoKey => (tr("Ready, no key needed").to_string(), t.pos),
                     State::NoKey => (tr("No key saved").to_string(), t.text3),
+                    State::KeySaved => (tr("Key saved · first sync pending").to_string(), t.warn),
                     State::Error { .. } => (tr("Error at last check/sync").to_string(), t.neg),
                     State::NotImplemented { key_saved: true } => {
                         (tr("Key saved · adapter not active yet").to_string(), t.warn)
@@ -664,6 +707,9 @@ impl Providers {
         }
         if !self.twelvedata_key.trim().is_empty() {
             put(keys::TWELVEDATA_KEY, &self.twelvedata_key)?;
+        }
+        if !self.bgeometrics_key.trim().is_empty() {
+            put(keys::BGEOMETRICS_KEY, &self.bgeometrics_key)?;
         }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {

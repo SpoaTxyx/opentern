@@ -229,6 +229,11 @@ static SEC: Service = Service::new("SEC EDGAR", 120);
 static COINGECKO: Service = Service::new("CoinGecko", 620);
 /// Basic plan: 8 credits a minute.
 static TWELVEDATA: Service = Service::new("Twelve Data", 7_600);
+/// Community plan: 10 requests per 6 seconds per IP.
+static COINMETRICS: Service = Service::new("Coin Metrics", 700);
+/// Free plan: 10 requests an hour, 15 a day; the daily budget
+/// lives in `onchain`, this only spaces the asks.
+static BGEOMETRICS: Service = Service::new("BGeometrics", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -270,6 +275,8 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "data.sec.gov" | "www.sec.gov" => &SEC,
         "api.coingecko.com" => &COINGECKO,
         "api.twelvedata.com" => &TWELVEDATA,
+        "community-api.coinmetrics.io" => &COINMETRICS,
+        "api.bgeometrics.com" => &BGEOMETRICS,
         _ => other(h),
     }
 }

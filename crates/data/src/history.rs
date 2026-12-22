@@ -18,6 +18,7 @@
 
 use crate::europe;
 use crate::fred::{self, Observation};
+use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use opentern_core::{Bar, Symbol, Timeframe};
 use rusqlite::{Connection, params};
@@ -276,6 +277,47 @@ impl History {
             &tx,
             europe::CATALOG.iter().map(|s| s.id).collect(),
             &["ecb", "eurostat"],
+        )?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the on-chain catalogues (Coin Metrics +
+    /// BGeometrics) the same way, seeding their `od_source` and
+    /// terms rows first: the v1.1 SQL seed ran once, before
+    /// these sources existed, so they are sown here idempotently
+    /// on every registration.
+    pub fn register_onchain_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_onchain_sources(&tx)?;
+        for s in onchain::CM_CATALOG.iter().chain(onchain::BGEO_CATALOG) {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(
+            &tx,
+            onchain::CM_CATALOG.iter().map(|s| s.id).collect(),
+            &["coinmetrics"],
+        )?;
+        sync_od_catalog(
+            &tx,
+            onchain::BGEO_CATALOG.iter().map(|s| s.id).collect(),
+            &["bgeometrics"],
         )?;
         tx.commit().map_err(db_err)
     }
@@ -813,6 +855,60 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
     Ok(changed)
 }
 
+/// Sows the on-chain `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE: re-registering never duplicates or
+/// overwrites a terms check). No-op before the od_* migration.
+/// Both sources are conservative: personal only, local storage
+/// allowed, no export, no redistribution. The BGeometrics key
+/// itself never lands here; it lives in the OS keychain.
+fn seed_onchain_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('coinmetrics', 'Coin Metrics Community', 'Coin Metrics', 'api_free_key',
+             'https://community-api.coinmetrics.io', 'public_no_key', 0, 'free', 'active',
+             NULL, 'coinmetrics', 'coinmetrics',
+             '21 series diarias BTC/ETH en history.db legacy; id legacy = simbolo (CM:BTC_MVRV); precio realizado y NUPL derivados en local.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
+            ('bgeometrics', 'BGeometrics', 'BGeometrics', 'api_free_key',
+             'https://api.bgeometrics.com', 'api_key_personal', 1, 'free', 'active',
+             NULL, 'bgeometrics', 'bgeometrics',
+             '12 indicadores BTC de ciclo en history.db legacy; id legacy = simbolo (BGEO:BTC_MVRV); clave gratuita solo en el llavero.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Community CC BY-NC 4.0 (comprobado 2026-12-22)',
+                'https://community-api.coinmetrics.io', NULL, '2026-12-22T00:00:00Z',
+                'personal_noncommercial', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'Coin Metrics Community data, CC BY-NC 4.0.',
+                'solo_base_local_personal',
+                'Sin clave, diario, 10 peticiones/6 s por IP. CapRealUSD y SOPR no estan en Community (403) y no se piden; precio realizado y NUPL se derivan en local y se etiquetan como derivados.'
+         FROM od_source WHERE code = 'coinmetrics';
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Terminos BGeometrics 2026-12-01, plan gratuito (comprobado 2026-12-22)',
+                'https://api.bgeometrics.com', '2026-12-01T00:00:00Z', '2026-12-22T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'BGeometrics (bitcoin-data.com).',
+                'almacenamiento_local_sin_plazo',
+                'Clave gratuita personal: 10 peticiones/hora y 15/dia, ultimos 4 anos, la mayoria sin los 7 dias recientes en free. Recopilar dentro de limites y guardar en local sin limite de tiempo; no compartir ni vender datos ni clave.'
+         FROM od_source WHERE code = 'bgeometrics';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -848,7 +944,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                  legacy_frequency_text, legacy_adjusted, legacy_updated_at_ms,
                  created_at, updated_at)
              SELECT
-                CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%' THEN ls.id
+                CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
+                       OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -860,12 +957,16 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      THEN ls.frequency ELSE 'irregular' END,
                 'UTC', ls.units,
                 CASE WHEN ls.adjusted = 1 THEN 'seasonally_adjusted' ELSE 'none' END,
-                CASE WHEN src.code = 'fred' THEN 'grey_area_local_only' ELSE 'open_official' END,
-                CASE WHEN src.code = 'fred' THEN 1 ELSE 0 END,
+                CASE src.code
+                     WHEN 'fred' THEN 'grey_area_local_only'
+                     WHEN 'coinmetrics' THEN 'personal_noncommercial'
+                     WHEN 'bgeometrics' THEN 'personal_only'
+                     ELSE 'open_official' END,
+                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 0 ELSE 1 END,
                 CASE WHEN src.code = 'fred' THEN NULL ELSE 1 END,
                 1,
-                CASE WHEN src.code = 'fred' THEN 0 ELSE 1 END,
-                CASE WHEN src.code = 'fred' THEN 0 ELSE 1 END,
+                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
+                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -876,10 +977,19 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
              JOIN od_source src ON src.code =
                 CASE WHEN ls.id LIKE 'ECB:%' THEN 'ecb'
                      WHEN ls.id LIKE 'ESTAT:%' THEN 'eurostat'
+                     WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
+                     WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
                 status = 'active', name = excluded.name,
+                source_id = excluded.source_id, terms_id = excluded.terms_id,
+                licence_class = excluded.licence_class,
+                personal_only = excluded.personal_only,
+                store_allowed = excluded.store_allowed,
+                export_allowed = excluded.export_allowed,
+                redistribute_allowed = excluded.redistribute_allowed,
+                attribution_text = excluded.attribution_text,
                 updated_at = excluded.updated_at",
             params![id],
         )
@@ -980,8 +1090,8 @@ impl FredSeries {
         if bars.is_empty() {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
-                 (FRED needs your free key in Settings → Data providers; \
-                 ECB and Eurostat need none)."
+                 (FRED and BGeometrics need your free key in Settings → Data \
+                 providers; ECB, Eurostat and Coin Metrics need none)."
             )));
         }
         Ok(bars)
@@ -1128,6 +1238,104 @@ pub fn update_europe() -> Result<usize> {
         }
         h.record_sync(source, error.is_none(), error.as_deref());
     }
+    Ok(done)
+}
+
+/// Updates the Coin Metrics catalogue (no key) if stale: one
+/// request per asset carrying all its metrics, the whole
+/// history the first time and a 30-day overlap after that, so
+/// late revisions overwrite by period. At most twice a day per
+/// series (the same gate as Europe), well inside the Community
+/// 10-per-6-seconds limit. Runs on the caller's thread.
+pub fn update_coinmetrics() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_onchain_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for (asset, prefix) in onchain::CM_ASSETS {
+        let stale = onchain::CM_CATALOG
+            .iter()
+            .filter(|s| s.id.starts_with(prefix))
+            .any(|s| now - h.updated_at(s.id) >= STALE_MS);
+        if !stale {
+            continue;
+        }
+        // Incremental only when every series of the asset has
+        // data; a missing one means the full history, so a new
+        // catalogue series backfills instead of starting today.
+        let latest: Vec<Option<String>> = onchain::CM_CATALOG
+            .iter()
+            .filter(|s| s.id.starts_with(prefix))
+            .map(|s| h.latest(s.id).map(|o| o.date))
+            .collect();
+        let from = if latest.iter().all(Option::is_some) {
+            let newest = latest.iter().flatten().max().cloned().unwrap_or_default();
+            add_days(&newest, -30)
+        } else {
+            String::new()
+        };
+        match onchain::fetch_coinmetrics(asset, prefix, &from) {
+            Ok(by_series) if !by_series.is_empty() => {
+                for (id, obs) in &by_series {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                        done += 1;
+                    }
+                }
+            }
+            Ok(_) => error = Some(format!("Coin Metrics returned no {asset} observations")),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(700));
+    }
+    h.record_sync("coinmetrics", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the BGeometrics catalogue with the user's free key:
+/// series due once a day, stalest first, at most
+/// `onchain::BGEO_BUDGET` requests per run so the free
+/// 15/day (10/hour) quota keeps headroom. The whole served
+/// range the first time, a 30-day overlap after that; the
+/// upsert deduplicates either way. A failure on one metric is
+/// recorded and does not stop the rest; a refused key or a
+/// spent quota stops the run, so no more quota burns. Runs on
+/// the caller's thread. Without a key this is never called:
+/// the catalogue shows NoKey, not an error.
+pub fn update_bgeometrics(key: &str) -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_onchain_catalog()?;
+    let now = crate::provider::now_ms();
+    let updated: Vec<(&'static str, i64)> = onchain::BGEO_CATALOG
+        .iter()
+        .map(|s| (s.id, h.updated_at(s.id)))
+        .collect();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for id in onchain::bgeo_due(&updated, now) {
+        let Some(s) = onchain::bgeo_series(id) else {
+            continue;
+        };
+        let from = h.latest(id).map(|o| add_days(&o.date, -30)).unwrap_or_default();
+        match onchain::fetch_bgeometrics(key, s, &from) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("BGeometrics returned no observations for {}", s.metric)),
+            Err(e) => {
+                let message = e.to_string();
+                let stop = message.contains("refused the key") || message.contains("limiting requests");
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("bgeometrics", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -1560,5 +1768,71 @@ mod tests {
         // 10Y under both 2Y and 3M: inverted.
         assert!(curve_inverted(&curve));
         assert!(!curve_inverted(&[]));
+    }
+
+    #[test]
+    fn onchain_catalog_registers_deduplicates_and_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_onchain_catalog().unwrap();
+        // Registering again sows no duplicate sources or series.
+        h.register_onchain_catalog().unwrap();
+        assert_eq!(
+            h.series_count(),
+            onchain::CM_CATALOG.len() + onchain::BGEO_CATALOG.len()
+        );
+        let rows = [obs("2026-12-20", 0.93, None), obs("2026-12-21", 0.91, None)];
+        assert_eq!(h.store("CM:BTC_MVRV", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("BGEO:BTC_SOPR", &rows, 100).unwrap(), 2);
+        // Re-downloading the same periods updates in place
+        // (published NULL), it does not duplicate rows.
+        assert_eq!(h.store("CM:BTC_MVRV", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("CM:BTC_MVRV").len(), 2);
+        assert_eq!(h.latest("CM:BTC_MVRV").unwrap().value, 0.91);
+        // od_* mapping: own source, personal only, no export or
+        // redistribution, attribution kept; the CSV export
+        // therefore carries neither source.
+        let flags = |id: &str| {
+            h.conn()
+                .query_row(
+                    "SELECT src.code, s.licence_class, s.personal_only,
+                            s.export_allowed, s.redistribute_allowed
+                     FROM od_series s JOIN od_source src ON src.id = s.source_id
+                     WHERE s.legacy_series_id = ?1",
+                    params![id],
+                    |r| {
+                        Ok((
+                            r.get::<_, String>(0)?,
+                            r.get::<_, String>(1)?,
+                            r.get::<_, i64>(2)?,
+                            r.get::<_, i64>(3)?,
+                            r.get::<_, i64>(4)?,
+                        ))
+                    },
+                )
+                .unwrap()
+        };
+        assert_eq!(
+            flags("CM:BTC_MVRV"),
+            ("coinmetrics".into(), "personal_noncommercial".into(), 1, 0, 0)
+        );
+        assert_eq!(
+            flags("BGEO:BTC_SOPR"),
+            ("bgeometrics".into(), "personal_only".into(), 1, 0, 0)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("CM:BTC_MVRV") && !csv.contains("BGEO:BTC_SOPR"), "{csv}");
+        // Terms rows were sown once each.
+        let terms: i64 = h
+            .conn()
+            .query_row(
+                "SELECT COUNT(*) FROM od_source_terms t
+                 JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code IN ('coinmetrics', 'bgeometrics')",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(terms, 2);
     }
 }

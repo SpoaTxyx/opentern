@@ -36,6 +36,7 @@ pub mod nyfed;
 pub mod oanda;
 pub mod oi;
 pub mod okx;
+pub mod onchain;
 pub mod overview;
 mod pricefeed;
 pub mod provider;

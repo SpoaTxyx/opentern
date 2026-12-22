@@ -3094,6 +3094,15 @@ msgstr "ID de clave"
 msgid "Key saved · adapter not active yet"
 msgstr "Clave guardada · adaptador aún no activo"
 
+msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
+msgstr "BGeometrics · ciclo on-chain de Bitcoin (opcional)"
+
+msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
+msgstr "Clave gratuita: regístrate en portal.bgeometrics.com (sin tarjeta). Con ella, la app guarda 12 indicadores de ciclo de Bitcoin (MVRV, SOPR, NUPL, precio realizado, divisiones STH/LTH) en la base histórica local, como máximo 12 peticiones al día de las 15 gratuitas, últimos 4 años, la mayoría de series sin los 7 días recientes. La clave no se comprueba por separado, para no gastar cuota: la primera sincronización la valida. Sin ella, todo lo demás funciona, y los datos on-chain de Coin Metrics no necesitan clave."
+
+msgid "Key saved · first sync pending"
+msgstr "Clave guardada · primera sincronización pendiente"
+
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
@@ -7783,8 +7792,8 @@ msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} pruebas de {combos} combinaciones en las {n} barras del gráfico."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
-msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED necesita tu clave gratuita en Ajustes → Proveedores de datos; BCE y Eurostat no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat and Coin Metrics need none)."
+msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED y BGeometrics necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat y Coin Metrics no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"
@@ -8407,3 +8416,125 @@ msgstr "Límites públicos por IP; la sincronización de histórico pide como m�
 msgid "Spot and perpetual prices, history, order book, open interest; BTCUSDT 15m history stored locally (USDT, personal use)"
 msgstr "Precios spot y perpetuos, histórico, libro de órdenes, interés abierto; histórico BTCUSDT de 15 min guardado en local (USDT, uso personal)"
 
+msgid "Daily on-chain series stored locally: MVRV, realized price and NUPL (derived), active addresses, exchange flows and supply, price and market cap (BTC/ETH)"
+msgstr "Series on-chain diarias guardadas en local: MVRV, precio realizado y NUPL (derivados), direcciones activas, flujos y oferta en exchanges, precio y capitalización (BTC/ETH)"
+
+msgid "Bitcoin and Ethereum"
+msgstr "Bitcoin y Ethereum"
+
+msgid "Daily data, 10 requests per 6 seconds per IP; sync asks once per asset, at most twice a day"
+msgstr "Datos diarios, 10 peticiones por 6 segundos e IP; la sincronización pide una vez por activo, como máximo dos veces al día"
+
+msgid "CC BY-NC 4.0 community data: attribution, non-commercial, local personal storage; no export or redistribution"
+msgstr "Datos Community CC BY-NC 4.0: atribución, no comercial, almacenamiento local personal; sin exportación ni redistribución"
+
+msgid "Bitcoin on-chain cycle indicators stored locally: MVRV and Z-score, NUPL, realized price, SOPR and STH/LTH splits, supply in profit, Puell multiple, hash rate"
+msgstr "Indicadores on-chain de ciclo de Bitcoin guardados en local: MVRV y Z-score, NUPL, precio realizado, SOPR y divisiones STH/LTH, oferta en beneficio, múltiplo de Puell, hash rate"
+
+msgid "Free key (registration, no card); paid plans for more history and quota"
+msgstr "Clave gratuita (registro, sin tarjeta); planes de pago para más histórico y cuota"
+
+msgid "Free: 10 requests/hour, 15/day, last 4 years, most series without the recent 7 days; sync asks at most 12 a day, once per series"
+msgstr "Gratis: 10 peticiones/hora, 15/día, últimos 4 años, la mayoría de series sin los 7 días recientes; la sincronización pide como máximo 12 al día, una por serie"
+
+msgid "Personal free use: local storage without a time limit; no sharing, selling or redistribution, no export"
+msgstr "Uso gratuito personal: almacenamiento local sin límite de tiempo; sin compartir, vender ni redistribuir, sin exportación"
+
+msgid "Bitcoin price, daily (Coin Metrics)"
+msgstr "Precio de Bitcoin, diario (Coin Metrics)"
+
+msgid "Bitcoin MVRV ratio (Coin Metrics)"
+msgstr "Ratio MVRV de Bitcoin (Coin Metrics)"
+
+msgid "Bitcoin realized price, derived (Coin Metrics)"
+msgstr "Precio realizado de Bitcoin, derivado (Coin Metrics)"
+
+msgid "Bitcoin NUPL, derived (Coin Metrics)"
+msgstr "NUPL de Bitcoin, derivado (Coin Metrics)"
+
+msgid "Bitcoin active addresses (Coin Metrics)"
+msgstr "Direcciones activas de Bitcoin (Coin Metrics)"
+
+msgid "Bitcoin transactions (Coin Metrics)"
+msgstr "Transacciones de Bitcoin (Coin Metrics)"
+
+msgid "Bitcoin hash rate (Coin Metrics)"
+msgstr "Hash rate de Bitcoin (Coin Metrics)"
+
+msgid "Bitcoin flow into exchanges (Coin Metrics)"
+msgstr "Flujo de Bitcoin hacia exchanges (Coin Metrics)"
+
+msgid "Bitcoin flow out of exchanges (Coin Metrics)"
+msgstr "Flujo de Bitcoin desde exchanges (Coin Metrics)"
+
+msgid "Bitcoin supply on exchanges (Coin Metrics)"
+msgstr "Oferta de Bitcoin en exchanges (Coin Metrics)"
+
+msgid "Bitcoin market cap (Coin Metrics)"
+msgstr "Capitalización de Bitcoin (Coin Metrics)"
+
+msgid "Ethereum price, daily (Coin Metrics)"
+msgstr "Precio de Ethereum, diario (Coin Metrics)"
+
+msgid "Ethereum MVRV ratio (Coin Metrics)"
+msgstr "Ratio MVRV de Ethereum (Coin Metrics)"
+
+msgid "Ethereum realized price, derived (Coin Metrics)"
+msgstr "Precio realizado de Ethereum, derivado (Coin Metrics)"
+
+msgid "Ethereum NUPL, derived (Coin Metrics)"
+msgstr "NUPL de Ethereum, derivado (Coin Metrics)"
+
+msgid "Ethereum active addresses (Coin Metrics)"
+msgstr "Direcciones activas de Ethereum (Coin Metrics)"
+
+msgid "Ethereum transactions (Coin Metrics)"
+msgstr "Transacciones de Ethereum (Coin Metrics)"
+
+msgid "Ethereum flow into exchanges (Coin Metrics)"
+msgstr "Flujo de Ethereum hacia exchanges (Coin Metrics)"
+
+msgid "Ethereum flow out of exchanges (Coin Metrics)"
+msgstr "Flujo de Ethereum desde exchanges (Coin Metrics)"
+
+msgid "Ethereum supply on exchanges (Coin Metrics)"
+msgstr "Oferta de Ethereum en exchanges (Coin Metrics)"
+
+msgid "Ethereum market cap (Coin Metrics)"
+msgstr "Capitalización de Ethereum (Coin Metrics)"
+
+msgid "Bitcoin MVRV ratio (BGeometrics)"
+msgstr "Ratio MVRV de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin MVRV Z-score (BGeometrics)"
+msgstr "Z-score MVRV de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin NUPL (BGeometrics)"
+msgstr "NUPL de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin realized price (BGeometrics)"
+msgstr "Precio realizado de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin SOPR (BGeometrics)"
+msgstr "SOPR de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin short-term holder SOPR (BGeometrics)"
+msgstr "SOPR de tenedores a corto plazo de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin long-term holder SOPR (BGeometrics)"
+msgstr "SOPR de tenedores a largo plazo de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin short-term holder MVRV (BGeometrics)"
+msgstr "MVRV de tenedores a corto plazo de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin long-term holder MVRV (BGeometrics)"
+msgstr "MVRV de tenedores a largo plazo de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin supply in profit, percent (BGeometrics)"
+msgstr "Oferta de Bitcoin en beneficio, porcentaje (BGeometrics)"
+
+msgid "Bitcoin Puell multiple (BGeometrics)"
+msgstr "Múltiplo de Puell de Bitcoin (BGeometrics)"
+
+msgid "Bitcoin hash rate (BGeometrics)"
+msgstr "Hash rate de Bitcoin (BGeometrics)"

@@ -8,6 +8,7 @@
 use crate::europe;
 use crate::fred;
 use crate::hub::delayed_minutes;
+use crate::onchain;
 use opentern_core::Symbol;
 use opentern_core::instrument::{Delay, Instrument, InstrumentKind, Provenance};
 
@@ -168,6 +169,38 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 },
             ),
         },
+        "CM" | "BGEO" => match onchain::series(&sym.id) {
+            Some(s) => provenance(
+                if ex == "CM" {
+                    "Coin Metrics Community"
+                } else {
+                    "BGeometrics"
+                },
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                if ex == "CM" {
+                    "Coin Metrics Community"
+                } else {
+                    "BGeometrics"
+                },
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                if ex == "CM" {
+                    "Coin Metrics Community data, CC BY-NC 4.0."
+                } else {
+                    "BGeometrics data, personal use."
+                },
+            ),
+        },
         "NASDAQ" | "NYSE" | "AMEX" => {
             let c = crate::hub::credentials();
             if c.alpaca.is_some() {
@@ -249,7 +282,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT") {
+        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO") {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -280,6 +313,27 @@ pub fn macro_catalog() -> Vec<Instrument> {
         }
     });
     fred.chain(europe).collect()
+}
+
+/// The on-chain catalogues as registered instruments
+/// (`CM:BTC_MVRV`, `BGEO:BTC_SOPR`, …). Kept apart from
+/// `macro_catalog`: Research's macro strip reads that one, and
+/// on-chain belongs in search and charts, not in the macro
+/// overview.
+pub fn onchain_catalog() -> Vec<Instrument> {
+    onchain::CM_CATALOG
+        .iter()
+        .chain(onchain::BGEO_CATALOG)
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -356,5 +410,27 @@ mod tests {
         let hicp = cat.iter().find(|i| i.id == "ESTAT:HICP_ES").unwrap();
         assert_eq!(hicp.provenance.provider, "Eurostat");
         assert!(hicp.provenance.detail().contains("prc_hicp_minr"));
+        // On-chain is not macro: it never enters this catalogue.
+        assert!(!cat.iter().any(|i| i.id.starts_with("CM:") || i.id.starts_with("BGEO:")));
+    }
+
+    #[test]
+    fn onchain_catalog_registers_with_provenance() {
+        let cat = onchain_catalog();
+        assert_eq!(cat.len(), 33);
+        let mvrv = cat.iter().find(|i| i.id == "CM:BTC_MVRV").unwrap();
+        assert_eq!(mvrv.kind, InstrumentKind::MacroSeries);
+        assert_eq!(mvrv.provenance.provider, "Coin Metrics Community");
+        assert!(mvrv.provenance.detail().contains("CC BY-NC 4.0"));
+        // Derived series say they are derived, in provenance.
+        let rp = cat.iter().find(|i| i.id == "CM:BTC_REALIZED_PRICE").unwrap();
+        assert!(rp.provenance.detail().contains("Derived on this computer"));
+        let sopr = cat.iter().find(|i| i.id == "BGEO:BTC_SOPR").unwrap();
+        assert_eq!(sopr.provenance.provider, "BGeometrics");
+        assert!(sopr.provenance.detail().contains("personal"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("BGEO:BTC_SOPR")).kind,
+            InstrumentKind::MacroSeries
+        );
     }
 }

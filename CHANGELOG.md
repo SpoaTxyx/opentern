@@ -2,6 +2,29 @@
 
 ## Sin publicar
 
+- **On-chain diario: Coin Metrics (sin clave) y BGeometrics
+  (clave gratuita)**: la base histórica local suma 33 series
+  diarias buscables y graficables como cualquier símbolo
+  (`CM:BTC_MVRV`, `BGEO:BTC_SOPR`…), también como patas de
+  ratios. Coin Metrics Community no necesita clave: 21 series
+  de BTC y ETH (MVRV, precio realizado y NUPL derivados en
+  local y etiquetados como derivados, direcciones activas,
+  transacciones, hash rate de BTC, flujos y oferta en
+  exchanges, precio y capitalización), histórico completo la
+  primera vez y actualización como máximo dos veces al día,
+  con atribución CC BY-NC 4.0. BGeometrics usa tu clave
+  gratuita (Ajustes → Proveedores de datos, registro sin
+  tarjeta en portal.bgeometrics.com): 12 indicadores de ciclo
+  de BTC (MVRV y Z-score, NUPL, precio realizado, SOPR y
+  divisiones STH/LTH, oferta en beneficio, múltiplo de Puell,
+  hash rate), una vez al día y como máximo 12 peticiones de
+  las 15 gratuitas diarias, últimos 4 años y la mayoría sin
+  los 7 días recientes en el plan gratuito; sin clave no pasa
+  nada y el catálogo lo marca «sin clave», no error. Todo se
+  guarda solo en tu ordenador, uso personal, sin exportación
+  ni redistribución, y cada serie muestra su procedencia y
+  licencia.
+
 - **Catálogo de proveedores completo y filtrable**: Ajustes →
   Proveedores de datos → Fuentes de datos pasa de 22 a 45 fuentes,
   filtrables por categoría (Macro / TradFi / Cripto, con etiquetas

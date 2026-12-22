@@ -893,3 +893,45 @@ to the old coverage. Higher timeframes derive from the 15m bars
 registered as derived series with definition and input; final only
 when the bucket is complete and closed); only the native timeframe
 is stored.
+
+## On-chain daily history: Coin Metrics + BGeometrics (Dec 2026)
+
+`onchain.rs` adds 33 daily series to `history.db` (legacy
+`series`/`observations` plus `od_series`/`od_observation`,
+`published NULL`, upsert by period so re-downloads never
+duplicate), chartable and searchable as `CM:BTC_MVRV`,
+`BGEO:BTC_SOPR`, … through `history::FredSeries`, and usable
+as ratio legs. They are registered by
+`registry::onchain_catalog()`, deliberately not
+`macro_catalog`, so Research's macro strip stays macro.
+Terms checked 2026-12-22. Coin Metrics Community
+(`community-api.coinmetrics.io/v4`, no key, CC BY-NC 4.0 with
+attribution, local personal storage, 10 requests/6 s per IP):
+one request per asset (BTC, ETH) with every catalogue metric
+confirmed in `/catalog-v2/asset-metrics`, full history first
+(`page_size=10000`, `paging_from=start`), then a 30-day
+overlap, gated at 12 h per series. Realized cap and SOPR are
+not in Community (403) and are never asked; realized price
+(`PriceUSD/CapMVRVCur`) and NUPL (`1-1/CapMVRVCur`) are
+derived locally and labelled derived in name, note and
+provenance. ETH hashrate ends 2022-09-14 (the Merge) and is
+not catalogued. BGeometrics (`api.bgeometrics.com/v1/…`,
+user's free key in the `Authorization: Bearer` header, never
+in the URL, keychain only; 10/hour and 15/day, last 4 years,
+most series without the recent 7 days on free; personal use,
+local storage without a time limit, no sharing/selling):
+12 BTC cycle series whose slugs are copied from the
+provider's OpenAPI document (the one its Scalar page loads),
+due once a day, stalest first, at most 12 requests per run
+(`onchain::bgeo_due`), full served range first then a 30-day
+overlap via `startday`. The key is never validated on its
+own (that would burn quota and there is no `check::Keyed`
+entry): the catalogue shows NoKey without one, KeySaved
+until the first sync proves it, Connected only after a real
+sync, Error with the sync message on failure. Both sources
+are sown into `od_source`/`od_source_terms` in code
+(`history::seed_onchain_sources`, INSERT OR IGNORE) because
+the v1.1 SQL seed ran once; `sync_od_catalog` maps prefixes
+explicitly (`CM:`/`BGEO:` personal, export and redistribution
+0; ECB/Eurostat open; the rest FRED grey area), so neither
+source ever reaches the CSV export.
