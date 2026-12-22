@@ -509,6 +509,7 @@ fn post_sync(url: &str, secret: &str, body: &Value) -> Result<SyncReply, String>
 /// is held back briefly: the watcher may hand back an alert that
 /// already fired outside, and the computer must not announce it
 /// again before that answer lands.
+#[derive(Default)]
 pub struct ExternalSync {
     rx: Option<Receiver<Result<SyncReply, String>>>,
     in_flight: bool,
@@ -518,21 +519,6 @@ pub struct ExternalSync {
     gate_until_ms: i64,
     retry_after_ms: i64,
     held: HashMap<i64, i64>,
-}
-
-impl Default for ExternalSync {
-    fn default() -> Self {
-        ExternalSync {
-            rx: None,
-            in_flight: false,
-            last_attempt_ms: 0,
-            last_check_ms: 0,
-            last_hash: String::new(),
-            gate_until_ms: 0,
-            retry_after_ms: 0,
-            held: HashMap::new(),
-        }
-    }
 }
 
 impl ExternalSync {
