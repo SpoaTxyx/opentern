@@ -59,7 +59,13 @@ pub fn curve_inverted(points: &[CurvePoint]) -> bool {
 pub struct History {
     conn: Connection,
     path: PathBuf,
+    migration_error: Option<String>,
 }
+
+/// The additive `od_*` v1.1 schema (31 tables + 7 views beside the
+/// legacy ones; catalogue backfill included, observations stay legacy
+/// until their own backfill piece). Applied in one transaction.
+const OD_V1_1_SQL: &str = include_str!("history_od_v1_1.sql");
 
 /// The history database's file: beside the workspace, never inside it.
 pub fn path() -> PathBuf {
@@ -71,7 +77,26 @@ impl History {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir).map_err(|e| Error::Bad(e.to_string()))?;
         }
-        let conn = Connection::open(path).map_err(|e| Error::Bad(e.to_string()))?;
+        let existed = std::fs::metadata(path).map(|m| m.len() > 0).unwrap_or(false);
+        let mut conn = Connection::open(path).map_err(|e| Error::Bad(e.to_string()))?;
+        conn.busy_timeout(std::time::Duration::from_secs(5))
+            .map_err(|e| Error::Bad(e.to_string()))?;
+        let _ = conn.pragma_update(None, "journal_mode", "WAL");
+        let _ = conn.pragma_update(None, "foreign_keys", "ON");
+        // Additive od_* v1.1 migration, pending until od_schema_meta
+        // says 1.1. A pre-existing database is copied first (dated
+        // VACUUM INTO beside it, earlier copies kept); if the copy or
+        // the migration fails, the app still opens on the legacy
+        // tables untouched and the error is recorded, never a
+        // half-migrated database (the migration is one transaction).
+        let od_pending = od_schema_version(&conn).as_deref() != Some("1.1");
+        let mut migration_error: Option<String> = None;
+        if od_pending
+            && existed
+            && let Err(e) = backup_before_migration(&conn, path)
+        {
+            migration_error = Some(format!("history backup before migration: {e}"));
+        }
         conn.execute_batch(
             "CREATE TABLE IF NOT EXISTS series (
                 id TEXT PRIMARY KEY,
@@ -138,10 +163,22 @@ impl History {
                 conn.execute_batch(ddl).map_err(|e| Error::Bad(e.to_string()))?;
             }
         }
-        Ok(History {
+        if od_pending
+            && migration_error.is_none()
+            && let Err(e) = migrate_od_v1_1(&mut conn)
+        {
+            migration_error = Some(e);
+        }
+        let mut history = History {
             conn,
             path: path.to_path_buf(),
-        })
+            migration_error,
+        };
+        if od_pending {
+            let error = history.migration_error.clone();
+            history.record_sync("history-migration", error.is_none(), error.as_deref());
+        }
+        Ok(history)
     }
 
     pub fn open() -> Result<History> {
@@ -150,6 +187,12 @@ impl History {
 
     pub fn file(&self) -> &Path {
         &self.path
+    }
+
+    /// Why the od_* v1.1 migration did not apply on open, if it
+    /// failed; the legacy database stays fully usable meanwhile.
+    pub fn migration_error(&self) -> Option<&str> {
+        self.migration_error.as_deref()
     }
 
     /// Registers the FRED catalogue (idempotent; refreshes metadata,
@@ -177,6 +220,7 @@ impl History {
             )
             .map_err(db_err)?;
         }
+        sync_od_catalog(&tx, fred::CATALOG.iter().map(|s| s.id).collect(), &["fred"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -203,6 +247,11 @@ impl History {
             )
             .map_err(db_err)?;
         }
+        sync_od_catalog(
+            &tx,
+            europe::CATALOG.iter().map(|s| s.id).collect(),
+            &["ecb", "eurostat"],
+        )?;
         tx.commit().map_err(db_err)
     }
 
@@ -278,13 +327,80 @@ impl History {
         let tx = self.conn.transaction().map_err(db_err)?;
         let mut new = 0;
         for o in obs {
-            new += tx
-                .execute(
-                    "INSERT OR IGNORE INTO observations (series_id, date, value, published, fetched_at)
-                     VALUES (?1, ?2, ?3, ?4, ?5)",
-                    params![series_id, o.date, o.value, o.published, fetched_at],
-                )
-                .map_err(db_err)?;
+            match &o.published {
+                // No source vintage (ECB/Eurostat): NULL never collides
+                // in the legacy primary key, so re-downloading the
+                // whole history used to insert duplicates every cycle.
+                // Upsert by (series, period) instead, keeping the
+                // newest fetch; duplicates already accumulated keep
+                // their rows (never deleted) and converge to the same
+                // value, and reads deduplicate by fetched_at.
+                None => {
+                    let updated = tx
+                        .execute(
+                            "UPDATE observations SET value = ?3, fetched_at = ?4
+                             WHERE series_id = ?1 AND date = ?2 AND published IS NULL
+                               AND fetched_at < ?4",
+                            params![series_id, o.date, o.value, fetched_at],
+                        )
+                        .map_err(db_err)?;
+                    let exists: bool = tx
+                        .query_row(
+                            "SELECT COUNT(*) FROM observations
+                             WHERE series_id = ?1 AND date = ?2 AND published IS NULL",
+                            params![series_id, o.date],
+                            |r| r.get::<_, i64>(0),
+                        )
+                        .map(|n| n > 0)
+                        .unwrap_or(false);
+                    if updated == 0 && !exists {
+                        new += tx
+                            .execute(
+                                "INSERT INTO observations (series_id, date, value, published, fetched_at)
+                                 VALUES (?1, ?2, ?3, NULL, ?4)",
+                                params![series_id, o.date, o.value, fetched_at],
+                            )
+                            .map_err(db_err)?;
+                    }
+                }
+                Some(published) => {
+                    // Same vintage, different value (two revisions the
+                    // same day): keep the stored row, but record the
+                    // anomaly instead of ignoring it in silence.
+                    let stored: Option<f64> = tx
+                        .query_row(
+                            "SELECT value FROM observations
+                             WHERE series_id = ?1 AND date = ?2 AND published = ?3",
+                            params![series_id, o.date, published],
+                            |r| r.get(0),
+                        )
+                        .ok();
+                    if let Some(old) = stored {
+                        if old != o.value {
+                            let note = format!(
+                                "{series_id} {} vintage {published}: stored {old}, \
+                                 incoming {} ignored",
+                                o.date, o.value
+                            );
+                            let _ = tx.execute(
+                                "INSERT INTO sync_log (source, last_try_ms, last_ok_ms, last_error)
+                                 VALUES ('fred-vintage', ?1, 0, ?2)
+                                 ON CONFLICT(source) DO UPDATE SET last_try_ms = ?1, last_error = ?2",
+                                params![fetched_at, note],
+                            );
+                        }
+                    } else {
+                        new += tx
+                            .execute(
+                                "INSERT OR IGNORE INTO observations \
+                                 (series_id, date, value, published, fetched_at)
+                                 VALUES (?1, ?2, ?3, ?4, ?5)",
+                                params![series_id, o.date, o.value, published, fetched_at],
+                            )
+                            .map_err(db_err)?;
+                    }
+                }
+            }
         }
         tx.execute(
             "UPDATE series SET updated_at = ?2 WHERE id = ?1",
@@ -301,7 +417,7 @@ impl History {
         self.conn
             .query_row(
                 "SELECT date, value, published FROM observations
-                 WHERE series_id = ?1 ORDER BY date DESC, published DESC LIMIT 1",
+                 WHERE series_id = ?1 ORDER BY date DESC, (published IS NULL), published DESC, fetched_at DESC LIMIT 1",
                 params![series_id],
                 |r| {
                     Ok(Observation {
@@ -322,7 +438,7 @@ impl History {
             .query_row(
                 "SELECT date, value, published FROM observations
                  WHERE series_id = ?1 AND date < ?2
-                 ORDER BY date DESC, published DESC LIMIT 1",
+                 ORDER BY date DESC, (published IS NULL), published DESC, fetched_at DESC LIMIT 1",
                 params![series_id, latest.date],
                 |r| {
                     Ok(Observation {
@@ -357,7 +473,7 @@ impl History {
     pub fn observations(&self, series_id: &str) -> Vec<Observation> {
         let Ok(mut stmt) = self.conn.prepare(
             "SELECT date, value, published FROM observations
-             WHERE series_id = ?1 ORDER BY date, published",
+             WHERE series_id = ?1 ORDER BY date, published, fetched_at",
         ) else {
             return Vec::new();
         };
@@ -392,33 +508,182 @@ impl History {
             .unwrap_or(0)
     }
 
-    /// The whole database as CSV text (series, date, value, published),
-    /// for the owner's own export and analysis on their computer.
+    /// Exportable observations as CSV text (series, date, value,
+    /// published, attribution), for the owner's own analysis. Only
+    /// series the licence allows out (`od_v_exportable_series`):
+    /// FRED is personal-only and never exports; ECB/Eurostat export
+    /// with their attribution. One row per period (latest fetch), so
+    /// accumulated Europe duplicates do not leak into the file. Not
+    /// connected to the UI yet.
     pub fn export_csv(&self) -> Result<String> {
         let mut stmt = self
             .conn
             .prepare(
-                "SELECT series_id, date, value, COALESCE(published, '')
-                 FROM observations ORDER BY series_id, date, published",
+                "SELECT o.legacy_series_id, o.period_date, o.value,
+                        COALESCE(o.published_date, ''), COALESCE(e.attribution_text, '')
+                 FROM od_v_legacy_observation_latest o
+                 JOIN od_v_exportable_series e ON e.legacy_series_id = o.legacy_series_id
+                 ORDER BY o.legacy_series_id, o.period_date",
             )
             .map_err(db_err)?;
         let rows = stmt
             .query_map([], |r| {
                 Ok(format!(
-                    "{},{},{},{}",
+                    "{},{},{},{},{}",
                     r.get::<_, String>(0)?,
                     r.get::<_, String>(1)?,
                     r.get::<_, f64>(2)?,
-                    r.get::<_, String>(3)?
+                    r.get::<_, String>(3)?,
+                    csv_field(&r.get::<_, String>(4)?)
                 ))
             })
             .map_err(db_err)?;
-        let mut out = String::from("series,date,value,published\n");
+        let mut out = String::from("series,date,value,published,attribution\n");
         for row in rows {
             out.push_str(&row.map_err(db_err)?);
             out.push('\n');
         }
         Ok(out)
+    }
+}
+
+fn od_schema_version(conn: &Connection) -> Option<String> {
+    conn.query_row(
+        "SELECT value FROM od_schema_meta WHERE key = 'schema_version'",
+        [],
+        |r| r.get(0),
+    )
+    .ok()
+}
+
+/// Dated copy of the database beside itself (`history-backup-….db`),
+/// never overwriting an earlier copy.
+fn backup_before_migration(conn: &Connection, path: &Path) -> Result<PathBuf> {
+    let now = crate::provider::now_ms();
+    let secs = now.div_euclid(1000).rem_euclid(86_400);
+    let stamp = format!(
+        "{}-{:02}{:02}{:02}",
+        today_utc(now).replace('-', ""),
+        secs / 3600,
+        (secs / 60) % 60,
+        secs % 60
+    );
+    let dir = path.parent().unwrap_or_else(|| Path::new("."));
+    let mut dest = dir.join(format!("history-backup-{stamp}.db"));
+    let mut n = 2;
+    while dest.exists() {
+        dest = dir.join(format!("history-backup-{stamp}-{n}.db"));
+        n += 1;
+    }
+    let quoted = dest.to_string_lossy().replace('\'', "''");
+    conn.execute_batch(&format!("VACUUM INTO '{quoted}'")).map_err(db_err)?;
+    Ok(dest)
+}
+
+/// Applies the od_* v1.1 schema + catalogue backfill in one
+/// transaction and verifies integrity before committing; any failure
+/// rolls the whole thing back.
+fn migrate_od_v1_1(conn: &mut Connection) -> std::result::Result<(), String> {
+    let tx = conn.transaction().map_err(|e| e.to_string())?;
+    tx.execute_batch(OD_V1_1_SQL).map_err(|e| e.to_string())?;
+    let integrity: String = tx
+        .query_row("PRAGMA integrity_check", [], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if integrity != "ok" {
+        return Err(format!("integrity_check after migration: {integrity}"));
+    }
+    let fk_violations: i64 = tx
+        .query_row("SELECT COUNT(*) FROM pragma_foreign_key_check", [], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if fk_violations > 0 {
+        return Err(format!("foreign_key_check after migration: {fk_violations} rows"));
+    }
+    tx.commit().map_err(|e| e.to_string())
+}
+
+/// Marks the catalogue's series `active` in `od_series` (creating
+/// rows the backfill could not, e.g. on a fresh database) and the
+/// rest of those sources' series `retired`, without touching
+/// observations. No-op while the od_* migration has not applied.
+fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&str]) -> Result<()> {
+    // Only once v1.1 is really in place: a failed/rolled-back
+    // migration must never break the legacy catalogue registration.
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    for id in &ids {
+        tx.execute(
+            "INSERT INTO od_series
+                (code, name, metric_id, source_id, terms_id, external_code,
+                 frequency_code, calendar_timezone, unit, adjustment_default,
+                 licence_class, personal_only, store_allowed, display_allowed,
+                 export_allowed, redistribute_allowed, attribution_text,
+                 retention_policy_id, status, notes, legacy_series_id,
+                 legacy_source_text, legacy_category, legacy_licence_text,
+                 legacy_frequency_text, legacy_adjusted, legacy_updated_at_ms,
+                 created_at, updated_at)
+             SELECT
+                CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%' THEN ls.id
+                     ELSE 'FRED:' || ls.id END,
+                ls.name,
+                (SELECT id FROM od_metric WHERE code = 'observation_value'),
+                src.id,
+                (SELECT t.id FROM od_source_terms t WHERE t.source_id = src.id
+                 ORDER BY t.checked_at DESC, t.id DESC LIMIT 1),
+                ls.id,
+                CASE WHEN ls.frequency IN ('daily','weekly','monthly','quarterly')
+                     THEN ls.frequency ELSE 'irregular' END,
+                'UTC', ls.units,
+                CASE WHEN ls.adjusted = 1 THEN 'seasonally_adjusted' ELSE 'none' END,
+                CASE WHEN src.code = 'fred' THEN 'grey_area_local_only' ELSE 'open_official' END,
+                CASE WHEN src.code = 'fred' THEN 1 ELSE 0 END,
+                CASE WHEN src.code = 'fred' THEN NULL ELSE 1 END,
+                1,
+                CASE WHEN src.code = 'fred' THEN 0 ELSE 1 END,
+                CASE WHEN src.code = 'fred' THEN 0 ELSE 1 END,
+                ls.licence,
+                (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
+                'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
+                ls.frequency, ls.adjusted, ls.updated_at,
+                strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+                strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+             FROM series ls
+             JOIN od_source src ON src.code =
+                CASE WHEN ls.id LIKE 'ECB:%' THEN 'ecb'
+                     WHEN ls.id LIKE 'ESTAT:%' THEN 'eurostat'
+                     ELSE 'fred' END
+             WHERE ls.id = ?1
+             ON CONFLICT(legacy_series_id) DO UPDATE SET
+                status = 'active', name = excluded.name,
+                updated_at = excluded.updated_at",
+            params![id],
+        )
+        .map_err(db_err)?;
+    }
+    let sources = source_codes
+        .iter()
+        .map(|c| format!("'{c}'"))
+        .collect::<Vec<_>>()
+        .join(",");
+    let placeholders = ids.iter().map(|_| "?").collect::<Vec<_>>().join(",");
+    tx.execute(
+        &format!(
+            "UPDATE od_series SET status = 'retired'
+             WHERE source_id IN (SELECT id FROM od_source WHERE code IN ({sources}))
+               AND legacy_series_id NOT IN ({placeholders})
+               AND status != 'retired'"
+        ),
+        rusqlite::params_from_iter(ids.iter()),
+    )
+    .map_err(db_err)?;
+    Ok(())
+}
+
+fn csv_field(text: &str) -> String {
+    if text.contains([',', '"', '\n']) {
+        format!("\"{}\"", text.replace('"', "\"\""))
+    } else {
+        text.to_string()
     }
 }
 
@@ -735,6 +1000,115 @@ mod tests {
         // Registering again changes nothing.
         h.register_catalog().unwrap();
         assert_eq!(h.series_count(), 37);
+        // od_* v1.1 applied on open, with a dated backup beside the
+        // database and legacy rows intact; catalogue status synced.
+        assert_eq!(h.migration_error(), None);
+        assert_eq!(od_schema_version(&h.conn).as_deref(), Some("1.1"));
+        let backups: Vec<_> = std::fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with("history-backup-"))
+            .collect();
+        assert_eq!(backups.len(), 1, "one pre-migration backup");
+        let status = |id: &str| -> String {
+            h.conn
+                .query_row(
+                    "SELECT status FROM od_series WHERE legacy_series_id = ?1",
+                    params![id],
+                    |r| r.get(0),
+                )
+                .unwrap()
+        };
+        assert_eq!(status("DGS10"), "active");
+        assert_eq!(status("FEDFUNDS"), "retired");
+        let obs: i64 = h
+            .conn
+            .query_row("SELECT COUNT(*) FROM observations", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(obs, 2, "legacy observations untouched");
+        drop(h);
+        // Reopening is idempotent: no second backup, same counts.
+        let h = History::open_at(&path).unwrap();
+        assert_eq!(h.migration_error(), None);
+        assert_eq!(h.series_count(), 37);
+        let backups = std::fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with("history-backup-"))
+            .count();
+        assert_eq!(backups, 1);
+    }
+
+    #[test]
+    fn europe_redownload_upserts_and_csv_exports_only_licensed() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        h.register_europe_catalog().unwrap();
+        let id = europe::CATALOG[0].id;
+        let batch = [obs("2026-11-01", 2.0, None), obs("2026-12-01", 2.1, None)];
+        assert_eq!(h.store(id, &batch, 100).unwrap(), 2);
+        // Whole-history re-download with a revision: no duplicates.
+        let revised = [obs("2026-11-01", 2.0, None), obs("2026-12-01", 2.2, None)];
+        assert_eq!(h.store(id, &revised, 200).unwrap(), 0);
+        let rows: i64 = h
+            .conn
+            .query_row(
+                "SELECT COUNT(*) FROM observations WHERE series_id = ?1",
+                params![id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(rows, 2);
+        assert_eq!(h.latest(id).unwrap().value, 2.2);
+        assert_eq!(h.observations(id).len(), 2);
+        // CSV: Europe out with attribution, FRED never.
+        h.store("DGS10", &[obs("2026-12-01", 4.2, Some("2026-12-02"))], 100)
+            .unwrap();
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains(&format!("{id},2026-12-01,2.2,")), "{csv}");
+        assert!(!csv.contains("DGS10"), "{csv}");
+        // Same-vintage FRED revision is recorded, not silently lost.
+        h.store("DGS10", &[obs("2026-12-01", 4.3, Some("2026-12-02"))], 300)
+            .unwrap();
+        assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
+        let (_, note) = h.sync_status("fred-vintage");
+        assert!(note.unwrap().contains("DGS10"));
+    }
+
+    #[test]
+    fn failed_od_migration_keeps_legacy_usable() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        {
+            // Legacy data plus a broken od_series squatting the name:
+            // the migration must roll back whole, not half-apply.
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE series (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL,
+                    licence TEXT NOT NULL, frequency TEXT NOT NULL,
+                    units TEXT NOT NULL, adjusted INTEGER NOT NULL DEFAULT 0,
+                    updated_at INTEGER NOT NULL DEFAULT 0,
+                    category TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '');
+                 CREATE TABLE observations (
+                    series_id TEXT NOT NULL REFERENCES series(id), date TEXT NOT NULL,
+                    value REAL NOT NULL, published TEXT, fetched_at INTEGER NOT NULL,
+                    PRIMARY KEY (series_id, date, published));
+                 CREATE TABLE od_series (x INTEGER);
+                 INSERT INTO series (id, name, source, licence, frequency, units)
+                    VALUES ('DGS10', '10Y', 'FRED', 'x', 'daily', 'percent');
+                 INSERT INTO observations VALUES ('DGS10', '2026-12-01', 4.2, '2026-12-02', 43);",
+            )
+            .unwrap();
+        }
+        let mut h = History::open_at(&path).unwrap();
+        assert!(h.migration_error().is_some());
+        assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
+        h.register_catalog().unwrap();
+        assert_eq!(h.series_count(), 36);
+        let (_, err) = h.sync_status("history-migration");
+        assert!(err.is_some(), "migration error recorded");
     }
 
     #[test]
@@ -757,9 +1131,10 @@ mod tests {
             .unwrap();
         assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
         assert_eq!(h.updated_at("DGS10"), 300);
+        // FRED is personal-only: it never leaves in the CSV export.
         let csv = h.export_csv().unwrap();
-        assert!(csv.starts_with("series,date,value,published\n"));
-        assert!(csv.contains("DGS10,2026-12-01,4.2,2026-12-15"));
+        assert!(csv.starts_with("series,date,value,published,attribution\n"));
+        assert!(!csv.contains("DGS10"), "FRED excluded: {csv}");
         // The file is its own, separate from settings/cache.
         assert!(h.file().ends_with("history.db"));
     }
