@@ -95,6 +95,9 @@ msgstr ""
 msgid "1 hour"
 msgstr ""
 
+msgid "1 hour after"
+msgstr ""
+
 msgid "1 minute"
 msgstr ""
 
@@ -116,6 +119,9 @@ msgstr ""
 msgid "1 week"
 msgstr ""
 
+msgid "15 minutes after"
+msgstr ""
+
 msgid "1M return"
 msgstr ""
 
@@ -135,6 +141,9 @@ msgid "24h Volume"
 msgstr ""
 
 msgid "24h volume"
+msgstr ""
+
+msgid "30 minutes before the event"
 msgstr ""
 
 msgid "3M return"
@@ -380,6 +389,9 @@ msgstr ""
 msgid "Alert lines"
 msgstr ""
 
+msgid "Alert on this data"
+msgstr ""
+
 msgid "Alert or line from the price scale"
 msgstr ""
 
@@ -439,6 +451,12 @@ msgid "Also change the charts already open, in every workspace"
 msgstr ""
 
 msgid "Also used by {0}"
+msgstr ""
+
+msgid "Also with the computer off"
+msgstr ""
+
+msgid "Also with the computer off, once the watcher is set up."
 msgstr ""
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
@@ -1145,6 +1163,9 @@ msgstr ""
 msgid "Change|button"
 msgstr ""
 
+msgid "Channel"
+msgstr ""
+
 msgid "Channel settings"
 msgstr ""
 
@@ -1487,7 +1508,13 @@ msgstr ""
 msgid "Copied to {name}."
 msgstr ""
 
+msgid "Copied."
+msgstr ""
+
 msgid "Coppock Curve"
+msgstr ""
+
+msgid "Copy channel"
 msgstr ""
 
 msgid "Copy entry"
@@ -1605,6 +1632,10 @@ msgstr ""
 
 #, message
 msgid "Couldn't rename it: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
 msgstr ""
 
 #, message
@@ -1780,6 +1811,9 @@ msgid "Data providers"
 msgstr ""
 
 msgid "Data sources"
+msgstr ""
+
+msgid "Data stopped"
 msgstr ""
 
 msgid "Data window"
@@ -2162,6 +2196,9 @@ msgstr ""
 
 #, message
 msgid "Enter a quantity above zero."
+msgstr ""
+
+msgid "Enter a value."
 msgstr ""
 
 #, message
@@ -2716,6 +2753,9 @@ msgstr ""
 msgid "Hide toolbar"
 msgstr ""
 
+msgid "High"
+msgstr ""
+
 msgid "High-low"
 msgstr ""
 
@@ -2953,6 +2993,9 @@ msgstr ""
 msgid "Inside"
 msgstr ""
 
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr ""
+
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -3171,6 +3214,12 @@ msgid "Last backup {when}"
 msgstr ""
 
 msgid "Last bar"
+msgstr ""
+
+msgid "Last mobile alert delivered · {when}"
+msgstr ""
+
+msgid "Last mobile alert failed · {when} · {0}"
 msgstr ""
 
 #, message
@@ -3405,6 +3454,9 @@ msgid "Losing trades"
 msgstr ""
 
 msgid "Lot size"
+msgstr ""
+
+msgid "Low"
 msgstr ""
 
 msgid "Lower"
@@ -3729,6 +3781,18 @@ msgstr ""
 msgid "Minutes"
 msgstr ""
 
+msgid "Mobile"
+msgstr ""
+
+msgid "Mobile (ntfy)"
+msgstr ""
+
+msgid "Mobile alerts work."
+msgstr ""
+
+msgid "Mobile priority"
+msgstr ""
+
 msgid "Modified Schiff"
 msgstr ""
 
@@ -3996,6 +4060,9 @@ msgstr ""
 msgid "New account"
 msgstr ""
 
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr ""
+
 msgid "New folder"
 msgstr ""
 
@@ -4027,6 +4094,9 @@ msgid "New script"
 msgstr ""
 
 msgid "New section"
+msgstr ""
+
+msgid "New value"
 msgstr ""
 
 msgid "New workspace"
@@ -4120,6 +4190,9 @@ msgstr ""
 msgid "No new prices for {0}"
 msgstr ""
 
+msgid "No new value for"
+msgstr ""
+
 #, message
 msgid "No open interest for this symbol."
 msgstr ""
@@ -4142,6 +4215,9 @@ msgid "No prices: the ticker may have been renamed or delisted. Left out of the 
 msgstr ""
 
 msgid "No problems. Running on the chart."
+msgstr ""
+
+msgid "No quiet time"
 msgstr ""
 
 msgid "No run met the conditions (too few trades, or the script failed)."
@@ -4192,6 +4268,9 @@ msgid "None"
 msgstr ""
 
 msgid "Norfolk Island"
+msgstr ""
+
+msgid "Normal"
 msgstr ""
 
 #, message
@@ -4352,6 +4431,12 @@ msgstr ""
 msgid "Only once"
 msgstr ""
 
+msgid "Only with the computer on"
+msgstr ""
+
+msgid "Only with the computer on."
+msgstr ""
+
 msgid "Only {here}"
 msgstr ""
 
@@ -4440,6 +4525,9 @@ msgid "OpenDesk Terminal is up to date"
 msgstr ""
 
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal test"
 msgstr ""
 
 msgid "OpenDesk Terminal {0}"
@@ -4972,6 +5060,9 @@ msgstr ""
 msgid "Quicker chart controls"
 msgstr ""
 
+msgid "Quiet between repeats"
+msgstr ""
+
 msgid "Quieter when markets are shut"
 msgstr ""
 
@@ -5093,6 +5184,9 @@ msgid "Redo"
 msgstr ""
 
 msgid "Refresh"
+msgstr ""
+
+msgid "Regenerate channel"
 msgstr ""
 
 msgid "Regression trend"
@@ -5630,7 +5724,16 @@ msgstr ""
 msgid "Send a test message"
 msgstr ""
 
+msgid "Send a test notification"
+msgstr ""
+
+msgid "Send alerts to my phone"
+msgstr ""
+
 msgid "Send backward"
+msgstr ""
+
+msgid "Send the mobile notice"
 msgstr ""
 
 msgid "Send to"
@@ -5646,6 +5749,9 @@ msgid "Sent. Check Telegram."
 msgstr ""
 
 msgid "Sent. Check your inbox."
+msgstr ""
+
+msgid "Sent. Check your phone."
 msgstr ""
 
 msgid "Seoul"
@@ -5676,6 +5782,12 @@ msgid "Set up email in Settings → Notifications first."
 msgstr ""
 
 msgid "Set up email in Settings → Notifications."
+msgstr ""
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr ""
+
+msgid "Set up mobile notifications in Settings → Notifications."
 msgstr ""
 
 msgid "Settings"
@@ -6697,6 +6809,12 @@ msgstr ""
 msgid "Tuesday"
 msgstr ""
 
+msgid "Turn it on to make your channel"
+msgstr ""
+
+msgid "Turn mobile notifications on first."
+msgstr ""
+
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr ""
 
@@ -6901,6 +7019,9 @@ msgid "Upstox: no quote for this symbol."
 msgstr ""
 
 msgid "Uptrend Highlighter"
+msgstr ""
+
+msgid "Urgent"
 msgstr ""
 
 msgid "Use Exponential MA"
@@ -7120,6 +7241,9 @@ msgstr ""
 msgid "What fired opens its chart"
 msgstr ""
 
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr ""
+
 msgid "What was here is saved in the backups folder."
 msgstr ""
 
@@ -7130,6 +7254,9 @@ msgid "When OpenDesk Terminal is closed"
 msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
+msgstr ""
+
+msgid "When it happens"
 msgstr ""
 
 msgid "When it's"
@@ -7549,6 +7676,9 @@ msgstr ""
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr ""
 
+msgid "{0} hours"
+msgstr ""
+
 msgid "{0} left"
 msgstr ""
 
@@ -7693,13 +7823,33 @@ msgstr ""
 msgid "{here} and above"
 msgstr ""
 
+msgid "{hours} hours"
+msgstr ""
+
 msgid "{h} h {mm} min"
+msgstr ""
+
+msgid "{h} hours"
+msgstr ""
+
+#, message
+msgid "{label}: new value"
+msgstr ""
+
+#, message
+msgid "{label}: no new value for {hours} hours"
 msgstr ""
 
 msgid "{left} left"
 msgstr ""
 
 msgid "{mm} min"
+msgstr ""
+
+msgid "{m} minutes"
+msgstr ""
+
+msgid "{m} minutes after"
 msgstr ""
 
 #, message
@@ -7812,3 +7962,4 @@ msgstr ""
 
 msgid "{w}px"
 msgstr ""
+

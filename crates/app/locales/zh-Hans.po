@@ -95,6 +95,9 @@ msgstr "1 天"
 msgid "1 hour"
 msgstr "1 小时"
 
+msgid "1 hour after"
+msgstr ""
+
 msgid "1 minute"
 msgstr "1 分钟"
 
@@ -116,6 +119,9 @@ msgstr "1 个品种"
 msgid "1 week"
 msgstr "1 周"
 
+msgid "15 minutes after"
+msgstr ""
+
 msgid "1M return"
 msgstr "1 个月收益"
 
@@ -136,6 +142,9 @@ msgstr "24h 成交量"
 
 msgid "24h volume"
 msgstr "24h 成交量"
+
+msgid "30 minutes before the event"
+msgstr ""
 
 msgid "3M return"
 msgstr "3 个月收益"
@@ -380,6 +389,9 @@ msgstr "警报"
 msgid "Alert lines"
 msgstr "警报线"
 
+msgid "Alert on this data"
+msgstr ""
+
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
 
@@ -440,6 +452,12 @@ msgstr "同时更改已打开的图表，在每个工作区中"
 
 msgid "Also used by {0}"
 msgstr "{0}也在使用"
+
+msgid "Also with the computer off"
+msgstr ""
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr ""
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V 等单点工具会在指针所在位置绘图。开启磁铁后，十字光标会吸附到开盘价、最高价、最低价或收盘价。"
@@ -1145,6 +1163,9 @@ msgstr "更改 {0}"
 msgid "Change|button"
 msgstr "更改"
 
+msgid "Channel"
+msgstr ""
+
 msgid "Channel settings"
 msgstr "通道设置"
 
@@ -1487,8 +1508,14 @@ msgstr "哥本哈根"
 msgid "Copied to {name}."
 msgstr "已复制到 {name}。"
 
+msgid "Copied."
+msgstr ""
+
 msgid "Coppock Curve"
 msgstr "科普克曲线"
+
+msgid "Copy channel"
+msgstr ""
 
 msgid "Copy entry"
 msgstr "复制入场价"
@@ -1606,6 +1633,10 @@ msgstr "无法读取 {file}：{e}"
 #, message
 msgid "Couldn't rename it: {e}"
 msgstr "无法重命名：{e}"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr ""
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1780,6 +1811,9 @@ msgid "Data providers"
 msgstr "数据提供商"
 
 msgid "Data sources"
+msgstr ""
+
+msgid "Data stopped"
 msgstr ""
 
 msgid "Data window"
@@ -2163,6 +2197,9 @@ msgstr "请输入价格。"
 #, message
 msgid "Enter a quantity above zero."
 msgstr "请输入大于零的数量。"
+
+msgid "Enter a value."
+msgstr ""
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2716,6 +2753,9 @@ msgstr "隐藏侧栏"
 msgid "Hide toolbar"
 msgstr "隐藏工具栏"
 
+msgid "High"
+msgstr ""
+
 msgid "High-low"
 msgstr "高低图"
 
@@ -2953,6 +2993,9 @@ msgstr "输入可以共用一行、显示帮助，并在另一个输入开启前
 msgid "Inside"
 msgstr "内部"
 
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr ""
+
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -3172,6 +3215,12 @@ msgstr "上次备份 {when}"
 
 msgid "Last bar"
 msgstr "最后一根 K 线"
+
+msgid "Last mobile alert delivered · {when}"
+msgstr ""
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr ""
 
 #, message
 msgid "Last rebalanced {0}."
@@ -3406,6 +3455,9 @@ msgstr "亏损交易"
 
 msgid "Lot size"
 msgstr "手数"
+
+msgid "Low"
+msgstr ""
 
 msgid "Lower"
 msgstr "下轨"
@@ -3729,6 +3781,18 @@ msgstr "最小化"
 msgid "Minutes"
 msgstr "分钟"
 
+msgid "Mobile"
+msgstr ""
+
+msgid "Mobile (ntfy)"
+msgstr ""
+
+msgid "Mobile alerts work."
+msgstr ""
+
+msgid "Mobile priority"
+msgstr ""
+
 msgid "Modified Schiff"
 msgstr "改良希夫"
 
@@ -3996,6 +4060,9 @@ msgstr "新西兰"
 msgid "New account"
 msgstr "新建账户"
 
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr ""
+
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -4028,6 +4095,9 @@ msgstr "新建脚本"
 
 msgid "New section"
 msgstr "新建分组"
+
+msgid "New value"
+msgstr ""
 
 msgid "New workspace"
 msgstr "新建工作区"
@@ -4120,6 +4190,9 @@ msgstr "此品种没有月线历史。"
 msgid "No new prices for {0}"
 msgstr "已有 {0} 没有新价格"
 
+msgid "No new value for"
+msgstr ""
+
 #, message
 msgid "No open interest for this symbol."
 msgstr "此代码没有持仓量。"
@@ -4143,6 +4216,9 @@ msgstr "没有价格：代码可能已更名或退市。已移出指数。"
 
 msgid "No problems. Running on the chart."
 msgstr "没有问题，正在图表上运行。"
+
+msgid "No quiet time"
+msgstr ""
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "没有运行满足条件（交易太少或脚本失败）。"
@@ -4193,6 +4269,9 @@ msgstr "无"
 
 msgid "Norfolk Island"
 msgstr "诺福克岛"
+
+msgid "Normal"
+msgstr ""
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4352,6 +4431,12 @@ msgstr "每根 K 线收盘一次"
 msgid "Only once"
 msgstr "仅一次"
 
+msgid "Only with the computer on"
+msgstr ""
+
+msgid "Only with the computer on."
+msgstr ""
+
 msgid "Only {here}"
 msgstr "仅 {here}"
 
@@ -4440,6 +4525,9 @@ msgid "OpenDesk Terminal is up to date"
 msgstr ""
 
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "OpenDesk Terminal test"
 msgstr ""
 
 msgid "OpenDesk Terminal {0}"
@@ -4972,6 +5060,9 @@ msgstr "每季"
 msgid "Quicker chart controls"
 msgstr "更快捷的图表控件"
 
+msgid "Quiet between repeats"
+msgstr ""
+
 msgid "Quieter when markets are shut"
 msgstr "休市时更安静"
 
@@ -5094,6 +5185,9 @@ msgstr "重做"
 
 msgid "Refresh"
 msgstr "刷新"
+
+msgid "Regenerate channel"
+msgstr ""
 
 msgid "Regression trend"
 msgstr "回归趋势"
@@ -5630,8 +5724,17 @@ msgstr "发送测试邮件"
 msgid "Send a test message"
 msgstr "发送测试消息"
 
+msgid "Send a test notification"
+msgstr ""
+
+msgid "Send alerts to my phone"
+msgstr ""
+
 msgid "Send backward"
 msgstr "下移一层"
+
+msgid "Send the mobile notice"
+msgstr ""
 
 msgid "Send to"
 msgstr "发送到"
@@ -5647,6 +5750,9 @@ msgstr "已发送。请查看 Telegram。"
 
 msgid "Sent. Check your inbox."
 msgstr "已发送，请查看收件箱。"
+
+msgid "Sent. Check your phone."
+msgstr ""
 
 msgid "Seoul"
 msgstr "首尔"
@@ -5677,6 +5783,12 @@ msgstr "请先在 设置 → 通知 中设置邮件。"
 
 msgid "Set up email in Settings → Notifications."
 msgstr "请在 设置 → 通知 中设置邮件。"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr ""
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr ""
 
 msgid "Settings"
 msgstr "设置"
@@ -6697,6 +6809,12 @@ msgstr "周二"
 msgid "Tuesday"
 msgstr "星期二"
 
+msgid "Turn it on to make your channel"
+msgstr ""
+
+msgid "Turn mobile notifications on first."
+msgstr ""
+
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "在策略的属性中打开K线放大器，它的止损和限价单会沿着每根K线内的更小K线成交，与 TradingView 相同。"
 
@@ -6902,6 +7020,9 @@ msgstr "Upstox：此品种没有报价。"
 
 msgid "Uptrend Highlighter"
 msgstr "上升趋势高亮"
+
+msgid "Urgent"
+msgstr ""
 
 msgid "Use Exponential MA"
 msgstr "使用指数均线"
@@ -7120,6 +7241,9 @@ msgstr "你交易什么？"
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
 
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr ""
+
 msgid "What was here is saved in the backups folder."
 msgstr "原有内容已保存在备份文件夹中。"
 
@@ -7131,6 +7255,9 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "当 Webhook、Telegram 消息或邮件没有送达时，警报所在行会显示原因，直到恢复正常。"
+
+msgid "When it happens"
+msgstr ""
 
 msgid "When it's"
 msgstr "条件"
@@ -7549,6 +7676,9 @@ msgstr "{0} 没有可尝试的值。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} 有未保存的更改：再次关闭将放弃。"
 
+msgid "{0} hours"
+msgstr ""
+
 msgid "{0} left"
 msgstr "剩余{0}"
 
@@ -7693,14 +7823,34 @@ msgstr "{file} 不在脚本文件夹中"
 msgid "{here} and above"
 msgstr "{here} 及以上"
 
+msgid "{hours} hours"
+msgstr ""
+
 msgid "{h} h {mm} min"
 msgstr "{h}小时{mm}分"
+
+msgid "{h} hours"
+msgstr ""
+
+#, message
+msgid "{label}: new value"
+msgstr ""
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr ""
 
 msgid "{left} left"
 msgstr "剩余 {left}"
 
 msgid "{mm} min"
 msgstr "{mm}分钟"
+
+msgid "{m} minutes"
+msgstr ""
+
+msgid "{m} minutes after"
+msgstr ""
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7812,3 +7962,4 @@ msgstr "在图表的 {n} 根 K 线上，{w} 个窗口 × {p} 次运行。"
 
 msgid "{w}px"
 msgstr ""
+

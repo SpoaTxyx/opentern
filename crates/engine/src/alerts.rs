@@ -86,6 +86,52 @@ impl Freq {
     }
 }
 
+/// How loudly a mobile notification should arrive. The delivery channel
+/// maps it to its own scale (ntfy priorities 2–5).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Priority {
+    Low,
+    #[default]
+    Normal,
+    High,
+    Urgent,
+}
+
+impl Priority {
+    pub const ALL: [Priority; 4] = [Priority::Low, Priority::Normal, Priority::High, Priority::Urgent];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Priority::Low => "Low",
+            Priority::Normal => "Normal",
+            Priority::High => "High",
+            Priority::Urgent => "Urgent",
+        }
+    }
+}
+
+/// Whether an alert can also be watched while the computer is off, once
+/// the external watcher exists. Declared per series source, never
+/// guessed: a source that needs the user's own key or a local
+/// calculation is `PcOnly`, so the interface never promises coverage it
+/// cannot give.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Coverage {
+    #[default]
+    PcOnly,
+    /// A public source the watcher can read without the user's keys.
+    WatcherReady,
+}
+
+impl Coverage {
+    pub fn name(self) -> &'static str {
+        match self {
+            Coverage::PcOnly => "Only with the computer on",
+            Coverage::WatcherReady => "Also with the computer off",
+        }
+    }
+}
+
 /// Which way a percentage move counts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Dir {
@@ -142,6 +188,33 @@ pub enum Condition {
     /// The price moving by `pct` percent from the close `bars` bars of the
     /// alert's interval back (1 bar on 1D: since the last day's close).
     Move { dir: Dir, pct: f64, bars: u32 },
+    /// Any named series in the terminal (a macro series, an on-chain
+    /// metric, a ratio…) against a fixed level. `series` is its stable
+    /// identity (`FRED:DGS10`, `ECB:DFR`, …); `label` is what people
+    /// read. New data sources join by giving their series an identity,
+    /// not by adding alert code.
+    Series {
+        series: String,
+        label: String,
+        op: Op,
+        value: f64,
+        coverage: Coverage,
+    },
+    /// A new reading of a named series arrives (a macro release, a new
+    /// on-chain value…).
+    NewValue {
+        series: String,
+        label: String,
+        coverage: Coverage,
+    },
+    /// A named series has had no new reading for `hours`: the data, or
+    /// the source behind it, may have stopped.
+    Stale {
+        series: String,
+        label: String,
+        hours: u32,
+        coverage: Coverage,
+    },
 }
 
 impl Condition {
@@ -168,6 +241,42 @@ impl Condition {
                     (Dir::Either, bars) => format!("Moving up or down {}% in {bars} bars", p),
                 }
             }
+            Condition::Series { label, op, value, .. } => {
+                format!("{label} {} {}", op.name().to_lowercase(), trim(*value))
+            }
+            Condition::NewValue { label, .. } => format!("{label}: new value"),
+            Condition::Stale { label, hours, .. } => {
+                format!("{label}: no new value for {hours} hours")
+            }
+        }
+    }
+
+    /// The named series this condition watches, if it is a series alert.
+    pub fn series_id(&self) -> Option<&str> {
+        match self {
+            Condition::Series { series, .. } | Condition::NewValue { series, .. } | Condition::Stale { series, .. } => {
+                Some(series)
+            }
+            _ => None,
+        }
+    }
+
+    /// Whether this alert is checked against a named series' readings
+    /// rather than a symbol's bars.
+    pub fn on_series(&self) -> bool {
+        self.series_id().is_some()
+    }
+
+    /// The off-computer coverage this condition can honestly offer.
+    /// Price, move and study alerts watch public market data; a drawn
+    /// line and a script live on this computer.
+    pub fn coverage(&self) -> Coverage {
+        match self {
+            Condition::Series { coverage, .. }
+            | Condition::NewValue { coverage, .. }
+            | Condition::Stale { coverage, .. } => *coverage,
+            Condition::Price { .. } | Condition::Move { .. } | Condition::Plot { .. } => Coverage::WatcherReady,
+            Condition::Line { .. } | Condition::Script { .. } => Coverage::PcOnly,
         }
     }
 
@@ -183,7 +292,8 @@ impl Condition {
             Condition::Price { op, .. } | Condition::Line { op, .. } | Condition::Plot { op, .. } => Some(*op),
             Condition::Move { dir: Dir::Down, .. } => Some(Op::LessThan),
             Condition::Move { .. } => Some(Op::GreaterThan),
-            Condition::Script { .. } => None,
+            Condition::Series { op, .. } => Some(*op),
+            Condition::Script { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => None,
         }
     }
 
@@ -281,6 +391,21 @@ pub struct Alert {
     pub webhook: String,
     pub telegram: bool,
     pub email: bool,
+    /// Also send it to the phone, through the mobile channel set up in
+    /// Settings → Notifications (ntfy first; the channel is swappable).
+    pub mobile: bool,
+    /// How loudly the mobile notification arrives.
+    pub priority: Priority,
+    /// Quiet minutes after firing before it may fire again (0: none).
+    /// Applies on top of the frequency, so a recurrent alert on a jumpy
+    /// value cannot flood the phone.
+    pub cooldown_mins: u32,
+    /// Minutes to shift the notice around the event: negative before a
+    /// scheduled event, 0 when it happens (the default), positive after
+    /// (to see the reaction first). A delayed notice is held and sent
+    /// when its time comes; the before side needs a scheduled event
+    /// source, which arrives with the macro calendar alerts.
+    pub offset_mins: i32,
     pub created: i64,
     pub fired: u32,
     pub last_fired: Option<i64>,
@@ -346,6 +471,10 @@ impl Default for Alert {
             webhook: String::new(),
             telegram: false,
             email: false,
+            mobile: false,
+            priority: Priority::Normal,
+            cooldown_mins: 0,
+            offset_mins: 0,
             created: 0,
             fired: 0,
             last_fired: None,
@@ -412,6 +541,16 @@ impl Watch {
                 Freq::OncePerBarClose => false,
             };
         }
+        // The cooldown quiets repeats without forgetting the values, so
+        // a crossing inside it is still seen as a crossing afterwards.
+        if fire
+            && a.cooldown_mins > 0
+            && self
+                .last_fire
+                .is_some_and(|t| now - t < a.cooldown_mins as i64 * 60_000)
+        {
+            fire = false;
+        }
         self.prev = Some(cur);
         self.bucket = bucket;
         self.last_in_bucket = Some(cur);
@@ -420,6 +559,96 @@ impl Watch {
             self.last_fire = Some(now);
         }
         fire
+    }
+}
+
+/// When a notice about an event at `event_ms` is due, with the alert's
+/// offset: before it, at it, or after it.
+pub fn due_at(event_ms: i64, offset_mins: i32) -> i64 {
+    event_ms + offset_mins as i64 * 60_000
+}
+
+/// A series alert's memory between readings (not saved: it starts
+/// fresh, and the first reading it sees never fires a new-value alert —
+/// only readings that arrive while it watches do).
+#[derive(Clone, Debug, Default)]
+pub struct SeriesWatch {
+    prev: Option<f64>,
+    period: Option<String>,
+    /// The period a stale alert already fired for, so it says it once
+    /// per stopped stretch, not on every check.
+    stale_for: Option<String>,
+    last_fire: Option<i64>,
+    /// A notice held for its offset: due at this time.
+    pending: Option<i64>,
+}
+
+impl SeriesWatch {
+    /// Feeds the series' latest reading: its value, the period it
+    /// belongs to (`2026-11`, `2026-12-22`, … with its vintage), and
+    /// when the local database last took a reading in. Returns whether
+    /// the alert fires now. Call it on a timer as well as on new data,
+    /// so stale and delayed notices come due.
+    pub fn feed(&mut self, a: &Alert, value: f64, period: &str, updated_ms: i64, now: i64) -> bool {
+        if !a.active || a.expired(now) {
+            self.pending = None;
+            return false;
+        }
+        // A held notice whose time has come.
+        if let Some(due) = self.pending
+            && now >= due
+        {
+            self.pending = None;
+            self.prev = Some(value);
+            self.period = Some(period.to_string());
+            self.last_fire = Some(now);
+            return true;
+        }
+        let new_period = self.period.as_deref() != Some(period);
+        let first = self.period.is_none();
+        if new_period && !first {
+            // Fresh data again: a later stop is a new stretch.
+            self.stale_for = None;
+        }
+        let hit = match &a.condition {
+            Condition::Series { op, value: level, .. } => {
+                // Only a changed reading is judged, so a recurrent
+                // level alert doesn't repeat on every timer tick.
+                (new_period || self.prev != Some(value)) && op.test(self.prev.map(|p| (p, *level)), (value, *level))
+            }
+            Condition::NewValue { .. } => new_period && !first,
+            Condition::Stale { hours, .. } => {
+                updated_ms > 0
+                    && now - updated_ms >= *hours as i64 * 3_600_000
+                    && self.stale_for.as_deref() != Some(period)
+            }
+            _ => false,
+        };
+        if matches!(a.condition, Condition::Stale { .. }) && hit {
+            self.stale_for = Some(period.to_string());
+        }
+        self.prev = Some(value);
+        self.period = Some(period.to_string());
+        if !hit {
+            return false;
+        }
+        if a.cooldown_mins > 0
+            && self
+                .last_fire
+                .is_some_and(|t| now - t < a.cooldown_mins as i64 * 60_000)
+        {
+            return false;
+        }
+        if a.offset_mins > 0 {
+            // Held, not dropped: the timer feed sends it when due. A
+            // second hit while one is held doesn't queue another.
+            if self.pending.is_none() {
+                self.pending = Some(due_at(now, a.offset_mins));
+            }
+            return false;
+        }
+        self.last_fire = Some(now);
+        true
     }
 }
 
@@ -578,11 +807,100 @@ mod tests {
         assert!(w.feed(&a, 6.5, 5.0, 2, 60));
     }
 
+    fn series_alert(condition: Condition) -> Alert {
+        Alert {
+            condition,
+            freq: Freq::OncePerBar,
+            ..Alert::default()
+        }
+    }
+
+    #[test]
+    fn series_levels_cross_and_do_not_repeat_on_the_same_reading() {
+        let a = series_alert(Condition::Series {
+            series: "FRED:DGS10".into(),
+            label: "US 10-year yield".into(),
+            op: Op::CrossingUp,
+            value: 4.5,
+            coverage: Coverage::PcOnly,
+        });
+        let mut w = SeriesWatch::default();
+        assert!(!w.feed(&a, 4.4, "2026-12-21", 0, 0));
+        assert!(w.feed(&a, 4.6, "2026-12-22", 0, 60_000));
+        // The same reading on the timer doesn't fire again.
+        assert!(!w.feed(&a, 4.6, "2026-12-22", 0, 120_000));
+        assert_eq!(a.condition.coverage(), Coverage::PcOnly);
+        assert_eq!(a.condition.series_id(), Some("FRED:DGS10"));
+    }
+
+    #[test]
+    fn new_values_fire_only_for_readings_that_arrive_while_watching() {
+        let a = series_alert(Condition::NewValue {
+            series: "ECB:DFR".into(),
+            label: "ECB deposit facility rate".into(),
+            coverage: Coverage::WatcherReady,
+        });
+        let mut w = SeriesWatch::default();
+        assert!(!w.feed(&a, 2.0, "2026-12-01", 0, 0), "the first reading is history");
+        assert!(!w.feed(&a, 2.0, "2026-12-01", 0, 60_000));
+        assert!(w.feed(&a, 1.75, "2026-12-18", 0, 120_000), "a decision landed");
+        assert_eq!(a.condition.coverage(), Coverage::WatcherReady);
+    }
+
+    #[test]
+    fn stale_data_says_it_once_per_stopped_stretch() {
+        let a = series_alert(Condition::Stale {
+            series: "ESTAT:HICP_ES".into(),
+            label: "Spain inflation".into(),
+            hours: 48,
+            coverage: Coverage::WatcherReady,
+        });
+        let mut w = SeriesWatch::default();
+        let day = 86_400_000;
+        assert!(!w.feed(&a, 2.1, "2026-11", 0, day), "never updated: not judged");
+        assert!(!w.feed(&a, 2.1, "2026-11", day, day + 3_600_000));
+        assert!(w.feed(&a, 2.1, "2026-11", day, day * 4), "three days without data");
+        assert!(!w.feed(&a, 2.1, "2026-11", day, day * 5), "said once");
+        assert!(!w.feed(&a, 2.3, "2026-12", day * 5, day * 5), "fresh data");
+        assert!(w.feed(&a, 2.3, "2026-12", day * 5, day * 8), "stopped again");
+    }
+
+    #[test]
+    fn cooldown_quiets_repeats_and_offset_holds_the_notice() {
+        let mut a = price_alert(Op::GreaterThan, Freq::EveryTime, 10.0);
+        a.cooldown_mins = 30;
+        let mut w = Watch::default();
+        assert!(w.feed(&a, 11.0, 10.0, 0, 0));
+        assert!(!w.feed(&a, 12.0, 10.0, 10 * 60_000, 0), "inside the cooldown");
+        assert!(w.feed(&a, 12.0, 10.0, 31 * 60_000, 0));
+
+        // Half an hour before, at it, an hour after.
+        assert_eq!(due_at(3_600_000, -30), 1_800_000);
+        assert_eq!(due_at(3_600_000, 0), 3_600_000);
+        assert_eq!(due_at(3_600_000, 60), 7_200_000);
+
+        let mut a = series_alert(Condition::NewValue {
+            series: "FRED:UNRATE".into(),
+            label: "US unemployment rate".into(),
+            coverage: Coverage::PcOnly,
+        });
+        a.offset_mins = 60;
+        let mut w = SeriesWatch::default();
+        assert!(!w.feed(&a, 4.1, "2026-11", 0, 0));
+        assert!(!w.feed(&a, 4.2, "2026-12", 0, 60_000), "held for an hour");
+        assert!(!w.feed(&a, 4.2, "2026-12", 0, 30 * 60_000));
+        assert!(w.feed(&a, 4.2, "2026-12", 0, 61 * 60_000), "due now");
+        assert!(!w.feed(&a, 4.2, "2026-12", 0, 62 * 60_000), "and only once");
+    }
+
     #[test]
     fn old_alerts_load_without_a_list() {
         let json = r#"{"id":3,"symbol":"BINANCE:BTCUSDT","condition":{"Price":{"op":"Crossing","value":1.0}}}"#;
         let a: Alert = serde_json::from_str(json).unwrap();
         assert_eq!(a.list, None);
         assert_eq!(a.symbol_ids(), ["BINANCE:BTCUSDT"]);
+        // Alerts saved before mobile notifications keep working, quiet.
+        assert!(!a.mobile && a.priority == Priority::Normal);
+        assert_eq!((a.cooldown_mins, a.offset_mins), (0, 0));
     }
 }

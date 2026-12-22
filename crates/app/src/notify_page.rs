@@ -1,6 +1,7 @@
 //! Settings → Notifications (issue #44): the alert sound (tone, repeat,
-//! volume), what alerts do while Opentern is closed, and where Telegram and
-//! email alerts go. The bot token and the email password go to the OS
+//! volume), what alerts do while OpenDesk Terminal is closed, mobile
+//! notifications through ntfy, and where Telegram and email alerts go.
+//! The bot token, the email password and the ntfy channel go to the OS
 //! keychain; the rest to settings. An alert turns each on for itself in
 //! its dialog, and may pick its own tone and repeat there.
 
@@ -27,6 +28,9 @@ pub struct NotifyPage {
     has_password: bool,
     telegram_status: Arc<Mutex<String>>,
     email_status: Arc<Mutex<String>>,
+    /// The ntfy channel as shown for subscribing (kept in the keychain).
+    mobile_topic: String,
+    mobile_status: Arc<Mutex<String>>,
 }
 
 impl NotifyPage {
@@ -41,6 +45,21 @@ impl NotifyPage {
             has_password: opentern_core::secrets::get(EMAIL_PASSWORD).is_some(),
             telegram_status: Default::default(),
             email_status: Default::default(),
+            mobile_topic: opentern_core::secrets::get(crate::mobile::NTFY_TOPIC).unwrap_or_default(),
+            mobile_status: Default::default(),
+        }
+    }
+
+    /// Makes a fresh ntfy channel on this computer and keeps it in the
+    /// keychain. The old channel stops receiving anything.
+    fn regenerate_topic(&mut self) {
+        let topic = crate::mobile::new_topic();
+        match opentern_core::secrets::set(crate::mobile::NTFY_TOPIC, &topic) {
+            Ok(()) => self.mobile_topic = topic,
+            Err(e) => set(
+                &self.mobile_status,
+                msg!("Couldn't save the channel in your keychain: {e}"),
+            ),
         }
     }
 
@@ -118,6 +137,10 @@ impl App {
         ui.add_space(4.0);
         self.alert_settings(ui, t);
         ui.add_space(22.0);
+        section(ui, t, tr("Mobile (ntfy)"));
+        ui.add_space(4.0);
+        self.mobile_settings(ui, t, page);
+        ui.add_space(22.0);
         section(ui, t, tr("Telegram"));
         ui.add_space(4.0);
         self.telegram_settings(ui, t, page);
@@ -169,6 +192,106 @@ impl App {
         if let Some(p) = sound::problem() {
             ui.add_space(6.0);
             ui.label(egui::RichText::new(trm(&p)).font(theme::regular(12.5)).color(t.warn));
+        }
+    }
+
+    /// Mobile notifications through ntfy: on/off, the channel to
+    /// subscribe to in the phone app, a test notice, the last delivery,
+    /// and exactly what leaves this computer.
+    fn mobile_settings(&mut self, ui: &mut Ui, t: &Theme, page: &mut NotifyPage) {
+        let mut on = crate::mobile::enabled(&self.store);
+        if widgets::checkbox(ui, &mut on, tr("Send alerts to my phone")).changed() {
+            let _ = self
+                .store
+                .set_value(crate::mobile::MOBILE_ENABLED, if on { "1" } else { "0" });
+            if on && page.mobile_topic.is_empty() {
+                page.regenerate_topic();
+            }
+        }
+        ui.add_space(6.0);
+        form_row(ui, t, tr("Channel"), |ui| {
+            ui.add(
+                widgets::field(&mut page.mobile_topic)
+                    .interactive(false)
+                    .hint_text(tr("Turn it on to make your channel"))
+                    .desired_width(FIELD_W),
+            );
+        });
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = egui::vec2(8.0, 6.0);
+            if widgets::secondary(ui, tr("Copy channel")).clicked() && !page.mobile_topic.is_empty() {
+                ui.ctx().copy_text(page.mobile_topic.clone());
+                set(&page.mobile_status, nt!("Copied."));
+            }
+            if widgets::secondary(ui, tr("Regenerate channel")).clicked() {
+                page.regenerate_topic();
+                set(
+                    &page.mobile_status,
+                    nt!("New channel made. Subscribe to it in the ntfy app; the old one stops working."),
+                );
+            }
+            if widgets::secondary(ui, tr("Send a test notification")).clicked() {
+                if !crate::mobile::ready(&self.store) {
+                    set(&page.mobile_status, nt!("Turn mobile notifications on first."));
+                } else {
+                    set(&page.mobile_status, nt!("Sending"));
+                    let (status, ctx) = (page.mobile_status.clone(), ui.ctx().clone());
+                    let _ = std::thread::Builder::new().name("test-mobile".into()).spawn(move || {
+                        let m = crate::mobile::MobileMessage {
+                            title: nt!("OpenDesk Terminal test").into(),
+                            body: nt!("Mobile alerts work.").into(),
+                            priority: opentern_engine::alerts::Priority::Normal,
+                            category: "Test".into(),
+                        };
+                        let r = crate::mobile::send(crate::mobile::MobileChannel::Ntfy, &m);
+                        set(
+                            &status,
+                            match r {
+                                Ok(()) => nt!("Sent. Check your phone.").into(),
+                                Err(e) => e,
+                            },
+                        );
+                        ctx.request_repaint();
+                    });
+                }
+            }
+            status_line(ui, t, &page.mobile_status);
+        });
+        if let Some(last) = self.store.value(crate::mobile::MOBILE_LAST) {
+            let mut parts = last.splitn(3, '|');
+            let (kind, at, reason) = (
+                parts.next().unwrap_or(""),
+                parts.next().and_then(|v| v.parse::<i64>().ok()),
+                parts.next().unwrap_or(""),
+            );
+            let when = at
+                .and_then(|ms| jiff::Timestamp::from_millisecond(ms).ok())
+                .map(|ts| crate::i18n::date(&ts.to_zoned(jiff::tz::TimeZone::system()), "%-d %b %H:%M"))
+                .unwrap_or_default();
+            let text = if kind == "ok" {
+                crate::i18n::trf!("Last mobile alert delivered · {when}")
+            } else {
+                crate::i18n::trf!("Last mobile alert failed · {when} · {}", trm(reason))
+            };
+            ui.add_space(6.0);
+            ui.label(
+                egui::RichText::new(text)
+                    .font(theme::regular(12.5))
+                    .color(if kind == "ok" { t.text2 } else { t.warn }),
+            );
+        }
+        ui.add_space(8.0);
+        for text in [
+            tr(
+                "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain.",
+            ),
+            tr(
+                "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer.",
+            ),
+        ] {
+            ui.label(egui::RichText::new(text).font(theme::regular(12.0)).color(t.text3));
+            ui.add_space(4.0);
         }
     }
 
@@ -337,7 +460,16 @@ mod tests {
         d.app.open_settings(Cat::Notifications);
         d.frame(vec![]);
         d.frame(vec![]);
-        let texts = d.texts().join("\n");
+        // The page is taller than the window now (sound, closed, mobile,
+        // Telegram, email): gather the texts while scrolling to the
+        // bottom. The wheel goes over the empty right side of the page,
+        // clear of fields and combos that would keep it for themselves.
+        let mut texts = d.texts().join("\n");
+        for _ in 0..40 {
+            d.scroll(egui::pos2(1100.0, 450.0), -15.0);
+            texts.push('\n');
+            texts.push_str(&d.texts().join("\n"));
+        }
         for want in [
             "Tone",
             "Repeat",
@@ -345,6 +477,8 @@ mod tests {
             "Until I stop it",
             "When OpenDesk Terminal is closed",
             "Keep checking, even after your computer restarts",
+            "Mobile (ntfy)",
+            "Send alerts to my phone",
             "Bot token",
             "SMTP server",
         ] {
