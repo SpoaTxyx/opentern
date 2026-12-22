@@ -30,8 +30,7 @@ use crate::fred::Observation;
 use crate::onchain::Series;
 use crate::provider::{self, Result, Shared};
 
-const LLAMA_LICENCE: &str =
-    "DeFiLlama public API, personal non-commercial use with attribution; local personal storage only, no export or redistribution.";
+const LLAMA_LICENCE: &str = "DeFiLlama public API, personal non-commercial use with attribution; local personal storage only, no export or redistribution.";
 const LLAMA_SOURCE: &str = "DeFiLlama";
 
 const fn llama(id: &'static str, name: &'static str, note: &'static str, metric: &'static str) -> Series {
@@ -285,8 +284,7 @@ mod tests {
             assert!(s.licence.contains("no export"), "{}", s.id);
             // Only the official free hosts, no key in any URL.
             assert!(
-                s.metric.starts_with("https://api.llama.fi/")
-                    || s.metric.starts_with("https://stablecoins.llama.fi/"),
+                s.metric.starts_with("https://api.llama.fi/") || s.metric.starts_with("https://stablecoins.llama.fi/"),
                 "{}",
                 s.metric
             );

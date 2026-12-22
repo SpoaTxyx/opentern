@@ -349,11 +349,7 @@ impl History {
             )
             .map_err(db_err)?;
         }
-        sync_od_catalog(
-            &tx,
-            defi::LLAMA_CATALOG.iter().map(|s| s.id).collect(),
-            &["defillama"],
-        )?;
+        sync_od_catalog(&tx, defi::LLAMA_CATALOG.iter().map(|s| s.id).collect(), &["defillama"])?;
         tx.commit().map_err(db_err)
     }
 

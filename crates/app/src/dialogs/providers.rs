@@ -592,12 +592,8 @@ impl Providers {
                     .hint_text(tr("Token, pair or address…"))
                     .desired_width(ui.available_width().min(260.0)),
             );
-            if crate::widgets::secondary(ui, tr("Search")).clicked()
-                && !busy
-                && !self.dex_query.trim().is_empty()
-            {
-                let (out, ctx, query) =
-                    (self.dex.clone(), ui.ctx().clone(), self.dex_query.trim().to_string());
+            if crate::widgets::secondary(ui, tr("Search")).clicked() && !busy && !self.dex_query.trim().is_empty() {
+                let (out, ctx, query) = (self.dex.clone(), ui.ctx().clone(), self.dex_query.trim().to_string());
                 {
                     let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
                     d.busy = true;

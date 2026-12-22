@@ -1219,7 +1219,10 @@ mod tests {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");
-            assert!(matches!(state(s, false, None, 0, Some("503")), State::Error { .. }), "{id}");
+            assert!(
+                matches!(state(s, false, None, 0, Some("503")), State::Error { .. }),
+                "{id}"
+            );
         }
         assert!(source("dexscreener").unwrap().licence.contains("live only"));
         assert!(source("defillama").unwrap().licence.contains("no export"));
