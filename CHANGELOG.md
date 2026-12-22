@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Temporalidades derivadas del histórico 15 min**: 1 h, 4 h, diario,
+  semanal (lunes UTC) y 2 semanas se calculan desde las velas
+  nativas de 15 minutos de cada serie (Coinbase USD y Binance USDT
+  por separado), con su procedencia registrada; una vela derivada
+  solo es final si su cubo está completo y cerrado.
+
 - **Histórico cripto 15 min (piloto BTC, Binance)**: se suma la serie
   BTCUSDT de Binance (en USDT, etiquetada como tal y nunca mezclada
   con los USD de Coinbase) al histórico local de 15 minutos: meses

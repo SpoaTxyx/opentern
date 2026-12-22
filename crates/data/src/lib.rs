@@ -15,6 +15,7 @@ pub mod coinbase;
 pub mod creds;
 pub mod crypto15;
 pub mod demo;
+pub mod derived15;
 pub mod earnings;
 pub mod europe;
 pub mod expr;

@@ -172,7 +172,7 @@ pub struct SyncReport {
     pub last_final_ms: Option<i64>,
 }
 
-fn iso_ms(ms: i64) -> String {
+pub(crate) fn iso_ms(ms: i64) -> String {
     let days = ms.div_euclid(86_400_000);
     let secs = ms.rem_euclid(86_400_000) / 1000;
     format!(
@@ -745,6 +745,7 @@ pub(crate) fn sync_pilot(
         ));
     }
     let reg = register_pilot(h.conn_mut(), pilot, now_ms)?;
+    crate::derived15::register_derived(h.conn_mut(), pilot, now_ms)?;
     let mut report = SyncReport::default();
     let current = align_down(now_ms);
     let latest_end = current + BAR_MS;
