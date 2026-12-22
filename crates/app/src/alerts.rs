@@ -94,12 +94,15 @@ pub struct Delivery {
     pub telegram_chat: Option<String>,
     pub email_on: bool,
     pub email: Option<EmailTo>,
+    /// The phone notice, when this alert asks for one and mobile
+    /// notifications are set up.
+    pub mobile: Option<crate::mobile::MobileMessage>,
 }
 
 /// How one way of telling the person went.
 pub struct Report {
     pub alert_id: i64,
-    /// "Notification", "Sound", "Webhook", "Telegram" or "Email".
+    /// "Notification", "Sound", "Webhook", "Telegram", "Email" or "Mobile".
     pub channel: &'static str,
     /// Short and plain, with no URL, token or password in it.
     pub error: Option<String>,
@@ -123,6 +126,10 @@ pub struct Alerts {
     subs: HashMap<(i64, String), Watch>,
     /// Script alerts already seen, per alert and symbol: (bar time, message).
     seen: HashMap<(i64, String), HashSet<(i64, String)>>,
+    /// Series alerts' memory between readings, per alert.
+    series_watches: HashMap<i64, opentern_engine::alerts::SeriesWatch>,
+    /// When series alerts were last checked against the local database.
+    series_checked_ms: i64,
     tx: Option<Sender<Delivery>>,
     delivery: Option<std::thread::JoinHandle<()>>,
     /// What the delivery thread says back.
@@ -203,7 +210,7 @@ fn clip(s: &str) -> String {
 }
 
 /// Why a request failed, in a few words.
-fn http_reason(e: &ureq::Error) -> String {
+pub(crate) fn http_reason(e: &ureq::Error) -> String {
     use ureq::Error as E;
     match e {
         E::StatusCode(n) => format!("HTTP {n}"),
@@ -258,6 +265,9 @@ fn deliver(d: &Delivery) -> Vec<Report> {
     }
     if d.telegram {
         tell("Telegram", send_telegram(d));
+    }
+    if let Some(m) = &d.mobile {
+        tell("Mobile", crate::mobile::send(crate::mobile::MobileChannel::Ntfy, m));
     }
     if d.email_on {
         let r = match (&d.email, opentern_core::secrets::get(EMAIL_PASSWORD)) {
@@ -477,6 +487,8 @@ impl Alerts {
             fed: HashMap::new(),
             subs: HashMap::new(),
             seen: HashMap::new(),
+            series_watches: HashMap::new(),
+            series_checked_ms: 0,
             tx,
             delivery,
             reports,
@@ -518,6 +530,14 @@ impl Alerts {
     }
 
     pub(crate) fn record(&mut self, store: &mut opentern_core::Store, r: Report) {
+        if r.channel == "Mobile" {
+            // Settings shows the last mobile delivery's outcome.
+            let last = match &r.error {
+                None => format!("ok|{}", now_ms()),
+                Some(reason) => format!("err|{}|{reason}", now_ms()),
+            };
+            let _ = store.set_value(crate::mobile::MOBILE_LAST, &last);
+        }
         let Some((a, _)) = self.list.iter().find(|(a, _)| a.id == r.alert_id) else {
             return;
         };
@@ -571,6 +591,7 @@ impl Alerts {
                         self.fed.retain(|k, _| k.0 != id);
                         self.seen.retain(|k, _| k.0 != id);
                         self.subs.retain(|k, _| k.0 != id);
+                        self.series_watches.remove(&id);
                     }
                     None => self.list.push((a, Watch::default())),
                 }
@@ -594,7 +615,9 @@ impl Alerts {
         let mut expired = Vec::new();
         for i in 0..self.list.len() {
             let a = &self.list[i].0;
-            if !a.active {
+            // Series alerts read the local database, not a symbol's bars:
+            // `poll_series` checks them.
+            if !a.active || a.condition.on_series() {
                 continue;
             }
             if a.expired(now) {
@@ -677,6 +700,63 @@ impl Alerts {
         fire
     }
 
+    /// Checks series alerts against the local history database (macro
+    /// and any other named series stored there), at most every half
+    /// minute: readings land a few times a day, and the timer only has
+    /// stale and delayed notices to bring due. Returns the alerts that
+    /// fire, with the reading's value. Local reads only, no network:
+    /// the database's own update keeps it fresh.
+    pub fn poll_series(&mut self, store: &mut opentern_core::Store) -> Vec<(usize, f64)> {
+        let now = now_ms();
+        if now - self.series_checked_ms < 30_000 {
+            return Vec::new();
+        }
+        self.series_checked_ms = now;
+        let mut expired = Vec::new();
+        let mut fire = Vec::new();
+        let mut history = None;
+        for i in 0..self.list.len() {
+            let a = self.list[i].0.clone();
+            if !a.active || !a.condition.on_series() {
+                continue;
+            }
+            if a.expired(now) {
+                expired.push(i);
+                continue;
+            }
+            let Some(series) = a.condition.series_id().map(str::to_string) else {
+                continue;
+            };
+            // FRED series store under their bare id; Europe under the
+            // full symbol, as everywhere else in the app.
+            let key = series.trim_start_matches("FRED:").to_string();
+            let history = history.get_or_insert_with(|| opentern_data::history::History::open().ok());
+            let Some(history) = history.as_ref() else {
+                break;
+            };
+            let Some(latest) = history.latest(&key) else {
+                continue;
+            };
+            let updated = history.updated_at(&key);
+            // The period with its vintage, so a revision counts as a
+            // new reading too.
+            let period = match &latest.published {
+                Some(p) => format!("{}@{p}", latest.date),
+                None => latest.date.clone(),
+            };
+            let watch = self.series_watches.entry(a.id).or_default();
+            if watch.feed(&a, latest.value, &period, updated, now) {
+                fire.push((i, latest.value));
+            }
+        }
+        for i in expired {
+            let mut a = self.list[i].0.clone();
+            a.active = false;
+            self.save(store, a);
+        }
+        fire
+    }
+
     /// Fires alert `i` (on `symbol`, for a watchlist alert): counts it,
     /// logs it, and sends it where it asks. `price` fills `{{close}}`; a
     /// script's own message wins.
@@ -701,7 +781,13 @@ impl Alerts {
         if let Some(s) = symbol {
             a.symbol = s.to_string();
         }
-        let ticker = a.symbol.rsplit(':').next().unwrap_or(&a.symbol).to_string();
+        // A series alert has no symbol: its label names it.
+        let ticker = match &a.condition {
+            Condition::Series { label, .. } | Condition::NewValue { label, .. } | Condition::Stale { label, .. } => {
+                label.clone()
+            }
+            _ => a.symbol.rsplit(':').next().unwrap_or(&a.symbol).to_string(),
+        };
         let exchange = a.symbol.split_once(':').map(|x| x.0).unwrap_or("").to_string();
         let time = jiff::Timestamp::from_millisecond(now)
             .map(|t| t.to_string())
@@ -748,6 +834,13 @@ impl Alerts {
                 .flatten()
                 .filter(|c| !c.trim().is_empty());
             let email = a.email.then(|| email_to(store)).flatten();
+            // Minimal by design: name, one short body, priority, category.
+            let mobile = (a.mobile && crate::mobile::ready(store)).then(|| crate::mobile::MobileMessage {
+                title: name.clone(),
+                body: body.clone(),
+                priority: a.priority,
+                category: crate::mobile::category(&a).to_string(),
+            });
             let _ = tx.send(Delivery {
                 alert_id: a.id,
                 title: format!("OpenDesk Terminal: {name}"),
@@ -760,6 +853,7 @@ impl Alerts {
                 telegram_chat: chat,
                 email_on: a.email,
                 email,
+                mobile,
             });
         }
         self.save(store, saved);
@@ -790,6 +884,15 @@ pub(crate) fn condition(c: &Condition) -> String {
         Condition::Script { study, title: None, .. } => trf!("{study}: any alert() call"),
         Condition::Script { .. } => c.summary(),
         Condition::Move { dir, pct, bars } => moved(*dir, *pct, *bars),
+        Condition::Series {
+            label, op: o, value, ..
+        } => {
+            format!("{label} {} {}", op(o), num(*value))
+        }
+        Condition::NewValue { label, .. } => trf!("{label}: new value"),
+        Condition::Stale { label, hours, .. } => {
+            trf!("{label}: no new value for {hours} hours")
+        }
     }
 }
 
@@ -837,6 +940,8 @@ fn condition_on(ticker: &str, c: &Condition) -> String {
         Condition::Script { study, title: None, .. } => trf!("{ticker} {study}: any alert() call"),
         Condition::Script { .. } => format!("{ticker} {}", c.summary()),
         Condition::Move { dir, pct, bars } => format!("{ticker} {}", moved(*dir, *pct, *bars).to_lowercase()),
+        // The label already names the series; no ticker in front.
+        Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => condition(c),
     }
 }
 
@@ -1151,6 +1256,8 @@ impl App {
                     None => Probe::Nothing,
                 }
             }
+            // Series alerts read the local database (`poll_series`).
+            Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => Probe::Nothing,
             Condition::Script { uid, .. } => {
                 let forming = self.chart.bars.last().map(|b| b.time).unwrap_or(i64::MAX);
                 self.chart
@@ -1203,7 +1310,7 @@ impl App {
             .list
             .iter()
             .map(|(a, _)| a)
-            .filter(|a| a.active && !self.on_chart(a))
+            .filter(|a| a.active && !a.condition.on_series() && !self.on_chart(a))
             .cloned()
             .collect();
         let hub = self.hub.sender();
@@ -1227,6 +1334,16 @@ impl App {
             });
         for h in fire {
             self.fire_alert(h.i, h.message, h.symbol);
+        }
+        // Series alerts (macro and any other named series in the local
+        // database), on their own slower timer.
+        for (i, value) in self.alerts.poll_series(&mut self.store) {
+            let f = self.alerts.fire(&mut self.store, i, value, String::new(), None);
+            let body = shown(&f.symbol, &f.message);
+            let id = self.alerts.list[i].0.id;
+            let rings = self.alerts.list[i].0.sound;
+            self.notify_alert_fired(&f.name, &body, rings.then_some(id), (id, f.symbol.clone()));
+            self.egui_ctx.request_repaint();
         }
     }
 
@@ -1422,7 +1539,12 @@ impl App {
                 // room above and below. With neither, the ticker is the title.
                 let (y1, y2, y3) = (r.top() + 19.0, r.top() + 38.0, r.top() + 55.0);
                 p.circle_filled(pos2(r.left() + 13.0, y1), 3.5, c);
-                let ticker = a.symbol.rsplit(':').next().unwrap_or(&a.symbol);
+                let ticker = match &a.condition {
+                    Condition::Series { label, .. }
+                    | Condition::NewValue { label, .. }
+                    | Condition::Stale { label, .. } => label.as_str(),
+                    _ => a.symbol.rsplit(':').next().unwrap_or(&a.symbol),
+                };
                 let (name, what) = match title(a) {
                     Some(m) => (m.to_string(), condition_on(ticker, &a.condition)),
                     None => (ticker.to_string(), condition(&a.condition)),

@@ -7851,3 +7851,153 @@ msgstr "チャートの{n}本で、{w}期間 × {p}回。"
 
 msgid "{w}px"
 msgstr ""
+
+msgid "1 hour after"
+msgstr "1時間後"
+
+msgid "15 minutes after"
+msgstr "15分後"
+
+msgid "30 minutes before the event"
+msgstr "イベントの30分前"
+
+msgid "Alert on this data"
+msgstr "このデータのアラート"
+
+msgid "Also with the computer off"
+msgstr "コンピューターがオフでも"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "ウォッチャーを設定すれば、コンピューターがオフでも。"
+
+msgid "Channel"
+msgstr "チャンネル"
+
+msgid "Copied."
+msgstr "コピーしました。"
+
+msgid "Copy channel"
+msgstr "チャンネルをコピー"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
+
+msgid "Data stopped"
+msgstr "データ停止"
+
+msgid "Enter a value."
+msgstr "値を入力してください。"
+
+msgid "High"
+msgstr "高"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "最後のモバイルアラートを配信 · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "最後のモバイルアラートが失敗 · {when} · {0}"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Mobile"
+msgstr "モバイル"
+
+msgid "Mobile (ntfy)"
+msgstr "モバイル (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "モバイルアラートは動作しています。"
+
+msgid "Mobile priority"
+msgstr "モバイルのゆうせん度"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
+
+msgid "New value"
+msgstr "新しい値"
+
+msgid "No new value for"
+msgstr "新しい値なし"
+
+msgid "No quiet time"
+msgstr "静けさ時間なし"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Only with the computer on"
+msgstr "コンピューターがオンのときのみ"
+
+msgid "Only with the computer on."
+msgstr "コンピューターがオンのときのみ。"
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal テスト"
+
+msgid "Quiet between repeats"
+msgstr "くりかえしの間の静けさ"
+
+msgid "Regenerate channel"
+msgstr "チャンネルを再生成"
+
+msgid "Send a test notification"
+msgstr "テスト通知を送信"
+
+msgid "Send alerts to my phone"
+msgstr "スマートフォンにアラートを送信"
+
+msgid "Send the mobile notice"
+msgstr "モバイル通知を送信"
+
+msgid "Sent. Check your phone."
+msgstr "送信しました。スマートフォンを確認してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "まず設定 → 通知でモバイル通知を設定してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "設定 → 通知でモバイル通知を設定してください。"
+
+msgid "Turn it on to make your channel"
+msgstr "オンにしてチャンネルを作成"
+
+msgid "Turn mobile notifications on first."
+msgstr "まずモバイル通知をオンにしてください。"
+
+msgid "Urgent"
+msgstr "きんきゅう"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "このコンピューターから出るもの: 通知のタイトル、短い本文、ゆうせん度、カテゴリ。ntfy.shに送信され、12時間キャッシュされ、1日250件まで許可されます。Google Playアプリでは、本文がGoogleの通知サービスを経由することもあります。エンドツーエンド暗号化も配信保証もないため、通知に残高、アドレス、キー、ポジションサイズが含まれることはありません。アラート、ルール、データはこのコンピューターに残ります。"
+
+msgid "When it happens"
+msgstr "発生したとき"
+
+msgid "{0} hours"
+msgstr "{0}時間"
+
+msgid "{hours} hours"
+msgstr "{hours}時間"
+
+msgid "{h} hours"
+msgstr "{h}時間"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: 新しい値"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: {hours}時間新しい値なし"
+
+msgid "{m} minutes"
+msgstr "{m}分"
+
+msgid "{m} minutes after"
+msgstr "{m}分後"

@@ -18,7 +18,7 @@ use crate::app::App;
 use crate::theme::{self, Theme};
 use egui::{Align, CornerRadius, Id, Layout, Margin, Ui, pos2, vec2};
 
-pub use alert::AlertForm;
+pub use alert::{AlertForm, SeriesAlertForm};
 pub use chart_settings::ChartSettings;
 pub use indicators::Indicators;
 #[cfg(test)]
@@ -49,6 +49,7 @@ pub enum Modal {
     /// "Change interval": opened by typing a number.
     Interval(String),
     Alert(Box<AlertForm>),
+    SeriesAlert(Box<SeriesAlertForm>),
     Providers(Box<providers::Providers>),
     StrategyProps(Box<strategy_props::StrategyProps>),
     /// A paper account's name, starting capital and commission (new, or
@@ -265,6 +266,7 @@ impl App {
                     } => save_template(ui, self, &t, *kind, name, keep_text, look.as_deref()),
                     Modal::Interval(text) => interval(ui, self, &t, text),
                     Modal::Alert(f) => f.show(ui, self, &t),
+                    Modal::SeriesAlert(f) => f.show(ui, self, &t),
                     Modal::Providers(p) => p.show(ui, self, &t),
                     Modal::StrategyProps(p) => p.show(ui, self, &t),
                     Modal::PaperAccount(f) => f.show(ui, self, &t),
