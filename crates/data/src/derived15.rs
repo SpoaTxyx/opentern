@@ -160,7 +160,7 @@ pub(crate) fn register_derived(conn: &Connection, pilot: &Pilot, now_ms: i64) ->
                 pilot.store_allowed,
                 pilot.attribution,
                 format!(
-                    "Derivada de las velas nativas de 15 min de {} ({}); alineada en UTC, solo final si el cubo está completo y cerrado.",
+                    "Derivada de las velas nativas de 15 min de {} ({}); alineada en UTC, solo final si el cubo está completo y cerrado",
                     pilot.external_code, pilot.quote_currency
                 ),
                 now
