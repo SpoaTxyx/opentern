@@ -1498,11 +1498,12 @@ mod tests {
         for _ in 0..30 {
             d.frame(vec![]);
         }
-        // The form is taller than the dialog now: gather from top and bottom.
+        // The form is taller than the dialog now: gather the texts
+        // while scrolling to the bottom, wheel over the dialog's left
+        // margin, clear of the message area that would keep it.
         let mut texts = d.texts().join("\n");
-        for _ in 0..4 {
-            d.scroll(d.at(0.5, 0.5), -400.0);
-            d.frame(vec![]);
+        for _ in 0..40 {
+            d.scroll(egui::pos2(455.0, 450.0), -15.0);
             texts.push('\n');
             texts.push_str(&d.texts().join("\n"));
         }

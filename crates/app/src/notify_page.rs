@@ -461,11 +461,12 @@ mod tests {
         d.frame(vec![]);
         d.frame(vec![]);
         // The page is taller than the window now (sound, closed, mobile,
-        // Telegram, email): gather the texts from the top and the bottom.
+        // Telegram, email): gather the texts while scrolling to the
+        // bottom. The wheel goes over the empty right side of the page,
+        // clear of fields and combos that would keep it for themselves.
         let mut texts = d.texts().join("\n");
-        for _ in 0..6 {
-            d.scroll(d.at(0.5, 0.5), -400.0);
-            d.frame(vec![]);
+        for _ in 0..40 {
+            d.scroll(egui::pos2(1100.0, 450.0), -15.0);
             texts.push('\n');
             texts.push_str(&d.texts().join("\n"));
         }
