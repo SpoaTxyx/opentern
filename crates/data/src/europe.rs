@@ -1053,7 +1053,7 @@ pub fn parse_bde(text: &str) -> Vec<Observation> {
     let Ok(v) = serde_json::from_str::<serde_json::Value>(text) else {
         return Vec::new();
     };
-    let Some(first) = v.as_array().and_then(Vec::first) else {
+    let Some(first) = v.as_array().and_then(|a| a.first()) else {
         return Vec::new();
     };
     let (Some(fechas), Some(valores)) = (
