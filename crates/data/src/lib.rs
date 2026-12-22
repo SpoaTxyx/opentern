@@ -34,6 +34,7 @@ mod limits;
 mod lists;
 pub mod nyfed;
 pub mod oanda;
+pub mod onchain;
 pub mod oi;
 pub mod okx;
 pub mod overview;
