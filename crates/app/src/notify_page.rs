@@ -597,8 +597,8 @@ mod tests {
         // bottom. The wheel goes over the empty right side of the page,
         // clear of fields and combos that would keep it for themselves.
         let mut texts = d.texts().join("\n");
-        for _ in 0..40 {
-            d.scroll(egui::pos2(1100.0, 450.0), -15.0);
+        for _ in 0..90 {
+            d.scroll(egui::pos2(1100.0, 450.0), -7.0);
             texts.push('\n');
             texts.push_str(&d.texts().join("\n"));
         }

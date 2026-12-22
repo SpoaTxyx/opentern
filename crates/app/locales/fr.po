@@ -8027,60 +8027,60 @@ msgid "{m} minutes after"
 msgstr "{m} minutes après"
 
 msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
-msgstr ""
+msgstr "Aussi ordinateur éteint pour certains symboles de cette liste, une fois le veilleur configuré."
 
 msgid "Copy secret"
-msgstr ""
+msgstr "Copier le secret"
 
 #, message
 msgid "Couldn't save the secret in your keychain: {e}"
-msgstr ""
+msgstr "Impossible d'enregistrer le secret dans votre trousseau : {e}"
 
 msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
-msgstr ""
+msgstr "Déployez d'abord le veilleur dans votre propre compte Cloudflare gratuit (le guide pas à pas est dans watcher/README.md du projet), mettez le secret ci-dessus dans Cloudflare comme son WATCHER_SECRET, puis collez ici l'URL qu'il affiche. Pendant que cet ordinateur est éveillé, il donne un signe de vie au veilleur chaque minute et le veilleur reste silencieux ; après environ trois minutes sans signe, le veilleur vérifie vos règles chaque minute et envoie l'avis par le même canal ntfy."
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr ""
+msgstr "Il peut surveiller les prix et mouvements spot de Binance et Coinbase, les séries de la BCE et d'Eurostat, et les séries Coin Metrics BTC/ETH. FRED, BGeometrics, DeFiLlama, actions, indices, perpétuels, lignes dessinées, indicateurs et scripts restent seulement ordinateur allumé, et chaque alerte dit lequel c'est."
 
 msgid "Last watcher sync failed · {when} · {0}"
-msgstr ""
+msgstr "Dernière synchronisation du veilleur échouée · {when} · {0}"
 
 msgid "Last watcher sync · {when} · {0} rules watched outside"
-msgstr ""
+msgstr "Dernière synchronisation du veilleur · {when} · {0} règles surveillées à l'extérieur"
 
 #, message
 msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
-msgstr ""
+msgstr "Nouveau secret créé. Mettez-le dans Cloudflare comme secret WATCHER_SECRET, puis synchronisez à nouveau."
 
 #, message
 msgid "Paste the watcher URL Cloudflare showed after deploying."
-msgstr ""
+msgstr "Collez l'URL du veilleur que Cloudflare a affichée après le déploiement."
 
 msgid "Regenerate secret"
-msgstr ""
+msgstr "Régénérer le secret"
 
 msgid "Save and sync"
-msgstr ""
+msgstr "Enregistrer et synchroniser"
 
 #, message
 msgid "Saved. Syncing…"
-msgstr ""
+msgstr "Enregistré. Synchronisation…"
 
 msgid "Turn it on to make your secret"
-msgstr ""
+msgstr "Activez-le pour créer votre secret"
 
 #, message
 msgid "Unexpected reply from the watcher"
-msgstr ""
+msgstr "Réponse inattendue du veilleur"
 
 msgid "Watch my mobile alerts while the computer is off"
-msgstr ""
+msgstr "Surveiller mes alertes mobiles pendant que l'ordinateur est éteint"
 
 msgid "Watcher URL"
-msgstr ""
+msgstr "URL du veilleur"
 
 msgid "Watcher secret"
-msgstr ""
+msgstr "Secret du veilleur"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
-msgstr ""
+msgstr "Ce qui quitte cet ordinateur : seulement la règle minimale de chaque alerte mobile couverte (actif ou série, condition, niveau et horaires), le canal ntfy et la dernière lecture publique d'une série. Cloudflare saura quels actifs et niveaux vous surveillez. Il ne recevra jamais votre portefeuille, soldes, adresses, clés de fournisseurs, taille de position, noms d'alertes ni messages. Le secret est créé sur cet ordinateur et gardé dans votre trousseau ; ne le collez jamais dans un chat."
