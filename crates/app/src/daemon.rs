@@ -207,6 +207,11 @@ fn watch(dir: PathBuf, demo: bool) -> i32 {
                 break;
             }
         }
+        // Heartbeat to the external watcher, and its hand-back.
+        for _ in alerts.poll_external(&mut store) {
+            fired_away += 1;
+            let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
+        }
         alerts.take_reports(&mut store);
         for e in hub.poll() {
             let _ = alerts.watcher.apply(e);

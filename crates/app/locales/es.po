@@ -8724,3 +8724,62 @@ msgstr "Capitalización de stablecoins con paridad USD, todas las cadenas (DeFiL
 
 msgid "Stablecoin market cap on Ethereum, USD-pegged (DeFiLlama)"
 msgstr "Capitalización de stablecoins en Ethereum, con paridad USD (DeFiLlama)"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "También con el ordenador apagado para algunos símbolos de esta lista, cuando el vigilante esté configurado."
+
+msgid "Copy secret"
+msgstr "Copiar secreto"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "No se pudo guardar el secreto en tu llavero: {e}"
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "Despliega primero el vigilante en tu propia cuenta gratuita de Cloudflare (la guía paso a paso está en watcher/README.md del proyecto), pon el secreto de arriba en Cloudflare como su WATCHER_SECRET y pega aquí la URL que te muestre. Mientras este ordenador esté despierto, dará una señal de vida al vigilante cada minuto y el vigilante se callará; tras unos tres minutos sin señal, el vigilante revisará tus reglas cada minuto y enviará el aviso por el mismo canal de ntfy."
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "Puede vigilar precios y movimientos spot de Binance y Coinbase, series del BCE y Eurostat, y series de BTC/ETH de Coin Metrics. FRED, BGeometrics, DeFiLlama, acciones, índices, perpetuos, líneas dibujadas, indicadores y scripts quedan solo con el ordenador encendido, y cada alerta dice cuál es su caso."
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "Última sincronización con el vigilante fallida · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "Última sincronización con el vigilante · {when} · {0} reglas vigiladas fuera"
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "Secreto nuevo creado. Ponlo en Cloudflare como el secreto WATCHER_SECRET y vuelve a sincronizar."
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "Pega la URL del vigilante que Cloudflare mostró al desplegarlo."
+
+msgid "Regenerate secret"
+msgstr "Regenerar secreto"
+
+msgid "Save and sync"
+msgstr "Guardar y sincronizar"
+
+#, message
+msgid "Saved. Syncing…"
+msgstr "Guardado. Sincronizando…"
+
+msgid "Turn it on to make your secret"
+msgstr "Actívalo para crear tu secreto"
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr "Respuesta inesperada del vigilante"
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "Vigilar mis alertas móviles con el ordenador apagado"
+
+msgid "Watcher URL"
+msgstr "URL del vigilante"
+
+msgid "Watcher secret"
+msgstr "Secreto del vigilante"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "Qué sale de este ordenador: solo la regla mínima de cada alerta móvil cubierta (activo o serie, condición, nivel y tiempos), el canal de ntfy y el último dato público de una serie. Cloudflare sabrá qué activos y niveles vigilas. Nunca recibirá tu cartera, saldos, direcciones, claves de proveedores, tamaño de posición, nombres de alertas ni mensajes. El secreto se crea en este ordenador y se guarda en tu llavero; no lo pegues nunca en un chat."

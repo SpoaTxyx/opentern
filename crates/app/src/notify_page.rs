@@ -31,6 +31,11 @@ pub struct NotifyPage {
     /// The ntfy channel as shown for subscribing (kept in the keychain).
     mobile_topic: String,
     mobile_status: Arc<Mutex<String>>,
+    /// The external watcher's URL and shared secret as shown for
+    /// copying into Cloudflare (the secret lives in the keychain).
+    watcher_url: String,
+    watcher_secret: String,
+    watcher_status: Arc<Mutex<String>>,
 }
 
 impl NotifyPage {
@@ -47,6 +52,9 @@ impl NotifyPage {
             email_status: Default::default(),
             mobile_topic: opentern_core::secrets::get(crate::mobile::NTFY_TOPIC).unwrap_or_default(),
             mobile_status: Default::default(),
+            watcher_url: get(crate::external::URL),
+            watcher_secret: opentern_core::secrets::get(crate::external::SECRET).unwrap_or_default(),
+            watcher_status: Default::default(),
         }
     }
 
@@ -59,6 +67,20 @@ impl NotifyPage {
             Err(e) => set(
                 &self.mobile_status,
                 msg!("Couldn't save the channel in your keychain: {e}"),
+            ),
+        }
+    }
+
+    /// Makes a fresh watcher secret on this computer and keeps it in
+    /// the keychain. Cloudflare must be given the new one before
+    /// sync works again.
+    fn regenerate_secret(&mut self) {
+        let secret = crate::external::new_secret();
+        match opentern_core::secrets::set(crate::external::SECRET, &secret) {
+            Ok(()) => self.watcher_secret = secret,
+            Err(e) => set(
+                &self.watcher_status,
+                msg!("Couldn't save the secret in your keychain: {e}"),
             ),
         }
     }
@@ -140,6 +162,10 @@ impl App {
         section(ui, t, tr("Mobile (ntfy)"));
         ui.add_space(4.0);
         self.mobile_settings(ui, t, page);
+        ui.add_space(22.0);
+        section(ui, t, tr("Also with the computer off"));
+        ui.add_space(4.0);
+        self.watcher_settings(ui, t, page);
         ui.add_space(22.0);
         section(ui, t, tr("Telegram"));
         ui.add_space(4.0);
@@ -288,6 +314,113 @@ impl App {
             ),
             tr(
                 "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer.",
+            ),
+        ] {
+            ui.label(egui::RichText::new(text).font(theme::regular(12.0)).color(t.text3));
+            ui.add_space(4.0);
+        }
+    }
+
+
+    /// The external watcher (the user's own free Cloudflare Worker):
+    /// on/off, its URL, the shared secret to copy into Cloudflare,
+    /// the last sync, and exactly what leaves this computer.
+    fn watcher_settings(&mut self, ui: &mut Ui, t: &Theme, page: &mut NotifyPage) {
+        let mut on = crate::external::enabled(&self.store);
+        if widgets::checkbox(ui, &mut on, tr("Watch my mobile alerts while the computer is off")).changed() {
+            if on && !crate::mobile::ready(&self.store) {
+                set(&page.watcher_status, nt!("Turn mobile notifications on first."));
+            } else {
+                let _ = self
+                    .store
+                    .set_value(crate::external::ENABLED, if on { "1" } else { "0" });
+                let _ = self
+                    .store
+                    .set_value(crate::external::CLEAR_PENDING, if on { "0" } else { "1" });
+                if on && !crate::external::valid_secret(&page.watcher_secret) {
+                    page.regenerate_secret();
+                }
+            }
+        }
+        ui.add_space(6.0);
+        form_row(ui, t, tr("Watcher URL"), |ui| {
+            ui.add(
+                widgets::field(&mut page.watcher_url)
+                    .hint_text("https://opendesk-watcher.…workers.dev")
+                    .desired_width(FIELD_W),
+            );
+        });
+        form_row(ui, t, tr("Watcher secret"), |ui| {
+            ui.add(
+                widgets::field(&mut page.watcher_secret)
+                    .password(true)
+                    .interactive(false)
+                    .hint_text(tr("Turn it on to make your secret"))
+                    .desired_width(FIELD_W),
+            );
+        });
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = egui::vec2(8.0, 6.0);
+            if widgets::secondary(ui, tr("Save and sync")).clicked() {
+                match crate::external::normalize_url(&page.watcher_url) {
+                    Some(url) => {
+                        page.watcher_url = url.clone();
+                        let _ = self.store.set_value(crate::external::URL, &url);
+                        set(&page.watcher_status, nt!("Saved. Syncing…"));
+                    }
+                    None => set(
+                        &page.watcher_status,
+                        nt!("Paste the watcher URL Cloudflare showed after deploying."),
+                    ),
+                }
+            }
+            if widgets::secondary(ui, tr("Copy secret")).clicked() && !page.watcher_secret.is_empty() {
+                ui.ctx().copy_text(page.watcher_secret.clone());
+                set(&page.watcher_status, nt!("Copied."));
+            }
+            if widgets::secondary(ui, tr("Regenerate secret")).clicked() {
+                page.regenerate_secret();
+                set(
+                    &page.watcher_status,
+                    nt!("New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."),
+                );
+            }
+            status_line(ui, t, &page.watcher_status);
+        });
+        if let Some(last) = self.store.value(crate::external::LAST_SYNC) {
+            let mut parts = last.splitn(3, '|');
+            let (kind, at, detail) = (
+                parts.next().unwrap_or(""),
+                parts.next().and_then(|v| v.parse::<i64>().ok()),
+                parts.next().unwrap_or(""),
+            );
+            let when = at
+                .and_then(|ms| jiff::Timestamp::from_millisecond(ms).ok())
+                .map(|ts| crate::i18n::date(&ts.to_zoned(jiff::tz::TimeZone::system()), "%-d %b %H:%M"))
+                .unwrap_or_default();
+            let text = if kind == "ok" {
+                crate::i18n::trf!("Last watcher sync · {when} · {} rules watched outside", detail)
+            } else {
+                crate::i18n::trf!("Last watcher sync failed · {when} · {}", trm(detail))
+            };
+            ui.add_space(6.0);
+            ui.label(
+                egui::RichText::new(text)
+                    .font(theme::regular(12.5))
+                    .color(if kind == "ok" { t.text2 } else { t.warn }),
+            );
+        }
+        ui.add_space(8.0);
+        for text in [
+            tr(
+                "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel.",
+            ),
+            tr(
+                "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is.",
+            ),
+            tr(
+                "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat.",
             ),
         ] {
             ui.label(egui::RichText::new(text).font(theme::regular(12.0)).color(t.text3));
@@ -478,6 +611,7 @@ mod tests {
             "When OpenDesk Terminal is closed",
             "Keep checking, even after your computer restarts",
             "Mobile (ntfy)",
+            "Also with the computer off",
             "Send alerts to my phone",
             "Bot token",
             "SMTP server",

@@ -8025,3 +8025,62 @@ msgstr "{m} мин"
 
 msgid "{m} minutes after"
 msgstr "Через {m} мин"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr ""
+
+msgid "Copy secret"
+msgstr ""
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr ""
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr ""
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr ""
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr ""
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr ""
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr ""
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr ""
+
+msgid "Regenerate secret"
+msgstr ""
+
+msgid "Save and sync"
+msgstr ""
+
+#, message
+msgid "Saved. Syncing…"
+msgstr ""
+
+msgid "Turn it on to make your secret"
+msgstr ""
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr ""
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr ""
+
+msgid "Watcher URL"
+msgstr ""
+
+msgid "Watcher secret"
+msgstr ""
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr ""

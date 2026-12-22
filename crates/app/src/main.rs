@@ -32,6 +32,7 @@ mod dom;
 mod drawbar;
 mod editor;
 mod equity;
+mod external;
 mod favbar;
 mod feeds;
 mod format;

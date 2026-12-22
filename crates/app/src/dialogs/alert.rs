@@ -43,7 +43,7 @@ pub struct AlertForm {
     /// The chart's symbol (what "this symbol" means), and the watchlists
     /// with their symbol counts; `list` picks one of them instead.
     symbol: String,
-    lists: Vec<(String, usize)>,
+    lists: Vec<(String, Vec<String>)>,
     list: Option<usize>,
     /// A change in %: which way, how much, and over how many bars (1 of
     /// 1D, the day's change, unless an edited alert has its own).
@@ -213,7 +213,12 @@ impl App {
         let lists = self
             .watchlists
             .iter()
-            .map(|w| (w.name.clone(), w.symbols().len()))
+            .map(|w| {
+                (
+                    w.name.clone(),
+                    w.symbols().into_iter().map(|s| s.id).collect(),
+                )
+            })
             .collect();
         let mut form = AlertForm {
             alert: Alert {
@@ -288,7 +293,7 @@ impl App {
                 form.list = form.lists.iter().position(|(n, _)| *n == l.name);
                 if form.list.is_none() {
                     // Its list is gone or renamed: it stays offered as it was.
-                    form.lists.push((l.name.clone(), l.symbols.len()));
+                    form.lists.push((l.name.clone(), l.symbols.iter().map(|s| s.id.clone()).collect()));
                     form.list = Some(form.lists.len() - 1);
                 }
             } else if !a.symbol.is_empty() {
@@ -620,7 +625,7 @@ impl AlertForm {
             };
             pair(ui, t, (tr("Symbol"), &mut symbol_half), (tr("Watch"), &mut watch_half));
             if let Some(k) = self.list
-                && self.lists[k].1 > MAX_LIST
+                && self.lists[k].1.len() > MAX_LIST
             {
                 ui.label(
                     egui::RichText::new(trf!("Watches the first {MAX_LIST} symbols."))
@@ -844,14 +849,26 @@ impl AlertForm {
         }
         if self.alert.mobile {
             mobile_options(ui, t, &mut self.alert, full);
-            // Honest coverage: what can be watched with the computer
-            // off once the external watcher exists, and what cannot.
-            let coverage = self.sources[self.sel].cond.coverage();
+            // Honest coverage: what the external watcher can read
+            // from a public source, and what stays on this computer.
+            let mut probe = self.alert.clone();
+            probe.condition = self.sources[self.sel].cond.clone();
+            let symbols: Vec<&str> = match self.list {
+                Some(k) => self.lists[k].1.iter().map(String::as_str).collect(),
+                None => vec![self.symbol.as_str()],
+            };
+            let covered = symbols
+                .iter()
+                .filter(|symbol| crate::external::coverage_for(&probe, symbol) == Coverage::WatcherReady)
+                .count();
             quiet(
                 ui,
-                match coverage {
-                    Coverage::WatcherReady => tr("Also with the computer off, once the watcher is set up."),
-                    Coverage::PcOnly => tr("Only with the computer on."),
+                if !symbols.is_empty() && covered == symbols.len() {
+                    tr("Also with the computer off, once the watcher is set up.")
+                } else if covered > 0 {
+                    tr("Also with the computer off for some symbols in this list, once the watcher is set up.")
+                } else {
+                    tr("Only with the computer on.")
                 },
             );
         }
@@ -1184,7 +1201,7 @@ pub struct SeriesAlertForm {
 }
 
 impl SeriesAlertForm {
-    fn new(app: &App, series: &str, label: &str, value: Option<f64>, coverage: Coverage) -> Self {
+    fn new(app: &App, series: &str, label: &str, value: Option<f64>, _coverage: Coverage) -> Self {
         SeriesAlertForm {
             alert: Alert {
                 symbol: String::new(),
@@ -1195,7 +1212,7 @@ impl SeriesAlertForm {
             },
             series: series.to_string(),
             label: label.to_string(),
-            coverage,
+            coverage: crate::external::series_coverage(series),
             kind: 1,
             op: Op::Crossing,
             value_text: value.map(number_text).unwrap_or_default(),
@@ -1206,7 +1223,7 @@ impl SeriesAlertForm {
     }
 
     fn edit(app: &App, a: Alert) -> Self {
-        let (series, label, coverage, kind, op, value, hours) = match &a.condition {
+        let (series, label, _stored_coverage, kind, op, value, hours) = match &a.condition {
             Condition::Series {
                 series,
                 label,
@@ -1235,6 +1252,9 @@ impl SeriesAlertForm {
                 48,
             ),
         };
+        // Recomputed, never trusted from the saved alert: coverage
+        // follows what the watcher can actually read today.
+        let coverage = crate::external::series_coverage(&series);
         SeriesAlertForm {
             alert: a,
             series,

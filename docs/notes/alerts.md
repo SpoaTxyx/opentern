@@ -26,8 +26,48 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   POST `https://ntfy.sh/<topic>`, 250 messages/day per IP, 12 h cache,
   no account = the topic name is the password, no end-to-end encryption
   (Google Play app can pass content through FCM), no delivery guarantee.
-- Not yet: the external watcher for computer-off coverage and Telegram
-  as a second mobile channel (both designed, later pieces).
+- Not yet: Telegram as a second mobile channel (designed, later piece).
+
+## External watcher (Dec 2026, piece 2)
+- `watcher/` is a dependency-free Cloudflare Worker + D1 database the
+  user deploys in their own free account (`watcher/README.md` is the
+  step-by-step guide; nothing is registered or deployed for them).
+  Free limits checked 2026-12-22: Workers 100k requests/day, 10 ms
+  CPU and 50 subrequests per invocation; D1 5M rows read / 100k
+  written a day. KV was rejected: 1,000 free writes/day cannot take
+  a heartbeat plus rule state every minute. Cron every minute;
+  slow series at most every 30 minutes; fetches grouped by source.
+- `app/src/external.rs` syncs only the minimal rule of each active
+  mobile alert a public source can watch without the user's keys:
+  Binance/Coinbase spot price and move, ECB/Eurostat series, Coin
+  Metrics Community BTC/ETH (realized price/NUPL derived in the
+  Worker as in the app). FRED, BGeometrics, DeFiLlama, stocks,
+  indices, perpetuals, lines, plots, scripts and negative offsets
+  stay computer-only; coverage is recomputed from the watcher's
+  source list (`external::coverage_for` / `series_coverage`), never
+  trusted from a saved alert, and the dialog says so per symbol
+  (watchlists: all, some, or none). No name, message, webhook, list,
+  study, balance, address, key or position ever leaves; the Worker
+  re-validates and drops unknown fields (`cleanRule`).
+- Hand-over without duplicates: heartbeat every minute from app and
+  daemon; the Worker stays quiet while the computer was seen in the
+  last 3 minutes, except a notice it already held for a positive
+  offset or a delivery retry, which sync reports as `held` so the
+  computer holds that alert back. Fired events are handed back on
+  sync, applied once (count, last fired, off if once-only, log,
+  watch memory marked), then acknowledged by id. The opening sync
+  gates local firing for up to 20 s so the hand-back lands first.
+  Turning the watcher off leaves a pending clear that empties its
+  rules on the next sync.
+- Settings → Notifications → Also with the computer off: on/off,
+  Worker URL (HTTPS, or HTTP on localhost for `wrangler dev`), the
+  shared secret (made here, keychain `watcher-secret`, copied once
+  into Cloudflare as `WATCHER_SECRET`), last sync and rule count,
+  and the privacy text in full. Spanish complete; other catalogs
+  carry the new strings untranslated for now.
+- Worker tests: `cd watcher && npm test` (node:test, fake D1, no
+  network): rule cleaning, evaluation semantics, parsers, heartbeat
+  memory, take-over, delivery retry.
 
 ## Phase 8 (done): alerts
 - `opentern_engine::alerts`: `Alert` (price / drawn line / study plot / script),
