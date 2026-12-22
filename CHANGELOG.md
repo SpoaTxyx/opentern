@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Histórico cripto 15 min (piloto BTC, Coinbase)**: la app descarga
+  en segundo plano el histórico nativo de velas de 15 minutos de
+  BTC-USD en Coinbase (dólares reales) y lo guarda en la base local
+  `history.db` (`od_bar`), ventana a ventana desde el inicio del
+  mercado, reanudable si se cierra la app, con huecos registrados
+  (sin vela en intervalos sin operaciones, nunca rellenados), vela
+  en curso marcada como no final y procedencia completa. Uso
+  personal y local: sin clave, sin exportar ni compartir. Binance
+  BTCUSDT (USDT, nunca mezclado con USD) llega en el siguiente corte.
+
 - **Base de ciclo `od_*` v1.1**: al arrancar, `history.db` gana el
   esquema extensible (fuentes, licencias, procedencia) junto a las
   tablas actuales, con copia previa automática con fecha y sin tocar
