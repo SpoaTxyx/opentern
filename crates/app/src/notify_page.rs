@@ -321,7 +321,6 @@ impl App {
         }
     }
 
-
     /// The external watcher (the user's own free Cloudflare Worker):
     /// on/off, its URL, the shared secret to copy into Cloudflare,
     /// the last sync, and exactly what leaves this computer.

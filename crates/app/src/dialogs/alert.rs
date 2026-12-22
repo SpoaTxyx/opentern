@@ -213,12 +213,7 @@ impl App {
         let lists = self
             .watchlists
             .iter()
-            .map(|w| {
-                (
-                    w.name.clone(),
-                    w.symbols().into_iter().map(|s| s.id).collect(),
-                )
-            })
+            .map(|w| (w.name.clone(), w.symbols().into_iter().map(|s| s.id).collect()))
             .collect();
         let mut form = AlertForm {
             alert: Alert {
@@ -293,7 +288,8 @@ impl App {
                 form.list = form.lists.iter().position(|(n, _)| *n == l.name);
                 if form.list.is_none() {
                     // Its list is gone or renamed: it stays offered as it was.
-                    form.lists.push((l.name.clone(), l.symbols.iter().map(|s| s.id.clone()).collect()));
+                    form.lists
+                        .push((l.name.clone(), l.symbols.iter().map(|s| s.id.clone()).collect()));
                     form.list = Some(form.lists.len() - 1);
                 }
             } else if !a.symbol.is_empty() {

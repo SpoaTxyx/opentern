@@ -73,7 +73,9 @@ pub fn normalize_url(raw: &str) -> Option<String> {
 pub fn valid_secret(secret: &str) -> bool {
     secret.len() >= 32
         && secret.len() <= 128
-        && secret.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        && secret
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
 /// A fresh shared secret: made on this computer, kept in the
@@ -167,10 +169,7 @@ pub fn series_coverage(series: &str) -> Coverage {
 pub fn source_product(symbol: &str) -> Option<(&'static str, String)> {
     if let Some(ticker) = symbol.strip_prefix("BINANCE:") {
         let product = ticker.to_ascii_uppercase();
-        if product.ends_with(".P")
-            || product.len() < 5
-            || !product.chars().all(|c| c.is_ascii_alphanumeric())
-        {
+        if product.ends_with(".P") || product.len() < 5 || !product.chars().all(|c| c.is_ascii_alphanumeric()) {
             return None;
         }
         return Some(("binance", product));
@@ -179,10 +178,7 @@ pub fn source_product(symbol: &str) -> Option<(&'static str, String)> {
         let ticker = ticker.to_ascii_uppercase();
         if ticker.contains('-') {
             let (base, quote) = ticker.split_once('-')?;
-            if base.is_empty()
-                || quote.is_empty()
-                || !ticker.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
-            {
+            if base.is_empty() || quote.is_empty() || !ticker.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
                 return None;
             }
             return Some(("coinbase", ticker));
@@ -233,9 +229,9 @@ pub fn coverage_for(a: &Alert, symbol: &str) -> Coverage {
             Some((source, _)) if tf_supported(source, &a.tf, true) => Coverage::WatcherReady,
             _ => Coverage::PcOnly,
         },
-        Condition::Series { series, .. }
-        | Condition::NewValue { series, .. }
-        | Condition::Stale { series, .. } => series_coverage(series),
+        Condition::Series { series, .. } | Condition::NewValue { series, .. } | Condition::Stale { series, .. } => {
+            series_coverage(series)
+        }
         Condition::Line { .. } | Condition::Plot { .. } | Condition::Script { .. } => Coverage::PcOnly,
     }
 }
@@ -367,10 +363,7 @@ pub fn rules<'a>(alerts: impl Iterator<Item = &'a Alert>, now: i64) -> Vec<Value
                 }
             }
             Condition::Stale {
-                series,
-                label,
-                hours,
-                ..
+                series, label, hours, ..
             } => {
                 if series_watchable(series) {
                     let mut rule = base(format!("{}:{series}", a.id), label.clone(), crate::mobile::category(a));
@@ -462,10 +455,7 @@ fn post_sync(url: &str, secret: &str, body: &Value) -> Result<SyncReply, String>
         Ok(resp) => resp,
         Err(e) => {
             // Never log the URL or the secret.
-            crate::diag::crumb(format!(
-                "watcher sync failed: {}",
-                e.to_string().replace(secret, "…")
-            ));
+            crate::diag::crumb(format!("watcher sync failed: {}", e.to_string().replace(secret, "…")));
             return Err(crate::alerts::http_reason(&e));
         }
     };
@@ -572,11 +562,9 @@ impl ExternalSync {
 
     fn spawn(&mut self, url: String, secret: String, body: Value, hash: String) {
         let (tx, rx) = unbounded();
-        let spawned = std::thread::Builder::new()
-            .name("watcher-sync".into())
-            .spawn(move || {
-                let _ = tx.send(post_sync(&url, &secret, &body));
-            });
+        let spawned = std::thread::Builder::new().name("watcher-sync".into()).spawn(move || {
+            let _ = tx.send(post_sync(&url, &secret, &body));
+        });
         if spawned.is_ok() {
             self.rx = Some(rx);
             self.in_flight = true;
@@ -610,8 +598,7 @@ impl ExternalSync {
         // an unchanged minute is only the heartbeat.
         let hash = format!("{url}|{}", body);
         let due = force
-            || (now >= self.retry_after_ms
-                && (hash != self.last_hash || now - self.last_attempt_ms >= HEARTBEAT_MS));
+            || (now >= self.retry_after_ms && (hash != self.last_hash || now - self.last_attempt_ms >= HEARTBEAT_MS));
         if !due {
             return;
         }
@@ -645,20 +632,13 @@ impl ExternalSync {
                             if store.value(CLEAR_PENDING).as_deref() == Some("1") && !enabled(store) {
                                 let _ = store.set_value(CLEAR_PENDING, "0");
                             }
-                            self.held = reply
-                                .held
-                                .iter()
-                                .map(|(id, due)| (*id, due + 120_000))
-                                .collect();
+                            self.held = reply.held.iter().map(|(id, due)| (*id, due + 120_000)).collect();
                             for event in reply.events {
                                 if let Some(f) = apply_event(store, list, series_watches, log, &event) {
                                     fired_outside.push(f);
                                 }
                                 self.held.remove(&event.alert_id);
-                                let ack = store
-                                    .value(ACK)
-                                    .and_then(|v| v.parse::<i64>().ok())
-                                    .unwrap_or(0);
+                                let ack = store.value(ACK).and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
                                 if event.id > ack {
                                     let _ = store.set_value(ACK, &event.id.to_string());
                                 }
@@ -721,7 +701,11 @@ fn apply_event(
         }
         _ => ticker_of(&symbol).to_string(),
     };
-    let name = if a.name.is_empty() { title.clone() } else { a.name.clone() };
+    let name = if a.name.is_empty() {
+        title.clone()
+    } else {
+        a.name.clone()
+    };
     let mut message = format!("{title} — {}", a.condition.summary());
     if let Some(value) = event.value {
         message = format!("{message} ({value})");
