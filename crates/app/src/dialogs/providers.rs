@@ -36,6 +36,9 @@ pub struct Providers {
     twelvedata_key: String,
     /// Filter for the source catalogue at the top.
     search: String,
+    /// Catalogue filters: category and cost class (None = all).
+    cat_filter: Option<opentern_data::sources::Category>,
+    cost_filter: Option<opentern_data::sources::CostClass>,
     /// Last sync per source id, read from the local history
     /// database when the form opens: (source, last ok ms, error).
     sync: Vec<(String, i64, Option<String>)>,
@@ -162,6 +165,8 @@ impl App {
             coingecko_key: String::new(),
             twelvedata_key: String::new(),
             search: String::new(),
+            cat_filter: None,
+            cost_filter: None,
             sync,
             ibkr_on: !v(IBKR_URL).is_empty(),
             ibkr_url: if v(IBKR_URL).is_empty() {
@@ -472,21 +477,57 @@ impl Providers {
     /// block, with its state on this computer derived from saved
     /// keys, the last check and the last sync — never a manual mark.
     fn catalogue(&mut self, ui: &mut Ui, t: &Theme) {
-        use opentern_data::sources::{Block, State};
+        use opentern_data::sources::{Block, Category, CostClass, State};
         super::section_beta(ui, t, tr("Data sources"));
         note(
             ui,
             t,
             tr(
-                "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here.",
+                "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected.",
             ),
         );
+        ui.horizontal_wrapped(|ui| {
+            crate::widgets::segmented(
+                ui,
+                t,
+                &mut self.cat_filter,
+                &[
+                    (None, tr("All categories")),
+                    (Some(Category::Macro), tr(Category::Macro.label())),
+                    (Some(Category::TradFi), tr(Category::TradFi.label())),
+                    (Some(Category::Crypto), tr(Category::Crypto.label())),
+                ],
+            );
+            crate::widgets::segmented(
+                ui,
+                t,
+                &mut self.cost_filter,
+                &[
+                    (None, tr("Any cost")),
+                    (Some(CostClass::Free), tr(CostClass::Free.label())),
+                    (Some(CostClass::PaidWithFree), tr(CostClass::PaidWithFree.label())),
+                    (Some(CostClass::Paid), tr(CostClass::Paid.label())),
+                ],
+            );
+        });
         ui.add(
             crate::widgets::field(&mut self.search)
                 .hint_text(tr("Search sources…"))
                 .desired_width(ui.available_width().min(260.0)),
         );
-        let needle = self.search.trim().to_lowercase();
+        let visible = opentern_data::sources::filtered(self.cat_filter, self.cost_filter, &self.search);
+        note(
+            ui,
+            t,
+            &trf!(
+                "{shown} of {total} sources",
+                shown = visible.len(),
+                total = opentern_data::sources::CATALOG.len()
+            ),
+        );
+        if visible.is_empty() {
+            note(ui, t, tr("No source matches those filters."));
+        }
         let checks = self.checks.lock().unwrap_or_else(|e| e.into_inner()).clone();
         let keyed_of = |id: &str| match id {
             "alpaca" => Some(Keyed::Alpaca),
@@ -517,16 +558,7 @@ impl Providers {
             Block::Calendar,
             Block::Breadth,
         ] {
-            let rows: Vec<_> = opentern_data::sources::CATALOG
-                .iter()
-                .filter(|s| s.block == block)
-                .filter(|s| {
-                    needle.is_empty()
-                        || s.name.to_lowercase().contains(&needle)
-                        || s.gives.to_lowercase().contains(&needle)
-                        || s.markets.to_lowercase().contains(&needle)
-                })
-                .collect();
+            let rows: Vec<_> = visible.iter().copied().filter(|s| s.block == block).collect();
             if rows.is_empty() {
                 continue;
             }
@@ -581,17 +613,29 @@ impl Providers {
                     );
                     ui.label(egui::RichText::new(mark).color(colour).size(11.5));
                 });
+                let tags = s
+                    .categories
+                    .iter()
+                    .map(|c| tr(c.label()))
+                    .collect::<Vec<_>>()
+                    .join(" · ");
                 note(
                     ui,
                     t,
                     &format!(
-                        "{} · {} · {} · {} · {}",
+                        "{} · {} · {} · {} · {} · {}",
+                        tags,
+                        tr(s.cost_class.label()),
                         tr(s.gives),
                         tr(s.markets),
                         tr(s.timing.label()),
-                        tr(s.cost),
-                        tr(s.limits)
+                        tr(s.cost)
                     ),
+                );
+                note(
+                    ui,
+                    t,
+                    &format!("{} · {}: {}", tr(s.limits), tr("Licence"), tr(s.licence)),
                 );
             }
         }

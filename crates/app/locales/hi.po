@@ -413,6 +413,9 @@ msgstr "ऑल सोल्स डे"
 msgid "All bars"
 msgstr "सभी बार"
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr "सब देख लिया"
 
@@ -506,6 +509,9 @@ msgstr "कोई भी alert() कॉल"
 
 msgid "Any colour you like"
 msgstr "जो रंग चाहें"
+
+msgid "Any cost"
+msgstr ""
 
 msgid "Anzac Day"
 msgstr "एंज़ैक दिवस"
@@ -2263,7 +2269,7 @@ msgstr "हर बार"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "बाकी सब आ गया, पर यह कंप्यूटर ये स्क्रिप्ट नहीं सहेज सकता: {0}। दूसरे डिवाइस पर नाम बदलकर फिर निर्यात करें।"
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2482,6 +2488,9 @@ msgstr "एक बार आगे"
 
 msgid "Frankfurt"
 msgstr "फ़्रैंकफ़र्ट"
+
+msgid "Free"
+msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
 msgstr ""
@@ -3246,6 +3255,9 @@ msgstr "स्तर प्रारूप"
 msgid "Leverage"
 msgstr "लीवरेज"
 
+msgid "Licence"
+msgstr ""
+
 msgid "Licenses and attributions"
 msgstr ""
 
@@ -3492,6 +3504,9 @@ msgid "MINUTES"
 msgstr "मिनट"
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -4162,6 +4177,9 @@ msgstr "कोई सेक्शन नहीं"
 msgid "No sound player found"
 msgstr "कोई साउंड प्लेयर नहीं मिला"
 
+msgid "No source matches those filters."
+msgstr ""
+
 msgid "No strategy on the chart"
 msgstr "चार्ट पर कोई स्ट्रैटेजी नहीं"
 
@@ -4586,8 +4604,14 @@ msgstr "समस्याएँ"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "उलटी गिनती के अंत में लॉन्ग और शॉर्ट के बीच भुगतान। धनात्मक: लॉन्ग शॉर्ट को देते हैं।"
+
+msgid "Paid, with a free plan"
+msgstr ""
 
 msgid "Pane above"
 msgstr "ऊपर का पेन"
@@ -6598,6 +6622,9 @@ msgstr "कुल खुले ट्रेड"
 msgid "Total trades"
 msgstr "कुल ट्रेड"
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr "ट्रेड"
 
@@ -7757,6 +7784,9 @@ msgstr "चार्ट के {n} बार पर {combos} संयोजन�
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
+
+msgid "{shown} of {total} sources"
 msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"

@@ -1,15 +1,25 @@
 //! The data-source catalogue the app shows in Settings → Data
 //! providers: every source that can feed the terminal, what it
 //! gives (live, delayed, scheduled releases, history), which
-//! markets, what it costs, its limits, whether it needs a key and
-//! whether this build implements it. The connection state shown
-//! beside each one is derived from local reality — a key in the
-//! keychain, the last check, the last successful sync — never a
-//! manual tick. See `docs/alternativas-y-datos.md` for the map.
+//! markets, what it costs, its limits, its licence (local
+//! storage, attribution, redistribution), whether it needs a key
+//! and whether this build implements it. Sources are tagged by
+//! category (Macro / TradFi / Crypto, more than one when they
+//! straddle) and cost class (free / paid with a usable free
+//! plan / paid) so the catalogue can be filtered both ways.
+//! The connection state shown beside each one is derived from
+//! local reality — a key in the keychain, the last check, the
+//! last successful sync — never a manual tick, and a catalogued
+//! source without an adapter is never shown as connected. See
+//! `docs/alternativas-y-datos.md` for the map. Prices and limits
+//! were checked against the providers' public pages on
+//! 2026-12-22; where a figure could not be confirmed it says so
+//! in the row itself.
 
 use crate::provider::{self, Result, Shared};
 
-/// Which block of the terminal a source feeds.
+/// Which block of the terminal a source feeds (its shelf in the
+/// catalogue).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Block {
     Crypto,
@@ -31,6 +41,51 @@ impl Block {
             Block::Fundamentals => "Fundamentals",
             Block::Calendar => "Economic calendar",
             Block::Breadth => "Market breadth",
+        }
+    }
+}
+
+/// The top-level category a provider belongs to. A source can
+/// carry several (the INE is macro and feeds TradFi analysis);
+/// the first is its main one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Category {
+    Macro,
+    TradFi,
+    Crypto,
+}
+
+impl Category {
+    pub const ALL: [Category; 3] = [Category::Macro, Category::TradFi, Category::Crypto];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Category::Macro => "Macro",
+            Category::TradFi => "TradFi",
+            Category::Crypto => "Crypto",
+        }
+    }
+}
+
+/// What using the API costs, honestly: usable at zero cost, a
+/// paid provider whose free plan is genuinely usable, or paid
+/// with no usable free API (a view-only web account does not
+/// count as a free plan).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CostClass {
+    Free,
+    PaidWithFree,
+    Paid,
+}
+
+impl CostClass {
+    pub const ALL: [CostClass; 3] = [CostClass::Free, CostClass::PaidWithFree, CostClass::Paid];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            CostClass::Free => "Free",
+            CostClass::PaidWithFree => "Paid, with a free plan",
+            CostClass::Paid => "Paid",
         }
     }
 }
@@ -62,12 +117,18 @@ pub struct Source {
     pub id: &'static str,
     pub name: &'static str,
     pub block: Block,
+    /// Category tags, main one first.
+    pub categories: &'static [Category],
+    pub cost_class: CostClass,
     /// What it gives, in one line.
     pub gives: &'static str,
     pub markets: &'static str,
     pub timing: Timing,
     pub cost: &'static str,
     pub limits: &'static str,
+    /// Licence in plain words: local storage, attribution,
+    /// redistribution, and the traps worth knowing.
+    pub licence: &'static str,
     /// Needs the user's own key/account/gateway.
     pub needs_key: bool,
     /// Wired into this build (false: catalogued, not yet usable).
@@ -79,11 +140,14 @@ const fn src(
     id: &'static str,
     name: &'static str,
     block: Block,
+    categories: &'static [Category],
+    cost_class: CostClass,
     gives: &'static str,
     markets: &'static str,
     timing: Timing,
     cost: &'static str,
     limits: &'static str,
+    licence: &'static str,
     needs_key: bool,
     implemented: bool,
 ) -> Source {
@@ -91,28 +155,32 @@ const fn src(
         id,
         name,
         block,
+        categories,
+        cost_class,
         gives,
         markets,
         timing,
         cost,
         limits,
+        licence,
         needs_key,
         implemented,
     }
 }
 
 pub const CATALOG: &[Source] = &[
-    // Crypto: public exchange data, no key, each price is that
-    // exchange's own.
     src(
         "binance",
         "Binance",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot and perpetual prices, history, order book, open interest; BTCUSDT 15m history stored locally (USDT, personal use)",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "Public rate limits by IP; history sync asks at most 2/second",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -120,11 +188,14 @@ pub const CATALOG: &[Source] = &[
         "bybit",
         "Bybit",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot and perpetual prices and history",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "Public rate limits by IP",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -132,11 +203,14 @@ pub const CATALOG: &[Source] = &[
         "okx",
         "OKX",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot and perpetual prices, history, open interest",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "Public rate limits by IP",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -144,11 +218,14 @@ pub const CATALOG: &[Source] = &[
         "coinbase",
         "Coinbase",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot prices and history; BTC-USD 15m history stored locally (USD, personal use)",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "10 requests/second public; history sync asks at most 2/second",
+        "Market Data Terms: personal/research use, no redistribution or benchmarks",
         false,
         true,
     ),
@@ -156,11 +233,14 @@ pub const CATALOG: &[Source] = &[
         "kraken",
         "Kraken",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot prices and recent history",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "About 1 request/second public",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -168,11 +248,14 @@ pub const CATALOG: &[Source] = &[
         "bitfinex",
         "Bitfinex",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot prices and history",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "30 candle requests/minute",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -180,11 +263,14 @@ pub const CATALOG: &[Source] = &[
         "gemini",
         "Gemini",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Spot prices and history",
         "Crypto",
         Timing::RealTime,
         "Free, no account",
         "120 requests/minute public",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -192,11 +278,14 @@ pub const CATALOG: &[Source] = &[
         "hyperliquid",
         "Hyperliquid",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
         "Perpetual prices, history, open interest",
         "Crypto perpetuals",
         Timing::RealTime,
         "Free, no account",
         "1,200 weight/minute",
+        "Personal/local use; no redistribution of the feed",
         false,
         true,
     ),
@@ -204,24 +293,194 @@ pub const CATALOG: &[Source] = &[
         "coingecko",
         "CoinGecko",
         Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
         "Market cap, dominance, rankings across coins (breadth)",
         "Crypto aggregate",
         Timing::Delayed,
-        "Free Demo key",
-        "100 calls/minute, 10,000/month, 365 days of history; attribution required",
+        "Free Demo key; paid plans above",
+        "100 calls/minute, 10,000/month, 365 days of history",
+        "Demo: non-commercial, attribution required; no redistribution",
         true,
         false,
     ),
-    // Stocks and forex.
+    src(
+        "dexscreener",
+        "DexScreener",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "DEX pairs and pools: price, liquidity, volume, market cap/FDV",
+        "Crypto DEX tokens, many chains",
+        Timing::RealTime,
+        "Free, no account",
+        "300 requests/minute pairs/search/tokens, 60/minute profiles; no candles or trade history",
+        "API terms allow personal use; no reselling the API (verify storage terms before archiving)",
+        false,
+        false,
+    ),
+    src(
+        "defillama",
+        "DeFiLlama",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "TVL, protocol fees/revenue, stablecoins, yields, DEX volumes",
+        "Crypto DeFi, many chains",
+        Timing::Delayed,
+        "Free public API, no key; Pro API paid",
+        "Free endpoints rate-limited; 100+ extra endpoints on the paid API",
+        "Free data with attribution; check terms before storing or redistributing",
+        false,
+        false,
+    ),
+    src(
+        "coinmetrics",
+        "Coin Metrics (Community)",
+        Block::Crypto,
+        &[Category::Crypto, Category::TradFi],
+        CostClass::PaidWithFree,
+        "On-chain and market metrics: MVRV, active addresses, exchange flows (BTC/ETH)",
+        "Crypto majors (BTC, ETH, XRP, ADA, LTC)",
+        Timing::Historical,
+        "Free Community API, no key; Pro by sales",
+        "Daily data, 10 requests per 6 seconds per IP",
+        "CC BY-NC 4.0 community data: attribution, non-commercial, local storage allowed",
+        false,
+        false,
+    ),
+    src(
+        "bgeometrics",
+        "BGeometrics (bitcoin-data.com)",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
+        "Bitcoin on-chain cycle indicators: MVRV, SOPR, NUPL, realized price, HODL waves",
+        "Bitcoin",
+        Timing::Historical,
+        "Free key; Advanced about $18/month",
+        "Free: 15 requests/day, last 4 years; Advanced: full history, exchange/miner flows",
+        "Personal/non-commercial free use; no reselling or competing service",
+        true,
+        false,
+    ),
+    src(
+        "coinmarketcap",
+        "CoinMarketCap",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
+        "Listings, quotes, market cap, rankings, exchange and DEX data",
+        "Crypto aggregate",
+        Timing::Delayed,
+        "Free Basic key; paid plans from $29/month",
+        "15,000 credits/month, 50 requests/minute, 60-second updates on Basic",
+        "Basic: use in one product; no redistributing the data as a standalone service",
+        true,
+        false,
+    ),
+    src(
+        "cryptoquant",
+        "CryptoQuant",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
+        "Exchange/miner flows, MVRV, SOPR and on-chain indicators",
+        "Bitcoin and majors",
+        Timing::Delayed,
+        "Free Basic key; on-chain API from Professional about $99-109/month",
+        "Basic: 10,000 credits/month, market data only, 30 days daily; on-chain needs Professional",
+        "Personal/non-commercial on lower plans; no redistribution",
+        true,
+        false,
+    ),
+    src(
+        "dune",
+        "Dune",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "SQL over decoded blockchain data, community dashboards and queries",
+        "100+ chains (EVM, Solana, Bitcoin)",
+        Timing::Historical,
+        "API from about $65-75/month (Analyst); free account is view-only",
+        "Credits by compute and export size; trial credits expire",
+        "Paid plan terms; exported data for own analysis, no redistribution (verify)",
+        true,
+        false,
+    ),
+    src(
+        "coinglass",
+        "CoinGlass",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "Derivatives: open interest, funding, liquidations and heatmaps, ETF flows",
+        "Crypto derivatives, many venues",
+        Timing::Delayed,
+        "API from $35/month; no free API plan",
+        "Hobbyist 30 requests/minute, personal use; heatmaps on higher plans",
+        "Attribution required; no reselling/redistributing, no bulk storage for independent databases",
+        true,
+        false,
+    ),
+    src(
+        "arkham",
+        "Arkham",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "Entity labels, wallet intelligence, flows and alerts",
+        "Bitcoin, EVM chains, Solana and more",
+        Timing::Delayed,
+        "Intel API from about $100/month, by application; trial credits",
+        "Credits per call or per row; heavy endpoints 1 request/second",
+        "Paid licence; entity labels are proprietary (verify storage terms)",
+        true,
+        false,
+    ),
+    src(
+        "glassnode",
+        "Glassnode",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "On-chain metrics and indicators: MVRV, SOPR, NUPL, supply cohorts",
+        "Bitcoin, Ethereum and majors",
+        Timing::Delayed,
+        "Advanced about $49/month (light API); full API Professional from about $584/month",
+        "Light API: 14 days, daily, 50 calls/day; full API is credit-based",
+        "Personal use on Advanced; no redistribution",
+        true,
+        false,
+    ),
+    src(
+        "blockworks",
+        "Blockworks",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "Crypto asset profiles, research and market data (ex-Messari)",
+        "Crypto assets",
+        Timing::Delayed,
+        "Pro about $375/month (partial API); full API by sales",
+        "Free plan has no API endpoints (verify current terms)",
+        "Paid licence; storage/redistribution per contract (verify before use)",
+        true,
+        false,
+    ),
     src(
         "yahoo",
         "Yahoo Finance (unofficial)",
         Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::Free,
         "Stock/ETF/forex/index prices and history, labelled unofficial",
         "US and world stocks, forex, indices",
         Timing::Delayed,
         "Free, no account",
         "Unofficial: undocumented limits, may block",
+        "No official API or licence: fragile, never the only source",
         false,
         true,
     ),
@@ -229,11 +488,14 @@ pub const CATALOG: &[Source] = &[
         "alpaca",
         "Alpaca",
         Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::PaidWithFree,
         "US stock prices (free IEX feed; SIP with a paid plan)",
         "US stocks",
         Timing::RealTime,
-        "Free account",
+        "Free account; SIP is a paid add-on",
         "200 requests/minute on the free plan",
+        "Personal use on free data; display/redistribution needs a licence",
         true,
         true,
     ),
@@ -241,11 +503,14 @@ pub const CATALOG: &[Source] = &[
         "oanda",
         "OANDA",
         Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::PaidWithFree,
         "Forex and CFD prices (OANDA:EURUSD)",
         "Forex, metals, indices CFDs",
         Timing::RealTime,
-        "Free practice account",
+        "Free practice account; live account for real prices",
         "120 requests/second",
+        "Account terms; personal use, no redistribution",
         true,
         true,
     ),
@@ -253,11 +518,14 @@ pub const CATALOG: &[Source] = &[
         "upstox",
         "Upstox",
         Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::Free,
         "Indian stock prices",
         "NSE and BSE",
         Timing::RealTime,
         "Upstox account",
         "Token lasts until the next morning",
+        "Account terms; personal use, no redistribution",
         true,
         true,
     ),
@@ -265,11 +533,14 @@ pub const CATALOG: &[Source] = &[
         "ibkr",
         "Interactive Brokers",
         Block::StocksForex,
+        &[Category::TradFi, Category::Macro],
+        CostClass::Paid,
         "Prices for the markets your account subscribes to, read-only research (no execution here)",
         "Stocks, futures, forex, bonds worldwide",
         Timing::RealTime,
         "IBKR account + market-data subscriptions",
         "Local Client Portal gateway must run and stay logged in",
+        "Exchange licences via your subscriptions; no redistribution",
         true,
         true,
     ),
@@ -277,24 +548,104 @@ pub const CATALOG: &[Source] = &[
         "twelvedata",
         "Twelve Data",
         Block::StocksForex,
+        &[Category::TradFi, Category::Crypto],
+        CostClass::PaidWithFree,
         "US stocks/ETF, forex and crypto from one API",
         "US stocks, forex, crypto",
         Timing::RealTime,
-        "Free Basic key",
-        "8 credits/minute, 800/day; personal/internal use only on Basic",
+        "Free Basic key; paid plans above",
+        "8 credits/minute, 800/day",
+        "Basic is internal/non-display use only: not for showing or storing as a feed",
         true,
         false,
     ),
-    // Macro.
+    src(
+        "finnhub",
+        "Finnhub",
+        Block::StocksForex,
+        &[Category::TradFi, Category::Crypto],
+        CostClass::PaidWithFree,
+        "US quotes, company profiles, earnings calendar, basic fundamentals",
+        "US stocks mainly",
+        Timing::RealTime,
+        "Free key; paid from about $49.99/month",
+        "60 calls/minute free; historical candles are premium",
+        "Free plan is personal use; no redistribution",
+        true,
+        false,
+    ),
+    src(
+        "massive",
+        "Massive (formerly Polygon)",
+        Block::StocksForex,
+        &[Category::TradFi, Category::Crypto],
+        CostClass::PaidWithFree,
+        "US stocks/options end-of-day aggregates, reference data, corporate actions",
+        "US stocks and options",
+        Timing::Historical,
+        "Free Basic key; Stocks Starter about $29/month",
+        "5 calls/minute, end-of-day only, 2 years of history on free",
+        "Individual use; display/redistribution needs a business plan",
+        true,
+        false,
+    ),
+    src(
+        "eodhd",
+        "EODHD",
+        Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::PaidWithFree,
+        "End-of-day prices for Europe and world exchanges, splits and dividends",
+        "60+ exchanges, Europe included",
+        Timing::Historical,
+        "Free key; EOD All World about $19.99/month",
+        "20 calls/day free, 1 year of EOD history",
+        "Personal use; commercial display needs a licence",
+        true,
+        false,
+    ),
+    src(
+        "fmp",
+        "Financial Modeling Prep",
+        Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::PaidWithFree,
+        "Fundamentals, statements, ratios, end-of-day prices",
+        "US stocks mainly",
+        Timing::Historical,
+        "Free Basic key; Starter about $29/month",
+        "250 calls/day free, end-of-day, limited symbols",
+        "Display/redistribution needs a separate licensing agreement",
+        true,
+        false,
+    ),
+    src(
+        "alphavantage",
+        "Alpha Vantage",
+        Block::StocksForex,
+        &[Category::TradFi, Category::Crypto, Category::Macro],
+        CostClass::PaidWithFree,
+        "Daily prices, forex, crypto, macro and news (reserve source)",
+        "US stocks, forex, crypto",
+        Timing::Delayed,
+        "Free key; premium plans paid",
+        "25 requests/day free",
+        "Personal, non-commercial use on the free key",
+        true,
+        false,
+    ),
     src(
         "fred",
         "FRED",
         Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
         "36 US cycle series with vintages in the local history database",
         "US macro",
         Timing::Scheduled,
         "Free key",
         "120 requests/minute",
+        "Grey area on archiving: local personal database only, attribution, never shared or exported",
         true,
         true,
     ),
@@ -302,47 +653,14 @@ pub const CATALOG: &[Source] = &[
         "nyfed",
         "New York Fed",
         Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
         "Effective federal funds rate (NYFED:EFFR)",
         "US rates",
         Timing::Scheduled,
         "Free, no key",
         "Daily publication",
-        false,
-        true,
-    ),
-    src(
-        "ecb",
-        "ECB Data Portal",
-        Block::Europe,
-        "Official euro rates, €STR, AAA yield curve, EUR reference rates",
-        "Euro area",
-        Timing::Scheduled,
-        "Free, no key",
-        "No published limit; spaced requests, local cache",
-        false,
-        true,
-    ),
-    src(
-        "eurostat",
-        "Eurostat",
-        Block::Europe,
-        "HICP inflation, GDP growth, unemployment (euro area and Spain)",
-        "Euro area and Spain",
-        Timing::Scheduled,
-        "Free, no key",
-        "Datasets update twice a day",
-        false,
-        true,
-    ),
-    src(
-        "sec",
-        "SEC EDGAR",
-        Block::Fundamentals,
-        "Filed annual figures: revenue, profit, cash, debt, EPS, margins",
-        "US listed companies",
-        Timing::Historical,
-        "Free, no key",
-        "At most 10 requests/second, identified app",
+        "Reuse with the New York Fed notice/attribution",
         false,
         true,
     ),
@@ -350,23 +668,179 @@ pub const CATALOG: &[Source] = &[
         "fred-calendar",
         "FRED release calendar",
         Block::Calendar,
+        &[Category::Macro],
+        CostClass::Free,
         "Upcoming US data publication dates (date only, no intraday hour)",
         "US macro",
         Timing::Scheduled,
         "Same free FRED key",
         "120 requests/minute shared with FRED",
+        "Same terms as FRED: local personal use, attribution",
         true,
+        true,
+    ),
+    src(
+        "cftc-cot",
+        "CFTC COT",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Weekly futures positioning by trader category (Commitments of Traders)",
+        "US futures (rates, FX, commodities, equity indices)",
+        Timing::Scheduled,
+        "Free, no key",
+        "Tuesday positions, Friday release; Socrata API, token optional",
+        "US government data: reuse with attribution, local storage allowed",
+        false,
+        false,
+    ),
+    src(
+        "us-treasury",
+        "US Treasury / FiscalData",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Daily par yield curve, public debt, auctions and average rates",
+        "US rates and debt",
+        Timing::Scheduled,
+        "Free, no key",
+        "Daily files and FiscalData API",
+        "US government data: cite the source, local storage allowed",
+        false,
+        false,
+    ),
+    src(
+        "eia",
+        "EIA",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Energy: oil, gas, electricity, weekly inventories and outlooks",
+        "US and world energy",
+        Timing::Scheduled,
+        "Free key",
+        "API v2 with a free key; bulk files without one",
+        "Official US data: reuse with attribution, local storage allowed",
+        true,
+        false,
+    ),
+    src(
+        "finra",
+        "FINRA",
+        Block::StocksForex,
+        &[Category::TradFi, Category::Macro],
+        CostClass::Free,
+        "Short interest, ATS dark-pool volume (weeks delayed), TRACE bond aggregates",
+        "US stocks and bonds",
+        Timing::Historical,
+        "Free web data; full TRACE feeds are subscription",
+        "Published files/API with delays; no live dark-pool feed",
+        "Free non-commercial web data; data feeds need an agreement (verify)",
+        false,
+        false,
+    ),
+    src(
+        "ecb",
+        "ECB Data Portal",
+        Block::Europe,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Official euro rates, €STR, AAA yield curve, EUR reference rates",
+        "Euro area",
+        Timing::Scheduled,
+        "Free, no key",
+        "No published limit; spaced requests, local cache",
+        "Reuse with attribution (ECB open data)",
+        false,
+        true,
+    ),
+    src(
+        "eurostat",
+        "Eurostat",
+        Block::Europe,
+        &[Category::Macro],
+        CostClass::Free,
+        "HICP inflation, GDP growth, unemployment (euro area and Spain)",
+        "Euro area and Spain",
+        Timing::Scheduled,
+        "Free, no key",
+        "Datasets update twice a day",
+        "Reuse with attribution (European Commission open data)",
+        false,
+        true,
+    ),
+    src(
+        "ine",
+        "INE (Spain)",
+        Block::Europe,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Spain: CPI, employment (EPA), GDP, house prices, mortgages",
+        "Spain",
+        Timing::Scheduled,
+        "Free, no key",
+        "Tempus3 JSON API, no authentication",
+        "Reuse with attribution (Spanish open-data law), local storage allowed",
+        false,
+        false,
+    ),
+    src(
+        "bde",
+        "Banco de España",
+        Block::Europe,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Spain: rates, euribor, credit and deposits, public debt, balance of payments",
+        "Spain and euro area",
+        Timing::Scheduled,
+        "Free, no key",
+        "JSON web service and CSV series",
+        "Open data (CC BY 4.0 catalogue sets): attribution, local storage allowed",
+        false,
+        false,
+    ),
+    src(
+        "cnmv",
+        "CNMV (Spain)",
+        Block::Europe,
+        &[Category::TradFi, Category::Macro],
+        CostClass::Free,
+        "Spanish listed-company filings and relevant events",
+        "Spanish listed companies",
+        Timing::Historical,
+        "Free, no key",
+        "Public portal/API (verify limits before use)",
+        "Public filings; reuse with attribution (verify terms)",
+        false,
+        false,
+    ),
+    src(
+        "sec",
+        "SEC EDGAR",
+        Block::Fundamentals,
+        &[Category::TradFi],
+        CostClass::Free,
+        "Filed annual figures: revenue, profit, cash, debt, EPS, margins",
+        "US listed companies",
+        Timing::Historical,
+        "Free, no key",
+        "At most 10 requests/second, identified app",
+        "Public filings, fair-access rules; local storage allowed",
+        false,
         true,
     ),
     src(
         "breadth-local",
         "Local breadth (planned)",
         Block::Breadth,
+        &[Category::TradFi],
+        CostClass::Free,
         "Share of stocks above their average, new highs/lows from the heatmap universe",
         "US stocks",
         Timing::Delayed,
         "Free, computed on this computer",
         "As fresh as the prices already fetched",
+        "Computed locally; the underlying prices keep their own licences",
         false,
         false,
     ),
@@ -374,6 +848,119 @@ pub const CATALOG: &[Source] = &[
 
 pub fn source(id: &str) -> Option<&'static Source> {
     CATALOG.iter().find(|s| s.id == id)
+}
+
+/// Lowercases and folds accents, so "cripto", "amplitud" or
+/// "euríbor" find what "crypto", "breadth" or "euribor" would.
+fn fold(s: &str) -> String {
+    s.chars()
+        .flat_map(|c| c.to_lowercase())
+        .map(|c| match c {
+            'á' | 'à' | 'ä' => 'a',
+            'é' | 'è' | 'ë' => 'e',
+            'í' | 'ì' | 'ï' => 'i',
+            'ó' | 'ò' | 'ö' => 'o',
+            'ú' | 'ù' | 'ü' => 'u',
+            'ñ' => 'n',
+            other => other,
+        })
+        .collect()
+}
+
+/// Spanish words for the English catalogue text, so the search
+/// box works in the language the app is showing. Each pair maps
+/// a Spanish term to words that appear in the rows.
+const SYNONYMS: &[(&str, &[&str])] = &[
+    ("cripto", &["crypto"]),
+    ("criptomonedas", &["crypto"]),
+    ("acciones", &["stocks", "stock"]),
+    ("bolsa", &["stocks", "exchanges"]),
+    ("amplitud", &["breadth"]),
+    ("calendario", &["calendar"]),
+    ("gratuito", &["free"]),
+    ("gratis", &["free"]),
+    ("pago", &["paid", "$"]),
+    ("licencia", &["licence", "license", "attribution", "redistribution"]),
+    ("vivienda", &["house", "housing"]),
+    ("paro", &["unemployment", "employment"]),
+    ("empleo", &["employment"]),
+    ("inflacion", &["inflation", "cpi", "hicp"]),
+    ("tipos", &["rates", "yield"]),
+    ("bonos", &["bonds", "yield", "debt"]),
+    ("deuda", &["debt"]),
+    ("energia", &["energy", "oil", "gas"]),
+    ("petroleo", &["oil"]),
+    ("fundamentales", &["fundamentals", "statements", "revenue"]),
+    ("resultados", &["earnings", "revenue", "profit"]),
+    ("derivados", &["derivatives", "perpetual", "options", "futures"]),
+    ("futuros", &["futures", "perpetual"]),
+    ("opciones", &["options"]),
+    ("liquidaciones", &["liquidations"]),
+    ("carteras", &["wallet"]),
+    ("etiquetas", &["labels"]),
+    ("flujos", &["flows"]),
+    ("mineros", &["miner"]),
+    ("posicionamiento", &["positioning"]),
+    ("cortos", &["short"]),
+    ("europa", &["europe", "euro"]),
+    ("espana", &["spain", "spanish"]),
+    ("eeuu", &["us "]),
+    ("historico", &["historical", "history"]),
+    ("precios", &["prices", "price", "quotes"]),
+    ("clave", &["key"]),
+    ("sin clave", &["no key", "no account"]),
+];
+
+impl Source {
+    /// Everything the search box can match, folded.
+    fn haystack(&self) -> String {
+        let mut h = format!(
+            "{} {} {} {} {} {} {} {} {}",
+            self.name,
+            self.gives,
+            self.markets,
+            self.block.label(),
+            self.cost,
+            self.limits,
+            self.licence,
+            self.cost_class.label(),
+            self.timing.label()
+        );
+        for c in self.categories {
+            h.push(' ');
+            h.push_str(c.label());
+        }
+        fold(&h)
+    }
+
+    /// Whether this source matches a free-text search, in
+    /// English or Spanish (accents optional). Every word of the
+    /// query must match, directly or through a synonym.
+    pub fn matches(&self, query: &str) -> bool {
+        let needle = fold(query.trim());
+        if needle.is_empty() {
+            return true;
+        }
+        let hay = self.haystack();
+        needle.split_whitespace().all(|word| {
+            hay.contains(word)
+                || SYNONYMS
+                    .iter()
+                    .filter(|(es, _)| *es == word)
+                    .any(|(_, ens)| ens.iter().any(|en| hay.contains(en)))
+        })
+    }
+}
+
+/// The catalogue rows passing the category filter, the cost
+/// filter and the search box (any of them unset passes all).
+pub fn filtered(category: Option<Category>, cost_class: Option<CostClass>, query: &str) -> Vec<&'static Source> {
+    CATALOG
+        .iter()
+        .filter(|s| category.is_none_or(|c| s.categories.contains(&c)))
+        .filter(|s| cost_class.is_none_or(|c| s.cost_class == c))
+        .filter(|s| s.matches(query))
+        .collect()
 }
 
 /// The connection state shown beside a source, derived from what
@@ -484,11 +1071,93 @@ mod tests {
         assert!(source("ibkr").unwrap().gives.contains("no execution"));
         for s in CATALOG {
             assert!(
-                !s.gives.is_empty() && !s.limits.is_empty() && !s.cost.is_empty(),
+                !s.gives.is_empty()
+                    && !s.limits.is_empty()
+                    && !s.cost.is_empty()
+                    && !s.licence.is_empty()
+                    && !s.categories.is_empty(),
                 "{}",
                 s.id
             );
         }
+    }
+
+    #[test]
+    fn catalogue_counts_and_cost_classes_are_honest() {
+        assert_eq!(CATALOG.len(), 45);
+        // The providers Dani asked for on 2026-12-22 are in;
+        // DEXTools is out by his explicit decision.
+        for id in [
+            "blockworks",
+            "coinmarketcap",
+            "dexscreener",
+            "dune",
+            "defillama",
+            "cryptoquant",
+            "coinglass",
+            "arkham",
+            "glassnode",
+            "coinmetrics",
+            "bgeometrics",
+            "cftc-cot",
+            "finra",
+            "ine",
+            "bde",
+            "us-treasury",
+            "eia",
+            "cnmv",
+            "finnhub",
+            "massive",
+            "eodhd",
+            "fmp",
+            "alphavantage",
+        ] {
+            assert!(source(id).is_some(), "{id}");
+        }
+        assert!(source("dextools").is_none());
+        // Paid APIs are never labelled free, and a view-only web
+        // account does not count as a free plan.
+        for id in ["dune", "coinglass", "arkham", "glassnode", "blockworks", "ibkr"] {
+            assert_eq!(source(id).unwrap().cost_class, CostClass::Paid, "{id}");
+        }
+        for id in ["dexscreener", "defillama", "ine", "bde", "cftc-cot"] {
+            assert_eq!(source(id).unwrap().cost_class, CostClass::Free, "{id}");
+        }
+        for id in ["coinmarketcap", "cryptoquant", "bgeometrics", "finnhub", "eodhd"] {
+            assert_eq!(source(id).unwrap().cost_class, CostClass::PaidWithFree, "{id}");
+        }
+        // Every category and cost class has rows to filter to.
+        for c in Category::ALL {
+            assert!(!filtered(Some(c), None, "").is_empty(), "{}", c.label());
+        }
+        for c in CostClass::ALL {
+            assert!(!filtered(None, Some(c), "").is_empty(), "{}", c.label());
+        }
+        // Multi-tagged officials show under each of their tags.
+        assert!(filtered(Some(Category::Macro), None, "").iter().any(|s| s.id == "ine"));
+        assert!(filtered(Some(Category::TradFi), None, "").iter().any(|s| s.id == "ine"));
+        // Category + cost combine.
+        let free_crypto = filtered(Some(Category::Crypto), Some(CostClass::Free), "");
+        assert!(free_crypto.iter().any(|s| s.id == "dexscreener"));
+        assert!(free_crypto.iter().all(|s| s.cost_class == CostClass::Free));
+        assert!(!free_crypto.iter().any(|s| s.id == "glassnode"));
+    }
+
+    #[test]
+    fn search_works_in_spanish() {
+        let ids = |q: &str| filtered(None, None, q).iter().map(|s| s.id).collect::<Vec<_>>();
+        assert!(ids("amplitud").contains(&"breadth-local"));
+        assert!(ids("calendario").contains(&"fred-calendar"));
+        assert!(ids("cripto").contains(&"dexscreener"));
+        assert!(ids("vivienda").contains(&"ine"));
+        assert!(ids("liquidaciones").contains(&"coinglass"));
+        assert!(ids("gratuito").contains(&"defillama"));
+        assert!(!ids("gratuito").contains(&"glassnode"));
+        assert!(ids("euríbor").contains(&"bde"));
+        assert!(ids("on-chain").contains(&"glassnode"));
+        // English still works, and every word must match.
+        assert!(ids("yield curve").contains(&"us-treasury"));
+        assert!(ids("yield zzz").is_empty());
     }
 
     #[test]
@@ -516,5 +1185,15 @@ mod tests {
             state(cg, true, Some(Ok(())), 0, None),
             State::NotImplemented { key_saved: true }
         );
+        // Nor does a catalogued paid provider, key or not.
+        for id in ["glassnode", "dune", "dexscreener", "ine", "finnhub"] {
+            let s = source(id).unwrap();
+            assert!(!s.implemented, "{id}");
+            assert_eq!(
+                state(s, true, Some(Ok(())), 999, None),
+                State::NotImplemented { key_saved: true },
+                "{id}"
+            );
+        }
     }
 }

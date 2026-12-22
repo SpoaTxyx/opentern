@@ -413,6 +413,9 @@ msgstr "Día de los Difuntos"
 msgid "All bars"
 msgstr "Todas las barras"
 
+msgid "All categories"
+msgstr "Todas las categorías"
+
 msgid "All caught up"
 msgstr "Todo al día"
 
@@ -506,6 +509,9 @@ msgstr "Cualquier llamada alert()"
 
 msgid "Any colour you like"
 msgstr "El color que quieras"
+
+msgid "Any cost"
+msgstr "Cualquier coste"
 
 msgid "Anzac Day"
 msgstr "Día de Anzac"
@@ -2263,8 +2269,8 @@ msgstr "Cada vez"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Todo lo demás se importó, pero este equipo no puede guardar estos scripts: {0}. Cámbiales el nombre en el otro dispositivo y exporta de nuevo."
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
-msgstr "Todo lo que puede alimentar la terminal y si está conectado en este ordenador. Conectada significa una clave guardada que supera la comprobación, o una fuente que no necesita clave; la fecha es su última sincronización correcta aquí."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
+msgstr "Todo lo que puede alimentar la terminal y si está conectado en este ordenador. Conectada significa una clave guardada que se comprueba bien, o una fuente que no necesita clave; la fecha es su última sincronización correcta aquí. Las fuentes catalogadas sin adaptador todavía nunca se muestran como conectadas."
 
 msgid "Exact prices and dates for drawings"
 msgstr "Precios y fechas exactos para los dibujos"
@@ -2482,6 +2488,9 @@ msgstr "Avanzar una barra"
 
 msgid "Frankfurt"
 msgstr ""
+
+msgid "Free"
+msgstr "Gratuito"
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
 msgstr "Clave Basic gratuita: twelvedata.com. Acciones de EE. UU., forex y cripto desde una sola API (8 créditos/minuto, 800/día; Basic es para uso personal/interno). El adaptador aún no está conectado: guardar la clave solo la valida y la deja en tu llavero."
@@ -3246,6 +3255,9 @@ msgstr "Formato de niveles"
 msgid "Leverage"
 msgstr "Apalancamiento"
 
+msgid "Licence"
+msgstr "Licencia"
+
 msgid "Licenses and attributions"
 msgstr "Licencias y atribuciones"
 
@@ -3493,6 +3505,9 @@ msgstr "MINUTOS"
 
 msgid "MR"
 msgstr ""
+
+msgid "Macro"
+msgstr "Macro"
 
 #, message
 msgid "Made {name}."
@@ -4162,6 +4177,9 @@ msgstr "Sin sección"
 msgid "No sound player found"
 msgstr "No se encontró ningún reproductor de sonido"
 
+msgid "No source matches those filters."
+msgstr "Ninguna fuente coincide con esos filtros."
+
 msgid "No strategy on the chart"
 msgstr "No hay estrategia en el gráfico"
 
@@ -4586,8 +4604,14 @@ msgstr "PROBLEMAS"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr "De pago"
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Lo que se pagan largos y cortos al final de la cuenta atrás. Positivo: los largos pagan a los cortos."
+
+msgid "Paid, with a free plan"
+msgstr "De pago, con plan gratuito"
 
 msgid "Pane above"
 msgstr "Panel de arriba"
@@ -6598,6 +6622,9 @@ msgstr "Total de operaciones abiertas"
 msgid "Total trades"
 msgstr "Total de operaciones"
 
+msgid "TradFi"
+msgstr "TradFi"
+
 msgid "Trade"
 msgstr "Operar"
 
@@ -7759,6 +7786,9 @@ msgstr "{p} pruebas de {combos} combinaciones en las {n} barras del gráfico."
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
 msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED necesita tu clave gratuita en Ajustes → Proveedores de datos; BCE y Eurostat no necesitan ninguna)."
 
+msgid "{shown} of {total} sources"
+msgstr "{shown} de {total} fuentes"
+
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} barras, {2} · {3}°"
 
@@ -7812,3 +7842,568 @@ msgstr "{w} ventanas × {p} pruebas en las {n} barras del gráfico."
 
 msgid "{w}px"
 msgstr ""
+
+msgid "Free, no account"
+msgstr "Gratuito, sin cuenta"
+
+msgid "Public rate limits by IP"
+msgstr "Límites públicos por IP"
+
+msgid "Personal/local use; no redistribution of the feed"
+msgstr "Uso personal/local; sin redistribuir el flujo de datos"
+
+msgid "Free, no key"
+msgstr "Gratuito, sin clave"
+
+msgid "Spot and perpetual prices, history, order book, open interest"
+msgstr "Precios spot y perpetuos, histórico, libro de órdenes, interés abierto"
+
+msgid "Spot and perpetual prices and history"
+msgstr "Precios spot y perpetuos e histórico"
+
+msgid "Spot and perpetual prices, history, open interest"
+msgstr "Precios spot y perpetuos, histórico, interés abierto"
+
+msgid "Spot prices and history"
+msgstr "Precios spot e histórico"
+
+msgid "10 requests/second public"
+msgstr "10 peticiones/segundo en público"
+
+msgid "Market Data Terms: personal/research use, no redistribution or benchmarks"
+msgstr "Términos de datos de mercado: uso personal/investigación, sin redistribuir ni crear índices"
+
+msgid "Spot prices and recent history"
+msgstr "Precios spot e histórico reciente"
+
+msgid "About 1 request/second public"
+msgstr "Aproximadamente 1 petición/segundo en público"
+
+msgid "30 candle requests/minute"
+msgstr "30 peticiones de velas/minuto"
+
+msgid "120 requests/minute public"
+msgstr "120 peticiones/minuto en público"
+
+msgid "Perpetual prices, history, open interest"
+msgstr "Precios perpetuos, histórico, interés abierto"
+
+msgid "Crypto perpetuals"
+msgstr "Perpetuos cripto"
+
+msgid "1,200 weight/minute"
+msgstr "1.200 de peso/minuto"
+
+msgid "Market cap, dominance, rankings across coins (breadth)"
+msgstr "Capitalización, dominancia y rankings entre monedas (amplitud)"
+
+msgid "Crypto aggregate"
+msgstr "Agregado cripto"
+
+msgid "Free Demo key; paid plans above"
+msgstr "Clave Demo gratuita; planes de pago por encima"
+
+msgid "100 calls/minute, 10,000/month, 365 days of history"
+msgstr "100 llamadas/minuto, 10.000/mes, 365 días de histórico"
+
+msgid "Demo: non-commercial, attribution required; no redistribution"
+msgstr "Demo: uso no comercial, atribución obligatoria; sin redistribuir"
+
+msgid "Stock/ETF/forex/index prices and history, labelled unofficial"
+msgstr "Precios e histórico de acciones/ETF/forex/índices, marcado como no oficial"
+
+msgid "US and world stocks, forex, indices"
+msgstr "Acciones de EE. UU. y del mundo, forex, índices"
+
+msgid "Unofficial: undocumented limits, may block"
+msgstr "No oficial: límites no documentados, puede bloquear"
+
+msgid "No official API or licence: fragile, never the only source"
+msgstr "Sin API ni licencia oficiales: frágil, nunca la única fuente"
+
+msgid "US stock prices (free IEX feed; SIP with a paid plan)"
+msgstr "Precios de acciones de EE. UU. (flujo IEX gratuito; SIP con plan de pago)"
+
+msgid "US stocks"
+msgstr "Acciones de EE. UU."
+
+msgid "Free account; SIP is a paid add-on"
+msgstr "Cuenta gratuita; SIP es un extra de pago"
+
+msgid "200 requests/minute on the free plan"
+msgstr "200 peticiones/minuto en el plan gratuito"
+
+msgid "Personal use on free data; display/redistribution needs a licence"
+msgstr "Uso personal con datos gratuitos; mostrar/redistribuir necesita licencia"
+
+msgid "Forex and CFD prices (OANDA:EURUSD)"
+msgstr "Precios forex y CFD (OANDA:EURUSD)"
+
+msgid "Forex, metals, indices CFDs"
+msgstr "Forex, metales, CFD de índices"
+
+msgid "Free practice account; live account for real prices"
+msgstr "Cuenta demo gratuita; cuenta real para precios reales"
+
+msgid "120 requests/second"
+msgstr "120 peticiones/segundo"
+
+msgid "Account terms; personal use, no redistribution"
+msgstr "Términos de la cuenta; uso personal, sin redistribuir"
+
+msgid "Indian stock prices"
+msgstr "Precios de acciones indias"
+
+msgid "NSE and BSE"
+msgstr "NSE y BSE"
+
+msgid "Upstox account"
+msgstr "Cuenta de Upstox"
+
+msgid "Token lasts until the next morning"
+msgstr "El token dura hasta la mañana siguiente"
+
+msgid "Prices for the markets your account subscribes to, read-only research (no execution here)"
+msgstr "Precios de los mercados suscritos en tu cuenta, solo lectura/investigación (sin ejecución aquí)"
+
+msgid "Stocks, futures, forex, bonds worldwide"
+msgstr "Acciones, futuros, forex y bonos de todo el mundo"
+
+msgid "IBKR account + market-data subscriptions"
+msgstr "Cuenta IBKR + suscripciones de datos de mercado"
+
+msgid "Local Client Portal gateway must run and stay logged in"
+msgstr "La pasarela local Client Portal debe estar abierta y con sesión iniciada"
+
+msgid "Exchange licences via your subscriptions; no redistribution"
+msgstr "Licencias de bolsa mediante tus suscripciones; sin redistribuir"
+
+msgid "US stocks/ETF, forex and crypto from one API"
+msgstr "Acciones/ETF de EE. UU., forex y cripto desde una sola API"
+
+msgid "US stocks, forex, crypto"
+msgstr "Acciones de EE. UU., forex, cripto"
+
+msgid "Free Basic key; paid plans above"
+msgstr "Clave Basic gratuita; planes de pago por encima"
+
+msgid "8 credits/minute, 800/day"
+msgstr "8 créditos/minuto, 800/día"
+
+msgid "Basic is internal/non-display use only: not for showing or storing as a feed"
+msgstr "Basic es solo uso interno/sin mostrar: no vale para mostrar ni guardar como flujo"
+
+msgid "36 US cycle series with vintages in the local history database"
+msgstr "36 series de ciclo de EE. UU. con revisiones en la base local de histórico"
+
+msgid "US macro"
+msgstr "Macro EE. UU."
+
+msgid "Free key"
+msgstr "Clave gratuita"
+
+msgid "120 requests/minute"
+msgstr "120 peticiones/minuto"
+
+msgid "Grey area on archiving: local personal database only, attribution, never shared or exported"
+msgstr "Zona gris de archivo: solo base local personal, con atribución, nunca compartida ni exportada"
+
+msgid "Effective federal funds rate (NYFED:EFFR)"
+msgstr "Tipo efectivo de fondos federales (NYFED:EFFR)"
+
+msgid "US rates"
+msgstr "Tipos de EE. UU."
+
+msgid "Daily publication"
+msgstr "Publicación diaria"
+
+msgid "Reuse with the New York Fed notice/attribution"
+msgstr "Reutilizable con el aviso/atribución de la Fed de Nueva York"
+
+msgid "Upcoming US data publication dates (date only, no intraday hour)"
+msgstr "Próximas fechas de publicación de datos de EE. UU. (solo fecha, sin hora)"
+
+msgid "Same free FRED key"
+msgstr "La misma clave gratuita de FRED"
+
+msgid "120 requests/minute shared with FRED"
+msgstr "120 peticiones/minuto compartidas con FRED"
+
+msgid "Same terms as FRED: local personal use, attribution"
+msgstr "Mismos términos que FRED: uso local personal, con atribución"
+
+msgid "Official euro rates, €STR, AAA yield curve, EUR reference rates"
+msgstr "Tipos oficiales del euro, €STR, curva AAA, tipos de referencia del EUR"
+
+msgid "Euro area"
+msgstr "Eurozona"
+
+msgid "No published limit; spaced requests, local cache"
+msgstr "Sin límite publicado; peticiones espaciadas, caché local"
+
+msgid "Reuse with attribution (ECB open data)"
+msgstr "Reutilizable con atribución (datos abiertos del BCE)"
+
+msgid "HICP inflation, GDP growth, unemployment (euro area and Spain)"
+msgstr "Inflación HICP, crecimiento del PIB, desempleo (eurozona y España)"
+
+msgid "Euro area and Spain"
+msgstr "Eurozona y España"
+
+msgid "Datasets update twice a day"
+msgstr "Los conjuntos se actualizan dos veces al día"
+
+msgid "Reuse with attribution (European Commission open data)"
+msgstr "Reutilizable con atribución (datos abiertos de la Comisión Europea)"
+
+msgid "Filed annual figures: revenue, profit, cash, debt, EPS, margins"
+msgstr "Cifras anuales presentadas: ingresos, beneficio, caja, deuda, BPA, márgenes"
+
+msgid "US listed companies"
+msgstr "Empresas cotizadas de EE. UU."
+
+msgid "At most 10 requests/second, identified app"
+msgstr "Máximo 10 peticiones/segundo, aplicación identificada"
+
+msgid "Public filings, fair-access rules; local storage allowed"
+msgstr "Documentos públicos, reglas de acceso justo; almacenamiento local permitido"
+
+msgid "Share of stocks above their average, new highs/lows from the heatmap universe"
+msgstr "Porcentaje de acciones sobre su media, nuevos máximos/mínimos del universo del mapa de calor"
+
+msgid "Free, computed on this computer"
+msgstr "Gratuito, calculado en este ordenador"
+
+msgid "As fresh as the prices already fetched"
+msgstr "Tan fresco como los precios ya descargados"
+
+msgid "Computed locally; the underlying prices keep their own licences"
+msgstr "Calculado en local; los precios de base conservan sus licencias"
+
+msgid "DEX pairs and pools: price, liquidity, volume, market cap/FDV"
+msgstr "Pares y pools DEX: precio, liquidez, volumen, capitalización/FDV"
+
+msgid "Crypto DEX tokens, many chains"
+msgstr "Tokens DEX cripto, muchas cadenas"
+
+msgid "300 requests/minute pairs/search/tokens, 60/minute profiles; no candles or trade history"
+msgstr "300 peticiones/minuto en pares/búsqueda/tokens, 60/minuto en perfiles; sin velas ni histórico de operaciones"
+
+msgid "API terms allow personal use; no reselling the API (verify storage terms before archiving)"
+msgstr "Los términos de la API permiten uso personal; sin revender la API (verificar almacenamiento antes de archivar)"
+
+msgid "TVL, protocol fees/revenue, stablecoins, yields, DEX volumes"
+msgstr "TVL, comisiones/ingresos de protocolos, stablecoins, rendimientos, volúmenes DEX"
+
+msgid "Crypto DeFi, many chains"
+msgstr "DeFi cripto, muchas cadenas"
+
+msgid "Free public API, no key; Pro API paid"
+msgstr "API pública gratuita, sin clave; API Pro de pago"
+
+msgid "Free endpoints rate-limited; 100+ extra endpoints on the paid API"
+msgstr "Endpoints gratuitos con límite; más de 100 endpoints extra en la API de pago"
+
+msgid "Free data with attribution; check terms before storing or redistributing"
+msgstr "Datos gratuitos con atribución; revisar términos antes de guardar o redistribuir"
+
+msgid "On-chain and market metrics: MVRV, active addresses, exchange flows (BTC/ETH)"
+msgstr "Métricas on-chain y de mercado: MVRV, direcciones activas, flujos de exchanges (BTC/ETH)"
+
+msgid "Crypto majors (BTC, ETH, XRP, ADA, LTC)"
+msgstr "Cripto principales (BTC, ETH, XRP, ADA, LTC)"
+
+msgid "Free Community API, no key; Pro by sales"
+msgstr "API Community gratuita, sin clave; Pro por ventas"
+
+msgid "Daily data, 10 requests per 6 seconds per IP"
+msgstr "Datos diarios, 10 peticiones cada 6 segundos por IP"
+
+msgid "CC BY-NC 4.0 community data: attribution, non-commercial, local storage allowed"
+msgstr "Datos Community CC BY-NC 4.0: atribución, uso no comercial, almacenamiento local permitido"
+
+msgid "Bitcoin on-chain cycle indicators: MVRV, SOPR, NUPL, realized price, HODL waves"
+msgstr "Indicadores on-chain de ciclo de Bitcoin: MVRV, SOPR, NUPL, precio realizado, HODL waves"
+
+msgid "Bitcoin"
+msgstr "Bitcoin"
+
+msgid "Free key; Advanced about $18/month"
+msgstr "Clave gratuita; Advanced unos 18 $/mes"
+
+msgid "Free: 15 requests/day, last 4 years; Advanced: full history, exchange/miner flows"
+msgstr "Gratuito: 15 peticiones/día, últimos 4 años; Advanced: histórico completo, flujos de exchanges/mineros"
+
+msgid "Personal/non-commercial free use; no reselling or competing service"
+msgstr "Uso gratuito personal/no comercial; sin revender ni crear servicio competidor"
+
+msgid "Listings, quotes, market cap, rankings, exchange and DEX data"
+msgstr "Listados, cotizaciones, capitalización, rankings, datos de exchanges y DEX"
+
+msgid "Free Basic key; paid plans from $29/month"
+msgstr "Clave Basic gratuita; planes de pago desde 29 $/mes"
+
+msgid "15,000 credits/month, 50 requests/minute, 60-second updates on Basic"
+msgstr "15.000 créditos/mes, 50 peticiones/minuto, actualización cada 60 segundos en Basic"
+
+msgid "Basic: use in one product; no redistributing the data as a standalone service"
+msgstr "Basic: uso en un producto; sin redistribuir los datos como servicio independiente"
+
+msgid "Exchange/miner flows, MVRV, SOPR and on-chain indicators"
+msgstr "Flujos de exchanges/mineros, MVRV, SOPR e indicadores on-chain"
+
+msgid "Bitcoin and majors"
+msgstr "Bitcoin y principales"
+
+msgid "Free Basic key; on-chain API from Professional about $99-109/month"
+msgstr "Clave Basic gratuita; API on-chain desde Professional, unos 99-109 $/mes"
+
+msgid "Basic: 10,000 credits/month, market data only, 30 days daily; on-chain needs Professional"
+msgstr "Basic: 10.000 créditos/mes, solo datos de mercado, 30 días diarios; on-chain exige Professional"
+
+msgid "Personal/non-commercial on lower plans; no redistribution"
+msgstr "Personal/no comercial en planes bajos; sin redistribuir"
+
+msgid "SQL over decoded blockchain data, community dashboards and queries"
+msgstr "SQL sobre datos de blockchain decodificados, paneles y consultas de la comunidad"
+
+msgid "100+ chains (EVM, Solana, Bitcoin)"
+msgstr "Más de 100 cadenas (EVM, Solana, Bitcoin)"
+
+msgid "API from about $65-75/month (Analyst); free account is view-only"
+msgstr "API desde unos 65-75 $/mes (Analyst); la cuenta gratuita es solo para ver"
+
+msgid "Credits by compute and export size; trial credits expire"
+msgstr "Créditos según cálculo y tamaño de exportación; los de prueba caducan"
+
+msgid "Paid plan terms; exported data for own analysis, no redistribution (verify)"
+msgstr "Términos del plan de pago; datos exportados para análisis propio, sin redistribuir (verificar)"
+
+msgid "Derivatives: open interest, funding, liquidations and heatmaps, ETF flows"
+msgstr "Derivados: interés abierto, funding, liquidaciones y mapas de calor, flujos de ETF"
+
+msgid "Crypto derivatives, many venues"
+msgstr "Derivados cripto, muchos mercados"
+
+msgid "API from $35/month; no free API plan"
+msgstr "API desde 35 $/mes; sin plan gratuito de API"
+
+msgid "Hobbyist 30 requests/minute, personal use; heatmaps on higher plans"
+msgstr "Hobbyist 30 peticiones/minuto, uso personal; mapas de calor en planes superiores"
+
+msgid "Attribution required; no reselling/redistributing, no bulk storage for independent databases"
+msgstr "Atribución obligatoria; sin revender/redistribuir, sin almacenamiento masivo para bases independientes"
+
+msgid "Entity labels, wallet intelligence, flows and alerts"
+msgstr "Etiquetas de entidades, inteligencia de carteras, flujos y alertas"
+
+msgid "Bitcoin, EVM chains, Solana and more"
+msgstr "Bitcoin, cadenas EVM, Solana y más"
+
+msgid "Intel API from about $100/month, by application; trial credits"
+msgstr "API Intel desde unos 100 $/mes, por solicitud; créditos de prueba"
+
+msgid "Credits per call or per row; heavy endpoints 1 request/second"
+msgstr "Créditos por llamada o por fila; endpoints pesados 1 petición/segundo"
+
+msgid "Paid licence; entity labels are proprietary (verify storage terms)"
+msgstr "Licencia de pago; las etiquetas de entidades son propietarias (verificar almacenamiento)"
+
+msgid "On-chain metrics and indicators: MVRV, SOPR, NUPL, supply cohorts"
+msgstr "Métricas e indicadores on-chain: MVRV, SOPR, NUPL, cohortes de oferta"
+
+msgid "Bitcoin, Ethereum and majors"
+msgstr "Bitcoin, Ethereum y principales"
+
+msgid "Advanced about $49/month (light API); full API Professional from about $584/month"
+msgstr "Advanced unos 49 $/mes (API ligera); API completa Professional desde unos 584 $/mes"
+
+msgid "Light API: 14 days, daily, 50 calls/day; full API is credit-based"
+msgstr "API ligera: 14 días, diario, 50 llamadas/día; la completa va por créditos"
+
+msgid "Personal use on Advanced; no redistribution"
+msgstr "Uso personal en Advanced; sin redistribuir"
+
+msgid "Crypto asset profiles, research and market data (ex-Messari)"
+msgstr "Perfiles de activos cripto, investigación y datos de mercado (antes Messari)"
+
+msgid "Crypto assets"
+msgstr "Activos cripto"
+
+msgid "Pro about $375/month (partial API); full API by sales"
+msgstr "Pro unos 375 $/mes (API parcial); API completa por ventas"
+
+msgid "Free plan has no API endpoints (verify current terms)"
+msgstr "El plan gratuito no tiene endpoints de API (verificar términos actuales)"
+
+msgid "Paid licence; storage/redistribution per contract (verify before use)"
+msgstr "Licencia de pago; almacenamiento/redistribución según contrato (verificar antes de usar)"
+
+msgid "US quotes, company profiles, earnings calendar, basic fundamentals"
+msgstr "Cotizaciones de EE. UU., perfiles de empresas, calendario de resultados, fundamentales básicos"
+
+msgid "US stocks mainly"
+msgstr "Acciones de EE. UU. sobre todo"
+
+msgid "Free key; paid from about $49.99/month"
+msgstr "Clave gratuita; pago desde unos 49,99 $/mes"
+
+msgid "60 calls/minute free; historical candles are premium"
+msgstr "60 llamadas/minuto gratis; las velas históricas son premium"
+
+msgid "Free plan is personal use; no redistribution"
+msgstr "El plan gratuito es uso personal; sin redistribuir"
+
+msgid "US stocks/options end-of-day aggregates, reference data, corporate actions"
+msgstr "Agregados de fin de día de acciones/opciones de EE. UU., datos de referencia, hechos corporativos"
+
+msgid "US stocks and options"
+msgstr "Acciones y opciones de EE. UU."
+
+msgid "Free Basic key; Stocks Starter about $29/month"
+msgstr "Clave Basic gratuita; Stocks Starter unos 29 $/mes"
+
+msgid "5 calls/minute, end-of-day only, 2 years of history on free"
+msgstr "5 llamadas/minuto, solo fin de día, 2 años de histórico gratis"
+
+msgid "Individual use; display/redistribution needs a business plan"
+msgstr "Uso individual; mostrar/redistribuir necesita plan de empresa"
+
+msgid "End-of-day prices for Europe and world exchanges, splits and dividends"
+msgstr "Precios de fin de día de bolsas de Europa y del mundo, splits y dividendos"
+
+msgid "60+ exchanges, Europe included"
+msgstr "Más de 60 bolsas, Europa incluida"
+
+msgid "Free key; EOD All World about $19.99/month"
+msgstr "Clave gratuita; EOD All World unos 19,99 $/mes"
+
+msgid "20 calls/day free, 1 year of EOD history"
+msgstr "20 llamadas/día gratis, 1 año de histórico EOD"
+
+msgid "Personal use; commercial display needs a licence"
+msgstr "Uso personal; mostrar comercialmente necesita licencia"
+
+msgid "Fundamentals, statements, ratios, end-of-day prices"
+msgstr "Fundamentales, estados financieros, ratios, precios de fin de día"
+
+msgid "Free Basic key; Starter about $29/month"
+msgstr "Clave Basic gratuita; Starter unos 29 $/mes"
+
+msgid "250 calls/day free, end-of-day, limited symbols"
+msgstr "250 llamadas/día gratis, fin de día, símbolos limitados"
+
+msgid "Display/redistribution needs a separate licensing agreement"
+msgstr "Mostrar/redistribuir necesita un acuerdo de licencia aparte"
+
+msgid "Daily prices, forex, crypto, macro and news (reserve source)"
+msgstr "Precios diarios, forex, cripto, macro y noticias (fuente de reserva)"
+
+msgid "Free key; premium plans paid"
+msgstr "Clave gratuita; planes premium de pago"
+
+msgid "25 requests/day free"
+msgstr "25 peticiones/día gratis"
+
+msgid "Personal, non-commercial use on the free key"
+msgstr "Uso personal no comercial con la clave gratuita"
+
+msgid "Weekly futures positioning by trader category (Commitments of Traders)"
+msgstr "Posicionamiento semanal en futuros por categoría de operador (Commitments of Traders)"
+
+msgid "US futures (rates, FX, commodities, equity indices)"
+msgstr "Futuros de EE. UU. (tipos, divisas, materias primas, índices bursátiles)"
+
+msgid "Tuesday positions, Friday release; Socrata API, token optional"
+msgstr "Posiciones del martes, publicación el viernes; API Socrata, token opcional"
+
+msgid "US government data: reuse with attribution, local storage allowed"
+msgstr "Datos del Gobierno de EE. UU.: reutilizable con atribución, almacenamiento local permitido"
+
+msgid "Daily par yield curve, public debt, auctions and average rates"
+msgstr "Curva par diaria, deuda pública, subastas y tipos medios"
+
+msgid "US rates and debt"
+msgstr "Tipos y deuda de EE. UU."
+
+msgid "Daily files and FiscalData API"
+msgstr "Archivos diarios y API FiscalData"
+
+msgid "US government data: cite the source, local storage allowed"
+msgstr "Datos del Gobierno de EE. UU.: citar la fuente, almacenamiento local permitido"
+
+msgid "Energy: oil, gas, electricity, weekly inventories and outlooks"
+msgstr "Energía: petróleo, gas, electricidad, inventarios semanales y previsiones"
+
+msgid "US and world energy"
+msgstr "Energía de EE. UU. y mundial"
+
+msgid "API v2 with a free key; bulk files without one"
+msgstr "API v2 con clave gratuita; archivos masivos sin clave"
+
+msgid "Official US data: reuse with attribution, local storage allowed"
+msgstr "Datos oficiales de EE. UU.: reutilizable con atribución, almacenamiento local permitido"
+
+msgid "Short interest, ATS dark-pool volume (weeks delayed), TRACE bond aggregates"
+msgstr "Interés corto, volumen ATS dark-pool (semanas de retraso), agregados TRACE de bonos"
+
+msgid "US stocks and bonds"
+msgstr "Acciones y bonos de EE. UU."
+
+msgid "Free web data; full TRACE feeds are subscription"
+msgstr "Datos web gratuitos; los flujos TRACE completos son de suscripción"
+
+msgid "Published files/API with delays; no live dark-pool feed"
+msgstr "Archivos/API publicados con retraso; sin flujo dark-pool en vivo"
+
+msgid "Free non-commercial web data; data feeds need an agreement (verify)"
+msgstr "Datos web gratuitos no comerciales; los flujos de datos necesitan acuerdo (verificar)"
+
+msgid "Spain: CPI, employment (EPA), GDP, house prices, mortgages"
+msgstr "España: IPC, empleo (EPA), PIB, precios de vivienda, hipotecas"
+
+msgid "Spain"
+msgstr "España"
+
+msgid "Tempus3 JSON API, no authentication"
+msgstr "API JSON Tempus3, sin autenticación"
+
+msgid "Reuse with attribution (Spanish open-data law), local storage allowed"
+msgstr "Reutilizable con atribución (ley española de datos abiertos), almacenamiento local permitido"
+
+msgid "Spain: rates, euribor, credit and deposits, public debt, balance of payments"
+msgstr "España: tipos, euríbor, crédito y depósitos, deuda pública, balanza de pagos"
+
+msgid "Spain and euro area"
+msgstr "España y eurozona"
+
+msgid "JSON web service and CSV series"
+msgstr "Servicio web JSON y series CSV"
+
+msgid "Open data (CC BY 4.0 catalogue sets): attribution, local storage allowed"
+msgstr "Datos abiertos (conjuntos CC BY 4.0): atribución, almacenamiento local permitido"
+
+msgid "Spanish listed-company filings and relevant events"
+msgstr "Documentos y hechos relevantes de empresas cotizadas españolas"
+
+msgid "Spanish listed companies"
+msgstr "Empresas cotizadas españolas"
+
+msgid "Public portal/API (verify limits before use)"
+msgstr "Portal/API públicos (verificar límites antes de usar)"
+
+msgid "Public filings; reuse with attribution (verify terms)"
+msgstr "Documentos públicos; reutilizable con atribución (verificar términos)"
+
+msgid "Spot prices and history; BTC-USD 15m history stored locally (USD, personal use)"
+msgstr "Precios spot e histórico; histórico BTC-USD de 15 min guardado en local (USD, uso personal)"
+
+msgid "10 requests/second public; history sync asks at most 2/second"
+msgstr "10 peticiones/segundo en público; la sincronización de histórico pide como máximo 2/segundo"
+
+msgid "Public rate limits by IP; history sync asks at most 2/second"
+msgstr "Límites públicos por IP; la sincronización de histórico pide como máximo 2/segundo"
+
+msgid "Spot and perpetual prices, history, order book, open interest; BTCUSDT 15m history stored locally (USDT, personal use)"
+msgstr "Precios spot y perpetuos, histórico, libro de órdenes, interés abierto; histórico BTCUSDT de 15 min guardado en local (USDT, uso personal)"
+
