@@ -729,7 +729,7 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
-    if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO") {
+    if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA") {
         // A macro series charts from the local historical database
         // (and can be a ratio's leg); no network on this path.
         return Arc::new(crate::history::FredSeries);
@@ -2322,6 +2322,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
         // searchable like any symbol (and usable in formulas).
         known.extend(crate::expr::custom_symbols());
         known.extend(crate::registry::onchain_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::defi_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,
             timezone: "UTC".into(),

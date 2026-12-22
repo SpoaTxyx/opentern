@@ -16,6 +16,7 @@
 //! computer, for their own analysis. It is not shared, published or
 //! redistributed; the CSV export is for the owner's own use.
 
+use crate::defi;
 use crate::europe;
 use crate::fred::{self, Observation};
 use crate::onchain;
@@ -318,6 +319,40 @@ impl History {
             &tx,
             onchain::BGEO_CATALOG.iter().map(|s| s.id).collect(),
             &["bgeometrics"],
+        )?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the DeFiLlama catalogue the same way, seeding
+    /// its `od_source` and terms rows (and DexScreener's, which
+    /// has no series: live only, nothing stored) first.
+    pub fn register_defi_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_defi_sources(&tx)?;
+        for s in defi::LLAMA_CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(
+            &tx,
+            defi::LLAMA_CATALOG.iter().map(|s| s.id).collect(),
+            &["defillama"],
         )?;
         tx.commit().map_err(db_err)
     }
@@ -909,6 +944,63 @@ fn seed_onchain_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the DeFi `od_source`/`od_source_terms` rows (INSERT OR
+/// IGNORE, like the on-chain ones). DeFiLlama: personal
+/// non-commercial use with attribution, stored only in this
+/// local database, no export or redistribution; its terms do
+/// not expressly grant archiving, so `store_allowed` stays
+/// NULL (not express) and the retention note says local only.
+/// DexScreener: no series at all, live display only, so
+/// `store_allowed` is 0 by our own policy.
+fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('defillama', 'DeFiLlama', 'DeFiLlama', 'api_free_key',
+             'https://defillama.com', 'public_no_key', 0, 'free', 'active',
+             NULL, 'defillama', 'defillama',
+             '4 series diarias DeFi en history.db legacy; id legacy = simbolo (LLAMA:TVL); sin clave.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
+            ('dexscreener', 'DexScreener', 'DexScreener', 'api_free_key',
+             'https://dexscreener.com', 'public_no_key', 0, 'free', 'active',
+             NULL, 'dexscreener', 'dexscreener',
+             'Busqueda de pares DEX en vivo en Ajustes; sin series, nada se guarda.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Terminos DeFiLlama 2025-06-24, API publica gratuita (comprobado 2026-12-22)',
+                'https://defillama.com/terms', '2025-06-24T00:00:00Z', '2026-12-22T00:00:00Z',
+                'personal_noncommercial', 1, NULL, 1, 1, 0, 0, NULL, NULL,
+                'DeFiLlama.',
+                'solo_base_local_personal',
+                'API publica oficial gratuita sin clave; citar DeFiLlama como fuente. Uso personal no comercial; no revender, republicar ni explotar comercial o competitivamente. Archivo no expreso: solo base local personal, sin exportar ni redistribuir.'
+         FROM od_source WHERE code = 'defillama';
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'API Terms DexScreener 2023-08-18 (comprobado 2026-12-22)',
+                'https://docs.dexscreener.com/api/api-terms-and-conditions',
+                '2023-08-18T00:00:00Z', '2026-12-22T00:00:00Z',
+                'no_persistent_storage', 1, 0, 1, 0, 0, 0, NULL, NULL,
+                'DexScreener.',
+                'sin_almacenamiento_solo_en_vivo',
+                'Sin clave, busqueda de pares 300 peticiones/minuto. Uso personal permitido; no revender ni dar acceso a terceros ni producto competidor directo. Archivo no concedido expresamente: solo en vivo, nada se guarda.'
+         FROM od_source WHERE code = 'dexscreener';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -945,7 +1037,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                  created_at, updated_at)
              SELECT
                 CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
-                       OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%' THEN ls.id
+                       OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
+                       OR ls.id LIKE 'LLAMA:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -961,9 +1054,10 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN 'fred' THEN 'grey_area_local_only'
                      WHEN 'coinmetrics' THEN 'personal_noncommercial'
                      WHEN 'bgeometrics' THEN 'personal_only'
+                     WHEN 'defillama' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN src.code IN ('ecb', 'eurostat') THEN 0 ELSE 1 END,
-                CASE WHEN src.code = 'fred' THEN NULL ELSE 1 END,
+                CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
                 CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
@@ -979,6 +1073,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'ESTAT:%' THEN 'eurostat'
                      WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
+                     WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1091,7 +1186,7 @@ impl FredSeries {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
                  (FRED and BGeometrics need your free key in Settings → Data \
-                 providers; ECB, Eurostat and Coin Metrics need none)."
+                 providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
             )));
         }
         Ok(bars)
@@ -1336,6 +1431,37 @@ pub fn update_bgeometrics(key: &str) -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(1_000));
     }
     h.record_sync("bgeometrics", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the DeFiLlama catalogue (no key) if stale: one
+/// spaced request per series, the whole daily history each
+/// time (a few thousand points; the upsert deduplicates by
+/// period, so revisions land and nothing duplicates). At most
+/// twice a day per series, the same gate as Europe. A failure
+/// on one series is recorded and does not stop the rest.
+/// Runs on the caller's thread.
+pub fn update_defillama() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_defi_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in defi::LLAMA_CATALOG {
+        if now - h.updated_at(s.id) < STALE_MS {
+            continue;
+        }
+        match defi::fetch_defillama(s) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("DeFiLlama returned no observations for {}", s.id)),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("defillama", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -1834,5 +1960,62 @@ mod tests {
             )
             .unwrap();
         assert_eq!(terms, 2);
+    }
+
+    #[test]
+    fn defi_catalog_registers_deduplicates_and_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_defi_catalog().unwrap();
+        h.register_defi_catalog().unwrap();
+        assert_eq!(h.series_count(), defi::LLAMA_CATALOG.len());
+        let rows = [obs("2026-12-20", 100.0, None), obs("2026-12-21", 110.0, None)];
+        assert_eq!(h.store("LLAMA:TVL", &rows, 100).unwrap(), 2);
+        // Re-downloading the same periods updates in place.
+        assert_eq!(h.store("LLAMA:TVL", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("LLAMA:TVL").len(), 2);
+        // od_* mapping: DeFiLlama source, personal only, no
+        // export or redistribution, archiving not express
+        // (store_allowed NULL); DexScreener has terms sown but
+        // no series, because nothing of it is stored.
+        let (code, class, personal, export, redist, store): (String, String, i64, i64, i64, Option<i64>) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed, s.store_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'LLAMA:TVL'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist, store),
+            ("defillama", "personal_noncommercial", 1, 0, 0, None)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("LLAMA:TVL"), "{csv}");
+        let terms: i64 = h
+            .conn()
+            .query_row(
+                "SELECT COUNT(*) FROM od_source_terms t
+                 JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code IN ('defillama', 'dexscreener')",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(terms, 2);
+        let dex_series: i64 = h
+            .conn()
+            .query_row(
+                "SELECT COUNT(*) FROM od_series s
+                 JOIN od_source src ON src.id = s.source_id
+                 WHERE src.code = 'dexscreener'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(dex_series, 0);
     }
 }

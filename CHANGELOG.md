@@ -2,6 +2,27 @@
 
 ## Sin publicar
 
+- **DeFi diario con DeFiLlama y pares DEX en vivo con
+  DexScreener, sin clave**: la base histórica local suma 4
+  series diarias de DeFiLlama buscables y graficables como
+  cualquier símbolo (`LLAMA:TVL`, `LLAMA:TVL_ETH`,
+  `LLAMA:STABLE_MCAP`, `LLAMA:STABLE_ETH`), también como
+  patas de ratios: TVL total y de Ethereum (sin liquid
+  staking ni doble conteo) y capitalización de stablecoins
+  con paridad USD, total y en Ethereum, en dólares. La API
+  pública es gratuita sin clave; histórico completo la
+  primera vez y actualización como máximo dos veces al día
+  con 4 peticiones espaciadas. Uso personal no comercial
+  con atribución a DeFiLlama: se guarda solo en tu
+  ordenador, sin exportación ni redistribución. En Ajustes
+  → Proveedores de datos, DexScreener busca pares DEX en
+  vivo (precio, liquidez, volumen de 24 h y capitalización
+  en dólares, con enlace a su ficha): sin clave, 300
+  peticiones/minuto, y nada se guarda, porque sus términos
+  no conceden archivo y no envía velas ni histórico, así
+  que esos pares no se grafican aquí. Tu búsqueda y tu IP
+  van a DexScreener; nada más sale de tu ordenador.
+
 - **On-chain diario: Coin Metrics (sin clave) y BGeometrics
   (clave gratuita)**: la base histórica local suma 33 series
   diarias buscables y graficables como cualquier símbolo

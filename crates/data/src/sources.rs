@@ -310,14 +310,14 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::Free,
-        "DEX pairs and pools: price, liquidity, volume, market cap/FDV",
+        "Live DEX pair search: price, liquidity, 24 h volume, market cap/FDV; shown live, never stored",
         "Crypto DEX tokens, many chains",
         Timing::RealTime,
         "Free, no account",
         "300 requests/minute pairs/search/tokens, 60/minute profiles; no candles or trade history",
-        "API terms allow personal use; no reselling the API (verify storage terms before archiving)",
+        "API terms: personal use, no reselling or third-party access, no competing product; storage not granted, so live only",
         false,
-        false,
+        true,
     ),
     src(
         "defillama",
@@ -325,14 +325,14 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::Free,
-        "TVL, protocol fees/revenue, stablecoins, yields, DEX volumes",
+        "Daily DeFi TVL and USD-stablecoin market cap stored locally (all chains and Ethereum); more on the paid API",
         "Crypto DeFi, many chains",
         Timing::Delayed,
         "Free public API, no key; Pro API paid",
-        "Free endpoints rate-limited; 100+ extra endpoints on the paid API",
-        "Free data with attribution; check terms before storing or redistributing",
+        "No numeric free limit published; sync asks 4 spaced requests at most twice a day",
+        "Personal non-commercial use with attribution; local personal storage only, no export or redistribution",
         false,
-        false,
+        true,
     ),
     src(
         "coinmetrics",
@@ -1211,8 +1211,20 @@ mod tests {
             state(cg, true, Some(Ok(())), 0, None),
             State::NotImplemented { key_saved: true }
         );
+        // DeFi: both free and keyless. DeFiLlama syncs daily
+        // series into the local database; DexScreener is live
+        // search only, so its state is ReadyNoKey and a failed
+        // first search is the error it shows.
+        for id in ["dexscreener", "defillama"] {
+            let s = source(id).unwrap();
+            assert!(s.implemented && !s.needs_key, "{id}");
+            assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");
+            assert!(matches!(state(s, false, None, 0, Some("503")), State::Error { .. }), "{id}");
+        }
+        assert!(source("dexscreener").unwrap().licence.contains("live only"));
+        assert!(source("defillama").unwrap().licence.contains("no export"));
         // Nor does a catalogued paid provider, key or not.
-        for id in ["glassnode", "dune", "dexscreener", "ine", "finnhub"] {
+        for id in ["glassnode", "dune", "ine", "finnhub"] {
             let s = source(id).unwrap();
             assert!(!s.implemented, "{id}");
             assert_eq!(

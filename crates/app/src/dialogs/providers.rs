@@ -23,6 +23,17 @@ pub const SETTINGS: [&str; 4] = [ALPACA_SIP, OANDA_ACCOUNT, OANDA_LIVE, IBKR_URL
 /// Each checked provider and what's wrong with it, if anything.
 type Checked = Vec<(Keyed, Option<Problem>)>;
 
+/// A live DexScreener search and what it found. Display only:
+/// pairs are never stored (see `opentern_data::defi`).
+#[derive(Default)]
+struct DexSearch {
+    busy: bool,
+    pairs: Vec<opentern_data::defi::DexPair>,
+    /// When the pairs were fetched (ms), for provenance.
+    fetched_ms: i64,
+    error: String,
+}
+
 pub struct Providers {
     alpaca_key: String,
     alpaca_secret: String,
@@ -35,6 +46,9 @@ pub struct Providers {
     coingecko_key: String,
     twelvedata_key: String,
     bgeometrics_key: String,
+    /// Live DexScreener pair search (no key, nothing stored).
+    dex_query: String,
+    dex: Arc<Mutex<DexSearch>>,
     /// Filter for the source catalogue at the top.
     search: String,
     /// Catalogue filters: category and cost class (None = all).
@@ -115,6 +129,12 @@ impl App {
             let _ = std::thread::Builder::new().name("coinmetrics-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_coinmetrics();
             });
+            // DeFi daily series (TVL, stablecoin market cap):
+            // DeFiLlama's public API needs no key and updates
+            // itself like Europe and Coin Metrics.
+            let _ = std::thread::Builder::new().name("defillama-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_defillama();
+            });
             if let Some(key) = c.bgeometrics.clone() {
                 let _ = std::thread::Builder::new()
                     .name("bgeometrics-update".into())
@@ -171,6 +191,8 @@ impl App {
                     "binance",
                     "coinmetrics",
                     "bgeometrics",
+                    "defillama",
+                    "dexscreener",
                 ]
                 .iter()
                 .map(|id| {
@@ -192,6 +214,8 @@ impl App {
             coingecko_key: String::new(),
             twelvedata_key: String::new(),
             bgeometrics_key: String::new(),
+            dex_query: String::new(),
+            dex: Default::default(),
             search: String::new(),
             cat_filter: None,
             cost_filter: None,
@@ -233,6 +257,22 @@ fn secret_field(ui: &mut Ui, value: &mut String, saved: bool, hint: &str) {
 
 fn note(ui: &mut Ui, t: &Theme, text: &str) {
     ui.label(egui::RichText::new(text).color(t.text3).size(11.5));
+}
+
+/// A dollar amount in compact form ($1.23B, $456K, $7.89).
+fn fmt_usd(v: f64) -> String {
+    let a = v.abs();
+    if a >= 1e9 {
+        format!("${:.2}B", v / 1e9)
+    } else if a >= 1e6 {
+        format!("${:.2}M", v / 1e6)
+    } else if a >= 1e3 {
+        format!("${:.1}K", v / 1e3)
+    } else if a >= 1.0 {
+        format!("${v:.2}")
+    } else {
+        format!("${v:.6}")
+    }
 }
 
 impl Providers {
@@ -438,6 +478,7 @@ impl Providers {
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.bgeometrics_key, self.have[7], "")
         });
+        self.dex_section(ui, t);
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -512,6 +553,141 @@ impl Providers {
                 ui.label(egui::RichText::new(tr("Saved.")).color(t.text3));
             }
         });
+    }
+
+    /// DexScreener live pair search: no key, one request per
+    /// search, pairs shown as they are now and never stored
+    /// (its terms grant no archiving, and it sends no candles,
+    /// so these pairs do not chart here). The catalogue state
+    /// above derives from the same sync log this records.
+    fn dex_section(&mut self, ui: &mut Ui, t: &Theme) {
+        super::section_beta(ui, t, tr("DexScreener · live DEX pairs (no key)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer.",
+            ),
+        );
+        let (busy, pairs, fetched_ms, error) = {
+            let d = self.dex.lock().unwrap_or_else(|e| e.into_inner());
+            (d.busy, d.pairs.clone(), d.fetched_ms, d.error.clone())
+        };
+        // Keep the catalogue's state honest within this form too.
+        if fetched_ms > 0 || !error.is_empty() {
+            let entry = (fetched_ms, (!error.is_empty()).then(|| error.clone()));
+            match self.sync.iter_mut().find(|(id, _, _)| id == "dexscreener") {
+                Some((_, ok, err)) => {
+                    if fetched_ms > 0 {
+                        *ok = fetched_ms;
+                    }
+                    *err = entry.1;
+                }
+                None => self.sync.push(("dexscreener".to_string(), entry.0, entry.1)),
+            }
+        }
+        ui.horizontal(|ui| {
+            ui.add(
+                crate::widgets::field(&mut self.dex_query)
+                    .hint_text(tr("Token, pair or address…"))
+                    .desired_width(ui.available_width().min(260.0)),
+            );
+            if crate::widgets::secondary(ui, tr("Search")).clicked()
+                && !busy
+                && !self.dex_query.trim().is_empty()
+            {
+                let (out, ctx, query) =
+                    (self.dex.clone(), ui.ctx().clone(), self.dex_query.trim().to_string());
+                {
+                    let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                    d.busy = true;
+                    d.error.clear();
+                }
+                let _ = std::thread::Builder::new()
+                    .name("dexscreener-search".into())
+                    .spawn(move || {
+                        let found = opentern_data::defi::search_dex_pairs(&query);
+                        if let Ok(mut h) = opentern_data::history::History::open() {
+                            match &found {
+                                Ok(_) => h.record_sync("dexscreener", true, None),
+                                Err(e) => h.record_sync("dexscreener", false, Some(&e.to_string())),
+                            }
+                        }
+                        let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                        d.busy = false;
+                        match found {
+                            Ok((pairs, at)) => {
+                                d.pairs = pairs;
+                                d.fetched_ms = at;
+                                d.error.clear();
+                            }
+                            Err(e) => {
+                                d.pairs.clear();
+                                d.error = e.to_string();
+                            }
+                        }
+                        ctx.request_repaint();
+                    });
+            }
+        });
+        if busy {
+            note(ui, t, tr("Searching DexScreener…"));
+        } else if !error.is_empty() {
+            ui.label(egui::RichText::new(trm(&error)).color(t.neg).size(11.5));
+        } else if fetched_ms > 0 {
+            let time = format!(
+                "{:02}:{:02} UTC",
+                (fetched_ms / 3_600_000).rem_euclid(24),
+                (fetched_ms / 60_000).rem_euclid(60)
+            );
+            note(
+                ui,
+                t,
+                &trf!(
+                    "Source: DexScreener · live snapshot fetched at {time} · not stored",
+                    time = time
+                ),
+            );
+            if pairs.is_empty() {
+                note(ui, t, tr("No pairs found for that search."));
+            }
+            for p in &pairs {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(format!("{}/{}", p.base_symbol, p.quote_symbol))
+                            .font(crate::theme::medium(11.5))
+                            .color(t.text),
+                    );
+                    ui.label(
+                        egui::RichText::new(format!("{} · {}", p.chain_id, p.dex_id))
+                            .color(t.text3)
+                            .size(11.5),
+                    );
+                    if !p.url.is_empty() {
+                        ui.hyperlink_to(tr("Open in DexScreener"), &p.url);
+                    }
+                });
+                let mut parts: Vec<String> = Vec::new();
+                if let Some(v) = p.price_usd {
+                    parts.push(format!("{} {}", tr("Price"), fmt_usd(v)));
+                }
+                if let Some(v) = p.liquidity_usd {
+                    parts.push(format!("{} {}", tr("Liquidity"), fmt_usd(v)));
+                }
+                if let Some(v) = p.volume_h24_usd {
+                    parts.push(format!("{} 24 h {}", tr("Volume"), fmt_usd(v)));
+                }
+                if let Some(v) = p.price_change_h24_pct {
+                    parts.push(format!("24 h {v:+.2}%"));
+                }
+                if let Some(v) = p.market_cap_usd {
+                    parts.push(format!("{} {}", tr("Market cap"), fmt_usd(v)));
+                }
+                if !parts.is_empty() {
+                    note(ui, t, &parts.join(" · "));
+                }
+            }
+        }
     }
 
     /// The source catalogue: every connectable source, grouped by

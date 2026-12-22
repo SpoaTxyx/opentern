@@ -3103,6 +3103,30 @@ msgstr ""
 msgid "Key saved · first sync pending"
 msgstr ""
 
+msgid "DexScreener · live DEX pairs (no key)"
+msgstr ""
+
+msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
+msgstr ""
+
+msgid "Token, pair or address…"
+msgstr ""
+
+msgid "Searching DexScreener…"
+msgstr ""
+
+msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr ""
+
+msgid "No pairs found for that search."
+msgstr ""
+
+msgid "Open in DexScreener"
+msgstr ""
+
+msgid "Liquidity"
+msgstr ""
+
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
@@ -7792,7 +7816,7 @@ msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat and Coin Metrics need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

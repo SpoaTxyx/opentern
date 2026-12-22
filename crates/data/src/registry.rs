@@ -5,6 +5,7 @@
 //! Macro series from the FRED catalogue register alongside traded
 //! assets, so Research and the chart legend read one truth.
 
+use crate::defi;
 use crate::europe;
 use crate::fred;
 use crate::hub::delayed_minutes;
@@ -201,6 +202,26 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 },
             ),
         },
+        "LLAMA" => match defi::llama_series(&sym.id) {
+            Some(s) => provenance(
+                "DeFiLlama",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "DeFiLlama",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "DeFiLlama data, personal non-commercial use with attribution.",
+            ),
+        },
         "NASDAQ" | "NYSE" | "AMEX" => {
             let c = crate::hub::credentials();
             if c.alpaca.is_some() {
@@ -282,7 +303,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO") {
+        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA") {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -324,6 +345,26 @@ pub fn onchain_catalog() -> Vec<Instrument> {
     onchain::CM_CATALOG
         .iter()
         .chain(onchain::BGEO_CATALOG)
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The DeFiLlama daily series as registered instruments
+/// (`LLAMA:TVL`, `LLAMA:STABLE_MCAP`, …), for search, charts
+/// and ratio legs. DexScreener has no instruments: its pairs
+/// are a live snapshot with no candles, shown in Settings →
+/// Data providers and never stored.
+pub fn defi_catalog() -> Vec<Instrument> {
+    defi::LLAMA_CATALOG
+        .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);
             Instrument {
@@ -432,5 +473,18 @@ mod tests {
             instrument_for(&Symbol::bare("BGEO:BTC_SOPR")).kind,
             InstrumentKind::MacroSeries
         );
+    }
+
+    #[test]
+    fn defi_catalog_registers_with_provenance() {
+        let cat = defi_catalog();
+        assert_eq!(cat.len(), 4);
+        let tvl = cat.iter().find(|i| i.id == "LLAMA:TVL").unwrap();
+        assert_eq!(tvl.kind, InstrumentKind::MacroSeries);
+        assert_eq!(tvl.provenance.provider, "DeFiLlama");
+        assert_eq!(tvl.provenance.units, "US dollars");
+        assert!(tvl.provenance.detail().contains("attribution"));
+        assert!(tvl.provenance.detail().contains("no export"));
+        assert!(cat.iter().all(|i| i.id.starts_with("LLAMA:")));
     }
 }
