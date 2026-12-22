@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **Base de ciclo `od_*` v1.1**: al arrancar, `history.db` gana el
+  esquema extensible (fuentes, licencias, procedencia) junto a las
+  tablas actuales, con copia previa automática con fecha y sin tocar
+  ningún dato guardado; si algo falla, la app sigue con lo de antes y
+  el error queda registrado. Europa ya no duplica periodos al
+  re-descargar, y la exportación CSV solo incluye series cuya licencia
+  lo permite (FRED, uso personal, nunca sale), con atribución.
+
 - **Europa sin clave y calendario**: BCE (tipos oficiales, €STR, curva
   AAA, EUR/USD de referencia) y Eurostat (inflación HICP, PIB y desempleo
   de eurozona y España) en la misma base local, graficables como
