@@ -49,7 +49,7 @@ de una marca manual.
 | India | Upstox | NSE/BSE tiempo real | Cuenta Upstox | Token diario | Implementado con clave |
 | Mundial | Interactive Brokers | Precios de los mercados suscritos, **solo lectura/research; sin ejecución** | Cuenta IBKR + suscripciones de datos; gateway local | Gateway Client Portal en marcha y con sesión | Implementado vía gateway; «no conectada» hasta que el propietario lo active |
 | Acciones/forex | Twelve Data Basic | EE. UU./forex/cripto en una API | Clave gratuita | 8 créditos/min, 800/día; uso personal/interno | Adaptador preparado y desactivado, como CoinGecko |
-| Macro EE. UU. | FRED | 36 series de ciclo con vintages en `history.db` local | Clave gratuita | 120 peticiones/min | Implementado con clave |
+| Macro EE. UU. | FRED | 99 series de ciclo con vintages en `history.db` local | Clave gratuita | 120 peticiones/min | Implementado con clave |
 | Tipos EE. UU. | New York Fed | Tipo efectivo de fondos federales | Gratis, sin clave | Publicación diaria | Implementado |
 | Europa | BCE Data Portal | Tipos oficiales, €STR, curva AAA, tipos de cambio de referencia | Gratis, sin clave | Sin límite publicado; peticiones espaciadas y caché local | Implementado en este corte |
 | Europa | Eurostat | Inflación HICP, PIB, desempleo (eurozona y España) | Gratis, sin clave | Datasets actualizados dos veces al día | Implementado en este corte |

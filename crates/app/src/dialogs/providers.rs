@@ -433,7 +433,7 @@ impl Providers {
             t,
             tr(
                 "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local \
-                 historical database of 36 US cycle series (recession, jobs, inflation, rates, \
+                 historical database of 99 US cycle series (recession, jobs, inflation, rates, \
                  credit, housing, liquidity), updated by itself on this computer only: the data \
                  and your key never leave it, and nothing is shared or republished. Without it, \
                  everything else works as before.",

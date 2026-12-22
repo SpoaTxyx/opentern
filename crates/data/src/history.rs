@@ -1250,6 +1250,10 @@ pub fn update_fred(key: &str) -> Result<usize> {
 fn update_fred_inner(h: &mut History, key: &str) -> Result<usize> {
     let now = crate::provider::now_ms();
     let mut done = 0;
+    // With 99 series one discontinued or refused id must not block
+    // the rest: keep going, remember the first failure, and report
+    // it at the end so the source state stays honest.
+    let mut failure: Option<crate::provider::Error> = None;
     for s in fred::CATALOG {
         if now - h.updated_at(s.id) < STALE_MS {
             continue;
@@ -1262,9 +1266,14 @@ fn update_fred_inner(h: &mut History, key: &str) -> Result<usize> {
                 format!("{}-01-01", year - 1)
             })
             .unwrap_or_default();
-        let obs = fred::fetch(key, s.id, &from)?;
-        h.store(s.id, &obs, now)?;
-        done += 1;
+        match fred::fetch(key, s.id, &from).and_then(|obs| h.store(s.id, &obs, now)) {
+            Ok(_) => done += 1,
+            Err(e) => {
+                if failure.is_none() {
+                    failure = Some(e);
+                }
+            }
+        }
         std::thread::sleep(std::time::Duration::from_millis(600));
     }
     // The release calendar for the next two months, same key. A
@@ -1274,7 +1283,10 @@ fn update_fred_inner(h: &mut History, key: &str) -> Result<usize> {
         let _ = h.store_releases("fred", &releases);
         h.record_sync("fred-calendar", true, None);
     }
-    Ok(done)
+    match failure {
+        Some(e) => Err(e),
+        None => Ok(done),
+    }
 }
 
 /// Today in UTC as `YYYY-MM-DD`, from epoch milliseconds.
@@ -1539,8 +1551,8 @@ mod tests {
         }
         let mut h = History::open_at(&path).unwrap();
         h.register_catalog().unwrap();
-        // 36 current series plus the retired one, kept untouched.
-        assert_eq!(h.series_count(), 37);
+        // Current series plus the retired one, kept untouched.
+        assert_eq!(h.series_count(), fred::CATALOG.len() + 1);
         assert_eq!(h.latest("FEDFUNDS").unwrap().value, 4.1);
         assert_eq!(h.updated_at("FEDFUNDS"), 42);
         // Current series keep their data and update stamp, and gain
@@ -1557,7 +1569,7 @@ mod tests {
         assert!(source.contains("Moody"));
         // Registering again changes nothing.
         h.register_catalog().unwrap();
-        assert_eq!(h.series_count(), 37);
+        assert_eq!(h.series_count(), fred::CATALOG.len() + 1);
         // od_* v1.1 applied on open, with a dated backup beside the
         // database and legacy rows intact; catalogue status synced.
         assert_eq!(h.migration_error(), None);
@@ -1588,7 +1600,7 @@ mod tests {
         // Reopening is idempotent: no second backup, same counts.
         let h = History::open_at(&path).unwrap();
         assert_eq!(h.migration_error(), None);
-        assert_eq!(h.series_count(), 37);
+        assert_eq!(h.series_count(), fred::CATALOG.len() + 1);
         let backups = std::fs::read_dir(dir.path())
             .unwrap()
             .flatten()
@@ -1664,7 +1676,7 @@ mod tests {
         assert!(h.migration_error().is_some());
         assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
         h.register_catalog().unwrap();
-        assert_eq!(h.series_count(), 36);
+        assert_eq!(h.series_count(), fred::CATALOG.len());
         let (_, err) = h.sync_status("history-migration");
         assert!(err.is_some(), "migration error recorded");
     }
@@ -1851,7 +1863,7 @@ mod tests {
         // Europe catalogue registers beside FRED's.
         h.register_catalog().unwrap();
         h.register_europe_catalog().unwrap();
-        assert_eq!(h.series_count(), 36 + europe::CATALOG.len());
+        assert_eq!(h.series_count(), fred::CATALOG.len() + europe::CATALOG.len());
     }
 
     #[test]

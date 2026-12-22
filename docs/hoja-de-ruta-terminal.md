@@ -16,7 +16,7 @@ what already exists here, and what free sources can honestly support.*
 - Procedencia visible (fuente, retraso, licencia) por instrumento.
 - Cripto en tiempo real por exchange (sin clave); acciones EE. UU. con
   la fuente disponible etiquetada como no oficial si lo es.
-- Macro EE. UU.: base histórica local `history.db` con 36 series FRED
+- Macro EE. UU.: base histórica local `history.db` con 99 series FRED
   (vintages, actualización automática, exportación personal), curva de
   tipos y panel de ciclo en Investigación.
 - Fundamentales SEC EDGAR sin clave en Investigación.

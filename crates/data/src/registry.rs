@@ -432,7 +432,7 @@ mod tests {
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
         assert_eq!(cat.len(), fred::CATALOG.len() + europe::CATALOG.len());
-        assert_eq!(cat.len(), 49);
+        assert_eq!(cat.len(), 112);
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
         assert_eq!(dgs10.provenance.label(), "FRED · official releases");
