@@ -17,8 +17,8 @@
 //! redistributed; the CSV export is for the owner's own use.
 
 use crate::europe;
-use crate::onchain;
 use crate::fred::{self, Observation};
+use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use opentern_core::{Bar, Symbol, Timeframe};
 use rusqlite::{Connection, params};
@@ -1317,10 +1317,7 @@ pub fn update_bgeometrics(key: &str) -> Result<usize> {
         let Some(s) = onchain::bgeo_series(id) else {
             continue;
         };
-        let from = h
-            .latest(id)
-            .map(|o| add_days(&o.date, -30))
-            .unwrap_or_default();
+        let from = h.latest(id).map(|o| add_days(&o.date, -30)).unwrap_or_default();
         match onchain::fetch_bgeometrics(key, s, &from) {
             Ok(obs) if !obs.is_empty() => {
                 h.store(id, &obs, now)?;

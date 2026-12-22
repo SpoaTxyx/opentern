@@ -162,13 +162,22 @@ impl App {
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
-                ["fred", "fred-calendar", "ecb", "eurostat", "coinbase", "binance", "coinmetrics", "bgeometrics"]
-                    .iter()
-                    .map(|id| {
-                        let (ok, err) = h.sync_status(id);
-                        (id.to_string(), ok, err)
-                    })
-                    .collect()
+                [
+                    "fred",
+                    "fred-calendar",
+                    "ecb",
+                    "eurostat",
+                    "coinbase",
+                    "binance",
+                    "coinmetrics",
+                    "bgeometrics",
+                ]
+                .iter()
+                .map(|id| {
+                    let (ok, err) = h.sync_status(id);
+                    (id.to_string(), ok, err)
+                })
+                .collect()
             })
             .unwrap_or_default();
         Providers {

@@ -1192,18 +1192,12 @@ mod tests {
         let cm = source("coinmetrics").unwrap();
         assert!(cm.implemented && !cm.needs_key);
         assert_eq!(state(cm, false, None, 0, None), State::ReadyNoKey);
-        assert!(matches!(
-            state(cm, false, None, 0, Some("503")),
-            State::Error { .. }
-        ));
+        assert!(matches!(state(cm, false, None, 0, Some("503")), State::Error { .. }));
         let bgeo = source("bgeometrics").unwrap();
         assert!(bgeo.implemented && bgeo.needs_key);
         assert_eq!(state(bgeo, false, None, 0, None), State::NoKey);
         assert_eq!(state(bgeo, true, None, 0, None), State::KeySaved);
-        assert_eq!(
-            state(bgeo, true, None, 456, None),
-            State::Connected { last_ok_ms: 456 }
-        );
+        assert_eq!(state(bgeo, true, None, 456, None), State::Connected { last_ok_ms: 456 });
         assert!(matches!(
             state(bgeo, true, None, 0, Some("refused")),
             State::Error { .. }

@@ -54,8 +54,7 @@ pub struct Series {
     pub metric: &'static str,
 }
 
-const CM_LICENCE: &str =
-    "CC BY-NC 4.0 (Coin Metrics Community): attribution, non-commercial, local personal storage; no export or redistribution.";
+const CM_LICENCE: &str = "CC BY-NC 4.0 (Coin Metrics Community): attribution, non-commercial, local personal storage; no export or redistribution.";
 const CM_SOURCE: &str = "Coin Metrics Community";
 const BGEO_LICENCE: &str =
     "BGeometrics free plan, personal use: local storage allowed, no sharing, selling or redistribution; no export.";
@@ -476,11 +475,7 @@ pub fn parse_coinmetrics(
 
 /// Fetches one asset's Coin Metrics metrics (following pages,
 /// at most a handful: a full daily history is one page).
-pub fn fetch_coinmetrics(
-    asset: &str,
-    prefix: &str,
-    from: &str,
-) -> Result<BTreeMap<&'static str, Vec<Observation>>> {
+pub fn fetch_coinmetrics(asset: &str, prefix: &str, from: &str) -> Result<BTreeMap<&'static str, Vec<Observation>>> {
     let mut url = cm_url(asset, prefix, from);
     let mut all: BTreeMap<&'static str, Vec<Observation>> = BTreeMap::new();
     for _ in 0..5 {
@@ -618,10 +613,7 @@ mod tests {
         assert!(!url.contains("start_time"));
         assert!(cm_url("eth", "CM:ETH_", "2026-11-01").contains("&start_time=2026-11-01"));
         // The BGeometrics key never travels in a URL.
-        assert_eq!(
-            bgeo_url("mvrv", ""),
-            "https://api.bgeometrics.com/v1/mvrv?size=10000"
-        );
+        assert_eq!(bgeo_url("mvrv", ""), "https://api.bgeometrics.com/v1/mvrv?size=10000");
         assert!(bgeo_url("sopr", "2026-12-01").contains("&startday=2026-12-01"));
     }
 
