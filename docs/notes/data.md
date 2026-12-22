@@ -875,8 +875,12 @@ one series per exchange/quote, never mixed: Coinbase `BTC-USD` (real
 USD, 300 candles/request, public limit 10/s per IP, we ask at most
 2/s; Market Data Terms personal/research, no redistribution,
 benchmarks or AI training, retention term not express — local
-personal only, `export_allowed = 0`) and, next cut, Binance
-`BTCUSDT` (USDT labelled as such; Vision archive + public klines).
+personal only, `export_allowed = 0`) and Binance `BTCUSDT` (USDT labelled as such, never USD; deep
+history from the Binance Vision monthly archive with SHA-256
+checksum verification, recent tail from the public klines API on
+`data-api.binance.vision`; Vision Dataset Terms v1.1, CC BY-NC-SA
+4.0 plus personal-trading permission, attribution to Binance
+Vision, `export_allowed = 0`).
 Backfill runs backwards window by window on a background thread,
 checkpointing in `od_schema_meta` after each window (resumable,
 idempotent); every window is an `od_ingestion_run`, missing final
