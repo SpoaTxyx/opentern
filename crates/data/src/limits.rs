@@ -184,6 +184,8 @@ fn bitfinex_body(v: &serde_json::Value) -> bool {
 pub(crate) static YAHOO: Service = Service::new("Yahoo", 0);
 /// Spot: 6,000 weight a minute; a page of klines weighs 2.
 static BINANCE: Service = Service::new("Binance", 25);
+/// The Binance Vision archive: monthly files, asked for gently.
+static BINANCE_VISION: Service = Service::new("Binance Vision", 500);
 /// Futures: 2,400 weight a minute; a page of 1,000 klines weighs 10.
 static BINANCE_FUTURES: Service = Service::new("Binance", 250);
 /// Futures statistics (open interest history): 1,000 requests per 5
@@ -250,6 +252,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
     match h {
         "query1.finance.yahoo.com" | "query2.finance.yahoo.com" | "fc.yahoo.com" => &YAHOO,
         "api.binance.com" | "data-api.binance.vision" => &BINANCE,
+        "data.binance.vision" => &BINANCE_VISION,
         "fapi.binance.com" => &BINANCE_FUTURES,
         "api.bybit.com" => &BYBIT,
         "www.okx.com" | "app.okx.com" | "my.okx.com" => &OKX,

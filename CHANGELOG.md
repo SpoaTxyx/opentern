@@ -20,7 +20,6 @@
   redistribuir (incluidas las trampas conocidas: Yahoo no oficial,
   Twelve Data Basic solo uso interno, zona gris de archivo de FRED).
 
-
 - **Histórico cripto 15 min (piloto BTC, Binance)**: se suma la serie
   BTCUSDT de Binance (en USDT, etiquetada como tal y nunca mezclada
   con los USD de Coinbase) al histórico local de 15 minutos: meses

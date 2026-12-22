@@ -3161,9 +3161,11 @@ dependencies = [
  "opentern-core",
  "rusqlite",
  "serde_json",
+ "sha2 0.11.0",
  "tempfile",
  "tungstenite",
  "ureq",
+ "zip",
 ]
 
 [[package]]
