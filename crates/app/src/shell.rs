@@ -484,11 +484,6 @@ impl App {
                 self.show_settings(crate::settings::Cat::General);
             }
         }
-        // The user corner: local preferences, no account. Drawn right
-        // to left, so it lands left of the gear.
-        if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
-            self.open_local_preferences();
-        }
         let snap = w::bar_square(ui, t, ph::CAMERA, tr("Take a snapshot (Alt+S)"), false);
         egui::Popup::menu(&snap).show(|ui| {
             ui.set_width(220.0);
@@ -568,6 +563,12 @@ impl App {
         egui::Popup::menu(&resp)
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
             .show(|ui| self.grid_menu(ui, t));
+        // The user corner: local preferences, no account. Last in the
+        // right-to-left row, so it never shifts the Settings / snapshot /
+        // full-screen columns the window buttons stand over.
+        if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
+            self.open_local_preferences();
+        }
     }
 
     fn top_bar(&mut self, ui: &mut Ui, t: &Theme) {
