@@ -464,7 +464,7 @@ fn show_notification(d: &Delivery) -> Result<(), String> {
 
 impl Alerts {
     pub fn load(store: &opentern_core::Store, scripts: std::path::PathBuf) -> Alerts {
-        let list = store
+        let list: Vec<(Alert, Watch)> = store
             .alerts()
             .into_iter()
             .filter_map(|(id, json)| {
