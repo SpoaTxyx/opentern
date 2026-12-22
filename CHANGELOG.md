@@ -23,6 +23,19 @@
   que esos pares no se grafican aquí. Tu búsqueda y tu IP
   van a DexScreener; nada más sale de tu ordenador.
 
+- **Notificaciones móviles y alertas sobre cualquier dato**: las alertas
+  pueden llegar al móvil Android con la aplicación ntfy (canal aleatorio
+  muy largo creado en el ordenador y guardado en el llavero, aviso de
+  prueba y estado de la última entrega en Ajustes → Notificaciones →
+  Móvil), con prioridad, tiempo de silencio entre repeticiones y aviso
+  antes, en el momento o después del evento. Junto a cada dato macro de
+  Investigación hay una campana para crear una alerta sobre esa serie
+  (nivel, valor nuevo o datos parados), con la etiqueta honesta de si
+  podrá vigilarse también con el ordenador apagado cuando exista el
+  vigilante externo o solo con el ordenador encendido. Los avisos son
+  mínimos: nunca llevan saldos, direcciones, claves ni tamaño de
+  posición.
+
 - **On-chain diario: Coin Metrics (sin clave) y BGeometrics
   (clave gratuita)**: la base histórica local suma 33 series
   diarias buscables y graficables como cualquier símbolo

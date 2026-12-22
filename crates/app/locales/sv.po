@@ -7875,3 +7875,153 @@ msgstr "{w} fönster × {p} körningar på diagrammets {n} staplar."
 
 msgid "{w}px"
 msgstr ""
+
+msgid "1 hour after"
+msgstr "1 timme efter"
+
+msgid "15 minutes after"
+msgstr "15 minuter efter"
+
+msgid "30 minutes before the event"
+msgstr "30 minuter före händelsen"
+
+msgid "Alert on this data"
+msgstr "Larm för denna data"
+
+msgid "Also with the computer off"
+msgstr "Även med datorn avstängd"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "Även med datorn avstängd, när vakten är inställd."
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Copied."
+msgstr "Kopierat."
+
+msgid "Copy channel"
+msgstr "Kopiera kanal"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "Det gick inte att spara kanalen i din nyckelring: {e}"
+
+msgid "Data stopped"
+msgstr "Data stoppad"
+
+msgid "Enter a value."
+msgstr "Ange ett värde."
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "Installera ntfy-appen på din telefon, prenumerera på kanalen ovan och slå sedan på Mobil i varje larm som ska nå dig. Kanalnamnet är det enda lösenordet: den som känner till det kan läsa dessa aviseringar, så behandla det som ett lösenord. Det skapas på den här datorn och förvaras i din nyckelring."
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "Senaste mobillarmet levererat · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "Senaste mobillarmet misslyckades · {when} · {0}"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Mobile (ntfy)"
+msgstr "Mobil (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "Mobillarm fungerar."
+
+msgid "Mobile priority"
+msgstr "Mobilprioritet"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fungera."
+
+msgid "New value"
+msgstr "Nytt värde"
+
+msgid "No new value for"
+msgstr "Inget nytt värde på"
+
+msgid "No quiet time"
+msgstr "Ingen tyst tid"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Only with the computer on"
+msgstr "Endast med datorn påslagen"
+
+msgid "Only with the computer on."
+msgstr "Endast med datorn påslagen."
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal-test"
+
+msgid "Quiet between repeats"
+msgstr "Tystnad mellan upprepningar"
+
+msgid "Regenerate channel"
+msgstr "Skapa kanalen på nytt"
+
+msgid "Send a test notification"
+msgstr "Skicka en testavisering"
+
+msgid "Send alerts to my phone"
+msgstr "Skicka larm till min telefon"
+
+msgid "Send the mobile notice"
+msgstr "Skicka mobilaviseringen"
+
+msgid "Sent. Check your phone."
+msgstr "Skickat. Kontrollera din telefon."
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "Ställ först in mobilaviseringar i Inställningar → Aviseringar."
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "Ställ in mobilaviseringar i Inställningar → Aviseringar."
+
+msgid "Turn it on to make your channel"
+msgstr "Slå på för att skapa din kanal"
+
+msgid "Turn mobile notifications on first."
+msgstr "Slå först på mobilaviseringar."
+
+msgid "Urgent"
+msgstr "Brådskande"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "Vad som lämnar den här datorn: aviseringens titel, korta text, prioritet och kategori, skickat till ntfy.sh, som lagrar den i 12 timmar och tillåter 250 aviseringar per dag. Med Google Play-appen kan texten också passera Googles aviseringstjänst. Det finns ingen end-to-end-kryptering och ingen leveransgaranti, så aviseringar innehåller aldrig saldon, adresser, nycklar eller positionsstorlek. Dina larm, regler och data stannar på den här datorn."
+
+msgid "When it happens"
+msgstr "När det händer"
+
+msgid "{0} hours"
+msgstr "{0} timmar"
+
+msgid "{hours} hours"
+msgstr "{hours} timmar"
+
+msgid "{h} hours"
+msgstr "{h} timmar"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: nytt värde"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: inget nytt värde på {hours} timmar"
+
+msgid "{m} minutes"
+msgstr "{m} minuter"
+
+msgid "{m} minutes after"
+msgstr "{m} minuter efter"

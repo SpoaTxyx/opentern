@@ -7875,3 +7875,153 @@ msgstr "चार्ट के {n} बार पर {w} विंडो × {p} �
 
 msgid "{w}px"
 msgstr ""
+
+msgid "1 hour after"
+msgstr "1 घंटा बाद"
+
+msgid "15 minutes after"
+msgstr "15 मिनट बाद"
+
+msgid "30 minutes before the event"
+msgstr "घटना से 30 मिनट पहले"
+
+msgid "Alert on this data"
+msgstr "इस डेटा पर अलर्ट"
+
+msgid "Also with the computer off"
+msgstr "कंप्यूटर बंद होने पर भी"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "कंप्यूटर बंद होने पर भी, जब वॉचर सेट हो जाए।"
+
+msgid "Channel"
+msgstr "चैनल"
+
+msgid "Copied."
+msgstr "कॉपी हो गया।"
+
+msgid "Copy channel"
+msgstr "चैनल कॉपी करें"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "चैनल आपके कीचेन में सहेजा नहीं जा सका: {e}"
+
+msgid "Data stopped"
+msgstr "डेटा रुका हुआ"
+
+msgid "Enter a value."
+msgstr "एक मान दर्ज करें।"
+
+msgid "High"
+msgstr "उच्च"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "अपने फ़ोन पर ntfy ऐप इंस्टॉल करें, ऊपर दिए चैनल की सदस्यता लें, फिर हर उस अलर्ट में मोबाइल चालू करें जो आप तक पहुँचना चाहिए। चैनल का नाम ही एकमात्र पासवर्ड है: जो इसे जानता है वह ये सूचनाएँ पढ़ सकता है, इसलिए इसे पासवर्ड जैसा ही समझें। यह इसी कंप्यूटर पर बनता है और आपके कीचेन में रहता है।"
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "आखिरी मोबाइल अलर्ट पहुँचा · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "आखिरी मोबाइल अलर्ट विफल · {when} · {0}"
+
+msgid "Low"
+msgstr "निम्न"
+
+msgid "Mobile"
+msgstr "मोबाइल"
+
+msgid "Mobile (ntfy)"
+msgstr "मोबाइल (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "मोबाइल अलर्ट काम कर रहे हैं।"
+
+msgid "Mobile priority"
+msgstr "मोबाइल प्राथमिकता"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "नया चैनल बन गया। ntfy ऐप में इसकी सदस्यता लें; पुराना काम करना बंद कर देगा।"
+
+msgid "New value"
+msgstr "नया मान"
+
+msgid "No new value for"
+msgstr "इतने समय से कोई नया मान नहीं"
+
+msgid "No quiet time"
+msgstr "कोई शांत समय नहीं"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Only with the computer on"
+msgstr "केवल कंप्यूटर चालू होने पर"
+
+msgid "Only with the computer on."
+msgstr "केवल कंप्यूटर चालू होने पर।"
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal परीक्षण"
+
+msgid "Quiet between repeats"
+msgstr "दोहराव के बीच शांति"
+
+msgid "Regenerate channel"
+msgstr "चैनल फिर से बनाएँ"
+
+msgid "Send a test notification"
+msgstr "परीक्षण सूचना भेजें"
+
+msgid "Send alerts to my phone"
+msgstr "मेरे फ़ोन पर अलर्ट भेजें"
+
+msgid "Send the mobile notice"
+msgstr "मोबाइल सूचना भेजें"
+
+msgid "Sent. Check your phone."
+msgstr "भेज दिया गया। अपना फ़ोन देखें।"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "पहले सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
+
+msgid "Turn it on to make your channel"
+msgstr "अपना चैनल बनाने के लिए इसे चालू करें"
+
+msgid "Turn mobile notifications on first."
+msgstr "पहले मोबाइल सूचनाएँ चालू करें।"
+
+msgid "Urgent"
+msgstr "अत्यावश्यक"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "इस कंप्यूटर से क्या बाहर जाता है: सूचना का शीर्षक, उसका छोटा पाठ, प्राथमिकता और श्रेणी, ntfy.sh को भेजा जाता है, जो इसे 12 घंटे रखता है और प्रतिदिन 250 सूचनाओं की अनुमति देता है। Google Play ऐप के साथ पाठ Google की सूचना सेवा से भी जा सकता है। कोई एंड-टू-एंड एन्क्रिप्शन या डिलीवरी की गारंटी नहीं है, इसलिए सूचनाओं में कभी शेष, पते, कुंजियाँ या स्थिति का आकार नहीं होता। आपके अलर्ट, नियम और डेटा इसी कंप्यूटर पर रहते हैं।"
+
+msgid "When it happens"
+msgstr "जब यह हो"
+
+msgid "{0} hours"
+msgstr "{0} घंटे"
+
+msgid "{hours} hours"
+msgstr "{hours} घंटे"
+
+msgid "{h} hours"
+msgstr "{h} घंटे"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: नया मान"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: {hours} घंटे से कोई नया मान नहीं"
+
+msgid "{m} minutes"
+msgstr "{m} मिनट"
+
+msgid "{m} minutes after"
+msgstr "{m} मिनट बाद"
