@@ -2,6 +2,43 @@
 
 ## Sin publicar
 
+- **Notificaciones móviles y alertas sobre cualquier dato**: las alertas
+  pueden llegar al móvil Android con la aplicación ntfy (canal aleatorio
+  muy largo creado en el ordenador y guardado en el llavero, aviso de
+  prueba y estado de la última entrega en Ajustes → Notificaciones →
+  Móvil), con prioridad, tiempo de silencio entre repeticiones y aviso
+  antes, en el momento o después del evento. Junto a cada dato macro de
+  Investigación hay una campana para crear una alerta sobre esa serie
+  (nivel, valor nuevo o datos parados), con la etiqueta honesta de si
+  podrá vigilarse también con el ordenador apagado cuando exista el
+  vigilante externo o solo con el ordenador encendido. Los avisos son
+  mínimos: nunca llevan saldos, direcciones, claves ni tamaño de
+  posición.
+
+- **Catálogo de proveedores completo y filtrable**: Ajustes →
+  Proveedores de datos → Fuentes de datos pasa de 22 a 45 fuentes,
+  filtrables por categoría (Macro / TradFi / Cripto, con etiquetas
+  cuando una fuente encaja en varias) y por coste (gratuito / de pago
+  con plan gratuito utilizable / de pago), además del buscador, que
+  ahora también entiende español («amplitud», «calendario»,
+  «liquidaciones»…). Entran catalogados, sin adaptador todavía y
+  nunca marcados como conectados: DexScreener, DeFiLlama, Coin
+  Metrics (Community), BGeometrics, CoinMarketCap, CryptoQuant,
+  Dune, CoinGlass, Arkham, Glassnode y Blockworks en cripto; CFTC
+  COT, Tesoro de EE. UU./FiscalData, EIA, FINRA, INE, Banco de España
+  y CNMV como oficiales; y Finnhub, Massive (antes Polygon), EODHD,
+  FMP y Alpha Vantage en precios TradFi con clave gratuita y cuota.
+  Cada fila muestra ahora también su licencia en claro: qué se puede
+  guardar en local, qué atribución pide y qué no se puede
+  redistribuir (incluidas las trampas conocidas: Yahoo no oficial,
+  Twelve Data Basic solo uso interno, zona gris de archivo de FRED).
+
+- **Temporalidades derivadas del histórico 15 min**: 1 h, 4 h, diario,
+  semanal (lunes UTC) y 2 semanas se calculan desde las velas
+  nativas de 15 minutos de cada serie (Coinbase USD y Binance USDT
+  por separado), con su procedencia registrada; una vela derivada
+  solo es final si su cubo está completo y cerrado.
+
 - **Histórico cripto 15 min (piloto BTC, Binance)**: se suma la serie
   BTCUSDT de Binance (en USDT, etiquetada como tal y nunca mezclada
   con los USD de Coinbase) al histórico local de 15 minutos: meses
@@ -18,19 +55,6 @@
   en curso marcada como no final y procedencia completa. Uso
   personal y local: sin clave, sin exportar ni compartir. Binance
   BTCUSDT (USDT, nunca mezclado con USD) llega en el siguiente corte.
-
-- **Notificaciones móviles y alertas sobre cualquier dato**: las alertas
-  pueden llegar al móvil Android con la aplicación ntfy (canal aleatorio
-  muy largo creado en el ordenador y guardado en el llavero, aviso de
-  prueba y estado de la última entrega en Ajustes → Notificaciones →
-  Móvil), con prioridad, tiempo de silencio entre repeticiones y aviso
-  antes, en el momento o después del evento. Junto a cada dato macro de
-  Investigación hay una campana para crear una alerta sobre esa serie
-  (nivel, valor nuevo o datos parados), con la etiqueta honesta de si
-  podrá vigilarse también con el ordenador apagado cuando exista el
-  vigilante externo o solo con el ordenador encendido. Los avisos son
-  mínimos: nunca llevan saldos, direcciones, claves ni tamaño de
-  posición.
 
 - **Base de ciclo `od_*` v1.1**: al arrancar, `history.db` gana el
   esquema extensible (fuentes, licencias, procedencia) junto a las
