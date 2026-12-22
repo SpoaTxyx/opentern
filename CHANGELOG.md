@@ -2,6 +2,25 @@
 
 ## Sin publicar
 
+- **Catálogo de proveedores completo y filtrable**: Ajustes →
+  Proveedores de datos → Fuentes de datos pasa de 22 a 45 fuentes,
+  filtrables por categoría (Macro / TradFi / Cripto, con etiquetas
+  cuando una fuente encaja en varias) y por coste (gratuito / de pago
+  con plan gratuito utilizable / de pago), además del buscador, que
+  ahora también entiende español («amplitud», «calendario»,
+  «liquidaciones»…). Entran catalogados, sin adaptador todavía y
+  nunca marcados como conectados: DexScreener, DeFiLlama, Coin
+  Metrics (Community), BGeometrics, CoinMarketCap, CryptoQuant,
+  Dune, CoinGlass, Arkham, Glassnode y Blockworks en cripto; CFTC
+  COT, Tesoro de EE. UU./FiscalData, EIA, FINRA, INE, Banco de España
+  y CNMV como oficiales; y Finnhub, Massive (antes Polygon), EODHD,
+  FMP y Alpha Vantage en precios TradFi con clave gratuita y cuota.
+  Cada fila muestra ahora también su licencia en claro: qué se puede
+  guardar en local, qué atribución pide y qué no se puede
+  redistribuir (incluidas las trampas conocidas: Yahoo no oficial,
+  Twelve Data Basic solo uso interno, zona gris de archivo de FRED).
+
+
 - **Histórico cripto 15 min (piloto BTC, Coinbase)**: la app descarga
   en segundo plano el histórico nativo de velas de 15 minutos de
   BTC-USD en Coinbase (dólares reales) y lo guarda en la base local
