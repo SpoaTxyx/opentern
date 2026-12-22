@@ -142,9 +142,14 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 ),
             }
         }
-        "ECB" | "ESTAT" => match europe::series(&sym.id) {
+        "ECB" | "ESTAT" | "INE" | "BDE" => match europe::series(&sym.id) {
             Some(s) => provenance(
-                if ex == "ECB" { "ECB" } else { "Eurostat" },
+                match ex {
+                    "ECB" => "ECB",
+                    "ESTAT" => "Eurostat",
+                    "INE" => "INE",
+                    _ => "Banco de España",
+                },
                 &format!("{} · {}", s.id, s.category),
                 Delay::Scheduled,
                 s.units,
@@ -157,16 +162,22 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 &format!("Source: {}. {} {}", s.source, s.licence, s.note),
             ),
             None => provenance(
-                if ex == "ECB" { "ECB" } else { "Eurostat" },
+                match ex {
+                    "ECB" => "ECB",
+                    "ESTAT" => "Eurostat",
+                    "INE" => "INE",
+                    _ => "Banco de España",
+                },
                 &sym.id,
                 Delay::Scheduled,
                 "",
                 "",
                 "",
-                if ex == "ECB" {
-                    "Source: ECB statistics."
-                } else {
-                    "Source: Eurostat."
+                match ex {
+                    "ECB" => "Source: ECB statistics.",
+                    "ESTAT" => "Source: Eurostat.",
+                    "INE" => "Source: INE.",
+                    _ => "Source: Banco de España.",
                 },
             ),
         },
@@ -432,7 +443,7 @@ mod tests {
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
         assert_eq!(cat.len(), fred::CATALOG.len() + europe::CATALOG.len());
-        assert_eq!(cat.len(), 112);
+        assert_eq!(cat.len(), 173);
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
         assert_eq!(dgs10.provenance.label(), "FRED · official releases");

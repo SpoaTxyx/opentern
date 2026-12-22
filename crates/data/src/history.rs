@@ -251,9 +251,12 @@ impl History {
         tx.commit().map_err(db_err)
     }
 
-    /// Registers the Europe catalogue (ECB + Eurostat) the same way.
+    /// Registers the Europe catalogue (ECB, Eurostat, INE and
+    /// Banco de España) the same way, seeding the INE/BdE source
+    /// rows first like the on-chain ones.
     pub fn register_europe_catalog(&mut self) -> Result<()> {
         let tx = self.conn.transaction().map_err(db_err)?;
+        seed_spain_sources(&tx)?;
         for s in europe::CATALOG {
             tx.execute(
                 "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
@@ -277,7 +280,7 @@ impl History {
         sync_od_catalog(
             &tx,
             europe::CATALOG.iter().map(|s| s.id).collect(),
-            &["ecb", "eurostat"],
+            &["ecb", "eurostat", "ine", "bde"],
         )?;
         tx.commit().map_err(db_err)
     }
@@ -886,6 +889,58 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
     Ok(changed)
 }
 
+/// Sows the INE and Banco de España `od_source`/`od_source_terms`
+/// rows (INSERT OR IGNORE, like the on-chain ones): Spanish
+/// official statistics, free reuse with attribution, local storage
+/// and personal export allowed.
+fn seed_spain_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('ine', 'INE (Spain)', 'Instituto Nacional de Estadística', 'api_free_key',
+             'https://www.ine.es', 'public_no_key', 0, 'free', 'active',
+             NULL, 'ine', 'ine',
+             '5 series de España en history.db legacy; id legacy = simbolo (INE:HPI); Tempus3 sin clave.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
+            ('bde', 'Banco de España', 'Banco de España', 'api_free_key',
+             'https://www.bde.es', 'public_no_key', 0, 'free', 'active',
+             NULL, 'bde', 'bde',
+             'Ratio de dudosos del Boletin Estadistico en history.db legacy; id legacy = simbolo (BDE:NPL); API sin clave.',
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Reutilizacion INE con atribucion (comprobado 2026-12-22)',
+                'https://www.ine.es', NULL, '2026-12-22T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: INE (Instituto Nacional de Estadística).',
+                'almacenamiento_local_sin_plazo',
+                'Tempus3 JSON sin clave ni limite publicado; peticiones espaciadas y como mucho dos veces al dia por serie.'
+         FROM od_source WHERE code = 'ine';
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Reutilizacion Banco de España con atribucion (comprobado 2026-12-22)',
+                'https://www.bde.es', NULL, '2026-12-22T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Banco de España, Boletín Estadístico.',
+                'almacenamiento_local_sin_plazo',
+                'API JSON de Estadisticas sin clave; una serie, historico completo, como mucho dos veces al dia.'
+         FROM od_source WHERE code = 'bde';",
+    )
+    .map_err(db_err)
+}
+
 /// Sows the on-chain `od_source`/`od_source_terms` rows
 /// (INSERT OR IGNORE: re-registering never duplicates or
 /// overwrites a terms check). No-op before the od_* migration.
@@ -1033,6 +1088,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                  created_at, updated_at)
              SELECT
                 CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
+                       OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
@@ -1046,17 +1102,20 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      THEN ls.frequency ELSE 'irregular' END,
                 'UTC', ls.units,
                 CASE WHEN ls.adjusted = 1 THEN 'seasonally_adjusted' ELSE 'none' END,
-                CASE src.code
-                     WHEN 'fred' THEN 'grey_area_local_only'
-                     WHEN 'coinmetrics' THEN 'personal_noncommercial'
-                     WHEN 'bgeometrics' THEN 'personal_only'
-                     WHEN 'defillama' THEN 'personal_noncommercial'
+                CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 'personal_only'
+                     WHEN src.code = 'fred' THEN 'grey_area_local_only'
+                     WHEN src.code = 'coinmetrics' THEN 'personal_noncommercial'
+                     WHEN src.code = 'bgeometrics' THEN 'personal_only'
+                     WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
-                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 0 ELSE 1 END,
+                CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
-                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
-                CASE WHEN src.code IN ('ecb', 'eurostat') THEN 1 ELSE 0 END,
+                CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 1 ELSE 0 END,
+                CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1067,6 +1126,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
              JOIN od_source src ON src.code =
                 CASE WHEN ls.id LIKE 'ECB:%' THEN 'ecb'
                      WHEN ls.id LIKE 'ESTAT:%' THEN 'eurostat'
+                     WHEN ls.id LIKE 'INE:%' THEN 'ine'
+                     WHEN ls.id LIKE 'BDE:%' THEN 'bde'
                      WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
@@ -1310,7 +1371,8 @@ fn add_days(date: &str, days: i64) -> String {
     date_ms(date).map_or_else(|| date.to_string(), |ms| today_utc(ms + days * 86_400_000))
 }
 
-/// Updates the Europe catalogue (ECB + Eurostat, no key) if stale:
+/// Updates the Europe catalogue (ECB, Eurostat, INE and Banco de
+/// España, no key) if stale:
 /// one spaced request per series, whole history each time (the
 /// replies are small and revisions then simply overwrite). Runs on
 /// the caller's thread — call it from a background one. Each source
@@ -1320,11 +1382,17 @@ pub fn update_europe() -> Result<usize> {
     h.register_europe_catalog()?;
     let now = crate::provider::now_ms();
     let mut done = 0;
-    for source in ["ecb", "eurostat"] {
+    for source in ["ecb", "eurostat", "ine", "bde"] {
+        let prefix = match source {
+            "ecb" => "ECB:",
+            "eurostat" => "ESTAT:",
+            "ine" => "INE:",
+            _ => "BDE:",
+        };
         let mut error: Option<String> = None;
         for s in europe::CATALOG
             .iter()
-            .filter(|s| s.id.to_lowercase().starts_with(source) || (source == "eurostat" && s.id.starts_with("ESTAT:")))
+            .filter(|s| s.id.starts_with(prefix) && !s.url.is_empty())
         {
             if now - h.updated_at(s.id) < STALE_MS {
                 continue;
@@ -1340,6 +1408,15 @@ pub fn update_europe() -> Result<usize> {
             std::thread::sleep(std::time::Duration::from_millis(600));
         }
         h.record_sync(source, error.is_none(), error.as_deref());
+        if source == "ecb" {
+            // The risk premium is derived from the stored legs, so
+            // it also refreshes when only one leg was stale.
+            let spread = europe::spread(&h.observations("ECB:ES10Y"), &h.observations("ECB:DE10Y"));
+            if !spread.is_empty() {
+                h.store("ECB:ESDE_SPREAD", &spread, now)?;
+                done += 1;
+            }
+        }
     }
     Ok(done)
 }
