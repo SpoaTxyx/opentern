@@ -6,7 +6,11 @@
   esquema extensible (fuentes, licencias, procedencia) junto a las
   tablas actuales, con copia previa automática con fecha y sin tocar
   ningún dato guardado; si algo falla, la app sigue con lo de antes y
-  el error queda registrado. Europa ya no duplica periodos al
+  el error queda registrado. Las observaciones guardadas se copian a
+  la tabla nueva `od_observation` (los duplicados de Europa ya
+  acumulados quedan una sola vez por periodo, con la descarga más
+  reciente; las revisiones de FRED se conservan todas) y cada
+  actualización las mantiene al día. Europa ya no duplica periodos al
   re-descargar, y la exportación CSV solo incluye series cuya licencia
   lo permite (FRED, uso personal, nunca sale), con atribución.
 

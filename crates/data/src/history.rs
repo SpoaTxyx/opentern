@@ -63,8 +63,9 @@ pub struct History {
 }
 
 /// The additive `od_*` v1.1 schema (31 tables + 7 views beside the
-/// legacy ones; catalogue backfill included, observations stay legacy
-/// until their own backfill piece). Applied in one transaction.
+/// legacy ones; catalogue backfill included). Applied in one
+/// transaction; legacy observations are then copied into
+/// `od_observation` by `backfill_od_observations`.
 const OD_V1_1_SQL: &str = include_str!("history_od_v1_1.sql");
 
 /// The history database's file: beside the workspace, never inside it.
@@ -84,14 +85,18 @@ impl History {
         let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.pragma_update(None, "foreign_keys", "ON");
         // Additive od_* v1.1 migration, pending until od_schema_meta
-        // says 1.1. A pre-existing database is copied first (dated
-        // VACUUM INTO beside it, earlier copies kept); if the copy or
-        // the migration fails, the app still opens on the legacy
+        // says 1.1, then the one-time backfill of legacy observations
+        // into od_observation, pending until its marker is set. A
+        // pre-existing database is copied first (dated VACUUM INTO
+        // beside it, earlier copies kept); if the copy, the migration
+        // or the backfill fails, the app still opens on the legacy
         // tables untouched and the error is recorded, never a
-        // half-migrated database (the migration is one transaction).
+        // half-migrated database (each step is one transaction, and
+        // a failed backfill is retried on the next open).
         let od_pending = od_schema_version(&conn).as_deref() != Some("1.1");
+        let backfill_pending = !od_pending && !od_backfill_done(&conn);
         let mut migration_error: Option<String> = None;
-        if od_pending
+        if (od_pending || backfill_pending)
             && existed
             && let Err(e) = backup_before_migration(&conn, path)
         {
@@ -169,12 +174,23 @@ impl History {
         {
             migration_error = Some(e);
         }
+        // One-time copy of the legacy observations into
+        // od_observation (Europe duplicates deduplicated, FRED
+        // vintages all kept); afterwards `store` keeps the two in
+        // step, so this never runs again once its marker is set.
+        if migration_error.is_none()
+            && od_schema_version(&conn).as_deref() == Some("1.1")
+            && !od_backfill_done(&conn)
+            && let Err(e) = backfill_od_on_open(&mut conn)
+        {
+            migration_error = Some(format!("od_observation backfill: {e}"));
+        }
         let mut history = History {
             conn,
             path: path.to_path_buf(),
             migration_error,
         };
-        if od_pending {
+        if od_pending || history.migration_error.is_some() {
             let error = history.migration_error.clone();
             history.record_sync("history-migration", error.is_none(), error.as_deref());
         }
@@ -189,8 +205,9 @@ impl History {
         &self.path
     }
 
-    /// Why the od_* v1.1 migration did not apply on open, if it
-    /// failed; the legacy database stays fully usable meanwhile.
+    /// Why the od_* v1.1 migration or the od_observation backfill
+    /// did not apply on open, if either failed; the legacy database
+    /// stays fully usable meanwhile.
     pub fn migration_error(&self) -> Option<&str> {
         self.migration_error.as_deref()
     }
@@ -407,6 +424,18 @@ impl History {
             params![series_id, fetched_at],
         )
         .map_err(db_err)?;
+        // Keep od_observation in step with the legacy rows just
+        // written, in the same transaction. A failure here must not
+        // lose the legacy update: it is recorded and the next open
+        // (or store) retries the copy, which is idempotent.
+        if let Err(e) = backfill_od_observations(&tx, Some(series_id)) {
+            let _ = tx.execute(
+                "INSERT INTO sync_log (source, last_try_ms, last_ok_ms, last_error)
+                 VALUES ('od-backfill', ?1, 0, ?2)
+                 ON CONFLICT(source) DO UPDATE SET last_try_ms = ?1, last_error = ?2",
+                params![fetched_at, e.to_string()],
+            );
+        }
         tx.commit().map_err(db_err)?;
         Ok(new)
     }
@@ -601,17 +630,205 @@ fn migrate_od_v1_1(conn: &mut Connection) -> std::result::Result<(), String> {
     tx.commit().map_err(|e| e.to_string())
 }
 
+fn od_backfill_done(conn: &Connection) -> bool {
+    conn.query_row(
+        "SELECT value FROM od_schema_meta WHERE key = 'legacy_observation_backfill'",
+        [],
+        |r| r.get::<_, String>(0),
+    )
+    .map(|v| v == "1")
+    .unwrap_or(false)
+}
+
+/// The one-time legacy -> od_observation copy on open, in one
+/// transaction with its marker; any failure rolls both back, so the
+/// next open retries from the same state.
+fn backfill_od_on_open(conn: &mut Connection) -> std::result::Result<(), String> {
+    let tx = conn.transaction().map_err(|e| e.to_string())?;
+    backfill_od_observations(&tx, None).map_err(|e| e.to_string())?;
+    tx.execute(
+        "INSERT INTO od_schema_meta (key, value, updated_at)
+         VALUES ('legacy_observation_backfill', '1',
+                 strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+         ON CONFLICT(key) DO UPDATE SET value = '1',
+             updated_at = excluded.updated_at",
+        [],
+    )
+    .map_err(|e| e.to_string())?;
+    let fk_violations: i64 = tx
+        .query_row("SELECT COUNT(*) FROM pragma_foreign_key_check", [], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if fk_violations > 0 {
+        return Err(format!("foreign_key_check after backfill: {fk_violations} rows"));
+    }
+    tx.commit().map_err(|e| e.to_string())
+}
+
+/// Copies legacy observations into `od_observation` (all series, or
+/// one), idempotently and without touching the legacy tables:
+///
+/// - Rows with a source vintage (FRED) keep every vintage: one
+///   od_observation per (series, period, published), inserted once.
+/// - Rows without one (ECB/Eurostat, `published IS NULL`) keep one
+///   od_observation per period, from the newest fetch; duplicates
+///   already accumulated in legacy collapse into it, and a later
+///   revision updates that row in place instead of piling up a new
+///   vintage per re-download.
+///
+/// No-op until the od_* v1.1 migration has applied, and for series
+/// with no `od_series` row yet (registering the catalogue creates
+/// it and backfills then). Returns rows inserted or updated.
+fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str>) -> Result<usize> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(0);
+    }
+    // Legacy rows mapped to od_* semantics, as in the bridge view
+    // od_v_legacy_observations_mapped, plus what the copy needs.
+    const MAPPED: &str = "SELECT os.id AS od_series_id, o.series_id AS legacy_id,
+            o.date AS period_date, o.rowid AS legacy_rowid,
+            o.date || 'T00:00:00Z' AS period_start,
+            CASE ls.frequency
+                WHEN 'daily' THEN date(o.date, '+1 day')
+                WHEN 'weekly' THEN date(o.date, '+7 days')
+                WHEN 'monthly' THEN date(o.date, '+1 month')
+                WHEN 'quarterly' THEN date(o.date, '+3 months')
+                ELSE date(o.date, '+1 day') END || 'T00:00:00Z' AS period_end,
+            o.value, o.published,
+            COALESCE(o.published || 'T00:00:00Z',
+                     strftime('%Y-%m-%dT%H:%M:%SZ', o.fetched_at / 1000, 'unixepoch'))
+                AS vintage_at,
+            strftime('%Y-%m-%dT%H:%M:%SZ', o.fetched_at / 1000, 'unixepoch')
+                AS retrieved_at,
+            o.fetched_at, os.unit, os.currency, os.adjustment_default
+         FROM observations o
+         JOIN series ls ON ls.id = o.series_id
+         JOIN od_series os ON os.legacy_series_id = o.series_id
+         WHERE (?1 IS NULL OR o.series_id = ?1)";
+    const COLUMNS: &str = "(series_id, period_start, period_end, published_at,
+            vintage_at, retrieved_at, value, unit, currency, adjustment_code,
+            quality, is_final, legacy_ref, legacy_fetched_at_ms)";
+    const VALUES: &str = "od_series_id, period_start, period_end,
+            published || 'T00:00:00Z', vintage_at, retrieved_at, value, unit,
+            currency, adjustment_default, 'official', 1,
+            'legacy-obs:' || legacy_id || '|' || period_date || '|' ||
+                COALESCE(published, '-') || '|' || fetched_at,
+            fetched_at";
+    let mut changed = 0;
+    // Every FRED vintage, once.
+    changed += tx
+        .execute(
+            &format!(
+                "INSERT INTO od_observation {COLUMNS}
+                 SELECT {VALUES} FROM ({MAPPED}) m
+                 WHERE m.published IS NOT NULL
+                   AND NOT EXISTS (SELECT 1 FROM od_observation x
+                                   WHERE x.legacy_ref =
+                                       'legacy-obs:' || m.legacy_id || '|' ||
+                                       m.period_date || '|' || m.published ||
+                                       '|' || m.fetched_at)
+                 ON CONFLICT(series_id, period_start, period_end, vintage_at,
+                             adjustment_code) DO NOTHING"
+            ),
+            params![only_series],
+        )
+        .map_err(db_err)?;
+    // Europe: drop any extra no-vintage copies an earlier partial
+    // state may have left, keeping the newest fetch (od_* rows only;
+    // legacy duplicates stay exactly as they are).
+    changed += tx
+        .execute(
+            "DELETE FROM od_observation
+             WHERE published_at IS NULL AND legacy_ref LIKE 'legacy-obs:%'
+               AND series_id IN (SELECT id FROM od_series
+                                 WHERE ?1 IS NULL OR legacy_series_id = ?1)
+               AND EXISTS (SELECT 1 FROM od_observation x
+                           WHERE x.series_id = od_observation.series_id
+                             AND x.period_start = od_observation.period_start
+                             AND x.published_at IS NULL
+                             AND x.legacy_ref LIKE 'legacy-obs:%'
+                             AND (COALESCE(x.legacy_fetched_at_ms, -1) >
+                                      COALESCE(od_observation.legacy_fetched_at_ms, -1)
+                                  OR (COALESCE(x.legacy_fetched_at_ms, -1) =
+                                          COALESCE(od_observation.legacy_fetched_at_ms, -1)
+                                      AND x.id > od_observation.id)))",
+            params![only_series],
+        )
+        .map_err(db_err)?;
+    // The deduplicated Europe source: per period, the newest fetch
+    // (rowid breaks a same-millisecond tie deterministically).
+    let deduped = format!(
+        "SELECT * FROM ({MAPPED}) m
+         WHERE m.published IS NULL
+           AND NOT EXISTS (SELECT 1 FROM observations o2
+                           WHERE o2.series_id = m.legacy_id
+                             AND o2.date = m.period_date
+                             AND o2.published IS NULL
+                             AND (o2.fetched_at > m.fetched_at
+                                  OR (o2.fetched_at = m.fetched_at
+                                      AND o2.rowid > m.legacy_rowid)))"
+    );
+    // A newer fetch revises the period's one od_observation in place.
+    changed += tx
+        .execute(
+            &format!(
+                "UPDATE od_observation SET
+                    period_end = d.period_end, vintage_at = d.vintage_at,
+                    retrieved_at = d.retrieved_at, value = d.value,
+                    unit = d.unit, currency = d.currency,
+                    adjustment_code = d.adjustment_default,
+                    legacy_ref = 'legacy-obs:' || d.legacy_id || '|' ||
+                        d.period_date || '|-|' || d.fetched_at,
+                    legacy_fetched_at_ms = d.fetched_at
+                 FROM ({deduped}) d
+                 WHERE od_observation.series_id = d.od_series_id
+                   AND od_observation.period_start = d.period_start
+                   AND od_observation.published_at IS NULL
+                   AND od_observation.legacy_ref LIKE 'legacy-obs:%'
+                   AND COALESCE(od_observation.legacy_fetched_at_ms, -1) < d.fetched_at"
+            ),
+            params![only_series],
+        )
+        .map_err(db_err)?;
+    changed += tx
+        .execute(
+            &format!(
+                "INSERT INTO od_observation {COLUMNS}
+                 SELECT {VALUES} FROM ({deduped}) d
+                 WHERE NOT EXISTS (SELECT 1 FROM od_observation x
+                                   WHERE x.series_id = d.od_series_id
+                                     AND x.period_start = d.period_start
+                                     AND x.published_at IS NULL)"
+            ),
+            params![only_series],
+        )
+        .map_err(db_err)?;
+    Ok(changed)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
-/// rows the backfill could not, e.g. on a fresh database) and the
-/// rest of those sources' series `retired`, without touching
-/// observations. No-op while the od_* migration has not applied.
+/// rows the catalogue backfill could not, e.g. on a fresh database;
+/// a series created here backfills any legacy observations it
+/// already had) and the rest of those sources' series `retired`.
+/// No-op while the od_* migration has not applied.
 fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&str]) -> Result<()> {
     // Only once v1.1 is really in place: a failed/rolled-back
     // migration must never break the legacy catalogue registration.
     if od_schema_version(tx).as_deref() != Some("1.1") {
         return Ok(());
     }
+    let mut created: Vec<&str> = Vec::new();
     for id in &ids {
+        let known: bool = tx
+            .query_row(
+                "SELECT COUNT(*) FROM od_series WHERE legacy_series_id = ?1",
+                params![id],
+                |r| r.get::<_, i64>(0),
+            )
+            .map(|n| n > 0)
+            .unwrap_or(false);
+        if !known {
+            created.push(id);
+        }
         tx.execute(
             "INSERT INTO od_series
                 (code, name, metric_id, source_id, terms_id, external_code,
@@ -676,6 +893,9 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
         rusqlite::params_from_iter(ids.iter()),
     )
     .map_err(db_err)?;
+    for id in created {
+        backfill_od_observations(tx, Some(id))?;
+    }
     Ok(())
 }
 
@@ -1109,6 +1329,121 @@ mod tests {
         assert_eq!(h.series_count(), 36);
         let (_, err) = h.sync_status("history-migration");
         assert!(err.is_some(), "migration error recorded");
+    }
+
+    #[test]
+    fn backfills_legacy_observations_deduplicating_europe() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        {
+            // Pre-v1.1 database: FRED vintages, and Europe periods
+            // duplicated by whole-history re-downloads (published
+            // NULL, one row per fetch).
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE series (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, source TEXT NOT NULL,
+                    licence TEXT NOT NULL, frequency TEXT NOT NULL,
+                    units TEXT NOT NULL, adjusted INTEGER NOT NULL DEFAULT 0,
+                    updated_at INTEGER NOT NULL DEFAULT 0,
+                    category TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '');
+                 CREATE TABLE observations (
+                    series_id TEXT NOT NULL REFERENCES series(id), date TEXT NOT NULL,
+                    value REAL NOT NULL, published TEXT, fetched_at INTEGER NOT NULL,
+                    PRIMARY KEY (series_id, date, published));
+                 INSERT INTO series (id, name, source, licence, frequency, units)
+                    VALUES ('DGS10', '10Y', 'FRED', 'x', 'daily', 'percent'),
+                           ('ECB:DFR', 'Deposit facility', 'ECB', 'y', 'monthly', 'percent');
+                 INSERT INTO observations VALUES
+                    ('DGS10', '2026-11-02', 4.0, '2026-11-03', 100),
+                    ('DGS10', '2026-12-01', 4.2, '2026-12-02', 100),
+                    ('DGS10', '2026-12-01', 4.25, '2026-12-15', 200),
+                    ('ECB:DFR', '2026-11-01', 1.9, NULL, 100),
+                    ('ECB:DFR', '2026-12-01', 2.0, NULL, 100),
+                    ('ECB:DFR', '2026-12-01', 2.1, NULL, 200),
+                    ('ECB:DFR', '2026-12-01', 2.2, NULL, 300);",
+            )
+            .unwrap();
+        }
+        let count = |h: &History, sql: &str| -> i64 { h.conn.query_row(sql, [], |r| r.get(0)).unwrap() };
+        let mut h = History::open_at(&path).unwrap();
+        assert_eq!(h.migration_error(), None);
+        // 3 FRED vintages + 2 Europe periods; legacy untouched.
+        assert_eq!(count(&h, "SELECT COUNT(*) FROM od_observation"), 5);
+        assert_eq!(count(&h, "SELECT COUNT(*) FROM observations"), 7);
+        let (value, fetched): (f64, i64) = h
+            .conn
+            .query_row(
+                "SELECT value, legacy_fetched_at_ms FROM od_observation
+                 WHERE period_start = '2026-12-01T00:00:00Z'
+                   AND published_at IS NULL",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!((value, fetched), (2.2, 300), "newest Europe fetch wins");
+        // New writes keep od_observation in step: a Europe revision
+        // updates the period's row, a FRED revision adds a vintage.
+        h.register_catalog().unwrap();
+        h.register_europe_catalog().unwrap();
+        h.store("ECB:DFR", &[obs("2026-12-01", 2.3, None)], 400).unwrap();
+        h.store("DGS10", &[obs("2026-12-01", 4.3, Some("2027-01-05"))], 400)
+            .unwrap();
+        assert_eq!(count(&h, "SELECT COUNT(*) FROM od_observation"), 6);
+        assert_eq!(h.latest("ECB:DFR").unwrap().value, 2.3);
+        let europe_value: f64 = h
+            .conn
+            .query_row(
+                "SELECT value FROM od_observation
+                 WHERE period_start = '2026-12-01T00:00:00Z'
+                   AND published_at IS NULL",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(europe_value, 2.3);
+        drop(h);
+        // Reopening neither re-copies nor duplicates, and makes no
+        // second backup.
+        let h = History::open_at(&path).unwrap();
+        assert_eq!(h.migration_error(), None);
+        assert_eq!(count(&h, "SELECT COUNT(*) FROM od_observation"), 6);
+        assert_eq!(count(&h, "SELECT COUNT(*) FROM observations"), 8);
+        let backups = std::fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with("history-backup-"))
+            .count();
+        assert_eq!(backups, 1);
+    }
+
+    #[test]
+    fn failed_od_backfill_keeps_legacy_usable() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        {
+            let mut h = History::open_at(&path).unwrap();
+            h.register_catalog().unwrap();
+            h.store("DGS10", &[obs("2026-12-01", 4.2, Some("2026-12-02"))], 100)
+                .unwrap();
+        }
+        {
+            // Force the backfill to run again against a broken
+            // od_observation: open must still serve the legacy data.
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(
+                "DELETE FROM od_schema_meta
+                  WHERE key = 'legacy_observation_backfill';
+                 DROP TABLE od_observation;
+                 CREATE TABLE od_observation (x INTEGER);",
+            )
+            .unwrap();
+        }
+        let h = History::open_at(&path).unwrap();
+        assert!(h.migration_error().is_some());
+        assert_eq!(h.latest("DGS10").unwrap().value, 4.2);
+        let (_, err) = h.sync_status("history-migration");
+        assert!(err.unwrap().contains("backfill"), "error recorded");
     }
 
     #[test]
