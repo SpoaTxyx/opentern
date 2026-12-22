@@ -10,7 +10,7 @@ use crate::icons::ph;
 use crate::sound::{Repeat, Tone};
 use crate::theme::Theme;
 use egui::{Ui, vec2};
-use opentern_engine::alerts::{Alert, Condition, Dir, Freq, ListTarget, Op};
+use opentern_engine::alerts::{Alert, Condition, Coverage, Dir, Freq, ListTarget, Op, Priority};
 use opentern_series::study::PlotStyle;
 
 /// Something an alert can watch: one of a group's items (the price, one
@@ -66,9 +66,10 @@ pub struct AlertForm {
     /// An edited alert's expiry and the days left it showed as: kept
     /// unless the days are changed.
     kept_expiry: Option<(i64, u32)>,
-    /// Telegram and email are set up (in Settings → Notifications).
+    /// Telegram, email and mobile are set up (Settings → Notifications).
     telegram_ready: bool,
     email_ready: bool,
+    mobile_ready: bool,
     error: String,
     /// The value as typed (None until the form first shows it).
     value_text: Option<String>,
@@ -79,7 +80,31 @@ pub struct AlertForm {
 impl App {
     /// Opens the alert dialog for a new alert on the chart (or to edit one).
     pub(crate) fn open_alert_dialog(&mut self, edit: Option<Alert>) {
+        // A series alert edits in its own form, wherever it was clicked.
+        if let Some(a) = &edit
+            && a.condition.on_series()
+        {
+            self.modal = Some(super::Modal::SeriesAlert(Box::new(SeriesAlertForm::edit(
+                self,
+                a.clone(),
+            ))));
+            return;
+        }
         self.alert_dialog(edit, None);
+    }
+
+    /// A new alert on a named series (a macro reading, an on-chain
+    /// metric…), from the bell beside that datum.
+    pub(crate) fn open_series_alert_dialog(
+        &mut self,
+        series: &str,
+        label: &str,
+        value: Option<f64>,
+        coverage: Coverage,
+    ) {
+        self.modal = Some(super::Modal::SeriesAlert(Box::new(SeriesAlertForm::new(
+            self, series, label, value, coverage,
+        ))));
     }
 
     /// A new price alert at `price` (the "+" by the price scale).
@@ -184,6 +209,7 @@ impl App {
             && self.store.value(TELEGRAM_CHAT).is_some_and(|c| !c.trim().is_empty());
         let email_ready =
             self.email_to().is_some() && opentern_core::secrets::get(crate::alerts::EMAIL_PASSWORD).is_some();
+        let mobile_ready = crate::mobile::ready(&self.store);
         let lists = self
             .watchlists
             .iter()
@@ -214,6 +240,7 @@ impl App {
             kept_expiry: None,
             telegram_ready,
             email_ready,
+            mobile_ready,
             error: String::new(),
             value_text: None,
             webhook_on: None,
@@ -246,6 +273,11 @@ impl App {
                     form.value = value.unwrap_or(price);
                 }
                 Condition::Script { .. } => {}
+                Condition::Series { op, value, .. } => {
+                    form.op = *op;
+                    form.value = *value;
+                }
+                Condition::NewValue { .. } | Condition::Stale { .. } => {}
                 Condition::Move { dir, pct, bars } => {
                     form.dir = *dir;
                     form.pct = *pct;
@@ -287,6 +319,7 @@ fn same_source(a: &Condition, b: &Condition) -> bool {
         }
         (Condition::Line { drawing: d1, .. }, Condition::Line { drawing: d2, .. }) => d1.is_some() && d1 == d2,
         (Condition::Move { .. }, Condition::Move { .. }) => true,
+        (a, b) if a.on_series() && b.on_series() => a.series_id() == b.series_id(),
         _ => false,
     }
 }
@@ -562,6 +595,7 @@ impl AlertForm {
                     Condition::Price { .. } | Condition::Move { .. } => ph::CHART_LINE,
                     Condition::Line { .. } => ph::LINE_SEGMENT,
                     Condition::Plot { .. } | Condition::Script { .. } => ph::FUNCTION,
+                    Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => ph::BELL,
                 };
                 let shown = entries
                     .iter()
@@ -706,13 +740,13 @@ impl AlertForm {
                 });
         };
         match &src {
-            Condition::Price { .. } | Condition::Move { .. } | Condition::Plot { .. } => {
+            Condition::Price { .. } | Condition::Move { .. } | Condition::Plot { .. } | Condition::Series { .. } => {
                 pair(ui, t, (tr("When it's"), &mut op_field), (tr("Value"), &mut value_field))
             }
             Condition::Line { .. } => {
                 stacked(ui, t, tr("When the price is"), full, |ui| op_field(ui, full));
             }
-            Condition::Script { .. } => {}
+            Condition::Script { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => {}
         }
         if switched && let (Some(l), Some(m)) = (level, moves) {
             self.sel = if moving { l } else { m };
@@ -784,6 +818,7 @@ impl AlertForm {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
             crate::widgets::chip(ui, t, &mut self.alert.notify, ph::BELL, tr("Notification"));
+            crate::widgets::chip(ui, t, &mut self.alert.mobile, ph::BELL_RINGING, tr("Mobile"));
             crate::widgets::chip(ui, t, &mut self.alert.sound, ph::SPEAKER_HIGH, tr("Sound"));
             crate::widgets::chip(ui, t, webhook_on, ph::WEBHOOKS_LOGO, tr("Webhook"));
             crate::widgets::chip(ui, t, &mut self.alert.telegram, ph::TELEGRAM_LOGO, tr("Telegram"));
@@ -804,6 +839,22 @@ impl AlertForm {
         let quiet = |ui: &mut Ui, text: &str| {
             ui.label(egui::RichText::new(text).color(t.text3).size(11.5));
         };
+        if self.alert.mobile && !self.mobile_ready {
+            quiet(ui, tr("Set up mobile notifications in Settings → Notifications."));
+        }
+        if self.alert.mobile {
+            mobile_options(ui, t, &mut self.alert, full);
+            // Honest coverage: what can be watched with the computer
+            // off once the external watcher exists, and what cannot.
+            let coverage = self.sources[self.sel].cond.coverage();
+            quiet(
+                ui,
+                match coverage {
+                    Coverage::WatcherReady => tr("Also with the computer off, once the watcher is set up."),
+                    Coverage::PcOnly => tr("Only with the computer on."),
+                },
+            );
+        }
         if self.alert.telegram && !self.telegram_ready {
             quiet(ui, tr("Set up Telegram in Settings → Notifications."));
         }
@@ -879,6 +930,11 @@ impl AlertForm {
                 if crate::widgets::primary(ui, &format!("  {label}  ")).clicked() {
                     match self.build(&src, app) {
                         Ok(a) => {
+                            if self.alert.mobile && !self.mobile_ready {
+                                self.error =
+                                    nt!("Set up mobile notifications in Settings → Notifications first.").into();
+                                return;
+                            }
                             if self.alert.telegram && !self.telegram_ready {
                                 self.error = nt!("Set up Telegram in Settings → Notifications first.").into();
                                 return;
@@ -994,6 +1050,24 @@ impl AlertForm {
                 value: (!self.vs_price).then_some(self.value),
             },
             s @ Condition::Script { .. } => s,
+            Condition::Series {
+                series,
+                label,
+                coverage,
+                ..
+            } => {
+                if !self.value.is_finite() {
+                    return Err(nt!("Enter a value.").into());
+                }
+                Condition::Series {
+                    series,
+                    label,
+                    op: self.op,
+                    value: self.value,
+                    coverage,
+                }
+            }
+            s @ (Condition::NewValue { .. } | Condition::Stale { .. }) => s,
             Condition::Move { .. } => {
                 if !(self.pct.is_finite() && self.pct > 0.0) {
                     return Err(nt!("Enter the change in %, more than 0.").into());
@@ -1021,6 +1095,361 @@ impl AlertForm {
         }
         a.active = true;
         Ok(a)
+    }
+}
+
+/// The mobile notice's own settings, shown while Mobile is on: how
+/// loudly it arrives, the quiet time between repeats, and when around
+/// the event it is sent.
+fn mobile_options(ui: &mut Ui, t: &Theme, alert: &mut Alert, full: f32) {
+    use crate::widgets::pair;
+    ui.add_space(6.0);
+    let priority = &mut alert.priority;
+    let cooldown = &mut alert.cooldown_mins;
+    let mut priority_field = |ui: &mut Ui, w: f32| {
+        crate::widgets::combo("alert-mobile-priority")
+            .width(w)
+            .selected_text(tr(priority.name()))
+            .show_ui(ui, |ui| {
+                for p in Priority::ALL {
+                    crate::widgets::option_value(ui, priority, p, tr(p.name()));
+                }
+            });
+    };
+    let mut cooldown_field = |ui: &mut Ui, w: f32| {
+        crate::widgets::combo("alert-mobile-cooldown")
+            .width(w)
+            .selected_text(cooldown_name(*cooldown))
+            .show_ui(ui, |ui| {
+                for m in [0, 5, 15, 30, 60, 240, 1440] {
+                    crate::widgets::option_value(ui, cooldown, m, cooldown_name(m));
+                }
+            });
+    };
+    pair(
+        ui,
+        t,
+        (tr("Mobile priority"), &mut priority_field),
+        (tr("Quiet between repeats"), &mut cooldown_field),
+    );
+    ui.add_space(4.0);
+    let offset = &mut alert.offset_mins;
+    crate::widgets::stacked(ui, t, tr("Send the mobile notice"), full, |ui| {
+        crate::widgets::combo("alert-mobile-offset")
+            .width(full)
+            .selected_text(offset_name(*offset))
+            .show_ui(ui, |ui| {
+                for m in [-30, 0, 15, 60] {
+                    crate::widgets::option_value(ui, offset, m, offset_name(m));
+                }
+            });
+    });
+}
+
+fn cooldown_name(mins: u32) -> String {
+    match mins {
+        0 => tr("No quiet time").to_string(),
+        60 => tr("1 hour").to_string(),
+        1440 => tr("1 day").to_string(),
+        m if m % 60 == 0 => trf!("{} hours", m / 60),
+        m => trf!("{m} minutes"),
+    }
+}
+
+fn offset_name(mins: i32) -> String {
+    match mins {
+        -30 => tr("30 minutes before the event").to_string(),
+        0 => tr("When it happens").to_string(),
+        15 => tr("15 minutes after").to_string(),
+        60 => tr("1 hour after").to_string(),
+        m => trf!("{m} minutes after"),
+    }
+}
+
+/// Create / edit an alert on a named series: a level, a new reading, or
+/// data that stopped. Opened from the bell beside a datum (Research's
+/// macro rows first; any series with an identity can join).
+pub struct SeriesAlertForm {
+    alert: Alert,
+    series: String,
+    label: String,
+    coverage: Coverage,
+    /// 0 level, 1 new value, 2 stale.
+    kind: usize,
+    op: Op,
+    value_text: String,
+    hours: u32,
+    mobile_ready: bool,
+    error: String,
+}
+
+impl SeriesAlertForm {
+    fn new(app: &App, series: &str, label: &str, value: Option<f64>, coverage: Coverage) -> Self {
+        SeriesAlertForm {
+            alert: Alert {
+                symbol: String::new(),
+                tf: "1D".into(),
+                mobile: true,
+                freq: Freq::OncePerBar,
+                ..Alert::default()
+            },
+            series: series.to_string(),
+            label: label.to_string(),
+            coverage,
+            kind: 1,
+            op: Op::Crossing,
+            value_text: value.map(number_text).unwrap_or_default(),
+            hours: 48,
+            mobile_ready: crate::mobile::ready(&app.store),
+            error: String::new(),
+        }
+    }
+
+    fn edit(app: &App, a: Alert) -> Self {
+        let (series, label, coverage, kind, op, value, hours) = match &a.condition {
+            Condition::Series {
+                series,
+                label,
+                op,
+                value,
+                coverage,
+            } => (series.clone(), label.clone(), *coverage, 0, *op, Some(*value), 48),
+            Condition::NewValue {
+                series,
+                label,
+                coverage,
+            } => (series.clone(), label.clone(), *coverage, 1, Op::Crossing, None, 48),
+            Condition::Stale {
+                series,
+                label,
+                hours,
+                coverage,
+            } => (series.clone(), label.clone(), *coverage, 2, Op::Crossing, None, *hours),
+            _ => (
+                String::new(),
+                String::new(),
+                Coverage::PcOnly,
+                1,
+                Op::Crossing,
+                None,
+                48,
+            ),
+        };
+        SeriesAlertForm {
+            alert: a,
+            series,
+            label,
+            coverage,
+            kind,
+            op,
+            value_text: value.map(number_text).unwrap_or_default(),
+            hours,
+            mobile_ready: crate::mobile::ready(&app.store),
+            error: String::new(),
+        }
+    }
+
+    pub fn show(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
+        let editing = self.alert.id != 0;
+        let mut done = Done::Keep;
+        let title = if editing { tr("Edit alert") } else { tr("Create alert") };
+        let max_h = (ui.ctx().content_rect().height() - 210.0).max(200.0);
+        let close = frame_icon(ui, t, Some(ph::ALARM), title, 520.0, |ui| {
+            egui::ScrollArea::vertical()
+                .auto_shrink([false, true])
+                .max_height(max_h)
+                .show(ui, |ui| self.form(ui, app, t));
+            self.buttons(ui, app, editing, &mut done);
+        });
+        if close {
+            done = Done::Close;
+        }
+        done
+    }
+
+    fn form(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) {
+        use crate::widgets::{field, pair, stacked};
+        let full = ui.available_width();
+        ui.label(
+            egui::RichText::new(format!("{} ({})", self.label, self.series))
+                .font(crate::theme::medium(13.5))
+                .color(t.text),
+        );
+        ui.label(
+            egui::RichText::new(match self.coverage {
+                Coverage::WatcherReady => tr("Also with the computer off, once the watcher is set up."),
+                Coverage::PcOnly => tr("Only with the computer on."),
+            })
+            .color(t.text3)
+            .size(11.5),
+        );
+        ui.add_space(8.0);
+        let kind = &mut self.kind;
+        stacked(ui, t, tr("Watch"), full, |ui| {
+            crate::widgets::combo("series-alert-kind")
+                .width(full)
+                .selected_text(kind_name(*kind))
+                .show_ui(ui, |ui| {
+                    for k in 0..3 {
+                        crate::widgets::option_value(ui, kind, k, kind_name(k));
+                    }
+                });
+        });
+        ui.add_space(4.0);
+        match self.kind {
+            0 => {
+                let op = &mut self.op;
+                let value_text = &mut self.value_text;
+                let mut op_field = |ui: &mut Ui, w: f32| {
+                    crate::widgets::combo("series-alert-op")
+                        .width(w)
+                        .selected_text(tr(op.name()))
+                        .show_ui(ui, |ui| {
+                            for o in Op::ALL {
+                                crate::widgets::option_value(ui, op, o, tr(o.name()));
+                            }
+                        });
+                };
+                let mut value_field = |ui: &mut Ui, w: f32| {
+                    ui.add(field(value_text).hint_text(tr("Value")).desired_width(w));
+                };
+                pair(ui, t, (tr("When it's"), &mut op_field), (tr("Value"), &mut value_field));
+            }
+            2 => {
+                let hours = &mut self.hours;
+                stacked(ui, t, tr("No new value for"), full, |ui| {
+                    crate::widgets::combo("series-alert-hours")
+                        .width(full)
+                        .selected_text(trf!("{hours} hours"))
+                        .show_ui(ui, |ui| {
+                            for h in [12, 24, 48, 96, 168] {
+                                crate::widgets::option_value(ui, hours, h, trf!("{h} hours"));
+                            }
+                        });
+                });
+            }
+            _ => {}
+        }
+        ui.add_space(4.0);
+        let freq = &mut self.alert.freq;
+        stacked(ui, t, tr("Trigger"), full, |ui| {
+            crate::widgets::combo("series-alert-freq")
+                .width(full)
+                .selected_text(tr(freq.name()))
+                .show_ui(ui, |ui| {
+                    for f in [Freq::Once, Freq::OncePerBar] {
+                        crate::widgets::option_value(ui, freq, f, tr(f.name()));
+                    }
+                });
+        });
+        ui.add_space(10.0);
+        ui.add(
+            crate::widgets::area(&mut self.alert.message)
+                .hint_text(tr("Something to remember"))
+                .desired_rows(1)
+                .desired_width(full),
+        );
+        crate::widgets::form_rule(ui, t);
+        crate::widgets::field_label(ui, t, tr("Notify me"));
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
+            crate::widgets::chip(ui, t, &mut self.alert.notify, ph::BELL, tr("Notification"));
+            crate::widgets::chip(ui, t, &mut self.alert.mobile, ph::BELL_RINGING, tr("Mobile"));
+            crate::widgets::chip(ui, t, &mut self.alert.sound, ph::SPEAKER_HIGH, tr("Sound"));
+        });
+        if self.alert.mobile && !self.mobile_ready {
+            ui.label(
+                egui::RichText::new(tr("Set up mobile notifications in Settings → Notifications."))
+                    .color(t.text3)
+                    .size(11.5),
+            );
+        }
+        if self.alert.mobile {
+            mobile_options(ui, t, &mut self.alert, full);
+        }
+        let _ = app;
+    }
+
+    fn buttons(&mut self, ui: &mut Ui, app: &mut App, editing: bool, done: &mut Done) {
+        let t = app.t();
+        if !self.error.is_empty() {
+            ui.add_space(8.0);
+            ui.label(egui::RichText::new(trm(&self.error)).color(t.neg));
+        }
+        footer_rule(ui, &t);
+        ui.horizontal(|ui| {
+            if editing && crate::widgets::button(ui, crate::widgets::Kind::Danger, true, None, tr("Delete")).clicked() {
+                app.delete_alert(self.alert.id);
+                *done = Done::Close;
+            }
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let label = if editing { tr("Save") } else { tr("Create") };
+                if crate::widgets::primary(ui, &format!("  {label}  ")).clicked() {
+                    match self.build() {
+                        Ok(a) => {
+                            if a.mobile && !self.mobile_ready {
+                                self.error =
+                                    nt!("Set up mobile notifications in Settings → Notifications first.").into();
+                                return;
+                            }
+                            app.save_alert(a);
+                            *done = Done::Close;
+                        }
+                        Err(e) => self.error = e,
+                    }
+                }
+                if crate::widgets::secondary(ui, tr("Cancel")).clicked() {
+                    *done = Done::Close;
+                }
+            });
+        });
+    }
+
+    fn build(&self) -> Result<Alert, String> {
+        let mut a = self.alert.clone();
+        a.symbol = String::new();
+        a.list = None;
+        a.condition = match self.kind {
+            0 => {
+                let value: f64 = self
+                    .value_text
+                    .trim()
+                    .replace(',', ".")
+                    .parse()
+                    .map_err(|_| nt!("Enter a value.").to_string())?;
+                if !value.is_finite() {
+                    return Err(nt!("Enter a value.").into());
+                }
+                Condition::Series {
+                    series: self.series.clone(),
+                    label: self.label.clone(),
+                    op: self.op,
+                    value,
+                    coverage: self.coverage,
+                }
+            }
+            2 => Condition::Stale {
+                series: self.series.clone(),
+                label: self.label.clone(),
+                hours: self.hours,
+                coverage: self.coverage,
+            },
+            _ => Condition::NewValue {
+                series: self.series.clone(),
+                label: self.label.clone(),
+                coverage: self.coverage,
+            },
+        };
+        a.active = true;
+        Ok(a)
+    }
+}
+
+fn kind_name(kind: usize) -> String {
+    match kind {
+        0 => tr("Level").to_string(),
+        2 => tr("Data stopped").to_string(),
+        _ => tr("New value").to_string(),
     }
 }
 

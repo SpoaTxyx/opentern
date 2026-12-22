@@ -2,6 +2,18 @@
 
 ## Sin publicar
 
+- **Notificaciones móviles y alertas sobre cualquier dato**: las alertas
+  pueden llegar al móvil Android con la aplicación ntfy (canal aleatorio
+  muy largo creado en el ordenador y guardado en el llavero, aviso de
+  prueba y estado de la última entrega en Ajustes → Notificaciones →
+  Móvil), con prioridad, tiempo de silencio entre repeticiones y aviso
+  antes, en el momento o después del evento. Junto a cada dato macro de
+  Investigación hay una campana para crear una alerta sobre esa serie
+  (nivel, valor nuevo o datos parados), con la etiqueta honesta de si
+  podrá vigilarse también con el ordenador apagado cuando exista el
+  vigilante externo o solo con el ordenador encendido. Los avisos son
+  mínimos: nunca llevan saldos, direcciones, claves ni tamaño de
+  posición.
 - **Base de ciclo `od_*` v1.1**: al arrancar, `history.db` gana el
   esquema extensible (fuentes, licencias, procedencia) junto a las
   tablas actuales, con copia previa automática con fecha y sin tocar

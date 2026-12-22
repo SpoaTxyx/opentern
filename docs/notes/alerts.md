@@ -2,6 +2,33 @@
 
 Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current: update it in the same commit as the code.
 
+## Mobile notifications and series alerts (Dec 2026, piece 1)
+
+- `Alert` gained `mobile`, `priority` (Low/Normal/High/Urgent),
+  `cooldown_mins` (quiet time between repeats, on top of the frequency)
+  and `offset_mins` (notice before/at/after the event; a delayed notice
+  is held by `SeriesWatch`, the before side waits for scheduled-event
+  alerts). Old saved alerts load with mobile off.
+- Series alerts: `Condition::Series` / `NewValue` / `Stale` watch any
+  named series by its stable identity (`FRED:DGS10`, `ECB:DFR`, …) with
+  an honest `Coverage` (public source = watcher-ready, own key or local
+  calculation = computer only). Checked against the local `history.db`
+  every 30 s (`Alerts::poll_series`, app and daemon; local reads only),
+  created from the bell beside a datum (Research macro rows first).
+  New sources join by giving their series an identity, not alert code.
+- Delivery channel is swappable (`app/src/mobile.rs`: `MobileMessage` +
+  `MobileChannel`); ntfy first. Topic is 40 random chars made on the
+  computer, kept in the keychain (`ntfy-topic`), shown in Settings →
+  Notifications → Mobile (ntfy) with copy/regenerate/test and the last
+  delivery's outcome (`mobile_last_delivery`). Message is minimal
+  (title, short body, priority, category tag; never balances,
+  addresses, keys or position). ntfy.sh terms/API checked 2026-12-22:
+  POST `https://ntfy.sh/<topic>`, 250 messages/day per IP, 12 h cache,
+  no account = the topic name is the password, no end-to-end encryption
+  (Google Play app can pass content through FCM), no delivery guarantee.
+- Not yet: the external watcher for computer-off coverage and Telegram
+  as a second mobile channel (both designed, later pieces).
+
 ## Phase 8 (done): alerts
 - `opentern_engine::alerts`: `Alert` (price / drawn line / study plot / script),
   `Op` (crossing, up, down, greater, less), `Freq` (only once, once per bar, once per bar
