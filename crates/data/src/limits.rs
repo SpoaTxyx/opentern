@@ -234,6 +234,13 @@ static COINMETRICS: Service = Service::new("Coin Metrics", 700);
 /// Free plan: 10 requests an hour, 15 a day; the daily budget
 /// lives in `onchain`, this only spaces the asks.
 static BGEOMETRICS: Service = Service::new("BGeometrics", 1_000);
+/// Free public API, no key and no numeric limit in its
+/// reference: one request a second at most, and the sync asks
+/// four at most twice a day.
+static DEFILLAMA: Service = Service::new("DeFiLlama", 1_000);
+/// Pair search: 300 requests a minute, no key; a live search
+/// is one request, spaced well inside that.
+static DEXSCREENER: Service = Service::new("DexScreener", 250);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -277,6 +284,8 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.twelvedata.com" => &TWELVEDATA,
         "community-api.coinmetrics.io" => &COINMETRICS,
         "api.bgeometrics.com" => &BGEOMETRICS,
+        "api.llama.fi" | "stablecoins.llama.fi" => &DEFILLAMA,
+        "api.dexscreener.com" => &DEXSCREENER,
         _ => other(h),
     }
 }

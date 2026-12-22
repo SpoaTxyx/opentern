@@ -935,3 +935,48 @@ the v1.1 SQL seed ran once; `sync_od_catalog` maps prefixes
 explicitly (`CM:`/`BGEO:` personal, export and redistribution
 0; ECB/Eurostat open; the rest FRED grey area), so neither
 source ever reaches the CSV export.
+
+## DeFi daily history + live DEX pairs: DeFiLlama + DexScreener (Dec 2026)
+
+`defi.rs` adds four daily DeFiLlama series to `history.db`
+(legacy `series`/`observations` plus `od_series`/
+`od_observation`, `published NULL`, upsert by period),
+chartable and searchable as `LLAMA:TVL`, `LLAMA:TVL_ETH`,
+`LLAMA:STABLE_MCAP`, `LLAMA:STABLE_ETH` through
+`history::FredSeries`, and usable as ratio legs; registered
+by `registry::defi_catalog()`, not `macro_catalog`. Terms
+checked 2026-12-22: the official public API
+(`api.llama.fi`, `stablecoins.llama.fi`) is free with no key
+and citing DeFiLlama is asked for; the Terms of Use
+(effective 2025-06-24) licence personal, non-commercial use
+and forbid reselling, republishing and competitive or
+commercial exploitation, and do not expressly grant
+archiving, so the series are `personal_only`, stored only
+in the local database with attribution, `store_allowed`
+NULL (not express), export and redistribution 0, and never
+reach the CSV export. Endpoints are copied from the
+official reference (`/v2/historicalChainTvl`,
+`/v2/historicalChainTvl/Ethereum`,
+`/stablecoincharts/all`, `/stablecoincharts/Ethereum`);
+TVL excludes liquid staking and double-counted TVL, the
+stablecoin series is the USD-pegged total (`peggedUSD`,
+USD-valued twin preferred when both arrive) in US dollars.
+The source updates hourly; storage is daily, last point of
+the day wins. No numeric free rate limit is published: the
+sync asks four spaced requests (1 s gap in `limits`) at
+most twice a day, whole history each time. DexScreener
+(`api.dexscreener.com/latest/dex/search`, no key, 300
+requests/minute; API Terms 2023-08-18 allow personal use,
+forbid reselling, third-party access and a directly
+competing product, grant no ownership and no express
+archiving) is live only: a pair search in Settings → Data
+providers showing price, liquidity, 24 h volume, 24 h
+change and market cap/FDV in US dollars with the fetch time
+and a link to the pair's DexScreener page. Nothing is
+stored (no series, `store_allowed` 0 in its sown terms
+row), and it sends no candles or trade history, so pairs
+do not chart. Both sources are sown into
+`od_source`/`od_source_terms` in code
+(`history::seed_defi_sources`, INSERT OR IGNORE); the
+catalogue state derives from the sync log (DeFiLlama sync,
+DexScreener last live search), never a manual mark.
