@@ -413,6 +413,9 @@ msgstr "Commémoration des défunts"
 msgid "All bars"
 msgstr "Toutes les barres"
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr "Tout est lu"
 
@@ -506,6 +509,9 @@ msgstr "Tout appel alert()"
 
 msgid "Any colour you like"
 msgstr "La couleur que vous voulez"
+
+msgid "Any cost"
+msgstr ""
 
 msgid "Anzac Day"
 msgstr "Anzac Day"
@@ -2263,7 +2269,7 @@ msgstr "À chaque fois"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Tout le reste a été importé, mais cet ordinateur ne peut pas enregistrer ces scripts : {0}. Renommez-les sur l'autre appareil et exportez à nouveau."
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2481,6 +2487,9 @@ msgid "Forward one bar"
 msgstr "Avancer d'une barre"
 
 msgid "Frankfurt"
+msgstr ""
+
+msgid "Free"
 msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
@@ -3246,6 +3255,9 @@ msgstr "Format des niveaux"
 msgid "Leverage"
 msgstr "Levier"
 
+msgid "Licence"
+msgstr ""
+
 msgid "Licenses and attributions"
 msgstr ""
 
@@ -3492,6 +3504,9 @@ msgid "MINUTES"
 msgstr "MINUTES"
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -4162,6 +4177,9 @@ msgstr "Aucune section"
 msgid "No sound player found"
 msgstr "Aucun lecteur audio trouvé"
 
+msgid "No source matches those filters."
+msgstr ""
+
 msgid "No strategy on the chart"
 msgstr "Aucune stratégie sur le graphique"
 
@@ -4586,8 +4604,14 @@ msgstr "PROBLÈMES"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Versé entre longs et shorts à la fin du compte à rebours. Positif : les longs paient les shorts."
+
+msgid "Paid, with a free plan"
+msgstr ""
 
 msgid "Pane above"
 msgstr "Volet au-dessus"
@@ -6598,6 +6622,9 @@ msgstr "Total des transactions ouvertes"
 msgid "Total trades"
 msgstr "Total des transactions"
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr "Trader"
 
@@ -7757,6 +7784,9 @@ msgstr "{p} essais de {combos} combinaisons sur les {n} barres du graphique."
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
+
+msgid "{shown} of {total} sources"
 msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"

@@ -413,6 +413,9 @@ msgstr ""
 msgid "All bars"
 msgstr ""
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr ""
 
@@ -505,6 +508,9 @@ msgid "Any alert() call"
 msgstr ""
 
 msgid "Any colour you like"
+msgstr ""
+
+msgid "Any cost"
 msgstr ""
 
 msgid "Anzac Day"
@@ -2263,7 +2269,7 @@ msgstr ""
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr ""
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2481,6 +2487,9 @@ msgid "Forward one bar"
 msgstr ""
 
 msgid "Frankfurt"
+msgstr ""
+
+msgid "Free"
 msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
@@ -3246,6 +3255,9 @@ msgstr ""
 msgid "Leverage"
 msgstr ""
 
+msgid "Licence"
+msgstr ""
+
 msgid "Licenses and attributions"
 msgstr ""
 
@@ -3492,6 +3504,9 @@ msgid "MINUTES"
 msgstr ""
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -4162,6 +4177,9 @@ msgstr ""
 msgid "No sound player found"
 msgstr ""
 
+msgid "No source matches those filters."
+msgstr ""
+
 msgid "No strategy on the chart"
 msgstr ""
 
@@ -4586,7 +4604,13 @@ msgstr ""
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
+msgstr ""
+
+msgid "Paid, with a free plan"
 msgstr ""
 
 msgid "Pane above"
@@ -6598,6 +6622,9 @@ msgstr ""
 msgid "Total trades"
 msgstr ""
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr ""
 
@@ -7757,6 +7784,9 @@ msgstr ""
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
+msgstr ""
+
+msgid "{shown} of {total} sources"
 msgstr ""
 
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
