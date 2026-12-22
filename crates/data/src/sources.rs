@@ -640,7 +640,7 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro],
         CostClass::Free,
-        "36 US cycle series with vintages in the local history database",
+        "99 US cycle series with vintages in the local history database",
         "US macro",
         Timing::Scheduled,
         "Free key",
