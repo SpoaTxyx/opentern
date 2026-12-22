@@ -2,6 +2,27 @@
 
 ## Sin publicar
 
+- **Menú inicial de casa**: la aplicación arranca en Inicio, un
+  directorio sencillo con fecha y hora local, la hora en Madrid,
+  Londres, Nueva York, Tokio, Hong Kong y Sídney (horario habitual,
+  sin festivos) y los cuatro bloques —Mercados, Investigación, Datos
+  y Laboratorio— en tarjetas amplias. Cada bloque abre su propia
+  ventana con sus puertas y su estado (disponible, parcial o
+  previsto): Mercados tiene sus nueve puertas (acciones/índices,
+  criptomonedas, bonos y tipos con las probabilidades de la Fed tipo
+  FedWatch como destino previsto, divisas, materias primas, opciones,
+  derivados, bienes raíces y vehículos), Investigación es bloque
+  propio, Datos lleva a proveedores/APIs con sus filtros y estado de
+  conexiones y claves, y el Laboratorio reúne indicadores,
+  fórmulas/diferencias e índices propios, sin backtesting. Las
+  puertas sin fuente se marcan previstas, sin datos inventados.
+  Dentro de una opción, un menú lateral colapsable permite cambiar de
+  puerta sin salir, y la franja superior lleva Inicio, buscador,
+  ajustes y preferencias locales (sin cuenta). Volver a Inicio no
+  pierde layout, símbolo activo, idioma ni estado guardado, y los
+  layouts de versiones anteriores siguen abriendo igual. Accesos
+  directos a Gráficos, alertas y presets de pantalla (previstos).
+
 - **DeFi diario con DeFiLlama y pares DEX en vivo con
   DexScreener, sin clave**: la base histórica local suma 4
   series diarias de DeFiLlama buscables y graficables como
