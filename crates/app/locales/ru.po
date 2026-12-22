@@ -7851,3 +7851,153 @@ msgstr "Окон: {w} × прогонов: {p}, баров на графике: 
 
 msgid "{w}px"
 msgstr ""
+
+msgid "1 hour after"
+msgstr "Через 1 час"
+
+msgid "15 minutes after"
+msgstr "Через 15 минут"
+
+msgid "30 minutes before the event"
+msgstr "За 30 минут до события"
+
+msgid "Alert on this data"
+msgstr "Оповещение по этим данным"
+
+msgid "Also with the computer off"
+msgstr "Также при выключенном компьютере"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "Также при выключенном компьютере, когда наблюдатель будет настроен."
+
+msgid "Channel"
+msgstr "Канал"
+
+msgid "Copied."
+msgstr "Скопировано."
+
+msgid "Copy channel"
+msgstr "Скопировать канал"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "Не удалось сохранить канал в связке ключей: {e}"
+
+msgid "Data stopped"
+msgstr "Данные остановились"
+
+msgid "Enter a value."
+msgstr "Введите значение."
+
+msgid "High"
+msgstr "Высокий"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "Установите приложение ntfy на телефон, подпишитесь на канал выше и включите «Мобильный» в каждом оповещении, которое должно до вас доходить. Имя канала — единственный пароль: любой, кто его знает, может читать эти уведомления, поэтому обращайтесь с ним как с паролем. Оно создаётся на этом компьютере и хранится в вашей связке ключей."
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "Последнее мобильное оповещение доставлено · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "Последнее мобильное оповещение не доставлено · {when} · {0}"
+
+msgid "Low"
+msgstr "Низкий"
+
+msgid "Mobile"
+msgstr "Мобильный"
+
+msgid "Mobile (ntfy)"
+msgstr "Мобильный (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "Мобильные оповещения работают."
+
+msgid "Mobile priority"
+msgstr "Мобильный приоритет"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "Создан новый канал. Подпишитесь на него в приложении ntfy; старый перестанет работать."
+
+msgid "New value"
+msgstr "Новое значение"
+
+msgid "No new value for"
+msgstr "Нет нового значения уже"
+
+msgid "No quiet time"
+msgstr "Без тихого времени"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Only with the computer on"
+msgstr "Только при включённом компьютере"
+
+msgid "Only with the computer on."
+msgstr "Только при включённом компьютере."
+
+msgid "OpenDesk Terminal test"
+msgstr "Тест OpenDesk Terminal"
+
+msgid "Quiet between repeats"
+msgstr "Тишина между повторами"
+
+msgid "Regenerate channel"
+msgstr "Создать канал заново"
+
+msgid "Send a test notification"
+msgstr "Отправить тестовое уведомление"
+
+msgid "Send alerts to my phone"
+msgstr "Отправлять оповещения на мой телефон"
+
+msgid "Send the mobile notice"
+msgstr "Отправить мобильное уведомление"
+
+msgid "Sent. Check your phone."
+msgstr "Отправлено. Проверьте телефон."
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "Сначала настройте мобильные уведомления в Настройки → Уведомления."
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "Настройте мобильные уведомления в Настройки → Уведомления."
+
+msgid "Turn it on to make your channel"
+msgstr "Включите, чтобы создать канал"
+
+msgid "Turn mobile notifications on first."
+msgstr "Сначала включите мобильные уведомления."
+
+msgid "Urgent"
+msgstr "Срочный"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "Что покидает этот компьютер: заголовок уведомления, его короткий текст, приоритет и категория, отправляемые на ntfy.sh, который хранит его 12 часов и разрешает 250 уведомлений в день. С приложением из Google Play текст также может проходить через службу уведомлений Google. Сквозного шифрования и гарантии доставки нет, поэтому уведомления никогда не содержат балансы, адреса, ключи или размер позиции. Ваши оповещения, правила и данные остаются на этом компьютере."
+
+msgid "When it happens"
+msgstr "Когда это произойдёт"
+
+msgid "{0} hours"
+msgstr "{0} ч"
+
+msgid "{hours} hours"
+msgstr "{hours} ч"
+
+msgid "{h} hours"
+msgstr "{h} ч"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: новое значение"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: нет нового значения уже {hours} ч"
+
+msgid "{m} minutes"
+msgstr "{m} мин"
+
+msgid "{m} minutes after"
+msgstr "Через {m} мин"

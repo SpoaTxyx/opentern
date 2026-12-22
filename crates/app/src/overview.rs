@@ -30,9 +30,10 @@ const SECTOR_H: f32 = 18.0;
 const SCROLL_GAP: f32 = 14.0;
 
 /// Where the background SEC lookup leaves its result.
-/// One macro panel row: label, and the latest reading (date, value,
-/// previous period's value) when the local database has it.
-type MacroRow = (String, Option<(String, f64, Option<f64>)>);
+/// One macro panel row: label, series identity and plain name (for its
+/// alert bell), and the latest reading (date, value, previous period's
+/// value) when the local database has it.
+type MacroRow = (String, String, String, Option<(String, f64, Option<f64>)>);
 
 type SecSlot = std::sync::Arc<std::sync::Mutex<Option<(String, Result<opentern_data::sec::CompanyFacts, String>)>>>;
 
@@ -694,7 +695,7 @@ impl App {
                         (o.date, o.value, prev)
                     })
                 });
-                (format!("{} ({})", i.name, i.id), latest)
+                (format!("{} ({})", i.name, i.id), i.id.clone(), i.name.clone(), latest)
             };
             let catalog = opentern_data::registry::macro_catalog();
             self.overview.macro_rows = catalog.iter().filter(|i| i.id.starts_with("FRED:")).map(&row).collect();
@@ -720,6 +721,9 @@ impl App {
                 *out.lock().unwrap_or_else(|e| e.into_inner()) = Some((ticker, r));
             });
         }
+        // A macro row's bell, acted on after drawing (the rows borrow
+        // the overview while they draw).
+        let mut bell: Option<(String, String, Option<f64>)> = None;
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
         c.set_clip_rect(area.intersect(ui.clip_rect()));
         c.horizontal_top(|ui| {
@@ -730,7 +734,7 @@ impl App {
                         .font(theme::medium(12.5))
                         .color(t.text2),
                 );
-                let have = self.overview.macro_rows.iter().any(|(_, v)| v.is_some());
+                let have = self.overview.macro_rows.iter().any(|(_, _, _, v)| v.is_some());
                 if !have {
                     ui.label(
                         egui::RichText::new(tr(
@@ -741,7 +745,7 @@ impl App {
                     );
                 } else {
                     egui::ScrollArea::vertical().max_height(area.height() - 24.0).show(ui, |ui| {
-                        for (name, latest) in &self.overview.macro_rows {
+                        for (name, id, label, latest) in &self.overview.macro_rows {
                             if let Some((date, value, prev)) = latest {
                                 // Change vs the previous reading, in
                                 // the series' own units (points for
@@ -753,11 +757,19 @@ impl App {
                                         format!("  {arrow} {d:+.2}")
                                     })
                                     .unwrap_or_default();
-                                ui.label(
-                                    egui::RichText::new(format!("{name}: {value:.2}{delta} ({date})"))
-                                        .color(t.text3)
-                                        .size(11.5),
-                                );
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = 2.0;
+                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this data"), false, 18.0)
+                                        .clicked()
+                                    {
+                                        bell = Some((id.clone(), label.clone(), Some(*value)));
+                                    }
+                                    ui.label(
+                                        egui::RichText::new(format!("{name}: {value:.2}{delta} ({date})"))
+                                            .color(t.text3)
+                                            .size(11.5),
+                                    );
+                                });
                             }
                         }
                     });
@@ -770,7 +782,7 @@ impl App {
                         .font(theme::medium(12.5))
                         .color(t.text2),
                 );
-                let have_eu = self.overview.europe_rows.iter().any(|(_, v)| v.is_some());
+                let have_eu = self.overview.europe_rows.iter().any(|(_, _, _, v)| v.is_some());
                 egui::ScrollArea::vertical()
                     .id_salt("europe-macro")
                     .max_height(area.height() - 24.0)
@@ -784,7 +796,7 @@ impl App {
                                 .size(11.5),
                             );
                         }
-                        for (name, latest) in &self.overview.europe_rows {
+                        for (name, id, label, latest) in &self.overview.europe_rows {
                             if let Some((date, value, prev)) = latest {
                                 let delta = prev
                                     .map(|p| {
@@ -799,13 +811,21 @@ impl App {
                                         format!("  {arrow} {d:+.2}")
                                     })
                                     .unwrap_or_default();
-                                ui.label(
-                                    egui::RichText::new(format!(
-                                        "{name}: {value:.2}{delta} ({date})"
-                                    ))
-                                    .color(t.text3)
-                                    .size(11.5),
-                                );
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = 2.0;
+                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this data"), false, 18.0)
+                                        .clicked()
+                                    {
+                                        bell = Some((id.clone(), label.clone(), Some(*value)));
+                                    }
+                                    ui.label(
+                                        egui::RichText::new(format!(
+                                            "{name}: {value:.2}{delta} ({date})"
+                                        ))
+                                        .color(t.text3)
+                                        .size(11.5),
+                                    );
+                                });
                             }
                         }
                         if !self.overview.releases.is_empty() {
@@ -949,6 +969,16 @@ impl App {
                 }
             });
         });
+        if let Some((series, label, value)) = bell {
+            // FRED needs the user's own key, so only this computer can
+            // watch it; ECB and Eurostat are public without a key.
+            let coverage = if series.starts_with("FRED:") {
+                opentern_engine::alerts::Coverage::PcOnly
+            } else {
+                opentern_engine::alerts::Coverage::WatcherReady
+            };
+            self.open_series_alert_dialog(&series, &label, value, coverage);
+        }
     }
 
     fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {
