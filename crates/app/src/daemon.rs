@@ -235,6 +235,12 @@ fn watch(dir: PathBuf, demo: bool) -> i32 {
             fired_away += 1;
             let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
         }
+        // Series alerts read the local database the app keeps updated.
+        for (i, value) in alerts.poll_series(&mut store) {
+            alerts.fire(&mut store, i, value, String::new(), None);
+            fired_away += 1;
+            let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
+        }
     }
     alerts.flush();
     alerts.take_reports(&mut store);

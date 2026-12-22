@@ -7842,3 +7842,156 @@ msgstr "{w} Fenster × {p} Läufe auf den {n} Balken des Charts."
 
 msgid "{w}px"
 msgstr ""
+
+msgid "1 hour after"
+msgstr "1 Stunde danach"
+
+msgid "15 minutes after"
+msgstr "15 Minuten danach"
+
+msgid "30 minutes before the event"
+msgstr "30 Minuten vor dem Ereignis"
+
+msgid "Alert on this data"
+msgstr "Alarm für diese Daten"
+
+msgid "Also with the computer off"
+msgstr "Auch bei ausgeschaltetem Computer"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "Auch bei ausgeschaltetem Computer, sobald der Wächter eingerichtet ist."
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Copied."
+msgstr "Kopiert."
+
+msgid "Copy channel"
+msgstr "Kanal kopieren"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "Der Kanal konnte nicht im Schlüsselbund gespeichert werden: {e}"
+
+msgid "Data stopped"
+msgstr "Daten gestoppt"
+
+msgid "Enter a value."
+msgstr "Geben Sie einen Wert ein."
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "Installieren Sie die ntfy-App auf Ihrem Telefon, abonnieren Sie den Kanal oben und aktivieren Sie dann Mobil bei jedem Alarm, der Sie erreichen soll. Der Kanalname ist das einzige Passwort: Wer ihn kennt, kann diese Hinweise lesen, behandeln Sie ihn also wie eines. Er wird auf diesem Computer erstellt und in Ihrem Schlüsselbund aufbewahrt."
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "Letzter mobiler Alarm zugestellt · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "Letzter mobiler Alarm fehlgeschlagen · {when} · {0}"
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Mobile (ntfy)"
+msgstr "Mobil (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "Mobile Alarme funktionieren."
+
+msgid "Mobile priority"
+msgstr "Mobile Priorität"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "Neuer Kanal erstellt. Abonnieren Sie ihn in der ntfy-App; der alte funktioniert nicht mehr."
+
+msgid "New value"
+msgstr "Neuer Wert"
+
+msgid "No new value for"
+msgstr "Kein neuer Wert seit"
+
+msgid "No quiet time"
+msgstr "Keine Ruhezeit"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Only with the computer on"
+msgstr "Nur bei eingeschaltetem Computer"
+
+msgid "Only with the computer on."
+msgstr "Nur bei eingeschaltetem Computer."
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal Test"
+
+msgid "Quiet between repeats"
+msgstr "Ruhe zwischen Wiederholungen"
+
+msgid "Regenerate channel"
+msgstr "Kanal neu erstellen"
+
+msgid "Send a test notification"
+msgstr "Testbenachrichtigung senden"
+
+msgid "Send alerts to my phone"
+msgstr "Alarme an mein Telefon senden"
+
+msgid "Send the mobile notice"
+msgstr "Mobile Benachrichtigung senden"
+
+msgid "Sent. Check your phone."
+msgstr "Gesendet. Prüfen Sie Ihr Telefon."
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "Richten Sie zuerst mobile Benachrichtigungen in Einstellungen → Benachrichtigungen ein."
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "Richten Sie mobile Benachrichtigungen in Einstellungen → Benachrichtigungen ein."
+
+msgid "Turn it on to make your channel"
+msgstr "Aktivieren, um Ihren Kanal zu erstellen"
+
+msgid "Turn mobile notifications on first."
+msgstr "Aktivieren Sie zuerst mobile Benachrichtigungen."
+
+msgid "Urgent"
+msgstr "Dringend"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "Was diesen Computer verlässt: Titel, Kurztext, Priorität und Kategorie der Benachrichtigung, gesendet an ntfy.sh, das sie 12 Stunden zwischenspeichert und 250 Benachrichtigungen pro Tag erlaubt. Mit der Google-Play-App kann der Text auch über Googles Benachrichtigungsdienst laufen. Es gibt keine Ende-zu-Ende-Verschlüsselung und keine Zustellgarantie, daher enthalten Benachrichtigungen nie Guthaben, Adressen, Schlüssel oder Positionsgrößen. Ihre Alarme, Regeln und Daten bleiben auf diesem Computer."
+
+msgid "When it happens"
+msgstr "Wenn es passiert"
+
+msgid "{0} hours"
+msgstr "{0} Stunden"
+
+msgid "{hours} hours"
+msgstr "{hours} Stunden"
+
+msgid "{h} hours"
+msgstr "{h} Stunden"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: neuer Wert"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: seit {hours} Stunden kein neuer Wert"
+
+msgid "{m} minutes"
+msgstr "{m} Minuten"
+
+msgid "{m} minutes after"
+msgstr "{m} Minuten danach"
