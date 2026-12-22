@@ -95,9 +95,6 @@ msgstr "1 dag"
 msgid "1 hour"
 msgstr "1 timme"
 
-msgid "1 hour after"
-msgstr "1 timme efter"
-
 msgid "1 minute"
 msgstr "1 minut"
 
@@ -119,9 +116,6 @@ msgstr "1 symbol"
 msgid "1 week"
 msgstr "1 vecka"
 
-msgid "15 minutes after"
-msgstr "15 minuter efter"
-
 msgid "1M return"
 msgstr "Avkastning 1M"
 
@@ -142,9 +136,6 @@ msgstr "24h-volym"
 
 msgid "24h volume"
 msgstr "24h-volym"
-
-msgid "30 minutes before the event"
-msgstr "30 minuter före händelsen"
 
 msgid "3M return"
 msgstr "Avkastning 3M"
@@ -389,9 +380,6 @@ msgstr "Larm"
 msgid "Alert lines"
 msgstr "Larmlinjer"
 
-msgid "Alert on this data"
-msgstr "Larm för denna data"
-
 msgid "Alert or line from the price scale"
 msgstr "Larm eller linje från prisskalan"
 
@@ -425,6 +413,9 @@ msgstr "Alla själars dag"
 msgid "All bars"
 msgstr "Alla staplar"
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr "Allt är läst"
 
@@ -452,12 +443,6 @@ msgstr "Ändra även diagrammen som redan är öppna, i varje arbetsyta"
 
 msgid "Also used by {0}"
 msgstr "Används också av {0}"
-
-msgid "Also with the computer off"
-msgstr "Även med datorn avstängd"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "Även med datorn avstängd, när vakten är inställd."
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V och de andra enpunktsverktygen ritar där pekaren är. Med magneten på hoppar hårkorset till öppning, högsta, lägsta eller stängning."
@@ -524,6 +509,9 @@ msgstr "Valfritt alert()-anrop"
 
 msgid "Any colour you like"
 msgstr "Vilken färg du vill"
+
+msgid "Any cost"
+msgstr ""
 
 msgid "Anzac Day"
 msgstr "Anzacdagen"
@@ -1163,9 +1151,6 @@ msgstr "Ändra {0}"
 msgid "Change|button"
 msgstr "Ändra"
 
-msgid "Channel"
-msgstr "Kanal"
-
 msgid "Channel settings"
 msgstr "Kanalinställningar"
 
@@ -1508,14 +1493,8 @@ msgstr "Köpenhamn"
 msgid "Copied to {name}."
 msgstr "Kopierat till {name}."
 
-msgid "Copied."
-msgstr "Kopierat."
-
 msgid "Coppock Curve"
 msgstr "Coppock-kurva"
-
-msgid "Copy channel"
-msgstr "Kopiera kanal"
 
 msgid "Copy entry"
 msgstr "Kopiera ingång"
@@ -1633,10 +1612,6 @@ msgstr "Det gick inte att läsa {file}: {e}"
 #, message
 msgid "Couldn't rename it: {e}"
 msgstr "Det gick inte att byta namn: {e}"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "Det gick inte att spara kanalen i din nyckelring: {e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1812,9 +1787,6 @@ msgstr "Dataleverantörer"
 
 msgid "Data sources"
 msgstr ""
-
-msgid "Data stopped"
-msgstr "Data stoppad"
 
 msgid "Data window"
 msgstr "Datafönster"
@@ -2198,9 +2170,6 @@ msgstr "Ange ett pris."
 msgid "Enter a quantity above zero."
 msgstr "Ange en kvantitet över noll."
 
-msgid "Enter a value."
-msgstr "Ange ett värde."
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "Ange både stopp- och limitpris."
@@ -2300,7 +2269,7 @@ msgstr "Varje gång"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Allt annat importerades, men den här datorn kan inte spara dessa skript: {0}. Byt namn på dem på den andra enheten och exportera igen."
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2518,6 +2487,9 @@ msgid "Forward one bar"
 msgstr "Framåt en stapel"
 
 msgid "Frankfurt"
+msgstr ""
+
+msgid "Free"
 msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
@@ -2752,9 +2724,6 @@ msgstr "Dölj sidofältet"
 
 msgid "Hide toolbar"
 msgstr "Dölj verktygsfältet"
-
-msgid "High"
-msgstr "Hög"
 
 msgid "High-low"
 msgstr "Högsta-lägsta"
@@ -2993,9 +2962,6 @@ msgstr "Indata delar rad, visar hjälp och blir gråa tills en annan slår på d
 msgid "Inside"
 msgstr "Inuti"
 
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "Installera ntfy-appen på din telefon, prenumerera på kanalen ovan och slå sedan på Mobil i varje larm som ska nå dig. Kanalnamnet är det enda lösenordet: den som känner till det kan läsa dessa aviseringar, så behandla det som ett lösenord. Det skapas på den här datorn och förvaras i din nyckelring."
-
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -3216,12 +3182,6 @@ msgstr "Senaste säkerhetskopian {when}"
 msgid "Last bar"
 msgstr "Senaste stapeln"
 
-msgid "Last mobile alert delivered · {when}"
-msgstr "Senaste mobillarmet levererat · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "Senaste mobillarmet misslyckades · {when} · {0}"
-
 #, message
 msgid "Last rebalanced {0}."
 msgstr "Senast omviktat {0}."
@@ -3294,6 +3254,9 @@ msgstr "Nivåformat"
 
 msgid "Leverage"
 msgstr "Hävstång"
+
+msgid "Licence"
+msgstr ""
 
 msgid "Licenses and attributions"
 msgstr ""
@@ -3456,9 +3419,6 @@ msgstr "Förlustaffärer"
 msgid "Lot size"
 msgstr "Lotstorlek"
 
-msgid "Low"
-msgstr "Låg"
-
 msgid "Lower"
 msgstr "Nedre"
 
@@ -3544,6 +3504,9 @@ msgid "MINUTES"
 msgstr "MINUTER"
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -3780,18 +3743,6 @@ msgstr "Minimera"
 
 msgid "Minutes"
 msgstr "Minuter"
-
-msgid "Mobile"
-msgstr "Mobil"
-
-msgid "Mobile (ntfy)"
-msgstr "Mobil (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "Mobillarm fungerar."
-
-msgid "Mobile priority"
-msgstr "Mobilprioritet"
 
 msgid "Modified Schiff"
 msgstr "Modifierad Schiff"
@@ -4060,9 +4011,6 @@ msgstr "Nya Zeeland"
 msgid "New account"
 msgstr "Nytt konto"
 
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fungera."
-
 msgid "New folder"
 msgstr "Ny mapp"
 
@@ -4095,9 +4043,6 @@ msgstr "Nytt skript"
 
 msgid "New section"
 msgstr "Nytt avsnitt"
-
-msgid "New value"
-msgstr "Nytt värde"
 
 msgid "New workspace"
 msgstr "Ny arbetsyta"
@@ -4190,9 +4135,6 @@ msgstr "Ingen månadshistorik för symbolen."
 msgid "No new prices for {0}"
 msgstr "Inga nya priser på {0}"
 
-msgid "No new value for"
-msgstr "Inget nytt värde på"
-
 #, message
 msgid "No open interest for this symbol."
 msgstr "Inget öppet intresse för den här symbolen."
@@ -4217,9 +4159,6 @@ msgstr "Inga priser: symbolen kan ha bytt namn eller avnoterats. Utelämnad ur i
 msgid "No problems. Running on the chart."
 msgstr "Inga problem. Körs i diagrammet."
 
-msgid "No quiet time"
-msgstr "Ingen tyst tid"
-
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ingen körning uppfyllde villkoren (för få affärer, eller så misslyckades skriptet)."
 
@@ -4237,6 +4176,9 @@ msgstr "Inget avsnitt"
 
 msgid "No sound player found"
 msgstr "Ingen ljudspelare hittades"
+
+msgid "No source matches those filters."
+msgstr ""
 
 msgid "No strategy on the chart"
 msgstr "Ingen strategi i diagrammet"
@@ -4269,9 +4211,6 @@ msgstr "Ingen"
 
 msgid "Norfolk Island"
 msgstr "Norfolkön"
-
-msgid "Normal"
-msgstr "Normal"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4431,12 +4370,6 @@ msgstr "En gång vid stapelns stängning"
 msgid "Only once"
 msgstr "Bara en gång"
 
-msgid "Only with the computer on"
-msgstr "Endast med datorn påslagen"
-
-msgid "Only with the computer on."
-msgstr "Endast med datorn påslagen."
-
 msgid "Only {here}"
 msgstr "Bara {here}"
 
@@ -4526,9 +4459,6 @@ msgstr ""
 
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
-
-msgid "OpenDesk Terminal test"
-msgstr "OpenDesk Terminal-test"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -4674,8 +4604,14 @@ msgstr "PROBLEM"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Betalas mellan långa och korta när nedräkningen tar slut. Positivt: långa betalar korta."
+
+msgid "Paid, with a free plan"
+msgstr ""
 
 msgid "Pane above"
 msgstr "Rutan ovanför"
@@ -5060,9 +4996,6 @@ msgstr "Kvartalsvis"
 msgid "Quicker chart controls"
 msgstr "Snabbare diagramkontroller"
 
-msgid "Quiet between repeats"
-msgstr "Tystnad mellan upprepningar"
-
 msgid "Quieter when markets are shut"
 msgstr "Lugnare när marknaderna är stängda"
 
@@ -5185,9 +5118,6 @@ msgstr "Gör om"
 
 msgid "Refresh"
 msgstr "Uppdatera"
-
-msgid "Regenerate channel"
-msgstr "Skapa kanalen på nytt"
 
 msgid "Regression trend"
 msgstr "Regressionstrend"
@@ -5724,17 +5654,8 @@ msgstr "Skicka ett testmejl"
 msgid "Send a test message"
 msgstr "Skicka ett testmeddelande"
 
-msgid "Send a test notification"
-msgstr "Skicka en testavisering"
-
-msgid "Send alerts to my phone"
-msgstr "Skicka larm till min telefon"
-
 msgid "Send backward"
 msgstr "Flytta bakåt"
-
-msgid "Send the mobile notice"
-msgstr "Skicka mobilaviseringen"
 
 msgid "Send to"
 msgstr "Skicka till"
@@ -5750,9 +5671,6 @@ msgstr "Skickat. Titta i Telegram."
 
 msgid "Sent. Check your inbox."
 msgstr "Skickat. Kolla din inkorg."
-
-msgid "Sent. Check your phone."
-msgstr "Skickat. Kontrollera din telefon."
 
 msgid "Seoul"
 msgstr "Söul"
@@ -5783,12 +5701,6 @@ msgstr "Konfigurera e-post först i Inställningar → Aviseringar."
 
 msgid "Set up email in Settings → Notifications."
 msgstr "Konfigurera e-post i Inställningar → Aviseringar."
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "Ställ först in mobilaviseringar i Inställningar → Aviseringar."
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "Ställ in mobilaviseringar i Inställningar → Aviseringar."
 
 msgid "Settings"
 msgstr "Inställningar"
@@ -6710,6 +6622,9 @@ msgstr "Totalt öppna affärer"
 msgid "Total trades"
 msgstr "Totalt antal affärer"
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr "Handla"
 
@@ -6808,12 +6723,6 @@ msgstr "tis"
 
 msgid "Tuesday"
 msgstr "tisdag"
-
-msgid "Turn it on to make your channel"
-msgstr "Slå på för att skapa din kanal"
-
-msgid "Turn mobile notifications on first."
-msgstr "Slå först på mobilaviseringar."
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "Slå på Stapelförstorare i en strategis Egenskaper så fylls dess stoppar och limiter längs de mindre staplarna i varje stapel, som på TradingView."
@@ -7020,9 +6929,6 @@ msgstr "Upstox: ingen kurs för symbolen."
 
 msgid "Uptrend Highlighter"
 msgstr "Markering av uppåttrend"
-
-msgid "Urgent"
-msgstr "Brådskande"
 
 msgid "Use Exponential MA"
 msgstr "Använd exponentiellt MA"
@@ -7241,9 +7147,6 @@ msgstr "Vad handlar du?"
 msgid "What fired opens its chart"
 msgstr "Utlösta larm öppnar sitt diagram"
 
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "Vad som lämnar den här datorn: aviseringens titel, korta text, prioritet och kategori, skickat till ntfy.sh, som lagrar den i 12 timmar och tillåter 250 aviseringar per dag. Med Google Play-appen kan texten också passera Googles aviseringstjänst. Det finns ingen end-to-end-kryptering och ingen leveransgaranti, så aviseringar innehåller aldrig saldon, adresser, nycklar eller positionsstorlek. Dina larm, regler och data stannar på den här datorn."
-
 msgid "What was here is saved in the backups folder."
 msgstr "Det som fanns är sparat i mappen för säkerhetskopior."
 
@@ -7255,9 +7158,6 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "När en webhook, ett Telegram-meddelande eller ett mejl inte går fram säger larmets rad varför tills det fungerar igen."
-
-msgid "When it happens"
-msgstr "När det händer"
 
 msgid "When it's"
 msgstr "När det är"
@@ -7676,9 +7576,6 @@ msgstr "{0} har inga värden att prova."
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} har osparade ändringar: stäng igen för att kasta dem."
 
-msgid "{0} hours"
-msgstr "{0} timmar"
-
 msgid "{0} left"
 msgstr "{0} kvar"
 
@@ -7823,34 +7720,14 @@ msgstr "{file} finns inte i skriptmappen"
 msgid "{here} and above"
 msgstr "{here} och uppåt"
 
-msgid "{hours} hours"
-msgstr "{hours} timmar"
-
 msgid "{h} h {mm} min"
 msgstr "{h} h {mm} min"
-
-msgid "{h} hours"
-msgstr "{h} timmar"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}: nytt värde"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}: inget nytt värde på {hours} timmar"
 
 msgid "{left} left"
 msgstr "{left} kvar"
 
 msgid "{mm} min"
 msgstr "{mm} min"
-
-msgid "{m} minutes"
-msgstr "{m} minuter"
-
-msgid "{m} minutes after"
-msgstr "{m} minuter efter"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7909,6 +7786,9 @@ msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
 msgstr ""
 
+msgid "{shown} of {total} sources"
+msgstr ""
+
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} staplar, {2} · {3}°"
 
@@ -7963,3 +7843,155 @@ msgstr "{w} fönster × {p} körningar på diagrammets {n} staplar."
 msgid "{w}px"
 msgstr ""
 
+msgid "1 hour after"
+msgstr "1 timme efter"
+
+msgid "15 minutes after"
+msgstr "15 minuter efter"
+
+msgid "30 minutes before the event"
+msgstr "30 minuter före händelsen"
+
+msgid "Alert on this data"
+msgstr "Larm för denna data"
+
+msgid "Also with the computer off"
+msgstr "Även med datorn avstängd"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "Även med datorn avstängd, när vakten är inställd."
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Copied."
+msgstr "Kopierat."
+
+msgid "Copy channel"
+msgstr "Kopiera kanal"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "Det gick inte att spara kanalen i din nyckelring: {e}"
+
+msgid "Data stopped"
+msgstr "Data stoppad"
+
+msgid "Enter a value."
+msgstr "Ange ett värde."
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "Installera ntfy-appen på din telefon, prenumerera på kanalen ovan och slå sedan på Mobil i varje larm som ska nå dig. Kanalnamnet är det enda lösenordet: den som känner till det kan läsa dessa aviseringar, så behandla det som ett lösenord. Det skapas på den här datorn och förvaras i din nyckelring."
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "Senaste mobillarmet levererat · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "Senaste mobillarmet misslyckades · {when} · {0}"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Mobile (ntfy)"
+msgstr "Mobil (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "Mobillarm fungerar."
+
+msgid "Mobile priority"
+msgstr "Mobilprioritet"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fungera."
+
+msgid "New value"
+msgstr "Nytt värde"
+
+msgid "No new value for"
+msgstr "Inget nytt värde på"
+
+msgid "No quiet time"
+msgstr "Ingen tyst tid"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Only with the computer on"
+msgstr "Endast med datorn påslagen"
+
+msgid "Only with the computer on."
+msgstr "Endast med datorn påslagen."
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal-test"
+
+msgid "Quiet between repeats"
+msgstr "Tystnad mellan upprepningar"
+
+msgid "Regenerate channel"
+msgstr "Skapa kanalen på nytt"
+
+msgid "Send a test notification"
+msgstr "Skicka en testavisering"
+
+msgid "Send alerts to my phone"
+msgstr "Skicka larm till min telefon"
+
+msgid "Send the mobile notice"
+msgstr "Skicka mobilaviseringen"
+
+msgid "Sent. Check your phone."
+msgstr "Skickat. Kontrollera din telefon."
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "Ställ först in mobilaviseringar i Inställningar → Aviseringar."
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "Ställ in mobilaviseringar i Inställningar → Aviseringar."
+
+msgid "Turn it on to make your channel"
+msgstr "Slå på för att skapa din kanal"
+
+msgid "Turn mobile notifications on first."
+msgstr "Slå först på mobilaviseringar."
+
+msgid "Urgent"
+msgstr "Brådskande"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "Vad som lämnar den här datorn: aviseringens titel, korta text, prioritet och kategori, skickat till ntfy.sh, som lagrar den i 12 timmar och tillåter 250 aviseringar per dag. Med Google Play-appen kan texten också passera Googles aviseringstjänst. Det finns ingen end-to-end-kryptering och ingen leveransgaranti, så aviseringar innehåller aldrig saldon, adresser, nycklar eller positionsstorlek. Dina larm, regler och data stannar på den här datorn."
+
+msgid "When it happens"
+msgstr "När det händer"
+
+msgid "{0} hours"
+msgstr "{0} timmar"
+
+msgid "{hours} hours"
+msgstr "{hours} timmar"
+
+msgid "{h} hours"
+msgstr "{h} timmar"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: nytt värde"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: inget nytt värde på {hours} timmar"
+
+msgid "{m} minutes"
+msgstr "{m} minuter"
+
+msgid "{m} minutes after"
+msgstr "{m} minuter efter"

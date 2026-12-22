@@ -95,9 +95,6 @@ msgstr "1日"
 msgid "1 hour"
 msgstr "1時間"
 
-msgid "1 hour after"
-msgstr "1時間後"
-
 msgid "1 minute"
 msgstr "1分"
 
@@ -119,9 +116,6 @@ msgstr "1銘柄"
 msgid "1 week"
 msgstr "1週間"
 
-msgid "15 minutes after"
-msgstr "15分後"
-
 msgid "1M return"
 msgstr "1か月リターン"
 
@@ -142,9 +136,6 @@ msgstr "24時間出来高"
 
 msgid "24h volume"
 msgstr "24時間出来高"
-
-msgid "30 minutes before the event"
-msgstr "イベントの30分前"
 
 msgid "3M return"
 msgstr "3か月リターン"
@@ -389,9 +380,6 @@ msgstr "アラート"
 msgid "Alert lines"
 msgstr "アラートライン"
 
-msgid "Alert on this data"
-msgstr "このデータのアラート"
-
 msgid "Alert or line from the price scale"
 msgstr "価格スケールからアラートや水平線"
 
@@ -425,6 +413,9 @@ msgstr "死者の日"
 msgid "All bars"
 msgstr "全バー"
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr "すべて確認済み"
 
@@ -452,12 +443,6 @@ msgstr "開いているチャートも、すべてのワークスペースで変
 
 msgid "Also used by {0}"
 msgstr "{0}でも使用中"
-
-msgid "Also with the computer off"
-msgstr "コンピューターがオフでも"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "ウォッチャーを設定すれば、コンピューターがオフでも。"
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V などの 1 点ツールは、ポインターのある位置に描画します。マグネットがオンのときは、十字線が始値・高値・安値・終値に吸い付きます。"
@@ -524,6 +509,9 @@ msgstr "任意のalert()呼び出し"
 
 msgid "Any colour you like"
 msgstr "好きな色を選べます"
+
+msgid "Any cost"
+msgstr ""
 
 msgid "Anzac Day"
 msgstr "アンザック・デー"
@@ -1163,9 +1151,6 @@ msgstr "{0}を変更"
 msgid "Change|button"
 msgstr "変更"
 
-msgid "Channel"
-msgstr "チャンネル"
-
 msgid "Channel settings"
 msgstr "チャネル設定"
 
@@ -1508,14 +1493,8 @@ msgstr "コペンハーゲン"
 msgid "Copied to {name}."
 msgstr "{name}にコピーしました。"
 
-msgid "Copied."
-msgstr "コピーしました。"
-
 msgid "Coppock Curve"
 msgstr "コポック曲線"
-
-msgid "Copy channel"
-msgstr "チャンネルをコピー"
 
 msgid "Copy entry"
 msgstr "エントリーをコピー"
@@ -1633,10 +1612,6 @@ msgstr "{file}を読み込めません: {e}"
 #, message
 msgid "Couldn't rename it: {e}"
 msgstr "名前を変更できません: {e}"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1812,9 +1787,6 @@ msgstr "データプロバイダー"
 
 msgid "Data sources"
 msgstr ""
-
-msgid "Data stopped"
-msgstr "データ停止"
 
 msgid "Data window"
 msgstr "データウィンドウ"
@@ -2198,9 +2170,6 @@ msgstr "価格を入力してください。"
 msgid "Enter a quantity above zero."
 msgstr "0より大きい数量を入力してください。"
 
-msgid "Enter a value."
-msgstr "値を入力してください。"
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "逆指値と指値の両方を入力してください。"
@@ -2300,7 +2269,7 @@ msgstr "毎回"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "ほかはすべて取り込みましたが、このコンピューターでは次のスクリプトを保存できません: {0}。もう一方のデバイスで名前を変えて再度エクスポートしてください。"
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2519,6 +2488,9 @@ msgstr "1本進める"
 
 msgid "Frankfurt"
 msgstr "フランクフルト"
+
+msgid "Free"
+msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
 msgstr ""
@@ -2752,9 +2724,6 @@ msgstr "サイドバーを隠す"
 
 msgid "Hide toolbar"
 msgstr "ツールバーを隠す"
-
-msgid "High"
-msgstr "高"
 
 msgid "High-low"
 msgstr "高値-安値"
@@ -2993,9 +2962,6 @@ msgstr "入力は行を共有し、ヘルプを表示し、別の入力がオン
 msgid "Inside"
 msgstr "内側"
 
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
-
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -3216,12 +3182,6 @@ msgstr "前回のバックアップ {when}"
 msgid "Last bar"
 msgstr "最新の足"
 
-msgid "Last mobile alert delivered · {when}"
-msgstr "最後のモバイルアラートを配信 · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "最後のモバイルアラートが失敗 · {when} · {0}"
-
 #, message
 msgid "Last rebalanced {0}."
 msgstr "前回のリバランス: {0}。"
@@ -3294,6 +3254,9 @@ msgstr "水準の形式"
 
 msgid "Leverage"
 msgstr "レバレッジ"
+
+msgid "Licence"
+msgstr ""
 
 msgid "Licenses and attributions"
 msgstr ""
@@ -3456,9 +3419,6 @@ msgstr "負けトレード"
 msgid "Lot size"
 msgstr "ロットサイズ"
 
-msgid "Low"
-msgstr "低"
-
 msgid "Lower"
 msgstr "下限"
 
@@ -3544,6 +3504,9 @@ msgid "MINUTES"
 msgstr "分"
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -3780,18 +3743,6 @@ msgstr "最小化"
 
 msgid "Minutes"
 msgstr "分"
-
-msgid "Mobile"
-msgstr "モバイル"
-
-msgid "Mobile (ntfy)"
-msgstr "モバイル (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "モバイルアラートは動作しています。"
-
-msgid "Mobile priority"
-msgstr "モバイルのゆうせん度"
 
 msgid "Modified Schiff"
 msgstr "修正シフ"
@@ -4060,9 +4011,6 @@ msgstr "ニュージーランド"
 msgid "New account"
 msgstr "新しい口座"
 
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
-
 msgid "New folder"
 msgstr "新しいフォルダー"
 
@@ -4095,9 +4043,6 @@ msgstr "新しいスクリプト"
 
 msgid "New section"
 msgstr "新しいセクション"
-
-msgid "New value"
-msgstr "新しい値"
 
 msgid "New workspace"
 msgstr "新しいワークスペース"
@@ -4190,9 +4135,6 @@ msgstr "この銘柄の月次履歴はありません。"
 msgid "No new prices for {0}"
 msgstr "{0}間、新しい価格がありません"
 
-msgid "No new value for"
-msgstr "新しい値なし"
-
 #, message
 msgid "No open interest for this symbol."
 msgstr "この銘柄のオープンインタレストはありません。"
@@ -4217,9 +4159,6 @@ msgstr "価格なし: ティッカーの変更または上場廃止の可能性�
 msgid "No problems. Running on the chart."
 msgstr "問題はありません。チャートで実行中です。"
 
-msgid "No quiet time"
-msgstr "静けさ時間なし"
-
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
 
@@ -4237,6 +4176,9 @@ msgstr "セクションなし"
 
 msgid "No sound player found"
 msgstr "サウンドプレーヤーが見つかりません"
+
+msgid "No source matches those filters."
+msgstr ""
 
 msgid "No strategy on the chart"
 msgstr "チャートにストラテジーがありません"
@@ -4269,9 +4211,6 @@ msgstr "なし"
 
 msgid "Norfolk Island"
 msgstr "ノーフォーク島"
-
-msgid "Normal"
-msgstr "通常"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4431,12 +4370,6 @@ msgstr "足の確定時に1回"
 msgid "Only once"
 msgstr "1回のみ"
 
-msgid "Only with the computer on"
-msgstr "コンピューターがオンのときのみ"
-
-msgid "Only with the computer on."
-msgstr "コンピューターがオンのときのみ。"
-
 msgid "Only {here}"
 msgstr "{here} のみ"
 
@@ -4526,9 +4459,6 @@ msgstr ""
 
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
-
-msgid "OpenDesk Terminal test"
-msgstr "OpenDesk Terminal テスト"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -4674,8 +4604,14 @@ msgstr "問題"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "カウントダウン終了時にロングとショートの間で支払われます。プラスならロングがショートに支払います。"
+
+msgid "Paid, with a free plan"
+msgstr ""
 
 msgid "Pane above"
 msgstr "上のペイン"
@@ -5060,9 +4996,6 @@ msgstr "四半期"
 msgid "Quicker chart controls"
 msgstr "チャート操作がもっと手軽に"
 
-msgid "Quiet between repeats"
-msgstr "くりかえしの間の静けさ"
-
 msgid "Quieter when markets are shut"
 msgstr "市場が閉まっているときは控えめに"
 
@@ -5185,9 +5118,6 @@ msgstr "やり直す"
 
 msgid "Refresh"
 msgstr "更新"
-
-msgid "Regenerate channel"
-msgstr "チャンネルを再生成"
 
 msgid "Regression trend"
 msgstr "回帰トレンド"
@@ -5724,17 +5654,8 @@ msgstr "テストメールを送信"
 msgid "Send a test message"
 msgstr "テストメッセージを送信"
 
-msgid "Send a test notification"
-msgstr "テスト通知を送信"
-
-msgid "Send alerts to my phone"
-msgstr "スマートフォンにアラートを送信"
-
 msgid "Send backward"
 msgstr "背面へ移動"
-
-msgid "Send the mobile notice"
-msgstr "モバイル通知を送信"
 
 msgid "Send to"
 msgstr "送信先"
@@ -5750,9 +5671,6 @@ msgstr "送信しました。Telegram を確認してください。"
 
 msgid "Sent. Check your inbox."
 msgstr "送信しました。受信トレイを確認してください。"
-
-msgid "Sent. Check your phone."
-msgstr "送信しました。スマートフォンを確認してください。"
 
 msgid "Seoul"
 msgstr "ソウル"
@@ -5783,12 +5701,6 @@ msgstr "先に 設定 → 通知 でメールを設定してください。"
 
 msgid "Set up email in Settings → Notifications."
 msgstr "設定 → 通知 でメールを設定してください。"
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "まず設定 → 通知でモバイル通知を設定してください。"
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "設定 → 通知でモバイル通知を設定してください。"
 
 msgid "Settings"
 msgstr "設定"
@@ -6710,6 +6622,9 @@ msgstr "未決済トレード数"
 msgid "Total trades"
 msgstr "総トレード数"
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr "取引"
 
@@ -6808,12 +6723,6 @@ msgstr "火"
 
 msgid "Tuesday"
 msgstr "火曜日"
-
-msgid "Turn it on to make your channel"
-msgstr "オンにしてチャンネルを作成"
-
-msgid "Turn mobile notifications on first."
-msgstr "まずモバイル通知をオンにしてください。"
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "ストラテジーのプロパティでバーマグニファイアをオンにすると、ストップや指値が各バーの中の小さいバーに沿って約定します。TradingView と同じです。"
@@ -7020,9 +6929,6 @@ msgstr "Upstox: この銘柄の気配がありません。"
 
 msgid "Uptrend Highlighter"
 msgstr "上昇トレンドの強調"
-
-msgid "Urgent"
-msgstr "きんきゅう"
 
 msgid "Use Exponential MA"
 msgstr "指数MAを使う"
@@ -7241,9 +7147,6 @@ msgstr "何を取引しますか?"
 msgid "What fired opens its chart"
 msgstr "発動したアラートからチャートへ"
 
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "このコンピューターから出るもの: 通知のタイトル、短い本文、ゆうせん度、カテゴリ。ntfy.shに送信され、12時間キャッシュされ、1日250件まで許可されます。Google Playアプリでは、本文がGoogleの通知サービスを経由することもあります。エンドツーエンド暗号化も配信保証もないため、通知に残高、アドレス、キー、ポジションサイズが含まれることはありません。アラート、ルール、データはこのコンピューターに残ります。"
-
 msgid "What was here is saved in the backups folder."
 msgstr "以前の内容はバックアップフォルダーに保存されています。"
 
@@ -7255,9 +7158,6 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "Webhook、Telegram メッセージ、メールが届かないと、アラートの行に理由が表示されます。再び届くまで表示されます。"
-
-msgid "When it happens"
-msgstr "発生したとき"
 
 msgid "When it's"
 msgstr "条件"
@@ -7676,9 +7576,6 @@ msgstr "{0}に試す値がありません。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0}に未保存の変更があります。もう一度閉じると破棄します。"
 
-msgid "{0} hours"
-msgstr "{0}時間"
-
 msgid "{0} left"
 msgstr "残り{0}"
 
@@ -7823,34 +7720,14 @@ msgstr "{file}はスクリプトフォルダーにありません"
 msgid "{here} and above"
 msgstr "{here} 以上"
 
-msgid "{hours} hours"
-msgstr "{hours}時間"
-
 msgid "{h} h {mm} min"
 msgstr "{h}時間{mm}分"
-
-msgid "{h} hours"
-msgstr "{h}時間"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}: 新しい値"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}: {hours}時間新しい値なし"
 
 msgid "{left} left"
 msgstr "残り{left}"
 
 msgid "{mm} min"
 msgstr "{mm}分"
-
-msgid "{m} minutes"
-msgstr "{m}分"
-
-msgid "{m} minutes after"
-msgstr "{m}分後"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7909,6 +7786,9 @@ msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
 msgstr ""
 
+msgid "{shown} of {total} sources"
+msgstr ""
+
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars}本、{2} · {3}°"
 
@@ -7963,3 +7843,155 @@ msgstr "チャートの{n}本で、{w}期間 × {p}回。"
 msgid "{w}px"
 msgstr ""
 
+msgid "1 hour after"
+msgstr "1時間後"
+
+msgid "15 minutes after"
+msgstr "15分後"
+
+msgid "30 minutes before the event"
+msgstr "イベントの30分前"
+
+msgid "Alert on this data"
+msgstr "このデータのアラート"
+
+msgid "Also with the computer off"
+msgstr "コンピューターがオフでも"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "ウォッチャーを設定すれば、コンピューターがオフでも。"
+
+msgid "Channel"
+msgstr "チャンネル"
+
+msgid "Copied."
+msgstr "コピーしました。"
+
+msgid "Copy channel"
+msgstr "チャンネルをコピー"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
+
+msgid "Data stopped"
+msgstr "データ停止"
+
+msgid "Enter a value."
+msgstr "値を入力してください。"
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
+
+msgid "High"
+msgstr "高"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "最後のモバイルアラートを配信 · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "最後のモバイルアラートが失敗 · {when} · {0}"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Mobile"
+msgstr "モバイル"
+
+msgid "Mobile (ntfy)"
+msgstr "モバイル (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "モバイルアラートは動作しています。"
+
+msgid "Mobile priority"
+msgstr "モバイルのゆうせん度"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
+
+msgid "New value"
+msgstr "新しい値"
+
+msgid "No new value for"
+msgstr "新しい値なし"
+
+msgid "No quiet time"
+msgstr "静けさ時間なし"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Only with the computer on"
+msgstr "コンピューターがオンのときのみ"
+
+msgid "Only with the computer on."
+msgstr "コンピューターがオンのときのみ。"
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal テスト"
+
+msgid "Quiet between repeats"
+msgstr "くりかえしの間の静けさ"
+
+msgid "Regenerate channel"
+msgstr "チャンネルを再生成"
+
+msgid "Send a test notification"
+msgstr "テスト通知を送信"
+
+msgid "Send alerts to my phone"
+msgstr "スマートフォンにアラートを送信"
+
+msgid "Send the mobile notice"
+msgstr "モバイル通知を送信"
+
+msgid "Sent. Check your phone."
+msgstr "送信しました。スマートフォンを確認してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "まず設定 → 通知でモバイル通知を設定してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "設定 → 通知でモバイル通知を設定してください。"
+
+msgid "Turn it on to make your channel"
+msgstr "オンにしてチャンネルを作成"
+
+msgid "Turn mobile notifications on first."
+msgstr "まずモバイル通知をオンにしてください。"
+
+msgid "Urgent"
+msgstr "きんきゅう"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "このコンピューターから出るもの: 通知のタイトル、短い本文、ゆうせん度、カテゴリ。ntfy.shに送信され、12時間キャッシュされ、1日250件まで許可されます。Google Playアプリでは、本文がGoogleの通知サービスを経由することもあります。エンドツーエンド暗号化も配信保証もないため、通知に残高、アドレス、キー、ポジションサイズが含まれることはありません。アラート、ルール、データはこのコンピューターに残ります。"
+
+msgid "When it happens"
+msgstr "発生したとき"
+
+msgid "{0} hours"
+msgstr "{0}時間"
+
+msgid "{hours} hours"
+msgstr "{hours}時間"
+
+msgid "{h} hours"
+msgstr "{h}時間"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: 新しい値"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: {hours}時間新しい値なし"
+
+msgid "{m} minutes"
+msgstr "{m}分"
+
+msgid "{m} minutes after"
+msgstr "{m}分後"

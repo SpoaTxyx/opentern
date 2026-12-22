@@ -95,9 +95,6 @@ msgstr "1 दिन"
 msgid "1 hour"
 msgstr "1 घंटा"
 
-msgid "1 hour after"
-msgstr "1 घंटा बाद"
-
 msgid "1 minute"
 msgstr "1 मिनट"
 
@@ -119,9 +116,6 @@ msgstr "1 सिंबल"
 msgid "1 week"
 msgstr "1 सप्ताह"
 
-msgid "15 minutes after"
-msgstr "15 मिनट बाद"
-
 msgid "1M return"
 msgstr "1 माह रिटर्न"
 
@@ -142,9 +136,6 @@ msgstr "24घं वॉल्यूम"
 
 msgid "24h volume"
 msgstr "24घं वॉल्यूम"
-
-msgid "30 minutes before the event"
-msgstr "घटना से 30 मिनट पहले"
 
 msgid "3M return"
 msgstr "3 माह रिटर्न"
@@ -389,9 +380,6 @@ msgstr "अलर्ट"
 msgid "Alert lines"
 msgstr "अलर्ट रेखाएँ"
 
-msgid "Alert on this data"
-msgstr "इस डेटा पर अलर्ट"
-
 msgid "Alert or line from the price scale"
 msgstr "प्राइस स्केल से अलर्ट या रेखा"
 
@@ -425,6 +413,9 @@ msgstr "ऑल सोल्स डे"
 msgid "All bars"
 msgstr "सभी बार"
 
+msgid "All categories"
+msgstr ""
+
 msgid "All caught up"
 msgstr "सब देख लिया"
 
@@ -452,12 +443,6 @@ msgstr "पहले से खुले चार्ट भी बदलें,
 
 msgid "Also used by {0}"
 msgstr "{0} भी इसका उपयोग करता है"
-
-msgid "Also with the computer off"
-msgstr "कंप्यूटर बंद होने पर भी"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "कंप्यूटर बंद होने पर भी, जब वॉचर सेट हो जाए।"
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V और बाकी एक-पॉइंट टूल वहीं ड्रॉ करते हैं जहाँ पॉइंटर है। मैग्नेट चालू होने पर क्रॉसहेयर ओपन, हाई, लो या क्लोज़ पर जाकर टिकता है।"
@@ -524,6 +509,9 @@ msgstr "कोई भी alert() कॉल"
 
 msgid "Any colour you like"
 msgstr "जो रंग चाहें"
+
+msgid "Any cost"
+msgstr ""
 
 msgid "Anzac Day"
 msgstr "एंज़ैक दिवस"
@@ -1163,9 +1151,6 @@ msgstr "{0} बदलें"
 msgid "Change|button"
 msgstr "बदलें"
 
-msgid "Channel"
-msgstr "चैनल"
-
 msgid "Channel settings"
 msgstr "चैनल सेटिंग्स"
 
@@ -1508,14 +1493,8 @@ msgstr "कोपेनहेगन"
 msgid "Copied to {name}."
 msgstr "{name} में कॉपी हुआ।"
 
-msgid "Copied."
-msgstr "कॉपी हो गया।"
-
 msgid "Coppock Curve"
 msgstr "कॉपॉक कर्व"
-
-msgid "Copy channel"
-msgstr "चैनल कॉपी करें"
 
 msgid "Copy entry"
 msgstr "एंट्री कॉपी करें"
@@ -1633,10 +1612,6 @@ msgstr "{file} नहीं पढ़ी जा सकी: {e}"
 #, message
 msgid "Couldn't rename it: {e}"
 msgstr "नाम नहीं बदला जा सका: {e}"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "चैनल आपके कीचेन में सहेजा नहीं जा सका: {e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1812,9 +1787,6 @@ msgstr "डेटा प्रदाता"
 
 msgid "Data sources"
 msgstr ""
-
-msgid "Data stopped"
-msgstr "डेटा रुका हुआ"
 
 msgid "Data window"
 msgstr "डेटा विंडो"
@@ -2198,9 +2170,6 @@ msgstr "भाव डालें।"
 msgid "Enter a quantity above zero."
 msgstr "शून्य से अधिक मात्रा डालें।"
 
-msgid "Enter a value."
-msgstr "एक मान दर्ज करें।"
-
 #, message
 msgid "Enter both the stop and the limit price."
 msgstr "स्टॉप और लिमिट दोनों भाव डालें।"
@@ -2300,7 +2269,7 @@ msgstr "हर बार"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "बाकी सब आ गया, पर यह कंप्यूटर ये स्क्रिप्ट नहीं सहेज सकता: {0}। दूसरे डिवाइस पर नाम बदलकर फिर निर्यात करें।"
 
-msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2519,6 +2488,9 @@ msgstr "एक बार आगे"
 
 msgid "Frankfurt"
 msgstr "फ़्रैंकफ़र्ट"
+
+msgid "Free"
+msgstr ""
 
 msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
 msgstr ""
@@ -2752,9 +2724,6 @@ msgstr "साइडबार छिपाएँ"
 
 msgid "Hide toolbar"
 msgstr "टूलबार छिपाएँ"
-
-msgid "High"
-msgstr "उच्च"
 
 msgid "High-low"
 msgstr "उच्च-निम्न"
@@ -2993,9 +2962,6 @@ msgstr "इनपुट एक पंक्ति साझा करते ह�
 msgid "Inside"
 msgstr "अंदर"
 
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "अपने फ़ोन पर ntfy ऐप इंस्टॉल करें, ऊपर दिए चैनल की सदस्यता लें, फिर हर उस अलर्ट में मोबाइल चालू करें जो आप तक पहुँचना चाहिए। चैनल का नाम ही एकमात्र पासवर्ड है: जो इसे जानता है वह ये सूचनाएँ पढ़ सकता है, इसलिए इसे पासवर्ड जैसा ही समझें। यह इसी कंप्यूटर पर बनता है और आपके कीचेन में रहता है।"
-
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -3216,12 +3182,6 @@ msgstr "पिछला बैकअप {when}"
 msgid "Last bar"
 msgstr "आख़िरी बार"
 
-msgid "Last mobile alert delivered · {when}"
-msgstr "आखिरी मोबाइल अलर्ट पहुँचा · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "आखिरी मोबाइल अलर्ट विफल · {when} · {0}"
-
 #, message
 msgid "Last rebalanced {0}."
 msgstr "पिछला पुनर्संतुलन {0}।"
@@ -3294,6 +3254,9 @@ msgstr "स्तर प्रारूप"
 
 msgid "Leverage"
 msgstr "लीवरेज"
+
+msgid "Licence"
+msgstr ""
 
 msgid "Licenses and attributions"
 msgstr ""
@@ -3456,9 +3419,6 @@ msgstr "हानि वाले ट्रेड"
 msgid "Lot size"
 msgstr "लॉट साइज़"
 
-msgid "Low"
-msgstr "निम्न"
-
 msgid "Lower"
 msgstr "निचला"
 
@@ -3544,6 +3504,9 @@ msgid "MINUTES"
 msgstr "मिनट"
 
 msgid "MR"
+msgstr ""
+
+msgid "Macro"
 msgstr ""
 
 #, message
@@ -3780,18 +3743,6 @@ msgstr "छोटा करें"
 
 msgid "Minutes"
 msgstr "मिनट"
-
-msgid "Mobile"
-msgstr "मोबाइल"
-
-msgid "Mobile (ntfy)"
-msgstr "मोबाइल (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "मोबाइल अलर्ट काम कर रहे हैं।"
-
-msgid "Mobile priority"
-msgstr "मोबाइल प्राथमिकता"
 
 msgid "Modified Schiff"
 msgstr "मॉडिफ़ाइड शिफ़"
@@ -4060,9 +4011,6 @@ msgstr "न्यूज़ीलैंड"
 msgid "New account"
 msgstr "नया खाता"
 
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "नया चैनल बन गया। ntfy ऐप में इसकी सदस्यता लें; पुराना काम करना बंद कर देगा।"
-
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
 
@@ -4095,9 +4043,6 @@ msgstr "नई स्क्रिप्ट"
 
 msgid "New section"
 msgstr "नया सेक्शन"
-
-msgid "New value"
-msgstr "नया मान"
 
 msgid "New workspace"
 msgstr "नया वर्कस्पेस"
@@ -4190,9 +4135,6 @@ msgstr "इस सिंबल का मासिक इतिहास नह�
 msgid "No new prices for {0}"
 msgstr "{0} से नया भाव नहीं"
 
-msgid "No new value for"
-msgstr "इतने समय से कोई नया मान नहीं"
-
 #, message
 msgid "No open interest for this symbol."
 msgstr "इस सिंबल का ओपन इंटरेस्ट नहीं है।"
@@ -4217,9 +4159,6 @@ msgstr "भाव नहीं: टिकर का नाम बदला य�
 msgid "No problems. Running on the chart."
 msgstr "कोई समस्या नहीं। चार्ट पर चल रही है।"
 
-msgid "No quiet time"
-msgstr "कोई शांत समय नहीं"
-
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "कोई रन शर्तें पूरी नहीं कर सका (ट्रेड बहुत कम या स्क्रिप्ट विफल)।"
 
@@ -4237,6 +4176,9 @@ msgstr "कोई सेक्शन नहीं"
 
 msgid "No sound player found"
 msgstr "कोई साउंड प्लेयर नहीं मिला"
+
+msgid "No source matches those filters."
+msgstr ""
 
 msgid "No strategy on the chart"
 msgstr "चार्ट पर कोई स्ट्रैटेजी नहीं"
@@ -4269,9 +4211,6 @@ msgstr "कोई नहीं"
 
 msgid "Norfolk Island"
 msgstr "नॉरफ़ॉक द्वीप"
-
-msgid "Normal"
-msgstr "सामान्य"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4431,12 +4370,6 @@ msgstr "बार बंद होने पर एक बार"
 msgid "Only once"
 msgstr "केवल एक बार"
 
-msgid "Only with the computer on"
-msgstr "केवल कंप्यूटर चालू होने पर"
-
-msgid "Only with the computer on."
-msgstr "केवल कंप्यूटर चालू होने पर।"
-
 msgid "Only {here}"
 msgstr "केवल {here}"
 
@@ -4526,9 +4459,6 @@ msgstr ""
 
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
-
-msgid "OpenDesk Terminal test"
-msgstr "OpenDesk Terminal परीक्षण"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -4674,8 +4604,14 @@ msgstr "समस्याएँ"
 msgid "PVT"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "उलटी गिनती के अंत में लॉन्ग और शॉर्ट के बीच भुगतान। धनात्मक: लॉन्ग शॉर्ट को देते हैं।"
+
+msgid "Paid, with a free plan"
+msgstr ""
 
 msgid "Pane above"
 msgstr "ऊपर का पेन"
@@ -5060,9 +4996,6 @@ msgstr "त्रैमासिक"
 msgid "Quicker chart controls"
 msgstr "चार्ट के तेज़ कंट्रोल"
 
-msgid "Quiet between repeats"
-msgstr "दोहराव के बीच शांति"
-
 msgid "Quieter when markets are shut"
 msgstr "बाज़ार बंद होने पर शांत"
 
@@ -5185,9 +5118,6 @@ msgstr "फिर करें"
 
 msgid "Refresh"
 msgstr "ताज़ा करें"
-
-msgid "Regenerate channel"
-msgstr "चैनल फिर से बनाएँ"
 
 msgid "Regression trend"
 msgstr "रिग्रेशन ट्रेंड"
@@ -5724,17 +5654,8 @@ msgstr "परीक्षण ईमेल भेजें"
 msgid "Send a test message"
 msgstr "टेस्ट संदेश भेजें"
 
-msgid "Send a test notification"
-msgstr "परीक्षण सूचना भेजें"
-
-msgid "Send alerts to my phone"
-msgstr "मेरे फ़ोन पर अलर्ट भेजें"
-
 msgid "Send backward"
 msgstr "पीछे भेजें"
-
-msgid "Send the mobile notice"
-msgstr "मोबाइल सूचना भेजें"
 
 msgid "Send to"
 msgstr "प्राप्तकर्ता"
@@ -5750,9 +5671,6 @@ msgstr "भेज दिया। Telegram देखें।"
 
 msgid "Sent. Check your inbox."
 msgstr "भेजा गया। अपना इनबॉक्स देखें।"
-
-msgid "Sent. Check your phone."
-msgstr "भेज दिया गया। अपना फ़ोन देखें।"
 
 msgid "Seoul"
 msgstr "सोल"
@@ -5783,12 +5701,6 @@ msgstr "पहले सेटिंग्स → सूचनाएँ मे�
 
 msgid "Set up email in Settings → Notifications."
 msgstr "सेटिंग्स → सूचनाएँ में ईमेल सेट करें।"
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "पहले सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
 
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -6710,6 +6622,9 @@ msgstr "कुल खुले ट्रेड"
 msgid "Total trades"
 msgstr "कुल ट्रेड"
 
+msgid "TradFi"
+msgstr ""
+
 msgid "Trade"
 msgstr "ट्रेड"
 
@@ -6808,12 +6723,6 @@ msgstr "मंगल"
 
 msgid "Tuesday"
 msgstr "मंगलवार"
-
-msgid "Turn it on to make your channel"
-msgstr "अपना चैनल बनाने के लिए इसे चालू करें"
-
-msgid "Turn mobile notifications on first."
-msgstr "पहले मोबाइल सूचनाएँ चालू करें।"
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "किसी रणनीति के गुण में बार मैग्निफ़ायर चालू करें, और उसके स्टॉप और लिमिट हर बार के अंदर के छोटे बार के साथ भरते हैं, जैसे TradingView पर।"
@@ -7020,9 +6929,6 @@ msgstr "Upstox: इस सिंबल का भाव नहीं है।"
 
 msgid "Uptrend Highlighter"
 msgstr "अपट्रेंड हाइलाइटर"
-
-msgid "Urgent"
-msgstr "अत्यावश्यक"
 
 msgid "Use Exponential MA"
 msgstr "एक्सपोनेंशियल MA इस्तेमाल करें"
@@ -7241,9 +7147,6 @@ msgstr "आप क्या ट्रेड करते हैं?"
 msgid "What fired opens its chart"
 msgstr "जो अलर्ट बजा, उसका चार्ट खुलता है"
 
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "इस कंप्यूटर से क्या बाहर जाता है: सूचना का शीर्षक, उसका छोटा पाठ, प्राथमिकता और श्रेणी, ntfy.sh को भेजा जाता है, जो इसे 12 घंटे रखता है और प्रतिदिन 250 सूचनाओं की अनुमति देता है। Google Play ऐप के साथ पाठ Google की सूचना सेवा से भी जा सकता है। कोई एंड-टू-एंड एन्क्रिप्शन या डिलीवरी की गारंटी नहीं है, इसलिए सूचनाओं में कभी शेष, पते, कुंजियाँ या स्थिति का आकार नहीं होता। आपके अलर्ट, नियम और डेटा इसी कंप्यूटर पर रहते हैं।"
-
 msgid "What was here is saved in the backups folder."
 msgstr "पहले जो था वह बैकअप फ़ोल्डर में सहेजा है।"
 
@@ -7255,9 +7158,6 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "जब कोई वेबहुक, Telegram संदेश या ईमेल नहीं पहुँचता, तो अलर्ट की पंक्ति बताती है क्यों, जब तक वह फिर से काम न करे।"
-
-msgid "When it happens"
-msgstr "जब यह हो"
 
 msgid "When it's"
 msgstr "जब यह"
@@ -7676,9 +7576,6 @@ msgstr "{0} में आज़माने के लिए मान नही
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} में बिना सहेजे बदलाव हैं: छोड़ने के लिए फिर बंद करें।"
 
-msgid "{0} hours"
-msgstr "{0} घंटे"
-
 msgid "{0} left"
 msgstr "{0} बाकी"
 
@@ -7823,34 +7720,14 @@ msgstr "{file} स्क्रिप्ट फ़ोल्डर में न�
 msgid "{here} and above"
 msgstr "{here} और ऊपर"
 
-msgid "{hours} hours"
-msgstr "{hours} घंटे"
-
 msgid "{h} h {mm} min"
 msgstr "{h} घं {mm} मि"
-
-msgid "{h} hours"
-msgstr "{h} घंटे"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}: नया मान"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}: {hours} घंटे से कोई नया मान नहीं"
 
 msgid "{left} left"
 msgstr "{left} बाकी"
 
 msgid "{mm} min"
 msgstr "{mm} मि"
-
-msgid "{m} minutes"
-msgstr "{m} मिनट"
-
-msgid "{m} minutes after"
-msgstr "{m} मिनट बाद"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7909,6 +7786,9 @@ msgstr "चार्ट के {n} बार पर {combos} संयोजन�
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED needs your free key in Settings → Data providers; ECB and Eurostat need none)."
 msgstr ""
 
+msgid "{shown} of {total} sources"
+msgstr ""
+
 msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
 msgstr "{sign}{0} ({1})\n{bars} बार, {2} · {3}°"
 
@@ -7963,3 +7843,155 @@ msgstr "चार्ट के {n} बार पर {w} विंडो × {p} �
 msgid "{w}px"
 msgstr ""
 
+msgid "1 hour after"
+msgstr "1 घंटा बाद"
+
+msgid "15 minutes after"
+msgstr "15 मिनट बाद"
+
+msgid "30 minutes before the event"
+msgstr "घटना से 30 मिनट पहले"
+
+msgid "Alert on this data"
+msgstr "इस डेटा पर अलर्ट"
+
+msgid "Also with the computer off"
+msgstr "कंप्यूटर बंद होने पर भी"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "कंप्यूटर बंद होने पर भी, जब वॉचर सेट हो जाए।"
+
+msgid "Channel"
+msgstr "चैनल"
+
+msgid "Copied."
+msgstr "कॉपी हो गया।"
+
+msgid "Copy channel"
+msgstr "चैनल कॉपी करें"
+
+#, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "चैनल आपके कीचेन में सहेजा नहीं जा सका: {e}"
+
+msgid "Data stopped"
+msgstr "डेटा रुका हुआ"
+
+msgid "Enter a value."
+msgstr "एक मान दर्ज करें।"
+
+msgid "Everything that can feed the terminal, and whether it is connected on this                  computer. Connected means a saved key that checks out, or a source that needs                  no key; the date is its last successful sync here."
+msgstr ""
+
+msgid "High"
+msgstr "उच्च"
+
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "अपने फ़ोन पर ntfy ऐप इंस्टॉल करें, ऊपर दिए चैनल की सदस्यता लें, फिर हर उस अलर्ट में मोबाइल चालू करें जो आप तक पहुँचना चाहिए। चैनल का नाम ही एकमात्र पासवर्ड है: जो इसे जानता है वह ये सूचनाएँ पढ़ सकता है, इसलिए इसे पासवर्ड जैसा ही समझें। यह इसी कंप्यूटर पर बनता है और आपके कीचेन में रहता है।"
+
+msgid "Last mobile alert delivered · {when}"
+msgstr "आखिरी मोबाइल अलर्ट पहुँचा · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "आखिरी मोबाइल अलर्ट विफल · {when} · {0}"
+
+msgid "Low"
+msgstr "निम्न"
+
+msgid "Mobile"
+msgstr "मोबाइल"
+
+msgid "Mobile (ntfy)"
+msgstr "मोबाइल (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "मोबाइल अलर्ट काम कर रहे हैं।"
+
+msgid "Mobile priority"
+msgstr "मोबाइल प्राथमिकता"
+
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "नया चैनल बन गया। ntfy ऐप में इसकी सदस्यता लें; पुराना काम करना बंद कर देगा।"
+
+msgid "New value"
+msgstr "नया मान"
+
+msgid "No new value for"
+msgstr "इतने समय से कोई नया मान नहीं"
+
+msgid "No quiet time"
+msgstr "कोई शांत समय नहीं"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Only with the computer on"
+msgstr "केवल कंप्यूटर चालू होने पर"
+
+msgid "Only with the computer on."
+msgstr "केवल कंप्यूटर चालू होने पर।"
+
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal परीक्षण"
+
+msgid "Quiet between repeats"
+msgstr "दोहराव के बीच शांति"
+
+msgid "Regenerate channel"
+msgstr "चैनल फिर से बनाएँ"
+
+msgid "Send a test notification"
+msgstr "परीक्षण सूचना भेजें"
+
+msgid "Send alerts to my phone"
+msgstr "मेरे फ़ोन पर अलर्ट भेजें"
+
+msgid "Send the mobile notice"
+msgstr "मोबाइल सूचना भेजें"
+
+msgid "Sent. Check your phone."
+msgstr "भेज दिया गया। अपना फ़ोन देखें।"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "पहले सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
+
+msgid "Turn it on to make your channel"
+msgstr "अपना चैनल बनाने के लिए इसे चालू करें"
+
+msgid "Turn mobile notifications on first."
+msgstr "पहले मोबाइल सूचनाएँ चालू करें।"
+
+msgid "Urgent"
+msgstr "अत्यावश्यक"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "इस कंप्यूटर से क्या बाहर जाता है: सूचना का शीर्षक, उसका छोटा पाठ, प्राथमिकता और श्रेणी, ntfy.sh को भेजा जाता है, जो इसे 12 घंटे रखता है और प्रतिदिन 250 सूचनाओं की अनुमति देता है। Google Play ऐप के साथ पाठ Google की सूचना सेवा से भी जा सकता है। कोई एंड-टू-एंड एन्क्रिप्शन या डिलीवरी की गारंटी नहीं है, इसलिए सूचनाओं में कभी शेष, पते, कुंजियाँ या स्थिति का आकार नहीं होता। आपके अलर्ट, नियम और डेटा इसी कंप्यूटर पर रहते हैं।"
+
+msgid "When it happens"
+msgstr "जब यह हो"
+
+msgid "{0} hours"
+msgstr "{0} घंटे"
+
+msgid "{hours} hours"
+msgstr "{hours} घंटे"
+
+msgid "{h} hours"
+msgstr "{h} घंटे"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: नया मान"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: {hours} घंटे से कोई नया मान नहीं"
+
+msgid "{m} minutes"
+msgstr "{m} मिनट"
+
+msgid "{m} minutes after"
+msgstr "{m} मिनट बाद"
