@@ -96,7 +96,7 @@ msgid "1 hour"
 msgstr "1 час"
 
 msgid "1 hour after"
-msgstr ""
+msgstr "Через 1 час"
 
 msgid "1 minute"
 msgstr "1 минута"
@@ -120,7 +120,7 @@ msgid "1 week"
 msgstr "1 неделя"
 
 msgid "15 minutes after"
-msgstr ""
+msgstr "Через 15 минут"
 
 msgid "1M return"
 msgstr "Доходность 1М"
@@ -144,7 +144,7 @@ msgid "24h volume"
 msgstr "Объём за 24ч"
 
 msgid "30 minutes before the event"
-msgstr ""
+msgstr "За 30 минут до события"
 
 msgid "3M return"
 msgstr "Доходность 3М"
@@ -390,7 +390,7 @@ msgid "Alert lines"
 msgstr "Линии оповещений"
 
 msgid "Alert on this data"
-msgstr ""
+msgstr "Оповещение по этим данным"
 
 msgid "Alert or line from the price scale"
 msgstr "Оповещение или линия от ценовой шкалы"
@@ -454,10 +454,10 @@ msgid "Also used by {0}"
 msgstr "Также используется: {0}"
 
 msgid "Also with the computer off"
-msgstr ""
+msgstr "Также при выключенном компьютере"
 
 msgid "Also with the computer off, once the watcher is set up."
-msgstr ""
+msgstr "Также при выключенном компьютере, когда наблюдатель будет настроен."
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V и другие инструменты с одной точкой рисуют там, где курсор. При включённом магните перекрестие прыгает к открытию, максимуму, минимуму или закрытию."
@@ -1164,7 +1164,7 @@ msgid "Change|button"
 msgstr "Изменить"
 
 msgid "Channel"
-msgstr ""
+msgstr "Канал"
 
 msgid "Channel settings"
 msgstr "Настройки канала"
@@ -1509,13 +1509,13 @@ msgid "Copied to {name}."
 msgstr "Скопировано в {name}."
 
 msgid "Copied."
-msgstr ""
+msgstr "Скопировано."
 
 msgid "Coppock Curve"
 msgstr "Кривая Коппока"
 
 msgid "Copy channel"
-msgstr ""
+msgstr "Скопировать канал"
 
 msgid "Copy entry"
 msgstr "Копировать вход"
@@ -1636,7 +1636,7 @@ msgstr "Не удалось переименовать: {e}"
 
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
-msgstr ""
+msgstr "Не удалось сохранить канал в связке ключей: {e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1814,7 +1814,7 @@ msgid "Data sources"
 msgstr ""
 
 msgid "Data stopped"
-msgstr ""
+msgstr "Данные остановились"
 
 msgid "Data window"
 msgstr "Окно данных"
@@ -2199,7 +2199,7 @@ msgid "Enter a quantity above zero."
 msgstr "Введите количество больше нуля."
 
 msgid "Enter a value."
-msgstr ""
+msgstr "Введите значение."
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2754,7 +2754,7 @@ msgid "Hide toolbar"
 msgstr "Скрыть панель инструментов"
 
 msgid "High"
-msgstr ""
+msgstr "Высокий"
 
 msgid "High-low"
 msgstr "Максимум-минимум"
@@ -2994,7 +2994,7 @@ msgid "Inside"
 msgstr "Внутри"
 
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr ""
+msgstr "Установите приложение ntfy на телефон, подпишитесь на канал выше и включите «Мобильный» в каждом оповещении, которое должно до вас доходить. Имя канала — единственный пароль: любой, кто его знает, может читать эти уведомления, поэтому обращайтесь с ним как с паролем. Оно создаётся на этом компьютере и хранится в вашей связке ключей."
 
 msgid "Installer and portable for Windows"
 msgstr ""
@@ -3217,10 +3217,10 @@ msgid "Last bar"
 msgstr "Последний бар"
 
 msgid "Last mobile alert delivered · {when}"
-msgstr ""
+msgstr "Последнее мобильное оповещение доставлено · {when}"
 
 msgid "Last mobile alert failed · {when} · {0}"
-msgstr ""
+msgstr "Последнее мобильное оповещение не доставлено · {when} · {0}"
 
 #, message
 msgid "Last rebalanced {0}."
@@ -3457,7 +3457,7 @@ msgid "Lot size"
 msgstr "Размер лота"
 
 msgid "Low"
-msgstr ""
+msgstr "Низкий"
 
 msgid "Lower"
 msgstr "Нижняя"
@@ -3782,16 +3782,16 @@ msgid "Minutes"
 msgstr "Минуты"
 
 msgid "Mobile"
-msgstr ""
+msgstr "Мобильный"
 
 msgid "Mobile (ntfy)"
-msgstr ""
+msgstr "Мобильный (ntfy)"
 
 msgid "Mobile alerts work."
-msgstr ""
+msgstr "Мобильные оповещения работают."
 
 msgid "Mobile priority"
-msgstr ""
+msgstr "Мобильный приоритет"
 
 msgid "Modified Schiff"
 msgstr "Модифицированные вилы Шиффа"
@@ -4061,7 +4061,7 @@ msgid "New account"
 msgstr "Новый счёт"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr ""
+msgstr "Создан новый канал. Подпишитесь на него в приложении ntfy; старый перестанет работать."
 
 msgid "New folder"
 msgstr "Новая папка"
@@ -4097,7 +4097,7 @@ msgid "New section"
 msgstr "Новый раздел"
 
 msgid "New value"
-msgstr ""
+msgstr "Новое значение"
 
 msgid "New workspace"
 msgstr "Новая рабочая область"
@@ -4191,7 +4191,7 @@ msgid "No new prices for {0}"
 msgstr "Новых цен нет {0}"
 
 msgid "No new value for"
-msgstr ""
+msgstr "Нет нового значения уже"
 
 #, message
 msgid "No open interest for this symbol."
@@ -4218,7 +4218,7 @@ msgid "No problems. Running on the chart."
 msgstr "Ошибок нет. Работает на графике."
 
 msgid "No quiet time"
-msgstr ""
+msgstr "Без тихого времени"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ни один прогон не выполнил условия (мало сделок или скрипт завершился ошибкой)."
@@ -4271,7 +4271,7 @@ msgid "Norfolk Island"
 msgstr "Остров Норфолк"
 
 msgid "Normal"
-msgstr ""
+msgstr "Обычный"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4432,10 +4432,10 @@ msgid "Only once"
 msgstr "Только один раз"
 
 msgid "Only with the computer on"
-msgstr ""
+msgstr "Только при включённом компьютере"
 
 msgid "Only with the computer on."
-msgstr ""
+msgstr "Только при включённом компьютере."
 
 msgid "Only {here}"
 msgstr "Только {here}"
@@ -4528,7 +4528,7 @@ msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
 msgid "OpenDesk Terminal test"
-msgstr ""
+msgstr "Тест OpenDesk Terminal"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -5061,7 +5061,7 @@ msgid "Quicker chart controls"
 msgstr "Удобнее управлять графиком"
 
 msgid "Quiet between repeats"
-msgstr ""
+msgstr "Тишина между повторами"
 
 msgid "Quieter when markets are shut"
 msgstr "Тише, когда рынки закрыты"
@@ -5187,7 +5187,7 @@ msgid "Refresh"
 msgstr "Обновить"
 
 msgid "Regenerate channel"
-msgstr ""
+msgstr "Создать канал заново"
 
 msgid "Regression trend"
 msgstr "Тренд регрессии"
@@ -5725,16 +5725,16 @@ msgid "Send a test message"
 msgstr "Отправить тестовое сообщение"
 
 msgid "Send a test notification"
-msgstr ""
+msgstr "Отправить тестовое уведомление"
 
 msgid "Send alerts to my phone"
-msgstr ""
+msgstr "Отправлять оповещения на мой телефон"
 
 msgid "Send backward"
 msgstr "Переместить назад"
 
 msgid "Send the mobile notice"
-msgstr ""
+msgstr "Отправить мобильное уведомление"
 
 msgid "Send to"
 msgstr "Кому"
@@ -5752,7 +5752,7 @@ msgid "Sent. Check your inbox."
 msgstr "Отправлено. Проверьте почту."
 
 msgid "Sent. Check your phone."
-msgstr ""
+msgstr "Отправлено. Проверьте телефон."
 
 msgid "Seoul"
 msgstr "Сеул"
@@ -5785,10 +5785,10 @@ msgid "Set up email in Settings → Notifications."
 msgstr "Настройте почту в Настройки → Уведомления."
 
 msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr ""
+msgstr "Сначала настройте мобильные уведомления в Настройки → Уведомления."
 
 msgid "Set up mobile notifications in Settings → Notifications."
-msgstr ""
+msgstr "Настройте мобильные уведомления в Настройки → Уведомления."
 
 msgid "Settings"
 msgstr "Настройки"
@@ -6810,10 +6810,10 @@ msgid "Tuesday"
 msgstr "вторник"
 
 msgid "Turn it on to make your channel"
-msgstr ""
+msgstr "Включите, чтобы создать канал"
 
 msgid "Turn mobile notifications on first."
-msgstr ""
+msgstr "Сначала включите мобильные уведомления."
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "Включите Увеличение баров в Свойствах стратегии, и её стопы и лимиты исполняются по меньшим барам внутри каждого бара, как в TradingView."
@@ -7022,7 +7022,7 @@ msgid "Uptrend Highlighter"
 msgstr "Подсветка восходящего тренда"
 
 msgid "Urgent"
-msgstr ""
+msgstr "Срочный"
 
 msgid "Use Exponential MA"
 msgstr "Экспоненциальная средняя"
@@ -7242,7 +7242,7 @@ msgid "What fired opens its chart"
 msgstr "Сработавшее оповещение открывает свой график"
 
 msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr ""
+msgstr "Что покидает этот компьютер: заголовок уведомления, его короткий текст, приоритет и категория, отправляемые на ntfy.sh, который хранит его 12 часов и разрешает 250 уведомлений в день. С приложением из Google Play текст также может проходить через службу уведомлений Google. Сквозного шифрования и гарантии доставки нет, поэтому уведомления никогда не содержат балансы, адреса, ключи или размер позиции. Ваши оповещения, правила и данные остаются на этом компьютере."
 
 msgid "What was here is saved in the backups folder."
 msgstr "Прежние данные сохранены в папке резервных копий."
@@ -7257,7 +7257,7 @@ msgid "When a webhook, Telegram message or email doesn't go through, the alert's
 msgstr "Если вебхук, сообщение в Telegram или письмо не доходит, в строке оповещения сказано почему, пока всё не заработает снова."
 
 msgid "When it happens"
-msgstr ""
+msgstr "Когда это произойдёт"
 
 msgid "When it's"
 msgstr "Когда"
@@ -7677,7 +7677,7 @@ msgid "{0} has unsaved changes: close again to discard them."
 msgstr "В {0} есть несохранённые изменения: закройте ещё раз, чтобы отбросить их."
 
 msgid "{0} hours"
-msgstr ""
+msgstr "{0} ч"
 
 msgid "{0} left"
 msgstr "осталось {0}"
@@ -7824,21 +7824,21 @@ msgid "{here} and above"
 msgstr "{here} и выше"
 
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours} ч"
 
 msgid "{h} h {mm} min"
 msgstr "{h} ч {mm} мин"
 
 msgid "{h} hours"
-msgstr ""
+msgstr "{h} ч"
 
 #, message
 msgid "{label}: new value"
-msgstr ""
+msgstr "{label}: новое значение"
 
 #, message
 msgid "{label}: no new value for {hours} hours"
-msgstr ""
+msgstr "{label}: нет нового значения уже {hours} ч"
 
 msgid "{left} left"
 msgstr "осталось {left}"
@@ -7847,10 +7847,10 @@ msgid "{mm} min"
 msgstr "{mm} мин"
 
 msgid "{m} minutes"
-msgstr ""
+msgstr "{m} мин"
 
 msgid "{m} minutes after"
-msgstr ""
+msgstr "Через {m} мин"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."

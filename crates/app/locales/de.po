@@ -96,7 +96,7 @@ msgid "1 hour"
 msgstr "1 Stunde"
 
 msgid "1 hour after"
-msgstr ""
+msgstr "1 Stunde danach"
 
 msgid "1 minute"
 msgstr "1 Minute"
@@ -120,7 +120,7 @@ msgid "1 week"
 msgstr "1 Woche"
 
 msgid "15 minutes after"
-msgstr ""
+msgstr "15 Minuten danach"
 
 msgid "1M return"
 msgstr "1M-Rendite"
@@ -144,7 +144,7 @@ msgid "24h volume"
 msgstr "24h-Volumen"
 
 msgid "30 minutes before the event"
-msgstr ""
+msgstr "30 Minuten vor dem Ereignis"
 
 msgid "3M return"
 msgstr "3M-Rendite"
@@ -390,7 +390,7 @@ msgid "Alert lines"
 msgstr "Alarmlinien"
 
 msgid "Alert on this data"
-msgstr ""
+msgstr "Alarm für diese Daten"
 
 msgid "Alert or line from the price scale"
 msgstr "Alarm oder Linie von der Preisskala"
@@ -454,10 +454,10 @@ msgid "Also used by {0}"
 msgstr "Auch belegt von {0}"
 
 msgid "Also with the computer off"
-msgstr ""
+msgstr "Auch bei ausgeschaltetem Computer"
 
 msgid "Also with the computer off, once the watcher is set up."
-msgstr ""
+msgstr "Auch bei ausgeschaltetem Computer, sobald der Wächter eingerichtet ist."
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V und die anderen Ein-Punkt-Werkzeuge zeichnen dort, wo der Mauszeiger ist. Mit eingeschaltetem Magneten springt das Fadenkreuz auf Eröffnung, Hoch, Tief oder Schluss."
@@ -1164,7 +1164,7 @@ msgid "Change|button"
 msgstr "Ändern"
 
 msgid "Channel"
-msgstr ""
+msgstr "Kanal"
 
 msgid "Channel settings"
 msgstr "Kanaleinstellungen"
@@ -1509,13 +1509,13 @@ msgid "Copied to {name}."
 msgstr "Nach {name} kopiert."
 
 msgid "Copied."
-msgstr ""
+msgstr "Kopiert."
 
 msgid "Coppock Curve"
 msgstr "Coppock-Kurve"
 
 msgid "Copy channel"
-msgstr ""
+msgstr "Kanal kopieren"
 
 msgid "Copy entry"
 msgstr "Einstieg kopieren"
@@ -1636,7 +1636,7 @@ msgstr "Umbenennen nicht möglich: {e}"
 
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
-msgstr ""
+msgstr "Der Kanal konnte nicht im Schlüsselbund gespeichert werden: {e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1814,7 +1814,7 @@ msgid "Data sources"
 msgstr ""
 
 msgid "Data stopped"
-msgstr ""
+msgstr "Daten gestoppt"
 
 msgid "Data window"
 msgstr "Datenfenster"
@@ -2199,7 +2199,7 @@ msgid "Enter a quantity above zero."
 msgstr "Gib eine Menge über null ein."
 
 msgid "Enter a value."
-msgstr ""
+msgstr "Geben Sie einen Wert ein."
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2754,7 +2754,7 @@ msgid "Hide toolbar"
 msgstr "Symbolleiste ausblenden"
 
 msgid "High"
-msgstr ""
+msgstr "Hoch"
 
 msgid "High-low"
 msgstr "Hoch-Tief"
@@ -2994,7 +2994,7 @@ msgid "Inside"
 msgstr "Innen"
 
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr ""
+msgstr "Installieren Sie die ntfy-App auf Ihrem Telefon, abonnieren Sie den Kanal oben und aktivieren Sie dann Mobil bei jedem Alarm, der Sie erreichen soll. Der Kanalname ist das einzige Passwort: Wer ihn kennt, kann diese Hinweise lesen, behandeln Sie ihn also wie eines. Er wird auf diesem Computer erstellt und in Ihrem Schlüsselbund aufbewahrt."
 
 msgid "Installer and portable for Windows"
 msgstr ""
@@ -3217,10 +3217,10 @@ msgid "Last bar"
 msgstr "Letzter Balken"
 
 msgid "Last mobile alert delivered · {when}"
-msgstr ""
+msgstr "Letzter mobiler Alarm zugestellt · {when}"
 
 msgid "Last mobile alert failed · {when} · {0}"
-msgstr ""
+msgstr "Letzter mobiler Alarm fehlgeschlagen · {when} · {0}"
 
 #, message
 msgid "Last rebalanced {0}."
@@ -3457,7 +3457,7 @@ msgid "Lot size"
 msgstr "Losgröße"
 
 msgid "Low"
-msgstr ""
+msgstr "Niedrig"
 
 msgid "Lower"
 msgstr "Untere"
@@ -3782,16 +3782,16 @@ msgid "Minutes"
 msgstr "Minuten"
 
 msgid "Mobile"
-msgstr ""
+msgstr "Mobil"
 
 msgid "Mobile (ntfy)"
-msgstr ""
+msgstr "Mobil (ntfy)"
 
 msgid "Mobile alerts work."
-msgstr ""
+msgstr "Mobile Alarme funktionieren."
 
 msgid "Mobile priority"
-msgstr ""
+msgstr "Mobile Priorität"
 
 msgid "Modified Schiff"
 msgstr "Modifizierte Schiff"
@@ -4061,7 +4061,7 @@ msgid "New account"
 msgstr "Neues Konto"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr ""
+msgstr "Neuer Kanal erstellt. Abonnieren Sie ihn in der ntfy-App; der alte funktioniert nicht mehr."
 
 msgid "New folder"
 msgstr "Neuer Ordner"
@@ -4097,7 +4097,7 @@ msgid "New section"
 msgstr "Neuer Abschnitt"
 
 msgid "New value"
-msgstr ""
+msgstr "Neuer Wert"
 
 msgid "New workspace"
 msgstr "Neuer Arbeitsbereich"
@@ -4191,7 +4191,7 @@ msgid "No new prices for {0}"
 msgstr "Keine neuen Kurse seit {0}"
 
 msgid "No new value for"
-msgstr ""
+msgstr "Kein neuer Wert seit"
 
 #, message
 msgid "No open interest for this symbol."
@@ -4218,7 +4218,7 @@ msgid "No problems. Running on the chart."
 msgstr "Keine Probleme. Läuft auf dem Chart."
 
 msgid "No quiet time"
-msgstr ""
+msgstr "Keine Ruhezeit"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Kein Lauf erfüllte die Bedingungen (zu wenige Trades oder das Skript schlug fehl)."
@@ -4271,7 +4271,7 @@ msgid "Norfolk Island"
 msgstr "Norfolkinsel"
 
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4432,10 +4432,10 @@ msgid "Only once"
 msgstr "Nur einmal"
 
 msgid "Only with the computer on"
-msgstr ""
+msgstr "Nur bei eingeschaltetem Computer"
 
 msgid "Only with the computer on."
-msgstr ""
+msgstr "Nur bei eingeschaltetem Computer."
 
 msgid "Only {here}"
 msgstr "Nur {here}"
@@ -4528,7 +4528,7 @@ msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
 msgid "OpenDesk Terminal test"
-msgstr ""
+msgstr "OpenDesk Terminal Test"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -5061,7 +5061,7 @@ msgid "Quicker chart controls"
 msgstr "Schnellere Chart-Steuerung"
 
 msgid "Quiet between repeats"
-msgstr ""
+msgstr "Ruhe zwischen Wiederholungen"
 
 msgid "Quieter when markets are shut"
 msgstr "Ruhiger, wenn Märkte geschlossen sind"
@@ -5187,7 +5187,7 @@ msgid "Refresh"
 msgstr "Aktualisieren"
 
 msgid "Regenerate channel"
-msgstr ""
+msgstr "Kanal neu erstellen"
 
 msgid "Regression trend"
 msgstr "Regressionstrend"
@@ -5725,16 +5725,16 @@ msgid "Send a test message"
 msgstr "Testnachricht senden"
 
 msgid "Send a test notification"
-msgstr ""
+msgstr "Testbenachrichtigung senden"
 
 msgid "Send alerts to my phone"
-msgstr ""
+msgstr "Alarme an mein Telefon senden"
 
 msgid "Send backward"
 msgstr "Eine Ebene nach hinten"
 
 msgid "Send the mobile notice"
-msgstr ""
+msgstr "Mobile Benachrichtigung senden"
 
 msgid "Send to"
 msgstr "Senden an"
@@ -5752,7 +5752,7 @@ msgid "Sent. Check your inbox."
 msgstr "Gesendet. Prüfe deinen Posteingang."
 
 msgid "Sent. Check your phone."
-msgstr ""
+msgstr "Gesendet. Prüfen Sie Ihr Telefon."
 
 msgid "Seoul"
 msgstr ""
@@ -5785,10 +5785,10 @@ msgid "Set up email in Settings → Notifications."
 msgstr "Richte E-Mail unter Einstellungen → Benachrichtigungen ein."
 
 msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr ""
+msgstr "Richten Sie zuerst mobile Benachrichtigungen in Einstellungen → Benachrichtigungen ein."
 
 msgid "Set up mobile notifications in Settings → Notifications."
-msgstr ""
+msgstr "Richten Sie mobile Benachrichtigungen in Einstellungen → Benachrichtigungen ein."
 
 msgid "Settings"
 msgstr "Einstellungen"
@@ -6810,10 +6810,10 @@ msgid "Tuesday"
 msgstr "Dienstag"
 
 msgid "Turn it on to make your channel"
-msgstr ""
+msgstr "Aktivieren, um Ihren Kanal zu erstellen"
 
 msgid "Turn mobile notifications on first."
-msgstr ""
+msgstr "Aktivieren Sie zuerst mobile Benachrichtigungen."
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "Schalte die Bar-Lupe in den Eigenschaften einer Strategie ein, und ihre Stops und Limits werden entlang der kleineren Bars in jeder Bar ausgeführt, wie bei TradingView."
@@ -7022,7 +7022,7 @@ msgid "Uptrend Highlighter"
 msgstr "Aufwärtstrend-Hervorhebung"
 
 msgid "Urgent"
-msgstr ""
+msgstr "Dringend"
 
 msgid "Use Exponential MA"
 msgstr "Exponentiellen MA verwenden"
@@ -7242,7 +7242,7 @@ msgid "What fired opens its chart"
 msgstr "Ausgelöste Alarme öffnen ihren Chart"
 
 msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr ""
+msgstr "Was diesen Computer verlässt: Titel, Kurztext, Priorität und Kategorie der Benachrichtigung, gesendet an ntfy.sh, das sie 12 Stunden zwischenspeichert und 250 Benachrichtigungen pro Tag erlaubt. Mit der Google-Play-App kann der Text auch über Googles Benachrichtigungsdienst laufen. Es gibt keine Ende-zu-Ende-Verschlüsselung und keine Zustellgarantie, daher enthalten Benachrichtigungen nie Guthaben, Adressen, Schlüssel oder Positionsgrößen. Ihre Alarme, Regeln und Daten bleiben auf diesem Computer."
 
 msgid "What was here is saved in the backups folder."
 msgstr "Das Vorhandene liegt im Backup-Ordner."
@@ -7257,7 +7257,7 @@ msgid "When a webhook, Telegram message or email doesn't go through, the alert's
 msgstr "Wenn ein Webhook, eine Telegram-Nachricht oder eine E-Mail nicht durchgeht, sagt die Zeile des Alarms, warum, bis es wieder klappt."
 
 msgid "When it happens"
-msgstr ""
+msgstr "Wenn es passiert"
 
 msgid "When it's"
 msgstr "Wenn es"
@@ -7677,7 +7677,7 @@ msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} hat ungespeicherte Änderungen: Noch einmal schließen verwirft sie."
 
 msgid "{0} hours"
-msgstr ""
+msgstr "{0} Stunden"
 
 msgid "{0} left"
 msgstr "noch {0}"
@@ -7824,21 +7824,21 @@ msgid "{here} and above"
 msgstr "{here} und höher"
 
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours} Stunden"
 
 msgid "{h} h {mm} min"
 msgstr "{h} Std. {mm} Min."
 
 msgid "{h} hours"
-msgstr ""
+msgstr "{h} Stunden"
 
 #, message
 msgid "{label}: new value"
-msgstr ""
+msgstr "{label}: neuer Wert"
 
 #, message
 msgid "{label}: no new value for {hours} hours"
-msgstr ""
+msgstr "{label}: seit {hours} Stunden kein neuer Wert"
 
 msgid "{left} left"
 msgstr "noch {left}"
@@ -7847,10 +7847,10 @@ msgid "{mm} min"
 msgstr "{mm} Min."
 
 msgid "{m} minutes"
-msgstr ""
+msgstr "{m} Minuten"
 
 msgid "{m} minutes after"
-msgstr ""
+msgstr "{m} Minuten danach"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."

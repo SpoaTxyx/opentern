@@ -96,7 +96,7 @@ msgid "1 hour"
 msgstr "1 小时"
 
 msgid "1 hour after"
-msgstr ""
+msgstr "1小时后"
 
 msgid "1 minute"
 msgstr "1 分钟"
@@ -120,7 +120,7 @@ msgid "1 week"
 msgstr "1 周"
 
 msgid "15 minutes after"
-msgstr ""
+msgstr "15分钟后"
 
 msgid "1M return"
 msgstr "1 个月收益"
@@ -144,7 +144,7 @@ msgid "24h volume"
 msgstr "24h 成交量"
 
 msgid "30 minutes before the event"
-msgstr ""
+msgstr "事件前30分钟"
 
 msgid "3M return"
 msgstr "3 个月收益"
@@ -390,7 +390,7 @@ msgid "Alert lines"
 msgstr "警报线"
 
 msgid "Alert on this data"
-msgstr ""
+msgstr "对此数据设置提醒"
 
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
@@ -454,10 +454,10 @@ msgid "Also used by {0}"
 msgstr "{0}也在使用"
 
 msgid "Also with the computer off"
-msgstr ""
+msgstr "电脑关机时也可以"
 
 msgid "Also with the computer off, once the watcher is set up."
-msgstr ""
+msgstr "设置好监视器后，电脑关机时也可以。"
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V 等单点工具会在指针所在位置绘图。开启磁铁后，十字光标会吸附到开盘价、最高价、最低价或收盘价。"
@@ -1164,7 +1164,7 @@ msgid "Change|button"
 msgstr "更改"
 
 msgid "Channel"
-msgstr ""
+msgstr "频道"
 
 msgid "Channel settings"
 msgstr "通道设置"
@@ -1509,13 +1509,13 @@ msgid "Copied to {name}."
 msgstr "已复制到 {name}。"
 
 msgid "Copied."
-msgstr ""
+msgstr "已复制。"
 
 msgid "Coppock Curve"
 msgstr "科普克曲线"
 
 msgid "Copy channel"
-msgstr ""
+msgstr "复制频道"
 
 msgid "Copy entry"
 msgstr "复制入场价"
@@ -1636,7 +1636,7 @@ msgstr "无法重命名：{e}"
 
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
-msgstr ""
+msgstr "无法将频道保存到钥匙串：{e}"
 
 #, message
 msgid "Couldn't save the chat id: {e}"
@@ -1814,7 +1814,7 @@ msgid "Data sources"
 msgstr ""
 
 msgid "Data stopped"
-msgstr ""
+msgstr "数据已停止"
 
 msgid "Data window"
 msgstr "数据窗口"
@@ -2199,7 +2199,7 @@ msgid "Enter a quantity above zero."
 msgstr "请输入大于零的数量。"
 
 msgid "Enter a value."
-msgstr ""
+msgstr "请输入一个值。"
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2754,7 +2754,7 @@ msgid "Hide toolbar"
 msgstr "隐藏工具栏"
 
 msgid "High"
-msgstr ""
+msgstr "高"
 
 msgid "High-low"
 msgstr "高低图"
@@ -2994,7 +2994,7 @@ msgid "Inside"
 msgstr "内部"
 
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr ""
+msgstr "在手机上安装 ntfy 应用，订阅上面的频道，然后在每个需要送达的提醒中打开“移动端”。频道名是唯一的密码：知道它的人都能读取这些通知，请像对待密码一样对待它。它在本机生成并保存在您的钥匙串中。"
 
 msgid "Installer and portable for Windows"
 msgstr ""
@@ -3217,10 +3217,10 @@ msgid "Last bar"
 msgstr "最后一根 K 线"
 
 msgid "Last mobile alert delivered · {when}"
-msgstr ""
+msgstr "上次移动提醒已送达 · {when}"
 
 msgid "Last mobile alert failed · {when} · {0}"
-msgstr ""
+msgstr "上次移动提醒失败 · {when} · {0}"
 
 #, message
 msgid "Last rebalanced {0}."
@@ -3457,7 +3457,7 @@ msgid "Lot size"
 msgstr "手数"
 
 msgid "Low"
-msgstr ""
+msgstr "低"
 
 msgid "Lower"
 msgstr "下轨"
@@ -3782,16 +3782,16 @@ msgid "Minutes"
 msgstr "分钟"
 
 msgid "Mobile"
-msgstr ""
+msgstr "移动端"
 
 msgid "Mobile (ntfy)"
-msgstr ""
+msgstr "移动端 (ntfy)"
 
 msgid "Mobile alerts work."
-msgstr ""
+msgstr "移动提醒正常工作。"
 
 msgid "Mobile priority"
-msgstr ""
+msgstr "移动提醒优先级"
 
 msgid "Modified Schiff"
 msgstr "改良希夫"
@@ -4061,7 +4061,7 @@ msgid "New account"
 msgstr "新建账户"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr ""
+msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止工作。"
 
 msgid "New folder"
 msgstr "新建文件夹"
@@ -4097,7 +4097,7 @@ msgid "New section"
 msgstr "新建分组"
 
 msgid "New value"
-msgstr ""
+msgstr "新值"
 
 msgid "New workspace"
 msgstr "新建工作区"
@@ -4191,7 +4191,7 @@ msgid "No new prices for {0}"
 msgstr "已有 {0} 没有新价格"
 
 msgid "No new value for"
-msgstr ""
+msgstr "长时间无新值"
 
 #, message
 msgid "No open interest for this symbol."
@@ -4218,7 +4218,7 @@ msgid "No problems. Running on the chart."
 msgstr "没有问题，正在图表上运行。"
 
 msgid "No quiet time"
-msgstr ""
+msgstr "无静默时间"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "没有运行满足条件（交易太少或脚本失败）。"
@@ -4271,7 +4271,7 @@ msgid "Norfolk Island"
 msgstr "诺福克岛"
 
 msgid "Normal"
-msgstr ""
+msgstr "普通"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4432,10 +4432,10 @@ msgid "Only once"
 msgstr "仅一次"
 
 msgid "Only with the computer on"
-msgstr ""
+msgstr "仅电脑开机时"
 
 msgid "Only with the computer on."
-msgstr ""
+msgstr "仅电脑开机时。"
 
 msgid "Only {here}"
 msgstr "仅 {here}"
@@ -4528,7 +4528,7 @@ msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
 msgid "OpenDesk Terminal test"
-msgstr ""
+msgstr "OpenDesk Terminal 测试"
 
 msgid "OpenDesk Terminal {0}"
 msgstr ""
@@ -5061,7 +5061,7 @@ msgid "Quicker chart controls"
 msgstr "更快捷的图表控件"
 
 msgid "Quiet between repeats"
-msgstr ""
+msgstr "重复之间的静默"
 
 msgid "Quieter when markets are shut"
 msgstr "休市时更安静"
@@ -5187,7 +5187,7 @@ msgid "Refresh"
 msgstr "刷新"
 
 msgid "Regenerate channel"
-msgstr ""
+msgstr "重新生成频道"
 
 msgid "Regression trend"
 msgstr "回归趋势"
@@ -5725,16 +5725,16 @@ msgid "Send a test message"
 msgstr "发送测试消息"
 
 msgid "Send a test notification"
-msgstr ""
+msgstr "发送测试通知"
 
 msgid "Send alerts to my phone"
-msgstr ""
+msgstr "将提醒发送到我的手机"
 
 msgid "Send backward"
 msgstr "下移一层"
 
 msgid "Send the mobile notice"
-msgstr ""
+msgstr "发送移动通知"
 
 msgid "Send to"
 msgstr "发送到"
@@ -5752,7 +5752,7 @@ msgid "Sent. Check your inbox."
 msgstr "已发送，请查看收件箱。"
 
 msgid "Sent. Check your phone."
-msgstr ""
+msgstr "已发送。请查看手机。"
 
 msgid "Seoul"
 msgstr "首尔"
@@ -5785,10 +5785,10 @@ msgid "Set up email in Settings → Notifications."
 msgstr "请在 设置 → 通知 中设置邮件。"
 
 msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr ""
+msgstr "请先在设置 → 通知中设置移动通知。"
 
 msgid "Set up mobile notifications in Settings → Notifications."
-msgstr ""
+msgstr "请在设置 → 通知中设置移动通知。"
 
 msgid "Settings"
 msgstr "设置"
@@ -6810,10 +6810,10 @@ msgid "Tuesday"
 msgstr "星期二"
 
 msgid "Turn it on to make your channel"
-msgstr ""
+msgstr "打开以创建您的频道"
 
 msgid "Turn mobile notifications on first."
-msgstr ""
+msgstr "请先打开移动通知。"
 
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "在策略的属性中打开K线放大器，它的止损和限价单会沿着每根K线内的更小K线成交，与 TradingView 相同。"
@@ -7022,7 +7022,7 @@ msgid "Uptrend Highlighter"
 msgstr "上升趋势高亮"
 
 msgid "Urgent"
-msgstr ""
+msgstr "紧急"
 
 msgid "Use Exponential MA"
 msgstr "使用指数均线"
@@ -7242,7 +7242,7 @@ msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
 
 msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr ""
+msgstr "离开本机的内容：通知的标题、短文本、优先级和类别，发送到 ntfy.sh，它会缓存12小时，每天允许250条通知。使用 Google Play 应用时，文本也可能经过 Google 的通知服务。没有端到端加密，也没有送达保证，因此通知从不包含余额、地址、密钥或仓位大小。您的提醒、规则和数据都保留在本机。"
 
 msgid "What was here is saved in the backups folder."
 msgstr "原有内容已保存在备份文件夹中。"
@@ -7257,7 +7257,7 @@ msgid "When a webhook, Telegram message or email doesn't go through, the alert's
 msgstr "当 Webhook、Telegram 消息或邮件没有送达时，警报所在行会显示原因，直到恢复正常。"
 
 msgid "When it happens"
-msgstr ""
+msgstr "发生时"
 
 msgid "When it's"
 msgstr "条件"
@@ -7677,7 +7677,7 @@ msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} 有未保存的更改：再次关闭将放弃。"
 
 msgid "{0} hours"
-msgstr ""
+msgstr "{0}小时"
 
 msgid "{0} left"
 msgstr "剩余{0}"
@@ -7824,21 +7824,21 @@ msgid "{here} and above"
 msgstr "{here} 及以上"
 
 msgid "{hours} hours"
-msgstr ""
+msgstr "{hours}小时"
 
 msgid "{h} h {mm} min"
 msgstr "{h}小时{mm}分"
 
 msgid "{h} hours"
-msgstr ""
+msgstr "{h}小时"
 
 #, message
 msgid "{label}: new value"
-msgstr ""
+msgstr "{label}：新值"
 
 #, message
 msgid "{label}: no new value for {hours} hours"
-msgstr ""
+msgstr "{label}：{hours}小时无新值"
 
 msgid "{left} left"
 msgstr "剩余 {left}"
@@ -7847,10 +7847,10 @@ msgid "{mm} min"
 msgstr "{mm}分钟"
 
 msgid "{m} minutes"
-msgstr ""
+msgstr "{m}分钟"
 
 msgid "{m} minutes after"
-msgstr ""
+msgstr "{m}分钟后"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
