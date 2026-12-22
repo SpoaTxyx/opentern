@@ -205,6 +205,14 @@ impl History {
         &self.path
     }
 
+    pub(crate) fn conn(&self) -> &Connection {
+        &self.conn
+    }
+
+    pub(crate) fn conn_mut(&mut self) -> &mut Connection {
+        &mut self.conn
+    }
+
     /// Why the od_* v1.1 migration or the od_observation backfill
     /// did not apply on open, if either failed; the legacy database
     /// stays fully usable meanwhile.

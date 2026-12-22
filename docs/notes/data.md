@@ -867,3 +867,21 @@ TradingView's name: the perp's id and `_OI` (`BYBIT:BTCUSDT.P_OI`;
   network, and OKX's www host too, while its other hosts answer the history
   endpoint with an empty list (the current value works, so an OKX OI chart
   records). Rerun on another network.
+
+## Crypto 15m native history (BTC pilot, Dec 2026)
+
+`crypto15.rs` stores native 15-minute bars in `history.db` (`od_bar`),
+one series per exchange/quote, never mixed: Coinbase `BTC-USD` (real
+USD, 300 candles/request, public limit 10/s per IP, we ask at most
+2/s; Market Data Terms personal/research, no redistribution,
+benchmarks or AI training, retention term not express — local
+personal only, `export_allowed = 0`) and, next cut, Binance
+`BTCUSDT` (USDT labelled as such; Vision archive + public klines).
+Backfill runs backwards window by window on a background thread,
+checkpointing in `od_schema_meta` after each window (resumable,
+idempotent); every window is an `od_ingestion_run`, missing final
+slots inside known coverage become `od_gap` (`source_no_data`, never
+filled with an invented price), and the forming bar is stored
+`is_final = 0` until it closes. A PC-off gap reopens the fill down
+to the old coverage. Higher timeframes derive from the 15m bars;
+only the native timeframe is stored.

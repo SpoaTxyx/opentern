@@ -102,6 +102,13 @@ impl App {
             let _ = std::thread::Builder::new().name("europe-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_europe();
             });
+            // BTC 15-minute history (Coinbase BTC-USD, Binance
+            // BTCUSDT) backfills and stays current in the local
+            // history database, window by window, resuming after
+            // any interruption. Public data, no key.
+            let _ = std::thread::Builder::new().name("crypto15-update".into()).spawn(|| {
+                let _ = opentern_data::crypto15::update_crypto15_pilot();
+            });
             // The historical/cycle database updates itself in the
             // background (at most twice a day, spaced requests); the
             // UI never waits for it. Without a FRED key, nothing runs.
@@ -134,7 +141,7 @@ impl App {
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
-                ["fred", "fred-calendar", "ecb", "eurostat"]
+                ["fred", "fred-calendar", "ecb", "eurostat", "coinbase", "binance"]
                     .iter()
                     .map(|id| {
                         let (ok, err) = h.sync_status(id);

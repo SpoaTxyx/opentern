@@ -12,6 +12,7 @@ pub mod cache;
 pub mod check;
 pub mod coinbase;
 pub mod creds;
+pub mod crypto15;
 pub mod demo;
 pub mod earnings;
 pub mod europe;
