@@ -1,0 +1,1 @@
+{"description":"Personal Cloudflare watcher for OpenDesk Terminal mobile alerts while the computer is off","name":"opendesk-watcher","private":true,"scripts":{"deploy":"npx --yes wrangler@4 deploy","dev":"npx --yes wrangler@4 dev","test":"node --test"},"type":"module","version":"1.0.0"}

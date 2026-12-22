@@ -8025,3 +8025,62 @@ msgstr "{m}分"
 
 msgid "{m} minutes after"
 msgstr "{m}分後"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "ウォッチャーが設定されれば、このリストの一部の銘柄はコンピューターがオフでも。"
+
+msgid "Copy secret"
+msgstr "シークレットをコピー"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "キーチェーンにシークレットを保存できませんでした: {e}"
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "まず自分の無料Cloudflareアカウントにウォッチャーをデプロイし（手順ガイドはプロジェクトのwatcher/README.mdにあります）、上のシークレットをCloudflareにそのWATCHER_SECRETとして入れ、表示されるURLをここに貼ってください。このコンピューターが起きている間は毎分ウォッチャーに生存信号を送り、ウォッチャーは静かにしています。約3分信号がないと、ウォッチャーは毎分あなたのルールを確認し、同じntfyチャンネルで通知を送ります。"
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "BinanceとCoinbaseのスポット価格と動き、ECBとEurostatの系列、Coin MetricsのBTC/ETH系列を監視できます。FRED、BGeometrics、DeFiLlama、株式、指数、無期限、描いた線、インジケーター、スクリプトはコンピューターがオンのときだけ残り、各アラートがどちらかを示します。"
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "最後のウォッチャー同期に失敗 · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "最後のウォッチャー同期 · {when} · {0}件のルールを外部で監視中"
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "新しいシークレットを作成しました。CloudflareにWATCHER_SECRETシークレットとして入れ、もう一度同期してください。"
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "デプロイ後にCloudflareが表示したウォッチャーURLを貼ってください。"
+
+msgid "Regenerate secret"
+msgstr "シークレットを再生成"
+
+msgid "Save and sync"
+msgstr "保存して同期"
+
+#, message
+msgid "Saved. Syncing…"
+msgstr "保存しました。同期中…"
+
+msgid "Turn it on to make your secret"
+msgstr "シークレットを作成するにはオンにしてください"
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr "ウォッチャーから予期しない返答"
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "コンピューターがオフの間モバイルアラートを監視"
+
+msgid "Watcher URL"
+msgstr "ウォッチャーURL"
+
+msgid "Watcher secret"
+msgstr "ウォッチャーシークレット"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "このコンピューターから出るもの: カバーされる各モバイルアラートの最小ルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最後の公開値だけです。Cloudflareはあなたがどの資産とレベルを監視しているかを知ります。ポートフォリオ、残高、アドレス、プロバイダーキー、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼らないでください。"

@@ -970,13 +970,10 @@ impl App {
             });
         });
         if let Some((series, label, value)) = bell {
-            // FRED needs the user's own key, so only this computer can
-            // watch it; ECB and Eurostat are public without a key.
-            let coverage = if series.starts_with("FRED:") {
-                opentern_engine::alerts::Coverage::PcOnly
-            } else {
-                opentern_engine::alerts::Coverage::WatcherReady
-            };
+            // Honest coverage from the watcher's own source list:
+            // FRED/BGeometrics need the user's key and stay here;
+            // ECB, Eurostat and Coin Metrics are public.
+            let coverage = crate::external::series_coverage(&series);
             self.open_series_alert_dialog(&series, &label, value, coverage);
         }
     }

@@ -8025,3 +8025,62 @@ msgstr "{m} мин"
 
 msgid "{m} minutes after"
 msgstr "Через {m} мин"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "Также при выключенном компьютере для некоторых символов этого списка, когда сторож будет настроен."
+
+msgid "Copy secret"
+msgstr "Копировать секрет"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "Не удалось сохранить секрет в вашей связке ключей: {e}"
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "Сначала разверните сторожа в вашем собственном бесплатном аккаунте Cloudflare (пошаговое руководство находится в watcher/README.md проекта), поместите секрет выше в Cloudflare как его WATCHER_SECRET, затем вставьте сюда URL, который он покажет. Пока этот компьютер бодрствует, он каждую минуту даёт сторожу знак жизни, и сторож молчит; примерно через три минуты без знака сторож проверяет ваши правила каждую минуту и отправляет уведомление по тому же каналу ntfy."
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "Он может следить за спотовыми ценами и движениями Binance и Coinbase, рядами ЕЦБ и Евростата и рядами Coin Metrics BTC/ETH. FRED, BGeometrics, DeFiLlama, акции, индексы, бессрочные контракты, нарисованные линии, индикаторы и скрипты остаются только при включённом компьютере, и каждый алерт говорит, какой это случай."
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "Последняя синхронизация сторожа не удалась · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "Последняя синхронизация сторожа · {when} · {0} правил отслеживается снаружи"
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "Новый секрет создан. Поместите его в Cloudflare как секрет WATCHER_SECRET и синхронизируйте снова."
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "Вставьте URL сторожа, который Cloudflare показал после развёртывания."
+
+msgid "Regenerate secret"
+msgstr "Создать новый секрет"
+
+msgid "Save and sync"
+msgstr "Сохранить и синхронизировать"
+
+#, message
+msgid "Saved. Syncing…"
+msgstr "Сохранено. Синхронизация…"
+
+msgid "Turn it on to make your secret"
+msgstr "Включите это, чтобы создать ваш секрет"
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr "Неожиданный ответ сторожа"
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "Следить за моими мобильными алертами, пока компьютер выключен"
+
+msgid "Watcher URL"
+msgstr "URL сторожа"
+
+msgid "Watcher secret"
+msgstr "Секрет сторожа"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного алерта (актив или ряд, условие, уровень и время), канал ntfy и последнее публичное значение ряда. Cloudflare будет знать, за какими активами и уровнями вы следите. Он никогда не получит ваш портфель, балансы, адреса, ключи провайдеров, размер позиции, имена алертов или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."

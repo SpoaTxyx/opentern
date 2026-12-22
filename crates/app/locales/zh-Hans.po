@@ -8025,3 +8025,62 @@ msgstr "{m}分钟"
 
 msgid "{m} minutes after"
 msgstr "{m}分钟后"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "watcher设置好后，此列表中的某些品种在电脑关机时也可以。"
+
+msgid "Copy secret"
+msgstr "复制密钥"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "无法将密钥保存到您的钥匙串：{e}"
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "先在您自己的免费 Cloudflare 账户中设置watcher（分步指南在项目的 watcher/README.md 中），将上面的密钥放入 Cloudflare 作为其 WATCHER_SECRET，然后将它显示的 URL 粘贴到这里。当这台电脑醒着时，它每分钟给watcher一个生命信号，watcher保持安静；大约三分钟没有信号后，watcher每分钟检查您的规则，并通过同一 ntfy 频道发送通知。"
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "它可以查看 Binance 和 Coinbase 的现货价格和变动、欧洲央行和 Eurostat 系列，以及 Coin Metrics BTC/ETH 系列。FRED、BGeometrics、DeFiLlama、股票、指数、永续合约、绘制的线、指标和脚本仅在电脑开机时保留，每个警报都会说明是哪种情形。"
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "上次watcher同步失败 · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "上次watcher同步 · {when} · {0} 条规则在外部查看"
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "已创建新密钥。将其放入 Cloudflare 作为 WATCHER_SECRET 密钥，然后再次同步。"
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "粘贴 Cloudflare 在设置后显示的watcher URL。"
+
+msgid "Regenerate secret"
+msgstr "重新生成密钥"
+
+msgid "Save and sync"
+msgstr "保存并同步"
+
+#, message
+msgid "Saved. Syncing…"
+msgstr "已保存。正在同步…"
+
+msgid "Turn it on to make your secret"
+msgstr "打开它以创建您的密钥"
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr "watcher的意外回复"
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "电脑关机时查看我的移动警报"
+
+msgid "Watcher URL"
+msgstr "watcher URL"
+
+msgid "Watcher secret"
+msgstr "watcher密钥"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "离开这台电脑的内容：仅每个受支持移动警报的最小规则（资产或系列、条件、水平和时间）、ntfy 频道，以及系列的最后公开读数。Cloudflare 将知道您查看哪些资产和水平。它不会收到您的投资组合、余额、地址、提供商密钥、仓位大小、警报名或消息。密钥在这台电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"

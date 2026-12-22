@@ -268,15 +268,17 @@ impl Condition {
     }
 
     /// The off-computer coverage this condition can honestly offer.
-    /// Price, move and study alerts watch public market data; a drawn
-    /// line and a script live on this computer.
+    /// A price or move can be watcher-ready on a public spot source
+    /// (the app checks the symbol; this alone does not promise it);
+    /// a drawn line, a study plot and a script are local calculations
+    /// and live on this computer.
     pub fn coverage(&self) -> Coverage {
         match self {
             Condition::Series { coverage, .. }
             | Condition::NewValue { coverage, .. }
             | Condition::Stale { coverage, .. } => *coverage,
-            Condition::Price { .. } | Condition::Move { .. } | Condition::Plot { .. } => Coverage::WatcherReady,
-            Condition::Line { .. } | Condition::Script { .. } => Coverage::PcOnly,
+            Condition::Price { .. } | Condition::Move { .. } => Coverage::WatcherReady,
+            Condition::Line { .. } | Condition::Plot { .. } | Condition::Script { .. } => Coverage::PcOnly,
         }
     }
 
@@ -562,6 +564,20 @@ impl Watch {
     }
 }
 
+impl Watch {
+    /// Marks an alert the external watcher already fired, so this
+    /// computer does not announce the same event again: the last
+    /// fire time (for cooldown) and, when known, the value it fired
+    /// on as the previous pair.
+    pub fn mark_external(&mut self, fired_at: i64, prev: Option<(f64, f64)>) {
+        self.last_fire = Some(fired_at);
+        if prev.is_some() {
+            self.prev = prev;
+            self.last_in_bucket = prev;
+        }
+    }
+}
+
 /// When a notice about an event at `event_ms` is due, with the alert's
 /// offset: before it, at it, or after it.
 pub fn due_at(event_ms: i64, offset_mins: i32) -> i64 {
@@ -649,6 +665,21 @@ impl SeriesWatch {
         }
         self.last_fire = Some(now);
         true
+    }
+}
+
+impl SeriesWatch {
+    /// Marks a series alert the external watcher already fired, so
+    /// this computer does not announce the same reading again.
+    pub fn mark_external(&mut self, value: Option<f64>, fired_at: i64, stale: bool) {
+        self.last_fire = Some(fired_at);
+        self.pending = None;
+        if value.is_some() {
+            self.prev = value;
+        }
+        if stale {
+            self.stale_for = self.period.clone();
+        }
     }
 }
 

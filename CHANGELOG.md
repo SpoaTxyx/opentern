@@ -2,6 +2,25 @@
 
 ## Sin publicar
 
+- **Alertas móviles también con el ordenador apagado**: nuevo
+  vigilante externo en tu propia cuenta gratuita de Cloudflare
+  (Worker + base D1, carpeta `watcher/` con guía paso a paso en su
+  README; no se registra ni despliega nada por ti). Mientras el
+  ordenador está despierto manda él y el vigilante se calla; tras
+  unos tres minutos sin señal de vida, el vigilante revisa tus
+  reglas cada minuto y avisa por el mismo canal ntfy, y al volver
+  el ordenador recoge qué saltó para no repetirlo. Puede vigilar
+  precios y movimientos spot de Binance y Coinbase, series del BCE
+  y Eurostat y series de BTC/ETH de Coin Metrics; FRED,
+  BGeometrics, DeFiLlama, acciones, índices, perpetuos, líneas,
+  indicadores y scripts quedan solo con el ordenador encendido, y
+  cada alerta lo dice. Solo sale la regla mínima de cada alerta
+  cubierta y el canal ntfy: Cloudflare sabrá qué activos y niveles
+  vigilas, nunca cartera, saldos, direcciones, claves ni posición.
+  Se configura en Ajustes → Notificaciones → También con el
+  ordenador apagado, con el secreto creado en tu ordenador y
+  guardado en tu llavero.
+
 - **DeFi diario con DeFiLlama y pares DEX en vivo con
   DexScreener, sin clave**: la base histórica local suma 4
   series diarias de DeFiLlama buscables y graficables como

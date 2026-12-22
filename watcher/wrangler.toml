@@ -1,0 +1,21 @@
+# OpenDesk Terminal external watcher.
+# Personal and single-user: deploy it in your own Cloudflare account.
+# Wrangler creates the D1 database on first deploy because the binding
+# below has a name and no database_id yet, then writes the id back here.
+name = "opendesk-watcher"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+# One check a minute. While OpenDesk gives a sign of life the watcher
+# stays quiet; it takes over after about three minutes without one.
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "opendesk-watcher"
+
+# No log retention for a watcher that knows which levels you watch.
+[observability]
+enabled = false

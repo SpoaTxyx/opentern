@@ -138,6 +138,8 @@ pub struct Alerts {
     pub away: bool,
     /// Alerts whose symbol or study isn't on the chart.
     pub watcher: crate::watcher::Watcher,
+    /// Sync with the external watcher (computer-off mobile alerts).
+    pub external: crate::external::ExternalSync,
     /// The Alerts panel shows what fired instead of the alerts.
     pub history: bool,
     /// An alert's row clicked once (its id, symbol and when): its chart
@@ -462,7 +464,7 @@ fn show_notification(d: &Delivery) -> Result<(), String> {
 
 impl Alerts {
     pub fn load(store: &opentern_core::Store, scripts: std::path::PathBuf) -> Alerts {
-        let list = store
+        let list: Vec<(Alert, Watch)> = store
             .alerts()
             .into_iter()
             .filter_map(|(id, json)| {
@@ -476,6 +478,8 @@ impl Alerts {
             .into_iter()
             .filter_map(|(_, _, json)| serde_json::from_str(&json).ok())
             .collect();
+        let plain: Vec<Alert> = list.iter().map(|(a, _)| a.clone()).collect();
+        let external = crate::external::ExternalSync::start(store, &plain);
         crate::sound::init(store.dir().join("cache"));
         let (tx, reports, delivery) = match deliverer() {
             Some((tx, rx, h)) => (Some(tx), Some(rx), Some(h)),
@@ -494,6 +498,7 @@ impl Alerts {
             reports,
             away: false,
             watcher: crate::watcher::Watcher::new(scripts),
+            external,
             history: false,
             open_soon: None,
             list_pass: 0,
@@ -527,6 +532,15 @@ impl Alerts {
         for r in got {
             self.record(store, r);
         }
+    }
+
+    /// Sync with the external watcher: heartbeat, changed rules,
+    /// and the hand-back of what fired while the computer was off.
+    /// Call before evaluating, so a handed-back alert is already
+    /// counted (and off, if once-only) before local checks run.
+    pub fn poll_external(&mut self, store: &mut opentern_core::Store) -> Vec<Fired> {
+        self.external
+            .poll(store, &mut self.list, &mut self.series_watches, &mut self.log)
     }
 
     pub(crate) fn record(&mut self, store: &mut opentern_core::Store, r: Report) {
@@ -611,6 +625,9 @@ impl Alerts {
     ) -> Vec<Hit> {
         use crate::watcher::Probe;
         let now = now_ms();
+        if self.external.gated(now) {
+            return Vec::new();
+        }
         let mut fire: Vec<Hit> = Vec::new();
         let mut expired = Vec::new();
         for i in 0..self.list.len() {
@@ -697,6 +714,9 @@ impl Alerts {
         // An "only once" watchlist alert stops at its first symbol.
         let mut once = HashSet::new();
         fire.retain(|h| self.list[h.i].0.freq != Freq::Once || once.insert(h.i));
+        // Held back while the external watcher's hand-back is still
+        // out, or while it holds a notice it will send itself.
+        fire.retain(|h| !self.external.suppressed(self.list[h.i].0.id, now));
         fire
     }
 
@@ -708,6 +728,9 @@ impl Alerts {
     /// the database's own update keeps it fresh.
     pub fn poll_series(&mut self, store: &mut opentern_core::Store) -> Vec<(usize, f64)> {
         let now = now_ms();
+        if self.external.gated(now) {
+            return Vec::new();
+        }
         if now - self.series_checked_ms < 30_000 {
             return Vec::new();
         }
@@ -754,6 +777,7 @@ impl Alerts {
             a.active = false;
             self.save(store, a);
         }
+        fire.retain(|(i, _)| !self.external.suppressed(self.list[*i].0.id, now));
         fire
     }
 
@@ -1303,6 +1327,13 @@ impl App {
     /// chart answers for alerts on its symbol and studies; the watcher
     /// follows the rest (other symbols, studies no longer on the chart).
     pub(crate) fn poll_alerts(&mut self) {
+        // What the external watcher fired while the computer was
+        // off: already sent to the phone, shown here once, no ring.
+        for f in self.alerts.poll_external(&mut self.store) {
+            let body = shown(&f.symbol, &f.message);
+            self.notify_alert_fired(&f.name, &body, None, (f.alert_id, f.symbol.clone()));
+            self.egui_ctx.request_repaint();
+        }
         self.alerts.take_reports(&mut self.store);
         self.follow_lists();
         let off: Vec<Alert> = self

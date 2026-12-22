@@ -8025,3 +8025,62 @@ msgstr "{m} minutos"
 
 msgid "{m} minutes after"
 msgstr "{m} minutos depois"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "Também com o computador desligado para alguns símbolos desta lista, quando o vigia estiver configurado."
+
+msgid "Copy secret"
+msgstr "Copiar segredo"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "Não foi possível salvar o segredo no seu chaveiro: {e}"
+
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "Implante primeiro o vigia na sua própria conta gratuita da Cloudflare (o guia passo a passo está em watcher/README.md do projeto), coloque o segredo acima na Cloudflare como seu WATCHER_SECRET e cole aqui a URL que ela mostrar. Enquanto este computador estiver acordado, ele dará um sinal de vida ao vigia a cada minuto e o vigia ficará quieto; após cerca de três minutos sem sinal, o vigia verificará suas regras a cada minuto e enviará o aviso pelo mesmo canal ntfy."
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "Ele pode vigiar preços e movimentos spot da Binance e da Coinbase, séries do BCE e do Eurostat e séries BTC/ETH da Coin Metrics. FRED, BGeometrics, DeFiLlama, ações, índices, perpétuos, linhas desenhadas, indicadores e scripts ficam só com o computador ligado, e cada alerta diz qual é o caso."
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "Última sincronização do vigia falhou · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "Última sincronização do vigia · {when} · {0} regras vigiadas fora"
+
+#, message
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "Novo segredo criado. Coloque-o na Cloudflare como o segredo WATCHER_SECRET e sincronize de novo."
+
+#, message
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "Cole a URL do vigia que a Cloudflare mostrou após a implantação."
+
+msgid "Regenerate secret"
+msgstr "Regenerar segredo"
+
+msgid "Save and sync"
+msgstr "Salvar e sincronizar"
+
+#, message
+msgid "Saved. Syncing…"
+msgstr "Salvo. Sincronizando…"
+
+msgid "Turn it on to make your secret"
+msgstr "Ative para criar seu segredo"
+
+#, message
+msgid "Unexpected reply from the watcher"
+msgstr "Resposta inesperada do vigia"
+
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "Vigiar meus alertas móveis com o computador desligado"
+
+msgid "Watcher URL"
+msgstr "URL do vigia"
+
+msgid "Watcher secret"
+msgstr "Segredo do vigia"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "O que sai deste computador: apenas a regra mínima de cada alerta móvel coberto (ativo ou série, condição, nível e tempos), o canal ntfy e a última leitura pública de uma série. A Cloudflare saberá quais ativos e níveis você vigia. Ela nunca receberá sua carteira, saldos, endereços, chaves de provedores, tamanho de posição, nomes de alertas nem mensagens. O segredo é criado neste computador e guardado no seu chaveiro; nunca o cole em um chat."
