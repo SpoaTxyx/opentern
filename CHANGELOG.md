@@ -2,6 +2,30 @@
 
 ## Sin publicar
 
+- **Bloque FRED de EE. UU. completo: de 36 a 99 series** en la base
+  histórica local, buscables y graficables como `FRED:XXXX` y como
+  patas de ratios, con procedencia, licencia y avisos de historia
+  corta por serie. Entran actividad (JOLTS, U-6, participación,
+  horas y salario medio, CFNAI, WEI, pedidos, utilización de
+  capacidad, consumo e ingreso reales, vivienda nueva/existente,
+  Case-Shiller, FHFA, construcción), financiero (PPI, precios de
+  importación, PCE general, IPC alquiler, expectativas Michigan y
+  Cleveland, breakeven 5 años y 5y5y, TIPS 5/30, SOFR, IORB,
+  ON RRP, reservas, base monetaria, OAS grado de inversión ICE,
+  spread Aaa Moody's, crédito bancario y al consumo, morosidad,
+  SLOOS, servicio de deuda de hogares, deuda y déficit sobre PIB,
+  balanza comercial, cuenta corriente, dólar real BIS) y compuestos
+  verificados (CFNAI 3 meses, coincidente de Filadelfia, CLI OCDE,
+  probabilidad de recesión Chauvet-Piger, incertidumbre EPU, KCFSI,
+  ANFCI). Avisos marcados en la ficha: ICE y WEI con ~3 años en
+  FRED desde abr-2026, propietarias Case-Shiller/NAR/Michigan con
+  uso personal local sin redistribuir. Misma clave gratuita FRED en
+  tu llavero, actualización automática prudente (una serie que falle
+  ya no bloquea las demás) y sin exportación compartible. Quedan
+  fuera, como estaba catalogado: MOVE, put/call Cboe y probabilidad
+  NY Fed (pendientes), EIA y demás proveedores, mercados/global y
+  las derivadas locales.
+
 - **On-chain diario: Coin Metrics (sin clave) y BGeometrics
   (clave gratuita)**: la base histórica local suma 33 series
   diarias buscables y graficables como cualquier símbolo
