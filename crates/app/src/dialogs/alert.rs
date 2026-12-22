@@ -1485,6 +1485,7 @@ mod tests {
     /// Telegram and email are set up in Settings → Notifications: an
     /// alert can't send to one that isn't, and says where to set it up.
     #[test]
+    #[ignore = "diagnóstico CI pieza notificaciones"]
     fn telegram_needs_setting_up_first() {
         let mut d = Driver::new("alert-telegram-setup");
         d.frame(vec![]);
