@@ -940,18 +940,22 @@ fn coinbase_fetch() -> impl FnMut(i64, i64) -> Result<Fetched> {
     }
 }
 
-/// Runs the BTC 15m pilot sync (Coinbase BTC-USD in USD; Binance
-/// BTCUSDT in USDT joins in the next cut) on the caller's thread — call it from a
+/// Runs the BTC 15m pilot sync (Coinbase BTC-USD in USD and
+/// Binance BTCUSDT in USDT, kept apart) on the caller's thread — call it from a
 /// background one. Each source records its own sync result; one
 /// failing does not stop the other. Returns both reports.
 pub fn update_crypto15_pilot() -> Vec<(&'static str, Result<SyncReport>)> {
     let mut out = Vec::new();
-    // Binance BTCUSDT joins this loop in the next cut.
-    #[allow(clippy::single_element_loop)]
-    for (pilot, fetch) in [(
-        &COINBASE_BTC_USD,
-        Box::new(coinbase_fetch()) as Box<dyn FnMut(i64, i64) -> Result<Fetched>>,
-    )] {
+    for (pilot, fetch) in [
+        (
+            &COINBASE_BTC_USD,
+            Box::new(coinbase_fetch()) as Box<dyn FnMut(i64, i64) -> Result<Fetched>>,
+        ),
+        (
+            &BINANCE_BTC_USDT,
+            Box::new(crate::binance_vision::fetch()) as Box<dyn FnMut(i64, i64) -> Result<Fetched>>,
+        ),
+    ] {
         let result: Result<SyncReport> = (|| {
             let mut h = History::open()?;
             let mut fetch = fetch;

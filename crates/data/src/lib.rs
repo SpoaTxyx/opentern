@@ -4,6 +4,7 @@
 
 pub mod alpaca;
 pub mod binance;
+pub mod binance_vision;
 pub mod bitfinex;
 pub mod book;
 pub mod builder;

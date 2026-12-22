@@ -592,6 +592,56 @@ pub(crate) fn get_text(agent: &ureq::Agent, url: &str) -> Result<String> {
     Ok(text)
 }
 
+/// A GET whose reply is bytes (the Binance Vision archive ZIPs
+/// and their checksum files), in its turn at the service
+/// (`limits`), errors as `get_json`'s do. `None` on 404: an
+/// archive month that does not exist is an answer, not a failure.
+pub(crate) fn get_bytes(agent: &ureq::Agent, url: &str) -> Result<Option<Vec<u8>>> {
+    let svc = limits::service(url);
+    limits::wait(svc)?;
+    let mut resp = agent
+        .get(url)
+        .config()
+        .http_status_as_error(false)
+        .build()
+        .call()
+        .map_err(|e| match e {
+            ureq::Error::Timeout(_) | ureq::Error::BodyStalled => Error::Offline,
+            ureq::Error::Io(_)
+            | ureq::Error::HostNotFound
+            | ureq::Error::ConnectionFailed
+            | ureq::Error::Tls(_)
+            | ureq::Error::Rustls(_)
+            | ureq::Error::Protocol(_) => Error::Offline,
+            e => Error::Bad(e.to_string()),
+        })?;
+    let status = resp.status().as_u16();
+    if let Some(f) = limited(svc, &resp) {
+        return Err(fail_error(f));
+    }
+    if status == 404 {
+        svc.answered();
+        return Ok(None);
+    }
+    if status == 451 {
+        return Err(Error::Blocked);
+    }
+    if status >= 400 {
+        return Err(Error::Bad(format!(
+            "The data service answered with an error ({status})."
+        )));
+    }
+    let bytes = resp
+        .body_mut()
+        .with_config()
+        .limit(64 * 1024 * 1024)
+        .read_to_vec()
+        .map_err(|_| Error::Offline)?;
+    mark_ok();
+    svc.answered();
+    Ok(Some(bytes))
+}
+
 /// Up to `n` bars older than `end`, as `page_back`, but asking for several
 /// pages at once: `fetch(e)` gives the bars up to `e` (inclusive) of a
 /// window about `span` ms long, and the windows are laid end to end back

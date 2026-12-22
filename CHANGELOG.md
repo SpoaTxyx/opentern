@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- **Histórico cripto 15 min (piloto BTC, Binance)**: se suma la serie
+  BTCUSDT de Binance (en USDT, etiquetada como tal y nunca mezclada
+  con los USD de Coinbase) al histórico local de 15 minutos: meses
+  completos desde el archivo Binance Vision con verificación
+  SHA-256 y cola reciente por la API pública, sin clave, uso
+  personal y local con atribución a Binance Vision.
+
 - **Histórico cripto 15 min (piloto BTC, Coinbase)**: la app descarga
   en segundo plano el histórico nativo de velas de 15 minutos de
   BTC-USD en Coinbase (dólares reales) y lo guarda en la base local
