@@ -8039,8 +8039,6 @@ msgstr ""
 msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
 msgstr ""
 
-msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr ""
 
 msgid "Last watcher sync failed · {when} · {0}"
 msgstr ""
@@ -8082,7 +8080,101 @@ msgstr ""
 msgid "Watcher secret"
 msgstr ""
 
-msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+
+msgid "1 day after"
+msgstr ""
+
+msgid "1 day before the event"
+msgstr ""
+
+msgid "1 hour before the event"
+msgstr ""
+
+msgid "15 minutes before the event"
+msgstr ""
+
+msgid "30 minutes after"
+msgstr ""
+
+msgid "Alert on this event"
+msgstr ""
+
+msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
+msgstr ""
+
+msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Every occurrence"
+msgstr ""
+
+msgid "FRED gives the date only, no hour."
+msgstr ""
+
+msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
+msgstr ""
+
+msgid "Fed rate decision (FOMC)"
+msgstr ""
+
+msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
+msgstr ""
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr ""
+
+msgid "Next: {0} · {1}"
+msgstr ""
+
+msgid "No upcoming date is known for this event yet."
+msgstr ""
+
+msgid "Official schedule checked {0}; known until {1}."
+msgstr ""
+
+msgid "One alert, one moment: for a notice before and another after, create a second alert."
+msgstr ""
+
+msgid "Only the next one"
+msgstr ""
+
+msgid "Released at 08:30 Eastern Time."
+msgstr ""
+
+msgid "Scheduled macro events"
+msgstr ""
+
+msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
+msgstr ""
+
+msgid "US inflation (CPI)"
+msgstr ""
+
+msgid "US jobs report (Employment Situation)"
+msgstr ""
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr ""
+
+msgid "date only, no hour given"
+msgstr ""
+
+msgid "now"
+msgstr ""
+
+msgid "{0} · date only, no hour given"
+msgstr ""
+
+msgid "{label}: scheduled event"
+msgstr ""
+
+msgid "{m} min ago"
+msgstr ""
+
+msgid "{m} minutes before the event"
 msgstr ""
 
 msgid "%A %-d %B %Y"

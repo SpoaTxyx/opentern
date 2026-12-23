@@ -246,6 +246,18 @@ fn watch(dir: PathBuf, demo: bool) -> i32 {
             fired_away += 1;
             let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
         }
+        // Scheduled macro events, from the embedded official
+        // schedules and the local FRED calendar.
+        for (i, occurrence) in alerts.poll_events(&mut store) {
+            let (label, shown, source) = crate::macro_events::label_source(&alerts.list[i].0.condition)
+                .map(|(e, l, s)| (l.to_string(), crate::macro_events::label_text(e, l), s.to_string()))
+                .unwrap_or_default();
+            let body = crate::macro_events::notice_body(&shown, &source, &occurrence, crate::alerts::now_ms());
+            let log = crate::macro_events::log_line(&label, &source, &occurrence);
+            alerts.fire_with_body(&mut store, i, f64::NAN, log, None, Some(body));
+            fired_away += 1;
+            let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
+        }
     }
     alerts.flush();
     alerts.take_reports(&mut store);

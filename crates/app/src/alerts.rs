@@ -130,6 +130,8 @@ pub struct Alerts {
     series_watches: HashMap<i64, opentern_engine::alerts::SeriesWatch>,
     /// When series alerts were last checked against the local database.
     series_checked_ms: i64,
+    /// When event alerts were last checked against the calendar.
+    events_checked_ms: i64,
     tx: Option<Sender<Delivery>>,
     delivery: Option<std::thread::JoinHandle<()>>,
     /// What the delivery thread says back.
@@ -493,6 +495,7 @@ impl Alerts {
             seen: HashMap::new(),
             series_watches: HashMap::new(),
             series_checked_ms: 0,
+            events_checked_ms: 0,
             tx,
             delivery,
             reports,
@@ -632,9 +635,10 @@ impl Alerts {
         let mut expired = Vec::new();
         for i in 0..self.list.len() {
             let a = &self.list[i].0;
-            // Series alerts read the local database, not a symbol's bars:
-            // `poll_series` checks them.
-            if !a.active || a.condition.on_series() {
+            // Series alerts read the local database and event alerts
+            // the calendar, not a symbol's bars: `poll_series` and
+            // `poll_events` check them.
+            if !a.active || a.condition.on_series() || a.condition.on_event() {
                 continue;
             }
             if a.expired(now) {
@@ -781,6 +785,59 @@ impl Alerts {
         fire
     }
 
+    /// Checks scheduled-event alerts against the calendar, at most
+    /// every few seconds: a notice is due at the event's published
+    /// time shifted by the alert's offset, before it, at it or after
+    /// it. Returns the alerts that fire, with the occurrence. The
+    /// occurrence is recorded on the alert as announced before it
+    /// fires, so a restart, the external watcher's hand-back or a
+    /// second check can never announce the same event twice. A
+    /// notice missed while the computer was off arrives late within
+    /// its grace window and says so; after that it is skipped.
+    pub fn poll_events(
+        &mut self,
+        store: &mut opentern_core::Store,
+    ) -> Vec<(usize, opentern_engine::events::Occurrence)> {
+        let now = now_ms();
+        if self.external.gated(now) || now - self.events_checked_ms < 5_000 {
+            return Vec::new();
+        }
+        self.events_checked_ms = now;
+        let mut fire = Vec::new();
+        let mut expired = Vec::new();
+        for i in 0..self.list.len() {
+            let a = self.list[i].0.clone();
+            if !a.active || !a.condition.on_event() {
+                continue;
+            }
+            if a.expired(now) {
+                expired.push(i);
+                continue;
+            }
+            let Condition::Event { event, .. } = &a.condition else {
+                continue;
+            };
+            let occurrences = crate::macro_events::occurrences(event);
+            if let Some(o) = opentern_engine::events::due_occurrence(&a, &occurrences, now) {
+                // Held back while the external watcher holds this
+                // alert's notice itself, like every other kind.
+                if self.external.suppressed(a.id, now) {
+                    continue;
+                }
+                let mut marked = a.clone();
+                marked.last_event = Some(o.id.clone());
+                self.save(store, marked);
+                fire.push((i, o));
+            }
+        }
+        for i in expired {
+            let mut a = self.list[i].0.clone();
+            a.active = false;
+            self.save(store, a);
+        }
+        fire
+    }
+
     /// Fires alert `i` (on `symbol`, for a watchlist alert): counts it,
     /// logs it, and sends it where it asks. `price` fills `{{close}}`; a
     /// script's own message wins.
@@ -791,6 +848,21 @@ impl Alerts {
         price: f64,
         script_message: String,
         symbol: Option<&str>,
+    ) -> Fired {
+        self.fire_with_body(store, i, price, script_message, symbol, None)
+    }
+
+    /// [`Alerts::fire`] with the notice body given (a scheduled
+    /// event's, which says how far away the event is); the log keeps
+    /// the canonical message.
+    pub fn fire_with_body(
+        &mut self,
+        store: &mut opentern_core::Store,
+        i: usize,
+        price: f64,
+        script_message: String,
+        symbol: Option<&str>,
+        body_override: Option<String>,
     ) -> Fired {
         let now = now_ms();
         let a = &mut self.list[i].0;
@@ -807,9 +879,10 @@ impl Alerts {
         }
         // A series alert has no symbol: its label names it.
         let ticker = match &a.condition {
-            Condition::Series { label, .. } | Condition::NewValue { label, .. } | Condition::Stale { label, .. } => {
-                label.clone()
-            }
+            Condition::Series { label, .. }
+            | Condition::NewValue { label, .. }
+            | Condition::Stale { label, .. }
+            | Condition::Event { label, .. } => label.clone(),
             _ => a.symbol.rsplit(':').next().unwrap_or(&a.symbol).to_string(),
         };
         let exchange = a.symbol.split_once(':').map(|x| x.0).unwrap_or("").to_string();
@@ -824,7 +897,9 @@ impl Alerts {
             opentern_engine::alerts::fill_message(&a.message, &ticker, &exchange, &a.tf, price, &time)
         };
         // Kept in English, sent in the interface's language.
-        let body = if message == format!("{ticker} — {}", a.condition.summary()) {
+        let body = if let Some(body) = body_override {
+            body
+        } else if message == format!("{ticker} — {}", a.condition.summary()) {
             format!("{ticker} — {}", condition(&a.condition))
         } else {
             message.clone()
@@ -917,6 +992,7 @@ pub(crate) fn condition(c: &Condition) -> String {
         Condition::Stale { label, hours, .. } => {
             trf!("{label}: no new value for {hours} hours")
         }
+        Condition::Event { label, .. } => trf!("{label}: scheduled event"),
     }
 }
 
@@ -964,8 +1040,10 @@ fn condition_on(ticker: &str, c: &Condition) -> String {
         Condition::Script { study, title: None, .. } => trf!("{ticker} {study}: any alert() call"),
         Condition::Script { .. } => format!("{ticker} {}", c.summary()),
         Condition::Move { dir, pct, bars } => format!("{ticker} {}", moved(*dir, *pct, *bars).to_lowercase()),
-        // The label already names the series; no ticker in front.
-        Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => condition(c),
+        // The label already names the series or event; no ticker.
+        Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } | Condition::Event { .. } => {
+            condition(c)
+        }
     }
 }
 
@@ -1280,8 +1358,12 @@ impl App {
                     None => Probe::Nothing,
                 }
             }
-            // Series alerts read the local database (`poll_series`).
-            Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => Probe::Nothing,
+            // Series alerts read the local database (`poll_series`)
+            // and event alerts the calendar (`poll_events`).
+            Condition::Series { .. }
+            | Condition::NewValue { .. }
+            | Condition::Stale { .. }
+            | Condition::Event { .. } => Probe::Nothing,
             Condition::Script { uid, .. } => {
                 let forming = self.chart.bars.last().map(|b| b.time).unwrap_or(i64::MAX);
                 self.chart
@@ -1371,6 +1453,22 @@ impl App {
         for (i, value) in self.alerts.poll_series(&mut self.store) {
             let f = self.alerts.fire(&mut self.store, i, value, String::new(), None);
             let body = shown(&f.symbol, &f.message);
+            let id = self.alerts.list[i].0.id;
+            let rings = self.alerts.list[i].0.sound;
+            self.notify_alert_fired(&f.name, &body, rings.then_some(id), (id, f.symbol.clone()));
+            self.egui_ctx.request_repaint();
+        }
+        // Scheduled macro events, on their own timer.
+        for (i, occurrence) in self.alerts.poll_events(&mut self.store) {
+            let (label, shown, source) = crate::macro_events::label_source(&self.alerts.list[i].0.condition)
+                .map(|(e, l, s)| (l.to_string(), crate::macro_events::label_text(e, l), s.to_string()))
+                .unwrap_or_default();
+            let now = now_ms();
+            let body = crate::macro_events::notice_body(&shown, &source, &occurrence, now);
+            let log = crate::macro_events::log_line(&label, &source, &occurrence);
+            let f = self
+                .alerts
+                .fire_with_body(&mut self.store, i, f64::NAN, log, None, Some(body.clone()));
             let id = self.alerts.list[i].0.id;
             let rings = self.alerts.list[i].0.sound;
             self.notify_alert_fired(&f.name, &body, rings.then_some(id), (id, f.symbol.clone()));
@@ -1573,7 +1671,8 @@ impl App {
                 let ticker = match &a.condition {
                     Condition::Series { label, .. }
                     | Condition::NewValue { label, .. }
-                    | Condition::Stale { label, .. } => label.as_str(),
+                    | Condition::Stale { label, .. }
+                    | Condition::Event { label, .. } => label.as_str(),
                     _ => a.symbol.rsplit(':').next().unwrap_or(&a.symbol),
                 };
                 let (name, what) = match title(a) {

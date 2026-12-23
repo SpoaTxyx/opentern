@@ -734,6 +734,8 @@ impl App {
         // A macro row's bell, acted on after drawing (the rows borrow
         // the overview while they draw).
         let mut bell: Option<(String, String, Option<f64>)> = None;
+        // A scheduled event's bell: (event id, label, source).
+        let mut event_bell: Option<(String, String, String)> = None;
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
         c.set_clip_rect(area.intersect(ui.clip_rect()));
         c.horizontal_top(|ui| {
@@ -838,6 +840,45 @@ impl App {
                                 });
                             }
                         }
+                        // Scheduled macro events at their officially
+                        // published time, in the user's timezone, with
+                        // a bell for a notice before, at or after.
+                        ui.add_space(6.0);
+                        ui.label(
+                            egui::RichText::new(tr("Scheduled macro events"))
+                                .font(theme::medium(12.0))
+                                .color(t.text2),
+                        );
+                        for (kind, occurrence) in
+                            crate::macro_events::upcoming(crate::alerts::now_ms(), 4)
+                        {
+                            ui.horizontal(|ui| {
+                                ui.spacing_mut().item_spacing.x = 2.0;
+                                if w::tool_button(ui, t, ph::BELL, tr("Alert on this event"), false, 18.0)
+                                    .clicked()
+                                {
+                                    event_bell = Some((
+                                        kind.id.to_string(),
+                                        kind.label.to_string(),
+                                        kind.source.to_string(),
+                                    ));
+                                }
+                                ui.label(
+                                    egui::RichText::new(format!(
+                                        "{} · {}",
+                                        crate::macro_events::label_text(kind.id, kind.label),
+                                        crate::macro_events::when_text(&occurrence)
+                                    ))
+                                    .color(t.text3)
+                                    .size(11.5),
+                                )
+                                .on_hover_text(format!(
+                                    "{} · {}",
+                                    kind.source,
+                                    crate::macro_events::note_text(kind.id)
+                                ));
+                            });
+                        }
                         if !self.overview.releases.is_empty() {
                             ui.add_space(4.0);
                             ui.label(
@@ -845,12 +886,29 @@ impl App {
                                     .font(theme::medium(12.0))
                                     .color(t.text2),
                             );
+                            ui.label(
+                                egui::RichText::new(tr("FRED gives the date only, no hour."))
+                                    .color(t.text3)
+                                    .size(11.0),
+                            );
                             for r in &self.overview.releases {
-                                ui.label(
-                                    egui::RichText::new(format!("{} · {}", r.date, r.name))
-                                        .color(t.text3)
-                                        .size(11.5),
-                                );
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = 2.0;
+                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this event"), false, 18.0)
+                                        .clicked()
+                                    {
+                                        event_bell = Some((
+                                            format!("FRED:{}", r.name),
+                                            r.name.clone(),
+                                            "FRED calendar".to_string(),
+                                        ));
+                                    }
+                                    ui.label(
+                                        egui::RichText::new(format!("{} · {}", r.date, r.name))
+                                            .color(t.text3)
+                                            .size(11.5),
+                                    );
+                                });
                             }
                         }
                     });
@@ -979,6 +1037,9 @@ impl App {
                 }
             });
         });
+        if let Some((event, label, source)) = event_bell {
+            self.open_event_alert_dialog(&event, &label, &source);
+        }
         if let Some((series, label, value)) = bell {
             // Honest coverage from the watcher's own source list:
             // FRED/BGeometrics need the user's key and stay here;
