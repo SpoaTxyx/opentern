@@ -215,6 +215,19 @@ pub enum Condition {
         hours: u32,
         coverage: Coverage,
     },
+    /// A scheduled macro event (a central-bank decision, a big
+    /// release): the notice is due at the event's published time
+    /// shifted by the alert's `offset_mins` — before it, at it (the
+    /// default) or after it. `event` is the kind's stable identity
+    /// (`FED:FOMC`, `ECB:DECISION`, `BLS:CPI`, or `FRED:<release>`
+    /// for a date-only FRED calendar release); occurrences come from
+    /// [`crate::events`] or, for FRED, the local release calendar.
+    Event {
+        event: String,
+        label: String,
+        source: String,
+        coverage: Coverage,
+    },
 }
 
 impl Condition {
@@ -248,6 +261,7 @@ impl Condition {
             Condition::Stale { label, hours, .. } => {
                 format!("{label}: no new value for {hours} hours")
             }
+            Condition::Event { label, .. } => format!("{label}: scheduled event"),
         }
     }
 
@@ -267,6 +281,12 @@ impl Condition {
         self.series_id().is_some()
     }
 
+    /// A scheduled macro event, checked against the calendar rather
+    /// than a symbol's bars or a series' readings.
+    pub fn on_event(&self) -> bool {
+        matches!(self, Condition::Event { .. })
+    }
+
     /// The off-computer coverage this condition can honestly offer.
     /// A price or move can be watcher-ready on a public spot source
     /// (the app checks the symbol; this alone does not promise it);
@@ -276,7 +296,8 @@ impl Condition {
         match self {
             Condition::Series { coverage, .. }
             | Condition::NewValue { coverage, .. }
-            | Condition::Stale { coverage, .. } => *coverage,
+            | Condition::Stale { coverage, .. }
+            | Condition::Event { coverage, .. } => *coverage,
             Condition::Price { .. } | Condition::Move { .. } => Coverage::WatcherReady,
             Condition::Line { .. } | Condition::Plot { .. } | Condition::Script { .. } => Coverage::PcOnly,
         }
@@ -295,7 +316,10 @@ impl Condition {
             Condition::Move { dir: Dir::Down, .. } => Some(Op::LessThan),
             Condition::Move { .. } => Some(Op::GreaterThan),
             Condition::Series { op, .. } => Some(*op),
-            Condition::Script { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => None,
+            Condition::Script { .. }
+            | Condition::NewValue { .. }
+            | Condition::Stale { .. }
+            | Condition::Event { .. } => None,
         }
     }
 
@@ -404,13 +428,17 @@ pub struct Alert {
     pub cooldown_mins: u32,
     /// Minutes to shift the notice around the event: negative before a
     /// scheduled event, 0 when it happens (the default), positive after
-    /// (to see the reaction first). A delayed notice is held and sent
-    /// when its time comes; the before side needs a scheduled event
-    /// source, which arrives with the macro calendar alerts.
+    /// (to see the reaction first). For a series or price alert a
+    /// positive offset holds the notice and sends it when its time
+    /// comes; for a scheduled-event alert the whole notice moves.
     pub offset_mins: i32,
     pub created: i64,
     pub fired: u32,
     pub last_fired: Option<i64>,
+    /// Event alerts: the last occurrence already announced
+    /// (`FED:FOMC@2027-01-27`), here or by the external watcher, so
+    /// the same event is never announced twice.
+    pub last_event: Option<String>,
     /// The symbol's details, so it can be watched with no chart open.
     pub sym: Option<opentern_core::Symbol>,
     /// Plot and script alerts: the study to run when it isn't on a chart.
@@ -480,6 +508,7 @@ impl Default for Alert {
             created: 0,
             fired: 0,
             last_fired: None,
+            last_event: None,
             sym: None,
             study_spec: None,
             list: None,

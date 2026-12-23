@@ -2,7 +2,9 @@
 //!
 //! OpenDesk syncs only the minimal rule for each mobile alert that a
 //! public source can watch without the user's keys (Binance/Coinbase
-//! spot, ECB/Eurostat, Coin Metrics Community) to the user's own
+//! spot, ECB/Eurostat, Coin Metrics Community, and scheduled macro
+//! events, whose public title, source and instants are all the
+//! watcher needs) to the user's own
 //! Cloudflare Worker (`watcher/` in the project), and gives it a sign
 //! of life every minute while this computer is awake. While the sign
 //! of life arrives the watcher stays quiet; after about three minutes
@@ -11,7 +13,12 @@
 //!
 //! What leaves this computer: the rule (asset or series, condition,
 //! level, timing, priority), the ntfy channel the watcher must send
-//! to, and, for series, the last public reading as a starting point.
+//! to, for series the last public reading as a starting point, and
+//! for a scheduled event its public title, source, timezone and the
+//! next occurrence instants with the notice offset. A FRED calendar
+//! release syncs only the dates already downloaded here; the FRED
+//! key itself never leaves, and a reschedule while the computer is
+//! off is only seen when it returns.
 //! Never portfolio, balances, addresses, provider keys, position
 //! size, the alert's own name/message, watchlists or studies. The
 //! shared secret is made here and kept in the OS keychain; the user
@@ -213,11 +220,11 @@ fn tf_supported(source: &str, tf: &str, move_rule: bool) -> bool {
 }
 
 /// The honest coverage of one alert on one symbol, as the dialog
-/// shows it. A negative offset (before a scheduled event) is not
-/// something this watcher can do, so it stays computer-only until
-/// the scheduled-events piece.
+/// shows it. A negative offset (before the event) is only possible
+/// for a scheduled event, whose time is known in advance; a price
+/// or series crossing cannot be announced before it happens.
 pub fn coverage_for(a: &Alert, symbol: &str) -> Coverage {
-    if a.offset_mins < 0 {
+    if a.offset_mins < 0 && !a.condition.on_event() {
         return Coverage::PcOnly;
     }
     match &a.condition {
@@ -232,6 +239,9 @@ pub fn coverage_for(a: &Alert, symbol: &str) -> Coverage {
         Condition::Series { series, .. } | Condition::NewValue { series, .. } | Condition::Stale { series, .. } => {
             series_coverage(series)
         }
+        // The watcher needs no source at all for a scheduled event:
+        // the instants sync with the rule.
+        Condition::Event { .. } => Coverage::WatcherReady,
         Condition::Line { .. } | Condition::Plot { .. } | Condition::Script { .. } => Coverage::PcOnly,
     }
 }
@@ -277,7 +287,7 @@ fn ticker_of(symbol: &str) -> &str {
 pub fn rules<'a>(alerts: impl Iterator<Item = &'a Alert>, now: i64) -> Vec<Value> {
     let mut out = Vec::new();
     for a in alerts {
-        if !a.active || !a.mobile || a.expired(now) || a.offset_mins < 0 {
+        if !a.active || !a.mobile || a.expired(now) || (a.offset_mins < 0 && !a.condition.on_event()) {
             continue;
         }
         let base = |id: String, title: String, category: &str| {
@@ -374,6 +384,48 @@ pub fn rules<'a>(alerts: impl Iterator<Item = &'a Alert>, now: i64) -> Vec<Value
                     out.push(rule);
                 }
             }
+            Condition::Event {
+                event, label, source, ..
+            } => {
+                // The next occurrences, public schedule facts only:
+                // title, source, timezone and instants. The relative
+                // wording goes in the interface's language, with {m}
+                // for the minutes, so the phone reads naturally
+                // whenever the watcher sends it.
+                let occurrences: Vec<Value> = crate::macro_events::occurrences(event)
+                    .into_iter()
+                    .filter(|o| {
+                        opentern_engine::alerts::due_at(o.at_ms, a.offset_mins) + opentern_engine::events::GRACE_MS
+                            >= now
+                    })
+                    .take(8)
+                    .map(|o| {
+                        json!({
+                            "id": o.id,
+                            "at": o.at_ms,
+                            "date_only": o.date_only,
+                        })
+                    })
+                    .collect();
+                if !occurrences.is_empty() {
+                    // The phone's title, in the interface's language.
+                    let shown = crate::macro_events::label_text(event, label);
+                    let mut rule = base(format!("{}:{event}", a.id), shown.clone(), "Macro");
+                    rule["kind"] = json!("event");
+                    rule["event"] = json!(event);
+                    rule["label"] = json!(shown);
+                    rule["source"] = json!(source);
+                    rule["tz"] = json!(crate::macro_events::system_tz_name());
+                    rule["occurrences"] = json!(occurrences);
+                    rule["last_event"] = json!(a.last_event);
+                    rule["created"] = json!(a.created);
+                    rule["rel_before"] = json!(crate::i18n::tr("in {m} min"));
+                    rule["rel_now"] = json!(crate::i18n::tr("now"));
+                    rule["rel_after"] = json!(crate::i18n::tr("{m} min ago"));
+                    rule["date_only_text"] = json!(crate::i18n::tr("date only, no hour given"));
+                    out.push(rule);
+                }
+            }
             Condition::Line { .. } | Condition::Plot { .. } | Condition::Script { .. } => {}
         }
         if out.len() >= MAX_RULES {
@@ -431,6 +483,9 @@ pub struct ExternalEvent {
     pub rule_id: String,
     pub fired_at: i64,
     pub value: Option<f64>,
+    /// For a scheduled event, the occurrence announced
+    /// (`FED:FOMC@2027-01-27`); a series' period otherwise.
+    pub period: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -484,6 +539,7 @@ fn post_sync(url: &str, secret: &str, body: &Value) -> Result<SyncReply, String>
                         rule_id: row["rule_id"].as_str().unwrap_or_default().to_string(),
                         fired_at: row["fired_at"].as_i64().unwrap_or_else(now_ms),
                         value: row["value"].as_f64().filter(|x| x.is_finite()),
+                        period: row["period"].as_str().map(str::to_string),
                     })
                 })
                 .collect()
@@ -672,6 +728,11 @@ fn apply_event(
     let (a, watch) = list.iter_mut().find(|(a, _)| a.id == event.alert_id)?;
     a.fired = a.fired.saturating_add(1);
     a.last_fired = Some(event.fired_at);
+    if a.condition.on_event() {
+        // The occurrence the watcher announced: recorded here so
+        // this computer never announces the same event again.
+        a.last_event = event.period.clone();
+    }
     if a.freq == Freq::Once {
         a.active = false;
     }
@@ -682,9 +743,10 @@ fn apply_event(
         .map(|(_, rest)| rest.to_string())
         .unwrap_or_else(|| a.symbol.clone());
     let title = match &a.condition {
-        Condition::Series { label, .. } | Condition::NewValue { label, .. } | Condition::Stale { label, .. } => {
-            label.clone()
-        }
+        Condition::Series { label, .. }
+        | Condition::NewValue { label, .. }
+        | Condition::Stale { label, .. }
+        | Condition::Event { label, .. } => label.clone(),
         _ => ticker_of(&symbol).to_string(),
     };
     let name = if a.name.is_empty() {
@@ -821,5 +883,36 @@ mod tests {
         }
         assert_eq!(out[0]["product"], "BTCUSDT");
         assert_eq!(out[0]["kind"], "price");
+    }
+
+    #[test]
+    fn event_rules_sync_public_schedule_only() {
+        let mut event = alert(
+            Condition::Event {
+                event: "FED:FOMC".into(),
+                label: "Fed rate decision (FOMC)".into(),
+                source: "Federal Reserve".into(),
+                coverage: Coverage::WatcherReady,
+            },
+            "",
+        );
+        event.offset_mins = -30;
+        // Before is honest for a scheduled event, unlike a crossing.
+        assert_eq!(coverage_for(&event, ""), Coverage::WatcherReady);
+        // 2027-01-01T00:00:00Z.
+        let out = rules([event].iter(), 1_798_761_600_000);
+        assert_eq!(out.len(), 1);
+        let rule = &out[0];
+        assert_eq!(rule["kind"], "event");
+        assert_eq!(rule["offset_mins"], -30);
+        assert_eq!(rule["category"], "Macro");
+        let occurrences = rule["occurrences"].as_array().unwrap();
+        assert!(!occurrences.is_empty() && occurrences.len() <= 8);
+        assert_eq!(occurrences[0]["id"], "FED:FOMC@2027-01-27");
+        assert_eq!(occurrences[0]["date_only"], false);
+        let text = rule.to_string();
+        for forbidden in ["private", "webhook", "example.invalid", "message", "list", "study"] {
+            assert!(!text.contains(forbidden), "{forbidden} in {text}");
+        }
     }
 }

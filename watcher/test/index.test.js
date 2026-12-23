@@ -35,6 +35,35 @@ function priceRule(extra = {}) {
   });
 }
 
+const EVENT_AT = Date.UTC(2026, 11, 23, 19, 0, 0); // 20:00 in Madrid
+
+function eventRule(extra = {}) {
+  return cleanRule({
+    id: "11:FED:FOMC",
+    alert_id: 11,
+    kind: "event",
+    title: "Decisión de tipos de la Fed",
+    body: "",
+    category: "Macro",
+    priority: "high",
+    freq: "every_time",
+    tf: "1m",
+    offset_mins: -30,
+    event: "FED:FOMC",
+    label: "Decisión de tipos de la Fed",
+    source: "Reserva Federal",
+    tz: "Europe/Madrid",
+    occurrences: [{ id: "2026-12-23", at: EVENT_AT, date_only: false }],
+    last_event: null,
+    created: EVENT_AT - 7 * 86_400_000,
+    rel_before: "en {m} min",
+    rel_now: "ahora",
+    rel_after: "hace {m} min",
+    date_only_text: "solo fecha, sin hora",
+    ...extra,
+  });
+}
+
 class FakeStatement {
   constructor(db, sql) {
     this.db = db;
@@ -310,4 +339,176 @@ test("a failed ntfy delivery is held and retried, not lost or duplicated", async
   assert.equal(result.fired, 1);
   assert.equal(db.events.length, 1);
   assert.equal(ntfyCalls, 2);
+});
+
+test("scheduled events fire before, at and after, with a body in the user's time zone", () => {
+  const before = eventRule();
+  assert.equal(evaluateRule(before, null, null, EVENT_AT - 31 * 60_000).fire, false);
+  let result = evaluateRule(before, null, null, EVENT_AT - 30 * 60_000);
+  assert.equal(result.fire, true);
+  assert.equal(result.period, "2026-12-23");
+  assert.equal(result.occurrence.at, EVENT_AT);
+  assert.equal(result.title, "Decisión de tipos de la Fed");
+  assert.equal(result.body, "en 30 min · 23/12/2026 20:00 · Reserva Federal");
+
+  const atTime = eventRule({ offset_mins: 0 });
+  assert.equal(evaluateRule(atTime, null, null, EVENT_AT - 60_000).fire, false);
+  result = evaluateRule(atTime, null, null, EVENT_AT);
+  assert.equal(result.fire, true);
+  assert.equal(result.body, "ahora · 23/12/2026 20:00 · Reserva Federal");
+
+  const after = eventRule({ offset_mins: 60 });
+  assert.equal(evaluateRule(after, null, null, EVENT_AT + 59 * 60_000).fire, false);
+  result = evaluateRule(after, null, null, EVENT_AT + 60 * 60_000);
+  assert.equal(result.fire, true);
+  assert.equal(result.body, "hace 60 min · 23/12/2026 20:00 · Reserva Federal");
+});
+
+test("event grace is 12 hours and an alert created after its notice time skips that occurrence", () => {
+  const rule = eventRule({ offset_mins: 0 });
+  assert.equal(evaluateRule(rule, null, null, EVENT_AT + 12 * 3_600_000).fire, true);
+  assert.equal(evaluateRule(rule, null, null, EVENT_AT + 12 * 3_600_000 + 60_000).fire, false);
+
+  const late = eventRule({ offset_mins: -30, created: EVENT_AT - 29 * 60_000 });
+  assert.equal(evaluateRule(late, null, null, EVENT_AT - 29 * 60_000).fire, false);
+  assert.equal(evaluateRule(late, null, null, EVENT_AT).fire, false);
+  const onTime = eventRule({ offset_mins: -30, created: EVENT_AT - 30 * 60_000 });
+  assert.equal(evaluateRule(onTime, null, null, EVENT_AT - 30 * 60_000).fire, true);
+});
+
+test("an occurrence is announced once, the next one still fires, and last_event is respected", () => {
+  const second = EVENT_AT + 42 * 86_400_000;
+  const rule = eventRule({
+    offset_mins: 0,
+    occurrences: [
+      { id: "2026-12-23", at: EVENT_AT, date_only: false },
+      { id: "2027-02-03", at: second, date_only: false },
+    ],
+  });
+  let result = evaluateRule(rule, null, null, EVENT_AT);
+  assert.equal(result.fire, true);
+  assert.deepEqual(result.state.fired_events, ["2026-12-23"]);
+  result = evaluateRule(rule, result.state, null, EVENT_AT + 60_000);
+  assert.equal(result.fire, false);
+  result = evaluateRule(rule, result.state, null, second);
+  assert.equal(result.fire, true);
+  assert.equal(result.period, "2027-02-03");
+
+  const already = eventRule({
+    offset_mins: 0,
+    last_event: "2026-12-23",
+    occurrences: [
+      { id: "2026-12-23", at: EVENT_AT, date_only: false },
+      { id: "2027-02-03", at: second, date_only: false },
+    ],
+  });
+  result = evaluateRule(already, null, null, EVENT_AT);
+  assert.equal(result.fire, false);
+  result = evaluateRule(already, result.state, null, second);
+  assert.equal(result.fire, true);
+  assert.equal(result.period, "2027-02-03");
+
+  const once = eventRule({ offset_mins: 0, freq: "once" });
+  result = evaluateRule(once, null, null, EVENT_AT);
+  assert.equal(result.fire, true);
+  assert.equal(result.state.done, true);
+});
+
+test("date-only events announce the date without inventing a time", () => {
+  const rule = eventRule({
+    offset_mins: 0,
+    event: "FRED:Consumer Price Index",
+    label: "IPC de EE. UU. (FRED)",
+    source: "FRED",
+    occurrences: [{ id: "2026-12-24", at: Date.UTC(2026, 11, 23, 23, 0, 0), date_only: true }],
+  });
+  const result = evaluateRule(rule, null, null, Date.UTC(2026, 11, 23, 23, 0, 0));
+  assert.equal(result.fire, true);
+  assert.equal(result.title, "IPC de EE. UU. (FRED)");
+  assert.equal(result.body, "IPC de EE. UU. (FRED) · 24/12/2026 · FRED · solo fecha, sin hora");
+});
+
+test("cleanRule trims event rules, caps occurrences and keeps negative offsets event-only", () => {
+  const rule = eventRule({
+    message: "my private note",
+    fred_api_key: "secret",
+    baseline: { value: 1, period: "x" },
+    occurrences: [{ id: " 2026-12-23 ", at: EVENT_AT, date_only: false, extra: "drop me" }],
+  });
+  assert.equal(rule.message, undefined);
+  assert.equal(rule.fred_api_key, undefined);
+  assert.equal(rule.baseline, undefined);
+  assert.deepEqual(rule.occurrences, [{ id: "2026-12-23", at: EVENT_AT, date_only: false }]);
+
+  assert.equal(eventRule({ occurrences: [] }), null);
+  assert.equal(eventRule({ occurrences: [{ id: "", at: EVENT_AT }] }), null);
+  assert.equal(eventRule({ occurrences: [{ id: "x", at: "soon" }] }), null);
+  assert.equal(eventRule({ occurrences: undefined }), null);
+
+  const many = eventRule({
+    occurrences: Array.from({ length: 15 }, (_, i) => ({
+      id: `occ-${i}`,
+      at: EVENT_AT + i * 86_400_000,
+      date_only: false,
+    })),
+  });
+  assert.equal(many.occurrences.length, 12);
+  assert.equal(eventRule({ offset_mins: -99999 }).offset_mins, -10080);
+  assert.equal(eventRule({ offset_mins: 99999 }).offset_mins, 10080);
+  assert.equal(priceRule({ offset_mins: -30 }).offset_mins, 0);
+});
+
+test("resyncing fresh occurrences keeps fired_events, so nothing repeats", async () => {
+  const db = new FakeDb();
+  const rule = eventRule({ offset_mins: 0 });
+  await handleSync(db, syncPayload([rule]), NOW);
+  const row = db.rules.get(rule.id);
+  const state = JSON.parse(row.state_json);
+  state.fired_events = ["2026-12-23"];
+  row.state_json = JSON.stringify(state);
+
+  const moved = eventRule({
+    offset_mins: 0,
+    occurrences: [
+      { id: "2026-12-23", at: EVENT_AT + 3_600_000, date_only: false },
+      { id: "2027-02-03", at: EVENT_AT + 42 * 86_400_000, date_only: false },
+    ],
+  });
+  await handleSync(db, syncPayload([moved]), NOW + 60_000);
+  const kept = JSON.parse(db.rules.get(rule.id).state_json);
+  assert.deepEqual(kept.fired_events, ["2026-12-23"]);
+  assert.equal(evaluateRule(moved, kept, null, EVENT_AT + 3_600_000).fire, false);
+});
+
+test("cron stays quiet for events while the computer is alive and retries the same body", async () => {
+  const db = new FakeDb();
+  const rule = eventRule({
+    offset_mins: -30,
+    created: NOW - 86_400_000,
+    occurrences: [{ id: "soon", at: NOW + 10 * 60_000, date_only: false }],
+  });
+  await handleSync(db, syncPayload([rule]), NOW);
+  const sent = [];
+  const fetchFn = async (url, options = {}) => {
+    if (!String(url).startsWith("https://ntfy.sh/")) throw new Error(`unexpected fetch ${url}`);
+    sent.push({ title: options.headers.Title, body: options.body });
+    return sent.length === 1 ? new Response("down", { status: 503 }) : new Response("ok");
+  };
+
+  let result = await runCron(db, NOW + 60_000, fetchFn);
+  assert.equal(result.skipped, "computer-alive");
+  assert.equal(sent.length, 0);
+
+  result = await runCron(db, NOW + 4 * 60_000, fetchFn);
+  assert.equal(result.fired, 0);
+  assert.equal(sent.length, 1);
+  assert.equal(db.events.length, 0);
+
+  result = await runCron(db, NOW + 5 * 60_000, fetchFn);
+  assert.equal(result.fired, 1);
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].title, sent[0].title);
+  assert.equal(sent[1].body, sent[0].body);
+  assert.equal(db.events.length, 1);
+  assert.equal(db.events[0].period, "soon");
 });

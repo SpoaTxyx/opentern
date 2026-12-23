@@ -8039,8 +8039,6 @@ msgstr "Не удалось сохранить секрет в вашей свя
 msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
 msgstr "Сначала разверните сторожа в вашем собственном бесплатном аккаунте Cloudflare (пошаговое руководство находится в watcher/README.md проекта), поместите секрет выше в Cloudflare как его WATCHER_SECRET, затем вставьте сюда URL, который он покажет. Пока этот компьютер бодрствует, он каждую минуту даёт сторожу знак жизни, и сторож молчит; примерно через три минуты без знака сторож проверяет ваши правила каждую минуту и отправляет уведомление по тому же каналу ntfy."
 
-msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, and Coin Metrics BTC/ETH series. FRED, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr "Он может следить за спотовыми ценами и движениями Binance и Coinbase, рядами ЕЦБ и Евростата и рядами Coin Metrics BTC/ETH. FRED, BGeometrics, DeFiLlama, акции, индексы, бессрочные контракты, нарисованные линии, индикаторы и скрипты остаются только при включённом компьютере, и каждый алерт говорит, какой это случай."
 
 msgid "Last watcher sync failed · {when} · {0}"
 msgstr "Последняя синхронизация сторожа не удалась · {when} · {0}"
@@ -8082,8 +8080,6 @@ msgstr "URL сторожа"
 msgid "Watcher secret"
 msgstr "Секрет сторожа"
 
-msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
-msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного алерта (актив или ряд, условие, уровень и время), канал ntfy и последнее публичное значение ряда. Cloudflare будет знать, за какими активами и уровнями вы следите. Он никогда не получит ваш портфель, балансы, адреса, ключи провайдеров, размер позиции, имена алертов или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
 
 msgid "%A %-d %B %Y"
 msgstr "%A, %-d %B %Y"
@@ -8297,3 +8293,99 @@ msgstr "С монитором"
 
 msgid "{n} workspaces"
 msgstr "{n} рабочих областей"
+
+msgid "1 day after"
+msgstr "Через 1 день"
+
+msgid "1 day before the event"
+msgstr "За 1 день до события"
+
+msgid "1 hour before the event"
+msgstr "За 1 час до события"
+
+msgid "15 minutes before the event"
+msgstr "За 15 минут до события"
+
+msgid "30 minutes after"
+msgstr "Через 30 минут"
+
+msgid "Alert on this event"
+msgstr "Оповещение об этом событии"
+
+msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
+msgstr "Также при выключенном компьютере, с последними синхронизированными датами; перенос, пока он выключен, будет виден при его возвращении."
+
+msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
+msgstr "Решение в 14:15 по франкфуртскому времени, пресс-конференция в 14:45."
+
+msgid "Event"
+msgstr "Событие"
+
+msgid "Every occurrence"
+msgstr "При каждом наступлении"
+
+msgid "FRED gives the date only, no hour."
+msgstr "FRED даёт только дату, без времени."
+
+msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
+msgstr "FRED публикует только дату, без времени: уведомление относится к этому дню, никогда к точному времени."
+
+msgid "Fed rate decision (FOMC)"
+msgstr "Решение ФРС по ставке (FOMC)"
+
+msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
+msgstr "Если компьютер был выключен, уведомление может прийти с опозданием до 12 часов и скажет об этом; после этого оно пропускается."
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "Он может отслеживать спотовые цены и движения Binance и Coinbase, ряды ЕЦБ и Eurostat, ряды BTC/ETH Coin Metrics и запланированные макрособытия (решения центральных банков, крупные публикации и даты календаря FRED) с уведомлением до, в момент или после события. Ряды FRED, BGeometrics, DeFiLlama, акции, индексы, бессрочные контракты, нарисованные линии, индикаторы и скрипты остаются только при включённом компьютере, и каждое оповещение говорит, что применимо."
+
+msgid "Next: {0} · {1}"
+msgstr "Следующее: {0} · {1}"
+
+msgid "No upcoming date is known for this event yet."
+msgstr "Для этого события пока не известна ни одна предстоящая дата."
+
+msgid "Official schedule checked {0}; known until {1}."
+msgstr "Официальный календарь проверен {0}; известен до {1}."
+
+msgid "One alert, one moment: for a notice before and another after, create a second alert."
+msgstr "Одно оповещение — один момент: для уведомления до и ещё одного после создайте второе оповещение."
+
+msgid "Only the next one"
+msgstr "Только следующее"
+
+msgid "Released at 08:30 Eastern Time."
+msgstr "Публикуется в 08:30 по восточному времени."
+
+msgid "Scheduled macro events"
+msgstr "Запланированные макрособытия"
+
+msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
+msgstr "Предварительно, до подтверждения на предыдущем заседании. Октябрь 2027 года — стратегическое заседание без решения."
+
+msgid "US inflation (CPI)"
+msgstr "Инфляция в США (CPI)"
+
+msgid "US jobs report (Employment Situation)"
+msgstr "Отчёт о занятости в США (Employment Situation)"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного оповещения (актив или ряд, условие, уровень и время), канал ntfy, последнее публичное значение ряда, а для запланированного события — его публичное название, источник, ваш часовой пояс и ближайшие даты. Cloudflare будет знать, какие активы и уровни вы отслеживаете. Он никогда не получает ваш портфель, балансы, адреса, ключи провайдеров (ключ FRED никогда не покидает компьютер), размер позиции, названия оповещений или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
+
+msgid "date only, no hour given"
+msgstr "только дата, время не указано"
+
+msgid "now"
+msgstr "сейчас"
+
+msgid "{0} · date only, no hour given"
+msgstr "{0} · только дата, время не указано"
+
+msgid "{label}: scheduled event"
+msgstr "{label}: запланированное событие"
+
+msgid "{m} min ago"
+msgstr "{m} мин назад"
+
+msgid "{m} minutes before the event"
+msgstr "За {m} минут до события"

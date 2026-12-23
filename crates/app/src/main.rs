@@ -47,6 +47,7 @@ mod layouts;
 mod listnav;
 mod logos;
 mod logos_bundled;
+mod macro_events;
 mod mobile;
 mod motion;
 mod multi;

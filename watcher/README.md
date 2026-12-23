@@ -20,9 +20,14 @@ vigilar sin tus claves:
 - intervalo, frecuencia, caducidad, prioridad, tiempo de silencio y
   desplazamiento del aviso;
 - el canal de ntfy, porque el vigilante tiene que enviar ahí;
-- en series, el último valor público conocido como punto de partida.
+- en series, el último valor público conocido como punto de partida;
+- en eventos macro programados, el título público del evento, su
+  fuente, los próximos instantes ya conocidos, el desplazamiento del
+  aviso, tu zona horaria y los textos de «en X min» / «ahora» /
+  «hace X min» en tu idioma.
 
-Nunca salen cartera, saldos, direcciones, claves de proveedores, tamaño
+Nunca salen cartera, saldos, direcciones, claves de proveedores —la
+clave de FRED tampoco, ni siquiera para sus eventos—, tamaño
 de posición, mensajes personales de alerta, listas completas ni estudios.
 Cloudflare sí sabrá qué activos y niveles vigilas y conocerá el canal de
 ntfy. El secreto que autentica la sincronización se genera en tu
@@ -35,16 +40,31 @@ secreto del Worker; no va en este repositorio ni debe pegarse en un chat.
 - Series públicas del BCE y Eurostat incluidas en la terminal.
 - Series diarias públicas de Coin Metrics Community de BTC y ETH,
   incluidas precio realizado y NUPL derivados de sus datos públicos.
+- Eventos macro programados —decisiones de la Reserva Federal y del
+  BCE, IPC y empleo de EE. UU., publicaciones de FRED y demás fechas
+  del calendario— con aviso antes, en el momento o después, según el
+  desplazamiento que elijas en la alerta.
 
 Quedan solo con el ordenador encendido, y la terminal lo etiqueta así:
-FRED y BGeometrics (necesitan tu clave), DeFiLlama, acciones e índices
-sin una fuente pública gratuita adecuada para este uso, perpetuos,
-líneas dibujadas, indicadores, scripts y cualquier cálculo local.
+las series de FRED y BGeometrics (necesitan tu clave), DeFiLlama,
+acciones e índices sin una fuente pública gratuita adecuada para este
+uso, perpetuos, líneas dibujadas, indicadores, scripts y cualquier
+cálculo local.
 
-Las series lentas se comprueban como máximo cada media hora; los precios,
-cada minuto. Un aviso con desplazamiento positivo se guarda y se envía
-cuando llega su hora. El aviso antes de un evento programado pertenece a
-la pieza de eventos macro programados, no a este vigilante.
+Las series lentas se comprueban como máximo cada media hora; los precios
+y los eventos programados, cada minuto. Un aviso con desplazamiento
+positivo se guarda y se envía cuando llega su hora; en un evento
+programado, un desplazamiento negativo avisa antes, cero en el momento
+y uno positivo después. Si el vigilante estuvo caído, el aviso de un
+evento puede salir hasta 12 horas tarde; si creaste la alerta después
+de la hora de aviso de una ocurrencia, esa ocurrencia se salta.
+
+Los eventos se vigilan con los instantes que el ordenador ya había
+sincronizado. Las publicaciones de FRED solo traen fecha, sin hora, y
+así se anuncian: fecha y «solo fecha, sin hora», sin inventar una. Si
+un evento se reprograma o se cancela mientras el ordenador está
+apagado, el vigilante no lo ve hasta que el ordenador vuelve y
+sincroniza las fechas nuevas.
 
 ## Coste y límites gratuitos
 

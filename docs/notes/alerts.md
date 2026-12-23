@@ -41,9 +41,9 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   mobile alert a public source can watch without the user's keys:
   Binance/Coinbase spot price and move, ECB/Eurostat series, Coin
   Metrics Community BTC/ETH (realized price/NUPL derived in the
-  Worker as in the app). FRED, BGeometrics, DeFiLlama, stocks,
-  indices, perpetuals, lines, plots, scripts and negative offsets
-  stay computer-only; coverage is recomputed from the watcher's
+  Worker as in the app). FRED series, BGeometrics, DeFiLlama,
+  stocks, indices, perpetuals, lines, plots, scripts and negative
+  offsets on price/series alerts stay computer-only; coverage is recomputed from the watcher's
   source list (`external::coverage_for` / `series_coverage`), never
   trusted from a saved alert, and the dialog says so per symbol
   (watchlists: all, some, or none). No name, message, webhook, list,
@@ -68,6 +68,50 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
 - Worker tests: `cd watcher && npm test` (node:test, fake D1, no
   network): rule cleaning, evaluation semantics, parsers, heartbeat
   memory, take-over, delivery retry.
+
+## Scheduled macro events (Dec 2026, piece 3)
+- `Condition::Event` alerts on a scheduled event, created from the
+  bell in Research's "Scheduled macro events" list or beside a FRED
+  calendar release. One alert, one moment: `offset_mins` negative
+  (before), zero (at the event, the default) or positive (after);
+  a second moment is a second alert. `Freq::Once` is only the next
+  occurrence, `Freq::EveryTime` every one. The announced occurrence
+  is remembered in `Alert.last_event` (`FED:FOMC@2027-01-27`), so it
+  is never announced twice across restarts, edits or watcher
+  hand-back.
+- Exact catalogue (`engine/src/events.rs`, checked 2026-12-23
+  against the official calendars, instants converted from the
+  institution's timezone with `jiff`, so DST changeover weeks are
+  right): Fed FOMC decision 14:00 America/New_York (2027 has seven
+  decisions, none in October, last 2027-11-17; 2028-01-26
+  tentative), ECB decision 14:15 Europe/Berlin (2027-2028), BLS CPI
+  and Employment Situation 08:30 America/New_York (2027). Dates are
+  embedded public schedule facts with their source URLs in the
+  file; renew them before they run out (the dialog shows the
+  checked date and the last known date).
+- FRED calendar releases (`FRED:<release name>`) are date-only:
+  FRED publishes no hour, so the dialog and the notice say so and
+  never promise an exact time; the notice is for that day in the
+  user's timezone, shifted by whole days if the offset says so.
+  Occurrences come from the local `releases` table (the user's own
+  key, which never leaves); a reschedule is a new date and the old
+  one stops being offered.
+- Semantics (`events::due_occurrence`, mirrored in the Worker):
+  stored in UTC, shown in the user's timezone; 12 h grace after
+  the notice was due (a computer that was off announces late and
+  the body says how long ago; past the grace the occurrence is
+  skipped); an alert created after the notice was due skips that
+  occurrence; paused, expired or cooling down means no notice
+  (cooling down can still fire inside the grace). Checked every
+  5 s in app and daemon (`Alerts::poll_events`).
+- Watcher: the rule syncs only the public title, source, the
+  user's timezone, the next 8 occurrence instants, the offset and
+  the relative wording in the interface's language; no key, name,
+  message or position. A FRED release syncs the dates last
+  downloaded here, so a reschedule while the computer is off is
+  seen only when it returns; the dialog says so. The Worker
+  applies the same grace/dedupe and hands the occurrence back in
+  `period`, which the computer records as `last_event`.
 
 ## Phase 8 (done): alerts
 - `opentern_engine::alerts`: `Alert` (price / drawn line / study plot / script),
