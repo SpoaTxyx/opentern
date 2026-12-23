@@ -138,6 +138,8 @@ pub struct App {
     pub indices: crate::indices::Indices,
     /// The market overview's state (`overview.rs`).
     pub overview: crate::overview::Overview,
+    /// The home directory's navigation (starts at Home each launch).
+    pub home: crate::home::HomeNav,
     pub lab: crate::lab::Lab,
     pub dom: crate::dom::Dom,
     /// Other series for Pine `request.security`, shared by every chart.
@@ -415,6 +417,7 @@ impl App {
             seasonal: Default::default(),
             indices,
             overview,
+            home: crate::home::HomeNav::for_launch(headless()),
             lab: Default::default(),
             dom: Default::default(),
             feeds: Default::default(),

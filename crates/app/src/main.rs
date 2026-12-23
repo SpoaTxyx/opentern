@@ -36,6 +36,7 @@ mod external;
 mod favbar;
 mod feeds;
 mod format;
+mod home;
 mod i18n;
 mod icons;
 mod indices;

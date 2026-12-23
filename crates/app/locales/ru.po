@@ -8084,3 +8084,183 @@ msgstr "Секрет сторожа"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, and a series' last public reading. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys, position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного алерта (актив или ряд, условие, уровень и время), канал ntfy и последнее публичное значение ряда. Cloudflare будет знать, за какими активами и уровнями вы следите. Он никогда не получит ваш портфель, балансы, адреса, ключи провайдеров, размер позиции, имена алертов или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
+
+msgid "%A %-d %B %Y"
+msgstr "%A, %-d %B %Y"
+
+msgid "Available"
+msgstr "Доступно"
+
+msgid "Bonds and rates"
+msgstr "Облигации и ставки"
+
+msgid "Built-in indicators and your own scripts on the chart"
+msgstr "Встроенные индикаторы и ваши скрипты на графике"
+
+msgid "Connections and keys"
+msgstr "Подключения и ключи"
+
+msgid "Cryptocurrencies"
+msgstr "Криптовалюты"
+
+msgid "Currencies"
+msgstr "Валюты"
+
+msgid "Cycle database for the US, Spain and the euro area, with provenance"
+msgstr "База цикла США, Испании и еврозоны, с указанием источника"
+
+msgid "Data"
+msgstr "Данные"
+
+msgid "Data calendar"
+msgstr "Календарь данных"
+
+msgid "Data providers and APIs, their cost, connections and keys"
+msgstr "Поставщики данных и API, их стоимость, подключения и ключи"
+
+msgid "Derivatives"
+msgstr "Деривативы"
+
+msgid "Energy, metals and agriculture, once a free source is wired in"
+msgstr "Энергия, металлы и сельское хозяйство, когда подключится бесплатный источник"
+
+msgid "Equal-weighted baskets of symbols, chartable like any symbol"
+msgstr "Равновзвешенные корзины символов, отображаемые как любой символ"
+
+msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
+msgstr "Каждый источник, с фильтрами Макро / TradFi / Крипто и по стоимости"
+
+msgid "Exchange rates and currency pairs, once a free source is wired in"
+msgstr "Курсы валют и валютные пары, когда подключится бесплатный источник"
+
+msgid "Formulas and spreads"
+msgstr "Формулы и спреды"
+
+msgid "Futures and perpetuals, once a free source is wired in"
+msgstr "Фьючерсы и перпетуалы, когда подключится бесплатный источник"
+
+msgid "Hide this menu"
+msgstr "Скрыть это меню"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Home directory"
+msgstr "Главный каталог"
+
+msgid "House-price indices and comparables for Spain and the US, planned"
+msgstr "Индексы цен на жильё и аналоги для Испании и США, запланировано"
+
+msgid "Lab"
+msgstr "Лаборатория"
+
+msgid "Local preferences"
+msgstr "Локальные настройки"
+
+msgid "Macro and cycle"
+msgstr "Макро и цикл"
+
+msgid "Macro and cycle, the data calendar and company fundamentals"
+msgstr "Макро и цикл, календарь данных и фундаментальные показатели компаний"
+
+msgid "No account: preferences and keys stay on this PC"
+msgstr "Без аккаунта: настройки и ключи остаются на этом ПК"
+
+msgid "Option chains and volatility, once a free source is wired in"
+msgstr "Опционные цепочки и волатильность, когда подключится бесплатный источник"
+
+msgid "Options"
+msgstr "Опционы"
+
+msgid "Partial"
+msgstr "Частично"
+
+msgid "Planned"
+msgstr "Запланировано"
+
+msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
+msgstr "Запланировано: бесплатный источник ещё не подключён, поэтому здесь нечего показать. Появится в этом каталоге, когда будет готово."
+
+msgid "Price and data alerts, also to your phone"
+msgstr "Ценовые оповещения и оповещения о данных, также на телефон"
+
+msgid "Providers and APIs"
+msgstr "Поставщики и API"
+
+msgid "Ratios and differences between symbols, like A/B in the search"
+msgstr "Отношения и разницы между символами, как A/B в поиске"
+
+msgid "Real estate"
+msgstr "Недвижимость"
+
+msgid "SEC filings for US companies: income, balance sheet and ratios"
+msgstr "Отчёты SEC американских компаний: прибыль, баланс и коэффициенты"
+
+msgid "Saved screen arrangements, like laptop-only and with-monitor"
+msgstr "Сохранённые раскладки экрана, как только ноутбук и с монитором"
+
+msgid "Screen presets"
+msgstr "Пресеты экрана"
+
+msgid "Sections"
+msgstr "Разделы"
+
+msgid "Shortcuts"
+msgstr "Ярлыки"
+
+msgid "Show this menu"
+msgstr "Показать это меню"
+
+msgid "Special cars only: local market against origin, planned"
+msgstr "Только особые автомобили: локальный рынок против происхождения, запланировано"
+
+msgid "Spot prices, the crypto map and on-chain series in the local database"
+msgstr "Спотовые цены, криптокарта и on-chain ряды в локальной базе"
+
+msgid "Stocks and indices"
+msgstr "Акции и индексы"
+
+msgid "Stocks, crypto, bonds, currencies and every other asset family"
+msgstr "Акции, крипто, облигации, валюты и все остальные семейства активов"
+
+msgid "US stocks and indices today, with the market map and watchlists"
+msgstr "Сегодня акции и индексы США, с картой рынка и списками наблюдения"
+
+msgid "Upcoming US data releases from FRED, beside the macro strip"
+msgstr "Ближайшие публикации данных США из FRED, рядом с макрополосой"
+
+msgid "Usual hours only: holidays are not included"
+msgstr "Только обычное время: праздники не включены"
+
+msgid "Usual hours: closed"
+msgstr "Обычное время: закрыто"
+
+msgid "Usual hours: open"
+msgstr "Обычное время: открыто"
+
+msgid "Vehicles"
+msgstr "Транспорт"
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "What is connected, when it last synced, and your keys on this PC only"
+msgstr "Что подключено, когда была последняя синхронизация, и ваши ключи только на этом ПК"
+
+msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
+msgstr "Сегодня кривая доходности и спреды; вероятности ставок ФРС (в стиле FedWatch) запланированы"
+
+msgid "Your layout and active symbol, as you left them"
+msgstr "Ваша раскладка и активный символ, как вы их оставили"
+
+msgid "Your own indicators, formulas and indices"
+msgstr "Ваши собственные индикаторы, формулы и индексы"
+
+msgid "Your own indices"
+msgstr "Ваши собственные индексы"
+
+msgid "{ready} of {total} doors open"
+msgstr "Открыто дверей: {ready} из {total}"
+
+msgid "← Home"
+msgstr "← Главная"

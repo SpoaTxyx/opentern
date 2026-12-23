@@ -339,6 +339,12 @@ impl App {
     /// Switches mode without touching the chart, layout, watchlists or
     /// active symbol underneath: both modes share that state.
     pub(crate) fn set_mode(&mut self, mode: crate::shell::Mode) {
+        // Picking a mode (or a symbol) from the directory leaves it;
+        // a working door keeps its side menu.
+        self.home.leave_menu(match mode {
+            crate::shell::Mode::Research => "research",
+            crate::shell::Mode::Charts => "charts",
+        });
         self.layout.mode = mode;
         // Keep the legacy mirror in step, so older builds reading this
         // arrangement still open where the user left off.
@@ -350,7 +356,10 @@ impl App {
     }
 
     pub(crate) fn overview_open(&self) -> bool {
-        self.mode() == crate::shell::Mode::Research && self.settings.is_none()
+        self.mode() == crate::shell::Mode::Research
+            && self.settings.is_none()
+            && !self.home.is_menu()
+            && !self.home.is_planned()
     }
 
     pub(crate) fn set_overview(&mut self, open: bool) {

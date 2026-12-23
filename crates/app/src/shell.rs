@@ -314,6 +314,9 @@ impl App {
         // Research takes the charts' place and the bottom panel's;
         // the side panel (watchlists and friends) stays, shared.
         let ov = self.overview_open();
+        // The home directory (and a planned door's notice) takes nearly
+        // the whole window: no widget panel, bottom panel or toolbar.
+        let menu = self.home.is_menu() || self.home.is_planned();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
         let full = self.layout.panel_max && self.layout.tab.is_some();
@@ -321,8 +324,8 @@ impl App {
         // the layout as it is: the overview, or Settings over a maximized
         // panel (else Settings would have no room; closing it brings the
         // panel back as it was).
-        let covered = ov || (full && self.settings.is_some());
-        let open = self.layout.widget.is_some();
+        let covered = ov || menu || (full && self.settings.is_some());
+        let open = self.layout.widget.is_some() && !self.home.is_menu();
         let k = motion::toggle(ui.ctx(), Id::new("widget-open"), open, motion::STANDARD);
         if k > 0.001 {
             let width = self.layout.widget_w * k;
@@ -387,7 +390,7 @@ impl App {
         let tk = motion::toggle(
             ui.ctx(),
             Id::new("toolbar-open"),
-            self.layout.toolbar && !ov,
+            self.layout.toolbar && !ov && !menu,
             motion::STANDARD,
         );
         if tk > 0.001 {
@@ -407,10 +410,25 @@ impl App {
                 });
         }
 
+        // While working inside a block, its doors stay beside the
+        // screen in a collapsible side menu.
+        if let Some(block) = self.home.working_block() {
+            egui::Panel::left("home-side-menu")
+                .exact_size(crate::home::side_width(self.home.side_open))
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(crate::home::side_frame(&t))
+                .show(ui, |ui| self.home_side_menu(ui, &t, block));
+        }
+
         egui::CentralPanel::no_frame()
             .frame(egui::Frame::new().fill(t.sidebar).inner_margin(Margin {
                 left: (GAP * (1.0 - tk)).round() as i8,
-                right: if self.layout.widget.is_some() { 0 } else { GAP as i8 },
+                right: if self.layout.widget.is_some() && !self.home.is_menu() {
+                    0
+                } else {
+                    GAP as i8
+                },
                 top: GAP as i8,
                 bottom: if covered { GAP as i8 } else { 0 },
             }))
@@ -420,7 +438,9 @@ impl App {
                     return;
                 }
                 cards.push(ui.max_rect());
-                if self.settings.is_some() {
+                if menu {
+                    self.home_page(ui, &t);
+                } else if self.settings.is_some() {
                     self.settings_page(ui, &t);
                 } else if ov {
                     self.research_page(ui, &t);
@@ -461,7 +481,7 @@ impl App {
             if open {
                 self.settings = None;
             } else {
-                self.open_settings(crate::settings::Cat::General);
+                self.show_settings(crate::settings::Cat::General);
             }
         }
         let snap = w::bar_square(ui, t, ph::CAMERA, tr("Take a snapshot (Alt+S)"), false);
@@ -543,6 +563,12 @@ impl App {
         egui::Popup::menu(&resp)
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
             .show(|ui| self.grid_menu(ui, t));
+        // The user corner: local preferences, no account. Last in the
+        // right-to-left row, so it never shifts the Settings / snapshot /
+        // full-screen columns the window buttons stand over.
+        if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
+            self.open_local_preferences();
+        }
     }
 
     fn top_bar(&mut self, ui: &mut Ui, t: &Theme) {
@@ -667,6 +693,22 @@ impl App {
                     }};
                 }
 
+                // Home: the directory of blocks, always one click away
+                // and never at the cost of the layout underneath.
+                if w::bar_toggle(
+                    ui,
+                    t,
+                    Some(ph::SQUARES_FOUR),
+                    if compact { "" } else { tr("Home") },
+                    tr("Home directory"),
+                    self.home.is_menu(),
+                )
+                .clicked()
+                {
+                    self.home.go_home();
+                }
+                w::vdivider(ui, t);
+
                 // The mode selector: Research / Charts, sharing the
                 // symbol, watchlists and layout underneath.
                 let mode = self.mode();
@@ -678,7 +720,7 @@ impl App {
                         Some(m.icon()),
                         if compact { "" } else { tr(m.title()) },
                         m.tip(),
-                        mode == m,
+                        mode == m && !self.home.is_menu() && !self.home.is_planned(),
                     );
                     drawn_modes.push((m, resp.rect));
                     if resp.clicked() {
@@ -706,7 +748,7 @@ impl App {
                 });
                 // The chart's own controls stand down in Research
                 // (search stays: picking a symbol opens its chart).
-                if self.overview_open() {
+                if self.overview_open() || self.home.is_menu() || self.home.is_planned() {
                     ui.disable();
                 }
                 if show("compare") {
