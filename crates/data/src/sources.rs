@@ -745,7 +745,7 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Official euro rates, €STR, AAA yield curve, EUR reference rates",
+        "Official euro rates, €STR, yield curves, money/credit aggregates, Eurosystem balance sheet, euribor",
         "Euro area",
         Timing::Scheduled,
         "Free, no key",
@@ -760,7 +760,7 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro],
         CostClass::Free,
-        "HICP inflation, GDP growth, unemployment (euro area and Spain)",
+        "Inflation, activity, sentiment, labour, fiscal/external accounts, house prices (euro area and Spain)",
         "Euro area and Spain",
         Timing::Scheduled,
         "Free, no key",
@@ -775,14 +775,14 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Spain: CPI, employment (EPA), GDP, house prices, mortgages",
+        "Spain: core CPI, EPA employment, house prices, mortgages, home sales",
         "Spain",
         Timing::Scheduled,
         "Free, no key",
         "Tempus3 JSON API, no authentication",
         "Reuse with attribution (Spanish open-data law), local storage allowed",
         false,
-        false,
+        true,
     ),
     src(
         "bde",
@@ -790,14 +790,14 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Spain: rates, euribor, credit and deposits, public debt, balance of payments",
+        "Spain: bank non-performing loan ratio (Boletín Estadístico table 4.3)",
         "Spain and euro area",
         Timing::Scheduled,
         "Free, no key",
         "JSON web service and CSV series",
         "Open data (CC BY 4.0 catalogue sets): attribution, local storage allowed",
         false,
-        false,
+        true,
     ),
     src(
         "cnmv",
@@ -882,6 +882,7 @@ const SYNONYMS: &[(&str, &[&str])] = &[
     ("pago", &["paid", "$"]),
     ("licencia", &["licence", "license", "attribution", "redistribution"]),
     ("vivienda", &["house", "housing"]),
+    ("morosidad", &["non-performing"]),
     ("paro", &["unemployment", "employment"]),
     ("empleo", &["employment"]),
     ("inflacion", &["inflation", "cpi", "hicp"]),
@@ -1161,7 +1162,8 @@ mod tests {
         assert!(ids("liquidaciones").contains(&"coinglass"));
         assert!(ids("gratuito").contains(&"defillama"));
         assert!(!ids("gratuito").contains(&"glassnode"));
-        assert!(ids("euríbor").contains(&"bde"));
+        assert!(ids("euríbor").contains(&"ecb"));
+        assert!(ids("morosidad").contains(&"bde"));
         assert!(ids("on-chain").contains(&"glassnode"));
         // English still works, and every word must match.
         assert!(ids("yield curve").contains(&"us-treasury"));
@@ -1215,7 +1217,7 @@ mod tests {
         // series into the local database; DexScreener is live
         // search only, so its state is ReadyNoKey and a failed
         // first search is the error it shows.
-        for id in ["dexscreener", "defillama"] {
+        for id in ["dexscreener", "defillama", "ine", "bde"] {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");
@@ -1227,7 +1229,7 @@ mod tests {
         assert!(source("dexscreener").unwrap().licence.contains("live only"));
         assert!(source("defillama").unwrap().licence.contains("no export"));
         // Nor does a catalogued paid provider, key or not.
-        for id in ["glassnode", "dune", "ine", "finnhub"] {
+        for id in ["glassnode", "dune", "finnhub"] {
             let s = source(id).unwrap();
             assert!(!s.implemented, "{id}");
             assert_eq!(

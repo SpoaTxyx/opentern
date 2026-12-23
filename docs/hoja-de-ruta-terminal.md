@@ -20,8 +20,10 @@ what already exists here, and what free sources can honestly support.*
   (vintages, actualización automática, exportación personal), curva de
   tipos y panel de ciclo en Investigación.
 - Fundamentales SEC EDGAR sin clave en Investigación.
-- Europa sin clave: BCE (tipos, €STR, curva AAA, EUR/USD) y Eurostat
-  (HICP, PIB, desempleo eurozona/España) en la base local.
+- Europa sin clave: 74 series BCE/Eurostat/INE/Banco de España en la base local (tipos,
+  curvas, euríbor, M1/M2/M3, crédito, balance del Eurosistema;
+  inflación y subyacente, actividad, confianza, empleo, fiscal,
+  sector exterior, vivienda y morosidad de eurozona y España).
 - Calendario económico: próximas fechas de publicación EE. UU. (FRED).
 - Catálogo de fuentes en Ajustes → Proveedores de datos, con estado
   real de conexión/sincronización por fuente.

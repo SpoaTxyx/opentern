@@ -72,7 +72,7 @@ pub struct Overview {
     /// Latest macro readings from the local history database, and when
     /// they were read (refreshed while Research shows).
     macro_rows: Vec<MacroRow>,
-    /// Europe macro rows (ECB + Eurostat), read with the US ones.
+    /// Europe macro rows (ECB, Eurostat, INE, BdE), read with the US ones.
     europe_rows: Vec<MacroRow>,
     /// Upcoming US release dates from the local calendar.
     releases: Vec<opentern_data::fred::Release>,
@@ -778,7 +778,7 @@ impl App {
             ui.vertical(|ui| {
                 ui.set_width(area.width() * 0.30);
                 ui.label(
-                    egui::RichText::new(tr("Europe macro · ECB and Eurostat (no key)"))
+                    egui::RichText::new(tr("Europe macro · ECB, Eurostat, INE and Banco de España (no key)"))
                         .font(theme::medium(12.5))
                         .color(t.text2),
                 );
