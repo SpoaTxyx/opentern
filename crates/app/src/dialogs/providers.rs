@@ -187,6 +187,8 @@ impl App {
                     "fred-calendar",
                     "ecb",
                     "eurostat",
+                    "ine",
+                    "bde",
                     "coinbase",
                     "binance",
                     "coinmetrics",

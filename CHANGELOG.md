@@ -2,6 +2,35 @@
 
 ## Sin publicar
 
+- **Bloque Europa macro completo, sin clave**: la base histórica
+  local pasa de 13 a **74 series europeas** buscables y
+  graficables como cualquier símbolo, también como patas de
+  ratios, con procedencia, licencia y nota por serie. Del BCE:
+  M1/M2/M3, crédito a hogares y empresas, depósitos, tipos
+  hipotecarios y coste de préstamo a empresas de eurozona y
+  España, euríbor a 12 meses, curva de todos los emisores a 10
+  años, bonos de España y Alemania a 10 años con la prima de
+  riesgo derivada en tu ordenador, saldo TARGET de España y
+  balance del Eurosistema. De Eurostat, en pares eurozona y
+  España donde el dato existe: inflación subyacente, precios de
+  producción, producción industrial, ventas minoristas,
+  construcción y servicios, confianza económica, del consumidor
+  y de la industria, expectativas de empleo, desempleo juvenil,
+  vacantes, coste laboral, consumo, inversión, exportaciones e
+  importaciones, deuda pública, saldo e ingresos/gastos de
+  España, cuenta corriente, posición de inversión internacional
+  y precios de la vivienda. Del INE: ocupados de la EPA,
+  inflación subyacente del IPC, índice de precios de vivienda,
+  hipotecas y compraventas. Del Banco de España: la ratio de
+  morosidad bancaria. Todo gratis y sin clave, actualización
+  automática como máximo dos veces al día por serie y una serie
+  que falle no bloquea a las demás; el estado real de cada
+  fuente se ve en Ajustes → Proveedores de datos. Reutilización
+  con atribución a BCE, Eurostat, INE y Banco de España; el
+  euríbor es una fijación de EMMI vía Refinitiv y queda solo en
+  tu ordenador, sin exportar ni redistribuir.
+
+
 - **Alertas móviles también con el ordenador apagado**: nuevo
   vigilante externo en tu propia cuenta gratuita de Cloudflare
   (Worker + base D1, carpeta `watcher/` con guía paso a paso en su
