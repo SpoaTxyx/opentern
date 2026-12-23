@@ -59,6 +59,7 @@ mod overview;
 mod paper;
 mod pine_host;
 mod popups;
+mod presets;
 mod proxywatch;
 mod screener;
 mod scripting;
