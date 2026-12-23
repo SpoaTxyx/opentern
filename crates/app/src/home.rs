@@ -329,7 +329,7 @@ impl HomeNav {
     pub fn is_planned(&self) -> bool {
         match self.view {
             View::Working { block: Some(b), id } => find(b, id).is_some_and(|o| o.dest == Dest::Planned),
-            View::Working { block: None, id } => id == "presets",
+            View::Working { block: None, .. } => false,
             _ => false,
         }
     }
@@ -488,6 +488,7 @@ impl App {
                 self.settings = None;
                 self.layout.widget = Some(Widget::Alerts);
             }
+            "presets" => self.open_presets(),
             _ => {}
         }
     }
@@ -570,7 +571,7 @@ impl App {
                 "presets",
                 tr("Screen presets").to_string(),
                 tr("Saved screen arrangements, like laptop-only and with-monitor").to_string(),
-                Some(Status::Planned),
+                Some(Status::Available),
             ),
             (
                 "alerts",
