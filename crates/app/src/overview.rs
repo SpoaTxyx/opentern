@@ -360,6 +360,7 @@ impl App {
             && self.settings.is_none()
             && !self.home.is_menu()
             && !self.home.is_planned()
+            && !self.presets_open()
     }
 
     pub(crate) fn set_overview(&mut self, open: bool) {

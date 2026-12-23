@@ -316,7 +316,7 @@ impl App {
         let ov = self.overview_open();
         // The home directory (and a planned door's notice) takes nearly
         // the whole window: no widget panel, bottom panel or toolbar.
-        let menu = self.home.is_menu() || self.home.is_planned();
+        let menu = self.home.is_menu() || self.home.is_planned() || self.presets_open();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
         let full = self.layout.panel_max && self.layout.tab.is_some();
@@ -325,7 +325,7 @@ impl App {
         // panel (else Settings would have no room; closing it brings the
         // panel back as it was).
         let covered = ov || menu || (full && self.settings.is_some());
-        let open = self.layout.widget.is_some() && !self.home.is_menu();
+        let open = self.layout.widget.is_some() && !menu;
         let k = motion::toggle(ui.ctx(), Id::new("widget-open"), open, motion::STANDARD);
         if k > 0.001 {
             let width = self.layout.widget_w * k;
@@ -438,7 +438,9 @@ impl App {
                     return;
                 }
                 cards.push(ui.max_rect());
-                if menu {
+                if self.presets_open() {
+                    self.presets_page(ui, &t);
+                } else if menu {
                     self.home_page(ui, &t);
                 } else if self.settings.is_some() {
                     self.settings_page(ui, &t);
@@ -569,6 +571,9 @@ impl App {
         if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
             self.open_local_preferences();
         }
+        // Screen presets, last in the right-to-left row for the same
+        // reason: the window buttons' columns never move.
+        self.presets_button(ui, t);
     }
 
     fn top_bar(&mut self, ui: &mut Ui, t: &Theme) {
@@ -748,7 +753,7 @@ impl App {
                 });
                 // The chart's own controls stand down in Research
                 // (search stays: picking a symbol opens its chart).
-                if self.overview_open() || self.home.is_menu() || self.home.is_planned() {
+                if self.overview_open() || self.home.is_menu() || self.home.is_planned() || self.presets_open() {
                     ui.disable();
                 }
                 if show("compare") {

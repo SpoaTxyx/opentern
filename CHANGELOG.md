@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+- **Presets de pantalla**: guarda la pantalla tal como está
+  (espacios de trabajo con sus layouts, modo Investigación o
+  Gráficos, paneles laterales e inferiores y sus tamaños) con un
+  nombre, y vuelve a ella con un clic desde el atajo de Inicio o
+  desde el botón de presets de la barra superior. Vienen dos de
+  fábrica, ajustables, renombrables y borrables como los tuyos:
+  «Portátil solo», con Bitcoin y Ethereum junto a la serie on-chain
+  MVRV de Coin Metrics y la lista de seguimiento al lado, y «Con
+  monitor», con los gráficos principales en esta ventana, un gráfico
+  de índice en su propia ventana para la otra pantalla y el panel de
+  flujo de órdenes (libro de órdenes) al lado. «Actualizar con la
+  pantalla actual» recaptura un preset tras ajustarlo a tu gusto; un
+  layout que edites después se refleja en el preset que lo usa, y si
+  un layout ya no existe ese espacio se omite sin romper nada. Todo
+  se guarda solo en tu ordenador, sin fuentes ni claves nuevas.
+
 - **Bloque Europa macro completo, sin clave**: la base histórica
   local pasa de 13 a **74 series europeas** buscables y
   graficables como cualquier símbolo, también como patas de

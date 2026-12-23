@@ -140,6 +140,10 @@ pub struct App {
     pub overview: crate::overview::Overview,
     /// The home directory's navigation (starts at Home each launch).
     pub home: crate::home::HomeNav,
+    /// The saved screen presets (`presets.rs`), seeded at launch.
+    pub presets: crate::presets::Presets,
+    /// The presets page's passing state (names being typed).
+    pub presets_ui: crate::presets::PresetsUi,
     pub lab: crate::lab::Lab,
     pub dom: crate::dom::Dom,
     /// Other series for Pine `request.security`, shared by every chart.
@@ -418,6 +422,8 @@ impl App {
             indices,
             overview,
             home: crate::home::HomeNav::for_launch(headless()),
+            presets: Default::default(),
+            presets_ui: Default::default(),
             lab: Default::default(),
             dom: Default::default(),
             feeds: Default::default(),
@@ -513,6 +519,9 @@ impl App {
         if fresh {
             app.saved = app.layout_version();
         }
+        // The screen presets, seeding the built-ins on first launch
+        // (in the chart look in force, so they wear it).
+        app.load_presets();
         app.onboarding = crate::onboarding::wanted(&mut app.store, fresh);
         crate::proxywatch::start(&app.egui_ctx);
         crate::chart::jobs::set_waker(&app.egui_ctx);
