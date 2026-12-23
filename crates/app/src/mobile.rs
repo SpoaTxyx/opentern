@@ -156,6 +156,9 @@ fn send_ntfy(topic: &str, m: &MobileMessage) -> Result<(), String> {
 /// The category a fired alert belongs to, for the phone's tag: by its
 /// series' source, else by its symbol's exchange.
 pub fn category(a: &opentern_engine::alerts::Alert) -> &'static str {
+    if a.condition.on_event() {
+        return "Macro";
+    }
     if let Some(series) = a.condition.series_id() {
         return match series.split(':').next().unwrap_or("") {
             "FRED" | "ECB" | "ESTAT" => "Macro",

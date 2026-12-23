@@ -80,6 +80,16 @@ pub struct AlertForm {
 impl App {
     /// Opens the alert dialog for a new alert on the chart (or to edit one).
     pub(crate) fn open_alert_dialog(&mut self, edit: Option<Alert>) {
+        // A scheduled-event alert edits in its own form too.
+        if let Some(a) = &edit
+            && a.condition.on_event()
+        {
+            self.modal = Some(super::Modal::EventAlert(Box::new(EventAlertForm::edit(
+                self,
+                a.clone(),
+            ))));
+            return;
+        }
         // A series alert edits in its own form, wherever it was clicked.
         if let Some(a) = &edit
             && a.condition.on_series()
@@ -104,6 +114,14 @@ impl App {
     ) {
         self.modal = Some(super::Modal::SeriesAlert(Box::new(SeriesAlertForm::new(
             self, series, label, value, coverage,
+        ))));
+    }
+
+    /// A new alert on a scheduled macro event, from Research's
+    /// scheduled-events list or the FRED release calendar's bell.
+    pub(crate) fn open_event_alert_dialog(&mut self, event: &str, label: &str, source: &str) {
+        self.modal = Some(super::Modal::EventAlert(Box::new(EventAlertForm::new(
+            self, event, label, source,
         ))));
     }
 
@@ -277,7 +295,7 @@ impl App {
                     form.op = *op;
                     form.value = *value;
                 }
-                Condition::NewValue { .. } | Condition::Stale { .. } => {}
+                Condition::NewValue { .. } | Condition::Stale { .. } | Condition::Event { .. } => {}
                 Condition::Move { dir, pct, bars } => {
                     form.dir = *dir;
                     form.pct = *pct;
@@ -596,7 +614,10 @@ impl AlertForm {
                     Condition::Price { .. } | Condition::Move { .. } => ph::CHART_LINE,
                     Condition::Line { .. } => ph::LINE_SEGMENT,
                     Condition::Plot { .. } | Condition::Script { .. } => ph::FUNCTION,
-                    Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => ph::BELL,
+                    Condition::Series { .. }
+                    | Condition::NewValue { .. }
+                    | Condition::Stale { .. }
+                    | Condition::Event { .. } => ph::BELL,
                 };
                 let shown = entries
                     .iter()
@@ -747,7 +768,10 @@ impl AlertForm {
             Condition::Line { .. } => {
                 stacked(ui, t, tr("When the price is"), full, |ui| op_field(ui, full));
             }
-            Condition::Script { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => {}
+            Condition::Script { .. }
+            | Condition::NewValue { .. }
+            | Condition::Stale { .. }
+            | Condition::Event { .. } => {}
         }
         if switched && let (Some(l), Some(m)) = (level, moves) {
             self.sel = if moving { l } else { m };
@@ -1080,7 +1104,7 @@ impl AlertForm {
                     coverage,
                 }
             }
-            s @ (Condition::NewValue { .. } | Condition::Stale { .. }) => s,
+            s @ (Condition::NewValue { .. } | Condition::Stale { .. } | Condition::Event { .. }) => s,
             Condition::Move { .. } => {
                 if !(self.pct.is_finite() && self.pct > 0.0) {
                     return Err(nt!("Enter the change in %, more than 0.").into());
@@ -1152,7 +1176,7 @@ fn mobile_options(ui: &mut Ui, t: &Theme, alert: &mut Alert, full: f32) {
             .width(full)
             .selected_text(offset_name(*offset))
             .show_ui(ui, |ui| {
-                for m in [-30, 0, 15, 60] {
+                for m in [-1440, -60, -30, -15, 0, 15, 30, 60, 1440] {
                     crate::widgets::option_value(ui, offset, m, offset_name(m));
                 }
             });
@@ -1171,10 +1195,19 @@ fn cooldown_name(mins: u32) -> String {
 
 fn offset_name(mins: i32) -> String {
     match mins {
+        -1440 => tr("1 day before the event").to_string(),
+        -60 => tr("1 hour before the event").to_string(),
         -30 => tr("30 minutes before the event").to_string(),
+        -15 => tr("15 minutes before the event").to_string(),
         0 => tr("When it happens").to_string(),
         15 => tr("15 minutes after").to_string(),
+        30 => tr("30 minutes after").to_string(),
         60 => tr("1 hour after").to_string(),
+        1440 => tr("1 day after").to_string(),
+        m if m < 0 => {
+            let m = -m;
+            trf!("{m} minutes before the event")
+        }
         m => trf!("{m} minutes after"),
     }
 }
@@ -1465,6 +1498,267 @@ fn kind_name(kind: usize) -> String {
         0 => tr("Level").to_string(),
         2 => tr("Data stopped").to_string(),
         _ => tr("New value").to_string(),
+    }
+}
+
+/// Create / edit an alert on a scheduled macro event: a central-bank
+/// decision or a big release at its officially published time, or a
+/// FRED calendar release, which publishes a date and no hour. The
+/// notice goes out before, at or after the event, as picked under
+/// Mobile; one alert carries one moment, so a second moment is a
+/// second alert.
+pub struct EventAlertForm {
+    alert: Alert,
+    event: String,
+    label: String,
+    source: String,
+    /// Cached when the form opens (and when the kind changes): a
+    /// FRED event reads the local calendar, which must not happen
+    /// every frame.
+    occurrences: Vec<opentern_engine::events::Occurrence>,
+    mobile_ready: bool,
+    error: String,
+}
+
+impl EventAlertForm {
+    fn new(app: &App, event: &str, label: &str, source: &str) -> Self {
+        EventAlertForm {
+            alert: Alert {
+                symbol: String::new(),
+                tf: "1D".into(),
+                mobile: true,
+                freq: Freq::EveryTime,
+                priority: Priority::High,
+                ..Alert::default()
+            },
+            event: event.to_string(),
+            label: label.to_string(),
+            source: source.to_string(),
+            occurrences: crate::macro_events::occurrences(event),
+            mobile_ready: crate::mobile::ready(&app.store),
+            error: String::new(),
+        }
+    }
+
+    fn edit(app: &App, mut a: Alert) -> Self {
+        let (event, label, source) = match &a.condition {
+            Condition::Event {
+                event, label, source, ..
+            } => (event.clone(), label.clone(), source.clone()),
+            _ => (String::new(), String::new(), String::new()),
+        };
+        if a.freq != Freq::Once {
+            a.freq = Freq::EveryTime;
+        }
+        EventAlertForm {
+            occurrences: crate::macro_events::occurrences(&event),
+            alert: a,
+            event,
+            label,
+            source,
+            mobile_ready: crate::mobile::ready(&app.store),
+            error: String::new(),
+        }
+    }
+
+    pub fn show(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
+        let editing = self.alert.id != 0;
+        let mut done = Done::Keep;
+        let title = if editing { tr("Edit alert") } else { tr("Create alert") };
+        let max_h = (ui.ctx().content_rect().height() - 210.0).max(200.0);
+        let close = frame_icon(ui, t, Some(ph::ALARM), title, 520.0, |ui| {
+            egui::ScrollArea::vertical()
+                .auto_shrink([false, true])
+                .max_height(max_h)
+                .show(ui, |ui| self.form(ui, t));
+            self.buttons(ui, app, editing, &mut done);
+        });
+        if close {
+            done = Done::Close;
+        }
+        done
+    }
+
+    fn form(&mut self, ui: &mut Ui, t: &Theme) {
+        use crate::widgets::stacked;
+        let full = ui.available_width();
+        let fred = crate::macro_events::is_fred(&self.event);
+        // A catalogue event can be swapped for another; a FRED
+        // release is the one whose bell was clicked.
+        if !fred {
+            let event = &mut self.event;
+            let label = &mut self.label;
+            let source = &mut self.source;
+            let occurrences = &mut self.occurrences;
+            let selected = crate::macro_events::label_text(event, label);
+            stacked(ui, t, tr("Event"), full, |ui| {
+                crate::widgets::combo("event-alert-kind")
+                    .width(full)
+                    .selected_text(selected)
+                    .show_ui(ui, |ui| {
+                        for k in opentern_engine::events::CATALOG {
+                            if crate::widgets::option_value(
+                                ui,
+                                event,
+                                k.id.to_string(),
+                                crate::macro_events::label_text(k.id, k.label),
+                            )
+                            .clicked()
+                            {
+                                *label = k.label.to_string();
+                                *source = k.source.to_string();
+                                *occurrences = crate::macro_events::occurrences(k.id);
+                            }
+                        }
+                    });
+            });
+            ui.add_space(4.0);
+        } else {
+            ui.label(
+                egui::RichText::new(self.label.clone())
+                    .font(crate::theme::medium(13.5))
+                    .color(t.text),
+            );
+        }
+        // Provenance and the next occurrence, in the user's timezone:
+        // what this alert is actually waiting for.
+        let now = now_ms();
+        let next = opentern_engine::events::next_occurrence(&self.occurrences, now);
+        let quiet = |ui: &mut Ui, text: String| {
+            ui.label(egui::RichText::new(text).color(t.text3).size(11.5));
+        };
+        match next {
+            Some(o) => quiet(
+                ui,
+                trf!("Next: {} · {}", crate::macro_events::when_text(o), self.source),
+            ),
+            None => quiet(ui, tr("No upcoming date is known for this event yet.").to_string()),
+        }
+        if fred {
+            quiet(
+                ui,
+                tr("FRED publishes the date only, no hour: the notice is for that day, never an exact time.")
+                    .to_string(),
+            );
+            quiet(
+                ui,
+                tr("Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns.")
+                    .to_string(),
+            );
+        } else {
+            if let Some(k) = opentern_engine::events::kind(&self.event) {
+                quiet(ui, crate::macro_events::note_text(k.id));
+                if let Some(last) = k.dates.last() {
+                    quiet(
+                        ui,
+                        trf!(
+                            "Official schedule checked {}; known until {}.",
+                            opentern_engine::events::CHECKED,
+                            last
+                        ),
+                    );
+                }
+            }
+            quiet(
+                ui,
+                tr("Also with the computer off, once the watcher is set up.").to_string(),
+            );
+        }
+        quiet(
+            ui,
+            tr("If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped.")
+                .to_string(),
+        );
+        ui.add_space(8.0);
+        let freq = &mut self.alert.freq;
+        stacked(ui, t, tr("Trigger"), full, |ui| {
+            crate::widgets::combo("event-alert-freq")
+                .width(full)
+                .selected_text(event_freq_name(*freq))
+                .show_ui(ui, |ui| {
+                    for f in [Freq::EveryTime, Freq::Once] {
+                        crate::widgets::option_value(ui, freq, f, event_freq_name(f));
+                    }
+                });
+        });
+        ui.add_space(10.0);
+        ui.add(
+            crate::widgets::area(&mut self.alert.message)
+                .hint_text(tr("Something to remember"))
+                .desired_rows(1)
+                .desired_width(full),
+        );
+        crate::widgets::form_rule(ui, t);
+        crate::widgets::field_label(ui, t, tr("Notify me"));
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
+            crate::widgets::chip(ui, t, &mut self.alert.notify, ph::BELL, tr("Notification"));
+            crate::widgets::chip(ui, t, &mut self.alert.mobile, ph::BELL_RINGING, tr("Mobile"));
+            crate::widgets::chip(ui, t, &mut self.alert.sound, ph::SPEAKER_HIGH, tr("Sound"));
+        });
+        if self.alert.mobile && !self.mobile_ready {
+            quiet(
+                ui,
+                tr("Set up mobile notifications in Settings → Notifications.").to_string(),
+            );
+        }
+        if self.alert.mobile {
+            mobile_options(ui, t, &mut self.alert, full);
+            quiet(
+                ui,
+                tr("One alert, one moment: for a notice before and another after, create a second alert.").to_string(),
+            );
+        }
+    }
+
+    fn buttons(&mut self, ui: &mut Ui, app: &mut App, editing: bool, done: &mut Done) {
+        let t = app.t();
+        if !self.error.is_empty() {
+            ui.add_space(8.0);
+            ui.label(egui::RichText::new(trm(&self.error)).color(t.neg));
+        }
+        footer_rule(ui, &t);
+        ui.horizontal(|ui| {
+            if editing && crate::widgets::button(ui, crate::widgets::Kind::Danger, true, None, tr("Delete")).clicked() {
+                app.delete_alert(self.alert.id);
+                *done = Done::Close;
+            }
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let label = if editing { tr("Save") } else { tr("Create") };
+                if crate::widgets::primary(ui, &format!("  {label}  ")).clicked() {
+                    if self.alert.mobile && !self.mobile_ready {
+                        self.error = nt!("Set up mobile notifications in Settings → Notifications first.").into();
+                        return;
+                    }
+                    app.save_alert(self.build());
+                    *done = Done::Close;
+                }
+                if crate::widgets::secondary(ui, tr("Cancel")).clicked() {
+                    *done = Done::Close;
+                }
+            });
+        });
+    }
+
+    fn build(&self) -> Alert {
+        let mut a = self.alert.clone();
+        a.symbol = String::new();
+        a.list = None;
+        a.condition = Condition::Event {
+            event: self.event.clone(),
+            label: self.label.clone(),
+            source: self.source.clone(),
+            coverage: Coverage::WatcherReady,
+        };
+        a.active = true;
+        a
+    }
+}
+
+fn event_freq_name(freq: Freq) -> String {
+    match freq {
+        Freq::Once => tr("Only the next one").to_string(),
+        _ => tr("Every occurrence").to_string(),
     }
 }
 

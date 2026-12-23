@@ -26,10 +26,15 @@ const MAX_FETCHES = 40;
 const OPS = new Set(["crossing", "crossing_up", "crossing_down", "greater", "less"]);
 const FREQS = new Set(["once", "once_per_bar", "once_per_bar_close", "every_time"]);
 const PRIORITIES = new Set(["low", "normal", "high", "urgent"]);
-const KINDS = new Set(["price", "move", "series", "new_value", "stale"]);
+const KINDS = new Set(["price", "move", "series", "new_value", "stale", "event"]);
+// A scheduled-event notice may still go out this long after its due
+// time (the watcher or ntfy was down); later than that it is stale
+// news and the occurrence is skipped.
+export const EVENT_GRACE_MS = 12 * 3_600_000;
 
 // Public series this watcher can read without the user's keys. FRED
-// and BGeometrics need the user's own key and stay computer-only;
+// series and BGeometrics need the user's own key and stay
+// computer-only (scheduled FRED events arrive as synced dates);
 // DeFiLlama's whole-history replies are too large for the free CPU
 // budget, so those series stay computer-only too.
 export const SERIES_SOURCES = {
@@ -81,6 +86,17 @@ function cleanText(v, max) {
   return typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, max) : "";
 }
 
+function cleanTz(v) {
+  const tz = cleanText(v, 64);
+  if (!tz) return "UTC";
+  try {
+    new Intl.DateTimeFormat("en-GB", { timeZone: tz });
+    return tz;
+  } catch {
+    return "UTC";
+  }
+}
+
 /// Validates one synced rule and keeps only the fields the watcher
 /// needs. Anything else the client might send is dropped here, so a
 /// bug on the computer cannot park extra data in D1.
@@ -101,7 +117,12 @@ export function cleanRule(raw) {
     freq: FREQS.has(raw.freq) ? raw.freq : "once",
     tf: cleanText(raw.tf, 12) || "1m",
     cooldown_mins: Math.min(10080, Math.max(0, Math.trunc(raw.cooldown_mins || 0))),
-    offset_mins: Math.min(10080, Math.max(0, Math.trunc(raw.offset_mins || 0))),
+    // Only a scheduled event can be announced before it happens, so
+    // only "event" keeps a negative offset (minutes before).
+    offset_mins:
+      kind === "event"
+        ? Math.min(10080, Math.max(-10080, Math.trunc(raw.offset_mins || 0)))
+        : Math.min(10080, Math.max(0, Math.trunc(raw.offset_mins || 0))),
     expires: isFiniteNumber(raw.expires) ? Math.trunc(raw.expires) : null,
     last_fired: isFiniteNumber(raw.last_fired) ? Math.trunc(raw.last_fired) : null,
     generation: Math.max(0, Math.trunc(raw.generation || 0)),
@@ -136,7 +157,40 @@ export function cleanRule(raw) {
   if (kind === "stale") {
     rule.hours = Math.min(8760, Math.max(1, Math.trunc(raw.hours || 48)));
   }
-  if (raw.baseline && typeof raw.baseline === "object") {
+  if (kind === "event") {
+    // A scheduled macro event (a central-bank decision, a CPI
+    // release, a FRED publication date). The computer syncs the
+    // public title, source and instants it already knows; no
+    // provider key ever comes with them, so a FRED event is watched
+    // from its synced dates only.
+    const event = cleanText(raw.event, 64);
+    if (!event || !Array.isArray(raw.occurrences)) return null;
+    const occurrences = [];
+    const seenOccurrences = new Set();
+    for (const item of raw.occurrences) {
+      if (!item || typeof item !== "object") continue;
+      const occId = cleanText(item.id, 128);
+      if (!occId || seenOccurrences.has(occId) || !isFiniteNumber(item.at)) continue;
+      seenOccurrences.add(occId);
+      occurrences.push({ id: occId, at: Math.trunc(item.at), date_only: item.date_only === true });
+    }
+    occurrences.sort((a, b) => a.at - b.at);
+    if (!occurrences.length) return null;
+    rule.event = event;
+    rule.label = cleanText(raw.label, 120) || event;
+    rule.source = cleanText(raw.source, 120);
+    rule.tz = cleanTz(raw.tz);
+    rule.occurrences = occurrences.slice(0, 12);
+    rule.last_event = cleanText(raw.last_event, 128) || null;
+    rule.created = isFiniteNumber(raw.created) ? Math.max(0, Math.trunc(raw.created)) : 0;
+    // Localized relative-time wording from the computer, with {m}
+    // standing for the minutes; the watcher only fills the number.
+    rule.rel_before = cleanText(raw.rel_before, 80);
+    rule.rel_now = cleanText(raw.rel_now, 80);
+    rule.rel_after = cleanText(raw.rel_after, 80);
+    rule.date_only_text = cleanText(raw.date_only_text, 80);
+  }
+  if (kind !== "event" && raw.baseline && typeof raw.baseline === "object") {
     const b = raw.baseline;
     if (isFiniteNumber(b.value)) {
       rule.baseline = {
@@ -188,11 +242,16 @@ export function tfMs(tf) {
   return n * { m: 60_000, h: 3_600_000, D: 86_400_000, W: 604_800_000, M: 2_592_000_000 }[m[2]];
 }
 
+function cleanFiredEvents(v) {
+  if (!Array.isArray(v)) return [];
+  return v.filter((x) => typeof x === "string" && x).slice(-16);
+}
+
 function initialState(rule, now) {
   const b = rule.baseline || {};
   return {
     prev: Number.isFinite(b.value) ? b.value : null,
-    period: b.period || null,
+    period: b.period || rule.last_event || null,
     period_since: b.updated_ms || now,
     stale_for: null,
     last_fire: rule.last_fired || null,
@@ -200,9 +259,59 @@ function initialState(rule, now) {
     bucket: null,
     last_in_bucket: null,
     prev_close: null,
+    // Scheduled-event occurrences this watcher already announced,
+    // so a resync with fresh occurrences never repeats one.
+    fired_events: [],
     done: false,
     pending: null,
   };
+}
+
+function formatEventWhen(rule, at, dateOnly) {
+  const options = {
+    timeZone: rule.tz || "UTC",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  };
+  if (!dateOnly) {
+    options.hour = "2-digit";
+    options.minute = "2-digit";
+    options.hourCycle = "h23";
+  }
+  let parts;
+  try {
+    parts = new Intl.DateTimeFormat("en-GB", options).formatToParts(new Date(at));
+  } catch {
+    parts = new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" }).formatToParts(new Date(at));
+  }
+  const part = (type) => parts.find((p) => p.type === type)?.value || "";
+  const date = `${part("day")}/${part("month")}/${part("year")}`;
+  return dateOnly ? date : `${date} ${part("hour")}:${part("minute")}`;
+}
+
+/// The mobile notice for one scheduled event: the public label as
+/// title and a minimal body (how long until / since, when it is in
+/// the user's own time zone, and the source). A date-only event
+/// never pretends to know a time.
+export function eventNotice(rule, occurrence, now) {
+  const label = rule.label || rule.title || rule.event || "";
+  if (occurrence.date_only) {
+    const body = [label, formatEventWhen(rule, occurrence.at, true), rule.source, rule.date_only_text]
+      .filter(Boolean)
+      .join(" · ");
+    return { title: label, body };
+  }
+  let relative = "";
+  if (occurrence.at > now) {
+    relative = (rule.rel_before || "").replaceAll("{m}", String(Math.round((occurrence.at - now) / 60_000)));
+  } else if (now - occurrence.at < 120_000) {
+    relative = rule.rel_now || "";
+  } else {
+    relative = (rule.rel_after || "").replaceAll("{m}", String(Math.round((now - occurrence.at) / 60_000)));
+  }
+  const body = [relative, formatEventWhen(rule, occurrence.at, false), rule.source].filter(Boolean).join(" · ");
+  return { title: label, body };
 }
 
 /// Pure rule evaluation, mirroring the desktop engine's semantics as
@@ -213,6 +322,7 @@ function initialState(rule, now) {
 /// and whether a notice is due now.
 export function evaluateRule(rule, stateIn, obs, now) {
   const state = { ...initialState(rule, now), ...(stateIn || {}) };
+  state.fired_events = cleanFiredEvents(state.fired_events);
   if (state.done || (rule.expires && now >= rule.expires)) {
     return { fire: false, state, value: obs?.value ?? null, period: obs?.period ?? state.period };
   }
@@ -223,7 +333,53 @@ export function evaluateRule(rule, stateIn, obs, now) {
     state.pending = null;
     state.last_fire = now;
     if (rule.freq === "once") state.done = true;
-    return { fire: true, state, value: pending.value, period: pending.period };
+    return {
+      fire: true,
+      state,
+      value: pending.value ?? null,
+      period: pending.period,
+      occurrence: pending.occurrence || null,
+      title: pending.title || null,
+      body: pending.body || null,
+    };
+  }
+  if (rule.kind === "event") {
+    // A scheduled event needs no observation: its instants were
+    // synced from the computer. One held notice at a time, as with
+    // every other kind.
+    if (state.pending) return { fire: false, state, value: null, period: state.period };
+    if (rule.cooldown_mins > 0 && state.last_fire && now - state.last_fire < rule.cooldown_mins * 60_000) {
+      return { fire: false, state, value: null, period: state.period };
+    }
+    const occurrences = [...(rule.occurrences || [])].sort((a, b) => a.at - b.at);
+    for (const occurrence of occurrences) {
+      const due = occurrence.at + rule.offset_mins * 60_000;
+      if (due > now) break;
+      // Due before the alert existed: that notice time was already
+      // gone when the user created it, so the occurrence is skipped
+      // rather than announced late. The same for one past the grace
+      // window, one the computer already announced, and one this
+      // watcher already announced.
+      if (due < (rule.created || 0)) continue;
+      if (now > due + EVENT_GRACE_MS) continue;
+      if (occurrence.id === rule.last_event) continue;
+      if (state.fired_events.includes(occurrence.id)) continue;
+      state.fired_events = [...state.fired_events, occurrence.id].slice(-16);
+      state.last_fire = now;
+      state.period = occurrence.id;
+      if (rule.freq === "once") state.done = true;
+      const notice = eventNotice(rule, occurrence, now);
+      return {
+        fire: true,
+        state,
+        value: null,
+        period: occurrence.id,
+        occurrence,
+        title: notice.title,
+        body: notice.body,
+      };
+    }
+    return { fire: false, state, value: null, period: state.period };
   }
   if (!obs || !Number.isFinite(obs.value)) {
     return { fire: false, state, value: null, period: state.period };
@@ -312,17 +468,29 @@ function ntfyTags(rule) {
   return category ? `${icon},${category}` : icon;
 }
 
-export async function sendNtfy(topic, rule, value, fetchFn = fetch) {
-  const body = rule.body || rule.title;
-  const text = Number.isFinite(value) ? `${body} (${trimNumber(value)})` : body;
+export async function sendNtfy(topic, rule, value, fetchFn = fetch, notice = null) {
+  // A scheduled event carries its own title and body, built when it
+  // fired (and kept verbatim across a delivery retry).
+  const event =
+    rule.kind === "event" && notice?.occurrence && !notice.body
+      ? eventNotice(rule, notice.occurrence, notice.now ?? Date.now())
+      : null;
+  const title = notice?.title || event?.title || (rule.kind === "event" ? rule.label || rule.title : rule.title);
+  let text;
+  if (notice?.body || event) {
+    text = notice?.body || event.body;
+  } else {
+    const body = rule.body || rule.title;
+    text = Number.isFinite(value) ? `${body} (${trimNumber(value)})` : body;
+  }
   const res = await fetchFn(`https://ntfy.sh/${topic}`, {
     method: "POST",
     headers: {
-      Title: rule.title.slice(0, 120),
+      Title: String(title).slice(0, 120),
       Priority: ntfyPriority(rule.priority),
       Tags: ntfyTags(rule),
     },
-    body: text.slice(0, 500),
+    body: String(text).slice(0, 500),
   });
   if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
 }
@@ -411,13 +579,13 @@ export async function fetchObservations(rules, now, fetchFn = fetch, includeSeri
     return true;
   };
 
-  const binance = [...new Set(rules.filter((r) => r.source === "binance").map((r) => r.product))];
+  const binance = [...new Set(rules.filter((r) => (r.kind === "price" || r.kind === "move") && r.source === "binance").map((r) => r.product))];
   if (binance.length && spend()) {
     try {
       const symbols = encodeURIComponent(JSON.stringify(binance));
       const rows = await getJson(`https://data-api.binance.vision/api/v3/ticker/price?symbols=${symbols}`, fetchFn);
       const prices = new Map((Array.isArray(rows) ? rows : [rows]).map((r) => [r.symbol, Number(r.price)]));
-      for (const rule of rules.filter((r) => r.source === "binance")) {
+      for (const rule of rules.filter((r) => (r.kind === "price" || r.kind === "move") && r.source === "binance")) {
         const value = prices.get(rule.product);
         if (Number.isFinite(value)) out.set(rule.id, { value, period: null, updated_ms: now });
       }
@@ -427,7 +595,7 @@ export async function fetchObservations(rules, now, fetchFn = fetch, includeSeri
     }
   }
 
-  for (const rule of rules.filter((r) => r.source === "coinbase")) {
+  for (const rule of rules.filter((r) => (r.kind === "price" || r.kind === "move") && r.source === "coinbase")) {
     if (!spend()) break;
     try {
       const row = await getJson(
@@ -576,7 +744,13 @@ export async function handleSync(db, raw, now) {
     const old = existing.get(rule.id);
     // A changed rule starts afresh; an unchanged heartbeat keeps the
     // watcher's memory, which is what stops duplicate notices.
-    const state = old && sameRule(old.rule, rule) ? old.state : initialState(rule, now);
+    let state = old && sameRule(old.rule, rule) ? old.state : initialState(rule, now);
+    if (old && rule.kind === "event" && state !== old.state) {
+      // Fresh occurrences for a scheduled event must not resurrect
+      // one this watcher already announced while the computer was
+      // off.
+      state = { ...state, fired_events: cleanFiredEvents(old.state?.fired_events) };
+    }
     // An unchanged heartbeat writes nothing for this rule.
     if (old && JSON.stringify(old.rule) === JSON.stringify(rule)) continue;
     statements.push(
@@ -648,11 +822,15 @@ export async function runCron(db, now, fetchFn = fetch) {
   }
   let fired = 0;
   for (const { rule, state: ruleState } of stored) {
+    // A scheduled event needs no observation, so the empty
+    // observation map does not keep it quiet while the computer is
+    // alive; only a held notice already due may go out then.
+    if (alive && rule.kind === "event" && !(ruleState?.pending && now >= ruleState.pending.due)) continue;
     const result = evaluateRule(rule, ruleState, observations.get(rule.id), now);
     let nextState = result.state;
     if (result.fire) {
       try {
-        await sendNtfy(state.ntfy_topic, rule, result.value, fetchFn);
+        await sendNtfy(state.ntfy_topic, rule, result.value, fetchFn, { ...result, now });
         fired += 1;
         statements.push(
           db
@@ -665,7 +843,14 @@ export async function runCron(db, now, fetchFn = fetch) {
         nextState = {
           ...result.state,
           done: false,
-          pending: { due: now + 60_000, value: result.value, period: result.period },
+          pending: {
+            due: now + 60_000,
+            value: result.value,
+            period: result.period,
+            occurrence: result.occurrence || null,
+            title: result.title || null,
+            body: result.body || null,
+          },
         };
       }
     }

@@ -2,6 +2,31 @@
 
 ## Sin publicar
 
+- **Eventos macro programados con aviso antes, en el momento o
+  después**: en Investigación, «Eventos macro programados» lista
+  las próximas decisiones de tipos de la Reserva Federal (14:00 de
+  Nueva York) y del BCE (14:15 de Fráncfort) y las publicaciones
+  del IPC y del empleo de EE. UU. del BLS (08:30 de Nueva York),
+  cada una con su campana y la hora ya convertida a tu zona,
+  cambios de horario incluidos. La alerta avisa cuando tú elijas
+  —por defecto en el momento; también 30 minutos antes, 1 hora
+  después o un día antes, por ejemplo— en el móvil, en el
+  escritorio o con sonido, una vez o en cada ocasión; para dos
+  momentos, dos alertas. Las publicaciones del calendario de FRED
+  también tienen campana, pero FRED solo da la fecha, sin hora, y
+  el aviso lo dice tal cual, sin inventar una hora exacta. Si el
+  ordenador estaba apagado, el aviso puede llegar hasta 12 horas
+  tarde diciendo cuánto hace que fue; pasado ese margen se salta,
+  y crear la alerta después de la hora no anuncia el pasado.
+  También funciona con el ordenador apagado una vez configurado
+  el vigilante de Cloudflare: solo se sincronizan el título
+  público del evento, su fuente, tu zona horaria y las próximas
+  fechas (en FRED, las últimas descargadas; una reprogramación
+  con el ordenador apagado se ve al volver), nunca tu clave de
+  FRED ni ningún dato tuyo. Calendarios oficiales comprobados el
+  23-12-2026: Fed hasta enero de 2028 (en 2027 hay siete
+  decisiones, ninguna en octubre), BCE 2027-2028 y BLS 2027.
+
 - **Bloque Europa macro completo, sin clave**: la base histórica
   local pasa de 13 a **74 series europeas** buscables y
   graficables como cualquier símbolo, también como patas de

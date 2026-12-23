@@ -97,8 +97,9 @@ impl Watcher {
         let mut ids = Vec::new();
         for a in alerts {
             ids.push(a.id);
-            // Series alerts read the local database; no symbol session.
-            if a.condition.on_series() {
+            // Series alerts read the local database and event alerts
+            // the calendar; neither needs a symbol session.
+            if a.condition.on_series() || a.condition.on_event() {
                 continue;
             }
             let Some(tf) = Timeframe::parse(&a.tf) else { continue };
@@ -250,7 +251,10 @@ impl Watcher {
                 };
                 script_alerts(inst).map_or(Probe::Nothing, |list| Probe::Script(list, bucket))
             }
-            Condition::Series { .. } | Condition::NewValue { .. } | Condition::Stale { .. } => Probe::Nothing,
+            Condition::Series { .. }
+            | Condition::NewValue { .. }
+            | Condition::Stale { .. }
+            | Condition::Event { .. } => Probe::Nothing,
         }
     }
 

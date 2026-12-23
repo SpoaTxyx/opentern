@@ -4,6 +4,7 @@
 
 pub mod alerts;
 pub mod broker;
+pub mod events;
 pub mod paper;
 pub mod quant;
 pub mod report;
