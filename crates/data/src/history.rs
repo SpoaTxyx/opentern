@@ -382,6 +382,31 @@ impl History {
             .unwrap_or((0, None))
     }
 
+    /// Small persistent key/value store in history.db (credit
+    /// ledgers and the like). Created on demand so older databases
+    /// need no migration for it.
+    pub fn meta_get(&self, key: &str) -> Option<String> {
+        let _ = self.conn.execute(
+            "CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+            [],
+        );
+        self.conn
+            .query_row("SELECT value FROM app_meta WHERE key = ?1", params![key], |r| r.get(0))
+            .ok()
+    }
+
+    pub fn meta_set(&mut self, key: &str, value: &str) {
+        let _ = self.conn.execute(
+            "CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+            [],
+        );
+        let _ = self.conn.execute(
+            "INSERT INTO app_meta (key, value) VALUES (?1, ?2)
+             ON CONFLICT(key) DO UPDATE SET value = ?2",
+            params![key, value],
+        );
+    }
+
     /// Replaces a source's upcoming-release rows with fresh ones.
     pub fn store_releases(&mut self, source: &str, releases: &[fred::Release]) -> Result<()> {
         let tx = self.conn.transaction().map_err(db_err)?;

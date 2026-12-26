@@ -25,6 +25,16 @@ type Checked = Vec<(Keyed, Option<Problem>)>;
 
 /// A live DexScreener search and what it found. Display only:
 /// pairs are never stored (see `opentern_data::defi`).
+/// An explicit Twelve Data US symbol search (1 credit, only when
+/// the user asks; never per keystroke).
+#[derive(Default)]
+struct TdSearch {
+    busy: bool,
+    found: Vec<opentern_data::twelvedata::Found>,
+    fetched_ms: i64,
+    error: String,
+}
+
 #[derive(Default)]
 struct DexSearch {
     busy: bool,
@@ -49,6 +59,10 @@ pub struct Providers {
     /// Live DexScreener pair search (no key, nothing stored).
     dex_query: String,
     dex: Arc<Mutex<DexSearch>>,
+    td_query: String,
+    td: Arc<Mutex<TdSearch>>,
+    /// A TD: symbol picked in the form, opened by show/page.
+    pending_open: Option<opentern_core::Symbol>,
     /// Filter for the source catalogue at the top.
     search: String,
     /// Catalogue filters: category and cost class (None = all).
@@ -195,6 +209,7 @@ impl App {
                     "bgeometrics",
                     "defillama",
                     "dexscreener",
+                    "twelvedata",
                 ]
                 .iter()
                 .map(|id| {
@@ -218,6 +233,9 @@ impl App {
             bgeometrics_key: String::new(),
             dex_query: String::new(),
             dex: Default::default(),
+            td_query: String::new(),
+            td: Default::default(),
+            pending_open: None,
             search: String::new(),
             cat_filter: None,
             cost_filter: None,
@@ -319,6 +337,11 @@ impl Providers {
             });
         });
         if close {
+            done = Done::Close;
+        }
+        if let Some(sym) = self.pending_open.take() {
+            app.chart.tf = opentern_core::Timeframe::parse("1D").expect("valid");
+            app.open_symbol(sym);
             done = Done::Close;
         }
         done
@@ -457,18 +480,19 @@ impl Providers {
             secret_field(ui, &mut self.coingecko_key, self.have[5], "")
         });
         self.problem(ui, t, Keyed::CoinGecko);
-        super::section_beta(ui, t, tr("Twelve Data · stocks and forex (optional)"));
+        super::section_beta(ui, t, tr("Twelve Data · US stocks and ETFs, daily (optional)"));
         note(
             ui,
             t,
             tr(
-                "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain.",
+                "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync.",
             ),
         );
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.twelvedata_key, self.have[6], "")
         });
         self.problem(ui, t, Keyed::TwelveData);
+        self.td_section(ui, t);
         super::section_beta(ui, t, tr("BGeometrics · Bitcoin on-chain cycle (optional)"));
         note(
             ui,
@@ -524,6 +548,10 @@ impl Providers {
             self.bgeometrics_key.clone(),
         );
         self.fields(ui, t);
+        if let Some(sym) = self.pending_open.take() {
+            app.chart.tf = opentern_core::Timeframe::parse("1D").expect("valid");
+            app.open_symbol(sym);
+        }
         if before
             != (
                 self.alpaca_key.clone(),
@@ -555,6 +583,133 @@ impl Providers {
                 ui.label(egui::RichText::new(tr("Saved.")).color(t.text3));
             }
         });
+    }
+
+    /// Twelve Data: index-ETF shortcuts, credits used today and an
+    /// explicit US symbol search with a minimal provenance card.
+    fn td_section(&mut self, ui: &mut Ui, t: &Theme) {
+        let used = opentern_data::twelvedata::credits_used_today();
+        note(
+            ui,
+            t,
+            &trf!(
+                "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:",
+                used = used
+            ),
+        );
+        ui.horizontal_wrapped(|ui| {
+            for (ticker, _, index) in opentern_data::twelvedata::INDEX_ETFS {
+                let label = format!("TD:{ticker} · ETF · {index}");
+                if crate::widgets::secondary(ui, &label).clicked() {
+                    self.pending_open = Some(opentern_data::twelvedata::etf_symbol(ticker));
+                }
+            }
+        });
+        let (busy, found, fetched_ms, error) = {
+            let d = self.td.lock().unwrap_or_else(|e| e.into_inner());
+            (d.busy, d.found.clone(), d.fetched_ms, d.error.clone())
+        };
+        if fetched_ms > 0 || !error.is_empty() {
+            match self.sync.iter_mut().find(|(id, _, _)| id == "twelvedata") {
+                Some((_, ok, err)) => {
+                    if fetched_ms > 0 {
+                        *ok = fetched_ms;
+                    }
+                    *err = (!error.is_empty()).then(|| error.clone());
+                }
+                None => self.sync.push((
+                    "twelvedata".to_string(),
+                    fetched_ms,
+                    (!error.is_empty()).then(|| error.clone()),
+                )),
+            }
+        }
+        ui.horizontal(|ui| {
+            ui.add(
+                crate::widgets::field(&mut self.td_query)
+                    .hint_text(tr("Ticker or company (US only)…"))
+                    .desired_width(ui.available_width().min(260.0)),
+            );
+            if crate::widgets::secondary(ui, tr("Search (1 credit)")).clicked()
+                && !busy
+                && !self.td_query.trim().is_empty()
+            {
+                let (out, ctx, query) = (self.td.clone(), ui.ctx().clone(), self.td_query.trim().to_string());
+                {
+                    let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                    d.busy = true;
+                    d.error.clear();
+                }
+                let _ = std::thread::Builder::new()
+                    .name("twelvedata-search".into())
+                    .spawn(move || {
+                        let result = match secrets::get(keys::TWELVEDATA_KEY) {
+                            Some(key) => opentern_data::twelvedata::search_us(&key, &query),
+                            None => Err("Save your free Twelve Data key above first, then search.".to_string()),
+                        };
+                        let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                        d.busy = false;
+                        match result {
+                            Ok(found) => {
+                                d.found = found;
+                                d.fetched_ms = opentern_data::provider_now_ms();
+                                d.error.clear();
+                            }
+                            Err(e) => {
+                                d.found.clear();
+                                d.error = e;
+                            }
+                        }
+                        ctx.request_repaint();
+                    });
+            }
+        });
+        if busy {
+            note(ui, t, tr("Searching Twelve Data…"));
+        } else if !error.is_empty() {
+            ui.label(egui::RichText::new(trm(&error)).color(t.neg).size(11.5));
+        } else if fetched_ms > 0 {
+            let time = format!(
+                "{:02}:{:02} UTC",
+                (fetched_ms / 3_600_000).rem_euclid(24),
+                (fetched_ms / 60_000).rem_euclid(60)
+            );
+            note(
+                ui,
+                t,
+                &trf!(
+                    "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed",
+                    time = time
+                ),
+            );
+            if found.is_empty() {
+                note(ui, t, tr("No US stock or ETF found for that search."));
+            }
+            for f in &found {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(format!("TD:{}", f.ticker))
+                            .font(crate::theme::medium(11.5))
+                            .color(t.text),
+                    );
+                    ui.label(
+                        egui::RichText::new(format!(
+                            "{} · {} · {} · {} · {}",
+                            f.name,
+                            if f.is_etf() { "ETF" } else { &f.kind },
+                            f.exchange,
+                            f.mic,
+                            f.currency
+                        ))
+                        .color(t.text3)
+                        .size(11.5),
+                    );
+                    if crate::widgets::secondary(ui, tr("Open daily chart")).clicked() {
+                        self.pending_open = Some(f.symbol());
+                    }
+                });
+            }
+        }
     }
 
     /// DexScreener live pair search: no key, one request per
@@ -698,7 +853,7 @@ impl Providers {
             ui,
             t,
             tr(
-                "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected.",
+                "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected.",
             ),
         );
         ui.horizontal_wrapped(|ui| {

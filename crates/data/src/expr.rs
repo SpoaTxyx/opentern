@@ -307,8 +307,8 @@ pub fn guess_currency(id: &str) -> String {
     match ex {
         "NSE" | "BSE" => "INR".into(),
         opentern_core::b3::EXCHANGE => "BRL".into(),
-        "AMEX" | "NASDAQ" | "NYSE" | "ARCA" | "BATS" | "CBOE" | "COMEX" | "NYMEX" | "CBOT" | "CME" | "CME_MINI"
-        | "CBOT_MINI" => "USD".into(),
+        "AMEX" | "NASDAQ" | "NYSE" | "TD" | "ARCA" | "BATS" | "CBOE" | "COMEX" | "NYMEX" | "CBOT" | "CME"
+        | "CME_MINI" | "CBOT_MINI" => "USD".into(),
         "FX" | "OANDA" if t.replace('_', "").len() == 6 => t.replace('_', "")[3..].to_string(),
         "BINANCE" | "BYBIT" | "OKX" | "COINBASE" | "KRAKEN" | "BITFINEX" | "GEMINI" | "HYPERLIQUID" => {
             // A perpetual ("BTCUSDT.P") is quoted like its spot pair.
@@ -327,7 +327,7 @@ pub fn guess_currency(id: &str) -> String {
 pub fn guess_tz(id: &str) -> String {
     match id.split(':').next() {
         Some("NSE" | "BSE") => "Asia/Kolkata",
-        Some("AMEX" | "NASDAQ" | "NYSE") => "America/New_York",
+        Some("AMEX" | "NASDAQ" | "NYSE" | "TD") => "America/New_York",
         Some(opentern_core::b3::EXCHANGE) => opentern_core::b3::TIMEZONE,
         _ => "UTC",
     }

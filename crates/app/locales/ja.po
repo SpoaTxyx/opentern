@@ -26,6 +26,9 @@ msgstr "%-m月%-d日 %H:%M"
 msgid "%-d %b %Y"
 msgstr "%Y年%-m月%-d日"
 
+msgid "%A %-d %B %Y"
+msgstr "%Y年%-m月%-d日 %A"
+
 msgid "%B %Y"
 msgstr "%Y年%-m月"
 
@@ -92,8 +95,20 @@ msgstr "1チャート"
 msgid "1 day"
 msgstr "1日"
 
+msgid "1 day after"
+msgstr "1日後"
+
+msgid "1 day before the event"
+msgstr "イベントの1日前"
+
 msgid "1 hour"
 msgstr "1時間"
+
+msgid "1 hour after"
+msgstr "1時間後"
+
+msgid "1 hour before the event"
+msgstr "イベントの1時間前"
 
 msgid "1 minute"
 msgstr "1分"
@@ -116,6 +131,15 @@ msgstr "1銘柄"
 msgid "1 week"
 msgstr "1週間"
 
+msgid "1 workspace"
+msgstr "1 ワークスペース"
+
+msgid "15 minutes after"
+msgstr "15分後"
+
+msgid "15 minutes before the event"
+msgstr "イベントの15分前"
+
 msgid "1M return"
 msgstr "1か月リターン"
 
@@ -136,6 +160,12 @@ msgstr "24時間出来高"
 
 msgid "24h volume"
 msgstr "24時間出来高"
+
+msgid "30 minutes after"
+msgstr "30分後"
+
+msgid "30 minutes before the event"
+msgstr "イベントの30分前"
 
 msgid "3M return"
 msgstr "3か月リターン"
@@ -380,6 +410,12 @@ msgstr "アラート"
 msgid "Alert lines"
 msgstr "アラートライン"
 
+msgid "Alert on this data"
+msgstr "このデータのアラート"
+
+msgid "Alert on this event"
+msgstr "このイベントのアラート"
+
 msgid "Alert or line from the price scale"
 msgstr "価格スケールからアラートや水平線"
 
@@ -443,6 +479,18 @@ msgstr "開いているチャートも、すべてのワークスペースで変
 
 msgid "Also used by {0}"
 msgstr "{0}でも使用中"
+
+msgid "Also with the computer off"
+msgstr "コンピューターがオフでも"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "ウォッチャーが設定されれば、このリストの一部の銘柄はコンピューターがオフでも。"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "ウォッチャーを設定すれば、コンピューターがオフでも。"
+
+msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
+msgstr "コンピューターがオフでも、最後に同期した日付で通知します。オフの間の日程変更は、戻ったときに分かります。"
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V などの 1 点ツールは、ポインターのある位置に描画します。マグネットがオンのときは、十字線が始値・高値・安値・終値に吸い付きます。"
@@ -518,6 +566,9 @@ msgstr "アンザック・デー"
 
 msgid "Applied to the chart."
 msgstr "チャートに適用しました。"
+
+msgid "Apply"
+msgstr "適用"
 
 msgid "Apply best"
 msgstr "最良を適用"
@@ -618,6 +669,9 @@ msgstr "自動で中央に"
 msgid "Autosave"
 msgstr "自動保存"
 
+msgid "Available"
+msgstr "利用可能"
+
 msgid "Average"
 msgstr "平均"
 
@@ -679,6 +733,9 @@ msgid "Awesome Oscillator"
 msgstr "オーサムオシレーター"
 
 msgid "BBPower"
+msgstr ""
+
+msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
 msgstr ""
 
 msgid "BOP"
@@ -887,6 +944,9 @@ msgstr "ボリンジャーバンド"
 msgid "Bollinger Bands %B"
 msgstr "ボリンジャーバンド %B"
 
+msgid "Bonds and rates"
+msgstr "金利"
+
 msgid "Book"
 msgstr "板"
 
@@ -951,8 +1011,14 @@ msgstr "ブエノスアイレス"
 msgid "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
 msgstr ""
 
+msgid "Built-in"
+msgstr "内蔵"
+
 msgid "Built-in indicators"
 msgstr "内蔵インジケーター"
+
+msgid "Built-in indicators and your own scripts on the chart"
+msgstr "組み込みインジケーターと自分のスクリプトをチャートに"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "内蔵ソース(読み取り専用)。変更して実行するにはコピーを作成してください。"
@@ -1150,6 +1216,9 @@ msgstr "{0}を変更"
 
 msgid "Change|button"
 msgstr "変更"
+
+msgid "Channel"
+msgstr "チャンネル"
 
 msgid "Channel settings"
 msgstr "チャネル設定"
@@ -1459,6 +1528,9 @@ msgstr "接続が切れました。もう一度試しています"
 msgid "Connection refused"
 msgstr "接続が拒否されました"
 
+msgid "Connections and keys"
+msgstr "接続とキー"
+
 msgid "Connors RSI"
 msgstr "コナーズRSI"
 
@@ -1493,8 +1565,14 @@ msgstr "コペンハーゲン"
 msgid "Copied to {name}."
 msgstr "{name}にコピーしました。"
 
+msgid "Copied."
+msgstr "コピーしました。"
+
 msgid "Coppock Curve"
 msgstr "コポック曲線"
+
+msgid "Copy channel"
+msgstr "チャンネルをコピー"
 
 msgid "Copy entry"
 msgstr "エントリーをコピー"
@@ -1504,6 +1582,9 @@ msgstr "画像をコピー"
 
 msgid "Copy price {0}"
 msgstr "価格 {0} をコピー"
+
+msgid "Copy secret"
+msgstr "シークレットをコピー"
 
 msgid "Copy stop loss"
 msgstr "ストップロスをコピー"
@@ -1614,6 +1695,10 @@ msgid "Couldn't rename it: {e}"
 msgstr "名前を変更できません: {e}"
 
 #, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
+
+#, message
 msgid "Couldn't save the chat id: {e}"
 msgstr "チャットIDを保存できません: {e}"
 
@@ -1624,6 +1709,10 @@ msgstr "メール設定を保存できません: {e}"
 #, message
 msgid "Couldn't save the password in your keychain: {e}"
 msgstr "パスワードをキーチェーンに保存できません: {e}"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "キーチェーンにシークレットを保存できませんでした: {e}"
 
 msgid "Couldn't save the snapshot"
 msgstr "スナップショットを保存できません"
@@ -1689,6 +1778,9 @@ msgstr "アラートを作成 (Alt+A)"
 msgid "Create an alert"
 msgstr "アラートを作成"
 
+msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
+msgstr ""
+
 msgid "Cross"
 msgstr "十字"
 
@@ -1719,6 +1811,9 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "主要な暗号資産"
 
+msgid "Cryptocurrencies"
+msgstr "暗号資産"
+
 msgid "Ctrl+click drawings, or Ctrl+drag a box around them, to move, recolour or delete them together."
 msgstr "描画をCtrl+クリック、またはCtrl+ドラッグで囲むと、まとめて移動・色の変更・削除ができます。"
 
@@ -1727,6 +1822,9 @@ msgstr "文化の日"
 
 msgid "Cum. profit"
 msgstr "累積損益"
+
+msgid "Currencies"
+msgstr "通貨"
 
 msgid "Currency"
 msgstr "通貨"
@@ -1751,6 +1849,9 @@ msgstr "シアン"
 
 msgid "Cyan list"
 msgstr "シアンのリスト"
+
+msgid "Cycle database for the US, Spain and the euro area, with provenance"
+msgstr "米国・スペイン・ユーロエリアのサイクルデータベース（出所付き）"
 
 msgid "C|ohlc"
 msgstr ""
@@ -1779,14 +1880,26 @@ msgstr "通貨ペアの日足に実体が戻り、4時間足は月曜も含め�
 msgid "Dashed"
 msgstr "破線"
 
+msgid "Data"
+msgstr "データ"
+
+msgid "Data calendar"
+msgstr "データカレンダー"
+
 msgid "Data modification"
 msgstr "データの調整"
 
 msgid "Data providers"
 msgstr "データプロバイダー"
 
+msgid "Data providers and APIs, their cost, connections and keys"
+msgstr "データプロバイダーとAPI、そのコスト・接続・キー"
+
 msgid "Data sources"
 msgstr ""
+
+msgid "Data stopped"
+msgstr "データ停止"
 
 msgid "Data window"
 msgstr "データウィンドウ"
@@ -1817,6 +1930,9 @@ msgstr "12月"
 
 msgid "December"
 msgstr "12月"
+
+msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
+msgstr "決定はフランクフルト時間14:15、記者会見は14:45です。"
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "奥行きのあるレイヤー、細い境界線、より鮮やかな緑。ダイアログ、メニュー、操作部もダークとライトで描き直しました。"
@@ -1888,14 +2004,23 @@ msgstr "デルタ"
 msgid "Denver"
 msgstr "デンバー"
 
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "まず自分の無料Cloudflareアカウントにウォッチャーをデプロイし（手順ガイドはプロジェクトのwatcher/README.mdにあります）、上のシークレットをCloudflareにそのWATCHER_SECRETとして入れ、表示されるURLをここに貼ってください。このコンピューターが起きている間は毎分ウォッチャーに生存信号を送り、ウォッチャーは静かにしています。約3分信号がないと、ウォッチャーは毎分あなたのルールを確認し、同じntfyチャンネルで通知を送ります。"
+
 msgid "Depth"
 msgstr "板"
+
+msgid "Derivatives"
+msgstr "デリバティブ"
 
 msgid "Detrended Price Oscillator"
 msgstr "トレンド除去価格オシレーター"
 
 msgid "Deviation"
 msgstr "偏差"
+
+msgid "DexScreener · live DEX pairs (no key)"
+msgstr ""
 
 msgid "Dhaka"
 msgstr "ダッカ"
@@ -2159,6 +2284,9 @@ msgstr "天皇誕生日"
 msgid "End of Year Holiday"
 msgstr "年末休業日"
 
+msgid "Energy, metals and agriculture, once a free source is wired in"
+msgstr "エネルギー・金属・コモディティ（無料ソース接続後）"
+
 msgid "Enter OpenDesk Terminal"
 msgstr ""
 
@@ -2169,6 +2297,9 @@ msgstr "価格を入力してください。"
 #, message
 msgid "Enter a quantity above zero."
 msgstr "0より大きい数量を入力してください。"
+
+msgid "Enter a value."
+msgstr "値を入力してください。"
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2202,6 +2333,9 @@ msgstr "均等"
 msgid "Equal weight"
 msgstr "均等ウェイト"
 
+msgid "Equal-weighted baskets of symbols, chartable like any symbol"
+msgstr "シンボルの等加重バスケット、どのシンボルとも同じく表示可能"
+
 msgid "Equity"
 msgstr "資産"
 
@@ -2232,6 +2366,9 @@ msgstr ""
 msgid "Even trades"
 msgstr "損益なしトレード"
 
+msgid "Event"
+msgstr "イベント"
+
 msgid "Every chart at once. Click one to open it"
 msgstr "すべてのチャートを一度に表示。クリックで開きます"
 
@@ -2247,6 +2384,9 @@ msgstr "各インサンプル期間は最初の足から始まります"
 msgid "Every index (Esc)"
 msgstr "全指数 (Esc)"
 
+msgid "Every occurrence"
+msgstr "毎回"
+
 msgid "Every perpetual on Binance, Bybit, OKX and Hyperliquid has an open interest ticker, as on TradingView. Search for \"BTC OI\", or add the Open Interest indicator."
 msgstr "Binance、Bybit、OKX、Hyperliquid のすべての無期限先物に、TradingView と同じオープンインタレストのティッカーがあります。「BTC OI」で検索するか、オープンインタレストのインジケーターを追加してください。"
 
@@ -2255,6 +2395,9 @@ msgstr "価格アラートはスケール上のタグで表示されます。ク
 
 msgid "Every result has its price and day change. Star one into your watchlist, and find coins by name (\"bitcoin\") even with a typo."
 msgstr "検索結果ごとに価格と当日の変化を表示。星でウォッチリストに追加でき、コインは名前(「bitcoin」)で、打ち間違いがあっても見つかります。"
+
+msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
+msgstr "すべてのソース、マクロ / TradFi / クリプトとコストでフィルター可能"
 
 msgid "Every stock starts with the same weight."
 msgstr "全銘柄が同じウェイトで始まります。"
@@ -2269,7 +2412,7 @@ msgstr "毎回"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "ほかはすべて取り込みましたが、このコンピューターでは次のスクリプトを保存できません: {0}。もう一方のデバイスで名前を変えて再度エクスポートしてください。"
 
-msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2277,6 +2420,9 @@ msgstr "描画の正確な価格と日付"
 
 msgid "Exchange"
 msgstr "取引所"
+
+msgid "Exchange rates and currency pairs, once a free source is wired in"
+msgstr "為替レートと通貨ペア（無料ソース接続後）"
 
 msgid "Exit {side}"
 msgstr "{side} 手仕舞い"
@@ -2338,6 +2484,12 @@ msgstr "延長線"
 msgid "Extended trading hours"
 msgstr "時間外取引"
 
+msgid "FRED gives the date only, no hour."
+msgstr "FREDは日付のみで、時刻はありません。"
+
+msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
+msgstr "FREDは日付のみを公開し、時刻はありません。通知はその日に対するもので、正確な時刻ではありません。"
+
 #, message
 msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
@@ -2377,6 +2529,9 @@ msgstr "2月"
 
 msgid "Fed rate decision"
 msgstr "FRB 政策金利発表"
+
+msgid "Fed rate decision (FOMC)"
+msgstr "Fedの金利決定（FOMC）"
 
 msgid "Feed"
 msgstr "フィード"
@@ -2483,6 +2638,9 @@ msgstr "FXセッション"
 msgid "Formula"
 msgstr ""
 
+msgid "Formulas and spreads"
+msgstr "数式とスプレッド"
+
 msgid "Forward one bar"
 msgstr "1本進める"
 
@@ -2492,7 +2650,7 @@ msgstr "フランクフルト"
 msgid "Free"
 msgstr ""
 
-msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
@@ -2502,6 +2660,9 @@ msgid "Free float"
 msgstr "浮動株"
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr ""
+
+msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
 msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
@@ -2552,6 +2713,9 @@ msgstr "ファンド"
 
 msgid "Futures"
 msgstr "先物"
+
+msgid "Futures and perpetuals, once a free source is wired in"
+msgstr "先物とパーペチュアル（無料ソース接続後）"
 
 msgid "GDP"
 msgstr "GDP"
@@ -2722,8 +2886,14 @@ msgstr "描画ツールバーを隠す"
 msgid "Hide the sidebar"
 msgstr "サイドバーを隠す"
 
+msgid "Hide this menu"
+msgstr "このメニューを隠す"
+
 msgid "Hide toolbar"
 msgstr "ツールバーを隠す"
+
+msgid "High"
+msgstr "高"
 
 msgid "High-low"
 msgstr "高値-安値"
@@ -2773,6 +2943,12 @@ msgstr "休場日"
 msgid "Hollow candles"
 msgstr "中空ローソク足"
 
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Home directory"
+msgstr "ホームディレクトリ"
+
 msgid "Hong Kong"
 msgstr "香港"
 
@@ -2805,6 +2981,9 @@ msgstr "ホットリスト"
 
 msgid "Hours"
 msgstr "時間"
+
+msgid "House-price indices and comparables for Spain and the US, planned"
+msgstr "スペインと米国の家価格指数と比較対象（予定）"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "期間中の日々の動きがどれだけ連動したか（−1〜1）"
@@ -2871,6 +3050,9 @@ msgstr "どの言語でも、アイコンが隣の文字と同じ高さにそろ
 
 msgid "Id-Ul-Fitr"
 msgstr "イード・アル＝フィトル"
+
+msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
+msgstr "コンピューターがオフだった場合、通知は最大12時間遅れて届き、それを表示します。それを過ぎるとスキップされます。"
 
 msgid "Import"
 msgstr "インポート"
@@ -2962,6 +3144,9 @@ msgstr "入力は行を共有し、ヘルプを表示し、別の入力がオン
 msgid "Inside"
 msgstr "内側"
 
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
+
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -2994,6 +3179,9 @@ msgstr ""
 
 msgid "Istanbul"
 msgstr "イスタンブール"
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "BinanceとCoinbaseのスポット価格と動き、ECBとEurostatの系列、Coin MetricsのBTC/ETH系列、そして予定されたマクロイベント（中央銀行の決定、大きな発表、FREDカレンダーの日付）を、イベントの前・同時・後に通知して監視できます。FREDの系列、BGeometrics、DeFiLlama、株式、指数、無期限先物、描画ライン、インジケーター、スクリプトはコンピューターがオンのときのみで、各アラートにそれが表示されます。"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -3094,37 +3282,7 @@ msgstr "キーID"
 msgid "Key saved · adapter not active yet"
 msgstr ""
 
-msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
-msgstr ""
-
-msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
-msgstr ""
-
 msgid "Key saved · first sync pending"
-msgstr ""
-
-msgid "DexScreener · live DEX pairs (no key)"
-msgstr ""
-
-msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
-msgstr ""
-
-msgid "Token, pair or address…"
-msgstr ""
-
-msgid "Searching DexScreener…"
-msgstr ""
-
-msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
-msgstr ""
-
-msgid "No pairs found for that search."
-msgstr ""
-
-msgid "Open in DexScreener"
-msgstr ""
-
-msgid "Liquidity"
 msgstr ""
 
 msgid "Keyboard shortcuts"
@@ -3157,6 +3315,9 @@ msgstr "クアラルンプール"
 
 msgid "Kuwait"
 msgstr "クウェート"
+
+msgid "Lab"
+msgstr "ラボ"
 
 msgid "Labels"
 msgstr "ラベル"
@@ -3191,6 +3352,9 @@ msgstr "ラーク、クロール"
 msgid "Language"
 msgstr "言語"
 
+msgid "Laptop only"
+msgstr "ノートPCのみ"
+
 msgid "Large numbers"
 msgstr "大きな数"
 
@@ -3215,9 +3379,21 @@ msgstr "前回のバックアップ {when}"
 msgid "Last bar"
 msgstr "最新の足"
 
+msgid "Last mobile alert delivered · {when}"
+msgstr "最後のモバイルアラートを配信 · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "最後のモバイルアラートが失敗 · {when} · {0}"
+
 #, message
 msgid "Last rebalanced {0}."
 msgstr "前回のリバランス: {0}。"
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "最後のウォッチャー同期に失敗 · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "最後のウォッチャー同期 · {when} · {0}件のルールを外部で監視中"
 
 msgid "Later"
 msgstr "それ以降"
@@ -3342,6 +3518,9 @@ msgstr "リップスの期間"
 msgid "Lips Offset"
 msgstr "リップスのオフセット"
 
+msgid "Liquidity"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "リスボン"
 
@@ -3359,6 +3538,9 @@ msgstr "リスト {0}"
 
 msgid "Live"
 msgstr "ライブ"
+
+msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
+msgstr ""
 
 msgid "Ln {line}"
 msgstr "{line} 行"
@@ -3379,6 +3561,9 @@ msgstr "読み込み中…"
 
 msgid "Local"
 msgstr "ローカル"
+
+msgid "Local preferences"
+msgstr "ローカル設定"
 
 msgid "Lock"
 msgstr "ロック"
@@ -3451,6 +3636,9 @@ msgstr "負けトレード"
 
 msgid "Lot size"
 msgstr "ロットサイズ"
+
+msgid "Low"
+msgstr "低"
 
 msgid "Lower"
 msgstr "下限"
@@ -3542,6 +3730,12 @@ msgstr ""
 msgid "Macro"
 msgstr ""
 
+msgid "Macro and cycle"
+msgstr "マクロとサイクル"
+
+msgid "Macro and cycle, the data calendar and company fundamentals"
+msgstr "マクロとサイクル、データカレンダー、企業ファンダメンタルズ"
+
 #, message
 msgid "Made {name}."
 msgstr "{name}を作成しました。"
@@ -3584,6 +3778,9 @@ msgstr "先に別の口座を作成してください"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "パネルを高くすると資産曲線が表示されます。"
+
+msgid "Manage presets"
+msgstr "プリセットを管理"
 
 msgid "Manila"
 msgstr "マニラ"
@@ -3776,6 +3973,18 @@ msgstr "最小化"
 
 msgid "Minutes"
 msgstr "分"
+
+msgid "Mobile"
+msgstr "モバイル"
+
+msgid "Mobile (ntfy)"
+msgstr "モバイル (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "モバイルアラートは動作しています。"
+
+msgid "Mobile priority"
+msgstr "モバイルのゆうせん度"
 
 msgid "Modified Schiff"
 msgstr "修正シフ"
@@ -4044,6 +4253,9 @@ msgstr "ニュージーランド"
 msgid "New account"
 msgstr "新しい口座"
 
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
+
 msgid "New folder"
 msgstr "新しいフォルダー"
 
@@ -4074,8 +4286,14 @@ msgstr "新しい価格スケール"
 msgid "New script"
 msgstr "新しいスクリプト"
 
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "新しいシークレットを作成しました。CloudflareにWATCHER_SECRETシークレットとして入れ、もう一度同期してください。"
+
 msgid "New section"
 msgstr "新しいセクション"
+
+msgid "New value"
+msgstr "新しい値"
 
 msgid "New workspace"
 msgstr "新しいワークスペース"
@@ -4099,11 +4317,20 @@ msgstr "次回のリバランス: {0}(4月1日と10月1日)。"
 msgid "Next workspace"
 msgstr "次のワークスペース"
 
+msgid "Next: {0} · {1}"
+msgstr "次回: {0} · {1}"
+
 msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
 msgstr "英語のほかに9言語に対応しました。システムの言語に従い、設定 → 一般 → 言語で変更できます。"
 
 msgid "Nine more drawing tools"
 msgstr "描画ツールが9つ追加"
+
+msgid "No US stock or ETF found for that search."
+msgstr ""
+
+msgid "No account: preferences and keys stay on this PC"
+msgstr "アカウントなし：設定とキーはこのPCに留まります"
 
 msgid "No alerts yet"
 msgstr "アラートはまだありません"
@@ -4168,12 +4395,21 @@ msgstr "この銘柄の月次履歴はありません。"
 msgid "No new prices for {0}"
 msgstr "{0}間、新しい価格がありません"
 
+msgid "No new value for"
+msgstr "新しい値なし"
+
 #, message
 msgid "No open interest for this symbol."
 msgstr "この銘柄のオープンインタレストはありません。"
 
 msgid "No open positions."
 msgstr "保有ポジションはありません。"
+
+msgid "No pairs found for that search."
+msgstr ""
+
+msgid "No presets yet"
+msgstr "プリセットはまだありません"
 
 #, message
 msgid "No price yet for this symbol."
@@ -4191,6 +4427,9 @@ msgstr "価格なし: ティッカーの変更または上場廃止の可能性�
 
 msgid "No problems. Running on the chart."
 msgstr "問題はありません。チャートで実行中です。"
+
+msgid "No quiet time"
+msgstr "静けさ時間なし"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
@@ -4225,6 +4464,9 @@ msgstr "一致する銘柄はありません。"
 msgid "No symbols yet"
 msgstr "銘柄はまだありません"
 
+msgid "No upcoming date is known for this event yet."
+msgstr "このイベントの今後の日付はまだ分かっていません。"
+
 msgid "No valuation numbers yet"
 msgstr "バリュエーションの数値はまだありません"
 
@@ -4244,6 +4486,9 @@ msgstr "なし"
 
 msgid "Norfolk Island"
 msgstr "ノーフォーク島"
+
+msgid "Normal"
+msgstr "通常"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4361,6 +4606,9 @@ msgstr "オフ"
 msgid "Off: changes are kept only when you save the layout"
 msgstr "オフ：レイアウトを保存したときだけ変更が残ります"
 
+msgid "Official schedule checked {0}; known until {1}."
+msgstr "公式カレンダーを{0}に確認済み。{1}まで判明しています。"
+
 msgid "Offset"
 msgstr "オフセット"
 
@@ -4400,8 +4648,20 @@ msgstr "足ごとに1回"
 msgid "Once per bar close"
 msgstr "足の確定時に1回"
 
+msgid "One alert, one moment: for a notice before and another after, create a second alert."
+msgstr "1つのアラートに1つのタイミングです。前と後の両方に通知するには、2つ目のアラートを作成してください。"
+
 msgid "Only once"
 msgstr "1回のみ"
+
+msgid "Only the next one"
+msgstr "次回のみ"
+
+msgid "Only with the computer on"
+msgstr "コンピューターがオンのときのみ"
+
+msgid "Only with the computer on."
+msgstr "コンピューターがオンのときのみ。"
 
 msgid "Only {here}"
 msgstr "{here} のみ"
@@ -4433,8 +4693,14 @@ msgstr "チャートを開く"
 msgid "Open chart in new window"
 msgstr "チャートを新しいウィンドウで開く"
 
+msgid "Open daily chart"
+msgstr ""
+
 msgid "Open folder"
 msgstr "フォルダーを開く"
+
+msgid "Open in DexScreener"
+msgstr ""
 
 msgid "Open in new window"
 msgstr "新しいウィンドウで開く"
@@ -4493,6 +4759,9 @@ msgstr ""
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal テスト"
+
 msgid "OpenDesk Terminal {0}"
 msgstr ""
 
@@ -4533,6 +4802,12 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "最適化"
+
+msgid "Option chains and volatility, once a free source is wired in"
+msgstr "オプションチェーンとボラティリティ（無料ソース接続後）"
+
+msgid "Options"
+msgstr "オプション"
 
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "またはすべてのバーを表示：ストラテジーレポートの通常とパーセントの横のスイッチで選べます。"
@@ -4679,6 +4954,9 @@ msgstr "平行チャネル"
 msgid "Paris"
 msgstr "パリ"
 
+msgid "Partial"
+msgstr "一部"
+
 msgid "Password"
 msgstr "パスワード"
 
@@ -4690,6 +4968,9 @@ msgstr "どこにでも貼り付けられます。"
 
 msgid "Paste the email password (an app password)."
 msgstr "メールのパスワード（アプリパスワード）を貼り付けてください。"
+
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "デプロイ後にCloudflareが表示したウォッチャーURLを貼ってください。"
 
 msgid "Paste your Telegram bot token."
 msgstr "Telegram ボットのトークンを貼り付けてください。"
@@ -4840,6 +5121,12 @@ msgstr "発注時刻"
 msgid "Placement"
 msgstr "配置"
 
+msgid "Planned"
+msgstr "予定"
+
+msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
+msgstr "予定：無料ソースがまだ接続されていないため、ここに表示するものはありません。実装されるとこのディレクトリに現れます。"
+
 msgid "Play"
 msgstr "再生"
 
@@ -4888,6 +5175,9 @@ msgstr "時間外価格ライン"
 msgid "Precision"
 msgstr "精度"
 
+msgid "Preset name"
+msgstr "プリセット名"
+
 msgid "Press Enter for {0}"
 msgstr "Enterで{0}に変更"
 
@@ -4914,6 +5204,9 @@ msgstr "価格出来高トレンド"
 
 msgid "Price alerts on the price scale"
 msgstr "価格スケールに価格アラート"
+
+msgid "Price and data alerts, also to your phone"
+msgstr "価格とデータのアラート、スマホにも"
 
 msgid "Price cache"
 msgstr "価格キャッシュ"
@@ -4987,6 +5280,9 @@ msgstr "利益が出た期間"
 msgid "Properties"
 msgstr "プロパティ"
 
+msgid "Providers and APIs"
+msgstr "プロバイダーとAPI"
+
 msgid "Proxy"
 msgstr "プロキシ"
 
@@ -5028,6 +5324,9 @@ msgstr "四半期"
 
 msgid "Quicker chart controls"
 msgstr "チャート操作がもっと手軽に"
+
+msgid "Quiet between repeats"
+msgstr "くりかえしの間の静けさ"
 
 msgid "Quieter when markets are shut"
 msgstr "市場が閉まっているときは控えめに"
@@ -5107,6 +5406,9 @@ msgstr ""
 msgid "Ratios"
 msgstr "比率"
 
+msgid "Ratios and differences between symbols, like A/B in the search"
+msgstr "シンボル間の比率と差、検索のA/Bのように"
+
 msgid "Ray"
 msgstr "レイ"
 
@@ -5115,6 +5417,9 @@ msgstr ""
 
 msgid "Ready, no key · last sync {date}"
 msgstr ""
+
+msgid "Real estate"
+msgstr "不動産"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
@@ -5152,6 +5457,12 @@ msgstr "やり直す"
 msgid "Refresh"
 msgstr "更新"
 
+msgid "Regenerate channel"
+msgstr "チャンネルを再生成"
+
+msgid "Regenerate secret"
+msgstr "シークレットを再生成"
+
 msgid "Regression trend"
 msgstr "回帰トレンド"
 
@@ -5187,6 +5498,9 @@ msgstr "相対的な強さ →"
 
 msgid "Release notes"
 msgstr "リリースノート"
+
+msgid "Released at 08:30 Eastern Time."
+msgstr "東部時間08:30に発表されます。"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -5463,6 +5777,9 @@ msgstr "スケール"
 msgid "SEC EDGAR has no company for {ticker}."
 msgstr ""
 
+msgid "SEC filings for US companies: income, balance sheet and ratios"
+msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
+
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: IEXだけでなく全米取引所の価格"
 
@@ -5523,6 +5840,9 @@ msgstr "スナップショットを保存"
 msgid "Save and add to the chart ({0})"
 msgstr "保存してチャートに追加 ({0})"
 
+msgid "Save and sync"
+msgstr "保存して同期"
+
 msgid "Save and update the chart ({0})"
 msgstr "保存してチャートを更新 ({0})"
 
@@ -5537,6 +5857,9 @@ msgstr "「{name}」の変更を保存しますか？"
 
 msgid "Save chart template"
 msgstr "チャートテンプレートを保存"
+
+msgid "Save current screen as a preset"
+msgstr "現在の画面をプリセットとして保存"
 
 msgid "Save drawing template"
 msgstr "描画テンプレートを保存"
@@ -5559,6 +5882,9 @@ msgstr "結果をJSONで保存"
 msgid "Saved in your keychain (paste to replace)"
 msgstr "キーチェーンに保存済み (貼り付けで置き換え)"
 
+msgid "Saved screen arrangements, like laptop-only and with-monitor"
+msgstr "保存した画面配置、ノートPCのみやモニター付きなど"
+
 #, message
 msgid "Saved to {0}"
 msgstr "{0}に保存しました"
@@ -5569,6 +5895,9 @@ msgstr "{file}を保存しました。"
 
 msgid "Saved."
 msgstr "保存しました。"
+
+msgid "Saved. Syncing…"
+msgstr "保存しました。同期中…"
 
 msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
 msgstr "選んだフォルダーにすべてを保存します。OneDrive、Google Drive、Dropbox が同期するフォルダーを選ぶと、オンラインにもコピーが残ります。"
@@ -5597,11 +5926,17 @@ msgstr "スケールと線"
 msgid "Scales text"
 msgstr "スケールの文字"
 
+msgid "Scheduled macro events"
+msgstr "予定されたマクロイベント"
+
 msgid "Schiff"
 msgstr "シフ"
 
 msgid "Screen for tickers whose RSI just crossed 60, not ones already above it. Works on any column, against a number or another column, within the last few bars."
 msgstr "RSI がちょうど 60 を上抜けた銘柄を探せます(すでに上にある銘柄は除外)。どの列でも、数値や別の列を基準に、直近数本の足で使えます。"
+
+msgid "Screen presets"
+msgstr "画面プリセット"
 
 msgid "Screener"
 msgstr "スクリーナー"
@@ -5636,6 +5971,9 @@ msgstr "最新の足へスクロール"
 msgid "Search"
 msgstr "検索"
 
+msgid "Search (1 credit)"
+msgstr ""
+
 msgid "Search lists"
 msgstr "リストを検索"
 
@@ -5643,6 +5981,12 @@ msgid "Search shows prices"
 msgstr "検索に価格を表示"
 
 msgid "Search sources…"
+msgstr ""
+
+msgid "Searching DexScreener…"
+msgstr ""
+
+msgid "Searching Twelve Data…"
 msgstr ""
 
 msgid "Seasonality"
@@ -5653,6 +5997,9 @@ msgstr "秒"
 
 msgid "Secret key"
 msgstr "シークレットキー"
+
+msgid "Sections"
+msgstr "セクション"
 
 msgid "Secure connection failed"
 msgstr "安全な接続に失敗しました"
@@ -5687,8 +6034,17 @@ msgstr "テストメールを送信"
 msgid "Send a test message"
 msgstr "テストメッセージを送信"
 
+msgid "Send a test notification"
+msgstr "テスト通知を送信"
+
+msgid "Send alerts to my phone"
+msgstr "スマートフォンにアラートを送信"
+
 msgid "Send backward"
 msgstr "背面へ移動"
+
+msgid "Send the mobile notice"
+msgstr "モバイル通知を送信"
 
 msgid "Send to"
 msgstr "送信先"
@@ -5704,6 +6060,9 @@ msgstr "送信しました。Telegram を確認してください。"
 
 msgid "Sent. Check your inbox."
 msgstr "送信しました。受信トレイを確認してください。"
+
+msgid "Sent. Check your phone."
+msgstr "送信しました。スマートフォンを確認してください。"
 
 msgid "Seoul"
 msgstr "ソウル"
@@ -5734,6 +6093,12 @@ msgstr "先に 設定 → 通知 でメールを設定してください。"
 
 msgid "Set up email in Settings → Notifications."
 msgstr "設定 → 通知 でメールを設定してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "まず設定 → 通知でモバイル通知を設定してください。"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "設定 → 通知でモバイル通知を設定してください。"
 
 msgid "Settings"
 msgstr "設定"
@@ -5801,6 +6166,9 @@ msgstr "売りポジション"
 msgid "Short {0}"
 msgstr "ショート {0}"
 
+msgid "Shortcuts"
+msgstr "ショートカット"
+
 msgid "Shortcuts draw at the pointer"
 msgstr "ショートカットはポインターの位置に描画"
 
@@ -5857,6 +6225,9 @@ msgstr "銘柄ロゴを表示"
 
 msgid "Show the drawing toolbar"
 msgstr "描画ツールバーを表示"
+
+msgid "Show this menu"
+msgstr "このメニューを表示"
 
 msgid "Show turnover"
 msgstr "売買代金を表示"
@@ -6010,8 +6381,17 @@ msgstr "ソース"
 msgid "Source code"
 msgstr "ソースコード"
 
+msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr ""
+
+msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
+msgstr ""
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
+
+msgid "Special cars only: local market against origin, planned"
+msgstr "特別なクルマのみ：地元市場と原産地の比較（予定）"
 
 msgid "Special hours"
 msgstr "特別時間"
@@ -6033,6 +6413,9 @@ msgstr "スポーツの日"
 
 msgid "Spot"
 msgstr "現物"
+
+msgid "Spot prices, the crypto map and on-chain series in the local database"
+msgstr "スポット価格、クリプトマップ、ローカルDBのオンチェーン系列"
 
 msgid "Spread {0}"
 msgstr "スプレッド {0}"
@@ -6127,8 +6510,14 @@ msgstr "株式"
 msgid "Stocks and forex"
 msgstr ""
 
+msgid "Stocks and indices"
+msgstr "株式と指数"
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "B3の株式、FII、ETF（15分遅れ）。PETR4のようなティッカーで検索できます。"
+
+msgid "Stocks, crypto, bonds, currencies and every other asset family"
+msgstr "株式、クリプト、通貨、その他すべての資産ファミリー"
 
 msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
 msgstr "チャート上の株式・指数・FX は市場が開いている間 10 秒ごとに更新され、1 分足チャートも毎回の更新で動くようになりました。"
@@ -6339,6 +6728,9 @@ msgstr "テンプレート"
 
 msgid "Templates that keep the text"
 msgstr "テキストを保持するテンプレート"
+
+msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
+msgstr "前回の会合で確認されるまで仮の予定です。2027年10月は決定のない戦略会合です。"
 
 msgid "Text"
 msgstr "テキスト"
@@ -6583,6 +6975,9 @@ msgstr "木曜日"
 msgid "Tick the inputs to vary."
 msgstr "変化させる入力にチェックを入れてください。"
 
+msgid "Ticker or company (US only)…"
+msgstr ""
+
 msgid "Tidier positions"
 msgstr "すっきりしたポジション"
 
@@ -6618,6 +7013,9 @@ msgstr "指数における本日のウェイト"
 
 msgid "Tokelau"
 msgstr "トケラウ"
+
+msgid "Token, pair or address…"
+msgstr ""
 
 msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OANDA:EURUSD."
 msgstr "トークン: OANDA → My Services → Manage API Access。OANDA:EURUSD のような銘柄を使います。"
@@ -6757,6 +7155,15 @@ msgstr "火"
 msgid "Tuesday"
 msgstr "火曜日"
 
+msgid "Turn it on to make your channel"
+msgstr "オンにしてチャンネルを作成"
+
+msgid "Turn it on to make your secret"
+msgstr "シークレットを作成するにはオンにしてください"
+
+msgid "Turn mobile notifications on first."
+msgstr "まずモバイル通知をオンにしてください。"
+
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "ストラテジーのプロパティでバーマグニファイアをオンにすると、ストップや指値が各バーの中の小さいバーに沿って約定します。TradingView と同じです。"
 
@@ -6781,10 +7188,26 @@ msgstr "売買代金（推定）"
 msgid "Turnover on the Volume indicator"
 msgstr "出来高インジケーターに売買代金"
 
+#, message
+msgid "Twelve Data daily credit limit reached (800/day on Basic, resets at midnight UTC). Stored daily bars remain available offline."
+msgstr ""
+
+#, message
+msgid "Twelve Data in OpenDesk loads daily bars only; weekly and monthly are derived locally."
+msgstr ""
+
 msgid "Twelve Data refused the key. Check it and save again."
 msgstr ""
 
-msgid "Twelve Data · stocks and forex (optional)"
+#, message
+msgid "Twelve Data returned no usable daily bars for this symbol."
+msgstr ""
+
+#, message
+msgid "Twelve Data returned {ticker} in {currency}, not USD; this cut only loads US listings."
+msgstr ""
+
+msgid "Twelve Data · US stocks and ETFs, daily (optional)"
 msgstr ""
 
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
@@ -6805,6 +7228,10 @@ msgstr "数字を入力"
 msgid "Type a position's prices"
 msgstr "ポジションの価格を入力"
 
+#, message
+msgid "Type a ticker or company name to search Twelve Data."
+msgstr ""
+
 msgid "Type anywhere"
 msgstr "どこでも入力"
 
@@ -6820,6 +7247,12 @@ msgstr ""
 msgid "US index futures"
 msgstr "米国株価指数先物"
 
+msgid "US inflation (CPI)"
+msgstr "米国のインフレ（CPI）"
+
+msgid "US jobs report (Employment Situation)"
+msgstr "米国の雇用報告（Employment Situation）"
+
 msgid "US large caps"
 msgstr "米国大型株"
 
@@ -6827,6 +7260,9 @@ msgid "US macro and cycle"
 msgstr ""
 
 msgid "US macro · FRED (official releases)"
+msgstr ""
+
+msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
 
 msgid "USA"
@@ -6837,6 +7273,9 @@ msgstr "アルティメットオシレーター"
 
 msgid "Undo"
 msgstr "元に戻す"
+
+msgid "Unexpected reply from the watcher"
+msgstr "ウォッチャーから予期しない返答"
 
 msgid "Ungroup"
 msgstr "グループ解除"
@@ -6877,6 +7316,9 @@ msgstr "UpDown 期間"
 msgid "Upcoming"
 msgstr "今後の予定"
 
+msgid "Upcoming US data releases from FRED, beside the macro strip"
+msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
+
 msgid "Upcoming US releases · FRED calendar"
 msgstr ""
 
@@ -6897,6 +7339,9 @@ msgstr "チャート上で更新"
 
 msgid "Update to {0}"
 msgstr "{0}に更新"
+
+msgid "Update with current screen"
+msgstr "現在の画面で更新"
 
 #, message
 msgid "Updated {file} on the chart."
@@ -6963,6 +7408,9 @@ msgstr "Upstox: この銘柄の気配がありません。"
 msgid "Uptrend Highlighter"
 msgstr "上昇トレンドの強調"
 
+msgid "Urgent"
+msgstr "きんきゅう"
+
 msgid "Use Exponential MA"
 msgstr "指数MAを使う"
 
@@ -6987,6 +7435,15 @@ msgstr "コンピューターのプロキシを使用中: {u}"
 #, message
 msgid "Using {0}."
 msgstr "{0}を使用中。"
+
+msgid "Usual hours only: holidays are not included"
+msgstr "通常時間のみ：祝日は含まれません"
+
+msgid "Usual hours: closed"
+msgstr "通常時間：閉場"
+
+msgid "Usual hours: open"
+msgstr "通常時間：開場"
 
 msgid "Usually moves markets a lot"
 msgstr "市場への影響: 大"
@@ -7035,6 +7492,9 @@ msgstr "値"
 
 msgid "Vancouver"
 msgstr "バンクーバー"
+
+msgid "Vehicles"
+msgstr "クルマ"
 
 msgid "Vert grid lines"
 msgstr "縦グリッド線"
@@ -7132,6 +7592,15 @@ msgstr "ワシントン誕生日"
 msgid "Watch"
 msgstr "監視対象"
 
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "コンピューターがオフの間モバイルアラートを監視"
+
+msgid "Watcher URL"
+msgstr "ウォッチャーURL"
+
+msgid "Watcher secret"
+msgstr "ウォッチャーシークレット"
+
 msgid "Watches the first {MAX_LIST} symbols."
 msgstr "最初の {MAX_LIST} 銘柄を監視します。"
 
@@ -7174,11 +7643,23 @@ msgstr "株式数のない構成銘柄があるため、当面は均等ウェイ
 msgid "Weighting"
 msgstr "加重方法"
 
+msgid "Welcome"
+msgstr "ようこそ"
+
 msgid "What do you trade?"
 msgstr "何を取引しますか?"
 
 msgid "What fired opens its chart"
 msgstr "発動したアラートからチャートへ"
+
+msgid "What is connected, when it last synced, and your keys on this PC only"
+msgstr "接続、最終同期時刻、キーはこのPCのみ"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "このコンピューターから出るもの: 対象のモバイルアラートの最小限のルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最新の公開値、そして予定されたイベントについてはその公開タイトル、出典、あなたのタイムゾーン、今後の日付のみです。Cloudflareは、あなたが監視している資産とレベルを知ることになります。ポートフォリオ、残高、アドレス、プロバイダーのキー（FREDキーは決して出ません）、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼り付けないでください。"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "このコンピューターから出るもの: 通知のタイトル、短い本文、ゆうせん度、カテゴリ。ntfy.shに送信され、12時間キャッシュされ、1日250件まで許可されます。Google Playアプリでは、本文がGoogleの通知サービスを経由することもあります。エンドツーエンド暗号化も配信保証もないため、通知に残高、アドレス、キー、ポジションサイズが含まれることはありません。アラート、ルール、データはこのコンピューターに残ります。"
 
 msgid "What was here is saved in the backups folder."
 msgstr "以前の内容はバックアップフォルダーに保存されています。"
@@ -7191,6 +7672,9 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "Webhook、Telegram メッセージ、メールが届かないと、アラートの行に理由が表示されます。再び届くまで表示されます。"
+
+msgid "When it happens"
+msgstr "発生したとき"
 
 msgid "When it's"
 msgstr "条件"
@@ -7236,6 +7720,9 @@ msgstr "勝ちトレード"
 
 msgid "With an OANDA key, every instrument your account trades is in search. IBKR finds stocks outside the US too, and Settings → Data providers says when a key doesn't work."
 msgstr "OANDA のキーがあれば、口座で取引できる全銘柄が検索に出ます。IBKR では米国外の株も見つかり、設定 → データプロバイダーでキーが使えないときに知らせます。"
+
+msgid "With monitor"
+msgstr "モニター付き"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "新しいチャートをコピーにしている場合、レイアウトを広げると古い空のセルではなくアクティブなチャートがコピーされます。"
@@ -7362,6 +7849,9 @@ msgstr "年次"
 msgid "Yes, reset"
 msgstr "リセットする"
 
+msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
+msgstr "今日はイールドカーブとスプレッド、Fed金利確率（FedWatchスタイル）は予定"
+
 msgid "Your Fib levels and drawing templates"
 msgstr "Fib の水準と描画テンプレート"
 
@@ -7383,8 +7873,17 @@ msgstr "コンピューターのプロキシが応答しません"
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
 
+msgid "Your layout and active symbol, as you left them"
+msgstr "レイアウトとアクティブシンボル、残したままに"
+
 msgid "Your own index and ratios"
 msgstr ""
+
+msgid "Your own indicators, formulas and indices"
+msgstr "自分のインジケーター、数式、指数"
+
+msgid "Your own indices"
+msgstr "自分の指数"
 
 msgid "Your own shortcuts"
 msgstr "自分のショートカット"
@@ -7445,6 +7944,9 @@ msgstr "上抜け"
 
 msgid "crossed below"
 msgstr "下抜け"
+
+msgid "date only, no hour given"
+msgstr "日付のみ、時刻なし"
 
 msgid "delay unknown"
 msgstr ""
@@ -7508,6 +8010,9 @@ msgstr "対数"
 
 msgid "low"
 msgstr "安値"
+
+msgid "now"
+msgstr "今"
 
 msgid "official releases"
 msgstr ""
@@ -7609,6 +8114,9 @@ msgstr "{0}に試す値がありません。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0}に未保存の変更があります。もう一度閉じると破棄します。"
 
+msgid "{0} hours"
+msgstr "{0}時間"
+
 msgid "{0} left"
 msgstr "残り{0}"
 
@@ -7656,6 +8164,9 @@ msgstr "{0} {1} {2} @ {3}"
 #, message
 msgid "{0} {p}. Paste it into a folder with Ctrl+V."
 msgstr "{0} {p}。Ctrl+Vでフォルダーに貼り付けます。"
+
+msgid "{0} · date only, no hour given"
+msgstr "{0} · 日付のみ、時刻なし"
 
 msgid "{0} · {1} symbols"
 msgstr "{0} · {1}銘柄"
@@ -7753,14 +8264,44 @@ msgstr "{file}はスクリプトフォルダーにありません"
 msgid "{here} and above"
 msgstr "{here} 以上"
 
+msgid "{hours} hours"
+msgstr "{hours}時間"
+
 msgid "{h} h {mm} min"
 msgstr "{h}時間{mm}分"
+
+msgid "{h} hours"
+msgstr "{h}時間"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: 新しい値"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: {hours}時間新しい値なし"
+
+#, message
+msgid "{label}: scheduled event"
+msgstr "{label}: 予定されたイベント"
 
 msgid "{left} left"
 msgstr "残り{left}"
 
 msgid "{mm} min"
 msgstr "{mm}分"
+
+msgid "{m} min ago"
+msgstr "{m}分前"
+
+msgid "{m} minutes"
+msgstr "{m}分"
+
+msgid "{m} minutes after"
+msgstr "{m}分後"
+
+msgid "{m} minutes before the event"
+msgstr "イベントの{m}分前"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7806,6 +8347,9 @@ msgstr "{n} 回"
 msgid "{n} weeks"
 msgstr "{n}週間"
 
+msgid "{n} workspaces"
+msgstr "{n} ワークスペース"
+
 msgid "{n}{plus} yr"
 msgstr "{n}{plus}年"
 
@@ -7814,6 +8358,9 @@ msgstr "{n}{plus}年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
+
+msgid "{ready} of {total} doors open"
+msgstr "{total}件中{ready}件が開いています"
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
@@ -7876,516 +8423,5 @@ msgstr "チャートの{n}本で、{w}期間 × {p}回。"
 msgid "{w}px"
 msgstr ""
 
-msgid "1 hour after"
-msgstr "1時間後"
-
-msgid "15 minutes after"
-msgstr "15分後"
-
-msgid "30 minutes before the event"
-msgstr "イベントの30分前"
-
-msgid "Alert on this data"
-msgstr "このデータのアラート"
-
-msgid "Also with the computer off"
-msgstr "コンピューターがオフでも"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "ウォッチャーを設定すれば、コンピューターがオフでも。"
-
-msgid "Channel"
-msgstr "チャンネル"
-
-msgid "Copied."
-msgstr "コピーしました。"
-
-msgid "Copy channel"
-msgstr "チャンネルをコピー"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
-
-msgid "Data stopped"
-msgstr "データ停止"
-
-msgid "Enter a value."
-msgstr "値を入力してください。"
-
-msgid "High"
-msgstr "高"
-
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
-
-msgid "Last mobile alert delivered · {when}"
-msgstr "最後のモバイルアラートを配信 · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "最後のモバイルアラートが失敗 · {when} · {0}"
-
-msgid "Low"
-msgstr "低"
-
-msgid "Mobile"
-msgstr "モバイル"
-
-msgid "Mobile (ntfy)"
-msgstr "モバイル (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "モバイルアラートは動作しています。"
-
-msgid "Mobile priority"
-msgstr "モバイルのゆうせん度"
-
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
-
-msgid "New value"
-msgstr "新しい値"
-
-msgid "No new value for"
-msgstr "新しい値なし"
-
-msgid "No quiet time"
-msgstr "静けさ時間なし"
-
-msgid "Normal"
-msgstr "通常"
-
-msgid "Only with the computer on"
-msgstr "コンピューターがオンのときのみ"
-
-msgid "Only with the computer on."
-msgstr "コンピューターがオンのときのみ。"
-
-msgid "OpenDesk Terminal test"
-msgstr "OpenDesk Terminal テスト"
-
-msgid "Quiet between repeats"
-msgstr "くりかえしの間の静けさ"
-
-msgid "Regenerate channel"
-msgstr "チャンネルを再生成"
-
-msgid "Send a test notification"
-msgstr "テスト通知を送信"
-
-msgid "Send alerts to my phone"
-msgstr "スマートフォンにアラートを送信"
-
-msgid "Send the mobile notice"
-msgstr "モバイル通知を送信"
-
-msgid "Sent. Check your phone."
-msgstr "送信しました。スマートフォンを確認してください。"
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "まず設定 → 通知でモバイル通知を設定してください。"
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "設定 → 通知でモバイル通知を設定してください。"
-
-msgid "Turn it on to make your channel"
-msgstr "オンにしてチャンネルを作成"
-
-msgid "Turn mobile notifications on first."
-msgstr "まずモバイル通知をオンにしてください。"
-
-msgid "Urgent"
-msgstr "きんきゅう"
-
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "このコンピューターから出るもの: 通知のタイトル、短い本文、ゆうせん度、カテゴリ。ntfy.shに送信され、12時間キャッシュされ、1日250件まで許可されます。Google Playアプリでは、本文がGoogleの通知サービスを経由することもあります。エンドツーエンド暗号化も配信保証もないため、通知に残高、アドレス、キー、ポジションサイズが含まれることはありません。アラート、ルール、データはこのコンピューターに残ります。"
-
-msgid "When it happens"
-msgstr "発生したとき"
-
-msgid "{0} hours"
-msgstr "{0}時間"
-
-msgid "{hours} hours"
-msgstr "{hours}時間"
-
-msgid "{h} hours"
-msgstr "{h}時間"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}: 新しい値"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}: {hours}時間新しい値なし"
-
-msgid "{m} minutes"
-msgstr "{m}分"
-
-msgid "{m} minutes after"
-msgstr "{m}分後"
-
-msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
-msgstr "ウォッチャーが設定されれば、このリストの一部の銘柄はコンピューターがオフでも。"
-
-msgid "Copy secret"
-msgstr "シークレットをコピー"
-
-#, message
-msgid "Couldn't save the secret in your keychain: {e}"
-msgstr "キーチェーンにシークレットを保存できませんでした: {e}"
-
-msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
-msgstr "まず自分の無料Cloudflareアカウントにウォッチャーをデプロイし（手順ガイドはプロジェクトのwatcher/README.mdにあります）、上のシークレットをCloudflareにそのWATCHER_SECRETとして入れ、表示されるURLをここに貼ってください。このコンピューターが起きている間は毎分ウォッチャーに生存信号を送り、ウォッチャーは静かにしています。約3分信号がないと、ウォッチャーは毎分あなたのルールを確認し、同じntfyチャンネルで通知を送ります。"
-
-
-msgid "Last watcher sync failed · {when} · {0}"
-msgstr "最後のウォッチャー同期に失敗 · {when} · {0}"
-
-msgid "Last watcher sync · {when} · {0} rules watched outside"
-msgstr "最後のウォッチャー同期 · {when} · {0}件のルールを外部で監視中"
-
-#, message
-msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
-msgstr "新しいシークレットを作成しました。CloudflareにWATCHER_SECRETシークレットとして入れ、もう一度同期してください。"
-
-#, message
-msgid "Paste the watcher URL Cloudflare showed after deploying."
-msgstr "デプロイ後にCloudflareが表示したウォッチャーURLを貼ってください。"
-
-msgid "Regenerate secret"
-msgstr "シークレットを再生成"
-
-msgid "Save and sync"
-msgstr "保存して同期"
-
-#, message
-msgid "Saved. Syncing…"
-msgstr "保存しました。同期中…"
-
-msgid "Turn it on to make your secret"
-msgstr "シークレットを作成するにはオンにしてください"
-
-#, message
-msgid "Unexpected reply from the watcher"
-msgstr "ウォッチャーから予期しない返答"
-
-msgid "Watch my mobile alerts while the computer is off"
-msgstr "コンピューターがオフの間モバイルアラートを監視"
-
-msgid "Watcher URL"
-msgstr "ウォッチャーURL"
-
-msgid "Watcher secret"
-msgstr "ウォッチャーシークレット"
-
-
-msgid "%A %-d %B %Y"
-msgstr "%Y年%-m月%-d日 %A"
-
-msgid "Available"
-msgstr "利用可能"
-
-msgid "Bonds and rates"
-msgstr "金利"
-
-msgid "Built-in indicators and your own scripts on the chart"
-msgstr "組み込みインジケーターと自分のスクリプトをチャートに"
-
-msgid "Connections and keys"
-msgstr "接続とキー"
-
-msgid "Cryptocurrencies"
-msgstr "暗号資産"
-
-msgid "Currencies"
-msgstr "通貨"
-
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "米国・スペイン・ユーロエリアのサイクルデータベース（出所付き）"
-
-msgid "Data"
-msgstr "データ"
-
-msgid "Data calendar"
-msgstr "データカレンダー"
-
-msgid "Data providers and APIs, their cost, connections and keys"
-msgstr "データプロバイダーとAPI、そのコスト・接続・キー"
-
-msgid "Derivatives"
-msgstr "デリバティブ"
-
-msgid "Energy, metals and agriculture, once a free source is wired in"
-msgstr "エネルギー・金属・コモディティ（無料ソース接続後）"
-
-msgid "Equal-weighted baskets of symbols, chartable like any symbol"
-msgstr "シンボルの等加重バスケット、どのシンボルとも同じく表示可能"
-
-msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
-msgstr "すべてのソース、マクロ / TradFi / クリプトとコストでフィルター可能"
-
-msgid "Exchange rates and currency pairs, once a free source is wired in"
-msgstr "為替レートと通貨ペア（無料ソース接続後）"
-
-msgid "Formulas and spreads"
-msgstr "数式とスプレッド"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "先物とパーペチュアル（無料ソース接続後）"
-
-msgid "Hide this menu"
-msgstr "このメニューを隠す"
-
-msgid "Home"
-msgstr "ホーム"
-
-msgid "Home directory"
-msgstr "ホームディレクトリ"
-
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "スペインと米国の家価格指数と比較対象（予定）"
-
-msgid "Lab"
-msgstr "ラボ"
-
-msgid "Local preferences"
-msgstr "ローカル設定"
-
-msgid "Macro and cycle"
-msgstr "マクロとサイクル"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "マクロとサイクル、データカレンダー、企業ファンダメンタルズ"
-
-msgid "No account: preferences and keys stay on this PC"
-msgstr "アカウントなし：設定とキーはこのPCに留まります"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "オプションチェーンとボラティリティ（無料ソース接続後）"
-
-msgid "Options"
-msgstr "オプション"
-
-msgid "Partial"
-msgstr "一部"
-
-msgid "Planned"
-msgstr "予定"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "予定：無料ソースがまだ接続されていないため、ここに表示するものはありません。実装されるとこのディレクトリに現れます。"
-
-msgid "Price and data alerts, also to your phone"
-msgstr "価格とデータのアラート、スマホにも"
-
-msgid "Providers and APIs"
-msgstr "プロバイダーとAPI"
-
-msgid "Ratios and differences between symbols, like A/B in the search"
-msgstr "シンボル間の比率と差、検索のA/Bのように"
-
-msgid "Real estate"
-msgstr "不動産"
-
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
-
-msgid "Saved screen arrangements, like laptop-only and with-monitor"
-msgstr "保存した画面配置、ノートPCのみやモニター付きなど"
-
-msgid "Screen presets"
-msgstr "画面プリセット"
-
-msgid "Sections"
-msgstr "セクション"
-
-msgid "Shortcuts"
-msgstr "ショートカット"
-
-msgid "Show this menu"
-msgstr "このメニューを表示"
-
-msgid "Special cars only: local market against origin, planned"
-msgstr "特別なクルマのみ：地元市場と原産地の比較（予定）"
-
-msgid "Spot prices, the crypto map and on-chain series in the local database"
-msgstr "スポット価格、クリプトマップ、ローカルDBのオンチェーン系列"
-
-msgid "Stocks and indices"
-msgstr "株式と指数"
-
-msgid "Stocks, crypto, bonds, currencies and every other asset family"
-msgstr "株式、クリプト、通貨、その他すべての資産ファミリー"
-
-msgid "US stocks and indices today, with the market map and watchlists"
-msgstr "今日は米国株式と指数、マーケットマップとウォッチリスト付き"
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
-
-msgid "Usual hours only: holidays are not included"
-msgstr "通常時間のみ：祝日は含まれません"
-
-msgid "Usual hours: closed"
-msgstr "通常時間：閉場"
-
-msgid "Usual hours: open"
-msgstr "通常時間：開場"
-
-msgid "Vehicles"
-msgstr "クルマ"
-
-msgid "Welcome"
-msgstr "ようこそ"
-
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "接続、最終同期時刻、キーはこのPCのみ"
-
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "今日はイールドカーブとスプレッド、Fed金利確率（FedWatchスタイル）は予定"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "レイアウトとアクティブシンボル、残したままに"
-
-msgid "Your own indicators, formulas and indices"
-msgstr "自分のインジケーター、数式、指数"
-
-msgid "Your own indices"
-msgstr "自分の指数"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total}件中{ready}件が開いています"
-
 msgid "← Home"
 msgstr "← ホーム"
-
-msgid "1 workspace"
-msgstr "1 ワークスペース"
-
-msgid "Apply"
-msgstr "適用"
-
-msgid "Built-in"
-msgstr "内蔵"
-
-msgid "Laptop only"
-msgstr "ノートPCのみ"
-
-msgid "Manage presets"
-msgstr "プリセットを管理"
-
-msgid "No presets yet"
-msgstr "プリセットはまだありません"
-
-msgid "Preset name"
-msgstr "プリセット名"
-
-msgid "Save current screen as a preset"
-msgstr "現在の画面をプリセットとして保存"
-
-msgid "Update with current screen"
-msgstr "現在の画面で更新"
-
-msgid "With monitor"
-msgstr "モニター付き"
-
-msgid "{n} workspaces"
-msgstr "{n} ワークスペース"
-
-msgid "1 day after"
-msgstr "1日後"
-
-msgid "1 day before the event"
-msgstr "イベントの1日前"
-
-msgid "1 hour before the event"
-msgstr "イベントの1時間前"
-
-msgid "15 minutes before the event"
-msgstr "イベントの15分前"
-
-msgid "30 minutes after"
-msgstr "30分後"
-
-msgid "Alert on this event"
-msgstr "このイベントのアラート"
-
-msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
-msgstr "コンピューターがオフでも、最後に同期した日付で通知します。オフの間の日程変更は、戻ったときに分かります。"
-
-msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
-msgstr "決定はフランクフルト時間14:15、記者会見は14:45です。"
-
-msgid "Event"
-msgstr "イベント"
-
-msgid "Every occurrence"
-msgstr "毎回"
-
-msgid "FRED gives the date only, no hour."
-msgstr "FREDは日付のみで、時刻はありません。"
-
-msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
-msgstr "FREDは日付のみを公開し、時刻はありません。通知はその日に対するもので、正確な時刻ではありません。"
-
-msgid "Fed rate decision (FOMC)"
-msgstr "Fedの金利決定（FOMC）"
-
-msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
-msgstr "コンピューターがオフだった場合、通知は最大12時間遅れて届き、それを表示します。それを過ぎるとスキップされます。"
-
-msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr "BinanceとCoinbaseのスポット価格と動き、ECBとEurostatの系列、Coin MetricsのBTC/ETH系列、そして予定されたマクロイベント（中央銀行の決定、大きな発表、FREDカレンダーの日付）を、イベントの前・同時・後に通知して監視できます。FREDの系列、BGeometrics、DeFiLlama、株式、指数、無期限先物、描画ライン、インジケーター、スクリプトはコンピューターがオンのときのみで、各アラートにそれが表示されます。"
-
-msgid "Next: {0} · {1}"
-msgstr "次回: {0} · {1}"
-
-msgid "No upcoming date is known for this event yet."
-msgstr "このイベントの今後の日付はまだ分かっていません。"
-
-msgid "Official schedule checked {0}; known until {1}."
-msgstr "公式カレンダーを{0}に確認済み。{1}まで判明しています。"
-
-msgid "One alert, one moment: for a notice before and another after, create a second alert."
-msgstr "1つのアラートに1つのタイミングです。前と後の両方に通知するには、2つ目のアラートを作成してください。"
-
-msgid "Only the next one"
-msgstr "次回のみ"
-
-msgid "Released at 08:30 Eastern Time."
-msgstr "東部時間08:30に発表されます。"
-
-msgid "Scheduled macro events"
-msgstr "予定されたマクロイベント"
-
-msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
-msgstr "前回の会合で確認されるまで仮の予定です。2027年10月は決定のない戦略会合です。"
-
-msgid "US inflation (CPI)"
-msgstr "米国のインフレ（CPI）"
-
-msgid "US jobs report (Employment Situation)"
-msgstr "米国の雇用報告（Employment Situation）"
-
-msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
-msgstr "このコンピューターから出るもの: 対象のモバイルアラートの最小限のルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最新の公開値、そして予定されたイベントについてはその公開タイトル、出典、あなたのタイムゾーン、今後の日付のみです。Cloudflareは、あなたが監視している資産とレベルを知ることになります。ポートフォリオ、残高、アドレス、プロバイダーのキー（FREDキーは決して出ません）、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼り付けないでください。"
-
-msgid "date only, no hour given"
-msgstr "日付のみ、時刻なし"
-
-msgid "now"
-msgstr "今"
-
-msgid "{0} · date only, no hour given"
-msgstr "{0} · 日付のみ、時刻なし"
-
-msgid "{label}: scheduled event"
-msgstr "{label}: 予定されたイベント"
-
-msgid "{m} min ago"
-msgstr "{m}分前"
-
-msgid "{m} minutes before the event"
-msgstr "イベントの{m}分前"

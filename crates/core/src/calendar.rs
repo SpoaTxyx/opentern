@@ -193,7 +193,7 @@ impl Market {
     /// From an exchange prefix ("NASDAQ") and the asset kind.
     pub fn from_parts(exchange: &str, kind: AssetKind) -> Market {
         match exchange {
-            "NASDAQ" | "NYSE" | "AMEX" | "SP" | "DJ" | "CBOE" => Market::Us,
+            "NASDAQ" | "NYSE" | "AMEX" | "TD" | "SP" | "DJ" | "CBOE" => Market::Us,
             "XETR" => Market::Exchange(Venue::Frankfurt),
             "SIX" => Market::Exchange(Venue::Zurich),
             "SSE" => Market::Exchange(Venue::Shanghai),

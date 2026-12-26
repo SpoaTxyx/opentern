@@ -122,7 +122,9 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "stocks",
         title: nt!("Stocks and indices"),
-        desc: nt!("US stocks and indices today, with the market map and watchlists"),
+        desc: nt!(
+            "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
+        ),
         icon: ph::CHART_LINE,
         status: Status::Partial,
         dest: Dest::ResearchUs,

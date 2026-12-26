@@ -26,6 +26,9 @@ msgstr ""
 msgid "%-d %b %Y"
 msgstr ""
 
+msgid "%A %-d %B %Y"
+msgstr "%A, %-d %B %Y"
+
 msgid "%B %Y"
 msgstr ""
 
@@ -92,8 +95,20 @@ msgstr "1 график"
 msgid "1 day"
 msgstr "1 день"
 
+msgid "1 day after"
+msgstr "Через 1 день"
+
+msgid "1 day before the event"
+msgstr "За 1 день до события"
+
 msgid "1 hour"
 msgstr "1 час"
+
+msgid "1 hour after"
+msgstr "Через 1 час"
+
+msgid "1 hour before the event"
+msgstr "За 1 час до события"
 
 msgid "1 minute"
 msgstr "1 минута"
@@ -116,6 +131,15 @@ msgstr "1 символ"
 msgid "1 week"
 msgstr "1 неделя"
 
+msgid "1 workspace"
+msgstr "1 рабочая область"
+
+msgid "15 minutes after"
+msgstr "Через 15 минут"
+
+msgid "15 minutes before the event"
+msgstr "За 15 минут до события"
+
 msgid "1M return"
 msgstr "Доходность 1М"
 
@@ -136,6 +160,12 @@ msgstr "Объём за 24ч"
 
 msgid "24h volume"
 msgstr "Объём за 24ч"
+
+msgid "30 minutes after"
+msgstr "Через 30 минут"
+
+msgid "30 minutes before the event"
+msgstr "За 30 минут до события"
 
 msgid "3M return"
 msgstr "Доходность 3М"
@@ -380,6 +410,12 @@ msgstr "Оповещение"
 msgid "Alert lines"
 msgstr "Линии оповещений"
 
+msgid "Alert on this data"
+msgstr "Оповещение по этим данным"
+
+msgid "Alert on this event"
+msgstr "Оповещение об этом событии"
+
 msgid "Alert or line from the price scale"
 msgstr "Оповещение или линия от ценовой шкалы"
 
@@ -443,6 +479,18 @@ msgstr "Изменить и уже открытые графики, во все�
 
 msgid "Also used by {0}"
 msgstr "Также используется: {0}"
+
+msgid "Also with the computer off"
+msgstr "Также при выключенном компьютере"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "Также при выключенном компьютере для некоторых символов этого списка, когда сторож будет настроен."
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "Также при выключенном компьютере, когда наблюдатель будет настроен."
+
+msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
+msgstr "Также при выключенном компьютере, с последними синхронизированными датами; перенос, пока он выключен, будет виден при его возвращении."
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V и другие инструменты с одной точкой рисуют там, где курсор. При включённом магните перекрестие прыгает к открытию, максимуму, минимуму или закрытию."
@@ -518,6 +566,9 @@ msgstr "День АНЗАК"
 
 msgid "Applied to the chart."
 msgstr "Применено к графику."
+
+msgid "Apply"
+msgstr "Применить"
 
 msgid "Apply best"
 msgstr "Применить лучший"
@@ -618,6 +669,9 @@ msgstr "Автоцентровка"
 msgid "Autosave"
 msgstr "Автосохранение"
 
+msgid "Available"
+msgstr "Доступно"
+
 msgid "Average"
 msgstr "Среднее"
 
@@ -679,6 +733,9 @@ msgid "Awesome Oscillator"
 msgstr "Чудесный осциллятор"
 
 msgid "BBPower"
+msgstr ""
+
+msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
 msgstr ""
 
 msgid "BOP"
@@ -887,6 +944,9 @@ msgstr "Полосы Боллинджера"
 msgid "Bollinger Bands %B"
 msgstr "Полосы Боллинджера %B"
 
+msgid "Bonds and rates"
+msgstr "Облигации и ставки"
+
 msgid "Book"
 msgstr "Стакан"
 
@@ -951,8 +1011,14 @@ msgstr "Буэнос-Айрес"
 msgid "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
 msgstr ""
 
+msgid "Built-in"
+msgstr "Встроенный"
+
 msgid "Built-in indicators"
 msgstr "Встроенные индикаторы"
+
+msgid "Built-in indicators and your own scripts on the chart"
+msgstr "Встроенные индикаторы и ваши скрипты на графике"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "Встроенный код, только чтение. Сделайте копию, чтобы изменить и запустить его."
@@ -1150,6 +1216,9 @@ msgstr "Изменить {0}"
 
 msgid "Change|button"
 msgstr "Изменить"
+
+msgid "Channel"
+msgstr "Канал"
 
 msgid "Channel settings"
 msgstr "Настройки канала"
@@ -1459,6 +1528,9 @@ msgstr "Соединение прервалось, повторная попыт
 msgid "Connection refused"
 msgstr "Соединение отклонено"
 
+msgid "Connections and keys"
+msgstr "Подключения и ключи"
+
 msgid "Connors RSI"
 msgstr "RSI Коннорса"
 
@@ -1493,8 +1565,14 @@ msgstr "Копенгаген"
 msgid "Copied to {name}."
 msgstr "Скопировано в {name}."
 
+msgid "Copied."
+msgstr "Скопировано."
+
 msgid "Coppock Curve"
 msgstr "Кривая Коппока"
+
+msgid "Copy channel"
+msgstr "Скопировать канал"
 
 msgid "Copy entry"
 msgstr "Копировать вход"
@@ -1504,6 +1582,9 @@ msgstr "Копировать изображение"
 
 msgid "Copy price {0}"
 msgstr "Копировать цену {0}"
+
+msgid "Copy secret"
+msgstr "Копировать секрет"
 
 msgid "Copy stop loss"
 msgstr "Копировать стоп-лосс"
@@ -1614,6 +1695,10 @@ msgid "Couldn't rename it: {e}"
 msgstr "Не удалось переименовать: {e}"
 
 #, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "Не удалось сохранить канал в связке ключей: {e}"
+
+#, message
 msgid "Couldn't save the chat id: {e}"
 msgstr "Не удалось сохранить ID чата: {e}"
 
@@ -1624,6 +1709,10 @@ msgstr "Не удалось сохранить настройки почты: {e
 #, message
 msgid "Couldn't save the password in your keychain: {e}"
 msgstr "Не удалось сохранить пароль в связке ключей: {e}"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "Не удалось сохранить секрет в вашей связке ключей: {e}"
 
 msgid "Couldn't save the snapshot"
 msgstr "Не удалось сохранить снимок"
@@ -1689,6 +1778,9 @@ msgstr "Создать оповещение (Alt+A)"
 msgid "Create an alert"
 msgstr "Создать оповещение"
 
+msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
+msgstr ""
+
 msgid "Cross"
 msgstr "Крест"
 
@@ -1719,6 +1811,9 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "Основные криптовалюты"
 
+msgid "Cryptocurrencies"
+msgstr "Криптовалюты"
+
 msgid "Ctrl+click drawings, or Ctrl+drag a box around them, to move, recolour or delete them together."
 msgstr "Ctrl+клик по рисункам или рамка с Ctrl, чтобы двигать, перекрашивать или удалять их вместе."
 
@@ -1727,6 +1822,9 @@ msgstr "День культуры"
 
 msgid "Cum. profit"
 msgstr "Накопл. прибыль"
+
+msgid "Currencies"
+msgstr "Валюты"
 
 msgid "Currency"
 msgstr "Валюта"
@@ -1751,6 +1849,9 @@ msgstr "Голубой"
 
 msgid "Cyan list"
 msgstr "Голубой список"
+
+msgid "Cycle database for the US, Spain and the euro area, with provenance"
+msgstr "База цикла США, Испании и еврозоны, с указанием источника"
 
 msgid "C|ohlc"
 msgstr ""
@@ -1779,14 +1880,26 @@ msgstr "У дневных свечей валютных пар снова ест
 msgid "Dashed"
 msgstr "Штриховая"
 
+msgid "Data"
+msgstr "Данные"
+
+msgid "Data calendar"
+msgstr "Календарь данных"
+
 msgid "Data modification"
 msgstr "Изменение данных"
 
 msgid "Data providers"
 msgstr "Поставщики данных"
 
+msgid "Data providers and APIs, their cost, connections and keys"
+msgstr "Поставщики данных и API, их стоимость, подключения и ключи"
+
 msgid "Data sources"
 msgstr ""
+
+msgid "Data stopped"
+msgstr "Данные остановились"
 
 msgid "Data window"
 msgstr "Окно данных"
@@ -1817,6 +1930,9 @@ msgstr "дек."
 
 msgid "December"
 msgstr "декабрь"
+
+msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
+msgstr "Решение в 14:15 по франкфуртскому времени, пресс-конференция в 14:45."
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "Более глубокие слои, тонкие границы, свежий зелёный цвет и обновлённые окна, меню и элементы управления — в тёмной и светлой теме."
@@ -1888,14 +2004,23 @@ msgstr "Дельта"
 msgid "Denver"
 msgstr "Денвер"
 
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "Сначала разверните сторожа в вашем собственном бесплатном аккаунте Cloudflare (пошаговое руководство находится в watcher/README.md проекта), поместите секрет выше в Cloudflare как его WATCHER_SECRET, затем вставьте сюда URL, который он покажет. Пока этот компьютер бодрствует, он каждую минуту даёт сторожу знак жизни, и сторож молчит; примерно через три минуты без знака сторож проверяет ваши правила каждую минуту и отправляет уведомление по тому же каналу ntfy."
+
 msgid "Depth"
 msgstr "Глубина"
+
+msgid "Derivatives"
+msgstr "Деривативы"
 
 msgid "Detrended Price Oscillator"
 msgstr "Осциллятор цены без тренда"
 
 msgid "Deviation"
 msgstr "Отклонение"
+
+msgid "DexScreener · live DEX pairs (no key)"
+msgstr ""
 
 msgid "Dhaka"
 msgstr "Дакка"
@@ -2159,6 +2284,9 @@ msgstr "День рождения императора Нарухито"
 msgid "End of Year Holiday"
 msgstr "Выходной в конце года"
 
+msgid "Energy, metals and agriculture, once a free source is wired in"
+msgstr "Энергия, металлы и сельское хозяйство, когда подключится бесплатный источник"
+
 msgid "Enter OpenDesk Terminal"
 msgstr ""
 
@@ -2169,6 +2297,9 @@ msgstr "Введите цену."
 #, message
 msgid "Enter a quantity above zero."
 msgstr "Введите количество больше нуля."
+
+msgid "Enter a value."
+msgstr "Введите значение."
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2202,6 +2333,9 @@ msgstr "Равные"
 msgid "Equal weight"
 msgstr "Равные веса"
 
+msgid "Equal-weighted baskets of symbols, chartable like any symbol"
+msgstr "Равновзвешенные корзины символов, отображаемые как любой символ"
+
 msgid "Equity"
 msgstr "Капитал"
 
@@ -2232,6 +2366,9 @@ msgstr ""
 msgid "Even trades"
 msgstr "Нулевые сделки"
 
+msgid "Event"
+msgstr "Событие"
+
 msgid "Every chart at once. Click one to open it"
 msgstr "Все графики сразу. Нажмите на один, чтобы открыть его"
 
@@ -2247,6 +2384,9 @@ msgstr "Каждое окно выборки начинается с перво�
 msgid "Every index (Esc)"
 msgstr "Все индексы (Esc)"
 
+msgid "Every occurrence"
+msgstr "При каждом наступлении"
+
 msgid "Every perpetual on Binance, Bybit, OKX and Hyperliquid has an open interest ticker, as on TradingView. Search for \"BTC OI\", or add the Open Interest indicator."
 msgstr "У каждого бессрочного контракта на Binance, Bybit, OKX и Hyperliquid есть тикер открытого интереса, как в TradingView. Найдите «BTC OI» или добавьте индикатор «Открытый интерес»."
 
@@ -2255,6 +2395,9 @@ msgstr "Каждое ценовое оповещение показано мет
 
 msgid "Every result has its price and day change. Star one into your watchlist, and find coins by name (\"bitcoin\") even with a typo."
 msgstr "У каждого результата есть цена и изменение за день. Отметьте звёздочкой, чтобы добавить в список; монеты можно искать по названию («bitcoin»), даже с опечаткой."
+
+msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
+msgstr "Каждый источник, с фильтрами Макро / TradFi / Крипто и по стоимости"
 
 msgid "Every stock starts with the same weight."
 msgstr "Все акции начинают с одинакового веса."
@@ -2269,7 +2412,7 @@ msgstr "Каждый раз"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Остальное импортировано, но этот компьютер не может сохранить эти скрипты: {0}. Переименуйте их на другом устройстве и экспортируйте снова."
 
-msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2277,6 +2420,9 @@ msgstr "Точные цены и даты для рисунков"
 
 msgid "Exchange"
 msgstr "Биржа"
+
+msgid "Exchange rates and currency pairs, once a free source is wired in"
+msgstr "Курсы валют и валютные пары, когда подключится бесплатный источник"
 
 msgid "Exit {side}"
 msgstr "Выход {side}"
@@ -2338,6 +2484,12 @@ msgstr "Продолженная линия"
 msgid "Extended trading hours"
 msgstr "Расширенные торговые часы"
 
+msgid "FRED gives the date only, no hour."
+msgstr "FRED даёт только дату, без времени."
+
+msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
+msgstr "FRED публикует только дату, без времени: уведомление относится к этому дню, никогда к точному времени."
+
 #, message
 msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
@@ -2377,6 +2529,9 @@ msgstr "февраль"
 
 msgid "Fed rate decision"
 msgstr "Решение ФРС по ставке"
+
+msgid "Fed rate decision (FOMC)"
+msgstr "Решение ФРС по ставке (FOMC)"
 
 msgid "Feed"
 msgstr "Поток"
@@ -2483,6 +2638,9 @@ msgstr "Сессии Форекс"
 msgid "Formula"
 msgstr ""
 
+msgid "Formulas and spreads"
+msgstr "Формулы и спреды"
+
 msgid "Forward one bar"
 msgstr "Вперёд на один бар"
 
@@ -2492,7 +2650,7 @@ msgstr "Франкфурт"
 msgid "Free"
 msgstr ""
 
-msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
@@ -2502,6 +2660,9 @@ msgid "Free float"
 msgstr "Free float"
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr ""
+
+msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
 msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
@@ -2552,6 +2713,9 @@ msgstr "Фонды"
 
 msgid "Futures"
 msgstr "Фьючерсы"
+
+msgid "Futures and perpetuals, once a free source is wired in"
+msgstr "Фьючерсы и перпетуалы, когда подключится бесплатный источник"
 
 msgid "GDP"
 msgstr "ВВП"
@@ -2722,8 +2886,14 @@ msgstr "Скрыть панель рисования"
 msgid "Hide the sidebar"
 msgstr "Скрыть боковую панель"
 
+msgid "Hide this menu"
+msgstr "Скрыть это меню"
+
 msgid "Hide toolbar"
 msgstr "Скрыть панель инструментов"
+
+msgid "High"
+msgstr "Высокий"
 
 msgid "High-low"
 msgstr "Максимум-минимум"
@@ -2773,6 +2943,12 @@ msgstr "Выходные"
 msgid "Hollow candles"
 msgstr "Пустые свечи"
 
+msgid "Home"
+msgstr "Главная"
+
+msgid "Home directory"
+msgstr "Главный каталог"
+
 msgid "Hong Kong"
 msgstr "Гонконг"
 
@@ -2805,6 +2981,9 @@ msgstr "Лидеры рынка"
 
 msgid "Hours"
 msgstr "Часы"
+
+msgid "House-price indices and comparables for Spain and the US, planned"
+msgstr "Индексы цен на жильё и аналоги для Испании и США, запланировано"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "Насколько согласованно шли их дневные движения за период, от −1 до 1"
@@ -2871,6 +3050,9 @@ msgstr "Значки стоят на одном уровне со словами
 
 msgid "Id-Ul-Fitr"
 msgstr "Ураза-байрам"
+
+msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
+msgstr "Если компьютер был выключен, уведомление может прийти с опозданием до 12 часов и скажет об этом; после этого оно пропускается."
 
 msgid "Import"
 msgstr "Импорт"
@@ -2962,6 +3144,9 @@ msgstr "Параметры делят строку, показывают под�
 msgid "Inside"
 msgstr "Внутри"
 
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "Установите приложение ntfy на телефон, подпишитесь на канал выше и включите «Мобильный» в каждом оповещении, которое должно до вас доходить. Имя канала — единственный пароль: любой, кто его знает, может читать эти уведомления, поэтому обращайтесь с ним как с паролем. Оно создаётся на этом компьютере и хранится в вашей связке ключей."
+
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -2994,6 +3179,9 @@ msgstr ""
 
 msgid "Istanbul"
 msgstr "Стамбул"
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "Он может отслеживать спотовые цены и движения Binance и Coinbase, ряды ЕЦБ и Eurostat, ряды BTC/ETH Coin Metrics и запланированные макрособытия (решения центральных банков, крупные публикации и даты календаря FRED) с уведомлением до, в момент или после события. Ряды FRED, BGeometrics, DeFiLlama, акции, индексы, бессрочные контракты, нарисованные линии, индикаторы и скрипты остаются только при включённом компьютере, и каждое оповещение говорит, что применимо."
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -3094,37 +3282,7 @@ msgstr "ID ключа"
 msgid "Key saved · adapter not active yet"
 msgstr ""
 
-msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
-msgstr ""
-
-msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
-msgstr ""
-
 msgid "Key saved · first sync pending"
-msgstr ""
-
-msgid "DexScreener · live DEX pairs (no key)"
-msgstr ""
-
-msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
-msgstr ""
-
-msgid "Token, pair or address…"
-msgstr ""
-
-msgid "Searching DexScreener…"
-msgstr ""
-
-msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
-msgstr ""
-
-msgid "No pairs found for that search."
-msgstr ""
-
-msgid "Open in DexScreener"
-msgstr ""
-
-msgid "Liquidity"
 msgstr ""
 
 msgid "Keyboard shortcuts"
@@ -3157,6 +3315,9 @@ msgstr "Куала-Лумпур"
 
 msgid "Kuwait"
 msgstr "Кувейт"
+
+msgid "Lab"
+msgstr "Лаборатория"
 
 msgid "Labels"
 msgstr "Подписи"
@@ -3191,6 +3352,9 @@ msgstr "Лакхи, кроры"
 msgid "Language"
 msgstr "Язык"
 
+msgid "Laptop only"
+msgstr "Только ноутбук"
+
 msgid "Large numbers"
 msgstr "Большие числа"
 
@@ -3215,9 +3379,21 @@ msgstr "Последняя копия {when}"
 msgid "Last bar"
 msgstr "Последний бар"
 
+msgid "Last mobile alert delivered · {when}"
+msgstr "Последнее мобильное оповещение доставлено · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "Последнее мобильное оповещение не доставлено · {when} · {0}"
+
 #, message
 msgid "Last rebalanced {0}."
 msgstr "Последняя ребалансировка: {0}."
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "Последняя синхронизация сторожа не удалась · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "Последняя синхронизация сторожа · {when} · {0} правил отслеживается снаружи"
 
 msgid "Later"
 msgstr "Позже"
@@ -3342,6 +3518,9 @@ msgstr "Длина губ"
 msgid "Lips Offset"
 msgstr "Сдвиг губ"
 
+msgid "Liquidity"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "Лиссабон"
 
@@ -3359,6 +3538,9 @@ msgstr "Список {0}"
 
 msgid "Live"
 msgstr "Онлайн"
+
+msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
+msgstr ""
 
 msgid "Ln {line}"
 msgstr "Стр. {line}"
@@ -3379,6 +3561,9 @@ msgstr "Загрузка…"
 
 msgid "Local"
 msgstr "Местное"
+
+msgid "Local preferences"
+msgstr "Локальные настройки"
 
 msgid "Lock"
 msgstr "Закрепить"
@@ -3451,6 +3636,9 @@ msgstr "Убыточные сделки"
 
 msgid "Lot size"
 msgstr "Размер лота"
+
+msgid "Low"
+msgstr "Низкий"
 
 msgid "Lower"
 msgstr "Нижняя"
@@ -3542,6 +3730,12 @@ msgstr ""
 msgid "Macro"
 msgstr ""
 
+msgid "Macro and cycle"
+msgstr "Макро и цикл"
+
+msgid "Macro and cycle, the data calendar and company fundamentals"
+msgstr "Макро и цикл, календарь данных и фундаментальные показатели компаний"
+
 #, message
 msgid "Made {name}."
 msgstr "Создано: {name}."
@@ -3584,6 +3778,9 @@ msgstr "Сначала создайте другой счёт"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "Увеличьте панель, чтобы увидеть кривую капитала."
+
+msgid "Manage presets"
+msgstr "Управление пресетами"
 
 msgid "Manila"
 msgstr "Манила"
@@ -3776,6 +3973,18 @@ msgstr "Свернуть"
 
 msgid "Minutes"
 msgstr "Минуты"
+
+msgid "Mobile"
+msgstr "Мобильный"
+
+msgid "Mobile (ntfy)"
+msgstr "Мобильный (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "Мобильные оповещения работают."
+
+msgid "Mobile priority"
+msgstr "Мобильный приоритет"
 
 msgid "Modified Schiff"
 msgstr "Модифицированные вилы Шиффа"
@@ -4044,6 +4253,9 @@ msgstr "Новая Зеландия"
 msgid "New account"
 msgstr "Новый счёт"
 
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "Создан новый канал. Подпишитесь на него в приложении ntfy; старый перестанет работать."
+
 msgid "New folder"
 msgstr "Новая папка"
 
@@ -4074,8 +4286,14 @@ msgstr "Новая шкала цен"
 msgid "New script"
 msgstr "Новый скрипт"
 
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "Новый секрет создан. Поместите его в Cloudflare как секрет WATCHER_SECRET и синхронизируйте снова."
+
 msgid "New section"
 msgstr "Новый раздел"
+
+msgid "New value"
+msgstr "Новое значение"
 
 msgid "New workspace"
 msgstr "Новая рабочая область"
@@ -4099,11 +4317,20 @@ msgstr "Следующая ребалансировка {0} (1 апреля и 1
 msgid "Next workspace"
 msgstr "Следующая рабочая область"
 
+msgid "Next: {0} · {1}"
+msgstr "Следующее: {0} · {1}"
+
 msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
 msgstr "Девять языков помимо английского. Язык берётся из системы; другой можно выбрать в разделе Настройки → Общие → Язык."
 
 msgid "Nine more drawing tools"
 msgstr "Ещё девять инструментов рисования"
+
+msgid "No US stock or ETF found for that search."
+msgstr ""
+
+msgid "No account: preferences and keys stay on this PC"
+msgstr "Без аккаунта: настройки и ключи остаются на этом ПК"
 
 msgid "No alerts yet"
 msgstr "Оповещений пока нет"
@@ -4168,12 +4395,21 @@ msgstr "Нет месячной истории по этому символу."
 msgid "No new prices for {0}"
 msgstr "Новых цен нет {0}"
 
+msgid "No new value for"
+msgstr "Нет нового значения уже"
+
 #, message
 msgid "No open interest for this symbol."
 msgstr "Нет открытого интереса для этого инструмента."
 
 msgid "No open positions."
 msgstr "Нет открытых позиций."
+
+msgid "No pairs found for that search."
+msgstr ""
+
+msgid "No presets yet"
+msgstr "Пресетов пока нет"
 
 #, message
 msgid "No price yet for this symbol."
@@ -4191,6 +4427,9 @@ msgstr "Нет цен: тикер мог быть переименован ил�
 
 msgid "No problems. Running on the chart."
 msgstr "Ошибок нет. Работает на графике."
+
+msgid "No quiet time"
+msgstr "Без тихого времени"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ни один прогон не выполнил условия (мало сделок или скрипт завершился ошибкой)."
@@ -4225,6 +4464,9 @@ msgstr "Символы не найдены."
 msgid "No symbols yet"
 msgstr "Символов пока нет"
 
+msgid "No upcoming date is known for this event yet."
+msgstr "Для этого события пока не известна ни одна предстоящая дата."
+
 msgid "No valuation numbers yet"
 msgstr "Пока нет показателей оценки"
 
@@ -4244,6 +4486,9 @@ msgstr "Нет"
 
 msgid "Norfolk Island"
 msgstr "Остров Норфолк"
+
+msgid "Normal"
+msgstr "Обычный"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4361,6 +4606,9 @@ msgstr "Выкл."
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Выкл.: изменения сохраняются, только когда вы сохраняете макет"
 
+msgid "Official schedule checked {0}; known until {1}."
+msgstr "Официальный календарь проверен {0}; известен до {1}."
+
 msgid "Offset"
 msgstr "Сдвиг"
 
@@ -4400,8 +4648,20 @@ msgstr "Раз за бар"
 msgid "Once per bar close"
 msgstr "Раз при закрытии бара"
 
+msgid "One alert, one moment: for a notice before and another after, create a second alert."
+msgstr "Одно оповещение — один момент: для уведомления до и ещё одного после создайте второе оповещение."
+
 msgid "Only once"
 msgstr "Только один раз"
+
+msgid "Only the next one"
+msgstr "Только следующее"
+
+msgid "Only with the computer on"
+msgstr "Только при включённом компьютере"
+
+msgid "Only with the computer on."
+msgstr "Только при включённом компьютере."
 
 msgid "Only {here}"
 msgstr "Только {here}"
@@ -4433,8 +4693,14 @@ msgstr "Открыть график"
 msgid "Open chart in new window"
 msgstr "Открыть график в новом окне"
 
+msgid "Open daily chart"
+msgstr ""
+
 msgid "Open folder"
 msgstr "Открыть папку"
+
+msgid "Open in DexScreener"
+msgstr ""
 
 msgid "Open in new window"
 msgstr "Открыть в новом окне"
@@ -4493,6 +4759,9 @@ msgstr ""
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
+msgid "OpenDesk Terminal test"
+msgstr "Тест OpenDesk Terminal"
+
 msgid "OpenDesk Terminal {0}"
 msgstr ""
 
@@ -4533,6 +4802,12 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "Оптимизация"
+
+msgid "Option chains and volatility, once a free source is wired in"
+msgstr "Опционные цепочки и волатильность, когда подключится бесплатный источник"
+
+msgid "Options"
+msgstr "Опционы"
 
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "Или показывает все бары: выберите переключателем рядом с «Обычный» и «Проценты» в отчёте стратегии."
@@ -4679,6 +4954,9 @@ msgstr "Параллельный канал"
 msgid "Paris"
 msgstr "Париж"
 
+msgid "Partial"
+msgstr "Частично"
+
 msgid "Password"
 msgstr "Пароль"
 
@@ -4690,6 +4968,9 @@ msgstr "Вставьте его куда угодно."
 
 msgid "Paste the email password (an app password)."
 msgstr "Вставьте пароль почты (пароль приложения)."
+
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "Вставьте URL сторожа, который Cloudflare показал после развёртывания."
 
 msgid "Paste your Telegram bot token."
 msgstr "Вставьте токен вашего Telegram-бота."
@@ -4840,6 +5121,12 @@ msgstr "Выставлена"
 msgid "Placement"
 msgstr "Размещение"
 
+msgid "Planned"
+msgstr "Запланировано"
+
+msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
+msgstr "Запланировано: бесплатный источник ещё не подключён, поэтому здесь нечего показать. Появится в этом каталоге, когда будет готово."
+
 msgid "Play"
 msgstr "Воспроизвести"
 
@@ -4888,6 +5175,9 @@ msgstr "Линия цены до/после рынка"
 msgid "Precision"
 msgstr "Точность"
 
+msgid "Preset name"
+msgstr "Название пресета"
+
 msgid "Press Enter for {0}"
 msgstr "Нажмите Enter для {0}"
 
@@ -4914,6 +5204,9 @@ msgstr "Тренд цены и объёма"
 
 msgid "Price alerts on the price scale"
 msgstr "Оповещения о цене на шкале цен"
+
+msgid "Price and data alerts, also to your phone"
+msgstr "Ценовые оповещения и оповещения о данных, также на телефон"
 
 msgid "Price cache"
 msgstr "Кэш цен"
@@ -4987,6 +5280,9 @@ msgstr "Прибыльные окна"
 msgid "Properties"
 msgstr "Свойства"
 
+msgid "Providers and APIs"
+msgstr "Поставщики и API"
+
 msgid "Proxy"
 msgstr "Прокси"
 
@@ -5028,6 +5324,9 @@ msgstr "Квартальный"
 
 msgid "Quicker chart controls"
 msgstr "Удобнее управлять графиком"
+
+msgid "Quiet between repeats"
+msgstr "Тишина между повторами"
 
 msgid "Quieter when markets are shut"
 msgstr "Тише, когда рынки закрыты"
@@ -5107,6 +5406,9 @@ msgstr ""
 msgid "Ratios"
 msgstr "Коэффициенты"
 
+msgid "Ratios and differences between symbols, like A/B in the search"
+msgstr "Отношения и разницы между символами, как A/B в поиске"
+
 msgid "Ray"
 msgstr "Луч"
 
@@ -5115,6 +5417,9 @@ msgstr ""
 
 msgid "Ready, no key · last sync {date}"
 msgstr ""
+
+msgid "Real estate"
+msgstr "Недвижимость"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Цены Индии в реальном времени со счётом Upstox. Создайте приложение на upstox.com/developer и вставьте его токен доступа (действует до следующего утра)."
@@ -5152,6 +5457,12 @@ msgstr "Повторить"
 msgid "Refresh"
 msgstr "Обновить"
 
+msgid "Regenerate channel"
+msgstr "Создать канал заново"
+
+msgid "Regenerate secret"
+msgstr "Создать новый секрет"
+
 msgid "Regression trend"
 msgstr "Тренд регрессии"
 
@@ -5187,6 +5498,9 @@ msgstr "Относительная сила →"
 
 msgid "Release notes"
 msgstr "Список изменений"
+
+msgid "Released at 08:30 Eastern Time."
+msgstr "Публикуется в 08:30 по восточному времени."
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -5463,6 +5777,9 @@ msgstr "ШКАЛА"
 msgid "SEC EDGAR has no company for {ticker}."
 msgstr ""
 
+msgid "SEC filings for US companies: income, balance sheet and ratios"
+msgstr "Отчёты SEC американских компаний: прибыль, баланс и коэффициенты"
+
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: цены со всех бирж США, а не только IEX"
 
@@ -5523,6 +5840,9 @@ msgstr "Сохранить снимок"
 msgid "Save and add to the chart ({0})"
 msgstr "Сохранить и добавить на график ({0})"
 
+msgid "Save and sync"
+msgstr "Сохранить и синхронизировать"
+
 msgid "Save and update the chart ({0})"
 msgstr "Сохранить и обновить график ({0})"
 
@@ -5537,6 +5857,9 @@ msgstr "Сохранить изменения в «{name}»?"
 
 msgid "Save chart template"
 msgstr "Сохранить шаблон графика"
+
+msgid "Save current screen as a preset"
+msgstr "Сохранить текущий экран как пресет"
 
 msgid "Save drawing template"
 msgstr "Сохранить шаблон рисунка"
@@ -5559,6 +5882,9 @@ msgstr "Сохранить результаты в JSON"
 msgid "Saved in your keychain (paste to replace)"
 msgstr "Сохранено в связке ключей (вставьте для замены)"
 
+msgid "Saved screen arrangements, like laptop-only and with-monitor"
+msgstr "Сохранённые раскладки экрана, как только ноутбук и с монитором"
+
 #, message
 msgid "Saved to {0}"
 msgstr "Сохранено в {0}"
@@ -5569,6 +5895,9 @@ msgstr "{file}: сохранено."
 
 msgid "Saved."
 msgstr "Сохранено."
+
+msgid "Saved. Syncing…"
+msgstr "Сохранено. Синхронизация…"
 
 msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
 msgstr "Сохраняет всё в выбранную папку. Выберите папку, которую синхронизирует OneDrive, Google Drive или Dropbox, чтобы копия хранилась онлайн."
@@ -5597,11 +5926,17 @@ msgstr "Шкалы и линии"
 msgid "Scales text"
 msgstr "Текст шкал"
 
+msgid "Scheduled macro events"
+msgstr "Запланированные макрособытия"
+
 msgid "Schiff"
 msgstr "Вилы Шиффа"
 
 msgid "Screen for tickers whose RSI just crossed 60, not ones already above it. Works on any column, against a number or another column, within the last few bars."
 msgstr "Находите тикеры, у которых RSI только что пересёк 60, а не те, что уже выше. Работает с любым столбцом, с числом или другим столбцом, на последних барах."
+
+msgid "Screen presets"
+msgstr "Пресеты экрана"
 
 msgid "Screener"
 msgstr "Скринер"
@@ -5636,6 +5971,9 @@ msgstr "К последнему бару"
 msgid "Search"
 msgstr "Поиск"
 
+msgid "Search (1 credit)"
+msgstr ""
+
 msgid "Search lists"
 msgstr "Поиск списков"
 
@@ -5643,6 +5981,12 @@ msgid "Search shows prices"
 msgstr "В поиске видны цены"
 
 msgid "Search sources…"
+msgstr ""
+
+msgid "Searching DexScreener…"
+msgstr ""
+
+msgid "Searching Twelve Data…"
 msgstr ""
 
 msgid "Seasonality"
@@ -5653,6 +5997,9 @@ msgstr "Секунды"
 
 msgid "Secret key"
 msgstr "Секретный ключ"
+
+msgid "Sections"
+msgstr "Разделы"
 
 msgid "Secure connection failed"
 msgstr "Ошибка защищённого соединения"
@@ -5687,8 +6034,17 @@ msgstr "Отправить тестовое письмо"
 msgid "Send a test message"
 msgstr "Отправить тестовое сообщение"
 
+msgid "Send a test notification"
+msgstr "Отправить тестовое уведомление"
+
+msgid "Send alerts to my phone"
+msgstr "Отправлять оповещения на мой телефон"
+
 msgid "Send backward"
 msgstr "Переместить назад"
+
+msgid "Send the mobile notice"
+msgstr "Отправить мобильное уведомление"
 
 msgid "Send to"
 msgstr "Кому"
@@ -5704,6 +6060,9 @@ msgstr "Отправлено. Проверьте Telegram."
 
 msgid "Sent. Check your inbox."
 msgstr "Отправлено. Проверьте почту."
+
+msgid "Sent. Check your phone."
+msgstr "Отправлено. Проверьте телефон."
 
 msgid "Seoul"
 msgstr "Сеул"
@@ -5734,6 +6093,12 @@ msgstr "Сначала настройте почту в Настройки → �
 
 msgid "Set up email in Settings → Notifications."
 msgstr "Настройте почту в Настройки → Уведомления."
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "Сначала настройте мобильные уведомления в Настройки → Уведомления."
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "Настройте мобильные уведомления в Настройки → Уведомления."
 
 msgid "Settings"
 msgstr "Настройки"
@@ -5801,6 +6166,9 @@ msgstr "Короткая позиция"
 msgid "Short {0}"
 msgstr "Шорт {0}"
 
+msgid "Shortcuts"
+msgstr "Ярлыки"
+
 msgid "Shortcuts draw at the pointer"
 msgstr "Горячие клавиши рисуют у курсора"
 
@@ -5857,6 +6225,9 @@ msgstr "Показывать логотипы символов"
 
 msgid "Show the drawing toolbar"
 msgstr "Показать панель рисования"
+
+msgid "Show this menu"
+msgstr "Показать это меню"
 
 msgid "Show turnover"
 msgstr "Показывать оборот"
@@ -6010,8 +6381,17 @@ msgstr "Источник"
 msgid "Source code"
 msgstr "Исходный код"
 
+msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr ""
+
+msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
+msgstr ""
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
+
+msgid "Special cars only: local market against origin, planned"
+msgstr "Только особые автомобили: локальный рынок против происхождения, запланировано"
 
 msgid "Special hours"
 msgstr "Особые часы"
@@ -6033,6 +6413,9 @@ msgstr "День спорта"
 
 msgid "Spot"
 msgstr "Спот"
+
+msgid "Spot prices, the crypto map and on-chain series in the local database"
+msgstr "Спотовые цены, криптокарта и on-chain ряды в локальной базе"
 
 msgid "Spread {0}"
 msgstr "Спред {0}"
@@ -6127,8 +6510,14 @@ msgstr "Акции"
 msgid "Stocks and forex"
 msgstr ""
 
+msgid "Stocks and indices"
+msgstr "Акции и индексы"
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "Акции, FII и ETF с B3 с задержкой 15 минут. Найдите тикер, например PETR4."
+
+msgid "Stocks, crypto, bonds, currencies and every other asset family"
+msgstr "Акции, крипто, облигации, валюты и все остальные семейства активов"
 
 msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
 msgstr "Акции, индексы и валюты на графиках обновляются каждые 10 секунд, пока рынок открыт, а минутные графики теперь меняются с каждым обновлением."
@@ -6339,6 +6728,9 @@ msgstr "Шаблоны"
 
 msgid "Templates that keep the text"
 msgstr "Шаблоны, сохраняющие текст"
+
+msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
+msgstr "Предварительно, до подтверждения на предыдущем заседании. Октябрь 2027 года — стратегическое заседание без решения."
 
 msgid "Text"
 msgstr "Текст"
@@ -6583,6 +6975,9 @@ msgstr "четверг"
 msgid "Tick the inputs to vary."
 msgstr "Отметьте параметры для перебора."
 
+msgid "Ticker or company (US only)…"
+msgstr ""
+
 msgid "Tidier positions"
 msgstr "Аккуратные позиции"
 
@@ -6618,6 +7013,9 @@ msgstr "Текущий вес в индексе"
 
 msgid "Tokelau"
 msgstr "Токелау"
+
+msgid "Token, pair or address…"
+msgstr ""
 
 msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OANDA:EURUSD."
 msgstr "Токен: OANDA → My Services → Manage API Access. Используйте символы вроде OANDA:EURUSD."
@@ -6757,6 +7155,15 @@ msgstr "вт"
 msgid "Tuesday"
 msgstr "вторник"
 
+msgid "Turn it on to make your channel"
+msgstr "Включите, чтобы создать канал"
+
+msgid "Turn it on to make your secret"
+msgstr "Включите это, чтобы создать ваш секрет"
+
+msgid "Turn mobile notifications on first."
+msgstr "Сначала включите мобильные уведомления."
+
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "Включите Увеличение баров в Свойствах стратегии, и её стопы и лимиты исполняются по меньшим барам внутри каждого бара, как в TradingView."
 
@@ -6781,10 +7188,26 @@ msgstr "Оборот (оценка)"
 msgid "Turnover on the Volume indicator"
 msgstr "Оборот в индикаторе объёма"
 
+#, message
+msgid "Twelve Data daily credit limit reached (800/day on Basic, resets at midnight UTC). Stored daily bars remain available offline."
+msgstr ""
+
+#, message
+msgid "Twelve Data in OpenDesk loads daily bars only; weekly and monthly are derived locally."
+msgstr ""
+
 msgid "Twelve Data refused the key. Check it and save again."
 msgstr ""
 
-msgid "Twelve Data · stocks and forex (optional)"
+#, message
+msgid "Twelve Data returned no usable daily bars for this symbol."
+msgstr ""
+
+#, message
+msgid "Twelve Data returned {ticker} in {currency}, not USD; this cut only loads US listings."
+msgstr ""
+
+msgid "Twelve Data · US stocks and ETFs, daily (optional)"
 msgstr ""
 
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
@@ -6805,6 +7228,10 @@ msgstr "Введите число"
 msgid "Type a position's prices"
 msgstr "Цены позиции вручную"
 
+#, message
+msgid "Type a ticker or company name to search Twelve Data."
+msgstr ""
+
 msgid "Type anywhere"
 msgstr "Печатайте где угодно"
 
@@ -6820,6 +7247,12 @@ msgstr ""
 msgid "US index futures"
 msgstr "Фьючерсы на индексы США"
 
+msgid "US inflation (CPI)"
+msgstr "Инфляция в США (CPI)"
+
+msgid "US jobs report (Employment Situation)"
+msgstr "Отчёт о занятости в США (Employment Situation)"
+
 msgid "US large caps"
 msgstr "Крупные компании США"
 
@@ -6827,6 +7260,9 @@ msgid "US macro and cycle"
 msgstr ""
 
 msgid "US macro · FRED (official releases)"
+msgstr ""
+
+msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
 
 msgid "USA"
@@ -6837,6 +7273,9 @@ msgstr "Окончательный осциллятор"
 
 msgid "Undo"
 msgstr "Отменить"
+
+msgid "Unexpected reply from the watcher"
+msgstr "Неожиданный ответ сторожа"
 
 msgid "Ungroup"
 msgstr "Разгруппировать"
@@ -6877,6 +7316,9 @@ msgstr "Длина UpDown"
 msgid "Upcoming"
 msgstr "Предстоящее"
 
+msgid "Upcoming US data releases from FRED, beside the macro strip"
+msgstr "Ближайшие публикации данных США из FRED, рядом с макрополосой"
+
 msgid "Upcoming US releases · FRED calendar"
 msgstr ""
 
@@ -6897,6 +7339,9 @@ msgstr "Обновить на графике"
 
 msgid "Update to {0}"
 msgstr "Обновить до {0}"
+
+msgid "Update with current screen"
+msgstr "Обновить текущим экраном"
 
 #, message
 msgid "Updated {file} on the chart."
@@ -6963,6 +7408,9 @@ msgstr "Upstox: нет котировки для этого символа."
 msgid "Uptrend Highlighter"
 msgstr "Подсветка восходящего тренда"
 
+msgid "Urgent"
+msgstr "Срочный"
+
 msgid "Use Exponential MA"
 msgstr "Экспоненциальная средняя"
 
@@ -6987,6 +7435,15 @@ msgstr "Используется прокси компьютера: {u}"
 #, message
 msgid "Using {0}."
 msgstr "Используется {0}."
+
+msgid "Usual hours only: holidays are not included"
+msgstr "Только обычное время: праздники не включены"
+
+msgid "Usual hours: closed"
+msgstr "Обычное время: закрыто"
+
+msgid "Usual hours: open"
+msgstr "Обычное время: открыто"
 
 msgid "Usually moves markets a lot"
 msgstr "Обычно сильно двигает рынки"
@@ -7035,6 +7492,9 @@ msgstr "Значения"
 
 msgid "Vancouver"
 msgstr "Ванкувер"
+
+msgid "Vehicles"
+msgstr "Транспорт"
 
 msgid "Vert grid lines"
 msgstr "Верт. сетка"
@@ -7132,6 +7592,15 @@ msgstr "День рождения Вашингтона"
 msgid "Watch"
 msgstr "Следить за"
 
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "Следить за моими мобильными алертами, пока компьютер выключен"
+
+msgid "Watcher URL"
+msgstr "URL сторожа"
+
+msgid "Watcher secret"
+msgstr "Секрет сторожа"
+
 msgid "Watches the first {MAX_LIST} symbols."
 msgstr "Следит за первыми {MAX_LIST} символами."
 
@@ -7174,11 +7643,23 @@ msgstr "Пока равные веса: у участника нет числа 
 msgid "Weighting"
 msgstr "Взвешивание"
 
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
 msgid "What do you trade?"
 msgstr "Чем вы торгуете?"
 
 msgid "What fired opens its chart"
 msgstr "Сработавшее оповещение открывает свой график"
+
+msgid "What is connected, when it last synced, and your keys on this PC only"
+msgstr "Что подключено, когда была последняя синхронизация, и ваши ключи только на этом ПК"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного оповещения (актив или ряд, условие, уровень и время), канал ntfy, последнее публичное значение ряда, а для запланированного события — его публичное название, источник, ваш часовой пояс и ближайшие даты. Cloudflare будет знать, какие активы и уровни вы отслеживаете. Он никогда не получает ваш портфель, балансы, адреса, ключи провайдеров (ключ FRED никогда не покидает компьютер), размер позиции, названия оповещений или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "Что покидает этот компьютер: заголовок уведомления, его короткий текст, приоритет и категория, отправляемые на ntfy.sh, который хранит его 12 часов и разрешает 250 уведомлений в день. С приложением из Google Play текст также может проходить через службу уведомлений Google. Сквозного шифрования и гарантии доставки нет, поэтому уведомления никогда не содержат балансы, адреса, ключи или размер позиции. Ваши оповещения, правила и данные остаются на этом компьютере."
 
 msgid "What was here is saved in the backups folder."
 msgstr "Прежние данные сохранены в папке резервных копий."
@@ -7191,6 +7672,9 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "Если вебхук, сообщение в Telegram или письмо не доходит, в строке оповещения сказано почему, пока всё не заработает снова."
+
+msgid "When it happens"
+msgstr "Когда это произойдёт"
 
 msgid "When it's"
 msgstr "Когда"
@@ -7236,6 +7720,9 @@ msgstr "Прибыльные сделки"
 
 msgid "With an OANDA key, every instrument your account trades is in search. IBKR finds stocks outside the US too, and Settings → Data providers says when a key doesn't work."
 msgstr "С ключом OANDA в поиске есть каждый инструмент вашего счёта. IBKR находит и акции за пределами США, а «Настройки → Поставщики данных» сообщают, когда ключ не работает."
+
+msgid "With monitor"
+msgstr "С монитором"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "Если новые графики создаются копией, большая раскладка копирует активный график, а не возвращает старые пустые ячейки."
@@ -7362,6 +7849,9 @@ msgstr "Годовой"
 msgid "Yes, reset"
 msgstr "Да, сбросить"
 
+msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
+msgstr "Сегодня кривая доходности и спреды; вероятности ставок ФРС (в стиле FedWatch) запланированы"
+
 msgid "Your Fib levels and drawing templates"
 msgstr "Свои уровни Fib и шаблоны рисунков"
 
@@ -7383,8 +7873,17 @@ msgstr "Прокси компьютера не отвечает"
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Ваш основной стиль графика. Он применяется ко всем графикам в приложении"
 
+msgid "Your layout and active symbol, as you left them"
+msgstr "Ваша раскладка и активный символ, как вы их оставили"
+
 msgid "Your own index and ratios"
 msgstr ""
+
+msgid "Your own indicators, formulas and indices"
+msgstr "Ваши собственные индикаторы, формулы и индексы"
+
+msgid "Your own indices"
+msgstr "Ваши собственные индексы"
 
 msgid "Your own shortcuts"
 msgstr "Свои горячие клавиши"
@@ -7445,6 +7944,9 @@ msgstr "пересёк вверх"
 
 msgid "crossed below"
 msgstr "пересёк вниз"
+
+msgid "date only, no hour given"
+msgstr "только дата, время не указано"
 
 msgid "delay unknown"
 msgstr ""
@@ -7508,6 +8010,9 @@ msgstr "лог"
 
 msgid "low"
 msgstr "минимум"
+
+msgid "now"
+msgstr "сейчас"
 
 msgid "official releases"
 msgstr ""
@@ -7609,6 +8114,9 @@ msgstr "У {0} нет значений для перебора."
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "В {0} есть несохранённые изменения: закройте ещё раз, чтобы отбросить их."
 
+msgid "{0} hours"
+msgstr "{0} ч"
+
 msgid "{0} left"
 msgstr "осталось {0}"
 
@@ -7656,6 +8164,9 @@ msgstr "{0} {1} {2} по {3}"
 #, message
 msgid "{0} {p}. Paste it into a folder with Ctrl+V."
 msgstr "{0} {p}. Вставьте в папку с помощью Ctrl+V."
+
+msgid "{0} · date only, no hour given"
+msgstr "{0} · только дата, время не указано"
 
 msgid "{0} · {1} symbols"
 msgstr "{0} · символов: {1}"
@@ -7753,14 +8264,44 @@ msgstr "{file} не в папке скриптов"
 msgid "{here} and above"
 msgstr "{here} и выше"
 
+msgid "{hours} hours"
+msgstr "{hours} ч"
+
 msgid "{h} h {mm} min"
 msgstr "{h} ч {mm} мин"
+
+msgid "{h} hours"
+msgstr "{h} ч"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}: новое значение"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}: нет нового значения уже {hours} ч"
+
+#, message
+msgid "{label}: scheduled event"
+msgstr "{label}: запланированное событие"
 
 msgid "{left} left"
 msgstr "осталось {left}"
 
 msgid "{mm} min"
 msgstr "{mm} мин"
+
+msgid "{m} min ago"
+msgstr "{m} мин назад"
+
+msgid "{m} minutes"
+msgstr "{m} мин"
+
+msgid "{m} minutes after"
+msgstr "Через {m} мин"
+
+msgid "{m} minutes before the event"
+msgstr "За {m} минут до события"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7806,6 +8347,9 @@ msgstr "Раз: {n}"
 msgid "{n} weeks"
 msgstr "{n} нед."
 
+msgid "{n} workspaces"
+msgstr "{n} рабочих областей"
+
 msgid "{n}{plus} yr"
 msgstr "{n}{plus} г."
 
@@ -7814,6 +8358,9 @@ msgstr "{n}{plus} г."
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "Прогонов: {p} из {combos} комбинаций, баров на графике: {n}."
+
+msgid "{ready} of {total} doors open"
+msgstr "Открыто дверей: {ready} из {total}"
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
@@ -7876,516 +8423,5 @@ msgstr "Окон: {w} × прогонов: {p}, баров на графике: 
 msgid "{w}px"
 msgstr ""
 
-msgid "1 hour after"
-msgstr "Через 1 час"
-
-msgid "15 minutes after"
-msgstr "Через 15 минут"
-
-msgid "30 minutes before the event"
-msgstr "За 30 минут до события"
-
-msgid "Alert on this data"
-msgstr "Оповещение по этим данным"
-
-msgid "Also with the computer off"
-msgstr "Также при выключенном компьютере"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "Также при выключенном компьютере, когда наблюдатель будет настроен."
-
-msgid "Channel"
-msgstr "Канал"
-
-msgid "Copied."
-msgstr "Скопировано."
-
-msgid "Copy channel"
-msgstr "Скопировать канал"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "Не удалось сохранить канал в связке ключей: {e}"
-
-msgid "Data stopped"
-msgstr "Данные остановились"
-
-msgid "Enter a value."
-msgstr "Введите значение."
-
-msgid "High"
-msgstr "Высокий"
-
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "Установите приложение ntfy на телефон, подпишитесь на канал выше и включите «Мобильный» в каждом оповещении, которое должно до вас доходить. Имя канала — единственный пароль: любой, кто его знает, может читать эти уведомления, поэтому обращайтесь с ним как с паролем. Оно создаётся на этом компьютере и хранится в вашей связке ключей."
-
-msgid "Last mobile alert delivered · {when}"
-msgstr "Последнее мобильное оповещение доставлено · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "Последнее мобильное оповещение не доставлено · {when} · {0}"
-
-msgid "Low"
-msgstr "Низкий"
-
-msgid "Mobile"
-msgstr "Мобильный"
-
-msgid "Mobile (ntfy)"
-msgstr "Мобильный (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "Мобильные оповещения работают."
-
-msgid "Mobile priority"
-msgstr "Мобильный приоритет"
-
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "Создан новый канал. Подпишитесь на него в приложении ntfy; старый перестанет работать."
-
-msgid "New value"
-msgstr "Новое значение"
-
-msgid "No new value for"
-msgstr "Нет нового значения уже"
-
-msgid "No quiet time"
-msgstr "Без тихого времени"
-
-msgid "Normal"
-msgstr "Обычный"
-
-msgid "Only with the computer on"
-msgstr "Только при включённом компьютере"
-
-msgid "Only with the computer on."
-msgstr "Только при включённом компьютере."
-
-msgid "OpenDesk Terminal test"
-msgstr "Тест OpenDesk Terminal"
-
-msgid "Quiet between repeats"
-msgstr "Тишина между повторами"
-
-msgid "Regenerate channel"
-msgstr "Создать канал заново"
-
-msgid "Send a test notification"
-msgstr "Отправить тестовое уведомление"
-
-msgid "Send alerts to my phone"
-msgstr "Отправлять оповещения на мой телефон"
-
-msgid "Send the mobile notice"
-msgstr "Отправить мобильное уведомление"
-
-msgid "Sent. Check your phone."
-msgstr "Отправлено. Проверьте телефон."
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "Сначала настройте мобильные уведомления в Настройки → Уведомления."
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "Настройте мобильные уведомления в Настройки → Уведомления."
-
-msgid "Turn it on to make your channel"
-msgstr "Включите, чтобы создать канал"
-
-msgid "Turn mobile notifications on first."
-msgstr "Сначала включите мобильные уведомления."
-
-msgid "Urgent"
-msgstr "Срочный"
-
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "Что покидает этот компьютер: заголовок уведомления, его короткий текст, приоритет и категория, отправляемые на ntfy.sh, который хранит его 12 часов и разрешает 250 уведомлений в день. С приложением из Google Play текст также может проходить через службу уведомлений Google. Сквозного шифрования и гарантии доставки нет, поэтому уведомления никогда не содержат балансы, адреса, ключи или размер позиции. Ваши оповещения, правила и данные остаются на этом компьютере."
-
-msgid "When it happens"
-msgstr "Когда это произойдёт"
-
-msgid "{0} hours"
-msgstr "{0} ч"
-
-msgid "{hours} hours"
-msgstr "{hours} ч"
-
-msgid "{h} hours"
-msgstr "{h} ч"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}: новое значение"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}: нет нового значения уже {hours} ч"
-
-msgid "{m} minutes"
-msgstr "{m} мин"
-
-msgid "{m} minutes after"
-msgstr "Через {m} мин"
-
-msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
-msgstr "Также при выключенном компьютере для некоторых символов этого списка, когда сторож будет настроен."
-
-msgid "Copy secret"
-msgstr "Копировать секрет"
-
-#, message
-msgid "Couldn't save the secret in your keychain: {e}"
-msgstr "Не удалось сохранить секрет в вашей связке ключей: {e}"
-
-msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
-msgstr "Сначала разверните сторожа в вашем собственном бесплатном аккаунте Cloudflare (пошаговое руководство находится в watcher/README.md проекта), поместите секрет выше в Cloudflare как его WATCHER_SECRET, затем вставьте сюда URL, который он покажет. Пока этот компьютер бодрствует, он каждую минуту даёт сторожу знак жизни, и сторож молчит; примерно через три минуты без знака сторож проверяет ваши правила каждую минуту и отправляет уведомление по тому же каналу ntfy."
-
-
-msgid "Last watcher sync failed · {when} · {0}"
-msgstr "Последняя синхронизация сторожа не удалась · {when} · {0}"
-
-msgid "Last watcher sync · {when} · {0} rules watched outside"
-msgstr "Последняя синхронизация сторожа · {when} · {0} правил отслеживается снаружи"
-
-#, message
-msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
-msgstr "Новый секрет создан. Поместите его в Cloudflare как секрет WATCHER_SECRET и синхронизируйте снова."
-
-#, message
-msgid "Paste the watcher URL Cloudflare showed after deploying."
-msgstr "Вставьте URL сторожа, который Cloudflare показал после развёртывания."
-
-msgid "Regenerate secret"
-msgstr "Создать новый секрет"
-
-msgid "Save and sync"
-msgstr "Сохранить и синхронизировать"
-
-#, message
-msgid "Saved. Syncing…"
-msgstr "Сохранено. Синхронизация…"
-
-msgid "Turn it on to make your secret"
-msgstr "Включите это, чтобы создать ваш секрет"
-
-#, message
-msgid "Unexpected reply from the watcher"
-msgstr "Неожиданный ответ сторожа"
-
-msgid "Watch my mobile alerts while the computer is off"
-msgstr "Следить за моими мобильными алертами, пока компьютер выключен"
-
-msgid "Watcher URL"
-msgstr "URL сторожа"
-
-msgid "Watcher secret"
-msgstr "Секрет сторожа"
-
-
-msgid "%A %-d %B %Y"
-msgstr "%A, %-d %B %Y"
-
-msgid "Available"
-msgstr "Доступно"
-
-msgid "Bonds and rates"
-msgstr "Облигации и ставки"
-
-msgid "Built-in indicators and your own scripts on the chart"
-msgstr "Встроенные индикаторы и ваши скрипты на графике"
-
-msgid "Connections and keys"
-msgstr "Подключения и ключи"
-
-msgid "Cryptocurrencies"
-msgstr "Криптовалюты"
-
-msgid "Currencies"
-msgstr "Валюты"
-
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "База цикла США, Испании и еврозоны, с указанием источника"
-
-msgid "Data"
-msgstr "Данные"
-
-msgid "Data calendar"
-msgstr "Календарь данных"
-
-msgid "Data providers and APIs, their cost, connections and keys"
-msgstr "Поставщики данных и API, их стоимость, подключения и ключи"
-
-msgid "Derivatives"
-msgstr "Деривативы"
-
-msgid "Energy, metals and agriculture, once a free source is wired in"
-msgstr "Энергия, металлы и сельское хозяйство, когда подключится бесплатный источник"
-
-msgid "Equal-weighted baskets of symbols, chartable like any symbol"
-msgstr "Равновзвешенные корзины символов, отображаемые как любой символ"
-
-msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
-msgstr "Каждый источник, с фильтрами Макро / TradFi / Крипто и по стоимости"
-
-msgid "Exchange rates and currency pairs, once a free source is wired in"
-msgstr "Курсы валют и валютные пары, когда подключится бесплатный источник"
-
-msgid "Formulas and spreads"
-msgstr "Формулы и спреды"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Фьючерсы и перпетуалы, когда подключится бесплатный источник"
-
-msgid "Hide this menu"
-msgstr "Скрыть это меню"
-
-msgid "Home"
-msgstr "Главная"
-
-msgid "Home directory"
-msgstr "Главный каталог"
-
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "Индексы цен на жильё и аналоги для Испании и США, запланировано"
-
-msgid "Lab"
-msgstr "Лаборатория"
-
-msgid "Local preferences"
-msgstr "Локальные настройки"
-
-msgid "Macro and cycle"
-msgstr "Макро и цикл"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Макро и цикл, календарь данных и фундаментальные показатели компаний"
-
-msgid "No account: preferences and keys stay on this PC"
-msgstr "Без аккаунта: настройки и ключи остаются на этом ПК"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "Опционные цепочки и волатильность, когда подключится бесплатный источник"
-
-msgid "Options"
-msgstr "Опционы"
-
-msgid "Partial"
-msgstr "Частично"
-
-msgid "Planned"
-msgstr "Запланировано"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "Запланировано: бесплатный источник ещё не подключён, поэтому здесь нечего показать. Появится в этом каталоге, когда будет готово."
-
-msgid "Price and data alerts, also to your phone"
-msgstr "Ценовые оповещения и оповещения о данных, также на телефон"
-
-msgid "Providers and APIs"
-msgstr "Поставщики и API"
-
-msgid "Ratios and differences between symbols, like A/B in the search"
-msgstr "Отношения и разницы между символами, как A/B в поиске"
-
-msgid "Real estate"
-msgstr "Недвижимость"
-
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "Отчёты SEC американских компаний: прибыль, баланс и коэффициенты"
-
-msgid "Saved screen arrangements, like laptop-only and with-monitor"
-msgstr "Сохранённые раскладки экрана, как только ноутбук и с монитором"
-
-msgid "Screen presets"
-msgstr "Пресеты экрана"
-
-msgid "Sections"
-msgstr "Разделы"
-
-msgid "Shortcuts"
-msgstr "Ярлыки"
-
-msgid "Show this menu"
-msgstr "Показать это меню"
-
-msgid "Special cars only: local market against origin, planned"
-msgstr "Только особые автомобили: локальный рынок против происхождения, запланировано"
-
-msgid "Spot prices, the crypto map and on-chain series in the local database"
-msgstr "Спотовые цены, криптокарта и on-chain ряды в локальной базе"
-
-msgid "Stocks and indices"
-msgstr "Акции и индексы"
-
-msgid "Stocks, crypto, bonds, currencies and every other asset family"
-msgstr "Акции, крипто, облигации, валюты и все остальные семейства активов"
-
-msgid "US stocks and indices today, with the market map and watchlists"
-msgstr "Сегодня акции и индексы США, с картой рынка и списками наблюдения"
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Ближайшие публикации данных США из FRED, рядом с макрополосой"
-
-msgid "Usual hours only: holidays are not included"
-msgstr "Только обычное время: праздники не включены"
-
-msgid "Usual hours: closed"
-msgstr "Обычное время: закрыто"
-
-msgid "Usual hours: open"
-msgstr "Обычное время: открыто"
-
-msgid "Vehicles"
-msgstr "Транспорт"
-
-msgid "Welcome"
-msgstr "Добро пожаловать"
-
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "Что подключено, когда была последняя синхронизация, и ваши ключи только на этом ПК"
-
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "Сегодня кривая доходности и спреды; вероятности ставок ФРС (в стиле FedWatch) запланированы"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Ваша раскладка и активный символ, как вы их оставили"
-
-msgid "Your own indicators, formulas and indices"
-msgstr "Ваши собственные индикаторы, формулы и индексы"
-
-msgid "Your own indices"
-msgstr "Ваши собственные индексы"
-
-msgid "{ready} of {total} doors open"
-msgstr "Открыто дверей: {ready} из {total}"
-
 msgid "← Home"
 msgstr "← Главная"
-
-msgid "1 workspace"
-msgstr "1 рабочая область"
-
-msgid "Apply"
-msgstr "Применить"
-
-msgid "Built-in"
-msgstr "Встроенный"
-
-msgid "Laptop only"
-msgstr "Только ноутбук"
-
-msgid "Manage presets"
-msgstr "Управление пресетами"
-
-msgid "No presets yet"
-msgstr "Пресетов пока нет"
-
-msgid "Preset name"
-msgstr "Название пресета"
-
-msgid "Save current screen as a preset"
-msgstr "Сохранить текущий экран как пресет"
-
-msgid "Update with current screen"
-msgstr "Обновить текущим экраном"
-
-msgid "With monitor"
-msgstr "С монитором"
-
-msgid "{n} workspaces"
-msgstr "{n} рабочих областей"
-
-msgid "1 day after"
-msgstr "Через 1 день"
-
-msgid "1 day before the event"
-msgstr "За 1 день до события"
-
-msgid "1 hour before the event"
-msgstr "За 1 час до события"
-
-msgid "15 minutes before the event"
-msgstr "За 15 минут до события"
-
-msgid "30 minutes after"
-msgstr "Через 30 минут"
-
-msgid "Alert on this event"
-msgstr "Оповещение об этом событии"
-
-msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
-msgstr "Также при выключенном компьютере, с последними синхронизированными датами; перенос, пока он выключен, будет виден при его возвращении."
-
-msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
-msgstr "Решение в 14:15 по франкфуртскому времени, пресс-конференция в 14:45."
-
-msgid "Event"
-msgstr "Событие"
-
-msgid "Every occurrence"
-msgstr "При каждом наступлении"
-
-msgid "FRED gives the date only, no hour."
-msgstr "FRED даёт только дату, без времени."
-
-msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
-msgstr "FRED публикует только дату, без времени: уведомление относится к этому дню, никогда к точному времени."
-
-msgid "Fed rate decision (FOMC)"
-msgstr "Решение ФРС по ставке (FOMC)"
-
-msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
-msgstr "Если компьютер был выключен, уведомление может прийти с опозданием до 12 часов и скажет об этом; после этого оно пропускается."
-
-msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr "Он может отслеживать спотовые цены и движения Binance и Coinbase, ряды ЕЦБ и Eurostat, ряды BTC/ETH Coin Metrics и запланированные макрособытия (решения центральных банков, крупные публикации и даты календаря FRED) с уведомлением до, в момент или после события. Ряды FRED, BGeometrics, DeFiLlama, акции, индексы, бессрочные контракты, нарисованные линии, индикаторы и скрипты остаются только при включённом компьютере, и каждое оповещение говорит, что применимо."
-
-msgid "Next: {0} · {1}"
-msgstr "Следующее: {0} · {1}"
-
-msgid "No upcoming date is known for this event yet."
-msgstr "Для этого события пока не известна ни одна предстоящая дата."
-
-msgid "Official schedule checked {0}; known until {1}."
-msgstr "Официальный календарь проверен {0}; известен до {1}."
-
-msgid "One alert, one moment: for a notice before and another after, create a second alert."
-msgstr "Одно оповещение — один момент: для уведомления до и ещё одного после создайте второе оповещение."
-
-msgid "Only the next one"
-msgstr "Только следующее"
-
-msgid "Released at 08:30 Eastern Time."
-msgstr "Публикуется в 08:30 по восточному времени."
-
-msgid "Scheduled macro events"
-msgstr "Запланированные макрособытия"
-
-msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
-msgstr "Предварительно, до подтверждения на предыдущем заседании. Октябрь 2027 года — стратегическое заседание без решения."
-
-msgid "US inflation (CPI)"
-msgstr "Инфляция в США (CPI)"
-
-msgid "US jobs report (Employment Situation)"
-msgstr "Отчёт о занятости в США (Employment Situation)"
-
-msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
-msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного оповещения (актив или ряд, условие, уровень и время), канал ntfy, последнее публичное значение ряда, а для запланированного события — его публичное название, источник, ваш часовой пояс и ближайшие даты. Cloudflare будет знать, какие активы и уровни вы отслеживаете. Он никогда не получает ваш портфель, балансы, адреса, ключи провайдеров (ключ FRED никогда не покидает компьютер), размер позиции, названия оповещений или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
-
-msgid "date only, no hour given"
-msgstr "только дата, время не указано"
-
-msgid "now"
-msgstr "сейчас"
-
-msgid "{0} · date only, no hour given"
-msgstr "{0} · только дата, время не указано"
-
-msgid "{label}: scheduled event"
-msgstr "{label}: запланированное событие"
-
-msgid "{m} min ago"
-msgstr "{m} мин назад"
-
-msgid "{m} minutes before the event"
-msgstr "За {m} минут до события"

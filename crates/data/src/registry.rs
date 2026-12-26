@@ -233,6 +233,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "DeFiLlama data, personal non-commercial use with attribution.",
             ),
         },
+        "TD" => provenance(
+            "Twelve Data Basic",
+            "US stock/ETF daily bars (TD:), internal/personal use",
+            Delay::Scheduled,
+            "USD",
+            "US market, daily; weekly/monthly derived locally",
+            "split-adjusted",
+            "Twelve Data Basic, internal/personal use only: stored locally, never exported or redistributed. Daily bars, not a consolidated real-time feed; SPY/QQQ/DIA/IWM are ETFs, not the official indices.",
+        ),
         "NASDAQ" | "NYSE" | "AMEX" => {
             let c = crate::hub::credentials();
             if c.alpaca.is_some() {

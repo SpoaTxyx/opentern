@@ -35,9 +35,9 @@ proveedor, que es justo la capa que este corte amplía.
 ## Mapa de proveedores por bloque
 
 Estado en este ordenador: Ajustes → Proveedores de datos. «Conectada»
-se deriva de la realidad local (clave guardada que supera la
-comprobación, o última sincronización correcta con su fecha), nunca
-de una marca manual.
+se deriva de la realidad local (última sincronización correcta con
+su fecha; una clave guardada, aunque supere la comprobación, es solo
+«primera sincronización pendiente»), nunca de una marca manual.
 
 | Bloque | Fuente | Datos | Coste / clave | Límites | Estado |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ de una marca manual.
 | Forex/CFD | OANDA | Precios de la cuenta del propietario | Cuenta practice gratuita | 120 peticiones/s | Implementado con clave |
 | India | Upstox | NSE/BSE tiempo real | Cuenta Upstox | Token diario | Implementado con clave |
 | Mundial | Interactive Brokers | Precios de los mercados suscritos, **solo lectura/research; sin ejecución** | Cuenta IBKR + suscripciones de datos; gateway local | Gateway Client Portal en marcha y con sesión | Implementado vía gateway; «no conectada» hasta que el propietario lo active |
-| Acciones/forex | Twelve Data Basic | EE. UU./forex/cripto en una API | Clave gratuita | 8 créditos/min, 800/día; uso personal/interno | Adaptador preparado y desactivado, como CoinGecko |
+| Acciones/ETF EE. UU. | Twelve Data Basic | Velas diarias `TD:<ticker>` de acciones y ETF de EE. UU. (ajuste por splits; semanal/mensual derivados en local); SPY/QQQ/DIA/IWM etiquetados ETF, no índices oficiales | Clave gratuita | 8 créditos/min, 800/día UTC; 1 crédito por búsqueda o símbolo, contados en local; uso interno/personal, sin exportar ni redistribuir | Implementado con clave; primera búsqueda/gráfico = primera sincronización |
 | Macro EE. UU. | FRED | 99 series de ciclo con vintages en `history.db` local | Clave gratuita | 120 peticiones/min | Implementado con clave |
 | Tipos EE. UU. | New York Fed | Tipo efectivo de fondos federales | Gratis, sin clave | Publicación diaria | Implementado |
 | Europa | BCE Data Portal | Tipos oficiales, €STR, curva AAA, tipos de cambio de referencia | Gratis, sin clave | Sin límite publicado; peticiones espaciadas y caché local | Implementado en este corte |
