@@ -2854,6 +2854,13 @@ mod tests {
         assert!(!keyed_due(&ibkr, Some(sat - QUOTE_EVERY), sat));
         assert!(!keyed_due(&fx, Some(sat - QUOTE_EVERY), sat));
         assert!(keyed_due(&fx, Some(sat - QUOTE_SHUT), sat));
+        // Twelve Data spends credits: 15 minutes apart while the US
+        // market trades, an hour apart while it is shut.
+        let td = Symbol::bare("TD:SPY");
+        assert!(!keyed_due(&td, Some(open - QUOTE_EVERY), open));
+        assert!(keyed_due(&td, Some(open - 15 * 60_000), open));
+        assert!(!keyed_due(&td, Some(sat - QUOTE_SHUT), sat));
+        assert!(keyed_due(&td, Some(sat - 60 * 60_000), sat));
     }
 
     /// EXT comes from the source that serves the symbol: IBKR asks its

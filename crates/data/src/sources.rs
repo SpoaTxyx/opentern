@@ -1208,6 +1208,17 @@ mod tests {
             state(bgeo, true, None, 0, Some("refused")),
             State::Error { .. }
         ));
+        // Twelve Data: implemented for US daily bars; a saved key
+        // that checks out is still only pending until a real sync.
+        let td = source("twelvedata").unwrap();
+        assert!(td.implemented && td.needs_key);
+        assert_eq!(state(td, false, None, 0, None), State::NoKey);
+        assert_eq!(state(td, true, Some(Ok(())), 0, None), State::KeySaved);
+        assert_eq!(
+            state(td, true, Some(Ok(())), 789, None),
+            State::Connected { last_ok_ms: 789 }
+        );
+        assert!(td.licence.contains("no export"));
         let ecb = source("ecb").unwrap();
         assert_eq!(state(ecb, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(ecb, false, None, 0, Some("503")), State::Error { .. }));
