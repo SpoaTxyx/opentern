@@ -619,3 +619,45 @@ pub(crate) fn settle(ctx: &Context) {
         ctx.request_repaint();
     }
 }
+
+/// Every monitor's work area (the part not under the taskbar), in
+/// physical pixels, primary first. Empty when Windows won't say, so
+/// callers can fall back instead of guessing.
+pub(crate) fn work_areas() -> Vec<[i32; 4]> {
+    use windows_sys::Win32::Foundation::{LPARAM, RECT};
+    use windows_sys::Win32::Graphics::Gdi::{EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITORINFO};
+    use windows_sys::Win32::UI::WindowsAndMessaging::MONITORINFOF_PRIMARY;
+
+    unsafe extern "system" fn collect(monitor: HMONITOR, _hdc: HDC, _rect: *mut RECT, data: LPARAM) -> i32 {
+        // SAFETY: `data` is the `&mut Vec` handed to EnumDisplayMonitors
+        // below, which outlives the call; the callback runs on this thread.
+        let areas = unsafe { &mut *(data as *mut Vec<(bool, [i32; 4])>) };
+        let mut info = MONITORINFO {
+            cbSize: size_of::<MONITORINFO>() as u32,
+            ..Default::default()
+        };
+        // SAFETY: plain Win32 query on a monitor handle Windows just gave us.
+        if unsafe { GetMonitorInfoW(monitor, &mut info) } != 0 {
+            let w = info.rcWork;
+            areas.push((
+                info.dwFlags & MONITORINFOF_PRIMARY != 0,
+                [w.left, w.top, w.right - w.left, w.bottom - w.top],
+            ));
+        }
+        1
+    }
+
+    let mut areas: Vec<(bool, [i32; 4])> = Vec::new();
+    // SAFETY: enumerates this session's monitors into `areas` through the
+    // callback above; no handles are kept.
+    unsafe {
+        EnumDisplayMonitors(
+            std::ptr::null_mut(),
+            std::ptr::null(),
+            Some(collect),
+            &mut areas as *mut Vec<(bool, [i32; 4])> as LPARAM,
+        );
+    }
+    areas.sort_by_key(|(primary, _)| !primary);
+    areas.into_iter().map(|(_, area)| area).collect()
+}
