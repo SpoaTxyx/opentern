@@ -242,6 +242,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             "split-adjusted",
             "Twelve Data Basic, internal/personal use only: stored locally, never exported or redistributed. Daily bars, not a consolidated real-time feed; SPY/QQQ/DIA/IWM are ETFs, not the official indices.",
         ),
+        "EOD" => provenance(
+            "EODHD Free",
+            "European stock/ETF end-of-day bars (EOD:), personal use",
+            Delay::Scheduled,
+            &sym.currency,
+            "European market, daily; weekly/monthly derived locally",
+            "split- and dividend-adjusted",
+            "EODHD, personal non-commercial use only: stored locally, never exported or redistributed. End-of-day bars (Free: 20 calls/day, 1 year); the IBEX 35 entries are ETFs tracking it, not the official index.",
+        ),
         "NASDAQ" | "NYSE" | "AMEX" => {
             let c = crate::hub::credentials();
             if c.alpaca.is_some() {

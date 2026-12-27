@@ -238,6 +238,9 @@ static BGEOMETRICS: Service = Service::new("BGeometrics", 1_000);
 /// reference: one request a second at most, and the sync asks
 /// four at most twice a day.
 static DEFILLAMA: Service = Service::new("DeFiLlama", 1_000);
+/// Free plan: 20 calls a day (the daily budget lives in
+/// `eodhd`); spacing only keeps bursts polite.
+static EODHD: Service = Service::new("EODHD", 1_000);
 /// Pair search: 300 requests a minute, no key; a live search
 /// is one request, spaced well inside that.
 static DEXSCREENER: Service = Service::new("DexScreener", 250);
@@ -286,6 +289,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.bgeometrics.com" => &BGEOMETRICS,
         "api.llama.fi" | "stablecoins.llama.fi" => &DEFILLAMA,
         "api.dexscreener.com" => &DEXSCREENER,
+        "eodhd.com" => &EODHD,
         _ => other(h),
     }
 }

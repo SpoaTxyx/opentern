@@ -23,6 +23,8 @@ pub struct Credentials {
     pub twelvedata: Option<String>,
     /// BGeometrics free key (Bitcoin on-chain cycle indicators).
     pub bgeometrics: Option<String>,
+    /// EODHD Free key (European end-of-day bars, 20 calls/day).
+    pub eodhd: Option<String>,
 }
 
 impl std::fmt::Debug for Credentials {
@@ -37,6 +39,7 @@ impl std::fmt::Debug for Credentials {
             .field("coingecko", &set(self.coingecko.is_some()))
             .field("twelvedata", &set(self.twelvedata.is_some()))
             .field("bgeometrics", &set(self.bgeometrics.is_some()))
+            .field("eodhd", &set(self.eodhd.is_some()))
             .finish()
     }
 }
@@ -51,6 +54,7 @@ pub mod keys {
     pub const COINGECKO_KEY: &str = "coingecko-api-key";
     pub const TWELVEDATA_KEY: &str = "twelvedata-api-key";
     pub const BGEOMETRICS_KEY: &str = "bgeometrics-api-key";
+    pub const EODHD_KEY: &str = "eodhd-api-key";
     /// The proxy's password, when it has one (its address is a setting).
     pub const PROXY_PASSWORD: &str = "proxy-password";
 }

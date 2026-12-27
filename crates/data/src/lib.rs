@@ -18,6 +18,7 @@ pub mod defi;
 pub mod demo;
 pub mod derived15;
 pub mod earnings;
+pub mod eodhd;
 pub mod europe;
 pub mod expr;
 pub mod feeds;

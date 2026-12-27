@@ -1093,6 +1093,9 @@ msgstr "Calendario"
 msgid "Callout"
 msgstr "Globo"
 
+msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
+msgstr "Llamadas usadas hoy: {used} de 20 (gratuito, se reinicia a medianoche GMT). ETF del IBEX 35 y valores de Madrid, en diario:"
+
 msgid "Camarilla"
 msgstr ""
 
@@ -2191,6 +2194,21 @@ msgstr "Cruce de EMA"
 msgid "EMA Length"
 msgstr "Longitud de la EMA"
 
+#, message
+msgid "EODHD daily call limit reached (20/day on Free, resets at midnight GMT). Stored daily bars remain available offline."
+msgstr "Límite diario de llamadas de EODHD alcanzado (20/día en el plan gratuito, se reinicia a medianoche GMT). Las velas diarias guardadas siguen disponibles sin conexión."
+
+#, message
+msgid "EODHD in OpenDesk loads end-of-day bars only; weekly and monthly are derived locally."
+msgstr "EODHD en OpenDesk carga solo velas de fin de día; semanal y mensual se derivan en este ordenador."
+
+#, message
+msgid "EODHD returned no usable daily bars for this symbol."
+msgstr "EODHD no devolvió velas diarias utilizables para este símbolo."
+
+msgid "EODHD · Europe and IBEX, daily (optional)"
+msgstr "EODHD · Europa e IBEX, diario (opcional)"
+
 msgid "EOM"
 msgstr ""
 
@@ -2658,6 +2676,9 @@ msgstr "Clave Demo gratuita: coingecko.com → API. Para capitalización, domina
 
 msgid "Free float"
 msgstr "Capital flotante"
+
+msgid "Free key: eodhd.com. End-of-day bars for European stocks and ETFs as EOD: symbols (for example EOD:SAN.MC for Santander in Madrid, EOD:SAP.XETRA), adjusted for splits and dividends, with weekly and monthly derived on this computer. The IBEX 35 itself has no clean free feed, so its shortcuts are ETFs tracking it (AMIBX.MC, BBVAI.MC, LYXIB.MC), not the official index. Personal non-commercial use: bars are stored only in this computer's local database, never exported or redistributed. Free limits: 20 calls/day (resets at midnight GMT) and 1 year of history; one search or one symbol costs 1 call, the app counts them, and the key is never checked on its own so no call is wasted. EODHD receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
+msgstr "Clave gratuita: eodhd.com. Velas de fin de día de acciones y ETF europeos como símbolos EOD: (por ejemplo EOD:SAN.MC para Santander en Madrid, EOD:SAP.XETRA), ajustadas por splits y dividendos, con semanal y mensual derivados en este ordenador. El IBEX 35 en sí no tiene una vía gratuita limpia, así que sus accesos directos son ETF que lo siguen (AMIBX.MC, BBVAI.MC, LYXIB.MC), no el índice oficial. Uso personal no comercial: las velas se guardan solo en la base local de este ordenador, nunca se exportan ni redistribuyen. Límites gratuitos: 20 llamadas/día (reinicio a medianoche GMT) y 1 año de histórico; una búsqueda o un símbolo cuesta 1 llamada, la app las cuenta y la clave nunca se comprueba por su cuenta para no gastar ninguna. EODHD recibe tu clave, tu IP y los símbolos que pidas; la clave en sí queda en tu llavero. Una clave guardada no es una conexión: la primera búsqueda o gráfico es la sincronización real."
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
 msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de 99 series de ciclo de EE. UU. (recesión, empleo, inflación, tipos, crédito, vivienda, liquidez), actualizada por sí sola solo en este ordenador: los datos y tu clave nunca salen de él, y nada se comparte ni se republica. Sin ella, todo lo demás funciona como antes."
@@ -4326,6 +4347,9 @@ msgstr "Nueve idiomas además del inglés. Sigue el de tu sistema; elige otro en
 msgid "Nine more drawing tools"
 msgstr "Nueve herramientas de dibujo más"
 
+msgid "No European stock or ETF found for that search."
+msgstr "Ninguna acción o ETF europeo para esa búsqueda."
+
 msgid "No US stock or ETF found for that search."
 msgstr "No se ha encontrado ninguna acción o ETF de EE. UU. para esa búsqueda."
 
@@ -5971,6 +5995,9 @@ msgstr "Ir a la barra más reciente"
 msgid "Search"
 msgstr "Buscar"
 
+msgid "Search (1 call)"
+msgstr "Buscar (1 llamada)"
+
 msgid "Search (1 credit)"
 msgstr "Buscar (1 crédito)"
 
@@ -5985,6 +6012,9 @@ msgstr "Buscar fuentes…"
 
 msgid "Searching DexScreener…"
 msgstr "Buscando en DexScreener…"
+
+msgid "Searching EODHD…"
+msgstr "Buscando en EODHD…"
 
 msgid "Searching Twelve Data…"
 msgstr "Buscando en Twelve Data…"
@@ -6383,6 +6413,9 @@ msgstr "Código fuente"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr "Fuente: DexScreener · foto en vivo obtenida a las {time} · no se guarda"
+
+msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
+msgstr "Fuente: EODHD gratuito · solo acciones y ETF europeos · uso personal · obtenido a las {time} · velas de fin de día, IBEX 35 vía ETF, no el índice oficial"
 
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr "Fuente: Twelve Data Basic · solo acciones/ETF de EE. UU. · uso interno/personal · obtenido a las {time} · velas diarias, no un feed consolidado en tiempo real"
@@ -6975,6 +7008,9 @@ msgstr "jueves"
 msgid "Tick the inputs to vary."
 msgstr "Marca los parámetros a variar."
 
+msgid "Ticker or company (Europe only)…"
+msgstr "Ticker o empresa (solo Europa)…"
+
 msgid "Ticker or company (US only)…"
 msgstr "Ticker o empresa (solo EE. UU.)…"
 
@@ -7227,6 +7263,10 @@ msgstr "Escribe un número"
 
 msgid "Type a position's prices"
 msgstr "Escribe los precios de una posición"
+
+#, message
+msgid "Type a ticker or company name to search EODHD."
+msgstr "Escribe un ticker o nombre de empresa para buscar en EODHD."
 
 #, message
 msgid "Type a ticker or company name to search Twelve Data."
@@ -8387,6 +8427,10 @@ msgstr "{study}: cualquier llamada alert()"
 
 msgid "{text}\n{0}\nEarlier prices adjusted"
 msgstr "{text}\n{0}\nPrecios anteriores ajustados"
+
+#, message
+msgid "{ticker} is not a European EODHD ticker like SAN.MC or SAP.XETRA; this cut only loads European listings."
+msgstr "{ticker} no es un ticker europeo de EODHD como SAN.MC o SAP.XETRA; este corte solo carga cotizaciones europeas."
 
 msgid "{ticker} price {0} the line"
 msgstr "{ticker} precio {0} la línea"
