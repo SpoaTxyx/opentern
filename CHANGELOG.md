@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Los presets recuerdan dónde estaba la ventana**: guardar o
+  actualizar un preset de pantalla captura también la posición, el
+  tamaño y si la ventana principal estaba maximizada, y aplicarlo la
+  devuelve a ese sitio, así «Portátil solo» y «Con monitor» pueden
+  ponerla cada uno en su pantalla. Si ese sitio ya no está en
+  ninguna pantalla (el monitor desconectado), la ventana se recoloca
+  visible en una pantalla presente, nunca fuera de alcance. Los
+  presets guardados antes, y los de fábrica hasta que los
+  actualices, no mueven la ventana.
+
 - **Acciones e índices de EE. UU. en diario con Twelve Data**:
   con una clave gratuita de Twelve Data Basic en Ajustes →
   Proveedores de datos, buscador explícito de acciones y ETF de

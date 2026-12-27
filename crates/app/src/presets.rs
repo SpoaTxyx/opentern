@@ -5,7 +5,11 @@
 //! layouts are referenced and reflect later edits, and an Untitled
 //! workspace keeps its charts inline as it does in the row), the window
 //! arrangement (`shell::Arrangement`: mode, side panel, bottom panel and
-//! their sizes) and, for Research, which market board was showing.
+//! their sizes), for Research which market board was showing, and where
+//! the main window itself stood (position, size, maximized), so "laptop
+//! only" and "with monitor" can each put the window on their screen.
+//! A place that is no longer on any screen (the monitor unplugged) is
+//! moved back onto a screen that is there, never left out of reach.
 //! Everything lives in this computer's settings under `KEY`; nothing
 //! leaves the PC and no source is involved.
 //!
@@ -51,6 +55,89 @@ pub struct Preset {
     /// Research's market board (`Market::key`), when it matters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub market: Option<String>,
+    /// Where the main window stood. None in presets saved before this
+    /// existed (and in the built-ins until the user updates them):
+    /// applying those leaves the window where it is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub main_window: Option<MainWindow>,
+}
+
+/// The main window's place, as a preset remembers it: its normal
+/// position and size (outer x/y, inner w/h, in points, as chart
+/// windows keep theirs) and whether it was maximized. The rect is
+/// None when only "maximized" is known (the app started maximized, so
+/// its normal place was never seen).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct MainWindow {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rect: Option<[f32; 4]>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub maximized: bool,
+}
+
+/// The smallest the main window goes (its builder's minimum).
+const MIN_W: f32 = 1000.0;
+const MIN_H: f32 = 640.0;
+
+/// Where a remembered window may actually go: `screens` are the work
+/// areas present now (x, y, w, h, in points, primary first) and
+/// `monitor` the current monitor's size when the screens themselves
+/// are not known (egui only reports that much; on Windows the work
+/// areas are enumerated for real). A rect that still reaches a screen
+/// — enough of it to grab, its top edge on a screen — stays; one
+/// that reaches none (its monitor is gone) is centred on the first
+/// screen. Sizes are kept possible: at least the window's minimum,
+/// at most a screen. With no screens known the position is kept and
+/// only the size is made possible, so a place is never invented.
+fn visible_place(window: MainWindow, screens: &[[f32; 4]], monitor: Option<[f32; 2]>) -> MainWindow {
+    let Some([x, y, w, h]) = window.rect else {
+        return window;
+    };
+    if ![x, y, w, h].iter().all(|v| v.is_finite()) {
+        return MainWindow {
+            rect: None,
+            maximized: window.maximized,
+        };
+    }
+    let cap = |i: usize| {
+        let known = screens
+            .iter()
+            .map(|s| s[i])
+            .fold(monitor.map_or(0.0, |m| m[i - 2]), f32::max);
+        if known > 0.0 { known } else { f32::INFINITY }
+    };
+    let (cap_w, cap_h) = (cap(2), cap(3));
+    let w = w.clamp(MIN_W.min(cap_w), cap_w.max(1.0));
+    let h = h.clamp(MIN_H.min(cap_h), cap_h.max(1.0));
+    if screens.is_empty() {
+        return MainWindow {
+            rect: Some([x, y, w, h]),
+            maximized: window.maximized,
+        };
+    }
+    // Reachable: on some screen, at least a grabbable strip of the
+    // window shows and its top edge is on that screen (not above it,
+    // where the title bar could never be reached).
+    let reachable = screens.iter().any(|s| {
+        let overlap_w = (x + w).min(s[0] + s[2]) - x.max(s[0]);
+        overlap_w >= 200.0_f32.min(w) && y >= s[1] - 1.0 && y < s[1] + s[3] - 40.0
+    });
+    if reachable {
+        return MainWindow {
+            rect: Some([x, y, w, h]),
+            maximized: window.maximized,
+        };
+    }
+    let s = screens[0];
+    MainWindow {
+        rect: Some([
+            s[0] + ((s[2] - w) / 2.0).max(0.0),
+            s[1] + ((s[3] - h) / 2.0).max(0.0),
+            w,
+            h,
+        ]),
+        maximized: window.maximized,
+    }
 }
 
 /// Every preset, as saved.
@@ -144,6 +231,35 @@ impl Presets {
 pub struct PresetsUi {
     new_name: String,
     renaming: Option<(u64, String)>,
+    /// Where the main window stands now, kept up to date while the top
+    /// bar draws: what saving or updating a preset captures. Its
+    /// normal place is kept while maximized, minimized or fullscreen,
+    /// as chart windows keep theirs (`windows::kept`).
+    window: Option<MainWindow>,
+}
+
+impl PresetsUi {
+    fn note_window(&mut self, info: &egui::ViewportInfo) {
+        let aside = info.minimized.unwrap_or(false) || info.fullscreen.unwrap_or(false);
+        if aside {
+            return;
+        }
+        let maximized = info.maximized.unwrap_or(false);
+        if maximized {
+            self.window = Some(MainWindow {
+                rect: self.window.and_then(|w| w.rect),
+                maximized: true,
+            });
+            return;
+        }
+        if let Some(r) = info.outer_rect {
+            let inner = info.inner_rect.unwrap_or(r);
+            self.window = Some(MainWindow {
+                rect: Some([r.left(), r.top(), inner.width(), inner.height()]),
+                maximized: false,
+            });
+        }
+    }
 }
 
 /// A chart of the built-in presets: an existing symbol, in the app's
@@ -222,6 +338,9 @@ fn built_ins(template: &crate::chart::ChartState) -> Vec<Preset> {
             ..Arrangement::default()
         },
         market: None,
+        // No invented place: a built-in remembers one only when the
+        // user updates it from where the window really stands.
+        main_window: None,
     };
 
     // With monitor: the main charts in this window, an index chart in
@@ -262,6 +381,9 @@ fn built_ins(template: &crate::chart::ChartState) -> Vec<Preset> {
             ..Arrangement::default()
         },
         market: None,
+        // No invented place: a built-in remembers one only when the
+        // user updates it from where the window really stands.
+        main_window: None,
     };
 
     vec![laptop, monitor]
@@ -303,6 +425,7 @@ impl App {
             rows: self.rows(),
             arrangement: self.layout.clone(),
             market: Some(self.overview.market.key().to_string()),
+            main_window: self.presets_ui.window,
         }
     }
 
@@ -356,12 +479,49 @@ impl App {
         }
     }
 
+    /// Moves the main window to a preset's remembered place, through
+    /// the visibility guard: a place on a screen that is gone lands
+    /// centred on a screen that is there. On Windows the present
+    /// screens are enumerated (work areas, converted from physical
+    /// pixels with this window's scale); elsewhere egui reports only
+    /// the current monitor's size, so the position is kept and only
+    /// an impossible size is corrected.
+    fn place_main_window(&self, ctx: &egui::Context, window: MainWindow) {
+        let (screens, monitor) = ctx.input(|i| {
+            let info = i.viewport();
+            let monitor = info.monitor_size.map(|m| [m.x, m.y]);
+            #[cfg(windows)]
+            let screens: Vec<[f32; 4]> = {
+                let scale = info.native_pixels_per_point.filter(|s| *s > 0.0).unwrap_or(1.0);
+                crate::win::work_areas()
+                    .into_iter()
+                    .map(|[x, y, w, h]| [x as f32 / scale, y as f32 / scale, w as f32 / scale, h as f32 / scale])
+                    .collect()
+            };
+            #[cfg(not(windows))]
+            let screens: Vec<[f32; 4]> = Vec::new();
+            (screens, monitor)
+        });
+        let place = visible_place(window, &screens, monitor);
+        // Unmaximize first, so the normal place can be set, then
+        // maximize again if that is what the preset remembers.
+        ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(false));
+        if let Some([x, y, w, h]) = place.rect {
+            ctx.send_viewport_cmd(egui::ViewportCommand::OuterPosition(egui::pos2(x, y)));
+            ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(vec2(w, h)));
+        }
+        if place.maximized {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(true));
+        }
+    }
+
     /// Puts a preset on screen: the current layout is saved first as
     /// autosave would, then the preset's workspaces, panels and mode
-    /// replace them. A workspace whose layout was deleted since is
-    /// left out (as `install_rows` already does); if none is left, the
-    /// screen stays as it was and this returns false.
-    pub(crate) fn apply_preset(&mut self, id: u64) -> bool {
+    /// replace them, and the main window goes to the place the preset
+    /// remembers (if it remembers one). A workspace whose layout was
+    /// deleted since is left out (as `install_rows` already does); if
+    /// none is left, the screen stays as it was and this returns false.
+    pub(crate) fn apply_preset(&mut self, ctx: &egui::Context, id: u64) -> bool {
         let Some(preset) = self.presets.find(id).cloned() else {
             return false;
         };
@@ -369,6 +529,9 @@ impl App {
         self.save_rows(true);
         if !self.install_rows(preset.rows.clone()) {
             return false;
+        }
+        if let Some(window) = preset.main_window {
+            self.place_main_window(ctx, window);
         }
         self.layout = preset.arrangement.clone();
         if let Some(market) = preset
@@ -421,6 +584,9 @@ impl App {
     /// snapshot / full-screen columns the window buttons stand over
     /// never move.
     pub(crate) fn presets_button(&mut self, ui: &mut Ui, t: &Theme) {
+        // The top bar draws every frame: this is where the window's
+        // place is kept current for the next save or update.
+        self.presets_ui.note_window(&ui.ctx().input(|i| i.viewport().clone()));
         let resp = w::bar_square(ui, t, ph::MONITOR, tr("Screen presets"), self.presets_open());
         egui::Popup::menu(&resp)
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
@@ -459,7 +625,7 @@ impl App {
                     open = true;
                 }
                 if let Some(id) = apply {
-                    self.apply_preset(id);
+                    self.apply_preset(&ui.ctx().clone(), id);
                     ui.close();
                 } else if open {
                     self.open_presets();
@@ -472,6 +638,7 @@ impl App {
     /// rename or delete each preset. Takes the chart area, like Home;
     /// the screen underneath is untouched until a preset is applied.
     pub(crate) fn presets_page(&mut self, ui: &mut Ui, t: &Theme) {
+        self.presets_ui.note_window(&ui.ctx().input(|i| i.viewport().clone()));
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
         let inner = area.shrink2(vec2(28.0, 20.0));
@@ -609,7 +776,7 @@ impl App {
                 }
                 match act {
                     Some(Act::Apply(id)) => {
-                        self.apply_preset(id);
+                        self.apply_preset(&ui.ctx().clone(), id);
                     }
                     Some(Act::Update(id)) => {
                         self.update_preset(id);
@@ -739,7 +906,7 @@ mod tests {
         // mode come back, and the preset is the active one.
         d.app.layout.widget = Some(Widget::Alerts);
         d.app.set_mode(Mode::Research);
-        assert!(d.app.apply_preset(mine));
+        assert!(d.app.apply_preset(&d.ctx.clone(), mine));
         assert_eq!(d.app.chart.symbol.id, saved_symbol);
         assert_eq!(d.app.layout.widget, saved_widget);
         assert_eq!(d.app.mode(), Mode::Charts);
@@ -750,7 +917,7 @@ mod tests {
         d.app.layout.widget = Some(Widget::Calendar);
         assert!(d.app.update_preset(mine));
         d.app.layout.widget = Some(Widget::Watchlist);
-        assert!(d.app.apply_preset(mine));
+        assert!(d.app.apply_preset(&d.ctx.clone(), mine));
         assert_eq!(d.app.layout.widget, Some(Widget::Calendar));
 
         // Rename keeps the identity; a blank name changes nothing.
@@ -779,17 +946,192 @@ mod tests {
     fn applying_a_built_in_puts_its_charts_on_screen() {
         let mut d = crate::drive::Driver::new("screen-presets-built-in");
         let laptop = d.app.presets.list[0].id;
-        assert!(d.app.apply_preset(laptop));
+        assert!(d.app.apply_preset(&d.ctx.clone(), laptop));
         assert_eq!(d.app.chart.symbol.id, "BINANCE:BTCUSDT");
         assert_eq!(d.app.chart_count(), 3);
         assert_eq!(d.app.layout.widget, Some(Widget::Watchlist));
         let monitor = d.app.presets.list[1].id;
-        assert!(d.app.apply_preset(monitor));
+        assert!(d.app.apply_preset(&d.ctx.clone(), monitor));
         assert_eq!(d.app.chart_count(), 3, "two in the grid and the index in its window");
         assert_eq!(d.app.layout.widget, Some(Widget::Dom));
         // A preset that no longer exists changes nothing.
-        assert!(!d.app.apply_preset(999_999));
+        assert!(!d.app.apply_preset(&d.ctx.clone(), 999_999));
         assert_eq!(d.app.chart.symbol.id, "BINANCE:BTCUSDT");
+    }
+
+    #[test]
+    fn a_place_on_a_gone_screen_lands_on_a_screen_that_is_there() {
+        let laptop = [0.0, 0.0, 1920.0, 1040.0];
+        let monitor = [1920.0, 0.0, 2560.0, 1400.0];
+        let on_monitor = MainWindow {
+            rect: Some([2100.0, 100.0, 1600.0, 1000.0]),
+            maximized: false,
+        };
+        // Both screens present: the place is kept as remembered.
+        assert_eq!(visible_place(on_monitor, &[laptop, monitor], None), on_monitor);
+        // Monitor unplugged: centred on the laptop, size kept, never
+        // left where it cannot be reached.
+        let moved = visible_place(on_monitor, &[laptop], None);
+        assert_eq!(moved.rect, Some([160.0, 20.0, 1600.0, 1000.0]));
+        // Above the screen (title bar unreachable) or barely a sliver
+        // showing counts as gone too.
+        for rect in [
+            [100.0, -500.0, 1200.0, 800.0],
+            [1900.0, 100.0, 1200.0, 800.0],
+            [-5000.0, 100.0, 1200.0, 800.0],
+        ] {
+            let p = visible_place(
+                MainWindow {
+                    rect: Some(rect),
+                    maximized: true,
+                },
+                &[laptop],
+                None,
+            );
+            let [x, y, w, h] = p.rect.expect("a place");
+            assert!(
+                x >= 0.0 && y >= 0.0 && x + w <= 1920.0 && y + h <= 1040.0,
+                "{rect:?} -> {p:?}"
+            );
+            assert!(p.maximized, "maximized survives the move");
+        }
+        // An impossible size is made possible, not kept.
+        let huge = visible_place(
+            MainWindow {
+                rect: Some([0.0, 0.0, 9000.0, 9000.0]),
+                maximized: false,
+            },
+            &[laptop],
+            None,
+        );
+        assert_eq!(huge.rect, Some([0.0, 0.0, 1920.0, 1040.0]));
+        // No screens known (egui alone): position kept, size capped
+        // to the monitor it reports.
+        let capped = visible_place(on_monitor, &[], Some([1920.0, 1040.0]));
+        assert_eq!(capped.rect, Some([2100.0, 100.0, 1600.0, 1000.0]));
+        // Maximized with no normal place known stays just that.
+        let max_only = MainWindow {
+            rect: None,
+            maximized: true,
+        };
+        assert_eq!(visible_place(max_only, &[laptop], None), max_only);
+    }
+
+    #[test]
+    fn saving_captures_the_window_and_applying_puts_it_back() {
+        let mut d = crate::drive::Driver::new("screen-presets-window");
+        // The built-ins remember no invented place.
+        assert!(d.app.presets.list.iter().all(|p| p.main_window.is_none()));
+        // Where the window stands, as the top bar keeps it.
+        let place = MainWindow {
+            rect: Some([120.0, 60.0, 1440.0, 900.0]),
+            maximized: false,
+        };
+        d.app.presets_ui.window = Some(place);
+        assert!(d.app.save_current_preset("Placed"));
+        let mine = d.app.presets.list[2].id;
+        assert_eq!(d.app.presets.list[2].main_window, Some(place));
+        // It round-trips through the saved settings.
+        let stored = d.app.store.value(KEY).expect("saved");
+        let back = Presets::parse(&stored).expect("readable");
+        assert_eq!(back.list[2].main_window, Some(place));
+        // Applying asks the window to go there.
+        d.window_cmds.clear();
+        assert!(d.app.apply_preset(&d.ctx.clone(), mine));
+        d.frame(vec![]);
+        // On Windows the guard sees the runner's real screens and may
+        // clamp a place bigger than them; elsewhere the place is kept
+        // as remembered. Either way the window is asked to move and
+        // resize.
+        #[cfg(not(windows))]
+        {
+            assert!(
+                d.window_cmds
+                    .contains(&egui::ViewportCommand::OuterPosition(egui::pos2(120.0, 60.0))),
+                "moved: {:?}",
+                d.window_cmds
+            );
+            assert!(
+                d.window_cmds
+                    .contains(&egui::ViewportCommand::InnerSize(vec2(1440.0, 900.0))),
+                "resized: {:?}",
+                d.window_cmds
+            );
+        }
+        #[cfg(windows)]
+        {
+            assert!(
+                d.window_cmds
+                    .iter()
+                    .any(|c| matches!(c, egui::ViewportCommand::OuterPosition(_))),
+                "moved: {:?}",
+                d.window_cmds
+            );
+            assert!(
+                d.window_cmds
+                    .iter()
+                    .any(|c| matches!(c, egui::ViewportCommand::InnerSize(_))),
+                "resized: {:?}",
+                d.window_cmds
+            );
+        }
+        // Updating a built-in captures the place too; before that,
+        // applying it never moves the window.
+        let laptop = d.app.presets.list[0].id;
+        d.window_cmds.clear();
+        assert!(d.app.apply_preset(&d.ctx.clone(), laptop));
+        d.frame(vec![]);
+        assert!(
+            !d.window_cmds
+                .iter()
+                .any(|c| matches!(c, egui::ViewportCommand::OuterPosition(_))),
+            "no invented place: {:?}",
+            d.window_cmds
+        );
+        assert!(d.app.update_preset(laptop));
+        assert_eq!(d.app.presets.find(laptop).and_then(|p| p.main_window), Some(place));
+        // A preset saved before places existed applies as before.
+        let old = r#"{"version":1,"seeded":true,"list":[{"id":7,"name":"Old","rows":{"current":0,"list":[]},"arrangement":{}}]}"#;
+        let old = Presets::parse(old).expect("old preset");
+        assert_eq!(old.list[0].main_window, None);
+    }
+
+    #[test]
+    fn the_window_place_is_kept_while_maximized_or_aside() {
+        let mut ui = PresetsUi::default();
+        let info = |rect: [f32; 4], maximized: bool, minimized: bool| egui::ViewportInfo {
+            outer_rect: Some(egui::Rect::from_min_size(
+                egui::pos2(rect[0], rect[1]),
+                vec2(rect[2], rect[3]),
+            )),
+            inner_rect: Some(egui::Rect::from_min_size(
+                egui::pos2(rect[0], rect[1]),
+                vec2(rect[2], rect[3]),
+            )),
+            maximized: Some(maximized),
+            minimized: Some(minimized),
+            ..Default::default()
+        };
+        ui.note_window(&info([100.0, 80.0, 1440.0, 900.0], false, false));
+        assert_eq!(
+            ui.window,
+            Some(MainWindow {
+                rect: Some([100.0, 80.0, 1440.0, 900.0]),
+                maximized: false
+            })
+        );
+        // Maximized: the normal place is kept, the flag is set.
+        ui.note_window(&info([0.0, 0.0, 1920.0, 1040.0], true, false));
+        assert_eq!(
+            ui.window,
+            Some(MainWindow {
+                rect: Some([100.0, 80.0, 1440.0, 900.0]),
+                maximized: true
+            })
+        );
+        // Minimized: nothing changes.
+        ui.note_window(&info([-32000.0, -32000.0, 160.0, 28.0], false, true));
+        assert!(ui.window.is_some_and(|w| w.maximized));
     }
 
     #[test]
