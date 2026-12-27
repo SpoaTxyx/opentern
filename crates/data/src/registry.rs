@@ -11,6 +11,7 @@ use crate::europe;
 use crate::fred;
 use crate::hub::delayed_minutes;
 use crate::onchain;
+use crate::treasury;
 use opentern_core::Symbol;
 use opentern_core::instrument::{Delay, Instrument, InstrumentKind, Provenance};
 
@@ -234,6 +235,26 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Energy Information Administration.",
             ),
         },
+        "UST" => match treasury::series(&sym.id) {
+            Some(s) => provenance(
+                "US Treasury",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "US Treasury",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: U.S. Department of the Treasury.",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -355,7 +376,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::Formula
         } else if matches!(
             sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA"
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST"
         ) {
             InstrumentKind::MacroSeries
         } else {
@@ -437,6 +458,26 @@ pub fn defi_catalog() -> Vec<Instrument> {
 /// overview strip.
 pub fn energy_catalog() -> Vec<Instrument> {
     eia::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The Treasury bonds series as registered instruments
+/// (`UST:10Y`, `UST:TIPS10Y`, `UST:BE10Y`, …), for search,
+/// charts and ratio legs. Kept apart from `macro_catalog`
+/// like energy: bonds belong in search and charts, not in
+/// the macro overview strip (which keeps its FRED curve).
+pub fn bonds_catalog() -> Vec<Instrument> {
+    treasury::CATALOG
         .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);

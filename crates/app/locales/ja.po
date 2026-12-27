@@ -947,6 +947,9 @@ msgstr "ボリンジャーバンド %B"
 msgid "Bonds and rates"
 msgstr "金利"
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "ボンド：UST:10Y、UST:TIPS10Y、UST:BE10Y、UST:2S10S は Treasury フィードから描画されます。CME FedWatch の確率は自動化されません（スクレイピングはできず、API は有料です）。そのため、ここには確率を表示しません。"
+
 msgid "Book"
 msgstr "板"
 
@@ -4703,6 +4706,9 @@ msgstr "{here} のみ"
 msgid "Opacity"
 msgstr "不透明度"
 
+msgid "Open CME FedWatch by hand"
+msgstr "CME FedWatch を手動で開く"
+
 msgid "Open Interest"
 msgstr "オープンインタレスト"
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr "米国市場"
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr "US Treasury のカーブ、bills、breakevens、スプレッド（UST:）。CME FedWatch の確率は手動のウェブツールのままです"
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr "年次"
 msgid "Yes, reset"
 msgstr "リセットする"
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "今日はイールドカーブとスプレッド、Fed金利確率（FedWatchスタイル）は予定"
-
 msgid "Your Fib levels and drawing templates"
 msgstr "Fib の水準と描画テンプレート"
 
@@ -8413,8 +8419,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total}件中{ready}件が開いています"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr ""
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} にはまだ保存されたデータがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA には設定 → データプロバイダーの無料キーが必要で、ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury には不要です）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

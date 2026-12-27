@@ -140,7 +140,9 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "bonds",
         title: nt!("Bonds and rates"),
-        desc: nt!("Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"),
+        desc: nt!(
+            "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+        ),
         icon: ph::BANK,
         status: Status::Partial,
         dest: Dest::Research,

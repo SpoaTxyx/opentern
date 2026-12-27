@@ -947,6 +947,9 @@ msgstr "Bollinger-Bänder %B"
 msgid "Bonds and rates"
 msgstr "Anleihen und Zinsen"
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "Anleihen: UST:10Y, UST:TIPS10Y, UST:BE10Y und UST:2S10S werden aus dem Treasury-Feed gezeichnet. CME-FedWatch-Wahrscheinlichkeiten werden nicht automatisiert (Scraping ist verboten und die API ist kostenpflichtig), daher werden hier keine Wahrscheinlichkeiten gezeigt."
+
 msgid "Book"
 msgstr "Orderbuch"
 
@@ -4703,6 +4706,9 @@ msgstr "Nur {here}"
 msgid "Opacity"
 msgstr "Deckkraft"
 
+msgid "Open CME FedWatch by hand"
+msgstr "CME FedWatch von Hand öffnen"
+
 msgid "Open Interest"
 msgstr "Open Interest"
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr "US-Märkte"
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:); CME-FedWatch-Wahrscheinlichkeiten bleiben ein manuelles Web-Tool"
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr "Jährlich"
 msgid "Yes, reset"
 msgstr "Ja, zurücksetzen"
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "Heute Zinskurve und Spreads; Fed-Zinswahrscheinlichkeiten (FedWatch-Stil) sind geplant"
-
 msgid "Your Fib levels and drawing templates"
 msgstr "Eigene Fib-Niveaus und Zeichnungsvorlagen"
 
@@ -8413,8 +8419,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} von {total} Türen offen"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr ""
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} hat noch keine gespeicherten Daten. Die App lädt sie selbst herunter (FRED, BGeometrics und EIA brauchen Ihren kostenlosen Schlüssel in Einstellungen → Datenanbieter; EZB, Eurostat, Coin Metrics, DeFiLlama und US Treasury brauchen keinen)."
 
 msgid "{shown} of {total} sources"
 msgstr ""

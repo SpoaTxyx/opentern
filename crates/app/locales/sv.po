@@ -947,6 +947,9 @@ msgstr "Bollingerband %B"
 msgid "Bonds and rates"
 msgstr "Obligationer och räntor"
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "Obligationer: UST:10Y, UST:TIPS10Y, UST:BE10Y och UST:2S10S ritas från Treasury-flödet. CME FedWatch-sannolikheter automatiseras inte (scraping är förbjudet och dess API är betald), så inga sannolikheter visas här."
+
 msgid "Book"
 msgstr "Orderbok"
 
@@ -4703,6 +4706,9 @@ msgstr "Bara {here}"
 msgid "Opacity"
 msgstr "Opacitet"
 
+msgid "Open CME FedWatch by hand"
+msgstr "Öppna CME FedWatch manuellt"
+
 msgid "Open Interest"
 msgstr "Öppet intresse"
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr "USA-marknader"
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr "US Treasury-kurva, bills, breakevens och spreadar (UST:); CME FedWatch-sannolikheter förblir ett manuellt webbverktyg"
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr "Årsvis"
 msgid "Yes, reset"
 msgstr "Ja, återställ"
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "I dag räntekurva och spreadar; Fed-räntesannolikheter (FedWatch-stil) planeras"
-
 msgid "Your Fib levels and drawing templates"
 msgstr "Dina Fib-nivåer och ritmallar"
 
@@ -8413,8 +8419,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} av {total} dörrar öppna"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr ""
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} har inga lagrade data ännu. Appen laddar ner dem själv (FRED, BGeometrics och EIA behöver din gratisnyckel i Inställningar → Dataleverantörer; ECB, Eurostat, Coin Metrics, DeFiLlama och US Treasury behöver ingen)."
 
 msgid "{shown} of {total} sources"
 msgstr ""

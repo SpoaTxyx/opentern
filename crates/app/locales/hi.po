@@ -947,6 +947,9 @@ msgstr "बोलिंजर बैंड %B"
 msgid "Bonds and rates"
 msgstr "बॉन्ड और दरें"
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "बॉन्ड: UST:10Y, UST:TIPS10Y, UST:BE10Y और UST:2S10S Treasury फ़ीड से बनते हैं। CME FedWatch संभावनाएँ स्वचालित नहीं हैं (scraping प्रतिबंधित है और इसका API सशुल्क है), इसलिए यहाँ कोई संभावना नहीं दिखाई जाती।"
+
 msgid "Book"
 msgstr "बुक"
 
@@ -4703,6 +4706,9 @@ msgstr "केवल {here}"
 msgid "Opacity"
 msgstr "अपारदर्शिता"
 
+msgid "Open CME FedWatch by hand"
+msgstr "CME FedWatch हाथ से खोलें"
+
 msgid "Open Interest"
 msgstr "ओपन इंटरेस्ट"
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr "अमेरिकी बाज़ार"
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr "US Treasury वक्र, bills, breakevens और spreads (UST:); CME FedWatch संभावनाएँ मैन्युअल वेब टूल ही रहती हैं"
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr "वार्षिक"
 msgid "Yes, reset"
 msgstr "हाँ, रीसेट करें"
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "आज यील्ड कर्व और स्प्रेड; Fed दर संभावनाएँ (FedWatch शैली) नियोजित हैं"
-
 msgid "Your Fib levels and drawing templates"
 msgstr "आपके Fib स्तर और ड्रॉइंग टेम्पलेट"
 
@@ -8413,8 +8419,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} में से {ready} दरवाज़े खुले"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr ""
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} के लिए अभी कोई संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics और EIA को सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama और US Treasury को नहीं चाहिए)।"
 
 msgid "{shown} of {total} sources"
 msgstr ""

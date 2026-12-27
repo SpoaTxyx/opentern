@@ -165,6 +165,14 @@ impl App {
             let _ = std::thread::Builder::new().name("defillama-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_defillama();
             });
+            // US Treasury bonds (par/real curves and bills)
+            // need no key and update themselves the same way;
+            // the first run backfills year by year. CME
+            // FedWatch is never automated (scraping banned,
+            // API paid): it stays a manual web tool.
+            let _ = std::thread::Builder::new().name("treasury-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_treasury();
+            });
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -238,6 +246,7 @@ impl App {
                     "twelvedata",
                     "eodhd",
                     "eia",
+                    "us-treasury",
                 ]
                 .iter()
                 .map(|id| {

@@ -700,13 +700,28 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Daily par yield curve, public debt, auctions and average rates",
+        "Daily par yield curve (nominal and real TIPS), bill coupon-equivalent yields and locally derived breakevens/spreads as UST: series in the local history database; FiscalData debt/auctions not wired yet",
         "US rates and debt",
         Timing::Scheduled,
         "Free, no key",
-        "Daily files and FiscalData API",
-        "US government data: cite the source, local storage allowed",
+        "Daily XML feed, one dataset-year per request, spaced; backfill once, then at most twice a day",
+        "US government data: reuse and local storage with attribution (Source: U.S. Department of the Treasury)",
         false,
+        true,
+    ),
+    src(
+        "cme-fedwatch",
+        "CME FedWatch (manual only)",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Paid,
+        "Fed rate probabilities by FOMC meeting, as a web tool to open by hand; not automated in OpenDesk",
+        "US rates",
+        Timing::Delayed,
+        "Web viewing with a free account (delayed); FedWatch API from $25/month",
+        "No scraping or scripts on cmegroup.com (prohibited); no clean free Fed funds futures (ZQ) source, so OpenDesk computes no probabilities",
+        "CME data terms: personal viewing only, no extraction, storage or redistribution without written authorisation",
+        true,
         false,
     ),
     src(
@@ -1097,7 +1112,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 45);
+        assert_eq!(CATALOG.len(), 46);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1117,6 +1132,7 @@ mod tests {
             "ine",
             "bde",
             "us-treasury",
+            "cme-fedwatch",
             "eia",
             "cnmv",
             "finnhub",
@@ -1237,6 +1253,19 @@ mod tests {
         assert_eq!(state(eia, true, None, 0, None), State::KeySaved);
         assert_eq!(state(eia, true, None, 654, None), State::Connected { last_ok_ms: 654 });
         assert!(eia.licence.contains("Public domain"));
+        // Treasury: implemented, no key, sync state real.
+        // CME FedWatch: manual only, never connected.
+        let ust = source("us-treasury").unwrap();
+        assert!(ust.implemented && !ust.needs_key);
+        assert_eq!(state(ust, false, None, 0, None), State::ReadyNoKey);
+        assert!(matches!(state(ust, false, None, 0, Some("503")), State::Error { .. }));
+        let fw = source("cme-fedwatch").unwrap();
+        assert!(!fw.implemented && fw.cost_class == CostClass::Paid);
+        assert!(fw.limits.contains("No scraping"));
+        assert_eq!(
+            state(fw, true, Some(Ok(())), 999, None),
+            State::NotImplemented { key_saved: true }
+        );
         let ecb = source("ecb").unwrap();
         assert_eq!(state(ecb, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(ecb, false, None, 0, Some("503")), State::Error { .. }));

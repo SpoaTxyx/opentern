@@ -947,6 +947,9 @@ msgstr "布林带 %B"
 msgid "Bonds and rates"
 msgstr "利率"
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "Bonds：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 由 Treasury 数据流绘制。CME FedWatch 概率不会自动化（scraping 不可以，其 API 为付费），因此这里不显示概率。"
+
 msgid "Book"
 msgstr "盘口"
 
@@ -4703,6 +4706,9 @@ msgstr "仅 {here}"
 msgid "Opacity"
 msgstr "不透明度"
 
+msgid "Open CME FedWatch by hand"
+msgstr "手动打开 CME FedWatch"
+
 msgid "Open Interest"
 msgstr "持仓量"
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr "美国市场"
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr "US Treasury 曲线、bills、breakevens 和利差（UST:）；CME FedWatch 概率仍为手动网页工具"
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr "每年"
 msgid "Yes, reset"
 msgstr "是，重置"
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "今天是收益率曲线与利差；美联储利率概率（FedWatch 风格）待定"
-
 msgid "Your Fib levels and drawing templates"
 msgstr "自定义 Fib 价位和绘图模板"
 
@@ -8413,8 +8419,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} 个中已开 {ready} 个"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr ""
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} 尚无已存储的数据。应用会自行下载（FRED、BGeometrics 和 EIA 需要你在设置 → 数据提供商中的免费密钥；ECB、Eurostat、Coin Metrics、DeFiLlama 和 US Treasury 不需要）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -247,6 +247,10 @@ static DEXSCREENER: Service = Service::new("DexScreener", 250);
 /// Free key, no tight published throttle (guide: under
 /// 5/second); six series at most twice a day, spaced 1s.
 static EIA: Service = Service::new("EIA", 1_000);
+/// No published limit for the daily XML feed: one dataset-year
+/// a second at most, and the sync asks a few years twice a day
+/// (the one-off backfill is spaced the same way).
+static TREASURY: Service = Service::new("US Treasury", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -294,6 +298,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.dexscreener.com" => &DEXSCREENER,
         "eodhd.com" => &EODHD,
         "api.eia.gov" => &EIA,
+        "home.treasury.gov" => &TREASURY,
         _ => other(h),
     }
 }
