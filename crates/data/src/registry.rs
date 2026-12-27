@@ -461,7 +461,7 @@ mod tests {
     fn macro_catalog_registers_with_provenance() {
         let cat = macro_catalog();
         assert_eq!(cat.len(), fred::CATALOG.len() + europe::CATALOG.len());
-        assert_eq!(cat.len(), 173);
+        assert_eq!(cat.len(), 186);
         let dgs10 = cat.iter().find(|i| i.id == "FRED:DGS10").unwrap();
         assert_eq!(dgs10.kind, InstrumentKind::MacroSeries);
         assert_eq!(dgs10.provenance.label(), "FRED · official releases");
@@ -480,6 +480,12 @@ mod tests {
         let hicp = cat.iter().find(|i| i.id == "ESTAT:HICP_ES").unwrap();
         assert_eq!(hicp.provenance.provider, "Eurostat");
         assert!(hicp.provenance.detail().contains("prc_hicp_minr"));
+        // Currencies register the same way; a derived cross says
+        // so in its provenance, with its legs named.
+        let gbp = cat.iter().find(|i| i.id == "ECB:GBPUSD").unwrap();
+        assert_eq!(gbp.provenance.provider, "ECB");
+        assert!(gbp.provenance.detail().contains("Derived on this computer"));
+        assert!(gbp.provenance.detail().contains("ECB:EURUSD / ECB:EURGBP"));
         // On-chain is not macro: it never enters this catalogue.
         assert!(!cat.iter().any(|i| i.id.starts_with("CM:") || i.id.starts_with("BGEO:")));
     }

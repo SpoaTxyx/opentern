@@ -1441,6 +1441,16 @@ pub fn update_europe() -> Result<usize> {
                 h.store("ECB:ESDE_SPREAD", &spread, now)?;
                 done += 1;
             }
+            // Currency crosses are derived from the stored euro
+            // fixings the same way, so they refresh whenever a
+            // leg does and never cost a request.
+            for (id, num, den) in europe::FX_CROSSES {
+                let derived = europe::cross(&h.observations(num), &h.observations(den));
+                if !derived.is_empty() {
+                    h.store(id, &derived, now)?;
+                    done += 1;
+                }
+            }
         }
     }
     Ok(done)
