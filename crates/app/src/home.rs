@@ -148,10 +148,10 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "fx",
         title: nt!("Currencies"),
-        desc: nt!("Exchange rates and currency pairs, once a free source is wired in"),
+        desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
         icon: ph::CURRENCY_DOLLAR,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::Research,
     },
     OptionDef {
         id: "commodities",
@@ -944,7 +944,7 @@ mod tests {
         nav.side_open = false;
         nav.open_section(Block::Markets);
         assert_eq!(nav.view, View::Section(Block::Markets));
-        nav.open_option(Block::Markets, "fx");
+        nav.open_option(Block::Markets, "commodities");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());
         assert_eq!(nav.working_block(), Some(Block::Markets));
@@ -1005,7 +1005,7 @@ mod tests {
         }
         // Into a planned door and back Home: the layout is untouched.
         let symbol = d.app.chart.symbol.ticker().to_string();
-        d.app.home.open_option(Block::Markets, "fx");
+        d.app.home.open_option(Block::Markets, "commodities");
         let texts = d.texts();
         assert!(texts.iter().any(|x| x.contains("Planned:")));
         d.app.home.go_home();

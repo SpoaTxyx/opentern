@@ -85,14 +85,170 @@ pub const CATALOG: &[Series] = &[
     Series {
         id: "ECB:EURUSD",
         name: "EUR/USD ECB reference rate",
-        category: "Europe · rates",
+        category: "Currencies · ECB reference",
         source: "European Central Bank",
         units: "US dollars per euro",
         frequency: "daily",
         adjusted: false,
         licence: ECB_LICENCE,
-        note: "Daily reference fixing, not a tradable price; for information only.",
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/USD.",
         url: "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURGBP",
+        name: "EUR/GBP ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "pound sterling per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/GBP.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURJPY",
+        name: "EUR/JPY ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Japanese yen per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/JPY.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.JPY.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURCHF",
+        name: "EUR/CHF ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Swiss francs per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/CHF.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.CHF.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURCNY",
+        name: "EUR/CNY ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Chinese yuan per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/CNY.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.CNY.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURAUD",
+        name: "EUR/AUD ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Australian dollars per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/AUD.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.AUD.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURCAD",
+        name: "EUR/CAD ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Canadian dollars per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/CAD.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.CAD.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:EURNZD",
+        name: "EUR/NZD ECB reference rate",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "New Zealand dollars per euro",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Daily reference fixing (concertation around 14:10 CET, published around 16:00 CET on TARGET days), not a tradable price; for information only. Spanish: tipo de referencia BCE EUR/NZD.",
+        url: "https://data-api.ecb.europa.eu/service/data/EXR/D.NZD.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01-01",
+    },
+    Series {
+        id: "ECB:GBPUSD",
+        name: "GBP/USD cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "US dollars per pound sterling",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURUSD / ECB:EURGBP, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
+    },
+    Series {
+        id: "ECB:USDJPY",
+        name: "USD/JPY cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Japanese yen per US dollar",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURJPY / ECB:EURUSD, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
+    },
+    Series {
+        id: "ECB:USDCHF",
+        name: "USD/CHF cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Swiss francs per US dollar",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURCHF / ECB:EURUSD, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
+    },
+    Series {
+        id: "ECB:AUDUSD",
+        name: "AUD/USD cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "US dollars per Australian dollar",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURUSD / ECB:EURAUD, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
+    },
+    Series {
+        id: "ECB:USDCAD",
+        name: "USD/CAD cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "Canadian dollars per US dollar",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURCAD / ECB:EURUSD, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
+    },
+    Series {
+        id: "ECB:NZDUSD",
+        name: "NZD/USD cross from ECB reference rates (derived)",
+        category: "Currencies · ECB reference",
+        source: "European Central Bank",
+        units: "US dollars per New Zealand dollar",
+        frequency: "daily",
+        adjusted: false,
+        licence: ECB_LICENCE,
+        note: "Derived on this computer from the ECB daily reference fixings (ECB:EURUSD / ECB:EURNZD, same day); never fetched and not a tradable price. Spanish: cruce derivado en local desde los tipos de referencia del BCE.",
+        url: "",
     },
     Series {
         id: "ECB:AAA2Y",
@@ -1077,6 +1233,38 @@ pub fn parse_bde(text: &str) -> Vec<Observation> {
     out
 }
 
+/// Currency crosses derived locally from the ECB euro reference
+/// fixings: (stored id, numerator leg, denominator leg), all
+/// `ECB:` series. The ECB publishes only euro pairs; a cross is
+/// the same-day ratio of its two legs, labelled derived wherever
+/// it shows, and is never fetched.
+pub const FX_CROSSES: &[(&str, &str, &str)] = &[
+    ("ECB:GBPUSD", "ECB:EURUSD", "ECB:EURGBP"),
+    ("ECB:USDJPY", "ECB:EURJPY", "ECB:EURUSD"),
+    ("ECB:USDCHF", "ECB:EURCHF", "ECB:EURUSD"),
+    ("ECB:AUDUSD", "ECB:EURUSD", "ECB:EURAUD"),
+    ("ECB:USDCAD", "ECB:EURCAD", "ECB:EURUSD"),
+    ("ECB:NZDUSD", "ECB:EURUSD", "ECB:EURNZD"),
+];
+
+/// One derived cross: same-day ratio of the two stored legs.
+/// Days missing on either leg (or a zero denominator) stay blank,
+/// never interpolated or carried forward.
+pub fn cross(numerator: &[Observation], denominator: &[Observation]) -> Vec<Observation> {
+    let den: std::collections::HashMap<&str, f64> = denominator.iter().map(|o| (o.date.as_str(), o.value)).collect();
+    numerator
+        .iter()
+        .filter_map(|o| {
+            let d = den.get(o.date.as_str()).copied().filter(|v| *v != 0.0)?;
+            Some(Observation {
+                date: o.date.clone(),
+                value: o.value / d,
+                published: None,
+            })
+        })
+        .collect()
+}
+
 /// The Spain-Germany spread, derived locally from the two stored
 /// monthly bond yields: same-period difference, periods missing on
 /// either leg left blank, never interpolated.
@@ -1187,11 +1375,28 @@ mod tests {
         let sp = spread(&es, &de);
         assert_eq!(sp.len(), 1);
         assert!((sp[0].value - 0.595).abs() < 1e-9);
+        // A derived cross divides same-day legs only: the day
+        // missing on one leg and the zero denominator stay blank.
+        let obs = |date: &str, value: f64| Observation {
+            date: date.into(),
+            value,
+            published: None,
+        };
+        let num = vec![
+            obs("2026-12-21", 1.08),
+            obs("2026-12-22", 1.09),
+            obs("2026-12-23", 1.10),
+        ];
+        let den = vec![obs("2026-12-21", 0.84), obs("2026-12-23", 0.0)];
+        let cr = cross(&num, &den);
+        assert_eq!(cr.len(), 1);
+        assert_eq!(cr[0].date, "2026-12-21");
+        assert!((cr[0].value - 1.08 / 0.84).abs() < 1e-12);
     }
 
     #[test]
     fn catalogue_is_complete_and_keyless() {
-        assert_eq!(CATALOG.len(), 74);
+        assert_eq!(CATALOG.len(), 87);
         let mut ids: Vec<&str> = CATALOG.iter().map(|s| s.id).collect();
         ids.sort_unstable();
         ids.dedup();
@@ -1217,5 +1422,21 @@ mod tests {
         assert!(series("ESTAT:GOVDEBT_ES").is_some());
         assert!(series("ESTAT:ESI_EA").is_some());
         assert!(series("ECB:EURIBOR12M").unwrap().licence.contains("personal"));
+        // Currencies: eight euro pairs fetched from the ECB EXR
+        // dataset, six crosses derived locally (no URL, never
+        // fetched) and labelled derived in name and note.
+        let fx: Vec<&Series> = CATALOG
+            .iter()
+            .filter(|s| s.category == "Currencies · ECB reference")
+            .collect();
+        assert_eq!(fx.len(), 14);
+        assert_eq!(fx.iter().filter(|s| !s.url.is_empty()).count(), 8);
+        for (id, num, den) in FX_CROSSES {
+            let s = series(id).unwrap();
+            assert!(s.url.is_empty(), "{id} is derived, never fetched");
+            assert!(s.name.contains("derived") && s.note.contains("Derived"), "{id}");
+            assert!(series(num).is_some() && series(den).is_some(), "{id} legs");
+        }
+        assert!(series("ECB:EURGBP").unwrap().url.contains("EXR/D.GBP.EUR.SP00.A"));
     }
 }

@@ -745,7 +745,7 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Official euro rates, €STR, yield curves, money/credit aggregates, Eurosystem balance sheet, euribor",
+        "Official euro rates, €STR, yield curves, money/credit aggregates, Eurosystem balance sheet, euribor, daily FX reference fixings (euro pairs; crosses derived locally)",
         "Euro area",
         Timing::Scheduled,
         "Free, no key",

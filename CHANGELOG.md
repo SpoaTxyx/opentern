@@ -2,6 +2,20 @@
 
 ## Sin publicar
 
+- **Divisas en diario con el fixing de referencia del BCE**: sin
+  clave, los pares principales contra el euro (EUR/USD, EUR/GBP,
+  EUR/JPY, EUR/CHF, EUR/CNY, EUR/AUD, EUR/CAD y EUR/NZD) como
+  `ECB:EURUSD`, `ECB:EURGBP`… en la base local, buscables y
+  graficables en diario desde 1999, y los cruces GBP/USD, USD/JPY,
+  USD/CHF, AUD/USD, USD/CAD y NZD/USD derivados en este ordenador
+  desde las dos patas del mismo día, etiquetados como derivados.
+  Es el tipo de referencia oficial (concertación hacia las 14:10
+  CET, publicado hacia las 16:00 CET en días TARGET), solo
+  informativo: no es un precio negociable ni tiempo real, y el
+  intradía de divisas queda fuera de este corte. Reutilización
+  libre citando al BCE; la puerta Divisas del menú pasa a parcial
+  y lleva a Investigación.
+
 - **Europa e IBEX en diario con EODHD**: con una clave gratuita
   de EODHD en Ajustes → Proveedores de datos, buscador explícito
   de acciones y ETF europeos (1 llamada por búsqueda; no se
