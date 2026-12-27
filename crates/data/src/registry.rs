@@ -8,6 +8,7 @@
 use crate::defi;
 use crate::eia;
 use crate::europe;
+use crate::fiscaldata;
 use crate::fred;
 use crate::hub::delayed_minutes;
 use crate::onchain;
@@ -255,6 +256,26 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Department of the Treasury.",
             ),
         },
+        "FD" => match fiscaldata::series(&sym.id) {
+            Some(s) => provenance(
+                "Fiscal Data",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "Fiscal Data",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -478,6 +499,26 @@ pub fn energy_catalog() -> Vec<Instrument> {
 /// the macro overview strip (which keeps its FRED curve).
 pub fn bonds_catalog() -> Vec<Instrument> {
     treasury::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The Fiscal Data series as registered instruments
+/// (`FD:DEBT_TOTAL`, `FD:TGA`, `FD:DEFICIT`, …), for search,
+/// charts and ratio legs. Kept apart from `macro_catalog`
+/// like bonds: debt/cash/budget belong in search and charts,
+/// not in the macro overview strip.
+pub fn fiscal_catalog() -> Vec<Instrument> {
+    fiscaldata::CATALOG
         .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);

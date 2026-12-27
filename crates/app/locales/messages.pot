@@ -947,7 +947,7 @@ msgstr ""
 msgid "Bonds and rates"
 msgstr ""
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
 msgstr ""
 
 msgid "Book"
@@ -2615,6 +2615,9 @@ msgstr ""
 msgid "First trade"
 msgstr ""
 
+msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
+msgstr ""
+
 msgid "Fisher"
 msgstr ""
 
@@ -3584,6 +3587,9 @@ msgstr ""
 
 #, message
 msgid "Loaded {0} of {1}…"
+msgstr ""
+
+msgid "Loading the latest settled auctions…"
 msgstr ""
 
 #, message
@@ -5476,6 +5482,9 @@ msgstr ""
 msgid "Rebalancing…"
 msgstr ""
 
+msgid "Recent Treasury auctions · Fiscal Data"
+msgstr ""
+
 msgid "Reconnecting"
 msgstr ""
 
@@ -7297,7 +7306,7 @@ msgstr ""
 msgid "US Markets"
 msgstr ""
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
 msgstr ""
 
 msgid "US Treasury yield curve · FRED (H.15)"
@@ -8280,6 +8289,9 @@ msgid "{combos} combinations: too many for every combination. Use Random or Baye
 msgstr ""
 
 msgid "{count} others"
+msgstr ""
+
+msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
 msgstr ""
 
 #, message
