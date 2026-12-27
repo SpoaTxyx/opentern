@@ -17,6 +17,7 @@
 //! redistributed; the CSV export is for the owner's own use.
 
 use crate::defi;
+use crate::eia;
 use crate::europe;
 use crate::fred::{self, Observation};
 use crate::onchain;
@@ -353,6 +354,35 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, defi::LLAMA_CATALOG.iter().map(|s| s.id).collect(), &["defillama"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the EIA energy catalogue the same way,
+    /// seeding its `od_source` and terms rows first.
+    pub fn register_eia_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_eia_sources(&tx)?;
+        for s in eia::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, eia::CATALOG.iter().map(|s| s.id).collect(), &["eia"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1077,6 +1107,42 @@ fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the EIA `od_source`/`od_source_terms` rows (INSERT OR
+/// IGNORE, like the on-chain ones). EIA data is U.S. government
+/// public domain: reuse, local storage and personal export
+/// allowed with attribution. The key itself never lands here;
+/// it lives in the OS keychain.
+fn seed_eia_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('eia', 'EIA', 'U.S. Energy Information Administration', 'api_free_key',
+             'https://www.eia.gov/opendata/', 'api_key_personal', 1, 'free', 'active',
+             NULL, 'eia', 'eia',
+             '6 series de energia en history.db legacy; id legacy = simbolo (EIA:RWTC); spot diario e inventarios semanales; clave gratuita solo en el llavero.',
+             '2026-12-27T00:00:00Z', '2026-12-27T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico EIA con atribucion (comprobado 2026-12-27)',
+                'https://www.eia.gov/about/copyrights_reuse.php', NULL, '2026-12-27T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Energy Information Administration.',
+                'almacenamiento_local_sin_plazo',
+                'API v2 con clave gratuita personal; maximo 5000 filas por respuesta JSON; guia de throttle aprox. 9000/hora y menos de 5/segundo, aqui 6 series como mucho dos veces al dia. Spot diario, no futuros ni tiempo real; inventarios miercoles 10:30 ET.'
+         FROM od_source WHERE code = 'eia';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1115,7 +1181,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                 CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
-                       OR ls.id LIKE 'LLAMA:%' THEN ls.id
+                       OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1134,13 +1200,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1156,6 +1222,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
+                     WHEN ls.id LIKE 'EIA:%' THEN 'eia'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1267,8 +1334,8 @@ impl FredSeries {
         if bars.is_empty() {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
-                 (FRED and BGeometrics need your free key in Settings → Data \
-                 providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+                 (FRED, BGeometrics and EIA need your free key in Settings → \
+                 Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
             )));
         }
         Ok(bars)
@@ -1582,6 +1649,47 @@ pub fn update_defillama() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(1_000));
     }
     h.record_sync("defillama", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the EIA energy catalogue with the user's free key
+/// if stale: one spaced request per series (paging past the
+/// 5,000-row cap), the whole history the first time and a
+/// 30-day overlap after that, so revisions overwrite by
+/// period. At most twice a day per series, far inside EIA's
+/// published throttle guide. A failure on one series is
+/// recorded and does not stop the rest; a refused key stops
+/// the run. Runs on the caller's thread. Without a key this
+/// is never called: the catalogue shows NoKey, not an error.
+pub fn update_eia(key: &str) -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_eia_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in eia::CATALOG {
+        if now - h.updated_at(s.id) < STALE_MS {
+            continue;
+        }
+        let from = h.latest(s.id).map(|o| add_days(&o.date, -30)).unwrap_or_default();
+        match eia::fetch(key, s, &from) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("EIA returned no observations for {}", s.series_id)),
+            Err(e) => {
+                let message = e.to_string();
+                let stop = message.contains("refused the key");
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("eia", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -2137,5 +2245,37 @@ mod tests {
             )
             .unwrap();
         assert_eq!(dex_series, 0);
+    }
+
+    #[test]
+    fn eia_catalog_registers_deduplicates_and_exports_with_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_eia_catalog().unwrap();
+        h.register_eia_catalog().unwrap();
+        assert_eq!(h.series_count(), eia::CATALOG.len());
+        let rows = [obs("2026-12-22", 57.9, None), obs("2026-12-23", 58.12, None)];
+        assert_eq!(h.store("EIA:RWTC", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("EIA:RWTC", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("EIA:RWTC").len(), 2);
+        // od_* mapping: EIA source, public domain, not personal
+        // only, export/redistribution allowed with attribution.
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'EIA:RWTC'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("eia", "open_official", 0, 1, 1)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("EIA:RWTC,2026-12-23,58.12,"), "{csv}");
     }
 }

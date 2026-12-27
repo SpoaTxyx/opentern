@@ -244,6 +244,9 @@ static EODHD: Service = Service::new("EODHD", 1_000);
 /// Pair search: 300 requests a minute, no key; a live search
 /// is one request, spaced well inside that.
 static DEXSCREENER: Service = Service::new("DexScreener", 250);
+/// Free key, no tight published throttle (guide: under
+/// 5/second); six series at most twice a day, spaced 1s.
+static EIA: Service = Service::new("EIA", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -290,6 +293,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.llama.fi" | "stablecoins.llama.fi" => &DEFILLAMA,
         "api.dexscreener.com" => &DEXSCREENER,
         "eodhd.com" => &EODHD,
+        "api.eia.gov" => &EIA,
         _ => other(h),
     }
 }

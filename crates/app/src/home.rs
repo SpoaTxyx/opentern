@@ -156,10 +156,12 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "commodities",
         title: nt!("Commodities"),
-        desc: nt!("Energy, metals and agriculture, once a free source is wired in"),
+        desc: nt!(
+            "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+        ),
         icon: ph::DIAMOND,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::Research,
     },
     OptionDef {
         id: "options",
@@ -944,7 +946,12 @@ mod tests {
         nav.side_open = false;
         nav.open_section(Block::Markets);
         assert_eq!(nav.view, View::Section(Block::Markets));
-        nav.open_option(Block::Markets, "commodities");
+        // Commodities is partial now (EIA energy): a real
+        // screen behind it, not the planned placeholder.
+        let commodities = find(Block::Markets, "commodities").unwrap();
+        assert_eq!(commodities.status, Status::Partial);
+        assert_eq!(commodities.dest, Dest::Research);
+        nav.open_option(Block::Markets, "options");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());
         assert_eq!(nav.working_block(), Some(Block::Markets));
@@ -1005,7 +1012,7 @@ mod tests {
         }
         // Into a planned door and back Home: the layout is untouched.
         let symbol = d.app.chart.symbol.ticker().to_string();
-        d.app.home.open_option(Block::Markets, "commodities");
+        d.app.home.open_option(Block::Markets, "options");
         let texts = d.texts();
         assert!(texts.iter().any(|x| x.contains("Planned:")));
         d.app.home.go_home();

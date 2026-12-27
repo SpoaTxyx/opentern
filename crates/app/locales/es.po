@@ -1877,6 +1877,9 @@ msgstr ""
 msgid "Daily"
 msgstr "Diario"
 
+msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
+msgstr "Fixings diarios de referencia del BCE para los pares principales, cruces derivados en local; no son precios negociables"
+
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "Las velas diarias de divisas vuelven a tener cuerpo, y las de 4 horas empiezan a las 17:00 de Nueva York todos los días, también los lunes."
 
@@ -2185,6 +2188,13 @@ msgstr "Margen EBITDA"
 msgid "ECB rate decision"
 msgstr "Decisión de tipos del BCE"
 
+#, message
+msgid "EIA refused the key. Check it in Settings → Data providers (free key from eia.gov/opendata, sent by email)."
+msgstr "La EIA rechazó la clave. Revísala en Ajustes → Proveedores de datos (clave gratuita en eia.gov/opendata, llega por email)."
+
+msgid "EIA · energy spot and inventories (optional)"
+msgstr "EIA · energía spot e inventarios (opcional)"
+
 msgid "EMA"
 msgstr ""
 
@@ -2302,8 +2312,8 @@ msgstr "Cumpleaños del emperador Naruhito"
 msgid "End of Year Holiday"
 msgstr "Festivo de fin de año"
 
-msgid "Energy, metals and agriculture, once a free source is wired in"
-msgstr "Energía, metales y agricultura, cuando se conecte una fuente gratuita"
+msgid "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+msgstr "Precios spot de energía e inventarios semanales de la EIA; metales y agricultura siguen en símbolos Yahoo etiquetados"
 
 msgid "Enter OpenDesk Terminal"
 msgstr "Entrar en OpenDesk Terminal"
@@ -2438,9 +2448,6 @@ msgstr "Precios y fechas exactos para los dibujos"
 
 msgid "Exchange"
 msgstr "Bolsa"
-
-msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
-msgstr "Fixings diarios de referencia del BCE para los pares principales, cruces derivados en local; no son precios negociables"
 
 msgid "Exit {side}"
 msgstr "Salida {side}"
@@ -2682,6 +2689,9 @@ msgstr "Clave gratuita: eodhd.com. Velas de fin de día de acciones y ETF europe
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
 msgstr "Clave gratuita: fredaccount.stlouisfed.org → API Keys. Con ella, la app mantiene una base histórica local de 99 series de ciclo de EE. UU. (recesión, empleo, inflación, tipos, crédito, vivienda, liquidez), actualizada por sí sola solo en este ordenador: los datos y tu clave nunca salen de él, y nada se comparte ni se republica. Sin ella, todo lo demás funciona como antes."
+
+msgid "Free key: register at eia.gov/opendata; the key arrives by email. With it, the app keeps daily spot prices (WTI, Brent and Henry Hub as EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD — spot, not futures and not real time) and weekly US petroleum inventories (crude excluding SPR, gasoline and distillates, published Wednesdays 10:30 ET) in the local historical database, at most twice a day. EIA data is US government public domain, reused with attribution. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Metals and agriculture have no clean free official daily source yet and stay on the labelled Yahoo symbols. Without the key, everything else works."
+msgstr "Clave gratuita: regístrate en eia.gov/opendata; la clave llega por email. Con ella, la app guarda precios spot diarios (WTI, Brent y Henry Hub como EIA:RWTC, EIA:RBRTE y EIA:RNGWHHD: spot, no futuros ni tiempo real) e inventarios semanales de petróleo de EE. UU. (crudo sin SPR, gasolina y destilados, publicados los miércoles 10:30 ET) en la base histórica local, como mucho dos veces al día. Los datos de la EIA son dominio público del gobierno de EE. UU., reutilizados con atribución. La clave no se comprueba por su cuenta: la primera sincronización la prueba, y una clave guardada sola no marca «conectado». Metales y agricultura aún no tienen fuente oficial diaria gratuita limpia y siguen en los símbolos Yahoo etiquetados. Sin la clave, todo lo demás funciona."
 
 msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
 msgstr "Clave gratuita: regístrate en portal.bgeometrics.com (sin tarjeta). Con ella, la app guarda 12 indicadores de ciclo de Bitcoin (MVRV, SOPR, NUPL, precio realizado, divisiones STH/LTH) en la base histórica local, como máximo 12 peticiones al día de las 15 gratuitas, últimos 4 años, la mayoría de series sin los 7 días recientes. La clave no se comprueba por separado, para no gastar cuota: la primera sincronización la valida. Sin ella, todo lo demás funciona, y los datos on-chain de Coin Metrics no necesitan clave."
@@ -8403,8 +8413,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} de {total} puertas abiertas"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
-msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED y BGeometrics necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics y DeFiLlama no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED, BGeometrics y EIA necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics y DeFiLlama no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"

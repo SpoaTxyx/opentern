@@ -715,14 +715,14 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Energy: oil, gas, electricity, weekly inventories and outlooks",
-        "US and world energy",
+        "Energy spot prices (WTI, Brent, Henry Hub) and weekly petroleum inventories as EIA: series in the local history database",
+        "US and world energy, daily spot and weekly stocks",
         Timing::Scheduled,
         "Free key",
-        "API v2 with a free key; bulk files without one",
-        "Official US data: reuse with attribution, local storage allowed",
+        "API v2, 5,000 rows per response; inventories Wednesdays 10:30 ET",
+        "Public domain: reuse and local storage with attribution (Source: U.S. Energy Information Administration)",
         true,
-        false,
+        true,
     ),
     src(
         "finra",
@@ -1228,6 +1228,15 @@ mod tests {
             State::Connected { last_ok_ms: 789 }
         );
         assert!(td.licence.contains("no export"));
+        // EIA: implemented for energy spot/inventories; its
+        // key is never checked on its own, so a saved key is
+        // pending until a real sync proves it.
+        let eia = source("eia").unwrap();
+        assert!(eia.implemented && eia.needs_key);
+        assert_eq!(state(eia, false, None, 0, None), State::NoKey);
+        assert_eq!(state(eia, true, None, 0, None), State::KeySaved);
+        assert_eq!(state(eia, true, None, 654, None), State::Connected { last_ok_ms: 654 });
+        assert!(eia.licence.contains("Public domain"));
         let ecb = source("ecb").unwrap();
         assert_eq!(state(ecb, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(ecb, false, None, 0, Some("503")), State::Error { .. }));

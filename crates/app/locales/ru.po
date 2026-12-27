@@ -1877,6 +1877,9 @@ msgstr ""
 msgid "Daily"
 msgstr "Дневной"
 
+msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
+msgstr "Ежедневные справочные фиксинги ЕЦБ по основным парам, кроссы рассчитываются локально; не торговые цены"
+
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "У дневных свечей валютных пар снова есть тела, а 4-часовые свечи начинаются в 17:00 по Нью-Йорку каждый день, в понедельник тоже."
 
@@ -2185,6 +2188,13 @@ msgstr "Маржа EBITDA"
 msgid "ECB rate decision"
 msgstr "Решение ЕЦБ по ставке"
 
+#, message
+msgid "EIA refused the key. Check it in Settings → Data providers (free key from eia.gov/opendata, sent by email)."
+msgstr ""
+
+msgid "EIA · energy spot and inventories (optional)"
+msgstr ""
+
 msgid "EMA"
 msgstr ""
 
@@ -2302,8 +2312,8 @@ msgstr "День рождения императора Нарухито"
 msgid "End of Year Holiday"
 msgstr "Выходной в конце года"
 
-msgid "Energy, metals and agriculture, once a free source is wired in"
-msgstr "Энергия, металлы и сельское хозяйство, когда подключится бесплатный источник"
+msgid "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+msgstr ""
 
 msgid "Enter OpenDesk Terminal"
 msgstr ""
@@ -2438,9 +2448,6 @@ msgstr "Точные цены и даты для рисунков"
 
 msgid "Exchange"
 msgstr "Биржа"
-
-msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
-msgstr "Ежедневные справочные фиксинги ЕЦБ по основным парам, кроссы рассчитываются локально; не торговые цены"
 
 msgid "Exit {side}"
 msgstr "Выход {side}"
@@ -2681,6 +2688,9 @@ msgid "Free key: eodhd.com. End-of-day bars for European stocks and ETFs as EOD:
 msgstr ""
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr ""
+
+msgid "Free key: register at eia.gov/opendata; the key arrives by email. With it, the app keeps daily spot prices (WTI, Brent and Henry Hub as EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD — spot, not futures and not real time) and weekly US petroleum inventories (crude excluding SPR, gasoline and distillates, published Wednesdays 10:30 ET) in the local historical database, at most twice a day. EIA data is US government public domain, reused with attribution. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Metals and agriculture have no clean free official daily source yet and stay on the labelled Yahoo symbols. Without the key, everything else works."
 msgstr ""
 
 msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
@@ -8403,7 +8413,7 @@ msgid "{ready} of {total} doors open"
 msgstr "Открыто дверей: {ready} из {total}"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
