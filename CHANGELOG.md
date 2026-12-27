@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Los presets recuerdan dónde estaba la ventana**: guardar o
+  actualizar un preset de pantalla captura también la posición, el
+  tamaño y si la ventana principal estaba maximizada, y aplicarlo la
+  devuelve a ese sitio, así «Portátil solo» y «Con monitor» pueden
+  ponerla cada uno en su pantalla. Si ese sitio ya no está en
+  ninguna pantalla (el monitor desconectado), la ventana se recoloca
+  visible en una pantalla presente, nunca fuera de alcance. Los
+  presets guardados antes, y los de fábrica hasta que los
+  actualices, no mueven la ventana.
+
 - **Eventos macro programados con aviso antes, en el momento o
   después**: en Investigación, «Eventos macro programados» lista
   las próximas decisiones de tipos de la Reserva Federal (14:00 de

@@ -43,14 +43,14 @@ impl CompanyFacts {
     pub fn net_margin(&self) -> Option<f64> {
         let (rev, fy) = self.revenue?;
         let (net, fy2) = self.net_income?;
-        (fy == fy2 && rev != 0.0).then(|| net / rev)
+        (fy == fy2 && rev != 0.0).then_some(net / rev)
     }
 
     /// Return on equity of the latest filed year, same-year only.
     pub fn roe(&self) -> Option<f64> {
         let (net, fy) = self.net_income?;
         let (eq, fy2) = self.equity?;
-        (fy == fy2 && eq != 0.0).then(|| net / eq)
+        (fy == fy2 && eq != 0.0).then_some(net / eq)
     }
 }
 
