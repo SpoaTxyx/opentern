@@ -761,6 +761,12 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
         "IBKR" => Arc::new(crate::ibkr::Ibkr::new(
             c.ibkr.as_deref().unwrap_or("https://localhost:5000"),
         )),
+        "TD" => match &c.twelvedata {
+            Some(key) => Arc::new(crate::twelvedata::TwelveData::new(key.clone())),
+            None => Arc::new(Missing(
+                "Add your free Twelve Data key in Settings → Data providers to see TD: daily bars.".into(),
+            )),
+        },
         "NASDAQ" | "NYSE" | "AMEX" if c.alpaca.is_some() => {
             let (k, s, sip) = c.alpaca.clone().unwrap_or_default();
             Arc::new(crate::alpaca::Alpaca::new(&k, &s, sip))
@@ -909,7 +915,7 @@ fn yahoo_routed(sym: &Symbol) -> bool {
     let c = creds().read().unwrap_or_else(|e| e.into_inner());
     match sym.exchange() {
         "BINANCE" | "BYBIT" | "OKX" | "COINBASE" | "KRAKEN" | "BITFINEX" | "GEMINI" | "HYPERLIQUID" | "OANDA"
-        | "IBKR" | "NYFED" => false,
+        | "IBKR" | "NYFED" | "TD" => false,
         "NASDAQ" | "NYSE" | "AMEX" => c.alpaca.is_none(),
         "NSE" | "BSE" => c.upstox.is_none(),
         _ => true,
@@ -974,7 +980,22 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
         if crate::expr::is_expr(&s.id) {
             continue;
         }
-        if s.exchange() == "BINANCE" && !s.ticker().ends_with(".P") && opentern_core::oi_perp(&s.id).is_none() {
+        if s.exchange() == "TD" {
+            // Search peeks never spend Twelve Data credits: only a
+            // close already stored locally is shown.
+            let bars = crate::twelvedata::stored_bars(s.ticker());
+            if let Some(last) = bars.last() {
+                let prev = if bars.len() >= 2 {
+                    bars[bars.len() - 2].close
+                } else {
+                    last.open
+                };
+                out.send(Event::Peek {
+                    seq,
+                    quotes: vec![(s.id.clone(), last.close, prev)],
+                });
+            }
+        } else if s.exchange() == "BINANCE" && !s.ticker().ends_with(".P") && opentern_core::oi_perp(&s.id).is_none() {
             pairs.push(s);
         } else if yahoo_routed(&s) && !crate::yahoo::ticker(&s.id).ends_with("=X") {
             yahoo.push(s);
@@ -1029,7 +1050,7 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
 fn exchange_rank(ex: &str) -> u32 {
     match ex {
         "BINANCE" => 0,
-        "NASDAQ" | "NYSE" | "AMEX" | "NSE" | opentern_core::b3::EXCHANGE => 1,
+        "NASDAQ" | "NYSE" | "AMEX" | "NSE" | "TD" | opentern_core::b3::EXCHANGE => 1,
         "COINBASE" => 2,
         "BYBIT" => 3,
         "OKX" => 4,
@@ -1610,6 +1631,9 @@ const QUOTE_SHUT: i64 = 300_000;
 fn keyed_every(sym: &Symbol) -> i64 {
     match sym.exchange() {
         "OANDA" => 10_000,
+        // Twelve Data Basic: 800 credits/day shared with search and
+        // charts. A daily bar needs no 30 s watchlist refresh.
+        "TD" => 15 * 60_000,
         _ => QUOTE_EVERY,
     }
 }
@@ -1621,6 +1645,13 @@ fn keyed_due(sym: &Symbol, at: Option<i64>, now: i64) -> bool {
     let Some(at) = at else { return true };
     let m = opentern_core::calendar::Market::of(sym);
     let age = now - at;
+    if sym.exchange() == "TD" {
+        // At most every 15 minutes while trading, hourly while shut.
+        return age >= 60 * 60_000
+            || (age >= keyed_every(sym)
+                && (opentern_core::calendar::near_trading(m, now)
+                    || opentern_core::calendar::closed_between(m, at, now)));
+    }
     age >= QUOTE_SHUT
         || (age >= keyed_every(sym)
             && (opentern_core::calendar::near_trading(m, now) || opentern_core::calendar::closed_between(m, at, now)))
@@ -2316,6 +2347,14 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
         known.extend(opentern_core::spot_commodities());
         known.extend(opentern_core::futures());
         known.extend(opentern_core::indices());
+        // Twelve Data index ETFs (daily, personal use): searchable
+        // without spending a credit; remote TD search is explicit
+        // in Settings → Data providers, never per keystroke.
+        known.extend(
+            crate::twelvedata::INDEX_ETFS
+                .iter()
+                .map(|(t, _, _)| crate::twelvedata::etf_symbol(t)),
+        );
         known.extend(opentern_core::b3::symbols());
         known.extend(crate::overview::listed_stocks());
         // The user's own indices and the FRED macro catalogue are
@@ -2591,7 +2630,7 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
                 .collect();
             // Sources without a symbol list: take "OANDA:EURUSD" as typed.
             if let Some(e) = want_ex.as_deref()
-                && matches!(e, "OANDA" | "IBKR")
+                && matches!(e, "OANDA" | "IBKR" | "TD")
                 && !hits.iter().any(|(_, h)| h.ticker() == q)
             {
                 let forex = e == "OANDA";
@@ -2602,11 +2641,16 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
                         id: format!("{e}:{q}"),
                         description: if forex {
                             "OANDA".into()
+                        } else if e == "TD" {
+                            crate::twelvedata::etf_description(&q)
+                                .unwrap_or_else(|| "US stock/ETF, daily (Twelve Data Basic, internal use)".into())
                         } else {
                             "Interactive Brokers".into()
                         },
                         kind: if forex {
                             opentern_core::AssetKind::Forex
+                        } else if e == "TD" && crate::twelvedata::etf_description(&q).is_some() {
+                            opentern_core::AssetKind::Fund
                         } else {
                             opentern_core::AssetKind::Stock
                         },
@@ -2810,6 +2854,13 @@ mod tests {
         assert!(!keyed_due(&ibkr, Some(sat - QUOTE_EVERY), sat));
         assert!(!keyed_due(&fx, Some(sat - QUOTE_EVERY), sat));
         assert!(keyed_due(&fx, Some(sat - QUOTE_SHUT), sat));
+        // Twelve Data spends credits: 15 minutes apart while the US
+        // market trades, an hour apart while it is shut.
+        let td = Symbol::bare("TD:SPY");
+        assert!(!keyed_due(&td, Some(open - QUOTE_EVERY), open));
+        assert!(keyed_due(&td, Some(open - 15 * 60_000), open));
+        assert!(!keyed_due(&td, Some(sat - QUOTE_SHUT), sat));
+        assert!(keyed_due(&td, Some(sat - 60 * 60_000), sat));
     }
 
     /// EXT comes from the source that serves the symbol: IBKR asks its

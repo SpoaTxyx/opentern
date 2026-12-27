@@ -2,6 +2,23 @@
 
 ## Sin publicar
 
+- **Acciones e índices de EE. UU. en diario con Twelve Data**:
+  con una clave gratuita de Twelve Data Basic en Ajustes →
+  Proveedores de datos, buscador explícito de acciones y ETF de
+  EE. UU. (1 crédito por búsqueda; no se gasta nada tecleando) y
+  gráficos diarios `TD:<ticker>` (por ejemplo `TD:AAPL`),
+  ajustados por splits, con semanal y mensual derivados en este
+  ordenador y las velas guardadas solo en la base local. SPY,
+  QQQ, DIA e IWM vienen como acceso directo etiquetados como lo
+  que son: ETF que siguen al S&P 500, Nasdaq-100, Dow Jones y
+  Russell 2000, no los índices oficiales. Basic es de uso
+  interno/personal: nada se exporta ni se redistribuye, no es un
+  feed consolidado en tiempo real y el límite (8 créditos/minuto,
+  800/día UTC) se cuenta en local y se ve en la propia sección.
+  Una clave guardada no marca «conectado»: lo hace la primera
+  sincronización real. Europa/IBEX, intradía Twelve Data y
+  ejecución quedan fuera de este corte.
+
 - **Eventos macro programados con aviso antes, en el momento o
   después**: en Investigación, «Eventos macro programados» lista
   las próximas decisiones de tipos de la Reserva Federal (14:00 de

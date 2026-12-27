@@ -26,6 +26,9 @@ msgstr "%-m月%-d日 %H:%M"
 msgid "%-d %b %Y"
 msgstr "%Y年%-m月%-d日"
 
+msgid "%A %-d %B %Y"
+msgstr "%Y年%-m月%-d日 %A"
+
 msgid "%B %Y"
 msgstr "%Y年%-m月"
 
@@ -92,8 +95,20 @@ msgstr "1 张图表"
 msgid "1 day"
 msgstr "1 天"
 
+msgid "1 day after"
+msgstr "1天后"
+
+msgid "1 day before the event"
+msgstr "日程前1天"
+
 msgid "1 hour"
 msgstr "1 小时"
+
+msgid "1 hour after"
+msgstr "1小时后"
+
+msgid "1 hour before the event"
+msgstr "日程前1小时"
 
 msgid "1 minute"
 msgstr "1 分钟"
@@ -116,6 +131,15 @@ msgstr "1 个品种"
 msgid "1 week"
 msgstr "1 周"
 
+msgid "1 workspace"
+msgstr "1 个工作区"
+
+msgid "15 minutes after"
+msgstr "15分钟后"
+
+msgid "15 minutes before the event"
+msgstr "日程前15分钟"
+
 msgid "1M return"
 msgstr "1 个月收益"
 
@@ -136,6 +160,12 @@ msgstr "24h 成交量"
 
 msgid "24h volume"
 msgstr "24h 成交量"
+
+msgid "30 minutes after"
+msgstr "30分钟后"
+
+msgid "30 minutes before the event"
+msgstr "提前30分钟"
 
 msgid "3M return"
 msgstr "3 个月收益"
@@ -380,6 +410,12 @@ msgstr "警报"
 msgid "Alert lines"
 msgstr "警报线"
 
+msgid "Alert on this data"
+msgstr "对此数据设置提醒"
+
+msgid "Alert on this event"
+msgstr "此日程的提醒"
+
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
 
@@ -443,6 +479,18 @@ msgstr "同时更改已打开的图表，在每个工作区中"
 
 msgid "Also used by {0}"
 msgstr "{0}也在使用"
+
+msgid "Also with the computer off"
+msgstr "电脑关机时也可以"
+
+msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
+msgstr "watcher设置好后，此列表中的某些品种在电脑关机时也可以。"
+
+msgid "Also with the computer off, once the watcher is set up."
+msgstr "设置好监视器后，电脑关机时也可以。"
+
+msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
+msgstr "即使电脑关机，也会使用最后同步的日期；关机期间的改期会在电脑回来时看到。"
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V 等单点工具会在指针所在位置绘图。开启磁铁后，十字光标会吸附到开盘价、最高价、最低价或收盘价。"
@@ -518,6 +566,9 @@ msgstr "澳新军团日"
 
 msgid "Applied to the chart."
 msgstr "已应用到图表。"
+
+msgid "Apply"
+msgstr "应用"
 
 msgid "Apply best"
 msgstr "应用最佳"
@@ -618,6 +669,9 @@ msgstr "自动居中"
 msgid "Autosave"
 msgstr "自动保存"
 
+msgid "Available"
+msgstr "可用"
+
 msgid "Average"
 msgstr "平均"
 
@@ -679,6 +733,9 @@ msgid "Awesome Oscillator"
 msgstr "动量震荡指标 (AO)"
 
 msgid "BBPower"
+msgstr ""
+
+msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
 msgstr ""
 
 msgid "BOP"
@@ -887,6 +944,9 @@ msgstr "布林带"
 msgid "Bollinger Bands %B"
 msgstr "布林带 %B"
 
+msgid "Bonds and rates"
+msgstr "利率"
+
 msgid "Book"
 msgstr "盘口"
 
@@ -951,8 +1011,14 @@ msgstr "布宜诺斯艾利斯"
 msgid "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
 msgstr ""
 
+msgid "Built-in"
+msgstr "内置"
+
 msgid "Built-in indicators"
 msgstr "内置指标"
+
+msgid "Built-in indicators and your own scripts on the chart"
+msgstr "图表上的内置指标和你自己的脚本"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "内置源码，只读。创建副本后可修改和运行。"
@@ -1150,6 +1216,9 @@ msgstr "更改 {0}"
 
 msgid "Change|button"
 msgstr "更改"
+
+msgid "Channel"
+msgstr "频道"
 
 msgid "Channel settings"
 msgstr "通道设置"
@@ -1459,6 +1528,9 @@ msgstr "连接已中断，正在重试"
 msgid "Connection refused"
 msgstr "连接被拒绝"
 
+msgid "Connections and keys"
+msgstr "连接与密钥"
+
 msgid "Connors RSI"
 msgstr "康纳斯 RSI"
 
@@ -1493,8 +1565,14 @@ msgstr "哥本哈根"
 msgid "Copied to {name}."
 msgstr "已复制到 {name}。"
 
+msgid "Copied."
+msgstr "已复制。"
+
 msgid "Coppock Curve"
 msgstr "科普克曲线"
+
+msgid "Copy channel"
+msgstr "复制频道"
 
 msgid "Copy entry"
 msgstr "复制入场价"
@@ -1504,6 +1582,9 @@ msgstr "复制图片"
 
 msgid "Copy price {0}"
 msgstr "复制价格 {0}"
+
+msgid "Copy secret"
+msgstr "复制密钥"
 
 msgid "Copy stop loss"
 msgstr "复制止损价"
@@ -1614,6 +1695,10 @@ msgid "Couldn't rename it: {e}"
 msgstr "无法重命名：{e}"
 
 #, message
+msgid "Couldn't save the channel in your keychain: {e}"
+msgstr "无法将频道保存到钥匙串：{e}"
+
+#, message
 msgid "Couldn't save the chat id: {e}"
 msgstr "无法保存聊天 ID：{e}"
 
@@ -1624,6 +1709,10 @@ msgstr "无法保存邮件设置：{e}"
 #, message
 msgid "Couldn't save the password in your keychain: {e}"
 msgstr "无法将密码保存到钥匙串：{e}"
+
+#, message
+msgid "Couldn't save the secret in your keychain: {e}"
+msgstr "无法将密钥保存到您的钥匙串：{e}"
 
 msgid "Couldn't save the snapshot"
 msgstr "无法保存快照"
@@ -1689,6 +1778,9 @@ msgstr "创建警报 (Alt+A)"
 msgid "Create an alert"
 msgstr "创建警报"
 
+msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
+msgstr ""
+
 msgid "Cross"
 msgstr "十字"
 
@@ -1719,6 +1811,9 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "主流加密货币"
 
+msgid "Cryptocurrencies"
+msgstr "加密货币"
+
 msgid "Ctrl+click drawings, or Ctrl+drag a box around them, to move, recolour or delete them together."
 msgstr "按住 Ctrl 点击绘图，或按住 Ctrl 拖出一个框，即可一起移动、改色或删除它们。"
 
@@ -1727,6 +1822,9 @@ msgstr "文化日"
 
 msgid "Cum. profit"
 msgstr "累计盈亏"
+
+msgid "Currencies"
+msgstr "货币"
 
 msgid "Currency"
 msgstr "货币"
@@ -1751,6 +1849,9 @@ msgstr "青色"
 
 msgid "Cyan list"
 msgstr "青色列表"
+
+msgid "Cycle database for the US, Spain and the euro area, with provenance"
+msgstr "美国、ES 和欧元区的周期数据库，附来源"
 
 msgid "C|ohlc"
 msgstr "收="
@@ -1779,14 +1880,26 @@ msgstr "货币对日K线重新有了实体，4小时K线每天（包括周一）
 msgid "Dashed"
 msgstr "虚线"
 
+msgid "Data"
+msgstr "数据"
+
+msgid "Data calendar"
+msgstr "数据日历"
+
 msgid "Data modification"
 msgstr "数据调整"
 
 msgid "Data providers"
 msgstr "数据提供商"
 
+msgid "Data providers and APIs, their cost, connections and keys"
+msgstr "数据提供商与 API、其费用、连接和密钥"
+
 msgid "Data sources"
 msgstr ""
+
+msgid "Data stopped"
+msgstr "数据已停止"
 
 msgid "Data window"
 msgstr "数据窗口"
@@ -1817,6 +1930,9 @@ msgstr "12月"
 
 msgid "December"
 msgstr "十二月"
+
+msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
+msgstr "决定于法兰克福时间14:15公布，新闻发布会于14:45举行。"
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "更分明的层次、纤细的边框、更清新的绿色，对话框、菜单和控件也在深色与浅色下重新绘制。"
@@ -1888,14 +2004,23 @@ msgstr "差值"
 msgid "Denver"
 msgstr "丹佛"
 
+msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
+msgstr "先在您自己的免费 Cloudflare 账户中设置watcher（分步指南在项目的 watcher/README.md 中），将上面的密钥放入 Cloudflare 作为其 WATCHER_SECRET，然后将它显示的 URL 粘贴到这里。当这台电脑醒着时，它每分钟给watcher一个生命信号，watcher保持安静；大约三分钟没有信号后，watcher每分钟检查您的规则，并通过同一 ntfy 频道发送通知。"
+
 msgid "Depth"
 msgstr "深度"
+
+msgid "Derivatives"
+msgstr "期货类"
 
 msgid "Detrended Price Oscillator"
 msgstr "去趋势价格震荡指标"
 
 msgid "Deviation"
 msgstr "偏差"
+
+msgid "DexScreener · live DEX pairs (no key)"
+msgstr ""
 
 msgid "Dhaka"
 msgstr "达卡"
@@ -2159,6 +2284,9 @@ msgstr "天皇诞辰"
 msgid "End of Year Holiday"
 msgstr "年末假日"
 
+msgid "Energy, metals and agriculture, once a free source is wired in"
+msgstr "能源、金属和农产品，待免费数据源接入后"
+
 msgid "Enter OpenDesk Terminal"
 msgstr ""
 
@@ -2169,6 +2297,9 @@ msgstr "请输入价格。"
 #, message
 msgid "Enter a quantity above zero."
 msgstr "请输入大于零的数量。"
+
+msgid "Enter a value."
+msgstr "请输入一个值。"
 
 #, message
 msgid "Enter both the stop and the limit price."
@@ -2202,6 +2333,9 @@ msgstr "等权"
 msgid "Equal weight"
 msgstr "等权重"
 
+msgid "Equal-weighted baskets of symbols, chartable like any symbol"
+msgstr "等权重代码组合，可像任何代码一样绘图"
+
 msgid "Equity"
 msgstr "权益"
 
@@ -2232,6 +2366,9 @@ msgstr ""
 msgid "Even trades"
 msgstr "持平交易"
 
+msgid "Event"
+msgstr "日程"
+
 msgid "Every chart at once. Click one to open it"
 msgstr "一次查看所有图表。点击某个即可打开"
 
@@ -2247,6 +2384,9 @@ msgstr "每个样本内窗口都从第一根 K 线开始"
 msgid "Every index (Esc)"
 msgstr "所有指数 (Esc)"
 
+msgid "Every occurrence"
+msgstr "每次发生时"
+
 msgid "Every perpetual on Binance, Bybit, OKX and Hyperliquid has an open interest ticker, as on TradingView. Search for \"BTC OI\", or add the Open Interest indicator."
 msgstr "Binance、Bybit、OKX 和 Hyperliquid 上的每个永续合约都有持仓量代码，与 TradingView 一致。搜索“BTC OI”，或添加持仓量指标。"
 
@@ -2255,6 +2395,9 @@ msgstr "每个价格警报都在刻度上显示为标签：点击编辑，拖动
 
 msgid "Every result has its price and day change. Star one into your watchlist, and find coins by name (\"bitcoin\") even with a typo."
 msgstr "每条结果都显示价格和当日涨跌。点星标加入自选，还可按名称查找币种（如 bitcoin），打错字也能找到。"
+
+msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
+msgstr "每个来源，可按 Macro / TradFi / 加密和费用筛选"
 
 msgid "Every stock starts with the same weight."
 msgstr "每只股票以相同权重开始。"
@@ -2269,7 +2412,7 @@ msgstr "每次"
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "其余内容已导入，但这台电脑无法保存这些脚本：{0}。请在另一台设备上重命名后重新导出。"
 
-msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a saved key that checks out, or a source that needs no key; the date is its last successful sync here. Catalogued sources without an adapter yet are never shown as connected."
+msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected."
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
@@ -2277,6 +2420,9 @@ msgstr "绘图的精确价格和日期"
 
 msgid "Exchange"
 msgstr "交易所"
+
+msgid "Exchange rates and currency pairs, once a free source is wired in"
+msgstr "汇率与货币对，待免费数据源接入后"
 
 msgid "Exit {side}"
 msgstr "{side}出场"
@@ -2338,6 +2484,12 @@ msgstr "延长线"
 msgid "Extended trading hours"
 msgstr "延长交易时段"
 
+msgid "FRED gives the date only, no hour."
+msgstr "FRED只给出日期，没有时间。"
+
+msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
+msgstr "FRED只公布日期，没有时间：通知针对那一天，绝不是确切时间。"
+
 #, message
 msgid "FRED refused the key. Check it in Settings → Data providers."
 msgstr ""
@@ -2377,6 +2529,9 @@ msgstr "二月"
 
 msgid "Fed rate decision"
 msgstr "美联储利率决议"
+
+msgid "Fed rate decision (FOMC)"
+msgstr "美联储利率决定（FOMC）"
 
 msgid "Feed"
 msgstr "数据源"
@@ -2483,6 +2638,9 @@ msgstr "外汇时段"
 msgid "Formula"
 msgstr ""
 
+msgid "Formulas and spreads"
+msgstr "公式与价差"
+
 msgid "Forward one bar"
 msgstr "前进一根 K 线"
 
@@ -2492,7 +2650,7 @@ msgstr "法兰克福"
 msgid "Free"
 msgstr ""
 
-msgid "Free Basic key: twelvedata.com. US stocks, forex and crypto from one API                  (8 credits/minute, 800/day; Basic is for personal/internal use). The adapter                  is not wired yet: saving the key only validates and keeps it in your keychain."
+msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
@@ -2502,6 +2660,9 @@ msgid "Free float"
 msgstr "自由流通"
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
+msgstr ""
+
+msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
 msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
@@ -2552,6 +2713,9 @@ msgstr "基金"
 
 msgid "Futures"
 msgstr "期货"
+
+msgid "Futures and perpetuals, once a free source is wired in"
+msgstr "期货与永续合约，待免费数据源接入后"
 
 msgid "GDP"
 msgstr "GDP"
@@ -2722,8 +2886,14 @@ msgstr "隐藏绘图工具栏"
 msgid "Hide the sidebar"
 msgstr "隐藏侧栏"
 
+msgid "Hide this menu"
+msgstr "隐藏此菜单"
+
 msgid "Hide toolbar"
 msgstr "隐藏工具栏"
+
+msgid "High"
+msgstr "高"
 
 msgid "High-low"
 msgstr "高低图"
@@ -2773,6 +2943,12 @@ msgstr "休市日"
 msgid "Hollow candles"
 msgstr "空心 K 线"
 
+msgid "Home"
+msgstr "主页"
+
+msgid "Home directory"
+msgstr "主页目录"
+
 msgid "Hong Kong"
 msgstr "香港"
 
@@ -2805,6 +2981,9 @@ msgstr "热门榜"
 
 msgid "Hours"
 msgstr "小时"
+
+msgid "House-price indices and comparables for Spain and the US, planned"
+msgstr "ES 和美国的住所价格指数与可比项，待定"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "该期间每日涨跌的同步程度，从 −1 到 1"
@@ -2871,6 +3050,9 @@ msgstr "在所有语言中，图标都与旁边的文字对齐。"
 
 msgid "Id-Ul-Fitr"
 msgstr "开斋节"
+
+msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
+msgstr "如果电脑当时关机，通知最多可能迟到12小时并会说明；超过后将被跳过。"
 
 msgid "Import"
 msgstr "导入"
@@ -2962,6 +3144,9 @@ msgstr "输入可以共用一行、显示帮助，并在另一个输入开启前
 msgid "Inside"
 msgstr "内部"
 
+msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
+msgstr "在手机上安装 ntfy 应用，订阅上面的频道，然后在每个需要送达的提醒中打开“移动端”。频道名是仅有的密码：知道它的人都能读取这些通知，请像对待密码一样对待它。它在本机生成并保存在您的钥匙串中。"
+
 msgid "Installer and portable for Windows"
 msgstr ""
 
@@ -2994,6 +3179,9 @@ msgstr ""
 
 msgid "Istanbul"
 msgstr "伊斯坦布尔"
+
+msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr "它可以监控Binance和Coinbase的现货价格与变动、欧洲央行和Eurostat的序列、Coin Metrics的BTC/ETH序列，以及预定的经济日程（央行决定、重要发布和FRED日历日期），并在日程之前、之时或之后通知。FRED序列、BGeometrics、DeFiLlama、股票、指数、永续合约、绘制线、指标和脚本仅在电脑开机时可用，每个提醒都会说明说明。"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -3094,37 +3282,7 @@ msgstr "密钥 ID"
 msgid "Key saved · adapter not active yet"
 msgstr ""
 
-msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
-msgstr ""
-
-msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
-msgstr ""
-
 msgid "Key saved · first sync pending"
-msgstr ""
-
-msgid "DexScreener · live DEX pairs (no key)"
-msgstr ""
-
-msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
-msgstr ""
-
-msgid "Token, pair or address…"
-msgstr ""
-
-msgid "Searching DexScreener…"
-msgstr ""
-
-msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
-msgstr ""
-
-msgid "No pairs found for that search."
-msgstr ""
-
-msgid "Open in DexScreener"
-msgstr ""
-
-msgid "Liquidity"
 msgstr ""
 
 msgid "Keyboard shortcuts"
@@ -3157,6 +3315,9 @@ msgstr "吉隆坡"
 
 msgid "Kuwait"
 msgstr "科威特"
+
+msgid "Lab"
+msgstr "实验室"
 
 msgid "Labels"
 msgstr "标签"
@@ -3191,6 +3352,9 @@ msgstr "拉克、克若尔"
 msgid "Language"
 msgstr "语言"
 
+msgid "Laptop only"
+msgstr "仅笔记本"
+
 msgid "Large numbers"
 msgstr "大数字"
 
@@ -3215,9 +3379,21 @@ msgstr "上次备份 {when}"
 msgid "Last bar"
 msgstr "最后一根 K 线"
 
+msgid "Last mobile alert delivered · {when}"
+msgstr "上次移动提醒已送达 · {when}"
+
+msgid "Last mobile alert failed · {when} · {0}"
+msgstr "上次移动提醒失败 · {when} · {0}"
+
 #, message
 msgid "Last rebalanced {0}."
 msgstr "上次再平衡：{0}。"
+
+msgid "Last watcher sync failed · {when} · {0}"
+msgstr "上次watcher同步失败 · {when} · {0}"
+
+msgid "Last watcher sync · {when} · {0} rules watched outside"
+msgstr "上次watcher同步 · {when} · {0} 条规则在外部查看"
 
 msgid "Later"
 msgstr "之后"
@@ -3342,6 +3518,9 @@ msgstr "唇线长度"
 msgid "Lips Offset"
 msgstr "唇线偏移"
 
+msgid "Liquidity"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "里斯本"
 
@@ -3359,6 +3538,9 @@ msgstr "列表 {0}"
 
 msgid "Live"
 msgstr "实时"
+
+msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
+msgstr ""
 
 msgid "Ln {line}"
 msgstr "第 {line} 行"
@@ -3379,6 +3561,9 @@ msgstr "加载中…"
 
 msgid "Local"
 msgstr "本地"
+
+msgid "Local preferences"
+msgstr "本地偏好"
 
 msgid "Lock"
 msgstr "锁定"
@@ -3451,6 +3636,9 @@ msgstr "亏损交易"
 
 msgid "Lot size"
 msgstr "手数"
+
+msgid "Low"
+msgstr "低"
 
 msgid "Lower"
 msgstr "下轨"
@@ -3542,6 +3730,12 @@ msgstr ""
 msgid "Macro"
 msgstr ""
 
+msgid "Macro and cycle"
+msgstr "经济与周期"
+
+msgid "Macro and cycle, the data calendar and company fundamentals"
+msgstr "经济与周期、数据日历和公司基本面"
+
 #, message
 msgid "Made {name}."
 msgstr "已创建 {name}。"
@@ -3584,6 +3778,9 @@ msgstr "请先创建另一个账户"
 
 msgid "Make the panel taller to see the equity curve."
 msgstr "拉高面板即可查看权益曲线。"
+
+msgid "Manage presets"
+msgstr "管理预设"
 
 msgid "Manila"
 msgstr "马尼拉"
@@ -3776,6 +3973,18 @@ msgstr "最小化"
 
 msgid "Minutes"
 msgstr "分钟"
+
+msgid "Mobile"
+msgstr "移动端"
+
+msgid "Mobile (ntfy)"
+msgstr "移动端 (ntfy)"
+
+msgid "Mobile alerts work."
+msgstr "移动提醒正常工作。"
+
+msgid "Mobile priority"
+msgstr "移动提醒优先级"
 
 msgid "Modified Schiff"
 msgstr "改良希夫"
@@ -4044,6 +4253,9 @@ msgstr "新西兰"
 msgid "New account"
 msgstr "新建账户"
 
+msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止工作。"
+
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -4074,8 +4286,14 @@ msgstr "新价格刻度"
 msgid "New script"
 msgstr "新建脚本"
 
+msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
+msgstr "已创建新密钥。将其放入 Cloudflare 作为 WATCHER_SECRET 密钥，然后再次同步。"
+
 msgid "New section"
 msgstr "新建分组"
+
+msgid "New value"
+msgstr "新值"
 
 msgid "New workspace"
 msgstr "新建工作区"
@@ -4099,11 +4317,20 @@ msgstr "下次再平衡 {0}（4 月 1 日和 10 月 1 日）。"
 msgid "Next workspace"
 msgstr "下一个工作区"
 
+msgid "Next: {0} · {1}"
+msgstr "下一次：{0} · {1}"
+
 msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
 msgstr "除英语外新增九种语言。默认跟随系统语言，可在设置 → 常规 → 语言中更改。"
 
 msgid "Nine more drawing tools"
 msgstr "新增九种绘图工具"
+
+msgid "No US stock or ETF found for that search."
+msgstr ""
+
+msgid "No account: preferences and keys stay on this PC"
+msgstr "无账户：偏好和密钥只留在这台电脑上"
 
 msgid "No alerts yet"
 msgstr "暂无警报"
@@ -4168,12 +4395,21 @@ msgstr "此品种没有月线历史。"
 msgid "No new prices for {0}"
 msgstr "已有 {0} 没有新价格"
 
+msgid "No new value for"
+msgstr "长时间无新值"
+
 #, message
 msgid "No open interest for this symbol."
 msgstr "此代码没有持仓量。"
 
 msgid "No open positions."
 msgstr "没有持仓。"
+
+msgid "No pairs found for that search."
+msgstr ""
+
+msgid "No presets yet"
+msgstr "尚无预设"
 
 #, message
 msgid "No price yet for this symbol."
@@ -4191,6 +4427,9 @@ msgstr "没有价格：代码可能已更名或退市。已移出指数。"
 
 msgid "No problems. Running on the chart."
 msgstr "没有问题，正在图表上运行。"
+
+msgid "No quiet time"
+msgstr "无静默时间"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "没有运行满足条件（交易太少或脚本失败）。"
@@ -4225,6 +4464,9 @@ msgstr "没有匹配的品种。"
 msgid "No symbols yet"
 msgstr "暂无品种"
 
+msgid "No upcoming date is known for this event yet."
+msgstr "此日程尚无已知的未来日期。"
+
 msgid "No valuation numbers yet"
 msgstr "暂无估值数据"
 
@@ -4244,6 +4486,9 @@ msgstr "无"
 
 msgid "Norfolk Island"
 msgstr "诺福克岛"
+
+msgid "Normal"
+msgstr "普通"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -4361,6 +4606,9 @@ msgstr "关"
 msgid "Off: changes are kept only when you save the layout"
 msgstr "关闭：仅在保存布局时保留更改"
 
+msgid "Official schedule checked {0}; known until {1}."
+msgstr "官方日历已于{0}核查；已知至{1}。"
+
 msgid "Offset"
 msgstr "偏移"
 
@@ -4400,8 +4648,20 @@ msgstr "每根 K 线一次"
 msgid "Once per bar close"
 msgstr "每根 K 线收盘一次"
 
+msgid "One alert, one moment: for a notice before and another after, create a second alert."
+msgstr "一个提醒，一个时刻：如需日程前和日程后各通知一次，请创建第二个提醒。"
+
 msgid "Only once"
 msgstr "仅一次"
+
+msgid "Only the next one"
+msgstr "仅下一次"
+
+msgid "Only with the computer on"
+msgstr "仅电脑开机时"
+
+msgid "Only with the computer on."
+msgstr "仅电脑开机时。"
 
 msgid "Only {here}"
 msgstr "仅 {here}"
@@ -4433,8 +4693,14 @@ msgstr "打开图表"
 msgid "Open chart in new window"
 msgstr "在新窗口中打开图表"
 
+msgid "Open daily chart"
+msgstr ""
+
 msgid "Open folder"
 msgstr "打开文件夹"
+
+msgid "Open in DexScreener"
+msgstr ""
 
 msgid "Open in new window"
 msgstr "在新窗口中打开"
@@ -4493,6 +4759,9 @@ msgstr ""
 msgid "OpenDesk Terminal isn't allowed to replace itself where it's installed."
 msgstr ""
 
+msgid "OpenDesk Terminal test"
+msgstr "OpenDesk Terminal 测试"
+
 msgid "OpenDesk Terminal {0}"
 msgstr ""
 
@@ -4533,6 +4802,12 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "优化"
+
+msgid "Option chains and volatility, once a free source is wired in"
+msgstr "期权与波动率，待免费数据源接入后"
+
+msgid "Options"
+msgstr "期权"
 
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "或显示全部K线：在策略报告中用常规和百分比旁的开关选择。"
@@ -4679,6 +4954,9 @@ msgstr "平行通道"
 msgid "Paris"
 msgstr "巴黎"
 
+msgid "Partial"
+msgstr "部分"
+
 msgid "Password"
 msgstr "密码"
 
@@ -4690,6 +4968,9 @@ msgstr "可粘贴到任何地方。"
 
 msgid "Paste the email password (an app password)."
 msgstr "请粘贴邮箱密码（应用专用密码）。"
+
+msgid "Paste the watcher URL Cloudflare showed after deploying."
+msgstr "粘贴 Cloudflare 在设置后显示的watcher URL。"
 
 msgid "Paste your Telegram bot token."
 msgstr "请粘贴你的 Telegram 机器人令牌。"
@@ -4840,6 +5121,12 @@ msgstr "下单时间"
 msgid "Placement"
 msgstr "位置"
 
+msgid "Planned"
+msgstr "待定"
+
+msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
+msgstr "待定：尚未接入免费数据源，因此这里没有可显示的内容。落地后会出现在这个目录中。"
+
 msgid "Play"
 msgstr "播放"
 
@@ -4888,6 +5175,9 @@ msgstr "盘前/盘后价格线"
 msgid "Precision"
 msgstr "精度"
 
+msgid "Preset name"
+msgstr "预设名称"
+
 msgid "Press Enter for {0}"
 msgstr "按 Enter 切换到 {0}"
 
@@ -4914,6 +5204,9 @@ msgstr "价量趋势"
 
 msgid "Price alerts on the price scale"
 msgstr "价格刻度上的价格警报"
+
+msgid "Price and data alerts, also to your phone"
+msgstr "价格与数据提醒，也发送到你的手机"
 
 msgid "Price cache"
 msgstr "价格缓存"
@@ -4987,6 +5280,9 @@ msgstr "盈利窗口"
 msgid "Properties"
 msgstr "属性"
 
+msgid "Providers and APIs"
+msgstr "提供商与 API"
+
 msgid "Proxy"
 msgstr "代理"
 
@@ -5028,6 +5324,9 @@ msgstr "每季"
 
 msgid "Quicker chart controls"
 msgstr "更快捷的图表控件"
+
+msgid "Quiet between repeats"
+msgstr "重复之间的静默"
 
 msgid "Quieter when markets are shut"
 msgstr "休市时更安静"
@@ -5107,6 +5406,9 @@ msgstr ""
 msgid "Ratios"
 msgstr "比率"
 
+msgid "Ratios and differences between symbols, like A/B in the search"
+msgstr "代码之间的比率与差，如搜索中的 A/B"
+
 msgid "Ray"
 msgstr "射线"
 
@@ -5115,6 +5417,9 @@ msgstr ""
 
 msgid "Ready, no key · last sync {date}"
 msgstr ""
+
+msgid "Real estate"
+msgstr "不动产"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "使用 Upstox 账户获取印度实时价格。在 upstox.com/developer 创建应用并粘贴访问令牌（有效期至次日早晨）。"
@@ -5152,6 +5457,12 @@ msgstr "重做"
 msgid "Refresh"
 msgstr "刷新"
 
+msgid "Regenerate channel"
+msgstr "重新生成频道"
+
+msgid "Regenerate secret"
+msgstr "重新生成密钥"
+
 msgid "Regression trend"
 msgstr "回归趋势"
 
@@ -5187,6 +5498,9 @@ msgstr "相对强度 →"
 
 msgid "Release notes"
 msgstr "更新说明"
+
+msgid "Released at 08:30 Eastern Time."
+msgstr "于东部时间08:30发布。"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -5463,6 +5777,9 @@ msgstr "刻度"
 msgid "SEC EDGAR has no company for {ticker}."
 msgstr ""
 
+msgid "SEC filings for US companies: income, balance sheet and ratios"
+msgstr "美国公司的 SEC 报告：利润、报表和比率"
+
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP：来自全美交易所的价格，不只是 IEX"
 
@@ -5523,6 +5840,9 @@ msgstr "保存快照"
 msgid "Save and add to the chart ({0})"
 msgstr "保存并添加到图表 ({0})"
 
+msgid "Save and sync"
+msgstr "保存并同步"
+
 msgid "Save and update the chart ({0})"
 msgstr "保存并更新图表 ({0})"
 
@@ -5537,6 +5857,9 @@ msgstr "保存对“{name}”的更改？"
 
 msgid "Save chart template"
 msgstr "保存图表模板"
+
+msgid "Save current screen as a preset"
+msgstr "将当前屏幕保存为预设"
 
 msgid "Save drawing template"
 msgstr "保存绘图模板"
@@ -5559,6 +5882,9 @@ msgstr "将结果保存为 JSON"
 msgid "Saved in your keychain (paste to replace)"
 msgstr "已保存在钥匙串中（粘贴可替换）"
 
+msgid "Saved screen arrangements, like laptop-only and with-monitor"
+msgstr "已保存的屏幕布局，如仅笔记本和带显示器"
+
 #, message
 msgid "Saved to {0}"
 msgstr "已保存到 {0}"
@@ -5569,6 +5895,9 @@ msgstr "已保存 {file}。"
 
 msgid "Saved."
 msgstr "已保存。"
+
+msgid "Saved. Syncing…"
+msgstr "已保存。正在同步…"
 
 msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
 msgstr "将所有内容保存到你选择的文件夹。选择由 OneDrive、Google Drive 或 Dropbox 同步的文件夹，即可在线保留一份副本。"
@@ -5597,11 +5926,17 @@ msgstr "刻度与线条"
 msgid "Scales text"
 msgstr "刻度文字"
 
+msgid "Scheduled macro events"
+msgstr "预定的经济日程"
+
 msgid "Schiff"
 msgstr "希夫"
 
 msgid "Screen for tickers whose RSI just crossed 60, not ones already above it. Works on any column, against a number or another column, within the last few bars."
 msgstr "筛选 RSI 刚刚上穿 60 的股票，而不是早已在其上方的。适用于任何列，可对比数值或另一列，并可限定最近几根K线内。"
+
+msgid "Screen presets"
+msgstr "屏幕预设"
 
 msgid "Screener"
 msgstr "筛选器"
@@ -5636,6 +5971,9 @@ msgstr "滚动到最新 K 线"
 msgid "Search"
 msgstr "搜索"
 
+msgid "Search (1 credit)"
+msgstr ""
+
 msgid "Search lists"
 msgstr "搜索列表"
 
@@ -5643,6 +5981,12 @@ msgid "Search shows prices"
 msgstr "搜索显示价格"
 
 msgid "Search sources…"
+msgstr ""
+
+msgid "Searching DexScreener…"
+msgstr ""
+
+msgid "Searching Twelve Data…"
 msgstr ""
 
 msgid "Seasonality"
@@ -5653,6 +5997,9 @@ msgstr "秒"
 
 msgid "Secret key"
 msgstr "私密密钥"
+
+msgid "Sections"
+msgstr "板块"
 
 msgid "Secure connection failed"
 msgstr "安全连接失败"
@@ -5687,8 +6034,17 @@ msgstr "发送测试邮件"
 msgid "Send a test message"
 msgstr "发送测试消息"
 
+msgid "Send a test notification"
+msgstr "发送测试通知"
+
+msgid "Send alerts to my phone"
+msgstr "将提醒发送到我的手机"
+
 msgid "Send backward"
 msgstr "下移一层"
+
+msgid "Send the mobile notice"
+msgstr "发送移动通知"
 
 msgid "Send to"
 msgstr "发送到"
@@ -5704,6 +6060,9 @@ msgstr "已发送。请查看 Telegram。"
 
 msgid "Sent. Check your inbox."
 msgstr "已发送，请查看收件箱。"
+
+msgid "Sent. Check your phone."
+msgstr "已发送。请查看手机。"
 
 msgid "Seoul"
 msgstr "首尔"
@@ -5734,6 +6093,12 @@ msgstr "请先在 设置 → 通知 中设置邮件。"
 
 msgid "Set up email in Settings → Notifications."
 msgstr "请在 设置 → 通知 中设置邮件。"
+
+msgid "Set up mobile notifications in Settings → Notifications first."
+msgstr "请先在设置 → 通知中设置移动通知。"
+
+msgid "Set up mobile notifications in Settings → Notifications."
+msgstr "请在设置 → 通知中设置移动通知。"
 
 msgid "Settings"
 msgstr "设置"
@@ -5801,6 +6166,9 @@ msgstr "空头持仓"
 msgid "Short {0}"
 msgstr "空头 {0}"
 
+msgid "Shortcuts"
+msgstr "快捷方式"
+
 msgid "Shortcuts draw at the pointer"
 msgstr "快捷键在指针处绘图"
 
@@ -5857,6 +6225,9 @@ msgstr "显示品种图标"
 
 msgid "Show the drawing toolbar"
 msgstr "显示绘图工具栏"
+
+msgid "Show this menu"
+msgstr "显示此菜单"
 
 msgid "Show turnover"
 msgstr "显示成交额"
@@ -6010,8 +6381,17 @@ msgstr "来源"
 msgid "Source code"
 msgstr "源代码"
 
+msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr ""
+
+msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
+msgstr ""
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
+
+msgid "Special cars only: local market against origin, planned"
+msgstr "仅特别的：本地市场与产地对比，待定"
 
 msgid "Special hours"
 msgstr "特别时间"
@@ -6033,6 +6413,9 @@ msgstr "体育日"
 
 msgid "Spot"
 msgstr "现货"
+
+msgid "Spot prices, the crypto map and on-chain series in the local database"
+msgstr "现货价格、加密地图和本地数据库中的 on-chain 序列"
 
 msgid "Spread {0}"
 msgstr "价差 {0}"
@@ -6127,8 +6510,14 @@ msgstr "股票"
 msgid "Stocks and forex"
 msgstr ""
 
+msgid "Stocks and indices"
+msgstr "股票与指数"
+
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "来自 B3 的股票、FII 和 ETF，延迟 15 分钟。搜索 PETR4 这样的代码即可。"
+
+msgid "Stocks, crypto, bonds, currencies and every other asset family"
+msgstr "股票、加密、货币和所有其他资产类别"
 
 msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
 msgstr "图表上的股票、指数和外汇在市场开盘期间每 10 秒更新一次，1 分钟图现在每次更新都会跟着变动。"
@@ -6339,6 +6728,9 @@ msgstr "模板"
 
 msgid "Templates that keep the text"
 msgstr "保留文字的模板"
+
+msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
+msgstr "在上一次会议确认之前为暂定。2027年10月是无决定的会议。"
 
 msgid "Text"
 msgstr "文字"
@@ -6583,6 +6975,9 @@ msgstr "星期四"
 msgid "Tick the inputs to vary."
 msgstr "请勾选要变化的参数。"
 
+msgid "Ticker or company (US only)…"
+msgstr ""
+
 msgid "Tidier positions"
 msgstr "更简明的持仓"
 
@@ -6618,6 +7013,9 @@ msgstr "今日在指数中的权重"
 
 msgid "Tokelau"
 msgstr "托克劳"
+
+msgid "Token, pair or address…"
+msgstr ""
 
 msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OANDA:EURUSD."
 msgstr "令牌：OANDA → My Services → Manage API Access。使用 OANDA:EURUSD 这样的代码。"
@@ -6757,6 +7155,15 @@ msgstr "周二"
 msgid "Tuesday"
 msgstr "星期二"
 
+msgid "Turn it on to make your channel"
+msgstr "打开以创建您的频道"
+
+msgid "Turn it on to make your secret"
+msgstr "打开它以创建您的密钥"
+
+msgid "Turn mobile notifications on first."
+msgstr "请先打开移动通知。"
+
 msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
 msgstr "在策略的属性中打开K线放大器，它的止损和限价单会沿着每根K线内的更小K线成交，与 TradingView 相同。"
 
@@ -6781,10 +7188,26 @@ msgstr "成交额（估算）"
 msgid "Turnover on the Volume indicator"
 msgstr "成交量指标显示成交额"
 
+#, message
+msgid "Twelve Data daily credit limit reached (800/day on Basic, resets at midnight UTC). Stored daily bars remain available offline."
+msgstr ""
+
+#, message
+msgid "Twelve Data in OpenDesk loads daily bars only; weekly and monthly are derived locally."
+msgstr ""
+
 msgid "Twelve Data refused the key. Check it and save again."
 msgstr ""
 
-msgid "Twelve Data · stocks and forex (optional)"
+#, message
+msgid "Twelve Data returned no usable daily bars for this symbol."
+msgstr ""
+
+#, message
+msgid "Twelve Data returned {ticker} in {currency}, not USD; this cut only loads US listings."
+msgstr ""
+
+msgid "Twelve Data · US stocks and ETFs, daily (optional)"
 msgstr ""
 
 msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
@@ -6805,6 +7228,10 @@ msgstr "输入数字"
 msgid "Type a position's prices"
 msgstr "输入持仓价格"
 
+#, message
+msgid "Type a ticker or company name to search Twelve Data."
+msgstr ""
+
 msgid "Type anywhere"
 msgstr "随处输入"
 
@@ -6820,6 +7247,12 @@ msgstr ""
 msgid "US index futures"
 msgstr "美国股指期货"
 
+msgid "US inflation (CPI)"
+msgstr "美国通胀（CPI）"
+
+msgid "US jobs report (Employment Situation)"
+msgstr "美国就业报告（Employment Situation）"
+
 msgid "US large caps"
 msgstr "美国大盘股"
 
@@ -6827,6 +7260,9 @@ msgid "US macro and cycle"
 msgstr ""
 
 msgid "US macro · FRED (official releases)"
+msgstr ""
+
+msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
 
 msgid "USA"
@@ -6837,6 +7273,9 @@ msgstr "终极震荡指标"
 
 msgid "Undo"
 msgstr "撤销"
+
+msgid "Unexpected reply from the watcher"
+msgstr "watcher的意外回复"
 
 msgid "Ungroup"
 msgstr "取消编组"
@@ -6877,6 +7316,9 @@ msgstr "涨跌长度"
 msgid "Upcoming"
 msgstr "即将到来"
 
+msgid "Upcoming US data releases from FRED, beside the macro strip"
+msgstr "FRED 即将发布的美国数据，在经济条旁边"
+
 msgid "Upcoming US releases · FRED calendar"
 msgstr ""
 
@@ -6897,6 +7339,9 @@ msgstr "在图表上更新"
 
 msgid "Update to {0}"
 msgstr "更新到 {0}"
+
+msgid "Update with current screen"
+msgstr "用当前屏幕更新"
 
 #, message
 msgid "Updated {file} on the chart."
@@ -6963,6 +7408,9 @@ msgstr "Upstox：此品种没有报价。"
 msgid "Uptrend Highlighter"
 msgstr "上升趋势高亮"
 
+msgid "Urgent"
+msgstr "很急"
+
 msgid "Use Exponential MA"
 msgstr "使用指数均线"
 
@@ -6987,6 +7435,15 @@ msgstr "正在使用电脑的代理：{u}"
 #, message
 msgid "Using {0}."
 msgstr "正在使用 {0}。"
+
+msgid "Usual hours only: holidays are not included"
+msgstr "仅通常时间：不含节假日"
+
+msgid "Usual hours: closed"
+msgstr "通常时间：已收盘"
+
+msgid "Usual hours: open"
+msgstr "通常时间：开盘中"
 
 msgid "Usually moves markets a lot"
 msgstr "通常对市场影响很大"
@@ -7035,6 +7492,9 @@ msgstr "数值"
 
 msgid "Vancouver"
 msgstr "温哥华"
+
+msgid "Vehicles"
+msgstr "交通"
 
 msgid "Vert grid lines"
 msgstr "垂直网格线"
@@ -7132,6 +7592,15 @@ msgstr "华盛顿诞辰"
 msgid "Watch"
 msgstr "监视"
 
+msgid "Watch my mobile alerts while the computer is off"
+msgstr "电脑关机时查看我的移动警报"
+
+msgid "Watcher URL"
+msgstr "watcher URL"
+
+msgid "Watcher secret"
+msgstr "watcher密钥"
+
 msgid "Watches the first {MAX_LIST} symbols."
 msgstr "监视前 {MAX_LIST} 个品种。"
 
@@ -7174,11 +7643,23 @@ msgstr "暂时等权：有成分股缺少股本数据。"
 msgid "Weighting"
 msgstr "加权方式"
 
+msgid "Welcome"
+msgstr "你好"
+
 msgid "What do you trade?"
 msgstr "你交易什么？"
 
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
+
+msgid "What is connected, when it last synced, and your keys on this PC only"
+msgstr "连接了什么、上次同步时间，以及只在这台电脑上的密钥"
+
+msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
+msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
+
+msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
+msgstr "离开本机的内容：通知的标题、短文本、优先级和类别，发送到 ntfy.sh，它会缓存12小时，每天允许250条通知。使用 Google Play 应用时，文本也可能经过 Google 的通知服务。没有端到端加密，也没有送达保证，因此通知从不包含余额、地址、密钥或仓位大小。您的提醒、规则和数据都保留在本机。"
 
 msgid "What was here is saved in the backups folder."
 msgstr "原有内容已保存在备份文件夹中。"
@@ -7191,6 +7672,9 @@ msgstr ""
 
 msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
 msgstr "当 Webhook、Telegram 消息或邮件没有送达时，警报所在行会显示原因，直到恢复正常。"
+
+msgid "When it happens"
+msgstr "发生时"
 
 msgid "When it's"
 msgstr "条件"
@@ -7236,6 +7720,9 @@ msgstr "盈利交易"
 
 msgid "With an OANDA key, every instrument your account trades is in search. IBKR finds stocks outside the US too, and Settings → Data providers says when a key doesn't work."
 msgstr "有 OANDA 密钥时，账户可交易的每个品种都能搜索到。IBKR 也能找到美国以外的股票，设置 → 数据提供商会在密钥无效时告诉你。"
+
+msgid "With monitor"
+msgstr "带显示器"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "当新图表设为复制时，扩大布局会复制当前图表，而不是找回旧的空单元格。"
@@ -7362,6 +7849,9 @@ msgstr "每年"
 msgid "Yes, reset"
 msgstr "是，重置"
 
+msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
+msgstr "今天是收益率曲线与利差；美联储利率概率（FedWatch 风格）待定"
+
 msgid "Your Fib levels and drawing templates"
 msgstr "自定义 Fib 价位和绘图模板"
 
@@ -7383,8 +7873,17 @@ msgstr "电脑的代理没有响应"
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "你的常用图表样式。它适用于整个应用中的所有图表"
 
+msgid "Your layout and active symbol, as you left them"
+msgstr "你的布局和当前代码，保持你离开时的样子"
+
 msgid "Your own index and ratios"
 msgstr ""
+
+msgid "Your own indicators, formulas and indices"
+msgstr "你自己的指标、公式和指数"
+
+msgid "Your own indices"
+msgstr "你自己的指数"
 
 msgid "Your own shortcuts"
 msgstr "自定义快捷键"
@@ -7445,6 +7944,9 @@ msgstr "上穿"
 
 msgid "crossed below"
 msgstr "下穿"
+
+msgid "date only, no hour given"
+msgstr "仅日期，未给出时间"
 
 msgid "delay unknown"
 msgstr ""
@@ -7508,6 +8010,9 @@ msgstr "对数"
 
 msgid "low"
 msgstr "最低"
+
+msgid "now"
+msgstr "现在"
 
 msgid "official releases"
 msgstr ""
@@ -7609,6 +8114,9 @@ msgstr "{0} 没有可尝试的值。"
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} 有未保存的更改：再次关闭将放弃。"
 
+msgid "{0} hours"
+msgstr "{0}小时"
+
 msgid "{0} left"
 msgstr "剩余{0}"
 
@@ -7656,6 +8164,9 @@ msgstr "{0} {1} {2} @ {3}"
 #, message
 msgid "{0} {p}. Paste it into a folder with Ctrl+V."
 msgstr "{0} {p}。用 Ctrl+V 粘贴到文件夹。"
+
+msgid "{0} · date only, no hour given"
+msgstr "{0} · 仅日期，未给出时间"
 
 msgid "{0} · {1} symbols"
 msgstr "{0} · {1} 个品种"
@@ -7753,14 +8264,44 @@ msgstr "{file} 不在脚本文件夹中"
 msgid "{here} and above"
 msgstr "{here} 及以上"
 
+msgid "{hours} hours"
+msgstr "{hours}小时"
+
 msgid "{h} h {mm} min"
 msgstr "{h}小时{mm}分"
+
+msgid "{h} hours"
+msgstr "{h}小时"
+
+#, message
+msgid "{label}: new value"
+msgstr "{label}：新值"
+
+#, message
+msgid "{label}: no new value for {hours} hours"
+msgstr "{label}：{hours}小时无新值"
+
+#, message
+msgid "{label}: scheduled event"
+msgstr "{label}：预定的日程"
 
 msgid "{left} left"
 msgstr "剩余 {left}"
 
 msgid "{mm} min"
 msgstr "{mm}分钟"
+
+msgid "{m} min ago"
+msgstr "{m}分钟前"
+
+msgid "{m} minutes"
+msgstr "{m}分钟"
+
+msgid "{m} minutes after"
+msgstr "{m}分钟后"
+
+msgid "{m} minutes before the event"
+msgstr "日程前{m}分钟"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -7806,6 +8347,9 @@ msgstr "{n} 次"
 msgid "{n} weeks"
 msgstr "{n} 周"
 
+msgid "{n} workspaces"
+msgstr "{n} 个工作区"
+
 msgid "{n}{plus} yr"
 msgstr "{n}{plus} 年"
 
@@ -7814,6 +8358,9 @@ msgstr "{n}{plus} 年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"
+
+msgid "{ready} of {total} doors open"
+msgstr "{total} 个中已开 {ready} 个"
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED and BGeometrics need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
@@ -7876,516 +8423,5 @@ msgstr "在图表的 {n} 根 K 线上，{w} 个窗口 × {p} 次运行。"
 msgid "{w}px"
 msgstr ""
 
-msgid "1 hour after"
-msgstr "1小时后"
-
-msgid "15 minutes after"
-msgstr "15分钟后"
-
-msgid "30 minutes before the event"
-msgstr "提前30分钟"
-
-msgid "Alert on this data"
-msgstr "对此数据设置提醒"
-
-msgid "Also with the computer off"
-msgstr "电脑关机时也可以"
-
-msgid "Also with the computer off, once the watcher is set up."
-msgstr "设置好监视器后，电脑关机时也可以。"
-
-msgid "Channel"
-msgstr "频道"
-
-msgid "Copied."
-msgstr "已复制。"
-
-msgid "Copy channel"
-msgstr "复制频道"
-
-#, message
-msgid "Couldn't save the channel in your keychain: {e}"
-msgstr "无法将频道保存到钥匙串：{e}"
-
-msgid "Data stopped"
-msgstr "数据已停止"
-
-msgid "Enter a value."
-msgstr "请输入一个值。"
-
-msgid "High"
-msgstr "高"
-
-msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
-msgstr "在手机上安装 ntfy 应用，订阅上面的频道，然后在每个需要送达的提醒中打开“移动端”。频道名是仅有的密码：知道它的人都能读取这些通知，请像对待密码一样对待它。它在本机生成并保存在您的钥匙串中。"
-
-msgid "Last mobile alert delivered · {when}"
-msgstr "上次移动提醒已送达 · {when}"
-
-msgid "Last mobile alert failed · {when} · {0}"
-msgstr "上次移动提醒失败 · {when} · {0}"
-
-msgid "Low"
-msgstr "低"
-
-msgid "Mobile"
-msgstr "移动端"
-
-msgid "Mobile (ntfy)"
-msgstr "移动端 (ntfy)"
-
-msgid "Mobile alerts work."
-msgstr "移动提醒正常工作。"
-
-msgid "Mobile priority"
-msgstr "移动提醒优先级"
-
-msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
-msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止工作。"
-
-msgid "New value"
-msgstr "新值"
-
-msgid "No new value for"
-msgstr "长时间无新值"
-
-msgid "No quiet time"
-msgstr "无静默时间"
-
-msgid "Normal"
-msgstr "普通"
-
-msgid "Only with the computer on"
-msgstr "仅电脑开机时"
-
-msgid "Only with the computer on."
-msgstr "仅电脑开机时。"
-
-msgid "OpenDesk Terminal test"
-msgstr "OpenDesk Terminal 测试"
-
-msgid "Quiet between repeats"
-msgstr "重复之间的静默"
-
-msgid "Regenerate channel"
-msgstr "重新生成频道"
-
-msgid "Send a test notification"
-msgstr "发送测试通知"
-
-msgid "Send alerts to my phone"
-msgstr "将提醒发送到我的手机"
-
-msgid "Send the mobile notice"
-msgstr "发送移动通知"
-
-msgid "Sent. Check your phone."
-msgstr "已发送。请查看手机。"
-
-msgid "Set up mobile notifications in Settings → Notifications first."
-msgstr "请先在设置 → 通知中设置移动通知。"
-
-msgid "Set up mobile notifications in Settings → Notifications."
-msgstr "请在设置 → 通知中设置移动通知。"
-
-msgid "Turn it on to make your channel"
-msgstr "打开以创建您的频道"
-
-msgid "Turn mobile notifications on first."
-msgstr "请先打开移动通知。"
-
-msgid "Urgent"
-msgstr "很急"
-
-msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
-msgstr "离开本机的内容：通知的标题、短文本、优先级和类别，发送到 ntfy.sh，它会缓存12小时，每天允许250条通知。使用 Google Play 应用时，文本也可能经过 Google 的通知服务。没有端到端加密，也没有送达保证，因此通知从不包含余额、地址、密钥或仓位大小。您的提醒、规则和数据都保留在本机。"
-
-msgid "When it happens"
-msgstr "发生时"
-
-msgid "{0} hours"
-msgstr "{0}小时"
-
-msgid "{hours} hours"
-msgstr "{hours}小时"
-
-msgid "{h} hours"
-msgstr "{h}小时"
-
-#, message
-msgid "{label}: new value"
-msgstr "{label}：新值"
-
-#, message
-msgid "{label}: no new value for {hours} hours"
-msgstr "{label}：{hours}小时无新值"
-
-msgid "{m} minutes"
-msgstr "{m}分钟"
-
-msgid "{m} minutes after"
-msgstr "{m}分钟后"
-
-msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
-msgstr "watcher设置好后，此列表中的某些品种在电脑关机时也可以。"
-
-msgid "Copy secret"
-msgstr "复制密钥"
-
-#, message
-msgid "Couldn't save the secret in your keychain: {e}"
-msgstr "无法将密钥保存到您的钥匙串：{e}"
-
-msgid "Deploy the watcher in your own free Cloudflare account first (the step-by-step guide is watcher/README.md in the project), put the secret above in Cloudflare as its WATCHER_SECRET, then paste the URL it shows here. While this computer is awake it gives the watcher a sign of life every minute and the watcher stays quiet; after about three minutes without one, the watcher checks your rules every minute and sends the notice through the same ntfy channel."
-msgstr "先在您自己的免费 Cloudflare 账户中设置watcher（分步指南在项目的 watcher/README.md 中），将上面的密钥放入 Cloudflare 作为其 WATCHER_SECRET，然后将它显示的 URL 粘贴到这里。当这台电脑醒着时，它每分钟给watcher一个生命信号，watcher保持安静；大约三分钟没有信号后，watcher每分钟检查您的规则，并通过同一 ntfy 频道发送通知。"
-
-
-msgid "Last watcher sync failed · {when} · {0}"
-msgstr "上次watcher同步失败 · {when} · {0}"
-
-msgid "Last watcher sync · {when} · {0} rules watched outside"
-msgstr "上次watcher同步 · {when} · {0} 条规则在外部查看"
-
-#, message
-msgid "New secret made. Put it in Cloudflare as the WATCHER_SECRET secret, then sync again."
-msgstr "已创建新密钥。将其放入 Cloudflare 作为 WATCHER_SECRET 密钥，然后再次同步。"
-
-#, message
-msgid "Paste the watcher URL Cloudflare showed after deploying."
-msgstr "粘贴 Cloudflare 在设置后显示的watcher URL。"
-
-msgid "Regenerate secret"
-msgstr "重新生成密钥"
-
-msgid "Save and sync"
-msgstr "保存并同步"
-
-#, message
-msgid "Saved. Syncing…"
-msgstr "已保存。正在同步…"
-
-msgid "Turn it on to make your secret"
-msgstr "打开它以创建您的密钥"
-
-#, message
-msgid "Unexpected reply from the watcher"
-msgstr "watcher的意外回复"
-
-msgid "Watch my mobile alerts while the computer is off"
-msgstr "电脑关机时查看我的移动警报"
-
-msgid "Watcher URL"
-msgstr "watcher URL"
-
-msgid "Watcher secret"
-msgstr "watcher密钥"
-
-
-msgid "%A %-d %B %Y"
-msgstr "%Y年%-m月%-d日 %A"
-
-msgid "Available"
-msgstr "可用"
-
-msgid "Bonds and rates"
-msgstr "利率"
-
-msgid "Built-in indicators and your own scripts on the chart"
-msgstr "图表上的内置指标和你自己的脚本"
-
-msgid "Connections and keys"
-msgstr "连接与密钥"
-
-msgid "Cryptocurrencies"
-msgstr "加密货币"
-
-msgid "Currencies"
-msgstr "货币"
-
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "美国、ES 和欧元区的周期数据库，附来源"
-
-msgid "Data"
-msgstr "数据"
-
-msgid "Data calendar"
-msgstr "数据日历"
-
-msgid "Data providers and APIs, their cost, connections and keys"
-msgstr "数据提供商与 API、其费用、连接和密钥"
-
-msgid "Derivatives"
-msgstr "期货类"
-
-msgid "Energy, metals and agriculture, once a free source is wired in"
-msgstr "能源、金属和农产品，待免费数据源接入后"
-
-msgid "Equal-weighted baskets of symbols, chartable like any symbol"
-msgstr "等权重代码组合，可像任何代码一样绘图"
-
-msgid "Every source, filterable by Macro / TradFi / Crypto and by cost"
-msgstr "每个来源，可按 Macro / TradFi / 加密和费用筛选"
-
-msgid "Exchange rates and currency pairs, once a free source is wired in"
-msgstr "汇率与货币对，待免费数据源接入后"
-
-msgid "Formulas and spreads"
-msgstr "公式与价差"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "期货与永续合约，待免费数据源接入后"
-
-msgid "Hide this menu"
-msgstr "隐藏此菜单"
-
-msgid "Home"
-msgstr "主页"
-
-msgid "Home directory"
-msgstr "主页目录"
-
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "ES 和美国的住所价格指数与可比项，待定"
-
-msgid "Lab"
-msgstr "实验室"
-
-msgid "Local preferences"
-msgstr "本地偏好"
-
-msgid "Macro and cycle"
-msgstr "经济与周期"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "经济与周期、数据日历和公司基本面"
-
-msgid "No account: preferences and keys stay on this PC"
-msgstr "无账户：偏好和密钥只留在这台电脑上"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "期权与波动率，待免费数据源接入后"
-
-msgid "Options"
-msgstr "期权"
-
-msgid "Partial"
-msgstr "部分"
-
-msgid "Planned"
-msgstr "待定"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "待定：尚未接入免费数据源，因此这里没有可显示的内容。落地后会出现在这个目录中。"
-
-msgid "Price and data alerts, also to your phone"
-msgstr "价格与数据提醒，也发送到你的手机"
-
-msgid "Providers and APIs"
-msgstr "提供商与 API"
-
-msgid "Ratios and differences between symbols, like A/B in the search"
-msgstr "代码之间的比率与差，如搜索中的 A/B"
-
-msgid "Real estate"
-msgstr "不动产"
-
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "美国公司的 SEC 报告：利润、报表和比率"
-
-msgid "Saved screen arrangements, like laptop-only and with-monitor"
-msgstr "已保存的屏幕布局，如仅笔记本和带显示器"
-
-msgid "Screen presets"
-msgstr "屏幕预设"
-
-msgid "Sections"
-msgstr "板块"
-
-msgid "Shortcuts"
-msgstr "快捷方式"
-
-msgid "Show this menu"
-msgstr "显示此菜单"
-
-msgid "Special cars only: local market against origin, planned"
-msgstr "仅特别的：本地市场与产地对比，待定"
-
-msgid "Spot prices, the crypto map and on-chain series in the local database"
-msgstr "现货价格、加密地图和本地数据库中的 on-chain 序列"
-
-msgid "Stocks and indices"
-msgstr "股票与指数"
-
-msgid "Stocks, crypto, bonds, currencies and every other asset family"
-msgstr "股票、加密、货币和所有其他资产类别"
-
-msgid "US stocks and indices today, with the market map and watchlists"
-msgstr "今天是美国股票与指数，附市场地图和自选列表"
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FRED 即将发布的美国数据，在经济条旁边"
-
-msgid "Usual hours only: holidays are not included"
-msgstr "仅通常时间：不含节假日"
-
-msgid "Usual hours: closed"
-msgstr "通常时间：已收盘"
-
-msgid "Usual hours: open"
-msgstr "通常时间：开盘中"
-
-msgid "Vehicles"
-msgstr "交通"
-
-msgid "Welcome"
-msgstr "你好"
-
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "连接了什么、上次同步时间，以及只在这台电脑上的密钥"
-
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr "今天是收益率曲线与利差；美联储利率概率（FedWatch 风格）待定"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "你的布局和当前代码，保持你离开时的样子"
-
-msgid "Your own indicators, formulas and indices"
-msgstr "你自己的指标、公式和指数"
-
-msgid "Your own indices"
-msgstr "你自己的指数"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total} 个中已开 {ready} 个"
-
 msgid "← Home"
 msgstr "← 主页"
-
-msgid "1 workspace"
-msgstr "1 个工作区"
-
-msgid "Apply"
-msgstr "应用"
-
-msgid "Built-in"
-msgstr "内置"
-
-msgid "Laptop only"
-msgstr "仅笔记本"
-
-msgid "Manage presets"
-msgstr "管理预设"
-
-msgid "No presets yet"
-msgstr "尚无预设"
-
-msgid "Preset name"
-msgstr "预设名称"
-
-msgid "Save current screen as a preset"
-msgstr "将当前屏幕保存为预设"
-
-msgid "Update with current screen"
-msgstr "用当前屏幕更新"
-
-msgid "With monitor"
-msgstr "带显示器"
-
-msgid "{n} workspaces"
-msgstr "{n} 个工作区"
-
-msgid "1 day after"
-msgstr "1天后"
-
-msgid "1 day before the event"
-msgstr "日程前1天"
-
-msgid "1 hour before the event"
-msgstr "日程前1小时"
-
-msgid "15 minutes before the event"
-msgstr "日程前15分钟"
-
-msgid "30 minutes after"
-msgstr "30分钟后"
-
-msgid "Alert on this event"
-msgstr "此日程的提醒"
-
-msgid "Also with the computer off, with the dates last synced; a reschedule while it is off is seen when it returns."
-msgstr "即使电脑关机，也会使用最后同步的日期；关机期间的改期会在电脑回来时看到。"
-
-msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
-msgstr "决定于法兰克福时间14:15公布，新闻发布会于14:45举行。"
-
-msgid "Event"
-msgstr "日程"
-
-msgid "Every occurrence"
-msgstr "每次发生时"
-
-msgid "FRED gives the date only, no hour."
-msgstr "FRED只给出日期，没有时间。"
-
-msgid "FRED publishes the date only, no hour: the notice is for that day, never an exact time."
-msgstr "FRED只公布日期，没有时间：通知针对那一天，绝不是确切时间。"
-
-msgid "Fed rate decision (FOMC)"
-msgstr "美联储利率决定（FOMC）"
-
-msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
-msgstr "如果电脑当时关机，通知最多可能迟到12小时并会说明；超过后将被跳过。"
-
-msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
-msgstr "它可以监控Binance和Coinbase的现货价格与变动、欧洲央行和Eurostat的序列、Coin Metrics的BTC/ETH序列，以及预定的经济日程（央行决定、重要发布和FRED日历日期），并在日程之前、之时或之后通知。FRED序列、BGeometrics、DeFiLlama、股票、指数、永续合约、绘制线、指标和脚本仅在电脑开机时可用，每个提醒都会说明说明。"
-
-msgid "Next: {0} · {1}"
-msgstr "下一次：{0} · {1}"
-
-msgid "No upcoming date is known for this event yet."
-msgstr "此日程尚无已知的未来日期。"
-
-msgid "Official schedule checked {0}; known until {1}."
-msgstr "官方日历已于{0}核查；已知至{1}。"
-
-msgid "One alert, one moment: for a notice before and another after, create a second alert."
-msgstr "一个提醒，一个时刻：如需日程前和日程后各通知一次，请创建第二个提醒。"
-
-msgid "Only the next one"
-msgstr "仅下一次"
-
-msgid "Released at 08:30 Eastern Time."
-msgstr "于东部时间08:30发布。"
-
-msgid "Scheduled macro events"
-msgstr "预定的经济日程"
-
-msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
-msgstr "在上一次会议确认之前为暂定。2027年10月是无决定的会议。"
-
-msgid "US inflation (CPI)"
-msgstr "美国通胀（CPI）"
-
-msgid "US jobs report (Employment Situation)"
-msgstr "美国就业报告（Employment Situation）"
-
-msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
-msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
-
-msgid "date only, no hour given"
-msgstr "仅日期，未给出时间"
-
-msgid "now"
-msgstr "现在"
-
-msgid "{0} · date only, no hour given"
-msgstr "{0} · 仅日期，未给出时间"
-
-msgid "{label}: scheduled event"
-msgstr "{label}：预定的日程"
-
-msgid "{m} min ago"
-msgstr "{m}分钟前"
-
-msgid "{m} minutes before the event"
-msgstr "日程前{m}分钟"

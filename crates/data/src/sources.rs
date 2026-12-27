@@ -548,16 +548,16 @@ pub const CATALOG: &[Source] = &[
         "twelvedata",
         "Twelve Data",
         Block::StocksForex,
-        &[Category::TradFi, Category::Crypto],
+        &[Category::TradFi],
         CostClass::PaidWithFree,
-        "US stocks/ETF, forex and crypto from one API",
-        "US stocks, forex, crypto",
-        Timing::RealTime,
+        "US stocks and ETFs, daily bars (TD:SPY, TD:QQQ, TD:DIA, TD:IWM are ETFs, not official indices)",
+        "US stocks and ETFs, daily",
+        Timing::Historical,
         "Free Basic key; paid plans above",
-        "8 credits/minute, 800/day",
-        "Basic is internal/non-display use only: not for showing or storing as a feed",
+        "8 credits/minute, 800/day (UTC); 1 credit per search or symbol",
+        "Basic is internal/personal use: local storage allowed, no showing third parties, no export or redistribution",
         true,
-        false,
+        true,
     ),
     src(
         "finnhub",
@@ -1018,7 +1018,9 @@ pub fn state(
     {
         return State::Error { message: m.to_string() };
     }
-    if check.is_none() && last_sync_ok_ms == 0 {
+    if last_sync_ok_ms == 0 {
+        // A saved key, even one that passed its check, is not a
+        // connection: only a real sync earns "connected".
         return State::KeySaved;
     }
     State::Connected {
@@ -1040,7 +1042,9 @@ pub fn check_coingecko(key: &str) -> Result<()> {
 }
 
 /// Same for a Twelve Data Basic key (`api_usage` costs no credits
-/// worth counting and proves the key). Adapter not wired yet.
+/// worth counting and proves the key). The daily US stock/ETF
+/// adapter is `twelvedata`; this check alone never marks the
+/// source connected (only a real sync does).
 pub fn check_twelvedata(key: &str) -> Result<()> {
     let auth = format!("apikey {key}");
     provider::get_json_with(
@@ -1204,6 +1208,17 @@ mod tests {
             state(bgeo, true, None, 0, Some("refused")),
             State::Error { .. }
         ));
+        // Twelve Data: implemented for US daily bars; a saved key
+        // that checks out is still only pending until a real sync.
+        let td = source("twelvedata").unwrap();
+        assert!(td.implemented && td.needs_key);
+        assert_eq!(state(td, false, None, 0, None), State::NoKey);
+        assert_eq!(state(td, true, Some(Ok(())), 0, None), State::KeySaved);
+        assert_eq!(
+            state(td, true, Some(Ok(())), 789, None),
+            State::Connected { last_ok_ms: 789 }
+        );
+        assert!(td.licence.contains("no export"));
         let ecb = source("ecb").unwrap();
         assert_eq!(state(ecb, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(ecb, false, None, 0, Some("503")), State::Error { .. }));

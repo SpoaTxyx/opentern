@@ -45,6 +45,7 @@ pub mod registry;
 pub mod resample;
 pub mod sec;
 pub mod sources;
+pub mod twelvedata;
 pub mod upstox;
 pub mod yahoo;
 
