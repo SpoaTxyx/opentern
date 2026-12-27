@@ -22,6 +22,7 @@ use crate::europe;
 use crate::fred::{self, Observation};
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
+use crate::treasury;
 use opentern_core::{Bar, Symbol, Timeframe};
 use rusqlite::{Connection, params};
 use std::path::{Path, PathBuf};
@@ -383,6 +384,35 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, eia::CATALOG.iter().map(|s| s.id).collect(), &["eia"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Treasury bonds catalogue the same way,
+    /// seeding its `od_source` and terms rows first.
+    pub fn register_treasury_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_treasury_sources(&tx)?;
+        for s in treasury::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, treasury::CATALOG.iter().map(|s| s.id).collect(), &["us-treasury"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1143,6 +1173,42 @@ fn seed_eia_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the Treasury `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the EIA ones). U.S. government
+/// data: reuse, local storage and personal export allowed
+/// with attribution. CME FedWatch gets no row: nothing of
+/// CME's is stored, it stays a manual web tool.
+fn seed_treasury_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('us-treasury', 'US Treasury', 'U.S. Department of the Treasury', 'api_free_key',
+             'https://home.treasury.gov/treasury-daily-interest-rate-xml-feed', 'public_no_key', 0, 'free', 'active',
+             NULL, 'us-treasury', 'us-treasury',
+             '34 series de bonos en history.db legacy; id legacy = simbolo (UST:10Y); curva par nominal/real y bills diarios sin clave, breakevens y spreads derivados en local. CME FedWatch manual, nada de CME se guarda.',
+             '2026-12-27T00:00:00Z', '2026-12-27T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Datos del gobierno de EE. UU. con atribucion (comprobado 2026-12-27)',
+                'https://home.treasury.gov/treasury-daily-interest-rate-xml-feed', NULL, '2026-12-27T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Department of the Treasury.',
+                'almacenamiento_local_sin_plazo',
+                'XML diario sin clave: curva par nominal desde 1990, real TIPS desde 2003, bills desde 2002; una peticion por dataset y ano, espaciadas, backfill una vez y luego ano actual y anterior como mucho dos veces al dia. Breakevens y spreads derivados en local y etiquetados. CME prohibe scraping y su API FedWatch es de pago: probabilidades no automatizadas.'
+         FROM od_source WHERE code = 'us-treasury';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1181,7 +1247,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                 CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
-                       OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' THEN ls.id
+                       OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1200,13 +1266,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1223,6 +1289,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
                      WHEN ls.id LIKE 'EIA:%' THEN 'eia'
+                     WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1335,7 +1402,7 @@ impl FredSeries {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
                  (FRED, BGeometrics and EIA need your free key in Settings → \
-                 Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+                 Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
             )));
         }
         Ok(bars)
@@ -1690,6 +1757,76 @@ pub fn update_eia(key: &str) -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(1_000));
     }
     h.record_sync("eia", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the Treasury bonds catalogue (no key) if stale:
+/// one spaced request per dataset-year. The first run
+/// backfills every published year (nominal from 1990, real
+/// from 2003, bills from 2002), storing each year as it
+/// lands and remembering how far it got in `app_meta`, so
+/// closing the app mid-backfill resumes instead of silently
+/// keeping a partial history. Once backfilled, only the
+/// current and previous year refresh (revisions), at most
+/// twice a day. Breakevens and spreads are then derived
+/// from the stored legs, costing no request. A failure on
+/// one dataset-year is recorded and does not stop the rest.
+/// Runs on the caller's thread.
+pub fn update_treasury() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_treasury_catalog()?;
+    let now = crate::provider::now_ms();
+    let this_year: i64 = today_utc(now)[..4].parse().unwrap_or(2026);
+    let backfilled = treasury::DATASETS
+        .iter()
+        .all(|(dataset, _)| h.meta_get(&format!("treasury_backfill_{dataset}")).as_deref() == Some("done"));
+    if backfilled && now - h.updated_at("UST:10Y") < STALE_MS {
+        return Ok(0);
+    }
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for (dataset, first_year) in treasury::DATASETS {
+        let key = format!("treasury_backfill_{dataset}");
+        let through: i64 = h.meta_get(&key).and_then(|v| v.parse().ok()).unwrap_or(first_year - 1);
+        let years: Vec<i64> = if h.meta_get(&key).as_deref() == Some("done") {
+            vec![this_year - 1, this_year]
+        } else {
+            (through + 1..=this_year).collect()
+        };
+        for year in years {
+            match treasury::fetch_year(dataset, year) {
+                Ok(by_series) => {
+                    for (id, obs) in &by_series {
+                        if !obs.is_empty() {
+                            h.store(id, obs, now)?;
+                        }
+                    }
+                    done += 1;
+                    if h.meta_get(&key).as_deref() != Some("done") {
+                        h.meta_set(&key, &year.to_string());
+                    }
+                }
+                Err(e) => {
+                    error = Some(e.to_string());
+                    break;
+                }
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1_000));
+        }
+        if error.is_none() && h.meta_get(&key).as_deref() != Some("done") {
+            h.meta_set(&key, "done");
+        }
+    }
+    for s in treasury::CATALOG {
+        if let Some((a, b)) = s.legs {
+            let derived = treasury::difference(&h.observations(a), &h.observations(b));
+            if !derived.is_empty() {
+                h.store(s.id, &derived, now)?;
+                done += 1;
+            }
+        }
+    }
+    h.record_sync("us-treasury", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -2277,5 +2414,36 @@ mod tests {
         );
         let csv = h.export_csv().unwrap();
         assert!(csv.contains("EIA:RWTC,2026-12-23,58.12,"), "{csv}");
+    }
+
+    #[test]
+    fn treasury_catalog_registers_deduplicates_and_exports_with_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_treasury_catalog().unwrap();
+        h.register_treasury_catalog().unwrap();
+        assert_eq!(h.series_count(), treasury::CATALOG.len());
+        let rows = [obs("2026-12-23", 4.93, None), obs("2026-12-24", 4.93, None)];
+        assert_eq!(h.store("UST:10Y", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("UST:10Y", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("UST:10Y").len(), 2);
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'UST:10Y'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("us-treasury", "open_official", 0, 1, 1)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("UST:10Y,2026-12-24,4.93,"), "{csv}");
+        assert!(csv.contains("U.S. Department of the Treasury"), "{csv}");
     }
 }

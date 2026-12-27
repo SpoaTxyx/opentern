@@ -982,6 +982,18 @@ impl App {
                         .size(11.5),
                     );
                 }
+                ui.add_space(6.0);
+                ui.label(
+                    egui::RichText::new(tr(
+                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here.",
+                    ))
+                    .color(t.text3)
+                    .size(11.0),
+                );
+                ui.hyperlink_to(
+                    tr("Open CME FedWatch by hand"),
+                    "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+                );
             });
             ui.vertical(|ui| {
                 ui.label(

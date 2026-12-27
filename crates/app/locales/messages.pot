@@ -947,6 +947,9 @@ msgstr ""
 msgid "Bonds and rates"
 msgstr ""
 
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr ""
+
 msgid "Book"
 msgstr ""
 
@@ -4703,6 +4706,9 @@ msgstr ""
 msgid "Opacity"
 msgstr ""
 
+msgid "Open CME FedWatch by hand"
+msgstr ""
+
 msgid "Open Interest"
 msgstr ""
 
@@ -7291,6 +7297,9 @@ msgstr ""
 msgid "US Markets"
 msgstr ""
 
+msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+msgstr ""
+
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
@@ -7899,9 +7908,6 @@ msgstr ""
 msgid "Yes, reset"
 msgstr ""
 
-msgid "Yield curve and spreads today; Fed rate probabilities (FedWatch style) are planned"
-msgstr ""
-
 msgid "Your Fib levels and drawing templates"
 msgstr ""
 
@@ -8413,7 +8419,7 @@ msgid "{ready} of {total} doors open"
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics and DeFiLlama need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

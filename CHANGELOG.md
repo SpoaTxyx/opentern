@@ -2,6 +2,28 @@
 
 ## Sin publicar
 
+- **Bonos: Tesoro de EE. UU. directo y FedWatch honesto**:
+  sin clave, la curva par nominal completa (1M…30Y, desde
+  1990), la curva real TIPS (5/7/10/20/30Y, desde 2003) y
+  los bills 4–52 semanas en rendimiento equivalente a cupón
+  (desde 2002) del XML diario oficial del Tesoro, como
+  series `UST:` en la base local (`UST:10Y`, `UST:TIPS10Y`,
+  `UST:BILL13W`…), buscables, graficables y patas de ratio,
+  con backfill año a año la primera vez y luego año actual
+  y anterior como mucho dos veces al día. Breakevens
+  (`UST:BE10Y`…) y spreads (`UST:2S10S`, `UST:3M10Y`,
+  `UST:5S30S`) derivados en este ordenador desde las patas
+  del mismo día y etiquetados como cálculo propio. Datos
+  del gobierno de EE. UU. reutilizables citando «Source:
+  U.S. Department of the Treasury». Las probabilidades de
+  la Fed tipo CME FedWatch **no** se automatizan: CME
+  prohíbe el scraping y su API es de pago, y sin futuros
+  Fed Funds gratuitos limpios no se inventan probabilidades;
+  en Investigación queda el enlace manual a la herramienta
+  de CME y la ficha del catálogo lo dice tal cual. La
+  puerta Bonos del menú sigue parcial y lleva a
+  Investigación.
+
 - **Materias primas: energía oficial de la EIA**: con una clave
   gratuita de la EIA (registro en eia.gov/opendata, llega por
   email) en Ajustes → Proveedores de datos, precios spot
