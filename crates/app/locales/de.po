@@ -1093,6 +1093,9 @@ msgstr "Kalender"
 msgid "Callout"
 msgstr "Sprechblase"
 
+msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
+msgstr ""
+
 msgid "Camarilla"
 msgstr "Camarilla"
 
@@ -2191,6 +2194,21 @@ msgstr "EMA-Kreuzung"
 msgid "EMA Length"
 msgstr "EMA-Länge"
 
+#, message
+msgid "EODHD daily call limit reached (20/day on Free, resets at midnight GMT). Stored daily bars remain available offline."
+msgstr ""
+
+#, message
+msgid "EODHD in OpenDesk loads end-of-day bars only; weekly and monthly are derived locally."
+msgstr ""
+
+#, message
+msgid "EODHD returned no usable daily bars for this symbol."
+msgstr ""
+
+msgid "EODHD · Europe and IBEX, daily (optional)"
+msgstr ""
+
 msgid "EOM"
 msgstr ""
 
@@ -2658,6 +2676,9 @@ msgstr ""
 
 msgid "Free float"
 msgstr "Streubesitz"
+
+msgid "Free key: eodhd.com. End-of-day bars for European stocks and ETFs as EOD: symbols (for example EOD:SAN.MC for Santander in Madrid, EOD:SAP.XETRA), adjusted for splits and dividends, with weekly and monthly derived on this computer. The IBEX 35 itself has no clean free feed, so its shortcuts are ETFs tracking it (AMIBX.MC, BBVAI.MC, LYXIB.MC), not the official index. Personal non-commercial use: bars are stored only in this computer's local database, never exported or redistributed. Free limits: 20 calls/day (resets at midnight GMT) and 1 year of history; one search or one symbol costs 1 call, the app counts them, and the key is never checked on its own so no call is wasted. EODHD receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
+msgstr ""
 
 msgid "Free key: fredaccount.stlouisfed.org → API Keys. With it, the app keeps a local historical database of 99 US cycle series (recession, jobs, inflation, rates, credit, housing, liquidity), updated by itself on this computer only: the data and your key never leave it, and nothing is shared or republished. Without it, everything else works as before."
 msgstr ""
@@ -4326,6 +4347,9 @@ msgstr "Neun Sprachen neben Englisch. Es folgt der Systemsprache; eine andere w�
 msgid "Nine more drawing tools"
 msgstr "Neun neue Zeichenwerkzeuge"
 
+msgid "No European stock or ETF found for that search."
+msgstr ""
+
 msgid "No US stock or ETF found for that search."
 msgstr ""
 
@@ -5971,6 +5995,9 @@ msgstr "Zum neuesten Balken scrollen"
 msgid "Search"
 msgstr "Suchen"
 
+msgid "Search (1 call)"
+msgstr ""
+
 msgid "Search (1 credit)"
 msgstr ""
 
@@ -5984,6 +6011,9 @@ msgid "Search sources…"
 msgstr ""
 
 msgid "Searching DexScreener…"
+msgstr ""
+
+msgid "Searching EODHD…"
 msgstr ""
 
 msgid "Searching Twelve Data…"
@@ -6382,6 +6412,9 @@ msgid "Source code"
 msgstr "Quellcode"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
+msgstr ""
+
+msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
 
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
@@ -6975,6 +7008,9 @@ msgstr "Donnerstag"
 msgid "Tick the inputs to vary."
 msgstr "Kreuze die zu variierenden Eingaben an."
 
+msgid "Ticker or company (Europe only)…"
+msgstr ""
+
 msgid "Ticker or company (US only)…"
 msgstr ""
 
@@ -7227,6 +7263,10 @@ msgstr "Zahl tippen"
 
 msgid "Type a position's prices"
 msgstr "Preise einer Position eingeben"
+
+#, message
+msgid "Type a ticker or company name to search EODHD."
+msgstr ""
 
 #, message
 msgid "Type a ticker or company name to search Twelve Data."
@@ -8387,6 +8427,10 @@ msgstr "{study}: jeder alert()-Aufruf"
 
 msgid "{text}\n{0}\nEarlier prices adjusted"
 msgstr "{text}\n{0}\nFrühere Kurse angepasst"
+
+#, message
+msgid "{ticker} is not a European EODHD ticker like SAN.MC or SAP.XETRA; this cut only loads European listings."
+msgstr ""
 
 msgid "{ticker} price {0} the line"
 msgstr "{ticker} Preis {0} die Linie"

@@ -35,6 +35,16 @@ struct TdSearch {
     error: String,
 }
 
+/// An explicit EODHD European symbol search (1 call of the
+/// free 20/day, only when the user asks; never per keystroke).
+#[derive(Default)]
+struct EodSearch {
+    busy: bool,
+    found: Vec<opentern_data::eodhd::Found>,
+    fetched_ms: i64,
+    error: String,
+}
+
 #[derive(Default)]
 struct DexSearch {
     busy: bool,
@@ -56,11 +66,14 @@ pub struct Providers {
     coingecko_key: String,
     twelvedata_key: String,
     bgeometrics_key: String,
+    eodhd_key: String,
     /// Live DexScreener pair search (no key, nothing stored).
     dex_query: String,
     dex: Arc<Mutex<DexSearch>>,
     td_query: String,
     td: Arc<Mutex<TdSearch>>,
+    eod_query: String,
+    eod: Arc<Mutex<EodSearch>>,
     /// A TD: symbol picked in the form, opened by show/page.
     pending_open: Option<opentern_core::Symbol>,
     /// Filter for the source catalogue at the top.
@@ -74,7 +87,7 @@ pub struct Providers {
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 8],
+    have: [bool; 9],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -106,6 +119,7 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         coingecko: secrets::get(keys::COINGECKO_KEY),
         twelvedata: secrets::get(keys::TWELVEDATA_KEY),
         bgeometrics: secrets::get(keys::BGEOMETRICS_KEY),
+        eodhd: secrets::get(keys::EODHD_KEY),
     }
 }
 
@@ -193,6 +207,7 @@ impl App {
             secrets::get(keys::COINGECKO_KEY).is_some(),
             secrets::get(keys::TWELVEDATA_KEY).is_some(),
             secrets::get(keys::BGEOMETRICS_KEY).is_some(),
+            secrets::get(keys::EODHD_KEY).is_some(),
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
@@ -210,6 +225,7 @@ impl App {
                     "defillama",
                     "dexscreener",
                     "twelvedata",
+                    "eodhd",
                 ]
                 .iter()
                 .map(|id| {
@@ -231,10 +247,13 @@ impl App {
             coingecko_key: String::new(),
             twelvedata_key: String::new(),
             bgeometrics_key: String::new(),
+            eodhd_key: String::new(),
             dex_query: String::new(),
             dex: Default::default(),
             td_query: String::new(),
             td: Default::default(),
+            eod_query: String::new(),
+            eod: Default::default(),
             pending_open: None,
             search: String::new(),
             cat_filter: None,
@@ -493,6 +512,18 @@ impl Providers {
         });
         self.problem(ui, t, Keyed::TwelveData);
         self.td_section(ui, t);
+        super::section_beta(ui, t, tr("EODHD · Europe and IBEX, daily (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free key: eodhd.com. End-of-day bars for European stocks and ETFs as EOD: symbols (for example EOD:SAN.MC for Santander in Madrid, EOD:SAP.XETRA), adjusted for splits and dividends, with weekly and monthly derived on this computer. The IBEX 35 itself has no clean free feed, so its shortcuts are ETFs tracking it (AMIBX.MC, BBVAI.MC, LYXIB.MC), not the official index. Personal non-commercial use: bars are stored only in this computer's local database, never exported or redistributed. Free limits: 20 calls/day (resets at midnight GMT) and 1 year of history; one search or one symbol costs 1 call, the app counts them, and the key is never checked on its own so no call is wasted. EODHD receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.eodhd_key, self.have[8], "")
+        });
+        self.eod_section(ui, t);
         super::section_beta(ui, t, tr("BGeometrics · Bitcoin on-chain cycle (optional)"));
         note(
             ui,
@@ -546,6 +577,7 @@ impl Providers {
             self.coingecko_key.clone(),
             self.twelvedata_key.clone(),
             self.bgeometrics_key.clone(),
+            self.eodhd_key.clone(),
         );
         self.fields(ui, t);
         if let Some(sym) = self.pending_open.take() {
@@ -562,6 +594,7 @@ impl Providers {
                 self.coingecko_key.clone(),
                 self.twelvedata_key.clone(),
                 self.bgeometrics_key.clone(),
+                self.eodhd_key.clone(),
             )
         {
             self.saved = false;
@@ -699,6 +732,130 @@ impl Providers {
                             if f.is_etf() { "ETF" } else { &f.kind },
                             f.exchange,
                             f.mic,
+                            f.currency
+                        ))
+                        .color(t.text3)
+                        .size(11.5),
+                    );
+                    if crate::widgets::secondary(ui, tr("Open daily chart")).clicked() {
+                        self.pending_open = Some(f.symbol());
+                    }
+                });
+            }
+        }
+    }
+
+    /// EODHD: IBEX-ETF/Madrid shortcuts, calls used today and an
+    /// explicit European symbol search with a provenance card.
+    fn eod_section(&mut self, ui: &mut Ui, t: &Theme) {
+        let used = opentern_data::eodhd::calls_used_today();
+        note(
+            ui,
+            t,
+            &trf!(
+                "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:",
+                used = used
+            ),
+        );
+        ui.horizontal_wrapped(|ui| {
+            for (ticker, _) in opentern_data::eodhd::SHORTCUTS {
+                let label = format!("EOD:{ticker}");
+                if crate::widgets::secondary(ui, &label).clicked() {
+                    self.pending_open = Some(opentern_data::eodhd::shortcut_symbol(ticker));
+                }
+            }
+        });
+        let (busy, found, fetched_ms, error) = {
+            let d = self.eod.lock().unwrap_or_else(|e| e.into_inner());
+            (d.busy, d.found.clone(), d.fetched_ms, d.error.clone())
+        };
+        if fetched_ms > 0 || !error.is_empty() {
+            match self.sync.iter_mut().find(|(id, _, _)| id == "eodhd") {
+                Some((_, ok, err)) => {
+                    if fetched_ms > 0 {
+                        *ok = fetched_ms;
+                    }
+                    *err = (!error.is_empty()).then(|| error.clone());
+                }
+                None => self.sync.push((
+                    "eodhd".to_string(),
+                    fetched_ms,
+                    (!error.is_empty()).then(|| error.clone()),
+                )),
+            }
+        }
+        ui.horizontal(|ui| {
+            ui.add(
+                crate::widgets::field(&mut self.eod_query)
+                    .hint_text(tr("Ticker or company (Europe only)…"))
+                    .desired_width(ui.available_width().min(260.0)),
+            );
+            if crate::widgets::secondary(ui, tr("Search (1 call)")).clicked()
+                && !busy
+                && !self.eod_query.trim().is_empty()
+            {
+                let (out, ctx, query) = (self.eod.clone(), ui.ctx().clone(), self.eod_query.trim().to_string());
+                {
+                    let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                    d.busy = true;
+                    d.error.clear();
+                }
+                let _ = std::thread::Builder::new().name("eodhd-search".into()).spawn(move || {
+                    let result = match secrets::get(keys::EODHD_KEY) {
+                        Some(key) => opentern_data::eodhd::search_europe(&key, &query),
+                        None => Err("Save your free EODHD key above first, then search.".to_string()),
+                    };
+                    let mut d = out.lock().unwrap_or_else(|e| e.into_inner());
+                    d.busy = false;
+                    match result {
+                        Ok(found) => {
+                            d.found = found;
+                            d.fetched_ms = opentern_data::provider_now_ms();
+                            d.error.clear();
+                        }
+                        Err(e) => {
+                            d.found.clear();
+                            d.error = e;
+                        }
+                    }
+                    ctx.request_repaint();
+                });
+            }
+        });
+        if busy {
+            note(ui, t, tr("Searching EODHD…"));
+        } else if !error.is_empty() {
+            ui.label(egui::RichText::new(trm(&error)).color(t.neg).size(11.5));
+        } else if fetched_ms > 0 {
+            let time = format!(
+                "{:02}:{:02} UTC",
+                (fetched_ms / 3_600_000).rem_euclid(24),
+                (fetched_ms / 60_000).rem_euclid(60)
+            );
+            note(
+                ui,
+                t,
+                &trf!(
+                    "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index",
+                    time = time
+                ),
+            );
+            if found.is_empty() {
+                note(ui, t, tr("No European stock or ETF found for that search."));
+            }
+            for f in &found {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(format!("EOD:{}", f.ticker))
+                            .font(crate::theme::medium(11.5))
+                            .color(t.text),
+                    );
+                    ui.label(
+                        egui::RichText::new(format!(
+                            "{} · {} · {} · {}",
+                            f.name,
+                            if f.is_etf() { "ETF" } else { &f.kind },
+                            f.country,
                             f.currency
                         ))
                         .color(t.text3)
@@ -917,6 +1074,7 @@ impl Providers {
             "coingecko" => self.have[5],
             "twelvedata" => self.have[6],
             "bgeometrics" => self.have[7],
+            "eodhd" => self.have[8],
             "ibkr" => self.ibkr_on,
             _ => false,
         };
@@ -1039,6 +1197,9 @@ impl Providers {
         }
         if !self.bgeometrics_key.trim().is_empty() {
             put(keys::BGEOMETRICS_KEY, &self.bgeometrics_key)?;
+        }
+        if !self.eodhd_key.trim().is_empty() {
+            put(keys::EODHD_KEY, &self.eodhd_key)?;
         }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {

@@ -2,6 +2,26 @@
 
 ## Sin publicar
 
+- **Europa e IBEX en diario con EODHD**: con una clave gratuita
+  de EODHD en Ajustes → Proveedores de datos, buscador explícito
+  de acciones y ETF europeos (1 llamada por búsqueda; no se
+  gasta nada tecleando) y gráficos diarios de fin de día
+  `EOD:<código>.<bolsa>` (por ejemplo `EOD:SAN.MC`,
+  `EOD:SAP.XETRA`), ajustados por splits y dividendos, con
+  semanal y mensual derivados en este ordenador y las velas
+  guardadas solo en la base local. El IBEX 35 no tiene una vía
+  gratuita limpia como índice oficial, así que viene por ETF
+  que lo siguen (AMIBX.MC, BBVAI.MC, LYXIB.MC), etiquetados
+  como ETF y nunca como el índice oficial, junto a Santander,
+  Iberdrola y CaixaBank en Madrid. Uso personal no comercial:
+  nada se exporta ni se redistribuye. El plan gratuito da 20
+  llamadas/día (reinicio a medianoche GMT) y 1 año de histórico
+  por ticker; las llamadas se cuentan en local y se ven en la
+  propia sección, la clave no se comprueba por su cuenta para
+  no gastar ninguna y una clave guardada no marca «conectado»:
+  lo hace la primera sincronización real. Intradía europeo y
+  ejecución quedan fuera de este corte.
+
 - **Los presets recuerdan dónde estaba la ventana**: guardar o
   actualizar un preset de pantalla captura también la posición, el
   tamaño y si la ventana principal estaba maximizada, y aplicarlo la

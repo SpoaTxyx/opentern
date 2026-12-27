@@ -595,14 +595,14 @@ pub const CATALOG: &[Source] = &[
         Block::StocksForex,
         &[Category::TradFi],
         CostClass::PaidWithFree,
-        "End-of-day prices for Europe and world exchanges, splits and dividends",
-        "60+ exchanges, Europe included",
+        "European stocks and ETFs, end-of-day bars (EOD:SAN.MC; IBEX 35 via labelled ETFs, not the official index)",
+        "European exchanges, Madrid (.MC) included, daily",
         Timing::Historical,
-        "Free key; EOD All World about $19.99/month",
-        "20 calls/day free, 1 year of EOD history",
-        "Personal use; commercial display needs a licence",
+        "Free key; paid plans above",
+        "20 calls/day free (midnight GMT), 1 year of EOD history; 1 call per search or symbol",
+        "Personal non-commercial use: local storage allowed, no export or redistribution",
         true,
-        false,
+        true,
     ),
     src(
         "fmp",
@@ -1208,6 +1208,15 @@ mod tests {
             state(bgeo, true, None, 0, Some("refused")),
             State::Error { .. }
         ));
+        // EODHD: implemented for European daily bars; its key is
+        // never checked on its own (20 calls/day), so a saved key
+        // is pending until a real sync proves it.
+        let eod = source("eodhd").unwrap();
+        assert!(eod.implemented && eod.needs_key);
+        assert_eq!(state(eod, false, None, 0, None), State::NoKey);
+        assert_eq!(state(eod, true, None, 0, None), State::KeySaved);
+        assert_eq!(state(eod, true, None, 321, None), State::Connected { last_ok_ms: 321 });
+        assert!(eod.licence.contains("no export"));
         // Twelve Data: implemented for US daily bars; a saved key
         // that checks out is still only pending until a real sync.
         let td = source("twelvedata").unwrap();

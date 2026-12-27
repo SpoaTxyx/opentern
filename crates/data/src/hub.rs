@@ -767,6 +767,12 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
                 "Add your free Twelve Data key in Settings → Data providers to see TD: daily bars.".into(),
             )),
         },
+        "EOD" => match &c.eodhd {
+            Some(key) => Arc::new(crate::eodhd::Eodhd::new(key.clone())),
+            None => Arc::new(Missing(
+                "Add your free EODHD key in Settings → Data providers to see EOD: daily bars.".into(),
+            )),
+        },
         "NASDAQ" | "NYSE" | "AMEX" if c.alpaca.is_some() => {
             let (k, s, sip) = c.alpaca.clone().unwrap_or_default();
             Arc::new(crate::alpaca::Alpaca::new(&k, &s, sip))
@@ -980,7 +986,22 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
         if crate::expr::is_expr(&s.id) {
             continue;
         }
-        if s.exchange() == "TD" {
+        if s.exchange() == "EOD" {
+            // Search peeks never spend EODHD calls (20/day):
+            // only a close already stored locally is shown.
+            let bars = crate::eodhd::stored_bars(s.ticker());
+            if let Some(last) = bars.last() {
+                let prev = if bars.len() >= 2 {
+                    bars[bars.len() - 2].close
+                } else {
+                    last.open
+                };
+                out.send(Event::Peek {
+                    seq,
+                    quotes: vec![(s.id.clone(), last.close, prev)],
+                });
+            }
+        } else if s.exchange() == "TD" {
             // Search peeks never spend Twelve Data credits: only a
             // close already stored locally is shown.
             let bars = crate::twelvedata::stored_bars(s.ticker());
@@ -1050,7 +1071,7 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
 fn exchange_rank(ex: &str) -> u32 {
     match ex {
         "BINANCE" => 0,
-        "NASDAQ" | "NYSE" | "AMEX" | "NSE" | "TD" | opentern_core::b3::EXCHANGE => 1,
+        "NASDAQ" | "NYSE" | "AMEX" | "NSE" | "TD" | "EOD" | opentern_core::b3::EXCHANGE => 1,
         "COINBASE" => 2,
         "BYBIT" => 3,
         "OKX" => 4,
@@ -2355,6 +2376,15 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
                 .iter()
                 .map(|(t, _, _)| crate::twelvedata::etf_symbol(t)),
         );
+        // EODHD shortcuts (IBEX 35 ETFs and Madrid names,
+        // daily, personal use): searchable without spending a
+        // call; remote EODHD search is explicit in Settings →
+        // Data providers, never per keystroke.
+        known.extend(
+            crate::eodhd::SHORTCUTS
+                .iter()
+                .map(|(t, _)| crate::eodhd::shortcut_symbol(t)),
+        );
         known.extend(opentern_core::b3::symbols());
         known.extend(crate::overview::listed_stocks());
         // The user's own indices and the FRED macro catalogue are
@@ -2630,7 +2660,8 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
                 .collect();
             // Sources without a symbol list: take "OANDA:EURUSD" as typed.
             if let Some(e) = want_ex.as_deref()
-                && matches!(e, "OANDA" | "IBKR" | "TD")
+                && matches!(e, "OANDA" | "IBKR" | "TD" | "EOD")
+                && (e != "EOD" || crate::eodhd::valid_ticker(&q))
                 && !hits.iter().any(|(_, h)| h.ticker() == q)
             {
                 let forex = e == "OANDA";
@@ -2644,24 +2675,37 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
                         } else if e == "TD" {
                             crate::twelvedata::etf_description(&q)
                                 .unwrap_or_else(|| "US stock/ETF, daily (Twelve Data Basic, internal use)".into())
+                        } else if e == "EOD" {
+                            crate::eodhd::shortcut_description(&q)
+                                .unwrap_or_else(|| "European stock/ETF, daily (EODHD Free, personal use)".into())
                         } else {
                             "Interactive Brokers".into()
                         },
                         kind: if forex {
                             opentern_core::AssetKind::Forex
-                        } else if e == "TD" && crate::twelvedata::etf_description(&q).is_some() {
+                        } else if (e == "TD" && crate::twelvedata::etf_description(&q).is_some())
+                            || (e == "EOD" && crate::eodhd::shortcut_description(&q).is_some_and(|d| d.contains("ETF")))
+                        {
                             opentern_core::AssetKind::Fund
                         } else {
                             opentern_core::AssetKind::Stock
                         },
                         currency: if forex {
                             q.get(3..).unwrap_or("USD").into()
+                        } else if e == "EOD" {
+                            crate::eodhd::shortcut_symbol(&q).currency
                         } else {
                             "USD".into()
                         },
                         tick_size: if forex { opentern_core::forex_tick(&q) } else { 0.01 },
                         min_qty: 0.0,
-                        timezone: if forex { "UTC".into() } else { "America/New_York".into() },
+                        timezone: if forex {
+                            "UTC".into()
+                        } else if e == "EOD" {
+                            crate::eodhd::shortcut_symbol(&q).timezone
+                        } else {
+                            "America/New_York".into()
+                        },
                     }),
                 ));
             }
