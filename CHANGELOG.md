@@ -2,6 +2,23 @@
 
 ## Sin publicar
 
+- **Materias primas: energía oficial de la EIA**: con una clave
+  gratuita de la EIA (registro en eia.gov/opendata, llega por
+  email) en Ajustes → Proveedores de datos, precios spot
+  diarios de WTI, Brent y Henry Hub (`EIA:RWTC`, `EIA:RBRTE`,
+  `EIA:RNGWHHD`) e inventarios semanales de petróleo de EE. UU.
+  (crudo sin SPR, gasolina y destilados, publicados los
+  miércoles 10:30 ET) en la base local, buscables, graficables
+  y patas de ratio. Es spot diario e inventario semanal, no
+  futuros ni tiempo real; los datos de la EIA son dominio
+  público reutilizable citando «Source: U.S. Energy
+  Information Administration». La clave no se comprueba por su
+  cuenta y una clave guardada no marca «conectado»: lo hace la
+  primera sincronización real. Metales y agricultura siguen en
+  los símbolos Yahoo etiquetados no oficiales; la puerta
+  Materias primas del menú pasa a parcial y lleva a
+  Investigación.
+
 - **Divisas en diario con el fixing de referencia del BCE**: sin
   clave, los pares principales contra el euro (EUR/USD, EUR/GBP,
   EUR/JPY, EUR/CHF, EUR/CNY, EUR/AUD, EUR/CAD y EUR/NZD) como

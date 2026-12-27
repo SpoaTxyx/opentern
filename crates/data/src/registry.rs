@@ -6,6 +6,7 @@
 //! assets, so Research and the chart legend read one truth.
 
 use crate::defi;
+use crate::eia;
 use crate::europe;
 use crate::fred;
 use crate::hub::delayed_minutes;
@@ -213,6 +214,26 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 },
             ),
         },
+        "EIA" => match eia::series(&sym.id) {
+            Some(s) => provenance(
+                "EIA",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "EIA",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: U.S. Energy Information Administration.",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -332,7 +353,10 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if matches!(sym.exchange(), "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA") {
+        } else if matches!(
+            sym.exchange(),
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA"
+        ) {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -393,6 +417,26 @@ pub fn onchain_catalog() -> Vec<Instrument> {
 /// Data providers and never stored.
 pub fn defi_catalog() -> Vec<Instrument> {
     defi::LLAMA_CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The EIA energy series as registered instruments
+/// (`EIA:RWTC`, `EIA:WCESTUS1`, …), for search, charts and
+/// ratio legs. Kept apart from `macro_catalog` like on-chain:
+/// commodities belong in search and charts, not in the macro
+/// overview strip.
+pub fn energy_catalog() -> Vec<Instrument> {
+    eia::CATALOG
         .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);
@@ -508,6 +552,26 @@ mod tests {
             instrument_for(&Symbol::bare("BGEO:BTC_SOPR")).kind,
             InstrumentKind::MacroSeries
         );
+    }
+
+    #[test]
+    fn energy_catalog_registers_with_provenance() {
+        let cat = energy_catalog();
+        assert_eq!(cat.len(), 6);
+        let wti = cat.iter().find(|i| i.id == "EIA:RWTC").unwrap();
+        assert_eq!(wti.kind, InstrumentKind::MacroSeries);
+        assert_eq!(wti.provenance.provider, "EIA");
+        assert_eq!(wti.provenance.units, "dollars per barrel");
+        assert!(wti.provenance.detail().contains("public domain"));
+        assert!(wti.provenance.detail().contains("not real time"));
+        let stocks = cat.iter().find(|i| i.id == "EIA:WCESTUS1").unwrap();
+        assert!(stocks.provenance.detail().contains("10:30 ET"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("EIA:RNGWHHD")).kind,
+            InstrumentKind::MacroSeries
+        );
+        // Energy is not macro: it never enters that catalogue.
+        assert!(!macro_catalog().iter().any(|i| i.id.starts_with("EIA:")));
     }
 
     #[test]

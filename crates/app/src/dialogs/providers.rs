@@ -67,6 +67,7 @@ pub struct Providers {
     twelvedata_key: String,
     bgeometrics_key: String,
     eodhd_key: String,
+    eia_key: String,
     /// Live DexScreener pair search (no key, nothing stored).
     dex_query: String,
     dex: Arc<Mutex<DexSearch>>,
@@ -87,7 +88,7 @@ pub struct Providers {
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 9],
+    have: [bool; 10],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -120,6 +121,7 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         twelvedata: secrets::get(keys::TWELVEDATA_KEY),
         bgeometrics: secrets::get(keys::BGEOMETRICS_KEY),
         eodhd: secrets::get(keys::EODHD_KEY),
+        eia: secrets::get(keys::EIA_KEY),
     }
 }
 
@@ -163,6 +165,14 @@ impl App {
             let _ = std::thread::Builder::new().name("defillama-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_defillama();
             });
+            // EIA energy series run only with the user's free
+            // key (without one, nothing runs and the catalogue
+            // says NoKey, not an error). They land in history.db.
+            if let Some(key) = c.eia.clone() {
+                let _ = std::thread::Builder::new().name("eia-update".into()).spawn(move || {
+                    let _ = opentern_data::history::update_eia(&key);
+                });
+            }
             if let Some(key) = c.bgeometrics.clone() {
                 let _ = std::thread::Builder::new()
                     .name("bgeometrics-update".into())
@@ -208,6 +218,7 @@ impl App {
             secrets::get(keys::TWELVEDATA_KEY).is_some(),
             secrets::get(keys::BGEOMETRICS_KEY).is_some(),
             secrets::get(keys::EODHD_KEY).is_some(),
+            secrets::get(keys::EIA_KEY).is_some(),
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
@@ -226,6 +237,7 @@ impl App {
                     "dexscreener",
                     "twelvedata",
                     "eodhd",
+                    "eia",
                 ]
                 .iter()
                 .map(|id| {
@@ -248,6 +260,7 @@ impl App {
             twelvedata_key: String::new(),
             bgeometrics_key: String::new(),
             eodhd_key: String::new(),
+            eia_key: String::new(),
             dex_query: String::new(),
             dex: Default::default(),
             td_query: String::new(),
@@ -535,6 +548,17 @@ impl Providers {
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.bgeometrics_key, self.have[7], "")
         });
+        super::section_beta(ui, t, tr("EIA · energy spot and inventories (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free key: register at eia.gov/opendata; the key arrives by email. With it, the app keeps daily spot prices (WTI, Brent and Henry Hub as EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD — spot, not futures and not real time) and weekly US petroleum inventories (crude excluding SPR, gasoline and distillates, published Wednesdays 10:30 ET) in the local historical database, at most twice a day. EIA data is US government public domain, reused with attribution. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Metals and agriculture have no clean free official daily source yet and stay on the labelled Yahoo symbols. Without the key, everything else works.",
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.eia_key, self.have[9], "")
+        });
         self.dex_section(ui, t);
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
@@ -578,6 +602,7 @@ impl Providers {
             self.twelvedata_key.clone(),
             self.bgeometrics_key.clone(),
             self.eodhd_key.clone(),
+            self.eia_key.clone(),
         );
         self.fields(ui, t);
         if let Some(sym) = self.pending_open.take() {
@@ -595,6 +620,7 @@ impl Providers {
                 self.twelvedata_key.clone(),
                 self.bgeometrics_key.clone(),
                 self.eodhd_key.clone(),
+                self.eia_key.clone(),
             )
         {
             self.saved = false;
@@ -1075,6 +1101,7 @@ impl Providers {
             "twelvedata" => self.have[6],
             "bgeometrics" => self.have[7],
             "eodhd" => self.have[8],
+            "eia" => self.have[9],
             "ibkr" => self.ibkr_on,
             _ => false,
         };
@@ -1200,6 +1227,9 @@ impl Providers {
         }
         if !self.eodhd_key.trim().is_empty() {
             put(keys::EODHD_KEY, &self.eodhd_key)?;
+        }
+        if !self.eia_key.trim().is_empty() {
+            put(keys::EIA_KEY, &self.eia_key)?;
         }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {
