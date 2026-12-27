@@ -947,8 +947,8 @@ msgstr "Bollinger-Bänder %B"
 msgid "Bonds and rates"
 msgstr "Anleihen und Zinsen"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "Anleihen: UST:10Y, UST:TIPS10Y, UST:BE10Y und UST:2S10S werden aus dem Treasury-Feed gezeichnet. CME-FedWatch-Wahrscheinlichkeiten werden nicht automatisiert (Scraping ist verboten und die API ist kostenpflichtig), daher werden hier keine Wahrscheinlichkeiten gezeigt."
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "Anleihen: UST:10Y, UST:TIPS10Y, UST:BE10Y und UST:2S10S kommen aus dem Treasury-Feed; FD:DEBT_TOTAL, FD:TGA und FD:DEFICIT zeigen Bundesschuld, Treasury-Kasse und Monatsbudget aus Fiscal Data. CME-FedWatch-Wahrscheinlichkeiten werden nicht automatisiert (Scraping ist verboten und die API ist kostenpflichtig), daher werden hier keine gezeigt."
 
 msgid "Book"
 msgstr "Orderbuch"
@@ -2615,6 +2615,9 @@ msgstr ""
 msgid "First trade"
 msgstr "Erster Trade"
 
+msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
+msgstr "Fiscal Data hat nicht geantwortet; es werden keine Auktionsergebnisse gezeigt statt erfundener."
+
 msgid "Fisher"
 msgstr "Fisher"
 
@@ -3585,6 +3588,9 @@ msgstr "Z. {line}, Sp. {col}      Leerzeichen: {0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{0} von {1} geladen…"
+
+msgid "Loading the latest settled auctions…"
+msgstr "Die letzten abgeschlossenen Auktionen werden geladen…"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -5476,6 +5482,9 @@ msgstr "Umschichtungen"
 msgid "Rebalancing…"
 msgstr "Wird neu gewichtet…"
 
+msgid "Recent Treasury auctions · Fiscal Data"
+msgstr "Aktuelle Treasury-Auktionen · Fiscal Data"
+
 msgid "Reconnecting"
 msgstr "Verbinde neu"
 
@@ -7297,8 +7306,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "US-Märkte"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
-msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:); CME-FedWatch-Wahrscheinlichkeiten bleiben ein manuelles Web-Tool"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
+msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:), Bundesschuld, TGA-Kasse und Budget (FD:) mit aktuellen Auktionen; CME-FedWatch-Wahrscheinlichkeiten bleiben ein manuelles Webtool"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
@@ -8281,6 +8290,9 @@ msgstr "{combos} Kombinationen: zu viele, um jede zu testen. Nutze Zufällig ode
 
 msgid "{count} others"
 msgstr "{count} weitere"
+
+msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
+msgstr "{date} · {desc} · Höchstrendite {high_yield} · Bid-to-Cover {bid_to_cover}"
 
 #, message
 msgid "{dir} already has a {0}."

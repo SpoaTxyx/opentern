@@ -696,16 +696,31 @@ pub const CATALOG: &[Source] = &[
     ),
     src(
         "us-treasury",
-        "US Treasury / FiscalData",
+        "US Treasury",
         Block::MacroUs,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Daily par yield curve (nominal and real TIPS), bill coupon-equivalent yields and locally derived breakevens/spreads as UST: series in the local history database; FiscalData debt/auctions not wired yet",
+        "Daily par yield curve (nominal and real TIPS), bill coupon-equivalent yields and locally derived breakevens/spreads as UST: series in the local history database",
         "US rates and debt",
         Timing::Scheduled,
         "Free, no key",
         "Daily XML feed, one dataset-year per request, spaced; backfill once, then at most twice a day",
         "US government data: reuse and local storage with attribution (Source: U.S. Department of the Treasury)",
+        false,
+        true,
+    ),
+    src(
+        "fiscaldata",
+        "Fiscal Data (US Treasury)",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Federal debt daily (total, held by the public, intragovernmental), Treasury General Account cash daily and monthly receipts/outlays/deficit as FD: series in the local history database; latest settled Treasury auctions (high yield, bid-to-cover) in Research, display only",
+        "US federal debt, cash, budget and auctions",
+        Timing::Scheduled,
+        "Free, no key",
+        "REST without account or token, no published numeric limit; three datasets paged and spaced, at most twice a day",
+        "Offered free, without restriction: copy, adapt and redistribute with attribution (Source: U.S. Department of the Treasury, Bureau of the Fiscal Service)",
         false,
         true,
     ),
@@ -1112,7 +1127,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 46);
+        assert_eq!(CATALOG.len(), 47);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1132,6 +1147,7 @@ mod tests {
             "ine",
             "bde",
             "us-treasury",
+            "fiscaldata",
             "cme-fedwatch",
             "eia",
             "cnmv",
@@ -1259,6 +1275,11 @@ mod tests {
         assert!(ust.implemented && !ust.needs_key);
         assert_eq!(state(ust, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(ust, false, None, 0, Some("503")), State::Error { .. }));
+        let fd = source("fiscaldata").unwrap();
+        assert!(fd.implemented && !fd.needs_key);
+        assert_eq!(state(fd, false, None, 0, None), State::ReadyNoKey);
+        assert!(matches!(state(fd, false, None, 0, Some("503")), State::Error { .. }));
+        assert!(fd.licence.contains("without restriction"));
         let fw = source("cme-fedwatch").unwrap();
         assert!(!fw.implemented && fw.cost_class == CostClass::Paid);
         assert!(fw.limits.contains("No scraping"));

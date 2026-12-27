@@ -19,6 +19,7 @@
 use crate::defi;
 use crate::eia;
 use crate::europe;
+use crate::fiscaldata;
 use crate::fred::{self, Observation};
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
@@ -413,6 +414,35 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, treasury::CATALOG.iter().map(|s| s.id).collect(), &["us-treasury"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Fiscal Data catalogue the same way,
+    /// seeding its `od_source` and terms rows first.
+    pub fn register_fiscaldata_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_fiscaldata_sources(&tx)?;
+        for s in fiscaldata::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, fiscaldata::CATALOG.iter().map(|s| s.id).collect(), &["fiscaldata"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1209,6 +1239,43 @@ fn seed_treasury_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the Fiscal Data `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the Treasury ones). The API terms
+/// offer the data free, without restriction, to copy, adapt
+/// and redistribute: local storage and personal export are
+/// allowed with attribution. Recent auctions are display
+/// only and store nothing, so they get no series rows.
+fn seed_fiscaldata_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('fiscaldata', 'Fiscal Data', 'U.S. Department of the Treasury, Bureau of the Fiscal Service', 'api_free_key',
+             'https://fiscaldata.treasury.gov/api-documentation/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'fiscaldata', 'fiscaldata',
+             '7 series FD: en history.db legacy; deuda total/publica/intragubernamental diaria, caja TGA diaria y resultado presupuestario mensual; subastas recientes solo en pantalla, nada se guarda.',
+             '2026-12-27T00:00:00Z', '2026-12-27T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Fiscal Data sin restriccion con atribucion (comprobado 2026-12-27)',
+                'https://fiscaldata.treasury.gov/api-documentation/', NULL, '2026-12-27T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).',
+                'almacenamiento_local_sin_plazo',
+                'REST sin cuenta ni token; sin limite numerico publicado, aqui tres datasets como mucho dos veces al dia, paginados y espaciados. Deuda diaria desde 1993, TGA en el formato actual desde abril de 2022, MTS mensual desde 1980 en millones guardados en dolares. Subastas recientes de la tabla actual (treasury_securities_auctions_v2), solo pantalla.'
+         FROM od_source WHERE code = 'fiscaldata';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1247,7 +1314,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                 CASE WHEN ls.id LIKE 'ECB:%' OR ls.id LIKE 'ESTAT:%'
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
-                       OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%' THEN ls.id
+                       OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
+                       OR ls.id LIKE 'FD:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1266,13 +1334,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1290,6 +1358,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
                      WHEN ls.id LIKE 'EIA:%' THEN 'eia'
                      WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
+                     WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1827,6 +1896,48 @@ pub fn update_treasury() -> Result<usize> {
         }
     }
     h.record_sync("us-treasury", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the Fiscal Data catalogue (no key) if stale: one
+/// spaced, paged request chain per dataset (debt, TGA cash,
+/// monthly budget), the whole history the first time and a
+/// 90-day overlap after that, so revisions overwrite by
+/// period. At most twice a day per dataset; no numeric rate
+/// limit is published and this stays far inside any sane
+/// bound. A failure on one dataset is recorded and does not
+/// stop the rest. Runs on the caller's thread.
+pub fn update_fiscaldata() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_fiscaldata_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for dataset in fiscaldata::DATASETS {
+        if now - h.updated_at(dataset.gate()) < STALE_MS {
+            continue;
+        }
+        let from = h
+            .latest(dataset.gate())
+            .map(|o| add_days(&o.date, -90))
+            .unwrap_or_default();
+        match fiscaldata::fetch(dataset, &from) {
+            Ok(grouped) if !grouped.is_empty() => {
+                for (id, obs) in &grouped {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                    }
+                }
+                done += 1;
+            }
+            Ok(_) => {
+                error = Some(format!("Fiscal Data returned no observations for {dataset:?}"));
+            }
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("fiscaldata", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -2445,5 +2556,39 @@ mod tests {
         let csv = h.export_csv().unwrap();
         assert!(csv.contains("UST:10Y,2026-12-24,4.93,"), "{csv}");
         assert!(csv.contains("U.S. Department of the Treasury"), "{csv}");
+    }
+
+    #[test]
+    fn fiscaldata_catalog_registers_deduplicates_and_exports_with_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_fiscaldata_catalog().unwrap();
+        h.register_fiscaldata_catalog().unwrap();
+        assert_eq!(h.series_count(), fiscaldata::CATALOG.len());
+        let rows = [
+            obs("2026-12-22", 40_800_000_000_000.0, None),
+            obs("2026-12-23", 40_833_934_536_082.87, None),
+        ];
+        assert_eq!(h.store("FD:DEBT_TOTAL", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("FD:DEBT_TOTAL", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("FD:DEBT_TOTAL").len(), 2);
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'FD:DEBT_TOTAL'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("fiscaldata", "open_official", 0, 1, 1)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("FD:DEBT_TOTAL,2026-12-23,"), "{csv}");
+        assert!(csv.contains("Fiscal Data"), "{csv}");
     }
 }

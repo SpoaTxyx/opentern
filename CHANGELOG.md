@@ -2,6 +2,25 @@
 
 ## Sin publicar
 
+- **Deuda, caja, presupuesto y subastas: Fiscal Data**:
+  sin clave ni cuenta, la deuda federal diaria (total, en
+  manos del público e intragubernamental, desde 1993), la
+  caja del Tesoro (TGA, diaria en el formato actual desde
+  abril de 2022) y el resultado presupuestario mensual
+  (ingresos, gastos y déficit, desde 1980) de Fiscal Data,
+  el servicio de datos abiertos del Bureau of the Fiscal
+  Service, como series `FD:` en la base local
+  (`FD:DEBT_TOTAL`, `FD:TGA`, `FD:DEFICIT`…), buscables,
+  graficables y patas de ratio, como mucho dos veces al
+  día. En Investigación, las últimas subastas del Tesoro
+  cerradas con su rendimiento máximo y bid-to-cover, solo
+  en pantalla y sin guardar nada (las letras no muestran
+  rendimiento: cotizan por descuento). Datos ofrecidos
+  gratis y sin restricción, reutilizables citando «Source:
+  U.S. Department of the Treasury, Bureau of the Fiscal
+  Service (Fiscal Data)». La puerta Bonos del menú sigue
+  parcial y lleva a Investigación.
+
 - **Bonos: Tesoro de EE. UU. directo y FedWatch honesto**:
   sin clave, la curva par nominal completa (1M…30Y, desde
   1990), la curva real TIPS (5/7/10/20/30Y, desde 2003) y

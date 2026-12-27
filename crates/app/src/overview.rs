@@ -37,6 +37,9 @@ type MacroRow = (String, String, String, Option<(String, f64, Option<f64>)>);
 
 type SecSlot = std::sync::Arc<std::sync::Mutex<Option<(String, Result<opentern_data::sec::CompanyFacts, String>)>>>;
 
+/// Where the background Fiscal Data auctions lookup leaves its result.
+type AuctionsSlot = std::sync::Arc<std::sync::Mutex<Option<Result<Vec<opentern_data::fiscaldata::Auction>, String>>>>;
+
 #[derive(Default)]
 pub struct Overview {
     pub market: Market,
@@ -83,6 +86,11 @@ pub struct Overview {
     /// background: (ticker, result) once it lands.
     sec: SecSlot,
     sec_asked: Option<String>,
+    /// Latest settled Treasury auctions from Fiscal Data,
+    /// fetched once per run in the background for the bonds
+    /// column. Display only; nothing is stored.
+    auctions: AuctionsSlot,
+    auctions_asked: bool,
 }
 
 #[derive(Default)]
@@ -731,6 +739,18 @@ impl App {
                 *out.lock().unwrap_or_else(|e| e.into_inner()) = Some((ticker, r));
             });
         }
+        // Recent Treasury auctions, once per run.
+        if !self.overview.auctions_asked && !self.demo {
+            self.overview.auctions_asked = true;
+            let out = self.overview.auctions.clone();
+            let _ = std::thread::Builder::new()
+                .name("fiscaldata-auctions".into())
+                .spawn(move || {
+                    let today = opentern_data::history::today_utc(opentern_data::provider_now_ms());
+                    let r = opentern_data::fiscaldata::fetch_recent_auctions(&today).map_err(|e| e.to_string());
+                    *out.lock().unwrap_or_else(|e| e.into_inner()) = Some(r);
+                });
+        }
         // A macro row's bell, acted on after drawing (the rows borrow
         // the overview while they draw).
         let mut bell: Option<(String, String, Option<f64>)> = None;
@@ -985,7 +1005,7 @@ impl App {
                 ui.add_space(6.0);
                 ui.label(
                     egui::RichText::new(tr(
-                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here.",
+                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here.",
                     ))
                     .color(t.text3)
                     .size(11.0),
@@ -994,6 +1014,59 @@ impl App {
                     tr("Open CME FedWatch by hand"),
                     "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
                 );
+                ui.add_space(6.0);
+                ui.label(
+                    egui::RichText::new(tr("Recent Treasury auctions · Fiscal Data"))
+                        .font(theme::medium(12.5))
+                        .color(t.text2),
+                );
+                let auctions = self
+                    .overview
+                    .auctions
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .clone();
+                match auctions {
+                    None => {
+                        ui.label(
+                            egui::RichText::new(tr("Loading the latest settled auctions…"))
+                                .color(t.text3)
+                                .size(11.5),
+                        );
+                    }
+                    Some(Err(_)) => {
+                        ui.label(
+                            egui::RichText::new(tr(
+                                "Fiscal Data did not answer; no auction results are shown rather than invented ones.",
+                            ))
+                            .color(t.text3)
+                            .size(11.5),
+                        );
+                    }
+                    Some(Ok(list)) => {
+                        for a in list.iter().take(4) {
+                            let high_yield = a
+                                .high_yield
+                                .map(|y| format!("{y:.3}%"))
+                                .unwrap_or_else(|| "—".into());
+                            let bid_to_cover = a
+                                .bid_to_cover
+                                .map(|b| format!("{b:.2}"))
+                                .unwrap_or_else(|| "—".into());
+                            ui.label(
+                                egui::RichText::new(trf!(
+                                    "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}",
+                                    date = a.date,
+                                    desc = a.desc,
+                                    high_yield = high_yield,
+                                    bid_to_cover = bid_to_cover
+                                ))
+                                .color(t.text3)
+                                .size(11.0),
+                            );
+                        }
+                    }
+                }
             });
             ui.vertical(|ui| {
                 ui.label(

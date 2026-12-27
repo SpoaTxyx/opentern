@@ -23,6 +23,7 @@ pub mod eodhd;
 pub mod europe;
 pub mod expr;
 pub mod feeds;
+pub mod fiscaldata;
 pub mod fred;
 pub mod fundamentals;
 #[cfg(test)]

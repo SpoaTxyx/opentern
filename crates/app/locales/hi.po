@@ -947,8 +947,8 @@ msgstr "बोलिंजर बैंड %B"
 msgid "Bonds and rates"
 msgstr "बॉन्ड और दरें"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "बॉन्ड: UST:10Y, UST:TIPS10Y, UST:BE10Y और UST:2S10S Treasury फ़ीड से बनते हैं। CME FedWatch संभावनाएँ स्वचालित नहीं हैं (scraping प्रतिबंधित है और इसका API सशुल्क है), इसलिए यहाँ कोई संभावना नहीं दिखाई जाती।"
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "बॉन्ड: UST:10Y, UST:TIPS10Y, UST:BE10Y और UST:2S10S ट्रेजरी फ़ीड से आते हैं; FD:DEBT_TOTAL, FD:TGA और FD:DEFICIT Fiscal Data से संघीय ऋण, ट्रेजरी नकदी और मासिक बजट दिखाते हैं। CME FedWatch संभावनाएँ स्वचालित नहीं हैं (स्क्रैपिंग प्रतिबंधित है और इसका API सशुल्क है), इसलिए यहाँ कोई संभावना नहीं दिखाई जाती।"
 
 msgid "Book"
 msgstr "बुक"
@@ -2615,6 +2615,9 @@ msgstr ""
 msgid "First trade"
 msgstr "पहला ट्रेड"
 
+msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
+msgstr "Fiscal Data ने उत्तर नहीं दिया; गढ़े हुए परिणामों के बजाय कोई नीलामी परिणाम नहीं दिखाया जाता।"
+
 msgid "Fisher"
 msgstr "फ़िशर"
 
@@ -3585,6 +3588,9 @@ msgstr "पंक्ति {line}, स्तंभ {col}      स्पेस: {
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{1} में से {0} लोड हुए…"
+
+msgid "Loading the latest settled auctions…"
+msgstr "नवीनतम निपटी नीलामियाँ लोड हो रही हैं…"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -5476,6 +5482,9 @@ msgstr "रीबैलेंस"
 msgid "Rebalancing…"
 msgstr "पुनर्संतुलन हो रहा है…"
 
+msgid "Recent Treasury auctions · Fiscal Data"
+msgstr "हाल की ट्रेजरी नीलामियाँ · Fiscal Data"
+
 msgid "Reconnecting"
 msgstr "फिर से जुड़ रहा है"
 
@@ -7297,8 +7306,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "अमेरिकी बाज़ार"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
-msgstr "US Treasury वक्र, bills, breakevens और spreads (UST:); CME FedWatch संभावनाएँ मैन्युअल वेब टूल ही रहती हैं"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
+msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ; CME FedWatch संभावनाएँ मैनुअल वेब टूल ही रहती हैं"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
@@ -8281,6 +8290,9 @@ msgstr "{combos} संयोजन: सबको आज़माने के �
 
 msgid "{count} others"
 msgstr "{count} अन्य"
+
+msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
+msgstr "{date} · {desc} · उच्च उपज {high_yield} · bid-to-cover {bid_to_cover}"
 
 #, message
 msgid "{dir} already has a {0}."

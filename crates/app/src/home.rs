@@ -141,7 +141,7 @@ const MARKETS: &[OptionDef] = &[
         id: "bonds",
         title: nt!("Bonds and rates"),
         desc: nt!(
-            "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
+            "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
         ),
         icon: ph::BANK,
         status: Status::Partial,

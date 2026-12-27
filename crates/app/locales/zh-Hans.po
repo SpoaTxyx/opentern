@@ -947,8 +947,8 @@ msgstr "布林带 %B"
 msgid "Bonds and rates"
 msgstr "利率"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "Bonds：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 由 Treasury 数据流绘制。CME FedWatch 概率不会自动化（scraping 不可以，其 API 为付费），因此这里不显示概率。"
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
+msgstr "固定收益：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 来自财政部数据源；FD:DEBT_TOTAL、FD:TGA 和 FD:DEFICIT 显示 Fiscal Data 的联邦总账、财政部现金和月度预算。CME FedWatch 概率不做自动化（不做数据采集且其 API 收费），因此这里不显示概率。"
 
 msgid "Book"
 msgstr "盘口"
@@ -2615,6 +2615,9 @@ msgstr ""
 msgid "First trade"
 msgstr "首笔交易"
 
+msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
+msgstr "Fiscal Data 未响应；与其虚构，不如不显示投标结果。"
+
 msgid "Fisher"
 msgstr "费雪"
 
@@ -3585,6 +3588,9 @@ msgstr "第 {line} 行，第 {col} 列      空格：{0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "已加载 {0}/{1}…"
+
+msgid "Loading the latest settled auctions…"
+msgstr "正在加载最近已结算的投标…"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -5476,6 +5482,9 @@ msgstr "再平衡"
 msgid "Rebalancing…"
 msgstr "正在再平衡…"
 
+msgid "Recent Treasury auctions · Fiscal Data"
+msgstr "近期美国国库投标 · Fiscal Data"
+
 msgid "Reconnecting"
 msgstr "重新连接中"
 
@@ -7297,8 +7306,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "美国市场"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:); CME FedWatch probabilities stay a manual web tool"
-msgstr "US Treasury 曲线、bills、breakevens 和利差（UST:）；CME FedWatch 概率仍为手动网页工具"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
+msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:），联邦总账、TGA 现金和预算（FD:）及近期投标；CME FedWatch 概率仍为手动网页工具"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
@@ -8281,6 +8290,9 @@ msgstr "{combos} 种组合太多，无法全部尝试。请使用随机或贝叶
 
 msgid "{count} others"
 msgstr "其他 {count} 个"
+
+msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
+msgstr "{date} · {desc} · 最高收益率 {high_yield} · bid-to-cover {bid_to_cover}"
 
 #, message
 msgid "{dir} already has a {0}."
