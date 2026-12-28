@@ -2,6 +2,46 @@
 
 ## Sin publicar
 
+- **Probabilidad de recesión NY Fed derivada en local; MOVE y
+  put/call honestos**: `NYFED:REC_PROB`, la probabilidad de
+  recesión en EE. UU. a 12 meses del modelo de curva de la
+  New York Fed (probit de Estrella–Trubin publicado:
+  Φ(−0,5333 − 0,6330 × spread)), derivada en este ordenador
+  durante la actualización del Tesoro desde la media mensual
+  del spread diario `UST:3M10Y` ya guardado (mínimo 10 días
+  por mes; el mes en curso entra al llegar al mínimo y se
+  revisa al completarse), en porcentaje mensual, buscable,
+  graficable y pata de ratio. Cada punto se fecha el primer
+  día del mes al que se refiere (t+12), como en el fichero
+  del Banco: esa fecha futura es el mes previsto, no un dato
+  conocido entonces. Es una aproximación etiquetada como
+  cálculo propio, no una previsión oficial: las entradas son
+  la curva par del Tesoro (desde 1990) frente a los H.15 con
+  la letra a 3 meses en equivalente a bono que usa la NY
+  Fed, y su fichero oficial mensual `allmonth.xls` (desde
+  1959) queda como enlace manual en la nota de la serie, sin
+  descargarlo ni parsearlo. Sin petición de red nueva: nada
+  sale del PC para esta serie. Términos NY Fed (2023-06-09):
+  uso personal o empresarial, almacenar, copiar, distribuir
+  y crear derivados con atribución («© Federal Reserve Bank
+  of New York. Content from the New York Fed subject to the
+  Terms of Use at newyorkfed.org»), sin implicar respaldo;
+  exportable con esa atribución. El índice ICE BofA MOVE
+  **no** se implementa: es un producto de datos ICE con
+  licencia/suscripción (ICE Data Indices, entrega ICE
+  Connect/API/Files, histórico desde 1996) sin vía gratuita
+  oficial para almacenarlo, y el put/call de Cboe tampoco:
+  sus términos web (2022-11-16) permiten una copia para uso
+  personal no comercial y prohíben almacenar en un sistema
+  de recuperación, copiar, derivar o redistribuir sin
+  consentimiento escrito previo (sus ficheros históricos
+  acaban el 2019-10-04 y el ratio diario actual es página
+  web). Ambos quedan como fichas no implementadas en el
+  catálogo de proveedores (49 fichas), con qué haría falta:
+  licencia ICE o consentimiento escrito/DataShop de pago de
+  Cboe. La puerta Bonos del menú sigue parcial y lleva a
+  Investigación.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

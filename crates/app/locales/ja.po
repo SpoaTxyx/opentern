@@ -947,8 +947,8 @@ msgstr "ボリンジャーバンド %B"
 msgid "Bonds and rates"
 msgstr "金利"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "ボンド：UST:10Y、UST:TIPS10Y、UST:BE10Y、UST:2S10S はトレジャリー・フィードから表示されます。FD:DEBT_TOTAL、FD:TGA、FD:DEFICIT は Fiscal Data から国のローン、トレジャリー現金、月次予算を表示します。CME FedWatch の確率は自動化されません（スクレイピングはできません、API は有料）ため、ここには表示されません。"
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "ボンド：UST:10Y、UST:TIPS10Y、UST:BE10Y、UST:2S10S はトレジャリー・フィードから表示されます。FD:DEBT_TOTAL、FD:TGA、FD:DEFICIT は Fiscal Data から国のローン、トレジャリー現金、月次予算を表示します。NYFED:REC_PROB は NY Fed のイールドカーブ・モデルによる12か月先の景気後退確率で、UST:3M10Y スプレッドの月平均からローカルで算出し、対象の月に日付付けされます（公式予測ではありません）。CME FedWatch の確率は自動化されません（スクレイピングはできません、API は有料）。ICE BofA MOVE と Cboe put/call はライセンスまたは同意が必要なデータのため、ここでは保存も表示もされません。"
 
 msgid "Book"
 msgstr "板"
@@ -7306,8 +7306,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "米国市場"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
-msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション。CME FedWatch の確率は手動のウェブツールのままです"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション、ローカルで算出した NY Fed の景気後退確率（NYFED:REC_PROB）。CME FedWatch、ICE MOVE、Cboe put/call は手動またはライセンス制のままです"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""

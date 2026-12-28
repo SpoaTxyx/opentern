@@ -13,12 +13,23 @@
 //! and using it for personal or business purposes, with a notice and a
 //! disclaimer wherever it's shown (`NOTICE`). FRED is not used: its terms
 //! forbid caching its data.
+//!
+//! The same module carries `NYFED:REC_PROB`, the yield-curve recession
+//! probability 12 months ahead from the New York Fed's published
+//! Estrella–Trubin probit model, derived locally in `history` from the
+//! stored Treasury 10Y–3M spread (`UST:3M10Y`): no request is made for
+//! it, nothing leaves the computer, and it is labelled a local
+//! approximation, never an official New York Fed forecast. The Bank's
+//! own monthly file (`allmonth.xls`, from 1959) stays a manual link in
+//! the series note; it is a binary XLS and no parser is added for it.
 
+use crate::fred::Observation;
 use crate::provider::{Error, Live, Provider, Result, get_json, now_ms};
 use jiff::Timestamp;
 use jiff::civil::{Date, Time, Weekday};
 use jiff::tz::TimeZone;
 use opentern_core::{Bar, Symbol, Timeframe};
+use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
@@ -344,6 +355,132 @@ impl Provider for NyFed {
     }
 }
 
+/// The locally derived recession-probability series id.
+pub const REC_PROB_ID: &str = "NYFED:REC_PROB";
+
+/// The official monthly file, for opening by hand only: binary XLS,
+/// never fetched or parsed by the app.
+pub const REC_PROB_FILE: &str = "https://www.newyorkfed.org/medialibrary/media/research/capital_markets/allmonth.xls";
+
+/// One New York Fed catalogue series stored in the local history
+/// database (only the derived recession probability; EFFR is live
+/// and stored nowhere).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Series {
+    /// Stored id and chart symbol (`NYFED:REC_PROB`).
+    pub id: &'static str,
+    pub name: &'static str,
+    pub category: &'static str,
+    pub source: &'static str,
+    pub units: &'static str,
+    pub frequency: &'static str,
+    pub adjusted: bool,
+    pub licence: &'static str,
+    pub note: &'static str,
+}
+
+const REC_LICENCE: &str = "Derived locally in OpenDesk from the New York Fed's published yield-curve model \
+     and stored Treasury yields; our own calculation, not a New York Fed publication and not an official \
+     forecast, and no endorsement is implied. © 2026 Federal Reserve Bank of New York. Content from the \
+     New York Fed subject to the Terms of Use at newyorkfed.org. Treasury inputs: Source: U.S. Department \
+     of the Treasury.";
+const REC_NOTE: &str = "Monthly probability (percent, 0–100) that the US economy is in recession 12 months \
+     ahead, from the Estrella–Trubin probit the New York Fed publishes: Φ(−0.5333 − 0.6330 × spread), with \
+     the spread the monthly average of the daily Treasury par-curve 10Y minus 3M yields (UST:3M10Y, stored \
+     from 1990) in percentage points. Derived locally during the Treasury update; no request is made for \
+     this series. It approximates the Bank's own series, which uses H.15 yields with the 3-month bill on a \
+     bond-equivalent basis, so values can differ slightly. Each point is dated the first day of the month it \
+     refers to (t+12), as in the Bank's file — that future date is the forecast month, not a value known \
+     then. A month needs at least 10 daily spread observations; the current month is included once it \
+     reaches that minimum and is revised as the month completes. Official monthly file (from 1959, open by \
+     hand; the app does not fetch or parse it): \
+     https://www.newyorkfed.org/medialibrary/media/research/capital_markets/allmonth.xls";
+
+/// The stored New York Fed cut: the derived recession probability.
+pub const CATALOG: &[Series] = &[Series {
+    id: REC_PROB_ID,
+    name: "US recession probability 12 months ahead, NY Fed yield-curve model (derived locally)",
+    category: "Bonds · US recession probability (NY Fed model, derived locally)",
+    source: "Federal Reserve Bank of New York (model); U.S. Department of the Treasury (yield inputs)",
+    units: "percent",
+    frequency: "monthly",
+    adjusted: false,
+    licence: REC_LICENCE,
+    note: REC_NOTE,
+}];
+
+pub fn series(id: &str) -> Option<&'static Series> {
+    CATALOG.iter().find(|s| s.id == id)
+}
+
+/// Daily spread observations a calendar month needs before its
+/// average is used: below this (a month just started, or a sparse
+/// early month) no point is derived for that month.
+pub const REC_MIN_DAYS: usize = 10;
+
+/// The standard normal CDF Φ(x), through the Abramowitz–Stegun
+/// 7.1.26 erf approximation (|error| ≤ 1.5e-7), far tighter than
+/// the two decimals the probability is read at.
+fn norm_cdf(x: f64) -> f64 {
+    0.5 * (1.0 + erf(x / std::f64::consts::SQRT_2))
+}
+
+fn erf(x: f64) -> f64 {
+    let sign = if x < 0.0 { -1.0 } else { 1.0 };
+    let x = x.abs();
+    let t = 1.0 / (1.0 + 0.327_591_1 * x);
+    let poly =
+        t * (0.254_829_592 + t * (-0.284_496_736 + t * (1.421_413_741 + t * (-1.453_152_027 + t * 1.061_405_429))));
+    sign * (1.0 - poly * (-x * x).exp())
+}
+
+/// Recession probability 12 months ahead, in percent, for a monthly
+/// average 10Y–3M spread in percentage points: the published
+/// Estrella–Trubin probit Φ(−0.5333 − 0.6330 × spread).
+pub fn recession_probability(spread: f64) -> f64 {
+    100.0 * norm_cdf(-0.5333 - 0.6330 * spread)
+}
+
+/// The monthly recession probability from the stored daily
+/// `UST:3M10Y` spread: each calendar month with at least
+/// [`REC_MIN_DAYS`] daily observations is averaged, run through the
+/// probit, and dated the first day of the month 12 months later
+/// (the month it refers to). The current month is included once it
+/// reaches the minimum and is revised on later updates as more days
+/// land. Empty in, empty out; malformed dates and non-finite values
+/// are skipped, never averaged in as zero.
+pub fn recession_observations(spread: &[Observation]) -> Vec<Observation> {
+    let mut months: BTreeMap<(i64, u32), (f64, usize)> = BTreeMap::new();
+    for o in spread {
+        if !o.value.is_finite() {
+            continue;
+        }
+        let mut parts = o.date.split('-');
+        let (Some(y), Some(m), Some(_d), None) = (parts.next(), parts.next(), parts.next(), parts.next()) else {
+            continue;
+        };
+        let (Ok(year), Ok(month)) = (y.parse::<i64>(), m.parse::<u32>()) else {
+            continue;
+        };
+        if !(1..=12).contains(&month) {
+            continue;
+        }
+        let entry = months.entry((year, month)).or_insert((0.0, 0));
+        entry.0 += o.value;
+        entry.1 += 1;
+    }
+    months
+        .into_iter()
+        .filter(|(_, (_, days))| *days >= REC_MIN_DAYS)
+        .map(|((year, month), (sum, days))| Observation {
+            // t+12: the same month one year on, first day.
+            date: format!("{:04}-{:02}-01", year + 1, month),
+            value: recession_probability(sum / days as f64),
+            published: None,
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -477,5 +614,74 @@ mod tests {
             let (a, b) = x.target.unwrap();
             assert!(x.rate >= a && x.rate <= b, "{x:?}");
         }
+    }
+
+    #[test]
+    fn recession_probit_matches_published_values() {
+        // The Bank's published reading for a 0.98128-point monthly
+        // average spread is 12.42%; a flat curve gives about 29.7%
+        // and a 1-point inversion about 54%.
+        assert!((recession_probability(0.98128) - 12.42).abs() < 0.01);
+        assert!((recession_probability(0.0) - 29.7).abs() < 0.05);
+        assert!((recession_probability(-1.0) - 54.0).abs() < 0.05);
+        // Φ itself at the textbook points.
+        assert!((norm_cdf(0.0) - 0.5).abs() < 1e-6);
+        assert!((norm_cdf(1.96) - 0.975).abs() < 0.0001);
+        assert!((norm_cdf(-1.96) - 0.025).abs() < 0.0001);
+        // Monotone in the spread, bounded by 0 and 100.
+        assert!(recession_probability(2.0) < recession_probability(0.0));
+        assert!(recession_probability(0.0) < recession_probability(-2.0));
+        assert!((0.0..=100.0).contains(&recession_probability(-10.0)));
+    }
+
+    #[test]
+    fn recession_monthly_average_minimum_days_and_t_plus_12_date() {
+        let obs = |date: String, value: f64| Observation {
+            date,
+            value,
+            published: None,
+        };
+        let mut spread: Vec<Observation> = Vec::new();
+        // October 2026: 20 days averaging 0.98128 (the published
+        // case), so the point lands in October 2027 at 12.42%.
+        for d in 1..=20 {
+            spread.push(obs(format!("2026-10-{d:02}"), 0.98128));
+        }
+        // November 2026: only 9 days, below the minimum: no point.
+        for d in 1..=9 {
+            spread.push(obs(format!("2026-11-{d:02}"), -1.0));
+        }
+        // December 2026: exactly the minimum, flat curve.
+        for d in 1..=REC_MIN_DAYS {
+            spread.push(obs(format!("2026-12-{d:02}"), 0.0));
+        }
+        // Junk never averages in.
+        spread.push(obs("not-a-date".into(), 5.0));
+        spread.push(obs("2026-10-21".into(), f64::NAN));
+        let got = recession_observations(&spread);
+        assert_eq!(got.len(), 2, "{got:?}");
+        assert_eq!(got[0].date, "2027-10-01", "dated in the month it refers to (t+12)");
+        assert!((got[0].value - 12.42).abs() < 0.01);
+        assert_eq!(got[1].date, "2027-12-01");
+        assert!((got[1].value - 29.7).abs() < 0.05);
+        assert!(got.iter().all(|o| o.published.is_none()));
+        // No spread stored: nothing derived, no invented point.
+        assert!(recession_observations(&[]).is_empty());
+    }
+
+    #[test]
+    fn recession_catalogue_is_honest() {
+        assert_eq!(CATALOG.len(), 1);
+        let s = series(REC_PROB_ID).unwrap();
+        assert_eq!(s.units, "percent");
+        assert_eq!(s.frequency, "monthly");
+        assert!(s.name.contains("derived locally"));
+        assert!(s.licence.contains("Federal Reserve Bank of New York"));
+        assert!(s.licence.contains("Terms of Use at newyorkfed.org"));
+        assert!(s.licence.contains("not an official"));
+        assert!(s.note.contains("UST:3M10Y"));
+        assert!(s.note.contains("t+12"));
+        assert!(s.note.contains(REC_PROB_FILE));
+        assert!(series(ID).is_none(), "EFFR stays live, not a stored series");
     }
 }

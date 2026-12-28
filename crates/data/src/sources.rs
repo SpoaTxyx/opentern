@@ -655,14 +655,44 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Effective federal funds rate (NYFED:EFFR)",
-        "US rates",
+        "Effective federal funds rate (NYFED:EFFR, live) and the yield-curve recession probability 12 months ahead (NYFED:REC_PROB, monthly, derived locally from the Treasury 10Y-3M spread; not an official forecast)",
+        "US rates and recession probability",
         Timing::Scheduled,
         "Free, no key",
-        "Daily publication",
-        "Reuse with the New York Fed notice/attribution",
+        "EFFR daily publication; REC_PROB derived on this computer during the Treasury update, no request of its own (the Bank's official allmonth.xls file, from 1959, is a manual link in the series note, never fetched or parsed)",
+        "Terms of Use (2023-06-09): personal or business use, storing, copying, distributing and derivatives allowed with attribution (© Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org), no implied endorsement, derivatives labelled",
         false,
         true,
+    ),
+    src(
+        "ice-move",
+        "ICE BofA MOVE Index (manual/licensed only)",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Paid,
+        "ICE BofA MOVE Index (implied volatility of US Treasury options); not implemented in OpenDesk",
+        "US Treasury options volatility",
+        Timing::Delayed,
+        "Paid licence/subscription (ICE Data Indices; delivery by ICE Connect, API or files)",
+        "Licensed data product with history from 1996; no free official route to store it, so OpenDesk stores and shows nothing",
+        "ICE licensed data: storing, displaying or redistributing it needs an ICE licence; what would be needed is that licence/subscription, not a free key",
+        true,
+        false,
+    ),
+    src(
+        "cboe-putcall",
+        "Cboe put/call ratios (manual/licensed only)",
+        Block::Breadth,
+        &[Category::TradFi, Category::Macro],
+        CostClass::Paid,
+        "Cboe equity, index and total put/call ratios; not implemented in OpenDesk",
+        "US options sentiment",
+        Timing::Delayed,
+        "Paid Cboe DataShop, or prior written consent; viewing one copy on the web for personal use is free",
+        "Historical put/call files on the Cboe website end 2019-10-04 and the current daily ratio is a web page; no scraping, so OpenDesk stores and shows nothing",
+        "Cboe website terms (2022-11-16): view, print or download one copy for personal non-commercial use; storing in a retrieval system, copying, deriving or redistributing needs prior written consent",
+        true,
+        false,
     ),
     src(
         "fred-calendar",
@@ -940,6 +970,10 @@ const SYNONYMS: &[(&str, &[&str])] = &[
     ("precios", &["prices", "price", "quotes"]),
     ("clave", &["key"]),
     ("sin clave", &["no key", "no account"]),
+    ("recesion", &["recession"]),
+    ("probabilidad", &["probability"]),
+    ("volatilidad", &["volatility"]),
+    ("sentimiento", &["sentiment"]),
 ];
 
 impl Source {
@@ -1127,7 +1161,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 47);
+        assert_eq!(CATALOG.len(), 49);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1149,6 +1183,8 @@ mod tests {
             "us-treasury",
             "fiscaldata",
             "cme-fedwatch",
+            "ice-move",
+            "cboe-putcall",
             "eia",
             "cnmv",
             "finnhub",
@@ -1162,7 +1198,16 @@ mod tests {
         assert!(source("dextools").is_none());
         // Paid APIs are never labelled free, and a view-only web
         // account does not count as a free plan.
-        for id in ["dune", "coinglass", "arkham", "glassnode", "blockworks", "ibkr"] {
+        for id in [
+            "dune",
+            "coinglass",
+            "arkham",
+            "glassnode",
+            "blockworks",
+            "ibkr",
+            "ice-move",
+            "cboe-putcall",
+        ] {
             assert_eq!(source(id).unwrap().cost_class, CostClass::Paid, "{id}");
         }
         for id in ["dexscreener", "defillama", "ine", "bde", "cftc-cot"] {
@@ -1203,6 +1248,10 @@ mod tests {
         assert!(ids("on-chain").contains(&"glassnode"));
         // English still works, and every word must match.
         assert!(ids("yield curve").contains(&"us-treasury"));
+        assert!(ids("recesión").contains(&"nyfed"));
+        assert!(ids("probabilidad recesion").contains(&"nyfed"));
+        assert!(ids("volatilidad").contains(&"ice-move"));
+        assert!(ids("put/call").contains(&"cboe-putcall"));
         assert!(ids("yield zzz").is_empty());
     }
 
@@ -1280,6 +1329,29 @@ mod tests {
         assert_eq!(state(fd, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(fd, false, None, 0, Some("503")), State::Error { .. }));
         assert!(fd.licence.contains("without restriction"));
+        // NY Fed: EFFR live plus the locally derived recession
+        // probability; free, no key, attribution in the licence.
+        let ny = source("nyfed").unwrap();
+        assert!(ny.implemented && !ny.needs_key);
+        assert!(ny.gives.contains("NYFED:REC_PROB"));
+        assert!(ny.gives.contains("derived locally"));
+        assert!(ny.licence.contains("Federal Reserve Bank of New York"));
+        assert_eq!(state(ny, false, None, 0, None), State::ReadyNoKey);
+        // ICE MOVE and Cboe put/call: catalogued honestly, paid,
+        // never implemented or connected without a licence /
+        // written consent; nothing is stored.
+        for (id, needle) in [("ice-move", "ICE licence"), ("cboe-putcall", "written consent")] {
+            let s = source(id).unwrap();
+            assert!(!s.implemented && s.cost_class == CostClass::Paid, "{id}");
+            assert!(s.licence.contains(needle), "{id}: {}", s.licence);
+            assert_eq!(
+                state(s, true, Some(Ok(())), 999, None),
+                State::NotImplemented { key_saved: true },
+                "{id}"
+            );
+        }
+        assert!(source("cboe-putcall").unwrap().limits.contains("2019-10-04"));
+        assert!(source("ice-move").unwrap().limits.contains("1996"));
         let fw = source("cme-fedwatch").unwrap();
         assert!(!fw.implemented && fw.cost_class == CostClass::Paid);
         assert!(fw.limits.contains("No scraping"));
