@@ -252,6 +252,10 @@ static EIA: Service = Service::new("EIA", 1_000);
 /// (the one-off backfill is spaced the same way).
 static TREASURY: Service = Service::new("US Treasury", 1_000);
 static FISCALDATA: Service = Service::new("Fiscal Data", 1_000);
+/// Keyless SDMX API; bulk automated downloading is
+/// prohibited, so one small request at most twice a day,
+/// spaced a second from anything else on the host.
+static IMF: Service = Service::new("IMF", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -301,6 +305,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.eia.gov" => &EIA,
         "home.treasury.gov" => &TREASURY,
         "api.fiscaldata.treasury.gov" => &FISCALDATA,
+        "api.imf.org" => &IMF,
         _ => other(h),
     }
 }

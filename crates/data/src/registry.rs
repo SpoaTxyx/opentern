@@ -11,6 +11,7 @@ use crate::europe;
 use crate::fiscaldata;
 use crate::fred;
 use crate::hub::delayed_minutes;
+use crate::imf;
 use crate::onchain;
 use crate::treasury;
 use opentern_core::Symbol;
@@ -276,6 +277,26 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).",
             ),
         },
+        "IMF" => match imf::series(&sym.id) {
+            Some(s) => provenance(
+                "IMF PCPS",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "IMF PCPS",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: International Monetary Fund, Primary Commodity Price System (PCPS).",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -397,7 +418,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::Formula
         } else if matches!(
             sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST"
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF"
         ) {
             InstrumentKind::MacroSeries
         } else {
@@ -519,6 +540,25 @@ pub fn bonds_catalog() -> Vec<Instrument> {
 /// not in the macro overview strip.
 pub fn fiscal_catalog() -> Vec<Instrument> {
     fiscaldata::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The IMF PCPS metals/agriculture series as registered
+/// instruments (`IMF:PGOLD`, `IMF:PCOPP`, `IMF:PWHEAMT`,
+/// …), for search, charts and ratio legs. Monthly averages,
+/// kept apart from `macro_catalog` like bonds and energy.
+pub fn commodities_catalog() -> Vec<Instrument> {
+    imf::CATALOG
         .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);

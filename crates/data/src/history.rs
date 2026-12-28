@@ -21,6 +21,7 @@ use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
 use crate::fred::{self, Observation};
+use crate::imf;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use crate::treasury;
@@ -443,6 +444,36 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, fiscaldata::CATALOG.iter().map(|s| s.id).collect(), &["fiscaldata"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the IMF PCPS metals/agriculture catalogue
+    /// the same way, seeding its `od_source` and terms rows
+    /// first.
+    pub fn register_imf_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_imf_sources(&tx)?;
+        for s in imf::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, imf::CATALOG.iter().map(|s| s.id).collect(), &["imf"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1276,6 +1307,43 @@ fn seed_fiscaldata_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the IMF PCPS `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the Fiscal Data ones). The IMF's
+/// special terms for statistical data allow downloading and
+/// using PCPS with attribution, but commercial reuse needs
+/// permission and bulk automated downloading is prohibited:
+/// personal local storage only, no export or redistribution.
+fn seed_imf_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('imf', 'IMF PCPS', 'International Monetary Fund', 'api_free_key',
+             'https://www.imf.org/en/Research/commodity-prices', 'public_no_key', 0, 'free', 'active',
+             NULL, 'imf', 'imf',
+             '17 series IMF: en history.db legacy; metales y agricultura, medias mensuales mundiales en dolares corrientes desde 1980; energia sigue en EIA y el diario en Yahoo etiquetado.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'IMF datos estadisticos con atribucion, uso comercial con permiso (comprobado 2026-12-28)',
+                'https://www.imf.org/en/about/copyright-and-terms', NULL, '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, 0,
+                'Source: International Monetary Fund, Primary Commodity Price System (PCPS), https://data.imf.org/en/datasets/IMF.RES:PCPS.',
+                'almacenamiento_local_sin_plazo',
+                'SDMX 2.1 sin cuenta ni clave; descarga masiva automatizada prohibida, aqui una peticion pequena con 17 series como mucho dos veces al dia. Medias mensuales, actualizacion en la primera semana completa del mes. LBMA/LME/CME fuera por licencia de pago o scraping prohibido.'
+         FROM od_source WHERE code = 'imf';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1315,7 +1383,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1332,6 +1400,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'coinmetrics' THEN 'personal_noncommercial'
                      WHEN src.code = 'bgeometrics' THEN 'personal_only'
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
+                     WHEN src.code = 'imf' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
                      WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 0 ELSE 1 END,
@@ -1359,6 +1428,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'EIA:%' THEN 'eia'
                      WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
                      WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
+                     WHEN ls.id LIKE 'IMF:%' THEN 'imf'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1938,6 +2008,43 @@ pub fn update_fiscaldata() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(1_000));
     }
     h.record_sync("fiscaldata", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the IMF PCPS catalogue (no key) if stale: one
+/// small SDMX-CSV request with the 17 metals/agriculture
+/// series, the whole history from 1980 the first time and
+/// a two-year overlap after that, so revisions overwrite
+/// by period. At most twice a day; the IMF prohibits bulk
+/// automated downloading and this is nowhere near it.
+/// Runs on the caller's thread.
+pub fn update_imf() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_imf_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at(imf::GATE) < STALE_MS {
+        return Ok(0);
+    }
+    let from_year = h
+        .latest(imf::GATE)
+        .and_then(|o| o.date[..4].parse::<i64>().ok())
+        .map(|y| y - 2)
+        .unwrap_or(1980);
+    let mut error: Option<String> = None;
+    let mut done = 0;
+    match imf::fetch(from_year) {
+        Ok(grouped) if !grouped.is_empty() => {
+            for (id, obs) in &grouped {
+                if !obs.is_empty() {
+                    h.store(id, obs, now)?;
+                }
+            }
+            done = 1;
+        }
+        Ok(_) => error = Some("IMF PCPS returned no observations".to_string()),
+        Err(e) => error = Some(e.to_string()),
+    }
+    h.record_sync("imf", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -2590,5 +2697,36 @@ mod tests {
         let csv = h.export_csv().unwrap();
         assert!(csv.contains("FD:DEBT_TOTAL,2026-12-23,"), "{csv}");
         assert!(csv.contains("Fiscal Data"), "{csv}");
+    }
+
+    #[test]
+    fn imf_catalog_registers_deduplicates_and_stays_personal_only() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_imf_catalog().unwrap();
+        h.register_imf_catalog().unwrap();
+        assert_eq!(h.series_count(), imf::CATALOG.len());
+        let rows = [obs("2026-08-01", 3400.25, None), obs("2026-09-01", 3650.5, None)];
+        assert_eq!(h.store("IMF:PGOLD", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("IMF:PGOLD", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("IMF:PGOLD").len(), 2);
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'IMF:PGOLD'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("imf", "personal_only", 1, 0, 0)
+        );
+        // Personal only: the CSV export must not carry it.
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("IMF:PGOLD"), "{csv}");
     }
 }

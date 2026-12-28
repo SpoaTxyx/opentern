@@ -755,6 +755,21 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "imf",
+        "IMF PCPS (commodity prices)",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Monthly average world benchmark prices for metals (gold, silver, copper, aluminium, nickel, zinc, lead, tin, iron ore) and agriculture (wheat, maize, soybeans, cocoa, palm oil, coffee, sugar, cotton) as IMF: series in the local history database; energy stays on the EIA and daily symbols on labelled Yahoo",
+        "World metals and agriculture, monthly",
+        Timing::Scheduled,
+        "Free, no key",
+        "SDMX 2.1 API without account or key; one small request with 17 series at most twice a day (bulk automated downloading is prohibited); updated in the first full week of each month",
+        "IMF statistical data: download and local storage with attribution (Source: International Monetary Fund, Primary Commodity Price System); commercial reuse needs IMF permission, so personal local use only, no export or redistribution. LBMA/LME/CME prices are not used: paid licences and no scraping",
+        false,
+        true,
+    ),
+    src(
         "finra",
         "FINRA",
         Block::StocksForex,
@@ -1127,7 +1142,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 47);
+        assert_eq!(CATALOG.len(), 48);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1148,6 +1163,7 @@ mod tests {
             "bde",
             "us-treasury",
             "fiscaldata",
+            "imf",
             "cme-fedwatch",
             "eia",
             "cnmv",
@@ -1280,6 +1296,11 @@ mod tests {
         assert_eq!(state(fd, false, None, 0, None), State::ReadyNoKey);
         assert!(matches!(state(fd, false, None, 0, Some("503")), State::Error { .. }));
         assert!(fd.licence.contains("without restriction"));
+        let imf = source("imf").unwrap();
+        assert!(imf.implemented && !imf.needs_key);
+        assert_eq!(state(imf, false, None, 0, None), State::ReadyNoKey);
+        assert!(matches!(state(imf, false, None, 0, Some("503")), State::Error { .. }));
+        assert!(imf.licence.contains("no export"));
         let fw = source("cme-fedwatch").unwrap();
         assert!(!fw.implemented && fw.cost_class == CostClass::Paid);
         assert!(fw.limits.contains("No scraping"));

@@ -1010,6 +1010,13 @@ impl App {
                     .color(t.text3)
                     .size(11.0),
                 );
+                ui.label(
+                    egui::RichText::new(tr(
+                        "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes).",
+                    ))
+                    .color(t.text3)
+                    .size(11.0),
+                );
                 ui.hyperlink_to(
                     tr("Open CME FedWatch by hand"),
                     "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",

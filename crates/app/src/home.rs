@@ -159,7 +159,7 @@ const MARKETS: &[OptionDef] = &[
         id: "commodities",
         title: nt!("Commodities"),
         desc: nt!(
-            "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+            "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
         ),
         icon: ph::DIAMOND,
         status: Status::Partial,

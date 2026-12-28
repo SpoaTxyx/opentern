@@ -2,6 +2,29 @@
 
 ## Sin publicar
 
+- **Metales y agricultura: medias mensuales del FMI**:
+  sin clave ni cuenta, los precios mundiales de referencia
+  del Primary Commodity Price System (PCPS) del FMI como
+  series `IMF:` en la base local: oro, plata, cobre,
+  aluminio, níquel, zinc, plomo, estaño y mineral de
+  hierro, y trigo, maíz, soja, cacao, aceite de palma,
+  café, azúcar y algodón (`IMF:PGOLD`, `IMF:PCOPP`,
+  `IMF:PWHEAMT`…), buscables, graficables y patas de
+  ratio, desde 1980. Son medias mensuales en dólares
+  corrientes, actualizadas en la primera semana completa
+  del mes: no son cotizaciones diarias ni negociables, y
+  los símbolos diarios siguen en Yahoo etiquetado; la
+  energía sigue en la EIA. Una sola petición pequeña como
+  mucho dos veces al día (el FMI prohíbe la descarga
+  masiva automatizada). Datos estadísticos reutilizables
+  citando «Source: International Monetary Fund, Primary
+  Commodity Price System (PCPS)»; el uso comercial exige
+  permiso del FMI, así que uso personal y local, sin
+  exportar ni redistribuir. LBMA, LME y CME quedan fuera:
+  licencias de pago y scraping prohibido. La puerta
+  Materias primas del menú sigue parcial y lleva a
+  Investigación.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

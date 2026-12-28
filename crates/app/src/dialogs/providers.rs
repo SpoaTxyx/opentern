@@ -179,6 +179,13 @@ impl App {
             let _ = std::thread::Builder::new().name("fiscaldata-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_fiscaldata();
             });
+            // IMF PCPS metals/agriculture (monthly averages)
+            // needs no key and updates itself the same way
+            // into history.db: one small request, at most
+            // twice a day.
+            let _ = std::thread::Builder::new().name("imf-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_imf();
+            });
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -254,6 +261,7 @@ impl App {
                     "eia",
                     "us-treasury",
                     "fiscaldata",
+                    "imf",
                 ]
                 .iter()
                 .map(|id| {

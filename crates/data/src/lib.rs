@@ -33,6 +33,7 @@ pub mod history;
 pub mod hub;
 pub mod hyperliquid;
 pub mod ibkr;
+pub mod imf;
 pub mod kraken;
 mod limits;
 mod lists;
