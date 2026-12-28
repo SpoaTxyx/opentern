@@ -28,7 +28,7 @@
 //!   Bank Pink Sheet stay possible later cuts; PCPS already
 //!   covers both families monthly from one official source.
 //!
-//! Privacy: the IMF receives the user's IP and the series
+//! Privacy: the IMF only receives the user's IP and the series
 //! asked for. Nothing else leaves the computer.
 
 use crate::fred::Observation;
