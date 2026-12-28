@@ -173,6 +173,9 @@ msgstr ""
 msgid "50 SMA"
 msgstr ""
 
+msgid "52-week highs {0} · lows {1}"
+msgstr ""
+
 msgid "6M return"
 msgstr ""
 
@@ -990,6 +993,9 @@ msgstr ""
 msgid "Brazilian stocks"
 msgstr ""
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr ""
+
 msgid "Bring forward"
 msgstr ""
 
@@ -1511,6 +1517,9 @@ msgid "Compare symbol"
 msgstr ""
 
 msgid "Completions in the Script Editor"
+msgstr ""
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
 msgstr ""
 
 msgid "Confirm inputs"
@@ -8028,6 +8037,9 @@ msgstr ""
 msgid "e.g. Swing setup"
 msgstr ""
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr ""
+
 msgid "from"
 msgstr ""
 
@@ -8074,6 +8086,9 @@ msgid "log"
 msgstr ""
 
 msgid "low"
+msgstr ""
+
+msgid "median {0}"
 msgstr ""
 
 msgid "now"
@@ -8165,7 +8180,13 @@ msgstr ""
 msgid "{0} dividend"
 msgstr ""
 
+msgid "{0} down"
+msgstr ""
+
 msgid "{0} earnings"
+msgstr ""
+
+msgid "{0} flat"
 msgstr ""
 
 msgid "{0} h {1} min"
@@ -8218,6 +8239,9 @@ msgstr ""
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr ""
 
+msgid "{0} up"
+msgstr ""
+
 #, message
 msgid "{0} windows in {took}."
 msgstr ""
@@ -8237,6 +8261,15 @@ msgid "{0} · {1} symbols"
 msgstr ""
 
 msgid "{0} — properties"
+msgstr ""
+
+msgid "{0}% above SMA200"
+msgstr ""
+
+msgid "{0}% above SMA50"
+msgstr ""
+
+msgid "{0}% advancing"
 msgstr ""
 
 msgid "{0}% of equity"

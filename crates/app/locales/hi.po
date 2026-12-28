@@ -173,6 +173,9 @@ msgstr "3 माह रिटर्न"
 msgid "50 SMA"
 msgstr "50 SMA"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
+
 msgid "6M return"
 msgstr "6 माह रिटर्न"
 
@@ -990,6 +993,9 @@ msgstr "ब्राज़ीलियाई बाज़ार"
 msgid "Brazilian stocks"
 msgstr "ब्राज़ील के शेयर"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "बाज़ार चौड़ाई · {0} · {1} (स्थानीय अनुमान)"
+
 msgid "Bring forward"
 msgstr "आगे लाएँ"
 
@@ -1512,6 +1518,9 @@ msgstr "सिंबल की तुलना"
 
 msgid "Completions in the Script Editor"
 msgstr "स्क्रिप्ट एडिटर में कम्प्लीशन"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "इस कंप्यूटर पर मानचित्र के लिए पहले से लोड {0} सदस्यों से गणना की गई ({1})। बढ़ने वाले, घटने वाले और माध्यिका चुनी गई अवधि का उपयोग करते हैं; औसत और 52-सप्ताह उच्च/निम्न प्रत्येक सदस्य के सहेजे गए दैनिक बंद भावों का उपयोग करते हैं। यह केवल इसी समूह को कवर करता है, सभी सूचीबद्ध शेयरों को नहीं, इसलिए यह आधिकारिक अग्रिम/गिरावट रेखा नहीं है।"
 
 msgid "Confirm inputs"
 msgstr "इनपुट की पुष्टि करें"
@@ -8028,6 +8037,9 @@ msgstr "जैसे Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "जैसे स्विंग सेटअप"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "समान भार {0} बनाम आकार भार {1}"
+
 msgid "from"
 msgstr "से"
 
@@ -8075,6 +8087,9 @@ msgstr "लॉग"
 
 msgid "low"
 msgstr "निम्न"
+
+msgid "median {0}"
+msgstr "माध्यिका {0}"
 
 msgid "now"
 msgstr "अभी"
@@ -8165,8 +8180,14 @@ msgstr "{0} दिन"
 msgid "{0} dividend"
 msgstr "{0} डिविडेंड"
 
+msgid "{0} down"
+msgstr "{0} नीचे"
+
 msgid "{0} earnings"
 msgstr "{0} के नतीजे"
+
+msgid "{0} flat"
+msgstr "{0} स्थिर"
 
 msgid "{0} h {1} min"
 msgstr "{0} घं {1} मि"
@@ -8218,6 +8239,9 @@ msgstr "{took} में {0} सिंबल।"
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} में {0} सिंबल; {1} नहीं चल सके।"
 
+msgid "{0} up"
+msgstr "{0} ऊपर"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{took} में {0} विंडो।"
@@ -8238,6 +8262,15 @@ msgstr "{0} · {1} सिंबल"
 
 msgid "{0} — properties"
 msgstr "{0} — गुण"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% SMA200 से ऊपर"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% SMA50 से ऊपर"
+
+msgid "{0}% advancing"
+msgstr "{0}% बढ़ रहे हैं"
 
 msgid "{0}% of equity"
 msgstr "इक्विटी का {0}%"

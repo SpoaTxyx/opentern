@@ -237,6 +237,128 @@ impl Board {
     }
 }
 
+/// Market breadth worked out on this computer from a board's own
+/// members: how many rose or fell over a period, the median move,
+/// the equal-weighted move against the size-weighted one, and how
+/// many sit above their 50/200-day average or at a 52-week high or
+/// low. It is an approximation over the board's universe (the
+/// S&P 500, the NIFTY 500 or the top coins), never the official
+/// exchange-wide advance/decline line, and it fetches nothing: the
+/// closes are the ones the board already holds. Members without a
+/// finite change for the period are left out of the counts, and a
+/// member only counts towards an average or a 52-week extreme when
+/// its history is long enough to say so.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Breadth {
+    /// Members with a finite change for the period.
+    pub counted: usize,
+    pub advancers: usize,
+    pub decliners: usize,
+    pub unchanged: usize,
+    /// Median percent change; NaN when nothing counted.
+    pub median: f64,
+    /// Mean percent change, every member the same weight.
+    pub equal_weight: f64,
+    /// Mean percent change weighted by the tile size (market cap,
+    /// or 24-hour volume for coins); NaN when no member has a size.
+    pub size_weighted: f64,
+    /// (above, counted) for the 50-day simple average of closes.
+    pub above_sma50: (usize, usize),
+    /// (above, counted) for the 200-day simple average of closes.
+    pub above_sma200: (usize, usize),
+    /// Last close at or above every earlier close held (~13 months).
+    pub new_highs: usize,
+    /// Last close at or below every earlier close held (~13 months).
+    pub new_lows: usize,
+    /// Members with enough history for the 52-week extremes.
+    pub extremes_counted: usize,
+}
+
+impl Breadth {
+    /// Share of counted members that rose, 0–100; NaN when none.
+    pub fn pct_advancing(&self) -> f64 {
+        if self.counted == 0 {
+            f64::NAN
+        } else {
+            self.advancers as f64 * 100.0 / self.counted as f64
+        }
+    }
+}
+
+impl Board {
+    /// This board's breadth over `period` (see [`Breadth`]).
+    pub fn breadth(&self, period: Period) -> Breadth {
+        let mut b = Breadth {
+            median: f64::NAN,
+            equal_weight: f64::NAN,
+            size_weighted: f64::NAN,
+            ..Breadth::default()
+        };
+        let mut changes: Vec<f64> = Vec::new();
+        let (mut weighted, mut weight) = (0.0, 0.0);
+        for m in &self.members {
+            let c = m.change(period);
+            if c.is_finite() {
+                b.counted += 1;
+                match c.partial_cmp(&0.0) {
+                    Some(std::cmp::Ordering::Greater) => b.advancers += 1,
+                    Some(std::cmp::Ordering::Less) => b.decliners += 1,
+                    _ => b.unchanged += 1,
+                }
+                changes.push(c);
+                if m.cap.is_finite() && m.cap > 0.0 {
+                    weighted += c * m.cap;
+                    weight += m.cap;
+                }
+            }
+            // Averages and extremes read the closes the board holds,
+            // oldest first; the last one is the latest close.
+            let closes: Vec<f64> = m
+                .history
+                .iter()
+                .map(|(_, c)| *c as f64)
+                .filter(|c| c.is_finite() && *c > 0.0)
+                .collect();
+            for (days, slot) in [(50, &mut b.above_sma50), (200, &mut b.above_sma200)] {
+                if closes.len() >= days {
+                    let window = &closes[closes.len() - days..];
+                    let mean = window.iter().sum::<f64>() / days as f64;
+                    slot.1 += 1;
+                    if closes[closes.len() - 1] > mean {
+                        slot.0 += 1;
+                    }
+                }
+            }
+            // A year of trading days, give or take: only members
+            // with that much history can make a 52-week extreme.
+            if closes.len() >= 200 {
+                b.extremes_counted += 1;
+                let (last, before) = closes.split_last().unwrap();
+                if before.iter().all(|c| last >= c) {
+                    b.new_highs += 1;
+                }
+                if before.iter().all(|c| last <= c) {
+                    b.new_lows += 1;
+                }
+            }
+        }
+        if !changes.is_empty() {
+            b.equal_weight = changes.iter().sum::<f64>() / changes.len() as f64;
+            changes.sort_by(f64::total_cmp);
+            let mid = changes.len() / 2;
+            b.median = if changes.len() % 2 == 1 {
+                changes[mid]
+            } else {
+                (changes[mid - 1] + changes[mid]) / 2.0
+            };
+        }
+        if weight > 0.0 {
+            b.size_weighted = weighted / weight;
+        }
+        b
+    }
+}
+
 // ------------------------------------------------------------ entry
 
 /// Builds a market's board. `dir` is the hub's cache folder.
@@ -1648,6 +1770,54 @@ mod tests {
         // No key, no change.
         b.quote("", 1.0, 1.0);
         assert_eq!(b.members[0].price, last);
+    }
+
+    #[test]
+    fn breadth_counts_the_board_it_has() {
+        let mut b = made_up(Market::Us);
+        b.members.truncate(4);
+        // Day changes +2, -1, 0 and unknown; caps 300, 100, none, 50.
+        let day = Period::Day.index();
+        for (m, (change, cap)) in
+            b.members
+                .iter_mut()
+                .zip([(2.0, 300.0), (-1.0, 100.0), (0.0, f64::NAN), (f64::NAN, 50.0)])
+        {
+            m.change = [f64::NAN; PERIODS];
+            m.change[day] = change;
+            m.cap = cap;
+            m.history = Vec::new().into();
+        }
+        // Member 0: 210 rising closes, last one the highest held.
+        b.members[0].history = (0..210)
+            .map(|i| (i as i64, 100.0 + i as f32))
+            .collect::<Vec<_>>()
+            .into();
+        // Member 1: 210 falling closes, last one the lowest held.
+        b.members[1].history = (0..210)
+            .map(|i| (i as i64, 310.0 - i as f32))
+            .collect::<Vec<_>>()
+            .into();
+        // Member 2: only 60 flat closes: counts for the 50-day
+        // average (not above it), never for the 200 or the extremes.
+        b.members[2].history = (0..60).map(|i| (i as i64, 10.0)).collect::<Vec<_>>().into();
+        let br = b.breadth(Period::Day);
+        assert_eq!((br.counted, br.advancers, br.decliners, br.unchanged), (3, 1, 1, 1));
+        assert!((br.pct_advancing() - 100.0 / 3.0).abs() < 1e-9);
+        assert_eq!(br.median, 0.0);
+        assert!((br.equal_weight - 1.0 / 3.0).abs() < 1e-9);
+        // (2*300 - 1*100) / 400; the unknown change and the capless
+        // member stay out of the weighted mean.
+        assert!((br.size_weighted - 1.25).abs() < 1e-9);
+        assert_eq!(br.above_sma50, (1, 3));
+        assert_eq!(br.above_sma200, (1, 2));
+        assert_eq!((br.new_highs, br.new_lows, br.extremes_counted), (1, 1, 2));
+        // A period nobody has a change for counts nobody, and the
+        // averages/extremes still read the closes held.
+        let none = b.breadth(Period::Year);
+        assert_eq!(none.counted, 0);
+        assert!(none.median.is_nan() && none.pct_advancing().is_nan());
+        assert_eq!(none.above_sma200, (1, 2));
     }
 
     #[test]

@@ -173,6 +173,9 @@ msgstr "3 个月收益"
 msgid "50 SMA"
 msgstr "50 SMA"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52周新高 {0} · 新低 {1}"
+
 msgid "6M return"
 msgstr "6 个月收益"
 
@@ -990,6 +993,9 @@ msgstr "巴西市场"
 msgid "Brazilian stocks"
 msgstr "巴西股票"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "市场广度 · {0} · {1}（本地近似）"
+
 msgid "Bring forward"
 msgstr "上移一层"
 
@@ -1512,6 +1518,9 @@ msgstr "对比品种"
 
 msgid "Completions in the Script Editor"
 msgstr "脚本编辑器中的自动补全"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "在本机根据已为地图加载的 {0} 个标的计算（{1}）。上涨、下跌和中位数使用所选周期；均线和52周新高/新低使用每个标的保存的日收盘价。它只包括这个范围，并非所有上市股票，因此不是官方的涨跌家数线。"
 
 msgid "Confirm inputs"
 msgstr "确认输入"
@@ -8028,6 +8037,9 @@ msgstr "如 Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "如 波段配置"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "等权重 {0} 对 规模权重 {1}"
+
 msgid "from"
 msgstr "从"
 
@@ -8075,6 +8087,9 @@ msgstr "对数"
 
 msgid "low"
 msgstr "最低"
+
+msgid "median {0}"
+msgstr "中位数 {0}"
 
 msgid "now"
 msgstr "现在"
@@ -8165,8 +8180,14 @@ msgstr "{0} 天"
 msgid "{0} dividend"
 msgstr "{0} 股息"
 
+msgid "{0} down"
+msgstr "{0} 下跌"
+
 msgid "{0} earnings"
 msgstr "{0} 财报"
+
+msgid "{0} flat"
+msgstr "{0} 持平"
 
 msgid "{0} h {1} min"
 msgstr "{0} 小时 {1} 分"
@@ -8218,6 +8239,9 @@ msgstr "{took} 内 {0} 个品种。"
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} 内 {0} 个品种，{1} 个无法运行。"
 
+msgid "{0} up"
+msgstr "{0} 上涨"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{took} 内 {0} 个窗口。"
@@ -8238,6 +8262,15 @@ msgstr "{0} · {1} 个品种"
 
 msgid "{0} — properties"
 msgstr "{0} — 属性"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% 高于 SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% 高于 SMA50"
+
+msgid "{0}% advancing"
+msgstr "{0}% 上涨"
 
 msgid "{0}% of equity"
 msgstr "权益的 {0}%"

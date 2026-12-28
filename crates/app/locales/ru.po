@@ -173,6 +173,9 @@ msgstr "Доходность 3М"
 msgid "50 SMA"
 msgstr "SMA 50"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "максимумы 52 недель {0} · минимумы {1}"
+
 msgid "6M return"
 msgstr "Доходность 6М"
 
@@ -990,6 +993,9 @@ msgstr "Рынки Бразилии"
 msgid "Brazilian stocks"
 msgstr "Бразильские акции"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "Ширина рынка · {0} · {1} (локальное приближение)"
+
 msgid "Bring forward"
 msgstr "Переместить вперёд"
 
@@ -1512,6 +1518,9 @@ msgstr "Сравнить символ"
 
 msgid "Completions in the Script Editor"
 msgstr "Автодополнение в редакторе скриптов"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "Вычислено на этом компьютере по {0} участникам, уже загруженным для карты ({1}). Рост, падение и медиана используют выбранный период; средние и максимумы/минимумы 52 недель — сохранённые дневные закрытия каждого участника. Охватывает только эту вселенную, а не все котирующиеся акции, поэтому это не официальная линия роста/падения."
 
 msgid "Confirm inputs"
 msgstr "Подтвердить параметры"
@@ -8028,6 +8037,9 @@ msgstr "напр. Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "напр. Свинг-набор"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "равновзвешенно {0} против взвешенно по размеру {1}"
+
 msgid "from"
 msgstr "от"
 
@@ -8075,6 +8087,9 @@ msgstr "лог"
 
 msgid "low"
 msgstr "минимум"
+
+msgid "median {0}"
+msgstr "медиана {0}"
 
 msgid "now"
 msgstr "сейчас"
@@ -8165,8 +8180,14 @@ msgstr "{0} дн."
 msgid "{0} dividend"
 msgstr "Дивиденд {0}"
 
+msgid "{0} down"
+msgstr "падают: {0}"
+
 msgid "{0} earnings"
 msgstr "Отчётность {0}"
+
+msgid "{0} flat"
+msgstr "без изменений: {0}"
 
 msgid "{0} h {1} min"
 msgstr "{0} ч {1} мин"
@@ -8218,6 +8239,9 @@ msgstr "Символов: {0}, за {took}."
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "Символов: {0}, за {took}; не удалось: {1}."
 
+msgid "{0} up"
+msgstr "растут: {0}"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "Окон: {0}, за {took}."
@@ -8238,6 +8262,15 @@ msgstr "{0} · символов: {1}"
 
 msgid "{0} — properties"
 msgstr "{0} — свойства"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% выше SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% выше SMA50"
+
+msgid "{0}% advancing"
+msgstr "растут {0}%"
 
 msgid "{0}% of equity"
 msgstr "{0}% капитала"
