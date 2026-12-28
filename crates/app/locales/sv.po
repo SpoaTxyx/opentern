@@ -911,6 +911,12 @@ msgstr "Svarta medvetandets dag"
 msgid "Blank chart"
 msgstr "Tomt diagram"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr "Blockworks Intel läses på dess egen webbplats med ditt gratis konto: dessa länkar öppnas i din webbläsare, och ingenting laddas ned eller lagras från Blockworks (villkoren tillåter endast intern företagsanvändning, utan gratis data-API). De motsvarande serierna här kommer från DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Värden du själv skriver av, eller importerar från din egen CSV, kan registreras nedan som BW:-serier: endast lokalt, aldrig exporterade, och Blockworks-värden behåller Source: Blockworks."
+
+msgid "Blockworks · dashboards and manual record"
+msgstr "Blockworks · paneler och manuell registrering"
+
 msgid "Blue"
 msgstr "Blå"
 
@@ -1700,6 +1706,9 @@ msgstr "Det gick inte att läsa {file}: {e}"
 msgid "Couldn't rename it: {e}"
 msgstr "Det gick inte att byta namn: {e}"
 
+msgid "Couldn't save"
+msgstr "Kunde inte spara"
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "Det gick inte att spara kanalen i din nyckelring: {e}"
@@ -1885,6 +1894,9 @@ msgstr "Dagliga ECB-referensfixeringar för huvudparen, kors härledda lokalt; i
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "Dagsljus för valutapar har sina kroppar igen, och 4-timmarsljus börjar kl. 17 New York-tid varje dag, även måndagar."
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr "Panellänkar, en per rad som Etikett | URL (endast Blockworks-URL:er):"
 
 msgid "Dashed"
 msgstr "Streckad"
@@ -3103,6 +3115,12 @@ msgstr "Importen är klar"
 msgid "Import from {0}"
 msgstr "Importera från {0}"
 
+msgid "Import manual rows"
+msgstr "Importera manuella rader"
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr "{n} manuella rader importerade. Sök BW: för att rita dem."
+
 msgid "Importing"
 msgstr "Importerar"
 
@@ -3546,6 +3564,9 @@ msgstr "Linje med markörer"
 msgid "Linear Regression Channel"
 msgstr "Linjär regressionskanal"
 
+msgid "Links saved."
+msgstr "Länkar sparade."
+
 msgid "Lips"
 msgstr "Läppar"
 
@@ -3824,6 +3845,9 @@ msgstr "Hantera förinställningar"
 
 msgid "Manila"
 msgstr "Manila"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr "Manuell registrering: klistra in CSV-rader som BW:SERIE,ÅÅÅÅ-MM-DD,värde,anteckning och importera. Dubblerad serie och datum behåller sista raden."
 
 msgid "Map"
 msgstr "Karta"
@@ -5918,6 +5942,9 @@ msgstr "Spara indikatormall"
 
 msgid "Save layout"
 msgstr "Spara layout"
+
+msgid "Save links"
+msgstr "Spara länkar"
 
 msgid "Save template as"
 msgstr "Spara mall som"
@@ -8429,6 +8456,9 @@ msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
 
 msgid "{ready} of {total} doors open"
 msgstr "{ready} av {total} dörrar öppna"
+
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr "{rows} rader redo, {bad} felaktiga rader"
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."

@@ -276,6 +276,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).",
             ),
         },
+        "BW" => provenance(
+            "Manual record",
+            &sym.id,
+            Delay::Scheduled,
+            "value",
+            "daily (manual)",
+            "not seasonally adjusted",
+            "Values transcribed or imported by the owner from their own CSV, stored only on this computer, personal only, never exported. Blockworks values keep Source: Blockworks; nothing is downloaded from Blockworks.",
+        ),
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -397,7 +406,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::Formula
         } else if matches!(
             sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST"
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "BW" | "EIA" | "UST"
         ) {
             InstrumentKind::MacroSeries
         } else {
@@ -465,6 +474,27 @@ pub fn defi_catalog() -> Vec<Instrument> {
             Instrument {
                 id: sym.id.clone(),
                 name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The manually recorded series (`BW:…`) already in the
+/// local database, as registered instruments for search,
+/// charts and ratio legs. Empty until the owner records one.
+pub fn manual_catalog() -> Vec<Instrument> {
+    let Ok(h) = crate::history::History::open() else {
+        return Vec::new();
+    };
+    h.manual_series()
+        .into_iter()
+        .map(|(id, name)| {
+            let sym = Symbol::bare(&id);
+            Instrument {
+                id: sym.id.clone(),
+                name,
                 kind: InstrumentKind::MacroSeries,
                 provenance: provenance_for(&sym),
             }
@@ -659,7 +689,7 @@ mod tests {
     #[test]
     fn defi_catalog_registers_with_provenance() {
         let cat = defi_catalog();
-        assert_eq!(cat.len(), 4);
+        assert_eq!(cat.len(), 75);
         let tvl = cat.iter().find(|i| i.id == "LLAMA:TVL").unwrap();
         assert_eq!(tvl.kind, InstrumentKind::MacroSeries);
         assert_eq!(tvl.provenance.provider, "DeFiLlama");

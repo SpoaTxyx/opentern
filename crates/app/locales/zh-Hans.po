@@ -911,6 +911,12 @@ msgstr "黑人觉醒日"
 msgid "Blank chart"
 msgstr "空白图表"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr ""
+
+msgid "Blockworks · dashboards and manual record"
+msgstr ""
+
 msgid "Blue"
 msgstr "蓝色"
 
@@ -1700,6 +1706,9 @@ msgstr "无法读取 {file}：{e}"
 msgid "Couldn't rename it: {e}"
 msgstr "无法重命名：{e}"
 
+msgid "Couldn't save"
+msgstr ""
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "无法将频道保存到钥匙串：{e}"
@@ -1885,6 +1894,9 @@ msgstr "主要货币对的欧洲央行每日参考汇率，交叉汇率本地推
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "货币对日K线重新有了实体，4小时K线每天（包括周一）都从纽约时间下午5点开始。"
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr ""
 
 msgid "Dashed"
 msgstr "虚线"
@@ -3103,6 +3115,12 @@ msgstr "导入完成"
 msgid "Import from {0}"
 msgstr "从 {0} 导入"
 
+msgid "Import manual rows"
+msgstr ""
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr ""
+
 msgid "Importing"
 msgstr "正在导入"
 
@@ -3546,6 +3564,9 @@ msgstr "带标记的线"
 msgid "Linear Regression Channel"
 msgstr "线性回归通道"
 
+msgid "Links saved."
+msgstr ""
+
 msgid "Lips"
 msgstr "唇线"
 
@@ -3824,6 +3845,9 @@ msgstr "管理预设"
 
 msgid "Manila"
 msgstr "马尼拉"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr ""
 
 msgid "Map"
 msgstr "地图"
@@ -5918,6 +5942,9 @@ msgstr "保存指标模板"
 
 msgid "Save layout"
 msgstr "保存布局"
+
+msgid "Save links"
+msgstr ""
 
 msgid "Save template as"
 msgstr "将模板另存为"
@@ -8429,6 +8456,9 @@ msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次�
 
 msgid "{ready} of {total} doors open"
 msgstr "{total} 个中已开 {ready} 个"
+
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr ""
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."

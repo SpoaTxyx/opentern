@@ -2,6 +2,31 @@
 
 ## Sin publicar
 
+- **Réplica gratuita de Blockworks: DeFiLlama fees/revenue,
+  enlaces y registro manual**: sin clave, fees y revenue
+  diarios de 6 cadenas (Ethereum, Solana, BSC, Arbitrum,
+  Base, Tron) y fees/revenue/holders revenue de 12
+  protocolos (Tether, Circle, Hyperliquid, Aave, Morpho,
+  Lido, Sky, Uniswap V3/V4, Ethena, Jupiter, pump.fun),
+  stablecoins USDT/USDC por cadena y total, como series
+  `LLAMA:` en la base local, buscables, graficables y patas
+  de ratio, como mucho una vez al día y parando si
+  DeFiLlama limita. Agregado de las 6 cadenas, medias
+  7/30 días, ratio revenue/fees y dominancia USDT/USDC
+  derivados en este ordenador y etiquetados. DeFiLlama:
+  uso personal no comercial con atribución, solo base
+  local, sin exportar ni redistribuir. Blockworks no se
+  descarga ni se guarda (sin API gratuita permanente;
+  términos de uso interno y borrado al terminar): en
+  Ajustes → Proveedores de datos quedan enlaces editables
+  a sus dashboards para abrirlos en el navegador con la
+  cuenta gratuita y un registro manual `BW:` para valores
+  transcritos o CSV propio, local y sin exportar.
+  SoSoValue queda en ficha honesta: su API gratuita de
+  flujos ETF prohíbe acumular en base propia sin permiso
+  escrito. Unlocks, fundraising y Farside, fichas sin
+  adaptador por no haber API gratuita limpia.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

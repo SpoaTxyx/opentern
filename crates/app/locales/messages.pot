@@ -911,6 +911,12 @@ msgstr ""
 msgid "Blank chart"
 msgstr ""
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr ""
+
+msgid "Blockworks · dashboards and manual record"
+msgstr ""
+
 msgid "Blue"
 msgstr ""
 
@@ -1700,6 +1706,9 @@ msgstr ""
 msgid "Couldn't rename it: {e}"
 msgstr ""
 
+msgid "Couldn't save"
+msgstr ""
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr ""
@@ -1884,6 +1893,9 @@ msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; 
 msgstr ""
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
+msgstr ""
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
 msgstr ""
 
 msgid "Dashed"
@@ -3103,6 +3115,12 @@ msgstr ""
 msgid "Import from {0}"
 msgstr ""
 
+msgid "Import manual rows"
+msgstr ""
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr ""
+
 msgid "Importing"
 msgstr ""
 
@@ -3546,6 +3564,9 @@ msgstr ""
 msgid "Linear Regression Channel"
 msgstr ""
 
+msgid "Links saved."
+msgstr ""
+
 msgid "Lips"
 msgstr ""
 
@@ -3823,6 +3844,9 @@ msgid "Manage presets"
 msgstr ""
 
 msgid "Manila"
+msgstr ""
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
 msgstr ""
 
 msgid "Map"
@@ -5917,6 +5941,9 @@ msgid "Save indicator template"
 msgstr ""
 
 msgid "Save layout"
+msgstr ""
+
+msgid "Save links"
 msgstr ""
 
 msgid "Save template as"
@@ -8428,6 +8455,9 @@ msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr ""
 
 msgid "{ready} of {total} doors open"
+msgstr ""
+
+msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message

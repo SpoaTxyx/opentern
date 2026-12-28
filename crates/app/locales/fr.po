@@ -911,6 +911,12 @@ msgstr "Jour de la conscience noire"
 msgid "Blank chart"
 msgstr "Graphique vide"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr "Blockworks Intel se lit sur son propre site avec ton compte gratuit : ces liens s'ouvrent dans ton navigateur, et rien n'est téléchargé ni stocké depuis Blockworks (ses conditions n'autorisent qu'un usage interne d'entreprise, sans API de données gratuite). Les séries équivalentes ici viennent de DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Les valeurs que tu transcris toi-même, ou importes de ton propre CSV, peuvent être enregistrées ci-dessous comme séries BW: : locales uniquement, jamais exportées, et les valeurs Blockworks gardent Source: Blockworks."
+
+msgid "Blockworks · dashboards and manual record"
+msgstr "Blockworks · tableaux de bord et saisie manuelle"
+
 msgid "Blue"
 msgstr "Bleu"
 
@@ -1700,6 +1706,9 @@ msgstr "Lecture de {file} impossible : {e}"
 msgid "Couldn't rename it: {e}"
 msgstr "Impossible de renommer : {e}"
 
+msgid "Couldn't save"
+msgstr "Impossible d'enregistrer"
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "Impossible d'enregistrer le canal dans votre trousseau : {e}"
@@ -1885,6 +1894,9 @@ msgstr "Fixings de référence quotidiens de la BCE pour les principales paires,
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "Les bougies journalières des devises retrouvent leur corps, et les bougies 4 heures commencent à 17 h, heure de New York, chaque jour, lundi compris."
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr "Liens de tableaux de bord, un par ligne au format Libellé | URL (URL Blockworks uniquement) :"
 
 msgid "Dashed"
 msgstr "Tirets"
@@ -3103,6 +3115,12 @@ msgstr "Importation terminée"
 msgid "Import from {0}"
 msgstr "Importer depuis {0}"
 
+msgid "Import manual rows"
+msgstr "Importer les lignes manuelles"
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr "{n} lignes manuelles importées. Cherche BW: pour les tracer."
+
 msgid "Importing"
 msgstr "Importation"
 
@@ -3546,6 +3564,9 @@ msgstr "Ligne avec marqueurs"
 msgid "Linear Regression Channel"
 msgstr "Canal de régression linéaire"
 
+msgid "Links saved."
+msgstr "Liens enregistrés."
+
 msgid "Lips"
 msgstr "Lèvres"
 
@@ -3824,6 +3845,9 @@ msgstr "Gérer les préréglages"
 
 msgid "Manila"
 msgstr "Manille"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr "Saisie manuelle : colle des lignes CSV au format BW:SERIE,AAAA-MM-JJ,valeur,note et importe-les. En cas de série et date en double, la dernière ligne gagne."
 
 msgid "Map"
 msgstr "Carte"
@@ -5918,6 +5942,9 @@ msgstr "Enregistrer le modèle d'indicateurs"
 
 msgid "Save layout"
 msgstr "Enregistrer la disposition"
+
+msgid "Save links"
+msgstr "Enregistrer les liens"
 
 msgid "Save template as"
 msgstr "Enregistrer le modèle sous"
@@ -8429,6 +8456,9 @@ msgstr "{p} essais de {combos} combinaisons sur les {n} barres du graphique."
 
 msgid "{ready} of {total} doors open"
 msgstr "{ready} portes ouvertes sur {total}"
+
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr "{rows} lignes prêtes, {bad} lignes incorrectes"
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
