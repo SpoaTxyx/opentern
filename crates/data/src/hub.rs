@@ -2429,6 +2429,15 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             timezone: "UTC".into(),
             ..Symbol::bare(&i.id)
         }));
+        // Local transformations of the stored series
+        // (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`): searchable and
+        // chartable, computed on this computer from history.db.
+        known.extend(crate::registry::transform_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         if let Some(c) = cache {
             known.extend(c.symbols().unwrap_or_default());
         }
