@@ -16,6 +16,7 @@
 //! computer, for their own analysis. It is not shared, published or
 //! redistributed; the CSV export is for the owner's own use.
 
+use crate::cryptoquant;
 use crate::defi;
 use crate::eia;
 use crate::europe;
@@ -474,6 +475,39 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, imf::CATALOG.iter().map(|s| s.id).collect(), &["imf"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the CryptoQuant Basic catalogue the same
+    /// way, seeding its `od_source` and terms rows first.
+    pub fn register_cryptoquant_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_cq_sources(&tx)?;
+        for s in cryptoquant::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(
+            &tx,
+            cryptoquant::CATALOG.iter().map(|s| s.id).collect(),
+            &["cryptoquant"],
+        )?;
         tx.commit().map_err(db_err)
     }
 
@@ -1344,6 +1378,43 @@ fn seed_imf_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the CryptoQuant `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the EIA ones). Basic is internal
+/// non-commercial use under CC BY-NC 4.0 with attribution:
+/// local personal storage and derived series allowed, no
+/// export or redistribution of the raw data. The key itself
+/// never lands here; it lives in the OS keychain.
+fn seed_cq_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('cryptoquant', 'CryptoQuant Basic', 'CryptoQuant', 'api_free_key',
+             'https://cryptoquant.com', 'api_key_personal', 1, 'free', 'active',
+             NULL, 'cryptoquant', 'cryptoquant',
+             '15 series diarias CQ: en history.db legacy; derivados BTC/ETH (funding, open interest, liquidaciones, ratio taker, prima Coinbase, holdings de fondos BTC y su cambio diario derivado en local); sin on-chain en Basic; clave gratuita solo en el llavero.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'CryptoQuant Basic CC BY-NC 4.0 uso interno no comercial (comprobado 2026-12-28)',
+                'https://docs.cryptoquant.com', NULL, '2026-12-28T00:00:00Z',
+                'personal_noncommercial', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'CryptoQuant (Basic, CC BY-NC 4.0).',
+                'solo_base_local_personal',
+                'Clave gratuita Basic: 10000 creditos/mes, 10 peticiones/minuto, diario, lookback API de unos 30 dias, solo market/derivados (on-chain es Professional, unos 99 USD/mes). API en aplicaciones propias internas no comerciales; no distribuir datos crudos ni revender. Creditos por llamada no publicados: 10 llamadas agrupadas como mucho una vez al dia, espaciadas 6 s, con contador local mensual; medir el consumo real en la cuenta CryptoQuant tras la primera sync. Historico inicial de unos 30 dias que crece en local; un hueco mayor no se recupera en Basic.'
+         FROM od_source WHERE code = 'cryptoquant';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1383,7 +1454,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1401,6 +1472,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'bgeometrics' THEN 'personal_only'
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      WHEN src.code = 'imf' THEN 'personal_only'
+                     WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
                      WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 0 ELSE 1 END,
@@ -1429,6 +1501,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
                      WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
                      WHEN ls.id LIKE 'IMF:%' THEN 'imf'
+                     WHEN ls.id LIKE 'CQ:%' THEN 'cryptoquant'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1540,8 +1613,9 @@ impl FredSeries {
         if bars.is_empty() {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
-                 (FRED, BGeometrics and EIA need your free key in Settings → \
-                 Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+                 (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
+                 Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama \
+                 and US Treasury need none)."
             )));
         }
         Ok(bars)
@@ -1665,7 +1739,7 @@ pub fn today_utc(now_ms: i64) -> String {
     format!("{y:04}-{m:02}-{d:02}")
 }
 
-fn add_days(date: &str, days: i64) -> String {
+pub(crate) fn add_days(date: &str, days: i64) -> String {
     date_ms(date).map_or_else(|| date.to_string(), |ms| today_utc(ms + days * 86_400_000))
 }
 
@@ -2045,6 +2119,89 @@ pub fn update_imf() -> Result<usize> {
         Err(e) => error = Some(e.to_string()),
     }
     h.record_sync("imf", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the CryptoQuant Basic catalogue with the user's
+/// free key if stale: ten grouped endpoint calls (fields
+/// shared per reply) at most once a day, spaced 6 seconds
+/// (the Basic 10/minute bound), each attempted call counted
+/// in the local monthly ledger because credits per call are
+/// not published. The first sync asks the last 35 days (the
+/// API serves about 30 on Basic); later ones overlap the
+/// newest stored day by a week, clamped to the same window,
+/// so a gap longer than the lookback stays a gap and is
+/// never papered over. The fund flow is derived from the
+/// stored holdings afterwards, costing no call. A refused
+/// key, spent credits, data outside the plan or rate
+/// limiting stops the run; any other failure is recorded
+/// and the rest still syncs. Runs on the caller's thread.
+/// Without a key this is never called: the catalogue shows
+/// NoKey, not an error.
+pub fn update_cryptoquant(key: &str) -> Result<usize> {
+    const DAY_MS: i64 = 24 * 3_600_000;
+    let mut h = History::open()?;
+    h.register_cryptoquant_catalog()?;
+    let now = crate::provider::now_ms();
+    let today = today_utc(now);
+    let window_start = add_days(&today, -35);
+    let mut done = 0;
+    let mut attempted = 0;
+    let mut error: Option<String> = None;
+    for e in cryptoquant::endpoints() {
+        if now - h.updated_at(e.gate) < DAY_MS {
+            continue;
+        }
+        let from = match h.latest(e.gate) {
+            Some(o) => {
+                let overlap = add_days(&o.date, -7);
+                if overlap < window_start {
+                    window_start.clone()
+                } else {
+                    overlap
+                }
+            }
+            None => window_start.clone(),
+        };
+        cryptoquant::count_call(&mut h, now);
+        attempted += 1;
+        match cryptoquant::fetch(key, &e, &from.replace('-', ""), &today.replace('-', "")) {
+            Ok(grouped) if !grouped.is_empty() => {
+                for (id, obs) in &grouped {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                        done += 1;
+                    }
+                }
+            }
+            Ok(_) => {
+                error = Some(format!(
+                    "CryptoQuant returned no observations for {}/{}",
+                    e.asset, e.path
+                ));
+            }
+            Err(err) => {
+                let message = err.to_string();
+                let stop = cryptoquant::stops_run(&message);
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(6_000));
+    }
+    // The fund flow derives from the stored holdings
+    // (consecutive days only), whether or not this run
+    // fetched: it costs no call and fills in after the
+    // first sync the same way.
+    let flow = cryptoquant::daily_change(&h.observations("CQ:BTC_FUND_HOLDINGS"));
+    if !flow.is_empty() {
+        h.store("CQ:BTC_FUND_FLOW", &flow, now)?;
+    }
+    if attempted > 0 {
+        h.record_sync("cryptoquant", error.is_none(), error.as_deref());
+    }
     Ok(done)
 }
 
@@ -2728,5 +2885,87 @@ mod tests {
         // Personal only: the CSV export must not carry it.
         let csv = h.export_csv().unwrap();
         assert!(!csv.contains("IMF:PGOLD"), "{csv}");
+    }
+
+    #[test]
+    fn cryptoquant_catalog_registers_personal_only_and_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_cryptoquant_catalog().unwrap();
+        h.register_cryptoquant_catalog().unwrap();
+        assert_eq!(h.series_count(), cryptoquant::CATALOG.len());
+        let rows = [obs("2026-12-27", 0.01, None), obs("2026-12-28", -0.005, None)];
+        assert_eq!(h.store("CQ:BTC_FUNDING", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("CQ:BTC_FUNDING", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("CQ:BTC_FUNDING").len(), 2);
+        // od_* mapping: the CQ: prefix must land on the
+        // cryptoquant source as personal_noncommercial,
+        // personal-only, no export/redistribution — never
+        // the fred/open_official fallback.
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'CQ:BTC_FUNDING'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("cryptoquant", "personal_noncommercial", 1, 0, 0)
+        );
+        let (terms_class, terms_personal, store, display, derived, terms_export, terms_redist): (
+            String,
+            i64,
+            i64,
+            i64,
+            i64,
+            i64,
+            i64,
+        ) = h
+            .conn()
+            .query_row(
+                "SELECT t.licence_class, t.personal_only, t.store_allowed,
+                        t.display_allowed, t.derived_allowed, t.export_allowed,
+                        t.redistribute_allowed
+                 FROM od_source_terms t JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code = 'cryptoquant'",
+                [],
+                |r| {
+                    Ok((
+                        r.get(0)?,
+                        r.get(1)?,
+                        r.get(2)?,
+                        r.get(3)?,
+                        r.get(4)?,
+                        r.get(5)?,
+                        r.get(6)?,
+                    ))
+                },
+            )
+            .unwrap();
+        assert_eq!(
+            (
+                terms_class.as_str(),
+                terms_personal,
+                store,
+                display,
+                derived,
+                terms_export,
+                terms_redist
+            ),
+            ("personal_noncommercial", 1, 1, 1, 1, 0, 0)
+        );
+        // Personal-only: the CSV export never carries CQ:.
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("CQ:"), "{csv}");
+        // The call ledger counts attempts within the month.
+        let now = crate::provider::now_ms();
+        assert_eq!(cryptoquant::calls_in(&h, now), 0);
+        assert_eq!(cryptoquant::count_call(&mut h, now), 1);
+        assert_eq!(cryptoquant::calls_in(&h, now), 1);
     }
 }

@@ -1096,6 +1096,9 @@ msgstr "カレンダー"
 msgid "Callout"
 msgstr "吹き出し"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "今月このコンピューターで数えた呼び出し: {calls}（呼び出しごとのクレジットは公開されていません。CryptoQuantアカウントと比較してください）。"
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
 
@@ -1492,6 +1495,9 @@ msgstr "支払手数料"
 msgid "Commodities"
 msgstr "商品"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
@@ -1817,6 +1823,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "主要な暗号資産"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · 暗号資産デリバティブ、日次（任意）"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuantが402を返しました。今月のBasicクレジットを使い切ったようです。同期はここで止まります。保存済みシリーズは引き続き使えます。"
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuantがキーを拒否しました（またはデータがBasicプランの範囲外です。オンチェーンにはProfessionalが必要です）。設定 → データプロバイダーでキーを確認してください。"
+
 msgid "Cryptocurrencies"
 msgstr "暗号資産"
 
@@ -1879,6 +1896,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "日次"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "無料キーでCryptoQuant BasicからBTC/ETHの日次ファンディング、オープンインタレスト、清算（CQ:）。無期限先物の価格は取引所シンボルのままです"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "主要ペアのECB日次参考レート、クロスはローカルで算出。取引可能な価格ではありません"
@@ -2681,6 +2701,9 @@ msgstr "フランクフルト"
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "無料のBasicキー: cryptoquant.comに登録してAPIキーを作成してください。これにより、アプリは日次のBTC/ETHデリバティブシリーズをCQ:シンボルとしてローカルの履歴データベースに保持します（CQ:BTC_FUNDING、CQ:BTC_OI、CQ:BTC_LIQ_LONG、CQ:ETH_FUNDINGほか11件: ファンディング、オープンインタレスト、ロング/ショート清算、テイカー買い/売り比率、Coinbaseプレミアム、BTCファンド保有量とここで導出する日次変化）。Basicは市場/デリバティブのみです。オンチェーンデータには有料のProfessionalプランが必要で、要求しません。制限: 月10,000クレジット、毎分10リクエスト、日次データ、約30日のルックバック。そのため履歴はそこから始まり、このコンピューターで増えていきます。より長い欠落はBasicでは回復できません。同期は1日最大1回、間隔を空けて10件のグループ化した呼び出しを行います。呼び出しごとのクレジットは公開されていないため、初回同期後にCryptoQuantアカウント（設定、API）のクレジット残高を下の呼び出し数と比べてください。条件: CC BY-NC 4.0に基づく出典表示付きの内部・非商用利用。シリーズはこのコンピューターのローカルデータベースに留まり、エクスポートも再配布もされません。CryptoQuantはキー、IP、時刻、要求したエンドポイントを受け取ります。キー自体はキーチェーンに留まり、残高やアドレスがこのコンピューターを離れることはありません。キー単体では検証しません。初回同期が証明し、保存されたキーだけでは接続済みになりません。キーがなくても他はすべて動作します。"
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2773,6 @@ msgstr "ファンド"
 
 msgid "Futures"
 msgstr "先物"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "先物とパーペチュアル（無料ソース接続後）"
 
 msgid "GDP"
 msgstr "GDP"
@@ -8431,8 +8451,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total}件中{ready}件が開いています"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} にはまだ保存されたデータがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA には設定 → データプロバイダーの無料キーが必要で、ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury には不要です）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown}にはまだ保存データがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA、CryptoQuantには設定 → データプロバイダーの無料キーが必要です。ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasuryには不要です）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8497,6 +8517,3 @@ msgstr ""
 
 msgid "← Home"
 msgstr "← ホーム"
-
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""

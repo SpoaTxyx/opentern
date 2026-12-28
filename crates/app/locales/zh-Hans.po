@@ -1096,6 +1096,9 @@ msgstr "日历"
 msgid "Callout"
 msgstr "标注气泡"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "本月在此计算机上计数的调用：{calls}（每次调用的点数未公布；请与您的 CryptoQuant 账户比较）。"
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
 
@@ -1492,6 +1495,9 @@ msgstr "已付手续费"
 msgid "Commodities"
 msgstr "大宗商品"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
@@ -1817,6 +1823,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "主流加密货币"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · 加密 derivatives，每日（可选）"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant 返回 402：本月的 Basic 点数好像已用完。同步在此停止；已存储的序列仍可使用。"
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant 拒绝了密钥（或数据不在 Basic plan内；on-chain 数据需要 Professional）。请在设置 → 数据提供商中检查密钥。"
+
 msgid "Cryptocurrencies"
 msgstr "加密货币"
 
@@ -1879,6 +1896,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "每日"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "使用您的免费密钥从 CryptoQuant Basic 获取 BTC/ETH 每日 funding、open interest 和清算（CQ:）；永续价格仍在交易所代码上"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "主要货币对的欧洲央行每日参考汇率，交叉汇率本地推导；并非可交易价格"
@@ -2681,6 +2701,9 @@ msgstr "法兰克福"
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "免费 Basic 密钥：在 cryptoquant.com 登记并创建 API 密钥。有了它，应用会将 BTC/ETH 每日 derivatives 序列作为 CQ: 代码保存在本地历史数据库中（CQ:BTC_FUNDING、CQ:BTC_OI、CQ:BTC_LIQ_LONG、CQ:ETH_FUNDING 以及另外十一个：funding、open interest、多/空清算、taker 买卖比、Coinbase premium 和 BTC 基金持仓及其在此推导的日变化）。Basic 仅限市场/derivatives：on-chain 数据需要付费 Professional plan，不会请求。限制：每月 10,000 点、每分钟 10 次请求、每日数据和约 30 天回溯，因此历史从那里开始并在此计算机上增长；更长的缺口无法在 Basic 上恢复。同步每天最多请求 10 次分组调用，间隔进行；每次调用的点数未公布，因此首次同步后，请将 CryptoQuant 账户（设置、API）中的点数余额与下面计数的调用进行比较。条件：CC BY-NC 4.0 下带标注的内部非商业使用；序列保留在此计算机的本地数据库中，永不导出或再分发。CryptoQuant 接收您的密钥、IP、时间和请求的端点；密钥本身保留在您的钥匙串中，没有余额或地址离开此计算机。密钥不会单独验证：首次同步证明它，仅保存的密钥本身不会标记为已连接。没有密钥，其他一切都能工作。"
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2773,6 @@ msgstr "基金"
 
 msgid "Futures"
 msgstr "期货"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "期货与永续合约，待免费数据源接入后"
 
 msgid "GDP"
 msgstr "GDP"
@@ -8431,8 +8451,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} 个中已开 {ready} 个"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} 尚无已存储的数据。应用会自行下载（FRED、BGeometrics 和 EIA 需要你在设置 → 数据提供商中的免费密钥；ECB、Eurostat、Coin Metrics、DeFiLlama 和 US Treasury 不需要）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} 尚无存储数据。应用会自行下载（FRED、BGeometrics、EIA 和 CryptoQuant 需要您在设置 → 数据提供商中的免费密钥；欧洲央行、Eurostat、Coin Metrics、DeFiLlama 和美国财政部不需要）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8497,6 +8517,3 @@ msgstr ""
 
 msgid "← Home"
 msgstr "← 主页"
-
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""

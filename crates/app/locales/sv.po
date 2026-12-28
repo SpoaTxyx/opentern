@@ -1096,6 +1096,9 @@ msgstr "Kalender"
 msgid "Callout"
 msgstr "Pratbubbla"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "Anrop räknade på den här datorn den här månaden: {calls} (krediter per anrop publiceras inte; jämför med ditt CryptoQuant-konto)."
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
 
@@ -1492,6 +1495,9 @@ msgstr "Betalt courtage"
 msgid "Commodities"
 msgstr "Råvaror"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "Råvarukanalindex (CCI)"
 
@@ -1817,6 +1823,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "Stora kryptovalutor"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · kryptoderivat, dagligen (valfritt)"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant svarade 402: Basic-krediterna för den här månaden verkar slut. Synkroniseringen stannar här; lagrade serier förblir tillgängliga."
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant avvisade nyckeln (eller så ligger datan utanför Basic-planen; on-chain kräver Professional). Kontrollera nyckeln i Inställningar → Dataleverantörer."
+
 msgid "Cryptocurrencies"
 msgstr "Kryptovalutor"
 
@@ -1879,6 +1896,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "Dagligen"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "Daglig BTC/ETH-funding, open interest och likvidationer från CryptoQuant Basic med din gratisnyckel (CQ:); perpetualpriser stannar på börssymbolerna"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Dagliga ECB-referensfixeringar för huvudparen, kors härledda lokalt; inga handlingsbara priser"
@@ -2681,6 +2701,9 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "Gratis Basic-nyckel: registrera dig på cryptoquant.com och skapa en API-nyckel. Med den behåller appen dagliga BTC/ETH-derivatserier i den lokala historiska databasen som CQ:-symboler (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING och elva till: funding, open interest, long/short-likvidationer, taker köp/sälj-kvot, Coinbase-premie och BTC-fondinnehav med dess dagliga förändring härledd här). Basic är bara marknad/derivat: on-chain-data kräver den betalda Professional-planen och begärs inte. Gränser: 10 000 krediter/månad, 10 förfrågningar/minut, dagliga data och cirka 30 dagars lookback, så historiken börjar där och växer på den här datorn; en längre lucka kan inte återställas med Basic. Synkroniseringen begär 10 grupperade anrop högst en gång om dagen, med mellanrum; krediter per anrop publiceras inte, så efter första synkroniseringen, kontrollera kreditsaldot i ditt CryptoQuant-konto (Inställningar, API) mot anropen som räknas nedan. Villkor: intern icke-kommersiell användning under CC BY-NC 4.0 med angivande; serierna stannar i den här datorns lokala databas, aldrig exporterade eller vidareförmedlade. CryptoQuant tar emot din nyckel, IP, tiden och de begärda endpoints; själva nyckeln stannar i din nyckelring och inga saldon eller adresser lämnar den här datorn. Nyckeln kontrolleras inte för sig: den första synkroniseringen bevisar den, och en sparad nyckel ensam markerar inte som ansluten. Utan nyckeln fungerar allt annat."
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2773,6 @@ msgstr "Fonder"
 
 msgid "Futures"
 msgstr "Terminer"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Terminer och perpetuals, när en gratis källa kopplas in"
 
 msgid "GDP"
 msgstr "BNP"
@@ -8431,8 +8451,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} av {total} dörrar öppna"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} har inga lagrade data ännu. Appen laddar ner dem själv (FRED, BGeometrics och EIA behöver din gratisnyckel i Inställningar → Dataleverantörer; ECB, Eurostat, Coin Metrics, DeFiLlama och US Treasury behöver ingen)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} har ännu inga lagrade data. Appen laddar ner dem själv (FRED, BGeometrics, EIA och CryptoQuant behöver din gratisnyckel i Inställningar → Dataleverantörer; ECB, Eurostat, Coin Metrics, DeFiLlama och USA:s finansdepartement behöver ingen)."
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8497,6 +8517,3 @@ msgstr ""
 
 msgid "← Home"
 msgstr "← Hem"
-
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""

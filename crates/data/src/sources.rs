@@ -370,12 +370,12 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::PaidWithFree,
-        "Listings, quotes, market cap, rankings, exchange and DEX data",
+        "Listings, quotes, market cap, rankings, exchange and DEX data (queued, not wired: price/market cap already covered)",
         "Crypto aggregate",
         Timing::Delayed,
-        "Free Basic key; paid plans from $29/month",
-        "15,000 credits/month, 50 requests/minute, 60-second updates on Basic",
-        "Basic: use in one product; no redistributing the data as a standalone service",
+        "Free Basic key (15,000 credits/month); paid plans from $29/month",
+        "15,000 credits/month, 50 requests/minute, 60-second updates on Basic; checked 2026-12-28 and left in the queue",
+        "Basic: use in one product, no redistributing as a standalone service; local SQLite retention is amber (temporary/necessary storage only), so no permanent local archive until that is clear",
         true,
         false,
     ),
@@ -385,14 +385,14 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::PaidWithFree,
-        "Exchange/miner flows, MVRV, SOPR and on-chain indicators",
-        "Bitcoin and majors",
-        Timing::Delayed,
-        "Free Basic key; on-chain API from Professional about $99-109/month",
-        "Basic: 10,000 credits/month, market data only, 30 days daily; on-chain needs Professional",
-        "Personal/non-commercial on lower plans; no redistribution",
+        "Daily derivatives/market series stored locally (CQ:): BTC/ETH funding, open interest, liquidations, taker ratio, Coinbase premium, BTC fund holdings; no on-chain on Basic",
+        "Bitcoin and Ethereum",
+        Timing::Historical,
+        "Free Basic key; on-chain API from Professional about $99/month",
+        "Basic: 10,000 credits/month, 10 requests/minute, daily, about 30 days lookback, market/derivatives only; sync asks 10 grouped calls at most once a day, credits per call not published; checked 2026-12-28",
+        "CC BY-NC 4.0 internal non-commercial with attribution; local personal storage, no export or redistribution of raw data",
         true,
-        false,
+        true,
     ),
     src(
         "dune",
@@ -403,9 +403,9 @@ pub const CATALOG: &[Source] = &[
         "SQL over decoded blockchain data, community dashboards and queries",
         "100+ chains (EVM, Solana, Bitcoin)",
         Timing::Historical,
-        "API from about $65-75/month (Analyst); free account is view-only",
-        "Credits by compute and export size; trial credits expire",
-        "Paid plan terms; exported data for own analysis, no redistribution (verify)",
+        "View-only account with 0 API credits; API on paid plans (from about $65-75/month)",
+        "View-only account: 0 credits/API; paid credits by compute and export size; checked 2026-12-28",
+        "Paid plan terms; no zero-cost API to store from, so not wired",
         true,
         false,
     ),
@@ -418,9 +418,9 @@ pub const CATALOG: &[Source] = &[
         "Derivatives: open interest, funding, liquidations and heatmaps, ETF flows",
         "Crypto derivatives, many venues",
         Timing::Delayed,
-        "API from $35/month; no free API plan",
-        "Hobbyist 30 requests/minute, personal use; heatmaps on higher plans",
-        "Attribution required; no reselling/redistributing, no bulk storage for independent databases",
+        "API from $35/month; no zero-cost API plan",
+        "Hobbyist 30 requests/minute, personal use; heatmaps on higher plans; checked 2026-12-28",
+        "Attribution required; no reselling/redistributing, no bulk storage for independent databases; paid, so not wired",
         true,
         false,
     ),
@@ -433,9 +433,9 @@ pub const CATALOG: &[Source] = &[
         "Entity labels, wallet intelligence, flows and alerts",
         "Bitcoin, EVM chains, Solana and more",
         Timing::Delayed,
-        "Intel API from about $100/month, by application; trial credits",
-        "Credits per call or per row; heavy endpoints 1 request/second",
-        "Paid licence; entity labels are proprietary (verify storage terms)",
+        "No zero-cost API: trial only, temporary and by approval; Intel API paid, business terms",
+        "Trial credits expire and need approval; credits per call or per row; checked 2026-12-28 (the name 'Arcam' is unconfirmed)",
+        "Business/paid licence; entity labels are proprietary; not a zero-cost personal source, so not wired",
         true,
         false,
     ),
@@ -448,9 +448,9 @@ pub const CATALOG: &[Source] = &[
         "On-chain metrics and indicators: MVRV, SOPR, NUPL, supply cohorts",
         "Bitcoin, Ethereum and majors",
         Timing::Delayed,
-        "Advanced about $49/month (light API); full API Professional from about $584/month",
-        "Light API: 14 days, daily, 50 calls/day; full API is credit-based",
-        "Personal use on Advanced; no redistribution",
+        "No zero-cost API; Advanced about $49/month (light API); full API Professional from about $584/month",
+        "Advanced light API: 14 days lookback, daily, 50 calls/day; full API is credit-based; checked 2026-12-28",
+        "Personal use on Advanced; no redistribution; paid, so not wired",
         true,
         false,
     ),
@@ -463,9 +463,9 @@ pub const CATALOG: &[Source] = &[
         "Crypto asset profiles, research and market data (ex-Messari)",
         "Crypto assets",
         Timing::Delayed,
-        "Pro about $375/month (partial API); full API by sales",
-        "Free plan has no API endpoints (verify current terms)",
-        "Paid licence; storage/redistribution per contract (verify before use)",
+        "Entry plan has no Full API (business licence); Pro about $375/month (partial API), full API by sales",
+        "Entry plan: no Full API endpoints; API access is a business licence; checked 2026-12-28",
+        "Business licence; storage/redistribution per contract; not zero-cost personal use, so not wired",
         true,
         false,
     ),
@@ -1332,6 +1332,38 @@ mod tests {
         }
         assert!(source("dexscreener").unwrap().licence.contains("live only"));
         assert!(source("defillama").unwrap().licence.contains("no export"));
+        // CryptoQuant Basic: implemented for daily
+        // derivatives; its key is never checked on its own
+        // (credits per call are unpublished), so a saved key
+        // is pending until a real sync proves it.
+        let cq = source("cryptoquant").unwrap();
+        assert!(cq.implemented && cq.needs_key);
+        assert_eq!(state(cq, false, None, 0, None), State::NoKey);
+        assert_eq!(state(cq, true, None, 0, None), State::KeySaved);
+        assert_eq!(state(cq, true, None, 987, None), State::Connected { last_ok_ms: 987 });
+        assert!(matches!(state(cq, true, None, 0, Some("refused")), State::Error { .. }));
+        assert!(cq.licence.contains("CC BY-NC 4.0") && cq.licence.contains("no export"));
+        assert!(cq.limits.contains("30 days") && cq.gives.contains("no on-chain"));
+        // The other six checked 2026-12-28 stay queued and
+        // unwired: no free API (Blockworks, Dune, CoinGlass,
+        // Glassnode, Arkham) or amber retention (CoinMarketCap).
+        for id in [
+            "blockworks",
+            "dune",
+            "coinglass",
+            "glassnode",
+            "arkham",
+            "coinmarketcap",
+        ] {
+            let s = source(id).unwrap();
+            assert!(!s.implemented, "{id}");
+            assert_eq!(
+                state(s, true, Some(Ok(())), 999, None),
+                State::NotImplemented { key_saved: true },
+                "{id}"
+            );
+        }
+        assert!(source("coinmarketcap").unwrap().licence.contains("amber"));
         // Nor does a catalogued paid provider, key or not.
         for id in ["glassnode", "dune", "finnhub"] {
             let s = source(id).unwrap();

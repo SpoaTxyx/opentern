@@ -256,6 +256,10 @@ static FISCALDATA: Service = Service::new("Fiscal Data", 1_000);
 /// prohibited, so one small request at most twice a day,
 /// spaced a second from anything else on the host.
 static IMF: Service = Service::new("IMF", 1_000);
+/// Basic plan: 10 requests/minute and 10,000 credits/month
+/// (credits per call unpublished); ten grouped calls at most
+/// once a day, spaced the full 6 seconds the minute allows.
+static CRYPTOQUANT: Service = Service::new("CryptoQuant", 6_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -306,6 +310,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "home.treasury.gov" => &TREASURY,
         "api.fiscaldata.treasury.gov" => &FISCALDATA,
         "api.imf.org" => &IMF,
+        "api.cryptoquant.com" => &CRYPTOQUANT,
         _ => other(h),
     }
 }
