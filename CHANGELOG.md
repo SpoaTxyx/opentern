@@ -2,6 +2,21 @@
 
 ## Sin publicar
 
+- **Mercados/global: ETF mundiales y regionales (`TD:`)**:
+  atajos buscables sin gastar crédito hasta abrirlos para
+  ver el mundo y las regiones con ETF cotizados en EE. UU.
+  vía Twelve Data diario: mundo (`TD:VT`, `TD:ACWI`), mundo
+  sin EE. UU. (`TD:VXUS`), desarrollados sin EE. UU.
+  (`TD:EFA`), emergentes (`TD:EEM`), Europa (`TD:VGK`),
+  Japón (`TD:EWJ`), Corea del Sur (`TD:EWY`), China
+  (`TD:MCHI`), India (`TD:INDA`), Brasil (`TD:EWZ`) y
+  Latinoamérica (`TD:ILF`). Siempre etiquetados ETF, nunca
+  el índice oficial MSCI/FTSE ni la cotización local en
+  moneda local: precio en USD de la cotización de EE. UU.,
+  uso interno/personal, sin exportar ni redistribuir, un
+  crédito al abrir cada uno como cualquier símbolo `TD:`.
+  Detalle en `docs/mercados-global.md`.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la
