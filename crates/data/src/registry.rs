@@ -5,6 +5,7 @@
 //! Macro series from the FRED catalogue register alongside traded
 //! assets, so Research and the chart legend read one truth.
 
+use crate::cryptoquant;
 use crate::defi;
 use crate::eia;
 use crate::europe;
@@ -276,6 +277,32 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).",
             ),
         },
+        "CQ" => match cryptoquant::series(&sym.id) {
+            Some(s) => provenance(
+                "CryptoQuant Basic",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!(
+                    "Source: {}. {} {} {}",
+                    s.source,
+                    s.licence,
+                    s.note,
+                    cryptoquant::lookback_note()
+                ),
+            ),
+            None => provenance(
+                "CryptoQuant Basic",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "CryptoQuant data, CC BY-NC 4.0, internal non-commercial use with attribution; no export or redistribution.",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -397,7 +424,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::Formula
         } else if matches!(
             sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST"
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "CQ"
         ) {
             InstrumentKind::MacroSeries
         } else {
@@ -440,6 +467,26 @@ pub fn onchain_catalog() -> Vec<Instrument> {
     onchain::CM_CATALOG
         .iter()
         .chain(onchain::BGEO_CATALOG)
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The CryptoQuant Basic derivatives series as registered
+/// instruments (`CQ:BTC_FUNDING`, `CQ:ETH_OI`, …), for
+/// search, charts and ratio legs. Kept apart from
+/// `macro_catalog` like on-chain: derivatives belong in
+/// search and charts, not in the macro overview strip.
+pub fn derivatives_catalog() -> Vec<Instrument> {
+    cryptoquant::CATALOG
+        .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);
             Instrument {
@@ -654,6 +701,28 @@ mod tests {
         );
         // Energy is not macro: it never enters that catalogue.
         assert!(!macro_catalog().iter().any(|i| i.id.starts_with("EIA:")));
+    }
+
+    #[test]
+    fn derivatives_catalog_registers_with_provenance() {
+        let cat = derivatives_catalog();
+        assert_eq!(cat.len(), 15);
+        let funding = cat.iter().find(|i| i.id == "CQ:BTC_FUNDING").unwrap();
+        assert_eq!(funding.kind, InstrumentKind::MacroSeries);
+        assert_eq!(funding.provenance.provider, "CryptoQuant Basic");
+        assert_eq!(funding.provenance.units, "percent");
+        assert!(funding.provenance.detail().contains("CC BY-NC 4.0"));
+        assert!(funding.provenance.detail().contains("no export"));
+        assert!(funding.provenance.detail().contains("30 days"));
+        // The derived flow says it is derived, in provenance.
+        let flow = cat.iter().find(|i| i.id == "CQ:BTC_FUND_FLOW").unwrap();
+        assert!(flow.provenance.detail().contains("Derived on this computer"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("CQ:ETH_OI")).kind,
+            InstrumentKind::MacroSeries
+        );
+        // Derivatives are not macro: never in that catalogue.
+        assert!(!macro_catalog().iter().any(|i| i.id.starts_with("CQ:")));
     }
 
     #[test]

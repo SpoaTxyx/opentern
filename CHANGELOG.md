@@ -2,6 +2,44 @@
 
 ## Sin publicar
 
+- **Derivados cripto diarios: CryptoQuant Basic**: con una
+  clave gratuita de CryptoQuant (registro en
+  cryptoquant.com) en Ajustes → Proveedores de datos,
+  series diarias BTC/ETH de derivados y mercado en la base
+  local como símbolos `CQ:` (`CQ:BTC_FUNDING`, `CQ:BTC_OI`,
+  `CQ:BTC_LIQ_LONG`, `CQ:ETH_FUNDING`…): funding, open
+  interest, liquidaciones long/short, ratio taker
+  compra/venta, prima de Coinbase y holdings de fondos BTC
+  con su cambio diario derivado en este ordenador y
+  etiquetado como cálculo propio. Buscables, graficables y
+  patas de ratio; la puerta Derivados del menú pasa a
+  parcial. Basic es solo market/derivados: **sin on-chain**
+  (eso es Professional, unos 99 $/mes, y no se pide).
+  Límites Basic: 10.000 créditos/mes, 10 peticiones/minuto,
+  diario y unos 30 días de lookback, así que el histórico
+  empieza ahí y crece en local; un hueco mayor no se
+  recupera en Basic. La sincronización pide 10 llamadas
+  agrupadas como mucho una vez al día, espaciadas, y cuenta
+  las llamadas en local porque los créditos por llamada no
+  están publicados: tras la primera sync toca comparar con
+  el saldo de créditos de la cuenta CryptoQuant. Términos:
+  uso interno no comercial CC BY-NC 4.0 con atribución;
+  datos solo en la base local, sin exportar ni
+  redistribuir. La clave no se comprueba por su cuenta y
+  una clave guardada no marca «conectado»: lo hace la
+  primera sincronización real. Catálogo de proveedores
+  actualizado con la comprobación del 2026-12-28:
+  Blockworks (Free sin Full API, licencia business), Dune
+  (Free solo ver, 0 créditos/API), CoinGlass (API desde
+  35 $/mes), Glassnode (sin API gratis; Advanced de pago
+  con API Light de 14 días) y Arkham (trial temporal con
+  aprobación, términos business) no son viables gratis y
+  quedan en cola sin implementar; CoinMarketCap Basic sí
+  es gratis (15.000 créditos/mes) pero su retención local
+  es ámbar («temporal/necesario») y duplica precio/market
+  cap, así que también queda en cola. DexTools sigue
+  fuera.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

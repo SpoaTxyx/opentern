@@ -1096,6 +1096,9 @@ msgstr "कैलेंडर"
 msgid "Callout"
 msgstr "कॉलआउट"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "इस महीने इस कंप्यूटर पर गिने गए कॉल: {calls} (प्रति कॉल क्रेडिट प्रकाशित नहीं हैं; अपने CryptoQuant खाते से तुलना करें)।"
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
 
@@ -1817,6 +1820,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "प्रमुख क्रिप्टो"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · क्रिप्टो डेरिवेटिव, दैनिक (वैकल्पिक)"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant ने 402 उत्तर दिया: इस महीने के Basic क्रेडिट समाप्त लगते हैं। सिंक यहीं रुकता है; संग्रहीत श्रृंखलाएँ उपलब्ध रहती हैं।"
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant ने कुंजी अस्वीकार कर दी (या डेटा Basic योजना से बाहर है; ऑन-चेन के लिए Professional चाहिए)। सेटिंग्स → डेटा प्रदाता में कुंजी जाँचें।"
+
 msgid "Cryptocurrencies"
 msgstr "क्रिप्टोकरेंसी"
 
@@ -1879,6 +1893,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "दैनिक"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "आपकी मुफ़्त कुंजी से CryptoQuant Basic से दैनिक BTC/ETH फंडिंग, ओपन इंटरेस्ट और लिक्विडेशन (CQ:); परपेचुअल कीमतें एक्सचेंज प्रतीकों पर रहती हैं"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "मुख्य जोड़ों के लिए दैनिक ECB संदर्भ फिक्सिंग, क्रॉस स्थानीय रूप से व्युत्पन्न; व्यापार योग्य कीमतें नहीं"
@@ -2681,6 +2698,9 @@ msgstr "फ़्रैंकफ़र्ट"
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "मुफ़्त Basic कुंजी: cryptoquant.com पर पंजीकरण करें और API कुंजी बनाएँ। इससे ऐप स्थानीय ऐतिहासिक डेटाबेस में CQ: प्रतीकों के रूप में दैनिक BTC/ETH डेरिवेटिव श्रृंखलाएँ रखता है (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING और ग्यारह अन्य: फंडिंग, ओपन इंटरेस्ट, लॉन्ग/शॉर्ट लिक्विडेशन, टेकर खरीद/बिक्री अनुपात, Coinbase प्रीमियम और BTC फंड होल्डिंग्स, जिनका दैनिक परिवर्तन यहीं निकाला जाता है)। Basic केवल बाज़ार/डेरिवेटिव है: ऑन-चेन डेटा के लिए सशुल्क Professional योजना चाहिए और वह नहीं माँगा जाता। सीमाएँ: 10,000 क्रेडिट/माह, 10 अनुरोध/मिनट, दैनिक डेटा और लगभग 30 दिन का लुकबैक, इसलिए इतिहास वहीं से शुरू होकर इस कंप्यूटर पर बढ़ता है; लंबा अंतराल Basic पर वापस नहीं मिल सकता। सिंक दिन में अधिकतम एक बार 10 समूहबद्ध कॉल माँगता है, अंतराल के साथ; प्रति कॉल क्रेडिट प्रकाशित नहीं हैं, इसलिए पहले सिंक के बाद नीचे गिने कॉलों के सामने अपने CryptoQuant खाते (सेटिंग्स, API) में क्रेडिट शेष जाँचें। शर्तें: CC BY-NC 4.0 के तहत श्रेय सहित आंतरिक गैर-वाणिज्यिक उपयोग; श्रृंखलाएँ इस कंप्यूटर के स्थानीय डेटाबेस में रहती हैं, कभी निर्यात या पुनर्वितरित नहीं होतीं। CryptoQuant को आपकी कुंजी, IP, समय और माँगे गए एंडपॉइंट मिलते हैं; कुंजी स्वयं आपकी कीचेन में रहती है और कोई शेष या पता इस कंप्यूटर से बाहर नहीं जाता। कुंजी अकेले नहीं जाँची जाती: पहला सिंक उसे सिद्ध करता है, और केवल सहेजी कुंजी जुड़ा हुआ नहीं दर्शाती। कुंजी के बिना बाकी सब काम करता है।"
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2770,6 @@ msgstr "फ़ंड"
 
 msgid "Futures"
 msgstr "फ़्यूचर्स"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "फ्यूचर्स और परपेचुअल, जब कोई मुफ़्त स्रोत जुड़ जाए"
 
 msgid "GDP"
 msgstr "GDP"
@@ -8431,8 +8448,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} में से {ready} दरवाज़े खुले"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} के लिए अभी कोई संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics और EIA को सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama और US Treasury को नहीं चाहिए)।"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} के लिए अभी संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics, EIA और CryptoQuant को सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama और US Treasury को नहीं)।"
 
 msgid "{shown} of {total} sources"
 msgstr ""

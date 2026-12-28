@@ -176,10 +176,12 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "derivatives",
         title: nt!("Derivatives"),
-        desc: nt!("Futures and perpetuals, once a free source is wired in"),
+        desc: nt!(
+            "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+        ),
         icon: ph::ARROWS_LEFT_RIGHT,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::ResearchCrypto,
     },
     OptionDef {
         id: "real-estate",
@@ -953,6 +955,11 @@ mod tests {
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
         assert_eq!(commodities.dest, Dest::Research);
+        // Derivatives is partial now (CryptoQuant Basic
+        // daily series): a real screen behind it.
+        let derivatives = find(Block::Markets, "derivatives").unwrap();
+        assert_eq!(derivatives.status, Status::Partial);
+        assert_eq!(derivatives.dest, Dest::ResearchCrypto);
         nav.open_option(Block::Markets, "options");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());

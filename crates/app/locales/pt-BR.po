@@ -1096,6 +1096,9 @@ msgstr "Calendário"
 msgid "Callout"
 msgstr "Balão"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "Chamadas contadas neste computador neste mês: {calls} (os créditos por chamada não são publicados; compare com sua conta CryptoQuant)."
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
 
@@ -1817,6 +1820,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "Principais criptos"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · derivativos cripto, diário (opcional)"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "A CryptoQuant respondeu 402: os créditos Basic deste mês parecem esgotados. A sincronização para aqui; as séries armazenadas continuam disponíveis."
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "A CryptoQuant recusou a chave (ou os dados estão fora do plano Basic; on-chain exige Professional). Verifique a chave em Configurações → Provedores de dados."
+
 msgid "Cryptocurrencies"
 msgstr "Criptomoedas"
 
@@ -1879,6 +1893,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "Diário"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "Funding, open interest e liquidações diários de BTC/ETH da CryptoQuant Basic com sua chave gratuita (CQ:); os preços dos perpétuos ficam nos símbolos das exchanges"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Fixings diários de referência do BCE para os pares principais, cruzamentos derivados localmente; não são preços negociáveis"
@@ -2681,6 +2698,9 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "Chave Basic gratuita: cadastre-se em cryptoquant.com e crie uma chave de API. Com ela, o app mantém séries diárias de derivativos BTC/ETH no banco histórico local como símbolos CQ: (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING e mais onze: funding, open interest, liquidações long/short, razão taker compra/venda, prêmio Coinbase e holdings de fundos BTC com sua variação diária derivada aqui). O Basic é só mercado/derivativos: dados on-chain exigem o plano Professional pago e não são pedidos. Limites: 10.000 créditos/mês, 10 requisições/minuto, dados diários e cerca de 30 dias de lookback, então o histórico começa aí e cresce neste computador; uma lacuna maior não pode ser recuperada no Basic. A sincronização pede 10 chamadas agrupadas no máximo uma vez por dia, espaçadas; os créditos por chamada não são publicados, então após a primeira sincronização confira o saldo de créditos na sua conta CryptoQuant (Configurações, API) frente às chamadas contadas abaixo. Termos: uso interno não comercial sob CC BY-NC 4.0 com atribuição; as séries ficam no banco local deste computador, nunca exportadas nem redistribuídas. A CryptoQuant recebe sua chave, IP, o horário e os endpoints pedidos; a chave em si fica no seu chaveiro e nenhum saldo ou endereço sai deste computador. A chave não é verificada sozinha: a primeira sincronização a comprova, e uma chave salva por si só não marca como conectado. Sem a chave, todo o resto funciona."
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2770,6 @@ msgstr "Fundos"
 
 msgid "Futures"
 msgstr "Futuros"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Futuros e perpétuos, quando uma fonte gratuita for ligada"
 
 msgid "GDP"
 msgstr "PIB"
@@ -8431,8 +8448,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} de {total} portas abertas"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} ainda não tem dados armazenados. O app os baixa sozinho (FRED, BGeometrics e EIA precisam da sua chave gratuita em Configurações → Provedores de dados; BCE, Eurostat, Coin Metrics, DeFiLlama e Tesouro dos EUA não precisam)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} ainda não tem dados armazenados. O app baixa sozinho (FRED, BGeometrics, EIA e CryptoQuant precisam da sua chave gratuita em Configurações → Provedores de dados; BCE, Eurostat, Coin Metrics, DeFiLlama e o Tesouro dos EUA não precisam)."
 
 msgid "{shown} of {total} sources"
 msgstr ""

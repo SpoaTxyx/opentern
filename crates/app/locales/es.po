@@ -1096,6 +1096,9 @@ msgstr "Calendario"
 msgid "Callout"
 msgstr "Globo"
 
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "Llamadas contadas en este ordenador este mes: {calls} (los créditos por llamada no están publicados; compáralo con tu cuenta de CryptoQuant)."
+
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr "Llamadas usadas hoy: {used} de 20 (gratuito, se reinicia a medianoche GMT). ETF del IBEX 35 y valores de Madrid, en diario:"
 
@@ -1817,6 +1820,17 @@ msgstr "Cripto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo y SEC EDGAR no nec
 msgid "Crypto majors"
 msgstr "Principales criptos"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · derivados cripto, diario (opcional)"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant respondió 402: los créditos Basic de este mes parecen agotados. La sincronización se para aquí; las series guardadas siguen disponibles."
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant rechazó la clave (o el dato está fuera del plan Basic; on-chain necesita Professional). Revisa la clave en Ajustes → Proveedores de datos."
+
 msgid "Cryptocurrencies"
 msgstr "Criptomonedas"
 
@@ -1879,6 +1893,9 @@ msgstr ""
 
 msgid "Daily"
 msgstr "Diario"
+
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
+msgstr "Funding, open interest y liquidaciones diarios BTC/ETH de CryptoQuant Basic con tu clave gratuita (CQ:); los precios de perpetuos siguen en los símbolos de cada exchange"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Fixings diarios de referencia del BCE para los pares principales, cruces derivados en local; no son precios negociables"
@@ -2681,6 +2698,9 @@ msgstr ""
 msgid "Free"
 msgstr "Gratuito"
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "Clave Basic gratuita: regístrate en cryptoquant.com y crea una clave API. Con ella, la app guarda series diarias de derivados BTC/ETH en la base histórica local como símbolos CQ: (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING y once más: funding, open interest, liquidaciones long/short, ratio taker compra/venta, prima de Coinbase y holdings de fondos BTC con su cambio diario derivado aquí). Basic es solo market/derivados: los datos on-chain necesitan el plan Professional de pago y no se piden. Límites: 10.000 créditos/mes, 10 peticiones/minuto, datos diarios y unos 30 días de lookback, así que el histórico empieza ahí y crece en este ordenador; un hueco mayor no se puede recuperar en Basic. La sincronización pide 10 llamadas agrupadas como mucho una vez al día, espaciadas; los créditos por llamada no están publicados, así que tras la primera sincronización revisa el saldo de créditos en tu cuenta de CryptoQuant (Ajustes, API) frente a las llamadas contadas abajo. Términos: uso interno no comercial bajo CC BY-NC 4.0 con atribución; las series quedan en la base local de este ordenador, nunca se exportan ni redistribuyen. CryptoQuant recibe tu clave, tu IP, la hora y los endpoints pedidos; la clave queda en tu llavero y ningún saldo ni dirección sale de este ordenador. La clave no se comprueba por su cuenta: la primera sincronización la prueba, y una clave guardada por sí sola no marca «conectado». Sin la clave, todo lo demás funciona."
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr "Clave Basic gratuita: twelvedata.com. Velas diarias de acciones y ETF de EE. UU. como símbolos TD: (por ejemplo TD:AAPL), ajustadas por splits, con semanal y mensual derivados en este ordenador. SPY, QQQ, DIA e IWM son ETF que siguen al S&P 500, Nasdaq-100, Dow Jones y Russell 2000, no los índices oficiales. Basic es de uso interno/personal: las velas se guardan solo en la base local de este ordenador, nunca se exportan ni se redistribuyen, y no es un feed consolidado en tiempo real. Límites: 8 créditos/minuto y 800/día (UTC); una búsqueda o un símbolo cuesta 1 crédito y la aplicación los cuenta. Twelve Data recibe tu clave, tu IP y los símbolos que pidas; la clave en sí queda en tu llavero. Una clave guardada no es una conexión: la primera búsqueda o gráfico es la sincronización real."
 
@@ -2750,9 +2770,6 @@ msgstr "Fondos"
 
 msgid "Futures"
 msgstr "Futuros"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Futuros y perpetuos, cuando se conecte una fuente gratuita"
 
 msgid "GDP"
 msgstr "PIB"
@@ -8431,8 +8448,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} de {total} puertas abiertas"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED, BGeometrics y EIA necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama y el Tesoro de EE. UU. no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
+msgstr "{shown} aún no tiene datos guardados. La app lo descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama y el Tesoro de EE. UU. no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"

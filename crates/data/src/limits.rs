@@ -252,6 +252,10 @@ static EIA: Service = Service::new("EIA", 1_000);
 /// (the one-off backfill is spaced the same way).
 static TREASURY: Service = Service::new("US Treasury", 1_000);
 static FISCALDATA: Service = Service::new("Fiscal Data", 1_000);
+/// Basic plan: 10 requests/minute and 10,000 credits/month
+/// (credits per call unpublished); ten grouped calls at most
+/// once a day, spaced the full 6 seconds the minute allows.
+static CRYPTOQUANT: Service = Service::new("CryptoQuant", 6_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -301,6 +305,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.eia.gov" => &EIA,
         "home.treasury.gov" => &TREASURY,
         "api.fiscaldata.treasury.gov" => &FISCALDATA,
+        "api.cryptoquant.com" => &CRYPTOQUANT,
         _ => other(h),
     }
 }
