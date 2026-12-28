@@ -741,6 +741,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "本地数据库中的 BTC/ETH DVOL 隐含波动率（DERIBIT:）；期权功能待推出"
+
 msgid "Back to alerts"
 msgstr "返回警报"
 
@@ -2750,9 +2753,6 @@ msgstr "基金"
 
 msgid "Futures"
 msgstr "期货"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "期货与永续合约，待免费数据源接入后"
 
 msgid "GDP"
 msgstr "GDP"
@@ -4848,9 +4848,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "优化"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "期权与波动率，待免费数据源接入后"
 
 msgid "Options"
 msgstr "期权"
@@ -7699,6 +7696,9 @@ msgstr "周"
 msgid "Weekly"
 msgstr "每周"
 
+msgid "Weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin"
+msgstr "指数、利率、外汇、能源、金属和比特币的每周 CFTC COT 投机持仓（COT:）"
+
 msgid "Weeks"
 msgstr "周"
 
@@ -8431,8 +8431,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} 个中已开 {ready} 个"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} 尚无已存储的数据。应用会自行下载（FRED、BGeometrics 和 EIA 需要你在设置 → 数据提供商中的免费密钥；ECB、Eurostat、Coin Metrics、DeFiLlama 和 US Treasury 不需要）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} 尚无已存储数据。应用会自行下载（FRED、BGeometrics 和 EIA 需要你在设置 → 数据提供商中的免费密钥；ECB、Eurostat、Coin Metrics、DeFiLlama、美国财政部、CFTC COT、BIS 和 Deribit 不需要）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -252,6 +252,15 @@ static EIA: Service = Service::new("EIA", 1_000);
 /// (the one-off backfill is spaced the same way).
 static TREASURY: Service = Service::new("US Treasury", 1_000);
 static FISCALDATA: Service = Service::new("Fiscal Data", 1_000);
+/// No key, no published numeric limit; two datasets paged
+/// at most once a day, spaced 1s.
+static CFTC: Service = Service::new("CFTC", 1_000);
+/// No key, no published quota; one small CSV per series
+/// at most once a day, spaced 1s.
+static BIS: Service = Service::new("BIS", 1_000);
+/// Public DVOL endpoint, no key; two calls at most twice
+/// a day, spaced 500ms.
+static DERIBIT: Service = Service::new("Deribit", 500);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -301,6 +310,9 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.eia.gov" => &EIA,
         "home.treasury.gov" => &TREASURY,
         "api.fiscaldata.treasury.gov" => &FISCALDATA,
+        "publicreporting.cftc.gov" => &CFTC,
+        "stats.bis.org" => &BIS,
+        "www.deribit.com" => &DERIBIT,
         _ => other(h),
     }
 }

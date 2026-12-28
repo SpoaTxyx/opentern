@@ -168,18 +168,18 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "options",
         title: nt!("Options"),
-        desc: nt!("Option chains and volatility, once a free source is wired in"),
+        desc: nt!("BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"),
         icon: ph::PERCENT,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::ResearchCrypto,
     },
     OptionDef {
         id: "derivatives",
         title: nt!("Derivatives"),
-        desc: nt!("Futures and perpetuals, once a free source is wired in"),
+        desc: nt!("Weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin"),
         icon: ph::ARROWS_LEFT_RIGHT,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::Research,
     },
     OptionDef {
         id: "real-estate",
@@ -953,7 +953,10 @@ mod tests {
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
         assert_eq!(commodities.dest, Dest::Research);
-        nav.open_option(Block::Markets, "options");
+        // Options/derivatives are partial now (DVOL, COT).
+        assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
+        assert_eq!(find(Block::Markets, "derivatives").unwrap().status, Status::Partial);
+        nav.open_option(Block::Markets, "vehicles");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());
         assert_eq!(nav.working_block(), Some(Block::Markets));
@@ -1014,7 +1017,7 @@ mod tests {
         }
         // Into a planned door and back Home: the layout is untouched.
         let symbol = d.app.chart.symbol.ticker().to_string();
-        d.app.home.open_option(Block::Markets, "options");
+        d.app.home.open_option(Block::Markets, "vehicles");
         let texts = d.texts();
         assert!(texts.iter().any(|x| x.contains("Planned:")));
         d.app.home.go_home();

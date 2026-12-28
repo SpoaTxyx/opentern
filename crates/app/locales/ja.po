@@ -741,6 +741,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "ローカルデータベースのBTC/ETH DVOLインプライド・ボラティリティ（DERIBIT:）。オプションチェーンは計画中"
+
 msgid "Back to alerts"
 msgstr "アラートに戻る"
 
@@ -2750,9 +2753,6 @@ msgstr "ファンド"
 
 msgid "Futures"
 msgstr "先物"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "先物とパーペチュアル（無料ソース接続後）"
 
 msgid "GDP"
 msgstr "GDP"
@@ -4848,9 +4848,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "最適化"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "オプションチェーンとボラティリティ（無料ソース接続後）"
 
 msgid "Options"
 msgstr "オプション"
@@ -7699,6 +7696,9 @@ msgstr "週"
 msgid "Weekly"
 msgstr "週次"
 
+msgid "Weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin"
+msgstr "指数・金利・為替・エネルギー・金属・ビットコインの週間CFTC COT投機ポジション（COT:）"
+
 msgid "Weeks"
 msgstr "週"
 
@@ -8431,8 +8431,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total}件中{ready}件が開いています"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} にはまだ保存されたデータがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA には設定 → データプロバイダーの無料キーが必要で、ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury には不要です）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} にはまだ保存データがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIAは設定→データプロバイダーで無料キーが必要。ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury、CFTC COT、BIS、Deribitは不要）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -741,6 +741,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "स्थानीय डेटाबेस में BTC/ETH DVOL निहित अस्थिरता (DERIBIT:); विकल्प शृंखलाएँ अभी योजनाबद्ध हैं"
+
 msgid "Back to alerts"
 msgstr "अलर्ट पर वापस"
 
@@ -2750,9 +2753,6 @@ msgstr "फ़ंड"
 
 msgid "Futures"
 msgstr "फ़्यूचर्स"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "फ्यूचर्स और परपेचुअल, जब कोई मुफ़्त स्रोत जुड़ जाए"
 
 msgid "GDP"
 msgstr "GDP"
@@ -4848,9 +4848,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "ऑप्टिमाइज़"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "विकल्प शृंखलाएँ और अस्थिरता, जब कोई मुफ़्त स्रोत जुड़ जाए"
 
 msgid "Options"
 msgstr "विकल्प"
@@ -7699,6 +7696,9 @@ msgstr "सप्ताह"
 msgid "Weekly"
 msgstr "साप्ताहिक"
 
+msgid "Weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin"
+msgstr "सूचकांकों, दरों, मुद्राओं, ऊर्जा, धातुओं और बिटकॉइन में साप्ताहिक सट्टा CFTC COT स्थिति (COT:)"
+
 msgid "Weeks"
 msgstr "सप्ताह"
 
@@ -8431,8 +8431,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{total} में से {ready} दरवाज़े खुले"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} के लिए अभी कोई संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics और EIA को सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama और US Treasury को नहीं चाहिए)।"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} के लिए अभी कोई संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics और EIA को सेटिंग्स → डेटा प्रदाताओं में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS और Deribit को नहीं)।"
 
 msgid "{shown} of {total} sources"
 msgstr ""

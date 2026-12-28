@@ -741,6 +741,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "Implizite DVOL-Volatilität BTC/ETH (DERIBIT:) in der lokalen Datenbank; Optionsketten bleiben geplant"
+
 msgid "Back to alerts"
 msgstr "Zurück zu den Alarmen"
 
@@ -2750,9 +2753,6 @@ msgstr "Fonds"
 
 msgid "Futures"
 msgstr "Futures"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Futures und Perpetuals, sobald eine kostenlose Quelle angebunden ist"
 
 msgid "GDP"
 msgstr "BIP"
@@ -4848,9 +4848,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "Optimieren"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "Optionsketten und Volatilität, sobald eine kostenlose Quelle angebunden ist"
 
 msgid "Options"
 msgstr "Optionen"
@@ -7699,6 +7696,9 @@ msgstr "Woche"
 msgid "Weekly"
 msgstr "Wöchentlich"
 
+msgid "Weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin"
+msgstr "Wöchentliche spekulative CFTC-COT-Positionierung (COT:) bei Indizes, Zinsen, FX, Energie, Metallen und Bitcoin"
+
 msgid "Weeks"
 msgstr "Wochen"
 
@@ -8431,8 +8431,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} von {total} Türen offen"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} hat noch keine gespeicherten Daten. Die App lädt sie selbst herunter (FRED, BGeometrics und EIA brauchen Ihren kostenlosen Schlüssel in Einstellungen → Datenanbieter; EZB, Eurostat, Coin Metrics, DeFiLlama und US Treasury brauchen keinen)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} hat noch keine gespeicherten Daten. Die App lädt sie selbst herunter (FRED, BGeometrics und EIA brauchen deinen kostenlosen Schlüssel in Einstellungen → Datenanbieter; EZB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS und Deribit brauchen keinen)."
 
 msgid "{shown} of {total} sources"
 msgstr ""
