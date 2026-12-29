@@ -705,7 +705,10 @@ impl App {
     /// Esc in Research: out of a sector, back to every chart, back to the
     /// front page, then out to the charts.
     pub(crate) fn research_escape(&mut self, ui: &Ui) {
-        if self.modal.is_some() || !ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+        if self.modal.is_some()
+            || ui.ctx().memory(|m| m.focused().is_some())
+            || !ui.input(|i| i.key_pressed(egui::Key::Escape))
+        {
             return;
         }
         let page = self.research.page;
@@ -1253,7 +1256,7 @@ impl App {
         }
         if let Some(s) = self.overview.sector.clone() {
             w::vdivider(ui, t);
-            let label = format!("{s}  {}", ph::X);
+            let label = format!("{}  {}", tr(&s), ph::X);
             if w::bar_button(ui, t, None, &label, tr("All sectors (Esc)"), false).clicked() {
                 self.overview.sector = None;
             }
@@ -1434,7 +1437,7 @@ impl App {
                     Some(c) => c[period.index()],
                     None => weighted(members, period, board.sizing),
                 };
-                let title = format!("{name} ›");
+                let title = format!("{} ›", crate::i18n::tr(name));
                 let text = crate::format::elide_to(&p, &title, &font, r.width() - 8.0);
                 let color = if hovered { t.text } else { t.text2 };
                 p.text(
@@ -1632,9 +1635,9 @@ impl App {
         );
         // Coins have no name apart from their ticker (shown above).
         let sub = if m.name.is_empty() || m.name.eq_ignore_ascii_case(&short(m)) {
-            m.sector.clone()
+            tr(&m.sector).to_string()
         } else if m.industry.is_empty() || m.industry == m.name {
-            format!("{} · {}", m.name, m.sector)
+            format!("{} · {}", m.name, tr(&m.sector))
         } else {
             format!("{} · {}", m.name, m.industry)
         };

@@ -104,6 +104,8 @@ enum Dest {
     Research,
     /// The world board, on one kind of market.
     World(Class),
+    /// Research, on its macro page.
+    Macro,
     Providers,
     Indicators,
     Formula,
@@ -149,7 +151,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::BANK,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fx",
@@ -185,7 +187,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::ARROWS_LEFT_RIGHT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "real-estate",
@@ -212,7 +214,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Cycle database for the US, Spain and the euro area, with provenance"),
         icon: ph::PULSE,
         status: Status::Available,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "calendar",
@@ -220,7 +222,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Upcoming US data releases from FRED, beside the macro strip"),
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fundamentals",
@@ -454,25 +456,20 @@ impl App {
             Dest::ResearchUs => {
                 self.overview.market = opentern_data::overview::Market::Us;
                 self.overview.sector = None;
-                self.research.page = Page::Front;
-                self.set_mode(Mode::Research);
+                self.open_research(Page::Front);
             }
             Dest::ResearchCrypto => {
                 self.overview.market = opentern_data::overview::Market::Crypto;
                 self.overview.sector = None;
-                self.research.page = Page::Front;
-                self.set_mode(Mode::Research);
+                self.open_research(Page::Front);
             }
-            Dest::Research => {
-                self.research.page = Page::Map;
-                self.set_mode(Mode::Research);
-            }
+            Dest::Research => self.open_research(Page::Map),
             Dest::World(class) => {
                 self.front.class = Some(class);
                 self.front.chart = None;
-                self.research.page = Page::World;
-                self.set_mode(Mode::Research);
+                self.open_research(Page::World);
             }
+            Dest::Macro => self.open_research(Page::Macro),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -995,7 +992,7 @@ mod tests {
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
-        assert_eq!(derivatives.dest, Dest::Research);
+        assert_eq!(derivatives.dest, Dest::Macro);
         nav.open_option(Block::Markets, "vehicles");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());

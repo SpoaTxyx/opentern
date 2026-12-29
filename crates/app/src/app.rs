@@ -376,6 +376,7 @@ impl App {
         let indices = crate::indices::Indices::load(&store);
         let overview = crate::overview::Overview::load(&store);
         let home = crate::home::HomeNav::for_launch(headless()).with_side(&store);
+        let research = crate::research::Research::load(&store);
         crate::format::load_numbers(store.value(crate::format::NUMBERS_KEY).as_deref());
         let mut app = App {
             store,
@@ -424,7 +425,7 @@ impl App {
             seasonal: Default::default(),
             indices,
             overview,
-            research: Default::default(),
+            research,
             front: Default::default(),
             home,
             presets: Default::default(),
@@ -885,6 +886,12 @@ impl App {
                 self.seasonal.years = n.parse().ok();
             } else if let Some(h) = part.strip_prefix("overview-hover:") {
                 self.overview.still_hover = Some(h.to_string());
+            } else if let Some(b) = part.strip_prefix("macro") {
+                // `macro`, `macro:spain`: the macro page on a board.
+                if let Some(b) = crate::research::specs::Board::from_key(b.trim_start_matches(':')) {
+                    self.research.board = b;
+                }
+                self.open_research(crate::research::Page::Macro);
             } else if let Some(m) = part.strip_prefix("overview") {
                 // `overview`, `overview:india`, `overview:crypto:1M`,
                 // `overview:us:YTD:Finance` (a sector zoomed in).

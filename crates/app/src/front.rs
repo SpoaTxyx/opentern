@@ -53,6 +53,47 @@ const WORDS: &[&str] = &[
     nt!("Corn"),
 ];
 
+/// The sectors (`opentern_data::overview` names them in English, which is
+/// also their key).
+#[allow(dead_code)]
+const SECTORS: &[&str] = &[
+    nt!("Technology"),
+    nt!("Communication"),
+    nt!("Consumer cyclical"),
+    nt!("Consumer staples"),
+    nt!("Finance"),
+    nt!("Health care"),
+    nt!("Industrials"),
+    nt!("Energy"),
+    nt!("Utilities"),
+    nt!("Materials"),
+    nt!("Real estate"),
+    nt!("Automobiles"),
+    nt!("Healthcare"),
+    nt!("Chemicals"),
+    nt!("Power"),
+    nt!("Realty"),
+    nt!("Construction"),
+    nt!("Telecommunication"),
+    nt!("Textiles"),
+    nt!("Services"),
+    nt!("Oil and gas"),
+    nt!("Metals and mining"),
+    nt!("Media"),
+    nt!("Construction materials"),
+    nt!("Consumer services"),
+    nt!("Consumer durables"),
+    nt!("Capital goods"),
+    nt!("Bitcoin and payments"),
+    nt!("Layer 1"),
+    nt!("Layer 2"),
+    nt!("Exchange tokens"),
+    nt!("Infrastructure"),
+    nt!("Memes"),
+    nt!("Gaming and metaverse"),
+    nt!("Other"),
+];
+
 /// The prices along the top, in order (as many as fit).
 const TILES: [&str; 10] = [
     "SP:SPX",
