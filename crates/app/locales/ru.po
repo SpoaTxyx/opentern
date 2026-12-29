@@ -3106,6 +3106,9 @@ msgstr "Временные зоны Фибоначчи"
 msgid "Fibonacci"
 msgstr "Фибоначчи"
 
+msgid "Figure"
+msgstr "Значение"
+
 msgid "Fill"
 msgstr "Заливка"
 
@@ -4892,6 +4895,9 @@ msgstr "Больше логотипов"
 msgid "More scripts run"
 msgstr "Работает больше скриптов"
 
+msgid "More than twice its usual change"
+msgstr "Более чем вдвое больше обычного изменения"
+
 msgid "Mortgage rate, new loans"
 msgstr "Ставка ипотеки, новые кредиты"
 
@@ -5400,6 +5406,9 @@ msgstr "Без запроса, чтобы не тратить бесплатны
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "Без запроса, чтобы не тратить бесплатный лимит · здесь ещё не синхронизировался"
+
+msgid "Not downloaded yet"
+msgstr "Ещё не загружено"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6137,6 +6146,9 @@ msgstr "Нажмите клавиши"
 msgid "Press release"
 msgstr "Пресс-релиз"
 
+msgid "Previous"
+msgstr "Предыдущее"
+
 msgid "Previous bar"
 msgstr "Предыдущий бар"
 
@@ -6277,6 +6289,9 @@ msgstr "Доходы бюджета к ВВП"
 
 msgid "Public spending to GDP"
 msgstr "Расходы бюджета к ВВП"
+
+msgid "Published"
+msgstr "Опубликовано"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "Публикуется ФРБ Нью-Йорка около 9:00 по нью-йоркскому времени за предыдущий рабочий день."
@@ -8518,6 +8533,9 @@ msgstr "США 30 лет"
 msgid "US 5 years"
 msgstr "США 5 лет"
 
+msgid "US GDP"
+msgstr "ВВП США"
+
 msgid "US Markets"
 msgstr "Рынки США"
 
@@ -8527,8 +8545,20 @@ msgstr "Казначейство США"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "Кривая Казначейства США, векселя, breakevens и спреды (UST:), федеральный долг, касса TGA и бюджет (FD:) с недавними аукционами, а также локально выведенная вероятность рецессии NY Fed (NYFED:REC_PROB); CME FedWatch, ICE MOVE и put/call Cboe остаются ручными или лицензионными"
 
+msgid "US bank lending survey"
+msgstr "Опрос банков США о кредитах"
+
 msgid "US cities"
 msgstr "Города США"
+
+msgid "US construction spending"
+msgstr "Расходы на строительство в США"
+
+msgid "US consumer credit"
+msgstr "Потребительский кредит США"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "Настроения потребителей США (Мичиган)"
 
 msgid "US crude stocks, barrels"
 msgstr "Запасы нефти США, баррели"
@@ -8536,14 +8566,47 @@ msgstr "Запасы нефти США, баррели"
 msgid "US distillate stocks, barrels"
 msgstr "Запасы дистиллятов США, баррели"
 
+msgid "US durable goods and factory orders"
+msgstr "Товары длительного пользования и заказы США"
+
+msgid "US existing home sales"
+msgstr "Продажи вторичного жилья в США"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "Данные по США приходят из FRED с вашим бесплатным ключом."
+
+msgid "US foreign trade"
+msgstr "Внешняя торговля США"
+
 msgid "US gasoline stocks, barrels"
 msgstr "Запасы бензина США, баррели"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "Цены на жильё в США (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "Начатое строительство в США"
+
+msgid "US import prices"
+msgstr "Цены импорта США"
+
+msgid "US income and spending (PCE)"
+msgstr "Доходы и расходы США (PCE)"
 
 msgid "US index futures"
 msgstr "Фьючерсы на индексы США"
 
+msgid "US industrial production"
+msgstr "Промышленное производство США"
+
 msgid "US inflation (CPI)"
 msgstr "Инфляция в США (CPI)"
+
+msgid "US job openings (JOLTS)"
+msgstr "Вакансии в США (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "Заявки по безработице в США"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "Отчёт о занятости в США (Employment Situation)"
@@ -8554,8 +8617,20 @@ msgstr "Крупные компании США"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "Денежная масса США"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "Активность в США (ФРБ Чикаго)"
+
+msgid "US new home sales"
+msgstr "Продажи новостроек в США"
+
 msgid "US recessions"
 msgstr "Рецессии США"
+
+msgid "US retail sales"
+msgstr "Розничные продажи США"
 
 msgid "US states"
 msgstr "Штаты США"
@@ -8754,6 +8829,9 @@ msgstr "Используется прокси компьютера: {u}"
 #, message
 msgid "Using {0}."
 msgstr "Используется {0}."
+
+msgid "Usual change"
+msgstr "Обычное изменение"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "Только обычное время: праздники не включены"

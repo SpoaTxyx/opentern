@@ -14,6 +14,15 @@
 - **Textos que se pisaban o se cortaban**: importes grandes en
   Macro y las descripciones de Mercados.
 
+- **Calendario económico en Investigación**: lo que se publica en
+  los próximos dos meses y lo que salió en el último, cada informe
+  con sus series, el dato, el anterior y cuánto suele moverse. Un
+  punto señala un cambio de más del doble del habitual. No hay
+  previsiones: ninguna fuente gratuita las da. Un clic en la serie
+  abre su gráfico y en el informe, una alerta.
+- **El calendario de FRED ya se descarga**: su dirección llevaba
+  espacios y la petición no llegaba a salir. Además se cortaba en
+  las primeras mil fechas.
 - **Investigación tiene páginas nuevas**. *Macro*: tableros de
   EE. UU., zona euro, España, mundo y cripto con el último dato,
   su cambio, el de un año, dónde queda entre las lecturas de los

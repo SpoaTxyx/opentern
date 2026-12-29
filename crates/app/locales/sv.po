@@ -3106,6 +3106,9 @@ msgstr "Fib-tidszoner"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Figure"
+msgstr "Utfall"
+
 msgid "Fill"
 msgstr "Fyllning"
 
@@ -4892,6 +4895,9 @@ msgstr "Fler logotyper"
 msgid "More scripts run"
 msgstr "Fler skript fungerar"
 
+msgid "More than twice its usual change"
+msgstr "Mer än dubbla den vanliga förändringen"
+
 msgid "Mortgage rate, new loans"
 msgstr "Bolåneränta, nya lån"
 
@@ -5400,6 +5406,9 @@ msgstr "Inte tillfrågad, för att spara gratiskvoten · senaste synkningen {dat
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "Inte tillfrågad, för att spara gratiskvoten · aldrig synkad här"
+
+msgid "Not downloaded yet"
+msgstr "Inte hämtat än"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6137,6 +6146,9 @@ msgstr "Tryck på tangenterna"
 msgid "Press release"
 msgstr "Pressmeddelande"
 
+msgid "Previous"
+msgstr "Föregående"
+
 msgid "Previous bar"
 msgstr "Föregående stapel"
 
@@ -6277,6 +6289,9 @@ msgstr "Offentliga intäkter mot BNP"
 
 msgid "Public spending to GDP"
 msgstr "Offentliga utgifter mot BNP"
+
+msgid "Published"
+msgstr "Publicerat"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "Publiceras av New York Fed runt 9.00 New York-tid, för föregående bankdag."
@@ -8518,6 +8533,9 @@ msgstr "USA 30 år"
 msgid "US 5 years"
 msgstr "USA 5 år"
 
+msgid "US GDP"
+msgstr "USA:s BNP"
+
 msgid "US Markets"
 msgstr "USA-marknader"
 
@@ -8527,8 +8545,20 @@ msgstr "USA:s finansdepartement"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "US Treasury-kurva, bills, breakevens och spreadar (UST:), federal skuld, TGA-kassa och budget (FD:) med senaste auktioner, och NY Feds lokalt härledda recessionssannolikhet (NYFED:REC_PROB); CME FedWatch, ICE MOVE och Cboe put/call förblir manuella eller licensierade"
 
+msgid "US bank lending survey"
+msgstr "USA:s bankutlåningsenkät"
+
 msgid "US cities"
 msgstr "Städer i USA"
+
+msgid "US construction spending"
+msgstr "USA:s byggutgifter"
+
+msgid "US consumer credit"
+msgstr "USA:s konsumentkrediter"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "USA:s konsumentsentiment (Michigan)"
 
 msgid "US crude stocks, barrels"
 msgstr "USA:s råoljelager, fat"
@@ -8536,14 +8566,47 @@ msgstr "USA:s råoljelager, fat"
 msgid "US distillate stocks, barrels"
 msgstr "USA:s destillatlager, fat"
 
+msgid "US durable goods and factory orders"
+msgstr "USA:s varaktiga varor och fabriksorder"
+
+msgid "US existing home sales"
+msgstr "USA:s sålda befintliga bostäder"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "USA:s siffror kommer från FRED, med en egen gratis nyckel."
+
+msgid "US foreign trade"
+msgstr "USA:s utrikeshandel"
+
 msgid "US gasoline stocks, barrels"
 msgstr "USA:s bensinlager, fat"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "USA:s bostadspriser (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "USA:s påbörjade bostäder"
+
+msgid "US import prices"
+msgstr "USA:s importpriser"
+
+msgid "US income and spending (PCE)"
+msgstr "USA:s inkomster och utgifter (PCE)"
 
 msgid "US index futures"
 msgstr "Terminer på amerikanska index"
 
+msgid "US industrial production"
+msgstr "USA:s industriproduktion"
+
 msgid "US inflation (CPI)"
 msgstr "USA-inflation (CPI)"
+
+msgid "US job openings (JOLTS)"
+msgstr "USA:s lediga jobb (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "USA:s ansökningar om a-kassa"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "USA:s jobbrapport (Employment Situation)"
@@ -8554,8 +8617,20 @@ msgstr "Stora USA-bolag"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "USA:s penningmängd"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "USA:s nationella aktivitet (Chicago Fed)"
+
+msgid "US new home sales"
+msgstr "USA:s sålda nya bostäder"
+
 msgid "US recessions"
 msgstr "Recessioner i USA"
+
+msgid "US retail sales"
+msgstr "USA:s detaljhandel"
 
 msgid "US states"
 msgstr "USA:s delstater"
@@ -8754,6 +8829,9 @@ msgstr "Använder datorns proxy: {u}"
 #, message
 msgid "Using {0}."
 msgstr "Använder {0}."
+
+msgid "Usual change"
+msgstr "Vanlig förändring"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "Bara vanliga tider: helgdagar ingår inte"

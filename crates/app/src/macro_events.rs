@@ -187,6 +187,15 @@ pub fn upcoming(now: i64, limit: usize) -> Vec<(&'static events::EventKind, Occu
     out
 }
 
+/// Every date still to come on the official schedules.
+pub fn schedule(now: i64) -> Vec<(&'static events::EventKind, Occurrence)> {
+    events::CATALOG
+        .iter()
+        .flat_map(|k| events::occurrences(k).into_iter().map(move |o| (k, o)))
+        .filter(|(_, o)| o.at_ms > now)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

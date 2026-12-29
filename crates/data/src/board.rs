@@ -35,6 +35,9 @@ pub struct Reading {
     pub change: Option<f64>,
     /// Since the reading a year earlier.
     pub year: Option<f64>,
+    /// How much it moves from one reading to the next, either way: the
+    /// middle of the last five years' changes.
+    pub usual: Option<f64>,
     /// The share of the last ten years' readings below this one, those
     /// equal to it counting half (0-100): a rate that hardly ever leaves
     /// zero stands in the middle there, not at the top.
@@ -50,6 +53,8 @@ pub struct Reading {
 }
 
 const SPARK: usize = 64;
+/// Changes needed before their middle says anything.
+const USUAL: usize = 8;
 /// Readings a percentile needs (as `Transform::Pctl10y`).
 const ENOUGH: usize = 24;
 
@@ -118,6 +123,9 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
         .map(|p| value - p.1);
 
     let five = &pts[pts.partition_point(|p| p.0 < back(60))..];
+    let mut moves: Vec<f64> = five.windows(2).map(|w| (w[1].1 - w[0].1).abs()).collect();
+    moves.sort_by(f64::total_cmp);
+    let usual = (moves.len() >= USUAL).then(|| moves[moves.len() / 2]);
     let step = (five.len().saturating_sub(1)) as f64 / (SPARK - 1) as f64;
     let spark = if five.len() <= SPARK {
         five.iter().map(|p| p.1 as f32).collect()
@@ -139,6 +147,7 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
         raw: obs.last()?.value,
         change: pts.len().checked_sub(2).map(|i| value - pts[i].1),
         year,
+        usual,
         percentile,
         range,
         since: ten.first().map(|p| p.2.to_string()).unwrap_or_default(),
@@ -172,7 +181,7 @@ mod tests {
         let obs = monthly((2014, 1), (0..144).map(f64::from));
         let r = reading(&obs, "monthly", View::Level, "2026-01-15").unwrap();
         assert_eq!((r.date.as_str(), r.value), ("2025-12-01", 143.0));
-        assert_eq!((r.change, r.year), (Some(1.0), Some(12.0)));
+        assert_eq!((r.change, r.year, r.usual), (Some(1.0), Some(12.0), Some(1.0)));
         assert!(r.percentile.unwrap() > 99.0);
         // Ten years ending at the reading, not the whole history.
         assert_eq!(r.since, "2016-01-01");
