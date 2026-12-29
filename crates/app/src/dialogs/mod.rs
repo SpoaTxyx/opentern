@@ -57,6 +57,8 @@ pub enum Modal {
     /// A paper account's name, starting capital and commission (new, or
     /// the one in use).
     PaperAccount(Box<paper_account::PaperAccountForm>),
+    /// One of the two series that Research relates.
+    Relate(Box<crate::research::relate_page::PickSeries>),
     /// A purchase or a sale of the person's own portfolio.
     Holding(Box<crate::research::portfolio::TradeForm>),
     WhatsNew(Box<crate::whatsnew::Card>),
@@ -275,6 +277,7 @@ impl App {
                     Modal::Providers(p) => p.show(ui, self, &t),
                     Modal::StrategyProps(p) => p.show(ui, self, &t),
                     Modal::PaperAccount(f) => f.show(ui, self, &t),
+                    Modal::Relate(f) => f.show(ui, self, &t),
                     Modal::Holding(f) => f.show(ui, self, &t),
                     Modal::Index(e) => e.show(ui, self, &t),
                     Modal::ClearCache => clear_cache(ui, self, &t),

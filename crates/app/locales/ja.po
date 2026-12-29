@@ -122,6 +122,9 @@ msgstr "1時間後"
 msgid "1 hour before the event"
 msgstr "イベントの1時間前"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1は常に同じ動き、−1は常に逆、0は無関係。偶然だけでも出る値は灰色です"
+
 msgid "1 minute"
 msgstr "1分"
 
@@ -419,6 +422,9 @@ msgstr "ライブの板を3つのタブで：Book、Delta、DOM。Tradeをオン
 #, message
 msgid "A market order has no price to move."
 msgstr "成行注文には動かす価格がありません。"
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "続く関係なら、比べた期間の前半と後半で似た値になります"
 
 msgid "A shared limit per internet connection."
 msgstr ""
@@ -978,6 +984,9 @@ msgstr "概要"
 msgid "At an extreme"
 msgstr "極端な水準"
 
+msgid "At once"
+msgstr "同時"
+
 msgid "Athens"
 msgstr "アテネ"
 
@@ -1536,6 +1545,9 @@ msgstr "自社株買い"
 msgid "Buyers over sellers (taker)"
 msgstr "買い手と売り手の比 (テイカー)"
 
+msgid "By chance, up to {0}"
+msgstr "偶然なら{0}まで"
+
 msgid "By change"
 msgstr "変動順"
 
@@ -1741,6 +1753,15 @@ msgstr "設定 → キーボードショートカットで、どのショート�
 
 msgid "Change in %"
 msgstr "変化率 (%)"
+
+msgid "Change in a month"
+msgstr "1か月の変化"
+
+msgid "Change in a week"
+msgstr "1週間の変化"
+
+msgid "Change in a year"
+msgstr "1年の変化"
 
 msgid "Change interval"
 msgstr "時間足を変更"
@@ -2158,6 +2179,9 @@ msgstr "比較または銘柄を追加"
 msgid "Compare symbol"
 msgstr "銘柄を比較"
 
+msgid "Compared"
+msgstr "比較した期間"
+
 msgid "Completions in the Script Editor"
 msgstr "スクリプトエディターの入力補完"
 
@@ -2320,6 +2344,9 @@ msgstr "相関"
 
 msgid "Correlation Coefficient"
 msgstr "相関係数"
+
+msgid "Correlation by how far apart"
+msgstr "ずれごとの相関"
 
 msgid "Cost in Spain"
 msgstr "スペインでの費用"
@@ -3363,6 +3390,9 @@ msgstr "ほかはすべて取り込みましたが、このコンピューター
 
 msgid "Exact prices and dates for drawings"
 msgstr "描画の正確な価格と日付"
+
+msgid "Examples"
+msgstr "例"
 
 msgid "Exchange"
 msgstr "取引所"
@@ -4530,6 +4560,9 @@ msgstr "下の専用ペイン"
 
 msgid "In euros"
 msgstr "ユーロ換算"
+
+msgid "In the first half and in the second"
+msgstr "前半と後半"
 
 msgid "In-sample P&L"
 msgstr "インサンプル損益"
@@ -6023,6 +6056,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr "どちらでもなく同時に動く"
+
 msgid "Net P&L"
 msgstr "純損益"
 
@@ -6216,6 +6252,9 @@ msgstr "アラートはまだありません"
 msgid "No bars came back."
 msgstr "足が届きませんでした。"
 
+msgid "No clear relation"
+msgstr "はっきりした関係なし"
+
 msgid "No closed trades yet."
 msgstr "決済済みトレードはまだありません。"
 
@@ -6235,6 +6274,9 @@ msgstr "この銘柄の日足履歴はありません。"
 
 msgid "No daily prices for it"
 msgstr "日足の価格がありません"
+
+msgid "No data for it"
+msgstr "データがありません"
 
 msgid "No dividends, splits or earnings"
 msgstr "配当・分割・決算はありません"
@@ -6630,6 +6672,9 @@ msgstr "足ごとに1回"
 
 msgid "Once per bar close"
 msgstr "足の確定時に1回"
+
+msgid "One against the other"
+msgstr "一方ともう一方"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "1つのアラートに1つのタイミングです。前と後の両方に通知するには、2つ目のアラートを作成してください。"
@@ -7793,6 +7838,9 @@ msgstr "標準"
 
 msgid "Rel volume"
 msgstr "相対出来高"
+
+msgid "Relate"
+msgstr "関係"
 
 msgid "Relative Strength Index"
 msgstr "相対力指数 (RSI)"
@@ -9182,6 +9230,9 @@ msgstr "スーパートレンド"
 msgid "Supply in profit"
 msgstr "含み益のコイン"
 
+msgid "Swap them"
+msgstr "入れ替える"
+
 msgid "Swatches"
 msgstr "スウォッチ"
 
@@ -9499,6 +9550,9 @@ msgstr "エクイティチャートは最初のトレードから"
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "描画のツールバーの目のボタンで、一部の時間足だけに表示できます。4h で引いたゾーンが 15 分足に出なくなります。"
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "最もよく似るずれ。各数値が対象とする月から数えますが、多くは数週間後に発表されます。先に動くからといって、もう一方の原因とは限りません"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "ゲートウェイURLは https://localhost:5000 の形式です"
 
@@ -9590,6 +9644,9 @@ msgstr "Webhook URLは https:// で始めてください"
 
 msgid "The {n} largest"
 msgstr "上位{n}件（規模順）"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "重なる期間が短すぎて比べられません"
 
 msgid "Theme"
 msgstr "テーマ"
@@ -10673,6 +10730,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr "どちらが先か"
+
 msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
 msgstr ""
 
@@ -11181,6 +11241,9 @@ msgstr "{0} 決算"
 msgid "{0} flat"
 msgstr "横ばい {0}"
 
+msgid "{0} goes first"
+msgstr "{0}が先"
+
 msgid "{0} h {1} min"
 msgstr "{0}時間{1}分"
 
@@ -11200,6 +11263,9 @@ msgstr "残り{0}"
 
 msgid "{0} min"
 msgstr "{0}分"
+
+msgid "{0} months"
+msgstr "{0}か月"
 
 msgid "{0} more"
 msgstr "他 {0} 件"
@@ -11226,6 +11292,9 @@ msgstr "{took}で{0}回実行。"
 msgid "{0} since a year earlier"
 msgstr "{0} 前年から"
 
+msgid "{0} since {1}"
+msgstr "{1}年から{0}"
+
 msgid "{0} starts at {1}"
 msgstr "{0}は{1}から"
 
@@ -11245,6 +11314,9 @@ msgstr "普段の1日の{0}倍"
 
 msgid "{0} up"
 msgstr "上昇 {0}"
+
+msgid "{0} weeks"
+msgstr "{0}週間"
 
 #, message
 msgid "{0} windows in {took}."
@@ -11285,6 +11357,12 @@ msgstr "不透明度 {0}%"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}、基準値 {1}。"
+
+msgid "{0}, by {1}"
+msgstr "{0}、{1}先行"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}、{1}を{2}後ろへずらして表示"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahooにこの銘柄がなくなりました。名称変更または上場廃止の可能性があります。最後の価格で計算しています。編集から置き換えてください。"

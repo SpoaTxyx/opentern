@@ -7,6 +7,11 @@
   direcciones activas, comisiones y lo que cada red se queda. Datos de
   growthepie, sin clave y desde 2020. Están en *Macro* → Cripto y en los
   gráficos (`GTP:BASE_TX`, `GTP:ETH_FEES`).
+- **Relacionar**: en Investigación, elige dos series cualesquiera
+  (acciones, monedas, materias primas o datos económicos) y verás si se
+  mueven juntas, cuál va delante y cuántos meses, y si eso es más que
+  casualidad. Con gráficos de las dos, de la correlación según la
+  distancia y de una frente a la otra, y varios ejemplos para empezar.
 - **Factores de bolsa**: qué tipo de acciones va ganando en EE. UU. y
   Europa (pequeñas, baratas, rentables, poco inversoras y las que ya
   subían), de la biblioteca de Kenneth French, sin clave y desde 1963 y
