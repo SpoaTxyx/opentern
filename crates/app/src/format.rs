@@ -83,13 +83,16 @@ impl Numbers {
 /// The settings key holding each market's style.
 pub const NUMBERS_KEY: &str = "number_style";
 
-static STYLES: std::sync::Mutex<[Option<Numbers>; 3]> = std::sync::Mutex::new([None; 3]);
+static STYLES: std::sync::Mutex<[Option<Numbers>; Market::ALL.len()]> =
+    std::sync::Mutex::new([None; Market::ALL.len()]);
 
 fn slot(m: Market) -> usize {
     match m {
         Market::Us => 0,
         Market::India => 1,
         Market::Crypto => 2,
+        Market::Spain => 3,
+        Market::Europe => 4,
     }
 }
 

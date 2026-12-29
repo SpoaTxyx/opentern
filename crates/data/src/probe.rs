@@ -245,6 +245,15 @@ fn how(id: &str) -> Option<How> {
             },
             None,
         ),
+        "sec-form-d" => How::Ask(
+            |_, _| {
+                crate::form_d::latest().map(|n| Got {
+                    latest: n.iter().map(|n| n.filed.clone()).max(),
+                    rows: n.len(),
+                })
+            },
+            Some(QUARTERLY),
+        ),
         _ => return None,
     })
 }

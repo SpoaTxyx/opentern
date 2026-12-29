@@ -622,24 +622,27 @@ pub(crate) fn get_text_until(agent: &ureq::Agent, url: &str, stop: Option<&str>)
 /// (`limits`), errors as `get_json`'s do. `None` on 404: an
 /// archive month that does not exist is an answer, not a failure.
 pub(crate) fn get_bytes(agent: &ureq::Agent, url: &str) -> Result<Option<Vec<u8>>> {
+    get_bytes_with(agent, url, &[])
+}
+
+/// `get_bytes` with extra headers (the User-Agent the SEC asks for).
+pub(crate) fn get_bytes_with(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)]) -> Result<Option<Vec<u8>>> {
     let svc = limits::service(url);
     limits::wait(svc)?;
-    let mut resp = agent
-        .get(url)
-        .config()
-        .http_status_as_error(false)
-        .build()
-        .call()
-        .map_err(|e| match e {
-            ureq::Error::Timeout(_) | ureq::Error::BodyStalled => Error::Offline,
-            ureq::Error::Io(_)
-            | ureq::Error::HostNotFound
-            | ureq::Error::ConnectionFailed
-            | ureq::Error::Tls(_)
-            | ureq::Error::Rustls(_)
-            | ureq::Error::Protocol(_) => Error::Offline,
-            e => Error::Bad(e.to_string()),
-        })?;
+    let mut req = agent.get(url).config().http_status_as_error(false).build();
+    for (k, v) in headers {
+        req = req.header(*k, *v);
+    }
+    let mut resp = req.call().map_err(|e| match e {
+        ureq::Error::Timeout(_) | ureq::Error::BodyStalled => Error::Offline,
+        ureq::Error::Io(_)
+        | ureq::Error::HostNotFound
+        | ureq::Error::ConnectionFailed
+        | ureq::Error::Tls(_)
+        | ureq::Error::Rustls(_)
+        | ureq::Error::Protocol(_) => Error::Offline,
+        e => Error::Bad(e.to_string()),
+    })?;
     let status = resp.status().as_u16();
     if let Some(f) = limited(svc, &resp) {
         return Err(fail_error(f));

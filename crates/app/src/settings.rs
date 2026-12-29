@@ -797,7 +797,8 @@ impl App {
             (Numbers::Indian, tr("Lakhs, crores")),
         ];
         let mut changed = false;
-        for m in Market::ALL {
+        // Nobody reads euros in crores.
+        for m in Market::ALL.into_iter().filter(|m| m.currency() != "EUR") {
             ui.horizontal(|ui| {
                 ui.set_min_height(34.0);
                 let (r, _) = ui.allocate_exact_size(vec2(140.0, 30.0), Sense::hover());

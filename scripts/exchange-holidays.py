@@ -44,6 +44,7 @@ VENUES = {
     "Frankfurt": ("XETR", True),
     "Paris": ("XPAR", True),
     "Zurich": ("XSWX", True),
+    "Madrid": ("XMAD", True),
     "HongKong": ("XHKG", False),
     "Shanghai": ("XSHG", False),
     "Seoul": ("XKRX", False),

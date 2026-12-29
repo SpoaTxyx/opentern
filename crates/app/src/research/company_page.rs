@@ -386,6 +386,39 @@ impl App {
         }
     }
 
+    /// Asks for the email the SEC wants, and says when one was saved. The
+    /// Form D notices, refused at launch for the same reason, are asked
+    /// for again.
+    pub(super) fn sec_contact(&mut self, ui: &mut Ui, t: &Theme) -> bool {
+        super::quiet(
+            ui,
+            t,
+            tr("It stays on this computer and only goes to sec.gov, with each request."),
+        );
+        ui.add_space(8.0);
+        let s = &mut self.research.company;
+        let r = ui.add(
+            w::field(&mut s.contact)
+                .hint_text(tr("Your email"))
+                .desired_width(260.0),
+        );
+        let ok = opentern_data::sec::valid_contact(&s.contact);
+        let enter = r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+        ui.add_space(8.0);
+        let saved = (w::button(ui, w::Kind::Primary, ok, None, tr("Save and try again")).clicked() || enter) && ok;
+        if saved {
+            let _ = self.store.set_value(CONTACT, s.contact.trim());
+            opentern_data::sec::set_contact(Some(s.contact.trim().to_string()));
+            // The app's own database: never in headless runs.
+            if std::env::var_os("OPENTERN_HEADLESS").is_none() {
+                let _ = std::thread::Builder::new().name("form-d-update".into()).spawn(|| {
+                    let _ = opentern_data::form_d::update();
+                });
+            }
+        }
+        saved
+    }
+
     fn company_error(&mut self, ui: &mut Ui, t: &Theme, e: &str) {
         ui.add_space(ui.max_rect().height() * 0.25);
         w::empty_state(ui, t, ph::CLOUD_SLASH, &trm(e));
@@ -394,26 +427,7 @@ impl App {
         ui.vertical_centered(|ui| {
             ui.set_max_width(420.0);
             if refused {
-                super::quiet(
-                    ui,
-                    t,
-                    tr("It stays on this computer and only goes to sec.gov, with each request."),
-                );
-                ui.add_space(8.0);
-                let s = &mut self.research.company;
-                let r = ui.add(
-                    w::field(&mut s.contact)
-                        .hint_text(tr("Your email"))
-                        .desired_width(260.0),
-                );
-                let ok = opentern_data::sec::valid_contact(&s.contact);
-                let enter = r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-                ui.add_space(8.0);
-                if (w::button(ui, w::Kind::Primary, ok, None, tr("Save and try again")).clicked() || enter) && ok {
-                    let _ = self.store.set_value(CONTACT, s.contact.trim());
-                    opentern_data::sec::set_contact(Some(s.contact.trim().to_string()));
-                    again = true;
-                }
+                again = self.sec_contact(ui, t);
             } else {
                 ui.add_space(4.0);
                 again = w::secondary(ui, tr("Try again")).clicked();

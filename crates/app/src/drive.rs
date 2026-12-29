@@ -1731,11 +1731,18 @@ mod tests {
             for _ in 0..4 {
                 d.frame(vec![]);
             }
-            // The menu on the left, the lists on the right: every tab and
-            // whatever a click opens stays between them.
-            for p in Page::ALL {
-                assert!(d.text_rect(p.title()).is_some(), "{page:?}: no {} tab", p.title());
-            }
+            // The menu on the left, the lists on the right: the open tab,
+            // "More" with the ones without room, and whatever a click opens
+            // stay between them.
+            let rows = crate::shell::SECTIONS_H..crate::shell::HEAD_H;
+            let tabs: Vec<(String, Rect)> = d.all_texts();
+            let tab = |name: &str| {
+                let mut all = tabs.iter().filter(|(_, r)| rows.contains(&r.center().y));
+                all.find(|(t, _)| t.starts_with(name)).map(|(_, r)| *r)
+            };
+            let open = tab(page.title()).unwrap_or_else(|| panic!("no {} tab", page.title()));
+            let more = tab("More ").expect("the rest under More");
+            assert!(open.right() < more.left() && more.right() < 1000.0, "{open:?} {more:?}");
             for (key, r) in &d.app.front.drawn {
                 assert!(r.left() >= 200.0 && r.right() <= 1000.0, "{page:?}: {key} at {r:?}");
             }
@@ -4962,17 +4969,34 @@ mod formula_tests {
         d.click(at);
         assert_eq!(d.app.section(), Section::Research);
         let r = row(&mut d);
-        assert!(has(&r, "Heatmap") && has(&r, "Markets") && !has(&r, "First"), "{r:?}");
+        assert!(has(&r, "Heatmap") && !has(&r, "First"), "{r:?}");
         assert!(!bar(&mut d), "the chart's bar is only in Charts");
         // Research's own pages are its windows too.
         let at = second_row(&mut d, "Macro");
         d.click(at);
         assert_eq!(d.app.research.page, crate::research::Page::Macro);
         // Its windows switch in place; a market's door is still Research.
-        let at = second_row(&mut d, "Markets");
-        d.click(at);
+        // The ones without room are under "More", and the open one shows.
+        let r = row(&mut d);
+        assert!(!has(&r, "Markets"), "{r:?}");
+        let more = d
+            .all_texts()
+            .into_iter()
+            .find(|(t, _)| t.starts_with("More "))
+            .unwrap()
+            .1;
+        d.click(more.center());
+        d.frame(vec![]);
+        let at = d
+            .text_rects("Markets")
+            .into_iter()
+            .find(|r| r.top() > crate::shell::SECTIONS_H)
+            .unwrap();
+        d.click(at.center());
         assert_eq!(d.app.home.view, crate::home::View::Section(crate::home::Block::Markets));
         assert_eq!(d.app.section(), Section::Research);
+        let r = row(&mut d);
+        assert!(has(&r, "Markets") && has(&r, "Macro"), "{r:?}");
         d.app.home.open_option(crate::home::Block::Markets, "vehicles");
         assert_eq!(d.app.section(), Section::Research, "a planned door too");
 
