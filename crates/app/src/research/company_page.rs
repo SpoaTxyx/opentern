@@ -29,7 +29,7 @@ pub(super) struct Got {
     list: Option<Arc<Vec<Listed>>>,
     company: Option<(String, Result<Arc<Company>, String>)>,
     /// Everyone's accounts, with the list they go with.
-    pub(super) all: Option<Result<(Arc<Vec<Listed>>, Arc<opentern_data::frames::All>), String>>,
+    pub(super) all: Option<Result<super::compare::Everyone, String>>,
 }
 
 #[derive(Default)]

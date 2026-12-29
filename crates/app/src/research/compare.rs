@@ -61,6 +61,11 @@ struct Line {
     v: [Option<f64>; COLS],
 }
 
+/// The SEC's list and everyone's accounts.
+pub(super) type Everyone = (Arc<Vec<Listed>>, Arc<All>);
+/// What the rows are built from: when the accounts and the board came.
+type Built = (i64, i64);
+
 /// What a limit's two fields hold, as typed.
 type Limits = [[String; 2]; COLS];
 
@@ -77,7 +82,7 @@ pub struct Compare {
     /// Column (`COLS` for the name) and whether it's biggest first.
     sort: (usize, bool),
     /// The rows, on what they were built from.
-    lines: Option<((i64, i64), Arc<Vec<Line>>)>,
+    lines: Option<(Built, Arc<Vec<Line>>)>,
     /// A company was put against its sector already.
     placed: Option<String>,
 }
@@ -510,9 +515,9 @@ impl App {
                 ) {
                     sort = Some(COLS);
                 }
-                for i in first..COLS {
+                for (i, (name, _)) in NAMES.iter().enumerate().skip(first) {
                     let r = Rect::from_min_max(pos2(x(i) - col_w, top), pos2(x(i), top + HEAD_H));
-                    if title(ui, &heads, i, r, pos2(x(i), y), Align2::RIGHT_CENTER, tr(NAMES[i].0)) {
+                    if title(ui, &heads, i, r, pos2(x(i), y), Align2::RIGHT_CENTER, tr(name)) {
                         sort = Some(i);
                     }
                 }
