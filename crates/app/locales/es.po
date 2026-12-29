@@ -293,6 +293,9 @@ msgstr "25 consultas al día; se usan una o dos."
 msgid "250 requests a day, on some symbols."
 msgstr "250 consultas al día, solo con algunos símbolos."
 
+msgid "3 months"
+msgstr "3 meses"
+
 msgid "3-month Treasury"
 msgstr "Tesoro a 3 meses"
 
@@ -376,6 +379,9 @@ msgstr "máximos de 52 semanas {0} · mínimos {1}"
 
 msgid "52-week low"
 msgstr "Mínimo de 52 semanas"
+
+msgid "6 months"
+msgstr "6 meses"
 
 msgid "60 downloads an hour."
 msgstr "60 descargas por hora."
@@ -643,6 +649,9 @@ msgstr "Adelaida"
 
 msgid "Adjust prices for dividends"
 msgstr "Ajustar precios por dividendos"
+
+msgid "After"
+msgstr "Después de"
 
 msgid "After drawing"
 msgstr "Después de dibujar"
@@ -1556,6 +1565,9 @@ msgstr "Por divisa"
 
 msgid "By industry"
 msgstr "Por sector"
+
+msgid "By luck"
+msgstr "Por azar"
 
 msgid "By type"
 msgstr "Por tipo"
@@ -3980,6 +3992,9 @@ msgstr "Desde un archivo"
 msgid "From a high to the low after it"
 msgstr "De un máximo al mínimo posterior"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "Desde el día en que empieza a cumplirse, y al menos un mes después de la anterior. Las cifras mensuales cuentan desde que se publican, más o menos"
+
 msgid "Frugal companies, Europe"
 msgstr "Poco inversoras, Europa"
 
@@ -4179,6 +4194,12 @@ msgstr "HORAS"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "La mitad de las veces"
+
+msgid "Half the times it did better and half worse"
+msgstr "La mitad de las veces le fue mejor y la otra mitad peor"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr "Cuentas semestrales de 111 empresas españolas cotizadas desde 2016: ingresos, beneficio, caja, deuda y márgenes"
@@ -4462,6 +4483,9 @@ msgstr "Cuánto oscila la rentabilidad en un año"
 msgid "How often"
 msgstr "Frecuencia"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "Con qué frecuencia los mismos días, llevados a otras fechas, dan algo igual de raro. Por debajo del 5 % y con cinco veces o más, la mediana va en color"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr "Cuánta incertidumbre hay sobre la política económica, medida en la prensa, en el mundo y en 20 países"
 
@@ -4740,6 +4764,9 @@ msgstr "No ofrece datos a los que conectarse, solo su web."
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr "No tiene licencia oficial, así que nunca es la única fuente de algo importante."
+
+msgid "It hasn't happened in the years there are"
+msgstr "No ha pasado en los años que hay"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr "Es un fork de Opentern, también con licencia MIT; el aviso de copyright original se conserva en el archivo LICENSE."
@@ -5680,6 +5707,12 @@ msgstr "Longitud de la mediana"
 
 msgid "Median P&L"
 msgstr "PyG mediana"
+
+msgid "Median a month later"
+msgstr "Mediana un mes después"
+
+msgid "Median a year later"
+msgstr "Mediana un año después"
 
 msgid "Median abroad"
 msgstr "Mediana fuera"
@@ -9541,6 +9574,9 @@ msgstr "El servicio de datos está limitando las solicitudes. Se reintentará en
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "El servicio de datos rechazó la clave. Revísala en Ajustes → Proveedores de datos."
 
+msgid "The day"
+msgstr "El día"
+
 msgid "The download came through damaged. Try again."
 msgstr "La descarga llegó dañada. Vuelve a intentarlo."
 
@@ -9564,6 +9600,9 @@ msgstr "La última descarga ha fallado"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr "Los últimos ocho trimestres. Sin nombres de inversores ni valoraciones."
+
+msgid "The last time"
+msgstr "La última vez"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr "El nivel parte de la base el primer día con precio de todos los componentes. Un componente sin precio un día cuenta a su último cierre. Cambiar los componentes o la ponderación inicia un nuevo tramo escalado para que el nivel no salte. Precios ajustados por splits; dividendos no incluidos."
@@ -9749,6 +9788,12 @@ msgstr "Se agotó el tiempo"
 msgid "Timeframe"
 msgstr "Marco temporal"
 
+msgid "Times"
+msgstr "Veces"
+
+msgid "Times it happened"
+msgstr "Veces que ha pasado"
+
 msgid "Timezone"
 msgstr "Zona horaria"
 
@@ -9769,6 +9814,9 @@ msgstr "Hoy"
 
 msgid "Today's weight in the index"
 msgstr "Peso actual en el índice"
+
+msgid "Together"
+msgstr "Juntas"
 
 msgid "Tokelau"
 msgstr "Tokelau"
@@ -10397,6 +10445,9 @@ msgstr "Usando el proxy de tu equipo: {u}"
 msgid "Using {0}."
 msgstr "Usando {0}."
 
+msgid "Usual"
+msgstr "Lo habitual"
+
 msgid "Usual change"
 msgstr "Cambio habitual"
 
@@ -10658,8 +10709,14 @@ msgstr "Ponderación"
 msgid "Welcome"
 msgstr "Bienvenido"
 
+msgid "Went up"
+msgstr "Subió"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr "Qué contiene una cartera cripto, por su dirección"
+
+msgid "What came next"
+msgstr "Qué pasó después"
 
 msgid "What do you trade?"
 msgstr "¿En qué operas?"
@@ -10702,6 +10759,9 @@ msgstr "Trigo"
 
 msgid "Wheat, $ a tonne"
 msgstr "Trigo, $ por tonelada"
+
+msgid "When"
+msgstr "Cuando"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr "Cuando OpenDesk Terminal está cerrado"
@@ -11080,8 +11140,17 @@ msgstr "p. ej. Configuración swing"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "equiponderado {0} frente a ponderado por tamaño {1}"
 
+msgid "falls at least"
+msgstr "cae al menos"
+
 msgid "from"
 msgstr "de"
+
+msgid "goes above"
+msgstr "sube de"
+
+msgid "goes below"
+msgstr "baja de"
 
 msgid "high"
 msgstr "máximo"
@@ -11101,8 +11170,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "en un día"
+
 msgid "in a minute"
 msgstr "en un minuto"
+
+msgid "in a month"
+msgstr "en un mes"
+
+msgid "in a week"
+msgstr "en una semana"
+
+msgid "in a year"
+msgstr "en un año"
 
 msgid "in use"
 msgstr "en uso"
@@ -11155,6 +11236,9 @@ msgstr "tiempo real"
 msgid "real-time"
 msgstr "tiempo real"
 
+msgid "rises at least"
+msgstr "aumenta al menos"
+
 msgid "rows: {n}"
 msgstr "filas: {n}"
 
@@ -11175,6 +11259,9 @@ msgstr "vs. SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "vs. SMA 50 %"
+
+msgid "what did it do:"
+msgstr "qué hizo:"
 
 msgid "yearly change calculated here"
 msgstr "variación anual calculada aquí"
@@ -11228,6 +11315,12 @@ msgstr "{0} copia"
 
 msgid "{0} days"
 msgstr "{0} días"
+
+msgid "{0} days after"
+msgstr "{0} días después"
+
+msgid "{0} days before"
+msgstr "{0} días antes"
 
 msgid "{0} dividend"
 msgstr "Dividendo de {0}"
@@ -11360,6 +11453,9 @@ msgstr "{0}, base {1}."
 
 msgid "{0}, by {1}"
 msgstr "{0}, por {1}"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}, desde un mes antes hasta un año después"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}, con {1} movida {2} hacia delante"

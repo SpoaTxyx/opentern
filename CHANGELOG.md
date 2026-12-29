@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **Qué pasó después**: en *Relacionar*, elige algo que ocurra (la bolsa
+  cae un 10 % en un mes, el VIX pasa de 30, la curva se invierte) y un
+  mercado, y verás qué hizo después cada vez: la mediana frente a lo
+  habitual, la peor y la mejor, todas las fechas y si la diferencia
+  puede ser solo azar.
 - **Redes de Ethereum**: cuánto se usan cada día Ethereum y diez redes
   ligadas a él (Base, Arbitrum, Optimism, Polygon…): transacciones,
   direcciones activas, comisiones y lo que cada red se queda. Datos de

@@ -293,6 +293,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3 个月"
+
 msgid "3-month Treasury"
 msgstr "3个月美国国债"
 
@@ -376,6 +379,9 @@ msgstr "52周新高 {0} · 新低 {1}"
 
 msgid "52-week low"
 msgstr "52周新低"
+
+msgid "6 months"
+msgstr "6 个月"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -643,6 +649,9 @@ msgstr "阿德莱德"
 
 msgid "Adjust prices for dividends"
 msgstr "按股息调整价格"
+
+msgid "After"
+msgstr "之后"
 
 msgid "After drawing"
 msgstr "绘制之后"
@@ -1556,6 +1565,9 @@ msgstr "按货币"
 
 msgid "By industry"
 msgstr "按行业"
+
+msgid "By luck"
+msgstr "偶然"
 
 msgid "By type"
 msgstr "按类型"
@@ -3980,6 +3992,9 @@ msgstr "从文件"
 msgid "From a high to the low after it"
 msgstr "从高点到之后的低点"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "从条件开始成立的那天算起，且距上一次至少一个月。月度数据大约从公布时算起"
+
 msgid "Frugal companies, Europe"
 msgstr "低投资公司，欧洲"
 
@@ -4179,6 +4194,12 @@ msgstr "小时"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "半数情况"
+
+msgid "Half the times it did better and half worse"
+msgstr "一半的情况更好，一半更差"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
@@ -4462,6 +4483,9 @@ msgstr "收益率一年内的波动"
 msgid "How often"
 msgstr "频率"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "把同样的日子移到其他日期时，得到同样罕见结果的频率。低于 5% 且至少五次时，中位数以颜色显示"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
 
@@ -4740,6 +4764,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "现有年份中没有发生过"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5680,6 +5707,12 @@ msgstr "中位数长度"
 
 msgid "Median P&L"
 msgstr "盈亏中位数"
+
+msgid "Median a month later"
+msgstr "一个月后的中位数"
+
+msgid "Median a year later"
+msgstr "一年后的中位数"
 
 msgid "Median abroad"
 msgstr "国外中位价"
@@ -9541,6 +9574,9 @@ msgstr "数据服务正在限制请求，{min} 分钟后重试。"
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "数据服务拒绝了密钥。请在 设置 → 数据提供商 中检查。"
 
+msgid "The day"
+msgstr "当天"
+
 msgid "The download came through damaged. Try again."
 msgstr "下载的文件已损坏。请重试。"
 
@@ -9564,6 +9600,9 @@ msgstr "上次下载失败"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "上一次"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9749,6 +9788,12 @@ msgstr "超时"
 msgid "Timeframe"
 msgstr "时间周期"
 
+msgid "Times"
+msgstr "次数"
+
+msgid "Times it happened"
+msgstr "发生次数"
+
 msgid "Timezone"
 msgstr "时区"
 
@@ -9769,6 +9814,9 @@ msgstr "今天"
 
 msgid "Today's weight in the index"
 msgstr "今日在指数中的权重"
+
+msgid "Together"
+msgstr "一起"
 
 msgid "Tokelau"
 msgstr "托克劳"
@@ -10397,6 +10445,9 @@ msgstr "正在使用电脑的代理：{u}"
 msgid "Using {0}."
 msgstr "正在使用 {0}。"
 
+msgid "Usual"
+msgstr "通常"
+
 msgid "Usual change"
 msgstr "平常变化"
 
@@ -10658,8 +10709,14 @@ msgstr "加权方式"
 msgid "Welcome"
 msgstr "你好"
 
+msgid "Went up"
+msgstr "上涨"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "之后发生了什么"
 
 msgid "What do you trade?"
 msgstr "你交易什么？"
@@ -10702,6 +10759,9 @@ msgstr "小麦"
 
 msgid "Wheat, $ a tonne"
 msgstr "小麦，$/吨"
+
+msgid "When"
+msgstr "当"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11080,8 +11140,17 @@ msgstr "如 波段配置"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "等权重 {0} 对 规模权重 {1}"
 
+msgid "falls at least"
+msgstr "至少下跌"
+
 msgid "from"
 msgstr "从"
+
+msgid "goes above"
+msgstr "升破"
+
+msgid "goes below"
+msgstr "跌破"
 
 msgid "high"
 msgstr "最高"
@@ -11101,8 +11170,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "一天内"
+
 msgid "in a minute"
 msgstr "一分钟内"
+
+msgid "in a month"
+msgstr "一个月内"
+
+msgid "in a week"
+msgstr "一周内"
+
+msgid "in a year"
+msgstr "一年内"
 
 msgid "in use"
 msgstr "使用中"
@@ -11155,6 +11236,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "至少上涨"
+
 msgid "rows: {n}"
 msgstr "行数：{n}"
 
@@ -11175,6 +11259,9 @@ msgstr "较 SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "较 SMA 50 %"
+
+msgid "what did it do:"
+msgstr "表现如何："
 
 msgid "yearly change calculated here"
 msgstr "同比在此计算"
@@ -11228,6 +11315,12 @@ msgstr "{0} 副本"
 
 msgid "{0} days"
 msgstr "{0} 天"
+
+msgid "{0} days after"
+msgstr "{0} 天后"
+
+msgid "{0} days before"
+msgstr "{0} 天前"
 
 msgid "{0} dividend"
 msgstr "{0} 股息"
@@ -11360,6 +11453,9 @@ msgstr "{0}，基点 {1}。"
 
 msgid "{0}, by {1}"
 msgstr "{0}，早 {1}"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}，从前一个月到后一年"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}，{1} 后移 {2}"
