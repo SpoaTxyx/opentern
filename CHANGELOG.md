@@ -30,6 +30,13 @@
   de cada día. Se guarda solo en este ordenador. No incluye
   dividendos ni efectivo, y las ventas usan primero las unidades
   más antiguas.
+- **Vehículos en Mercados**: calcula lo que cuesta un coche
+  comprado fuera y matriculado en España, con el arancel, el IVA
+  y la matriculación por separado, cada uno con su base, su tipo y
+  el enlace a la norma. Avisa de lo que no cubre. En «Registro de
+  ventas» se anotan subastas, ventas y precios pedidos, y se ve la
+  mediana en España frente a la de fuera; los precios pedidos no
+  cuentan. Todo se queda en este ordenador.
 - **Comparar empresas por sus cuentas**: en Investigación →
   Empresa, *Comparar* pone en una tabla las del S&P 500, por
   sectores, o todas las que presentan cuentas a la SEC en dólares:

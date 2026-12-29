@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · ECB, {day}"
+
 msgid "1 chart"
 msgstr "1 चार्ट"
 
@@ -259,6 +262,9 @@ msgstr "200 SMA"
 
 msgid "200 requests a minute."
 msgstr ""
+
+msgid "2026 table"
+msgstr "2026 की तालिका"
 
 msgid "24-hour Volume"
 msgstr "24 घंटे का वॉल्यूम"
@@ -565,6 +571,12 @@ msgstr "सक्रिय"
 msgid "Active addresses"
 msgstr "सक्रिय पते"
 
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Add a sale"
+msgstr "बिक्री जोड़ें"
+
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "पहले चार्ट पर स्ट्रैटेजी जोड़ें। स्ट्रैटेजी वह स्क्रिप्ट है जो strategy(…) से शुरू होती है।"
 
@@ -846,6 +858,9 @@ msgstr ""
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "मूल्यांकित मूल्य, बिक्री मूल्य नहीं, तिमाही"
 
+msgid "Approval and plates"
+msgstr "स्वीकृति और नंबर प्लेट"
+
 msgid "Apr"
 msgstr "अप्रैल"
 
@@ -894,11 +909,20 @@ msgstr "असेंशन दिवस"
 msgid "Asia-Pacific"
 msgstr "एशिया-प्रशांत"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "कर एजेंसी से पूछें कि क्या CO₂ मापना ज़रूरी था: अगर हाँ और प्रमाण नहीं है, तो सबसे ऊँची दर लगती है।"
+
 msgid "Asked at most twice a day."
 msgstr ""
 
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
+
+msgid "Asking price"
+msgstr "माँगी गई कीमत"
+
+msgid "Asking prices left out"
+msgstr "माँगी गई कीमतें शामिल नहीं"
 
 msgid "Asks"
 msgstr "आस्क"
@@ -923,6 +947,9 @@ msgstr "चरम पर"
 
 msgid "Athens"
 msgstr "एथेंस"
+
+msgid "Auction"
+msgstr "नीलामी"
 
 msgid "Aug"
 msgstr "अग"
@@ -1331,8 +1358,14 @@ msgstr "नीचे"
 msgid "Bought"
 msgstr "खरीदा"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "निजी विक्रेता से खरीदने पर आपका क्षेत्र हस्तांतरण कर भी माँग सकता है। वह इस जोड़ में नहीं है।"
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "आस्क लेने वाले खरीदारों ने यहाँ खरीदा, {since} से"
+
+msgid "Bought in"
+msgstr "कहाँ खरीदी"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "पिछले {win} में यहाँ खरीदा घटा बेचा"
@@ -1531,6 +1564,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr "कैमरिला"
 
+msgid "Can't be shown"
+msgstr "प्रमाण नहीं है"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "IBKR गेटवे तक नहीं पहुँच पा रहे। उसे चालू करें और लॉग इन करें।"
 
@@ -1579,6 +1615,9 @@ msgstr "पूंजीगत सामान"
 
 msgid "Capital spending"
 msgstr "पूंजीगत खर्च"
+
+msgid "Car"
+msgstr "कार"
 
 msgid "Caracas"
 msgstr "काराकास"
@@ -1957,6 +1996,9 @@ msgstr "लेजेंड समेटें"
 msgid "Collapse toolbar"
 msgstr "टूलबार समेटें"
 
+msgid "Collectors' piece for customs"
+msgstr "सीमा शुल्क के लिए संग्रहणीय वस्तु"
+
 msgid "Colombo"
 msgstr "कोलंबो"
 
@@ -2191,6 +2233,9 @@ msgstr "सहसंबंध"
 
 msgid "Correlation Coefficient"
 msgstr "सहसंबंध गुणांक"
+
+msgid "Cost in Spain"
+msgstr "स्पेन में लागत"
 
 msgid "Costs"
 msgstr "लागत"
@@ -2502,6 +2547,12 @@ msgstr "कस्टम सूचकांक"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "कस्टम: 7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "संग्रहणीय वस्तु है या नहीं, यह सीमा शुल्क तय करता है: कम से कम 30 वर्ष पुरानी, मूल अवस्था में, अब नहीं बनती और ऐतिहासिक महत्व की।"
+
+msgid "Customs duty"
+msgstr "सीमा शुल्क"
 
 msgid "Cyan"
 msgstr "आसमानी"
@@ -3059,6 +3110,9 @@ msgstr "Telegram चैट आईडी डालें जहाँ अलर�
 msgid "Enter the change in %, more than 0."
 msgstr "% में बदलाव लिखें, 0 से ज़्यादा।"
 
+msgid "Enter the price to see the total"
+msgstr "कुल देखने के लिए कीमत लिखें"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "पिछले बारह महीनों के EBITDA पर उद्यम मूल्य। सूचकांक के लिए: कुल EV बटा कुल EBITDA"
 
@@ -3124,6 +3178,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "यूरोपीय बाज़ार"
+
+msgid "European Union"
+msgstr "यूरोपीय संघ"
 
 msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
 msgstr ""
@@ -3409,14 +3466,23 @@ msgstr "वित्तीय तनाव (OFR)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "वित्तीय दबाव (सेंट लुइस फ़ेड)"
 
+msgid "Find a car"
+msgstr "कार खोजें"
+
 msgid "Find a company, industry or place"
 msgstr "कंपनी, उद्योग या जगह खोजें"
 
 msgid "Find a place"
 msgstr "जगह खोजें"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "वित्त मंत्रालय की तालिका में कार खोजें; उम्र की कटौती यहाँ होती है।"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "पहला पंजीकरण"
 
 msgid "First trade"
 msgstr "पहला ट्रेड"
@@ -4287,6 +4353,9 @@ msgstr "संकरी विंडो में पहले स्टार �
 msgid "In a pane of its own, below"
 msgstr "नीचे अपने अलग पेन में"
 
+msgid "In euros"
+msgstr "यूरो में"
+
 msgid "In-sample P&L"
 msgstr "इन-सैंपल लाभ-हानि"
 
@@ -4526,6 +4595,9 @@ msgstr "जन"
 msgid "January"
 msgstr "जनवरी"
 
+msgid "Japan"
+msgstr "जापान"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4631,6 +4703,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
+msgid "Kilometres"
+msgstr "किलोमीटर"
+
 msgid "King's Birthday"
 msgstr "राजा का जन्मदिन"
 
@@ -4639,6 +4714,9 @@ msgstr "क्लिंगर ऑसिलेटर"
 
 msgid "Know Sure Thing"
 msgstr "नो श्योर थिंग"
+
+msgid "Known"
+msgstr "ज्ञात"
 
 msgid "Kolkata"
 msgstr "कोलकाता"
@@ -4875,6 +4953,9 @@ msgstr "मार्कर वाली रेखा"
 
 msgid "Linear Regression Channel"
 msgstr "रैखिक प्रतिगमन चैनल"
+
+msgid "Link"
+msgstr "लिंक"
 
 msgid "Links saved."
 msgstr "लिंक सहेजे गए।"
@@ -5160,6 +5241,9 @@ msgstr "MVRV, अल्पकालिक धारक"
 msgid "Macro"
 msgstr ""
 
+msgid "Made there, with proof of origin"
+msgstr "वहीं बनी, मूल के प्रमाण सहित"
+
 #, message
 msgid "Made {name}."
 msgstr "{name} बनाया गया।"
@@ -5374,14 +5458,23 @@ msgstr "माध्यिका लंबाई"
 msgid "Median P&L"
 msgstr "माध्यिका लाभ-हानि"
 
+msgid "Median abroad"
+msgstr "विदेश में माध्यिका"
+
 msgid "Median change"
 msgstr "माध्यिका बदलाव"
+
+msgid "Median in Spain"
+msgstr "स्पेन में माध्यिका"
 
 msgid "Median max drawdown"
 msgstr "माध्यिका अधिकतम ड्रॉडाउन"
 
 msgid "Median of {0}"
 msgstr "{0} की माध्यिका"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "स्पेन में बिक्री की माध्यिका, आपकी सूची में {n}"
 
 msgid "Memes"
 msgstr "मीम"
@@ -5764,6 +5857,9 @@ msgstr "शुद्ध लाभ ÷ अधिकतम ड्रॉडाउन
 msgid "Never"
 msgstr "कभी नहीं"
 
+msgid "Never had to be measured"
+msgstr "मापना ज़रूरी नहीं था"
+
 msgid "New"
 msgstr "नया"
 
@@ -5796,6 +5892,9 @@ msgstr "नया डेटा"
 
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "VAT के लिए नई: 6 महीने से कम या 6,000 किमी तक। VAT स्पेन में लगता है, इसलिए दूसरे देश के VAT के बिना कीमत लिखें।"
 
 msgid "New home sales"
 msgstr "नए घरों की बिक्री"
@@ -5885,6 +5984,9 @@ msgstr "अंग्रेज़ी के अलावा नौ भाषा�
 msgid "Nine more drawing tools"
 msgstr "नौ और ड्रॉइंग टूल"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "उस दिन के लिए इस मुद्रा की ECB दर नहीं है"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5922,6 +6024,9 @@ msgstr "इसकी दैनिक कीमतें नहीं हैं"
 
 msgid "No dividends, splits or earnings"
 msgstr "कोई डिविडेंड, स्प्लिट या नतीजे नहीं"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "केवल मूल के प्रमाण से शुल्क नहीं। वहाँ खरीदी यूरोपीय कार पर 10 % लगता है।"
 
 msgid "No false gaps after splits"
 msgstr "स्प्लिट के बाद कोई झूठा गैप नहीं"
@@ -6017,11 +6122,20 @@ msgstr "कोई समस्या नहीं। चार्ट पर च�
 msgid "No quiet time"
 msgstr "कोई शांत समय नहीं"
 
+msgid "No recent ECB rate for this currency"
+msgstr "इस मुद्रा की हाल की ECB दर नहीं है"
+
 msgid "No rounds match"
 msgstr "कोई राउंड मेल नहीं खाता"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "कोई रन शर्तें पूरी नहीं कर सका (ट्रेड बहुत कम या स्क्रिप्ट विफल)।"
+
+msgid "No sales match"
+msgstr "कोई बिक्री मेल नहीं खाती"
+
+msgid "No sales written down yet"
+msgstr "अभी कोई बिक्री दर्ज नहीं"
 
 msgid "No script"
 msgstr "कोई स्क्रिप्ट नहीं"
@@ -6231,11 +6345,20 @@ msgstr "बंद: बदलाव तभी रहेंगे जब आप �
 msgid "Offering"
 msgstr "कुल पेशकश"
 
+msgid "Official CO₂"
+msgstr "आधिकारिक CO₂"
+
 msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
 msgstr ""
 
+msgid "Official price as new"
+msgstr "नई का आधिकारिक मूल्य"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "आधिकारिक कैलेंडर {0} को जाँचा गया; {1} तक ज्ञात है।"
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "2026 तालिका का आधिकारिक मूल्य, आज की VAT और पंजीकरण दरें घटाकर; पहले पंजीकरण के वर्ष की दरें लग सकती हैं।"
 
 msgid "Offset"
 msgstr "ऑफ़सेट"
@@ -6506,6 +6629,9 @@ msgstr "ओस्लो"
 
 msgid "Other"
 msgstr "अन्य"
+
+msgid "Other country"
+msgstr "अन्य देश"
 
 msgid "Our Lady of Aparecida"
 msgstr "आवर लेडी ऑफ़ अपारेसिडा"
@@ -6827,12 +6953,6 @@ msgstr "स्थान"
 msgid "Places rising, 1 year"
 msgstr "बढ़ती जगहें, 1 वर्ष"
 
-msgid "Planned"
-msgstr "नियोजित"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "नियोजित: अभी कोई मुफ़्त स्रोत नहीं जुड़ा है, इसलिए यहाँ दिखाने को कुछ नहीं है। जब यह आएगा तो इस निर्देशिका में दिखेगा।"
-
 msgid "Platinum"
 msgstr "प्लैटिनम"
 
@@ -6956,6 +7076,9 @@ msgstr "उस लागत पर कीमत (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "पिछले बारह महीनों की कमाई पर भाव। सूचकांक के लिए: कुल मार्केट कैप बटा कुल कमाई"
 
+msgid "Price paid"
+msgstr "चुकाई गई कीमत"
+
 msgid "Price range"
 msgstr "भाव सीमा"
 
@@ -7024,6 +7147,9 @@ msgstr ""
 
 msgid "Private rounds"
 msgstr "निजी फंडिंग राउंड"
+
+msgid "Private sale"
+msgstr "निजी बिक्री"
 
 msgid "Producer prices, yearly"
 msgstr "उत्पादक कीमतें, वार्षिक"
@@ -7367,6 +7493,15 @@ msgstr "चैनल फिर से बनाएँ"
 msgid "Regenerate secret"
 msgstr "रहस्य फिर से बनाएँ"
 
+msgid "Region"
+msgstr "क्षेत्र"
+
+msgid "Registration tax"
+msgstr "पंजीकरण कर"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "पंजीकरण कर चुकाई गई कीमत पर निकाला गया। पहले पंजीकरण की तारीख और आधिकारिक तालिका की कीमत से यह आमतौर पर अधिक सटीक होता है।"
+
 msgid "Regression trend"
 msgstr "रिग्रेशन ट्रेंड"
 
@@ -7692,6 +7827,9 @@ msgstr "नियमित बैकअप"
 msgid "Ruin at drawdown"
 msgstr "इस ड्रॉडाउन पर बर्बादी"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "नियम {date} को पढ़े गए। यह अनुमान है, कर सलाह नहीं। शामिल नहीं: कैनरी द्वीप, सेउटा और मेलिया, मोटरसाइकिल, मोटरहोम, छूट और कटौती।"
+
 msgid "Run"
 msgstr "चलाएँ"
 
@@ -7772,6 +7910,9 @@ msgstr "बिक्री मूल्य सूचकांक, तिमा�
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "बिक्री मूल्य सूचकांक, मौसमी समायोजित, तिमाही"
+
+msgid "Sales log"
+msgstr "बिक्री सूची"
 
 msgid "Same % scale"
 msgstr "समान % स्केल"
@@ -8373,6 +8514,9 @@ msgstr "बेचा और खरीदा"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "बिड लेने वाले विक्रेताओं ने यहाँ बेचा, {since} से"
 
+msgid "Sold in"
+msgstr "कहाँ बिकी"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{qty} {sym} {price} पर बेचा"
@@ -8425,11 +8569,17 @@ msgstr "स्रोत: SEC EDGAR, कंपनी की अपनी फ़�
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "दक्षिण कोरिया"
+
 msgid "Soybeans, $ a tonne"
 msgstr "सोयाबीन, $ प्रति टन"
 
 msgid "Spain"
 msgstr "स्पेन"
+
+msgid "Spain against abroad"
+msgstr "विदेश की तुलना में स्पेन"
 
 msgid "Spain · rents"
 msgstr "स्पेन · किराये"
@@ -8449,8 +8599,8 @@ msgstr "स्पेनी बाज़ार"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars: what they cost here against their country of origin"
-msgstr ""
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "खास कारें: स्पेन लाने की लागत, और यहाँ व विदेश की बिक्री की सूची"
 
 msgid "Special hours"
 msgstr "विशेष समय"
@@ -8715,6 +8865,9 @@ msgstr "लाइट थीम पर जाएँ"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "सिंबल बदलने पर अब पूरी वॉचलिस्ट दोबारा कनेक्ट नहीं होती, इसलिए एक्सचेंज आपको ब्लॉक नहीं करते और भाव आते रहते हैं।"
+
+msgid "Switzerland"
+msgstr "स्विट्ज़रलैंड"
 
 msgid "Sydney"
 msgstr "सिडनी"
@@ -9114,6 +9267,9 @@ msgstr "वहाँ {name} नाम से पहले से कुछ ह�
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "इस मार्केट की कोई मुफ़्त ऑर्डर बुक नहीं है। क्रिप्टो एक्सचेंजों की होती है।"
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "ये 2026 के नियम हैं: देखें कि तब से क्या बदला है।"
+
 msgid "They download by themselves, no key needed."
 msgstr "ये अपने आप डाउनलोड होते हैं, कुंजी नहीं चाहिए।"
 
@@ -9140,6 +9296,9 @@ msgstr "यह डेवलपमेंट कॉपी है: यह अपन
 
 msgid "This is a library: import it from another script."
 msgstr "यह लाइब्रेरी है: दूसरी स्क्रिप्ट से आयात करें।"
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "इस क्षेत्र का अपना कर कार्यालय है: यहाँ राज्य की दर ली गई है, वहाँ जाँच लें।"
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "यह स्ट्रैटेजी दूसरे सिंबल के लिए कंपाइल नहीं हो सकती।"
@@ -9246,6 +9405,9 @@ msgstr "कुल"
 msgid "Total P&L"
 msgstr "कुल लाभ-हानि"
 
+msgid "Total in Spain"
+msgstr "स्पेन में कुल"
+
 msgid "Total open trades"
 msgstr "कुल खुले ट्रेड"
 
@@ -9311,6 +9473,9 @@ msgstr "पिछले बारह महीने। सूचकांक �
 
 msgid "Transactions"
 msgstr "लेनदेन"
+
+msgid "Transport and insurance"
+msgstr "परिवहन और बीमा"
 
 msgid "Treasury cash account"
 msgstr "ट्रेज़री का नकद खाता"
@@ -9633,6 +9798,9 @@ msgstr ""
 msgid "Undo"
 msgstr "पूर्ववत करें"
 
+msgid "Undo delete"
+msgstr "हटाना वापस लें"
+
 msgid "Unemployment rate"
 msgstr "बेरोज़गारी दर"
 
@@ -9845,6 +10013,9 @@ msgstr "आमतौर पर दिन के सबसे व्यस्त 
 
 msgid "Utilities"
 msgstr "यूटिलिटी"
+
+msgid "VAT"
+msgstr "VAT"
 
 msgid "VI +"
 msgstr ""
@@ -10786,6 +10957,9 @@ msgstr "{combos} संयोजन: सबको आज़माने के �
 msgid "{count} others"
 msgstr "{count} अन्य"
 
+msgid "{diff} against this total"
+msgstr "इस कुल की तुलना में {diff}"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} में {0} पहले से है।"
@@ -10904,6 +11078,9 @@ msgstr "{n} महीने"
 msgid "{n} rounds"
 msgstr "{n} राउंड"
 
+msgid "{n} sales"
+msgstr "बिक्री: {n}"
+
 msgid "{n} seconds"
 msgstr "{n} सेकंड"
 
@@ -10924,6 +11101,9 @@ msgstr "{n}{plus} वर्ष"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} वर्ष"
+
+msgid "{pct} % of {base}"
+msgstr "{base} का {pct} %"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "चार्ट के {n} बार पर {combos} संयोजनों में से {p} रन।"
