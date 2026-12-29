@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+- **Las ventanas que no caben van a «Más»**: con la ventana
+  estrecha, las de la segunda fila que no caben enteras se
+  abren desde ese botón, y la que está abierta siempre se ve.
+
 - **Calendario económico en Investigación**: lo que se publica en
   los próximos dos meses y lo que salió en el último, cada informe
   con sus series, el dato, el anterior y cuánto suele moverse. Un

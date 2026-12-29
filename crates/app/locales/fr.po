@@ -509,6 +509,9 @@ msgstr "Après clôture"
 msgid "After trade {0}"
 msgstr "Après la transaction {0}"
 
+msgid "Against a year earlier"
+msgstr "Par rapport à un an plus tôt"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Sur les ordres au marché, stop et suiveurs ; les ordres limite s'exécutent à leur prix"
 
@@ -1278,6 +1281,9 @@ msgstr "Acheteurs sur vendeurs (taker)"
 msgid "By change"
 msgstr "Par variation"
 
+msgid "By industry"
+msgstr "Par secteur"
+
 msgid "By weight"
 msgstr "Par poids"
 
@@ -1803,6 +1809,9 @@ msgstr "Commodity Channel Index"
 
 msgid "Communication"
 msgstr "Communication"
+
+msgid "Companies"
+msgstr "Entreprises"
 
 msgid "Company"
 msgstr "Entreprise"
@@ -3124,6 +3133,9 @@ msgstr "Fibonacci"
 msgid "Figure"
 msgstr "Chiffre"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Déposé le {date} : l'ouvrir sur le site de la SEC"
+
 msgid "Fill"
 msgstr "Remplissage"
 
@@ -3165,6 +3177,9 @@ msgstr "Tensions financières (Fed de Kansas City)"
 
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Tensions financières (Fed de Saint-Louis)"
+
+msgid "Find a company, industry or place"
+msgstr "Chercher une entreprise, un secteur ou un lieu"
 
 msgid "Find a place"
 msgstr "Chercher un lieu"
@@ -3801,6 +3816,9 @@ msgstr "Compte de résultat"
 msgid "Increment"
 msgstr "Incrément"
 
+msgid "Indefinite"
+msgstr "Indéfini"
+
 msgid "Independence Day"
 msgstr "Jour de l'Indépendance"
 
@@ -3854,6 +3872,9 @@ msgstr "Production industrielle, annuel"
 
 msgid "Industrials"
 msgstr "Industrie"
+
+msgid "Industry"
+msgstr "Secteur"
 
 msgid "Inflation"
 msgstr "Inflation"
@@ -3923,6 +3944,9 @@ msgstr "Investissement, annuel"
 
 msgid "Investment-grade spread"
 msgstr "Écart de bonne qualité"
+
+msgid "Investors"
+msgstr "Investisseurs"
 
 msgid "Iron ore, $ a tonne"
 msgstr "Minerai de fer, $ la tonne"
@@ -4136,6 +4160,9 @@ msgstr "Portable seul"
 
 msgid "Large numbers"
 msgstr "Grands nombres"
+
+msgid "Largest industry"
+msgstr "Premier secteur"
 
 msgid "Largest losing trade"
 msgstr "Plus grosse transaction perdante"
@@ -4888,6 +4915,9 @@ msgstr "Money Flow Index"
 msgid "Money and credit"
 msgstr "Monnaie et crédit"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "Fonds levés par des entreprises et fonds privés aux États-Unis, tels que déclarés à la SEC"
+
 msgid "Monte Carlo"
 msgstr "Monte-Carlo"
 
@@ -5188,6 +5218,9 @@ msgstr "Nouvelle liste"
 msgid "New mortgages"
 msgstr "Nouveaux prêts immobiliers"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Nouveaux avis tels que déposés, sans les ventes ultérieures"
+
 msgid "New pane"
 msgstr "Nouveau volet"
 
@@ -5359,6 +5392,9 @@ msgstr "Aucun problème. Actif sur le graphique."
 
 msgid "No quiet time"
 msgstr "Pas de temps de silence"
+
+msgid "No rounds match"
+msgstr "Aucune levée ne correspond"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Aucun essai ne remplit les conditions (trop peu de transactions, ou échec du script)."
@@ -5555,6 +5591,9 @@ msgstr "Non"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Désactivé : les modifications ne sont conservées qu'en enregistrant la disposition"
+
+msgid "Offering"
+msgstr "Offre"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Calendrier officiel vérifié le {0} ; connu jusqu'au {1}."
@@ -6269,6 +6308,9 @@ msgstr "Crédit privé sur PIB"
 msgid "Private debt service"
 msgstr "Service de la dette privée"
 
+msgid "Private rounds"
+msgstr "Levées de fonds privées"
+
 msgid "Producer prices, yearly"
 msgstr "Prix à la production, annuel"
 
@@ -6424,6 +6466,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Levé"
+
+msgid "Raised by companies"
+msgstr "Levé par les entreprises"
+
+msgid "Raised each quarter"
+msgstr "Levé chaque trimestre"
 
 msgid "Random"
 msgstr "Aléatoire"
@@ -6875,6 +6926,9 @@ msgstr "Rome"
 
 msgid "Rotation"
 msgstr "Rotation"
+
+msgid "Rounds"
+msgstr "Levées"
 
 msgid "Routine backups"
 msgstr "Sauvegardes régulières"
@@ -8081,8 +8135,20 @@ msgid "The New York Fed's rates didn't load."
 msgstr "Les taux de la Fed de New York n'ont pas pu être chargés."
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr "La SEC demande un e-mail de contact avant de répondre."
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr "La SEC n'a pas de comptes pour {0}."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "Le compte a été réinitialisé."
@@ -9899,6 +9965,9 @@ msgstr "{n} minutes"
 msgid "{n} months"
 msgstr "{n} mois"
 
+msgid "{n} rounds"
+msgstr "{n} levées"
+
 msgid "{n} seconds"
 msgstr "{n} secondes"
 
@@ -10009,72 +10078,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR au jour le jour"
-
-msgid "Against a year earlier"
-msgstr "Par rapport à un an plus tôt"
-
-msgid "By industry"
-msgstr "Par secteur"
-
-msgid "Companies"
-msgstr "Entreprises"
-
-msgid "Filed {date}: open it on the SEC's site"
-msgstr "Déposé le {date} : l'ouvrir sur le site de la SEC"
-
-msgid "Find a company, industry or place"
-msgstr "Chercher une entreprise, un secteur ou un lieu"
-
-msgid "Indefinite"
-msgstr "Indéfini"
-
-msgid "Industry"
-msgstr "Secteur"
-
-msgid "Investors"
-msgstr "Investisseurs"
-
-msgid "Largest industry"
-msgstr "Premier secteur"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "Fonds levés par des entreprises et fonds privés aux États-Unis, tels que déclarés à la SEC"
-
-msgid "New notices as filed, later sales not included"
-msgstr "Nouveaux avis tels que déposés, sans les ventes ultérieures"
-
-msgid "No rounds match"
-msgstr "Aucune levée ne correspond"
-
-msgid "Offering"
-msgstr "Offre"
-
-msgid "Private rounds"
-msgstr "Levées de fonds privées"
-
-msgid "Raised"
-msgstr "Levé"
-
-msgid "Raised by companies"
-msgstr "Levé par les entreprises"
-
-msgid "Raised each quarter"
-msgstr "Levé chaque trimestre"
-
-msgid "Rounds"
-msgstr "Levées"
-
-#, message
-msgid "The SEC asks for a contact email before it answers."
-msgstr "La SEC demande un e-mail de contact avant de répondre."
-
-#, message
-msgid "The SEC no longer has this file."
-msgstr ""
-
-#, message
-msgid "The SEC's Form D page lists no files."
-msgstr ""
-
-msgid "{n} rounds"
-msgstr "{n} levées"

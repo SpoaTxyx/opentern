@@ -509,6 +509,9 @@ msgstr "時間外"
 msgid "After trade {0}"
 msgstr "{0}回目の取引後"
 
+msgid "Against a year earlier"
+msgstr "前年比"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "成行・逆指値・トレーリングの約定に適用。指値は指定価格で約定します"
 
@@ -1278,6 +1281,9 @@ msgstr "買い手と売り手の比 (テイカー)"
 msgid "By change"
 msgstr "変動順"
 
+msgid "By industry"
+msgstr "業種別"
+
 msgid "By weight"
 msgstr "ウェイト順"
 
@@ -1803,6 +1809,9 @@ msgstr "商品チャネル指数 (CCI)"
 
 msgid "Communication"
 msgstr "通信サービス"
+
+msgid "Companies"
+msgstr "企業"
 
 msgid "Company"
 msgstr "企業"
@@ -3124,6 +3133,9 @@ msgstr "フィボナッチ"
 msgid "Figure"
 msgstr "結果"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "{date}届出：SECのサイトで開く"
+
 msgid "Fill"
 msgstr "塗り"
 
@@ -3165,6 +3177,9 @@ msgstr "金融ストレス (カンザスシティ連銀)"
 
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融ストレス (セントルイス連銀)"
+
+msgid "Find a company, industry or place"
+msgstr "企業、業種、場所を検索"
 
 msgid "Find a place"
 msgstr "場所を検索"
@@ -3801,6 +3816,9 @@ msgstr "損益計算書"
 msgid "Increment"
 msgstr "増分"
 
+msgid "Indefinite"
+msgstr "上限なし"
+
 msgid "Independence Day"
 msgstr "独立記念日"
 
@@ -3854,6 +3872,9 @@ msgstr "鉱工業生産、前年比"
 
 msgid "Industrials"
 msgstr "資本財"
+
+msgid "Industry"
+msgstr "業種"
 
 msgid "Inflation"
 msgstr "インフレ"
@@ -3923,6 +3944,9 @@ msgstr "投資、前年比"
 
 msgid "Investment-grade spread"
 msgstr "投資適格債の上乗せ"
+
+msgid "Investors"
+msgstr "投資家数"
 
 msgid "Iron ore, $ a tonne"
 msgstr "鉄鉱石、$/トン"
@@ -4136,6 +4160,9 @@ msgstr "ノートPCのみ"
 
 msgid "Large numbers"
 msgstr "大きな数"
+
+msgid "Largest industry"
+msgstr "最大の業種"
 
 msgid "Largest losing trade"
 msgstr "最大負けトレード"
@@ -4888,6 +4915,9 @@ msgstr "マネーフローインデックス"
 msgid "Money and credit"
 msgstr "通貨と信用"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "米国の非公開企業とファンドの調達額（SECへの届出）"
+
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
 
@@ -5188,6 +5218,9 @@ msgstr "新しいリスト"
 msgid "New mortgages"
 msgstr "新規の住宅ローン"
 
+msgid "New notices as filed, later sales not included"
+msgstr "届出時点の新規通知。その後の販売は含みません"
+
 msgid "New pane"
 msgstr "新しいペイン"
 
@@ -5359,6 +5392,9 @@ msgstr "問題はありません。チャートで実行中です。"
 
 msgid "No quiet time"
 msgstr "静けさ時間なし"
+
+msgid "No rounds match"
+msgstr "一致するラウンドはありません"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
@@ -5555,6 +5591,9 @@ msgstr "オフ"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "オフ：レイアウトを保存したときだけ変更が残ります"
+
+msgid "Offering"
+msgstr "募集額"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "公式カレンダーを{0}に確認済み。{1}まで判明しています。"
@@ -6269,6 +6308,9 @@ msgstr "民間信用の対GDP比"
 msgid "Private debt service"
 msgstr "民間債務の返済負担"
 
+msgid "Private rounds"
+msgstr "プライベートラウンド"
+
 msgid "Producer prices, yearly"
 msgstr "生産者物価、前年比"
 
@@ -6424,6 +6466,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "調達額"
+
+msgid "Raised by companies"
+msgstr "企業の調達額"
+
+msgid "Raised each quarter"
+msgstr "四半期ごとの調達額"
 
 msgid "Random"
 msgstr "ランダム"
@@ -6875,6 +6926,9 @@ msgstr "ローマ"
 
 msgid "Rotation"
 msgstr "ローテーション"
+
+msgid "Rounds"
+msgstr "ラウンド数"
 
 msgid "Routine backups"
 msgstr "定期バックアップ"
@@ -8081,8 +8135,20 @@ msgid "The New York Fed's rates didn't load."
 msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr "SECは応答の前に連絡先メールアドレスを求めています。"
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr "SECに{0}の決算はありません。"
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "口座をリセットしました。"
@@ -9899,6 +9965,9 @@ msgstr "{n}分"
 msgid "{n} months"
 msgstr "{n}か月"
 
+msgid "{n} rounds"
+msgstr "{n}件のラウンド"
+
 msgid "{n} seconds"
 msgstr "{n}秒"
 
@@ -10009,72 +10078,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR翌日物"
-
-msgid "Against a year earlier"
-msgstr "前年比"
-
-msgid "By industry"
-msgstr "業種別"
-
-msgid "Companies"
-msgstr "企業"
-
-msgid "Filed {date}: open it on the SEC's site"
-msgstr "{date}届出：SECのサイトで開く"
-
-msgid "Find a company, industry or place"
-msgstr "企業、業種、場所を検索"
-
-msgid "Indefinite"
-msgstr "上限なし"
-
-msgid "Industry"
-msgstr "業種"
-
-msgid "Investors"
-msgstr "投資家数"
-
-msgid "Largest industry"
-msgstr "最大の業種"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "米国の非公開企業とファンドの調達額（SECへの届出）"
-
-msgid "New notices as filed, later sales not included"
-msgstr "届出時点の新規通知。その後の販売は含みません"
-
-msgid "No rounds match"
-msgstr "一致するラウンドはありません"
-
-msgid "Offering"
-msgstr "募集額"
-
-msgid "Private rounds"
-msgstr "プライベートラウンド"
-
-msgid "Raised"
-msgstr "調達額"
-
-msgid "Raised by companies"
-msgstr "企業の調達額"
-
-msgid "Raised each quarter"
-msgstr "四半期ごとの調達額"
-
-msgid "Rounds"
-msgstr "ラウンド数"
-
-#, message
-msgid "The SEC asks for a contact email before it answers."
-msgstr "SECは応答の前に連絡先メールアドレスを求めています。"
-
-#, message
-msgid "The SEC no longer has this file."
-msgstr ""
-
-#, message
-msgid "The SEC's Form D page lists no files."
-msgstr ""
-
-msgid "{n} rounds"
-msgstr "{n}件のラウンド"
