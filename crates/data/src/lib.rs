@@ -44,6 +44,7 @@ pub mod fundamentals;
 #[cfg(test)]
 mod fuzz;
 pub mod gemini;
+pub mod growthepie;
 pub mod history;
 pub mod housing;
 pub mod hub;

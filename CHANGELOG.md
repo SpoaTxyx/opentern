@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **Redes de Ethereum**: cuánto se usan cada día Ethereum y diez redes
+  ligadas a él (Base, Arbitrum, Optimism, Polygon…): transacciones,
+  direcciones activas, comisiones y lo que cada red se queda. Datos de
+  growthepie, sin clave y desde 2020. Están en *Macro* → Cripto y en los
+  gráficos (`GTP:BASE_TX`, `GTP:ETH_FEES`).
 - **Factores de bolsa**: qué tipo de acciones va ganando en EE. UU. y
   Europa (pequeñas, baratas, rentables, poco inversoras y las que ya
   subían), de la biblioteca de Kenneth French, sin clave y desde 1963 y

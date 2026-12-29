@@ -274,6 +274,8 @@ static DERIBIT: Service = Service::new("Deribit", 500);
 static OFR: Service = Service::new("Office of Financial Research", 1_000);
 static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
+/// Ten requests a minute; two a day are used, four the first time.
+static GROWTHEPIE: Service = Service::new("growthepie", 6_500);
 /// No published limit; four files a week.
 static FRENCH: Service = Service::new("Kenneth French", 1_000);
 /// No published limit; asked a few times a day at most.
@@ -357,6 +359,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.worldbank.org" => &WORLD_BANK,
         "api.alternative.me" => &FEAR_GREED,
         "mba.tuck.dartmouth.edu" => &FRENCH,
+        "api.growthepie.com" => &GROWTHEPIE,
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,
         "www.financialresearch.gov" => &OFR,

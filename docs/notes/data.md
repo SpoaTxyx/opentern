@@ -1036,6 +1036,18 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Ethereum and its networks (`data/src/growthepie.rs`)
+
+`GTP:`, keyless (`history::update_growthepie`, thread `growthepie-update`).
+
+- `/v1/export/<measure>.json` has the whole history of one measure (3 to
+  7 MB); `/v1/fundamentals.json` has 90 days of everything. The first is
+  only for a measure with nothing stored or left behind for longer.
+- CC BY-NC 4.0: personal use, named, and left out of exports. A paid plan
+  for commercial use is announced for January 2027 and they warn that
+  access may change: look there first if it stops answering.
+- Ethereum has no "profit": it's what a network keeps after paying it.
+
 ## Stock-market factors (`data/src/factors.rs`)
 
 `FF:`, keyless, four zips from Kenneth French's library at most once a week
