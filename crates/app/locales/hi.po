@@ -555,6 +555,18 @@ msgstr "एंकर्ड वॉल्यूम प्रोफ़ाइल"
 msgid "Annotation tools"
 msgstr "टिप्पणी टूल"
 
+msgid "Answers"
+msgstr "जवाब देता है"
+
+msgid "Answers · latest data {date}"
+msgstr "जवाब देता है · नवीनतम डेटा {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "जवाब देता है, लेकिन नवीनतम डेटा पुराना है: {date}"
+
+msgid "Answers, but with no data"
+msgstr "जवाब देता है, लेकिन डेटा नहीं है"
+
 msgid "Any alert() call"
 msgstr "कोई भी alert() कॉल"
 
@@ -1298,6 +1310,9 @@ msgstr "चैट आईडी"
 msgid "Chatham Islands"
 msgstr "चैथम द्वीपसमूह"
 
+msgid "Check every source"
+msgstr "सभी स्रोत जाँचें"
+
 msgid "Check for updates"
 msgstr "अपडेट जाँचें"
 
@@ -1309,6 +1324,9 @@ msgstr "जाँच रहे हैं"
 
 msgid "Checking the download"
 msgstr "डाउनलोड की जाँच हो रही है"
+
+msgid "Checking {done} of {total}"
+msgstr "{total} में से {done} की जाँच हुई"
 
 msgid "Chg%"
 msgstr "बदल%"
@@ -1613,6 +1631,9 @@ msgstr "चित्र कॉपी करें"
 msgid "Copy price {0}"
 msgstr "कीमत {0} कॉपी करें"
 
+msgid "Copy report"
+msgstr "रिपोर्ट कॉपी करें"
+
 msgid "Copy secret"
 msgstr "रहस्य कॉपी करें"
 
@@ -1643,6 +1664,9 @@ msgstr "बैकअप नहीं हो सका"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "बैकअप नहीं हो सका: {e}"
+
+msgid "Couldn't be reached"
+msgstr "कनेक्ट नहीं हो सका"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "अभी अपडेट नहीं जाँच सके। बाद में कोशिश करें।"
@@ -2053,6 +2077,9 @@ msgstr "{f} हटाई गई।"
 
 msgid "Delta"
 msgstr "डेल्टा"
+
+msgid "Demo mode asks no one"
+msgstr "डेमो मोड किसी से डेटा नहीं माँगता"
 
 msgid "Denver"
 msgstr "डेनवर"
@@ -3276,8 +3303,16 @@ msgstr ""
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
 msgstr ""
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "अनुरोध अस्वीकार हुआ (त्रुटि 403)।"
+
 msgid "Italic"
 msgstr "इटैलिक"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "इसका जवाब पढ़ा नहीं जा सका।"
 
 msgid "JSON"
 msgstr ""
@@ -4589,6 +4624,15 @@ msgstr "नॉरफ़ॉक द्वीप"
 msgid "Normal"
 msgstr "सामान्य"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "मुफ़्त कोटा बचाने के लिए नहीं पूछा गया · पिछला सिंक विफल: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "मुफ़्त कोटा बचाने के लिए नहीं पूछा गया · पिछला सिंक {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "मुफ़्त कोटा बचाने के लिए नहीं पूछा गया · यहाँ कभी सिंक नहीं हुआ"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "बार कम हैं: हर चरण को {0} इन-सैंपल बार और उसके बाद कुछ चाहिए, जबकि {1} हैं।"
@@ -5559,6 +5603,9 @@ msgstr "फिर करें"
 msgid "Refresh"
 msgstr "ताज़ा करें"
 
+msgid "Refused the key"
+msgstr "कुंजी अस्वीकार की"
+
 msgid "Regenerate channel"
 msgstr "चैनल फिर से बनाएँ"
 
@@ -5974,6 +6021,9 @@ msgstr "लेआउट सहेजें"
 
 msgid "Save links"
 msgstr "लिंक सहेजें"
+
+msgid "Save report"
+msgstr "रिपोर्ट सहेजें"
 
 msgid "Save template as"
 msgstr "टेम्पलेट इस नाम से सहेजें"
@@ -8129,6 +8179,12 @@ msgstr "{m} मिनट में"
 msgid "in {n} days"
 msgstr "{n} दिन में"
 
+msgid "last sync failed: {e}"
+msgstr "पिछला सिंक विफल: {e}"
+
+msgid "last sync {date}"
+msgstr "पिछला सिंक {date}"
+
 msgid "log"
 msgstr "लॉग"
 
@@ -8155,6 +8211,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "पंक्तियाँ: {n}"
 
 msgid "sell"
 msgstr "बिक्री"
@@ -8408,6 +8467,9 @@ msgstr "{file} स्क्रिप्ट नहीं है"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} स्क्रिप्ट फ़ोल्डर में नहीं है"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} चालू · {bad} विफल · {warn} देखने लायक · {none} बिना कुंजी"
 
 msgid "{here} and above"
 msgstr "{here} और ऊपर"

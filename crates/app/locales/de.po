@@ -555,6 +555,18 @@ msgstr "Verankertes Volumenprofil"
 msgid "Annotation tools"
 msgstr "Anmerkungswerkzeuge"
 
+msgid "Answers"
+msgstr "Antwortet"
+
+msgid "Answers · latest data {date}"
+msgstr "Antwortet · neueste Daten {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Antwortet, aber die neuesten Daten sind alt: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Antwortet, aber ohne Daten"
+
 msgid "Any alert() call"
 msgstr "Jeder alert()-Aufruf"
 
@@ -1298,6 +1310,9 @@ msgstr "Chat-ID"
 msgid "Chatham Islands"
 msgstr "Chatham-Inseln"
 
+msgid "Check every source"
+msgstr "Alle Quellen prüfen"
+
 msgid "Check for updates"
 msgstr "Nach Updates suchen"
 
@@ -1309,6 +1324,9 @@ msgstr "Wird geprüft"
 
 msgid "Checking the download"
 msgstr "Download wird geprüft"
+
+msgid "Checking {done} of {total}"
+msgstr "{done} von {total} geprüft"
 
 msgid "Chg%"
 msgstr "Änd. %"
@@ -1613,6 +1631,9 @@ msgstr "Bild kopieren"
 msgid "Copy price {0}"
 msgstr "Preis {0} kopieren"
 
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
 msgid "Copy secret"
 msgstr "Geheimnis kopieren"
 
@@ -1643,6 +1664,9 @@ msgstr "Sicherung fehlgeschlagen"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "Sicherung fehlgeschlagen: {e}"
+
+msgid "Couldn't be reached"
+msgstr "Nicht erreichbar"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "Updates konnten gerade nicht geprüft werden. Versuche es später noch einmal."
@@ -2053,6 +2077,9 @@ msgstr "{f} gelöscht."
 
 msgid "Delta"
 msgstr ""
+
+msgid "Demo mode asks no one"
+msgstr "Im Demomodus wird nichts abgefragt"
 
 msgid "Denver"
 msgstr "Denver"
@@ -3276,8 +3303,16 @@ msgstr ""
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
 msgstr ""
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "Sie hat die Anfrage abgelehnt (Fehler 403)."
+
 msgid "Italic"
 msgstr "Kursiv"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "Die Antwort konnte nicht gelesen werden."
 
 msgid "JSON"
 msgstr "JSON"
@@ -4589,6 +4624,15 @@ msgstr "Norfolkinsel"
 msgid "Normal"
 msgstr "Normal"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "Nicht abgefragt, um das kostenlose Kontingent zu schonen · letzte Synchronisierung fehlgeschlagen: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "Nicht abgefragt, um das kostenlose Kontingent zu schonen · letzte Synchronisierung {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "Nicht abgefragt, um das kostenlose Kontingent zu schonen · hier nie synchronisiert"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "Zu wenige Balken: Jeder Schritt braucht {0} In-Sample-Balken und einige danach, vorhanden sind {1}."
@@ -5559,6 +5603,9 @@ msgstr "Wiederholen"
 msgid "Refresh"
 msgstr "Aktualisieren"
 
+msgid "Refused the key"
+msgstr "Hat den Schlüssel abgelehnt"
+
 msgid "Regenerate channel"
 msgstr "Kanal neu erstellen"
 
@@ -5974,6 +6021,9 @@ msgstr "Layout speichern"
 
 msgid "Save links"
 msgstr "Links speichern"
+
+msgid "Save report"
+msgstr "Bericht speichern"
 
 msgid "Save template as"
 msgstr "Vorlage speichern als"
@@ -8129,6 +8179,12 @@ msgstr "in {m} Min."
 msgid "in {n} days"
 msgstr "in {n} Tagen"
 
+msgid "last sync failed: {e}"
+msgstr "letzte Synchronisierung fehlgeschlagen: {e}"
+
+msgid "last sync {date}"
+msgstr "letzte Synchronisierung {date}"
+
 msgid "log"
 msgstr "log"
 
@@ -8155,6 +8211,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "Zeilen: {n}"
 
 msgid "sell"
 msgstr "Verkauf"
@@ -8408,6 +8467,9 @@ msgstr "{file} ist kein Skript"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} liegt nicht im Skriptordner"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} funktionieren · {bad} mit Fehler · {warn} zu prüfen · {none} ohne Schlüssel"
 
 msgid "{here} and above"
 msgstr "{here} und höher"

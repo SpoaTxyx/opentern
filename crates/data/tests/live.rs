@@ -1990,3 +1990,17 @@ fn weeks_and_months_from_days_through_the_hub() {
     }
     assert_eq!(failures, 0);
 }
+
+/// Settings → Data providers → "Check every source", without keys: each
+/// source gets an outcome. Which ones answer depends on the network.
+#[test]
+#[ignore = "network"]
+fn every_source_gets_an_outcome() {
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let probes = opentern_data::probe::run(&opentern_data::Credentials::default(), &done);
+    for p in &probes {
+        println!("{:<14} {:?} {} ms", p.source.id, p.outcome, p.took_ms);
+    }
+    assert_eq!(probes.len(), opentern_data::probe::covered().len());
+    assert_eq!(done.into_inner(), probes.len());
+}

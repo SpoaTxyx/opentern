@@ -555,6 +555,18 @@ msgstr "Förankrad volymprofil"
 msgid "Annotation tools"
 msgstr "Anteckningsverktyg"
 
+msgid "Answers"
+msgstr "Svarar"
+
+msgid "Answers · latest data {date}"
+msgstr "Svarar · senaste data {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Svarar, men senaste data är gamla: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Svarar, men utan data"
+
 msgid "Any alert() call"
 msgstr "Valfritt alert()-anrop"
 
@@ -1298,6 +1310,9 @@ msgstr "Chatt-id"
 msgid "Chatham Islands"
 msgstr "Chathamöarna"
 
+msgid "Check every source"
+msgstr "Kontrollera alla källor"
+
 msgid "Check for updates"
 msgstr "Sök efter uppdateringar"
 
@@ -1309,6 +1324,9 @@ msgstr "Kontrollerar"
 
 msgid "Checking the download"
 msgstr "Kontrollerar nedladdningen"
+
+msgid "Checking {done} of {total}"
+msgstr "Kontrollerar {done} av {total}"
 
 msgid "Chg%"
 msgstr "Förä.%"
@@ -1613,6 +1631,9 @@ msgstr "Kopiera bild"
 msgid "Copy price {0}"
 msgstr "Kopiera priset {0}"
 
+msgid "Copy report"
+msgstr "Kopiera rapport"
+
 msgid "Copy secret"
 msgstr "Kopiera hemligheten"
 
@@ -1643,6 +1664,9 @@ msgstr "Kunde inte säkerhetskopiera"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "Kunde inte säkerhetskopiera: {e}"
+
+msgid "Couldn't be reached"
+msgstr "Gick inte att nå"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "Det gick inte att söka efter uppdateringar just nu. Försök igen senare."
@@ -2053,6 +2077,9 @@ msgstr "Tog bort {f}."
 
 msgid "Delta"
 msgstr ""
+
+msgid "Demo mode asks no one"
+msgstr "Demoläget frågar ingen"
 
 msgid "Denver"
 msgstr "Denver"
@@ -3276,8 +3303,16 @@ msgstr ""
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
 msgstr ""
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "Den avvisade förfrågan (fel 403)."
+
 msgid "Italic"
 msgstr "Kursiv"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "Svaret gick inte att läsa."
 
 msgid "JSON"
 msgstr ""
@@ -4589,6 +4624,15 @@ msgstr "Norfolkön"
 msgid "Normal"
 msgstr "Normal"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · senaste synkningen misslyckades: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · senaste synkningen {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · aldrig synkad här"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "För få staplar: varje steg kräver {0} staplar inom urvalet och några efter dem, och det finns {1}."
@@ -5559,6 +5603,9 @@ msgstr "Gör om"
 msgid "Refresh"
 msgstr "Uppdatera"
 
+msgid "Refused the key"
+msgstr "Avvisade nyckeln"
+
 msgid "Regenerate channel"
 msgstr "Skapa kanalen på nytt"
 
@@ -5974,6 +6021,9 @@ msgstr "Spara layout"
 
 msgid "Save links"
 msgstr "Spara länkar"
+
+msgid "Save report"
+msgstr "Spara rapport"
 
 msgid "Save template as"
 msgstr "Spara mall som"
@@ -8129,6 +8179,12 @@ msgstr "om {m} min"
 msgid "in {n} days"
 msgstr "om {n} dagar"
 
+msgid "last sync failed: {e}"
+msgstr "senaste synkningen misslyckades: {e}"
+
+msgid "last sync {date}"
+msgstr "senaste synkningen {date}"
+
 msgid "log"
 msgstr "log"
 
@@ -8155,6 +8211,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "rader: {n}"
 
 msgid "sell"
 msgstr "sälj"
@@ -8408,6 +8467,9 @@ msgstr "{file} är inget skript"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} finns inte i skriptmappen"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} fungerar · {bad} misslyckas · {warn} att se över · {none} utan nyckel"
 
 msgid "{here} and above"
 msgstr "{here} och uppåt"

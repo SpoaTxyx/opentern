@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+- **Comprobar todas las fuentes**: en Ajustes → Proveedores de
+  datos, un botón pregunta una vez a cada fuente que usa la
+  aplicación y dice cuáles responden, de qué fecha es su último
+  dato y qué falla en las demás. El informe se copia o se guarda
+  en un archivo y no lleva claves, cuentas, direcciones, rutas ni
+  precios. A EODHD, BGeometrics y CryptoQuant no se les pregunta,
+  para no gastar su cuota gratuita: se muestra su última
+  sincronización.
+
 - **Arreglos al unir las piezas de datos**: las series del
   INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin
   su gráfico: se buscaban en Yahoo en vez de en la base

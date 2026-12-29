@@ -9,6 +9,7 @@ mod indicators;
 pub mod paper_account;
 pub mod providers;
 pub mod proxy;
+mod source_check;
 pub mod strategy_props;
 pub(crate) mod study;
 mod study_inputs;

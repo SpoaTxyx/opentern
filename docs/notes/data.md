@@ -980,3 +980,13 @@ do not chart. Both sources are sown into
 (`history::seed_defi_sources`, INSERT OR IGNORE); the
 catalogue state derives from the sync log (DeFiLlama sync,
 DexScreener last live search), never a manual mark.
+
+## Check every source (`data/src/probe.rs`)
+Settings → Data providers has a button that asks each implemented source
+of `sources::CATALOG` once and makes a report to copy or save
+(`dialogs/source_check.rs`). A new source needs a row in `probe::how` (a
+test says so): the lightest request that returns a date, and how old its
+newest data can be. EODHD, BGeometrics and CryptoQuant aren't asked, to
+save their free quota: their last sync is shown. Reports go to other
+people, so they never hold a price, key, account, address or path
+(`probe::scrub`). Still: `OPENTERN_STILL=settings:providers,source-check`.

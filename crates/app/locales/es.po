@@ -555,6 +555,18 @@ msgstr "Perfil de volumen anclado"
 msgid "Annotation tools"
 msgstr "Herramientas de anotación"
 
+msgid "Answers"
+msgstr "Responde"
+
+msgid "Answers · latest data {date}"
+msgstr "Responde · último dato {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Responde, pero su último dato es antiguo: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Responde, pero sin datos"
+
 msgid "Any alert() call"
 msgstr "Cualquier llamada alert()"
 
@@ -1298,6 +1310,9 @@ msgstr "ID del chat"
 msgid "Chatham Islands"
 msgstr "Islas Chatham"
 
+msgid "Check every source"
+msgstr "Comprobar todas las fuentes"
+
 msgid "Check for updates"
 msgstr "Buscar actualizaciones"
 
@@ -1309,6 +1324,9 @@ msgstr "Comprobando"
 
 msgid "Checking the download"
 msgstr "Comprobando la descarga"
+
+msgid "Checking {done} of {total}"
+msgstr "Comprobando {done} de {total}"
 
 msgid "Chg%"
 msgstr "Var%"
@@ -1613,6 +1631,9 @@ msgstr "Copiar imagen"
 msgid "Copy price {0}"
 msgstr "Copiar precio {0}"
 
+msgid "Copy report"
+msgstr "Copiar informe"
+
 msgid "Copy secret"
 msgstr "Copiar secreto"
 
@@ -1643,6 +1664,9 @@ msgstr "No se pudo hacer la copia"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "No se pudo hacer la copia: {e}"
+
+msgid "Couldn't be reached"
+msgstr "No se ha podido conectar"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "No se pueden buscar actualizaciones ahora. Inténtalo más tarde."
@@ -2053,6 +2077,9 @@ msgstr "Se eliminó {f}."
 
 msgid "Delta"
 msgstr ""
+
+msgid "Demo mode asks no one"
+msgstr "El modo demo no consulta a nadie"
 
 msgid "Denver"
 msgstr "Denver"
@@ -3276,8 +3303,16 @@ msgstr "Es un fork de Opentern, también con licencia MIT; el aviso de copyright
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
 msgstr "No está afiliado a Bloomberg, TradingView ni OpenBB."
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "Ha rechazado la petición (error 403)."
+
 msgid "Italic"
 msgstr "Cursiva"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "No se ha podido leer su respuesta."
 
 msgid "JSON"
 msgstr ""
@@ -4589,6 +4624,15 @@ msgstr "Isla Norfolk"
 msgid "Normal"
 msgstr "Normal"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "No consultada, para no gastar su cuota gratuita · la última sincronización falló: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "No consultada, para no gastar su cuota gratuita · última sincronización {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "No consultada, para no gastar su cuota gratuita · nunca sincronizada aquí"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "Faltan barras: cada paso necesita {0} barras dentro de muestra y algunas después, y hay {1}."
@@ -5559,6 +5603,9 @@ msgstr "Rehacer"
 msgid "Refresh"
 msgstr "Actualizar"
 
+msgid "Refused the key"
+msgstr "Ha rechazado la clave"
+
 msgid "Regenerate channel"
 msgstr "Regenerar canal"
 
@@ -5974,6 +6021,9 @@ msgstr "Guardar diseño"
 
 msgid "Save links"
 msgstr "Guardar enlaces"
+
+msgid "Save report"
+msgstr "Guardar informe"
 
 msgid "Save template as"
 msgstr "Guardar plantilla como"
@@ -8129,6 +8179,12 @@ msgstr "en {m} min"
 msgid "in {n} days"
 msgstr "en {n} días"
 
+msgid "last sync failed: {e}"
+msgstr "la última sincronización falló: {e}"
+
+msgid "last sync {date}"
+msgstr "última sincronización {date}"
+
 msgid "log"
 msgstr "log"
 
@@ -8155,6 +8211,9 @@ msgstr "tiempo real"
 
 msgid "real-time"
 msgstr "tiempo real"
+
+msgid "rows: {n}"
+msgstr "filas: {n}"
 
 msgid "sell"
 msgstr "venta"
@@ -8408,6 +8467,9 @@ msgstr "{file} no es un script"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} no está en la carpeta de scripts"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} funcionan · {bad} fallan · {warn} por revisar · {none} sin clave"
 
 msgid "{here} and above"
 msgstr "{here} y superiores"
