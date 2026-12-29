@@ -657,6 +657,7 @@ mod tests {
     #[test]
     fn changes_read_by_what_the_series_is() {
         assert_eq!(change_text("NASDAQ:AAA", 100.0, 125.0), "+25%");
+        assert_eq!(change_text("NASDAQ:AAA", 1.0, 12.0), "+1,100%");
         assert_eq!(change_text("UST:10Y", 4.0, 4.5), "+0.50");
         assert_eq!(value_text("UST:10Y", 4.5), "4.50%");
         assert_eq!(value_text("NASDAQ:AAA", 1234.5), "1,234.50");
