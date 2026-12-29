@@ -825,6 +825,9 @@ msgstr "足の形成中にストラテジーが出した注文は、TradingView�
 msgid "An update no longer sits at 100%. A slow or dropped connection picks up where it stopped, and if it can't finish you'll see why and can try again."
 msgstr "アップデートが100%のまま止まらなくなりました。遅い接続や切れた接続は止まったところから再開し、完了できないときは理由が表示され、もう一度試せます。"
 
+msgid "Analysis"
+msgstr "分析"
+
 msgid "Anchor Period"
 msgstr "アンカー期間"
 
@@ -2390,6 +2393,9 @@ msgstr "相関係数"
 msgid "Correlation by how far apart"
 msgstr "ずれごとの相関"
 
+msgid "Correlations"
+msgstr "相関"
+
 msgid "Cost in Spain"
 msgstr "スペインでの費用"
 
@@ -3220,6 +3226,9 @@ msgstr "経済政策の不確実性"
 
 msgid "Economic sentiment (100 is average)"
 msgstr "景況感 (100が平均)"
+
+msgid "Economy"
+msgstr "経済"
 
 msgid "Edit alert"
 msgstr "アラートを編集"
@@ -6978,9 +6987,6 @@ msgstr "Optimism、取引数"
 msgid "Optimize"
 msgstr "最適化"
 
-msgid "Options"
-msgstr "オプション"
-
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "またはすべてのバーを表示：ストラテジーレポートの通常とパーセントの横のスイッチで選べます。"
 
@@ -7968,7 +7974,7 @@ msgstr "標準"
 msgid "Rel volume"
 msgstr "相対出来高"
 
-msgid "Relate"
+msgid "Relationships"
 msgstr "関係"
 
 msgid "Relative Strength Index"

@@ -67,21 +67,23 @@ pub enum Page {
 }
 
 impl Page {
+    /// In the order of the second row, the everyday ones first: a narrow
+    /// window keeps the first and puts the rest under "More".
     pub const ALL: [Page; 14] = [
         Page::Front,
         Page::World,
         Page::Table,
-        Page::Charts,
         Page::Map,
         Page::Macro,
-        Page::Curve,
-        Page::Company,
         Page::Calendar,
+        Page::News,
+        Page::Company,
         Page::Portfolio,
+        Page::Charts,
+        Page::Curve,
         Page::Options,
         Page::Relate,
         Page::Rounds,
-        Page::News,
     ];
 
     pub fn title(self) -> &'static str {
@@ -89,7 +91,7 @@ impl Page {
             Page::Front => nt!("Summary"),
             Page::World => nt!("World"),
             Page::Table => nt!("Sectors"),
-            Page::Charts => nt!("Charts"),
+            Page::Charts => nt!("Performance"),
             Page::Map => nt!("Heatmap"),
             Page::Macro => nt!("Macro"),
             Page::Curve => nt!("Yield curves"),
@@ -97,7 +99,7 @@ impl Page {
             Page::Calendar => nt!("Calendar"),
             Page::Portfolio => nt!("Portfolio"),
             Page::Options => nt!("Crypto options"),
-            Page::Relate => nt!("Relate"),
+            Page::Relate => nt!("Relationships"),
             Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }

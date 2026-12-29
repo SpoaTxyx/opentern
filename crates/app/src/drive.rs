@@ -4987,7 +4987,7 @@ mod formula_tests {
         // Its windows switch in place; a market's door is still Research.
         // The ones without room are under "More", and the open one shows.
         let r = row(&mut d);
-        assert!(!has(&r, "Markets"), "{r:?}");
+        assert!(!has(&r, "Private rounds"), "{r:?}");
         let more = d
             .all_texts()
             .into_iter()
@@ -4997,11 +4997,18 @@ mod formula_tests {
         d.click(more.center());
         d.frame(vec![]);
         let at = d
-            .text_rects("Markets")
+            .text_rects("Private rounds")
             .into_iter()
             .find(|r| r.top() > crate::shell::SECTIONS_H)
             .unwrap();
         d.click(at.center());
+        assert_eq!(d.app.research.page, crate::research::Page::Rounds);
+        let r = row(&mut d);
+        assert!(has(&r, "Private rounds"), "{r:?}");
+        let at = second_row(&mut d, "Macro");
+        d.click(at);
+        let at = second_row(&mut d, "Markets");
+        d.click(at);
         assert_eq!(d.app.home.view, crate::home::View::Section(crate::home::Block::Markets));
         assert_eq!(d.app.section(), Section::Research);
         let r = row(&mut d);
