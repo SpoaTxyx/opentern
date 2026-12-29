@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Mercados y proveedores, en lenguaje llano**: cada ficha dice
+  en una línea qué da, y debajo cuánto cuesta, su límite y su
+  licencia, todo en español y sin códigos internos. El buscador de
+  fuentes entiende esas mismas palabras. *Opciones* y *Derivados*
+  abren el tablero donde están sus datos.
+
 - **Estrés financiero, riesgo geopolítico e incertidumbre**: 57 series
   nuevas sin clave. El índice de estrés de la OFR, diario desde 2000 y
   con lo que aporta cada mercado (`OFR:FSI`); el riesgo geopolítico de

@@ -15,6 +15,7 @@ use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
 use crate::research::Page;
+use crate::research::specs::Board;
 use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
@@ -95,7 +96,7 @@ enum Dest {
     /// The world board, on one kind of market.
     World(Class),
     /// Research, on its macro page.
-    Macro,
+    Macro(Board),
     /// Research, on the yield curves.
     Curve,
     Providers,
@@ -121,9 +122,7 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "stocks",
         title: nt!("Stocks and indices"),
-        desc: nt!(
-            "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
-        ),
+        desc: nt!("US stocks and the main indices: today's movers, sectors and the market map"),
         icon: ph::CHART_LINE,
         status: Status::Partial,
         dest: Dest::ResearchUs,
@@ -131,7 +130,7 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "crypto",
         title: nt!("Cryptocurrencies"),
-        desc: nt!("Spot prices, the crypto map and on-chain series in the local database"),
+        desc: nt!("Prices, today's movers and the map of the largest coins"),
         icon: ph::CURRENCY_BTC,
         status: Status::Partial,
         dest: Dest::ResearchCrypto,
@@ -140,7 +139,7 @@ const MARKETS: &[OptionDef] = &[
         id: "bonds",
         title: nt!("Bonds and rates"),
         desc: nt!(
-            "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+            "What the US and the euro area pay to borrow at each term, how it changes, and the latest US debt auctions"
         ),
         icon: ph::BANK,
         status: Status::Partial,
@@ -149,7 +148,7 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "fx",
         title: nt!("Currencies"),
-        desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
+        desc: nt!("The main currencies against each other, and how they move"),
         icon: ph::CURRENCY_DOLLAR,
         status: Status::Partial,
         dest: Dest::World(Class::Currencies),
@@ -157,9 +156,7 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "commodities",
         title: nt!("Commodities"),
-        desc: nt!(
-            "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
-        ),
+        desc: nt!("Oil, gas, gold and other metals, and crops"),
         icon: ph::DIAMOND,
         status: Status::Partial,
         dest: Dest::World(Class::Commodities),
@@ -167,20 +164,18 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "options",
         title: nt!("Options"),
-        desc: nt!("BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"),
+        desc: nt!("How much movement options expect from Bitcoin and Ethereum. Option chains are planned"),
         icon: ph::PERCENT,
         status: Status::Partial,
-        dest: Dest::ResearchCrypto,
+        dest: Dest::Macro(Board::Crypto),
     },
     OptionDef {
         id: "derivatives",
         title: nt!("Derivatives"),
-        desc: nt!(
-            "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
-        ),
+        desc: nt!("How large speculators are positioned in futures: indices, bonds, currencies, metals and energy"),
         icon: ph::ARROWS_LEFT_RIGHT,
         status: Status::Partial,
-        dest: Dest::Macro,
+        dest: Dest::Macro(Board::World),
     },
     OptionDef {
         id: "real-estate",
@@ -193,7 +188,7 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "vehicles",
         title: nt!("Vehicles"),
-        desc: nt!("Special cars only: local market against origin, planned"),
+        desc: nt!("Special cars: what they cost here against their country of origin"),
         icon: ph::TREND_UP,
         status: Status::Planned,
         dest: Dest::Planned,
@@ -439,7 +434,10 @@ impl App {
                 self.front.chart = None;
                 self.open_research(Page::World);
             }
-            Dest::Macro => self.open_research(Page::Macro),
+            Dest::Macro(board) => {
+                self.research.board = board;
+                self.open_research(Page::Macro);
+            }
             Dest::Curve => self.open_research(Page::Curve),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
@@ -1124,7 +1122,11 @@ mod tests {
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
-        assert_eq!(derivatives.dest, Dest::Macro);
+        assert_eq!(derivatives.dest, Dest::Macro(Board::World));
+        assert_eq!(
+            find(Block::Markets, "options").unwrap().dest,
+            Dest::Macro(Board::Crypto)
+        );
         nav.open_option(Block::Markets, "real-estate");
         assert!(nav.is_real_estate() && !nav.is_planned() && !nav.is_menu());
         nav.open_option(Block::Markets, "vehicles");
