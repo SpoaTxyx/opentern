@@ -155,6 +155,10 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "fear-greed" => How::Ask(
+            |_, _| crate::fear_greed::fetch(7).map(|o| groups([(crate::fear_greed::ID, o)])),
+            Some(DAILY),
+        ),
         "oecd-cli" => How::Ask(
             |_, today| {
                 let from = crate::history::add_days(today, -200);

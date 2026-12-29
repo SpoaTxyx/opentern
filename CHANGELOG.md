@@ -8,6 +8,9 @@
   si la venta estaba pactada de antemano. Al lado, los últimos
   comunicados de la empresa a la SEC, dichos con palabras corrientes;
   un clic abre el original.
+- **Miedo y codicia de cripto**: el índice diario de Alternative.me,
+  de 0 (miedo extremo) a 100 (codicia extrema), desde 2018 y sin clave.
+  Está en *Macro* → Cripto y en los gráficos (`FNG:CRYPTO`).
 - **Ciclo económico por país**: indicadores adelantados de la OCDE de 21
   países y regiones, y confianza de empresas y consumidores de
   11, sin clave. 100 es la tendencia de largo plazo. Están en *Macro* →

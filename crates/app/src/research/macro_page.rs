@@ -621,6 +621,7 @@ mod tests {
         h.register_central_banks_catalog().unwrap();
         h.register_bls_catalog().unwrap();
         h.register_oecd_catalog().unwrap();
+        h.register_fear_greed_catalog().unwrap();
         for id in rows {
             assert!(
                 !h.frequency(opentern_data::board::key(id)).is_empty(),

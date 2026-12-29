@@ -582,6 +582,11 @@ const WORLD: &[Group] = &[
 ];
 
 const CRYPTO: &[Group] = &[
+    // The source's name stays next to the figure: its terms ask for it.
+    Group {
+        name: nt!("Sentiment (Alternative.me)"),
+        rows: &[num("FNG:CRYPTO", nt!("Fear and greed, 0 to 100"), 0)],
+    },
     Group {
         name: nt!("Bitcoin on-chain"),
         rows: &[
