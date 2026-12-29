@@ -11832,16 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} 行の準備完了、{bad} 行が不正"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} のデータはまだありません。設定 → データプロバイダーに無料キーを入力すると、自動でダウンロードされます。"
 
 #, message
 msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
 msgstr "{shown} のデータはまだありません。自動でダウンロードされます。初回は数分かかります。"
 
 #, message
-msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
-msgstr "{shown} のデータはまだありません。設定 → データプロバイダーに無料キーを入力すると、自動でダウンロードされます。"
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""

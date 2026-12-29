@@ -11832,16 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} linhas prontas, {bad} linhas ruins"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} ainda não tem pontos: a transformação {0} é calculada localmente a partir de {base_id} e precisa de histórico armazenado suficiente ({1}). O app baixa a série de origem sozinho; se a fonte usa uma chave gratuita, adicione-a em Configurações → Provedores de dados."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} ainda não tem dados. O download é automático depois que você põe sua chave gratuita em Configurações → Provedores de dados."
 
 #, message
 msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
 msgstr "{shown} ainda não tem dados. O download é automático; na primeira vez leva alguns minutos."
 
 #, message
-msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
-msgstr "{shown} ainda não tem dados. O download é automático depois que você põe sua chave gratuita em Configurações → Provedores de dados."
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} ainda não tem pontos: a transformação {0} é calculada localmente a partir de {base_id} e precisa de histórico armazenado suficiente ({1}). O app baixa a série de origem sozinho; se a fonte usa uma chave gratuita, adicione-a em Configurações → Provedores de dados."
 
 msgid "{shown} of {total} sources"
 msgstr ""

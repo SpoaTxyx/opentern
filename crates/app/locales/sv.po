@@ -11832,16 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} rader redo, {bad} felaktiga rader"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} har inga data än. Nedladdningen sker av sig själv när din kostnadsfria nyckel finns i Inställningar → Dataleverantörer."
 
 #, message
 msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
 msgstr "{shown} har inga data än. Nedladdningen sker av sig själv; första gången tar det några minuter."
 
 #, message
-msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
-msgstr "{shown} har inga data än. Nedladdningen sker av sig själv när din kostnadsfria nyckel finns i Inställningar → Dataleverantörer."
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -11832,16 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} lignes prêtes, {bad} lignes incorrectes"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} n’a pas encore de données. Le téléchargement se fait tout seul une fois votre clé gratuite saisie dans Paramètres → Fournisseurs de données."
 
 #, message
 msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
 msgstr "{shown} n’a pas encore de données. Le téléchargement se fait tout seul ; la première fois prend quelques minutes."
 
 #, message
-msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
-msgstr "{shown} n’a pas encore de données. Le téléchargement se fait tout seul une fois votre clé gratuite saisie dans Paramètres → Fournisseurs de données."
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 msgid "{shown} of {total} sources"
 msgstr ""

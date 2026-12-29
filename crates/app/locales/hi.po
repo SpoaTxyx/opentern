@@ -11832,16 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} पंक्तियाँ तैयार, {bad} खराब पंक्तियाँ"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} में अभी डेटा नहीं है। सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी डालने पर यह अपने आप डाउनलोड होता है।"
 
 #, message
 msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
 msgstr "{shown} में अभी डेटा नहीं है। यह अपने आप डाउनलोड होता है; पहली बार कुछ मिनट लगते हैं।"
 
 #, message
-msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
-msgstr "{shown} में अभी डेटा नहीं है। सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी डालने पर यह अपने आप डाउनलोड होता है।"
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
