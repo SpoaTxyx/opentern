@@ -1299,10 +1299,11 @@ impl App {
         }
         f.asked = None;
         match result {
-            Ok(x) => {
+            Ok(mut x) => {
+                let partial = f.world.as_ref().is_some_and(|old| x.fill_from(old));
                 f.world = Some(x);
-                f.error = None;
-                f.failed = None;
+                f.error = partial.then(|| "No prices came this time.".into());
+                f.failed = partial.then(Instant::now);
             }
             Err(e) => {
                 f.error = Some(e);
@@ -2053,6 +2054,37 @@ mod tests {
                 .iter()
                 .all(|f| !f.label.contains("sector"))
         );
+    }
+
+    #[test]
+    fn a_partial_answer_keeps_the_prices_it_lacks() {
+        let mut d = crate::drive::Driver::new("front-partial");
+        let mut old = opentern_data::world::world(true).unwrap();
+        old.at -= 200_000;
+        let mut coins = opentern_data::world::world(true).unwrap();
+        coins.rows.retain(|r| r.class == Class::Crypto);
+        for r in &mut coins.rows {
+            r.last = 7.0;
+        }
+        let ids = |w: &World| w.rows.iter().map(|r| r.symbol.id.clone()).collect::<Vec<_>>();
+        let (all, at) = (ids(&old), old.at);
+        d.app.front.world = Some(old);
+        d.app.front.asked = Some((900, Instant::now()));
+        d.app.world_event(900, Ok(coins.clone()));
+        let f = &d.app.front;
+        let now = f.world.as_ref().unwrap();
+        assert_eq!(ids(now), all);
+        assert_eq!(now.row("BINANCE:BTCUSDT").unwrap().last, 7.0);
+        // The older time shows, and it asks again.
+        assert_eq!(now.at, at);
+        assert!(f.error.is_some() && f.failed.is_some());
+
+        // A day later the old ones aren't kept.
+        coins.at += 2 * 86_400_000;
+        d.app.front.asked = Some((901, Instant::now()));
+        d.app.world_event(901, Ok(coins));
+        assert_eq!(d.app.front.world.as_ref().unwrap().rows.len(), 5);
+        assert!(d.app.front.error.is_none());
     }
 
     #[test]
