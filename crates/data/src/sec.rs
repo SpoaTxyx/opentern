@@ -11,7 +11,7 @@ use crate::provider::{self, Error, Result, Shared};
 
 /// EDGAR's fair-access rule: identify the app and a contact. No personal
 /// data: the project's public repository is the contact.
-const UA: &str = concat!(
+pub(crate) const UA: &str = concat!(
     "OpenDesk Terminal/",
     env!("CARGO_PKG_VERSION"),
     " (+https://github.com/SpoaTxyx/opentern)"

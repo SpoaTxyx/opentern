@@ -140,7 +140,7 @@ fn order(a: &Reading, b: &Reading, (col, down): (Col, bool)) -> Ordering {
 }
 
 /// Lower case without Spanish accents, for finding and sorting names.
-fn plain(text: &str) -> String {
+pub(crate) fn plain(text: &str) -> String {
     text.to_lowercase()
         .chars()
         .map(|c| match c {
@@ -155,7 +155,7 @@ fn plain(text: &str) -> String {
         .collect()
 }
 
-fn percent(v: Option<f64>) -> String {
+pub(crate) fn percent(v: Option<f64>) -> String {
     v.map_or("—".into(), crate::format::signed_pct)
 }
 
@@ -167,12 +167,6 @@ fn value(feed: Feed, v: f64) -> String {
 }
 
 impl App {
-    /// The Real estate page has the screen (its door is in use, and no
-    /// chart opened from it or Settings took over).
-    pub(crate) fn housing_open(&self) -> bool {
-        self.home.is_real_estate() && self.mode() == crate::shell::Mode::Research && self.settings.is_none()
-    }
-
     /// For screenshots: `OPENTERN_STILL=housing[:<tab number>]`.
     pub(crate) fn housing_still(&mut self, tab: &str) {
         if let Some(opt) = crate::home::options(crate::home::Block::Markets)
@@ -384,7 +378,7 @@ fn name(r: &Reading) -> &str {
     if r.national { tr(nt!("Spain")) } else { &r.place }
 }
 
-fn change_color(t: &Theme, v: Option<f64>) -> egui::Color32 {
+pub(crate) fn change_color(t: &Theme, v: Option<f64>) -> egui::Color32 {
     match v {
         Some(v) if v > 0.0 => t.up(),
         Some(v) if v < 0.0 => t.down(),
@@ -443,20 +437,31 @@ fn highlights(ui: &mut Ui, t: &Theme, rows: &[Reading]) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = gap;
         for (title, figure, place, change) in cards {
-            let (rect, _) = ui.allocate_exact_size(vec2(width, 74.0), Sense::hover());
-            let p = ui.painter().with_clip_rect(rect.intersect(ui.clip_rect()));
-            p.rect_filled(rect, CornerRadius::same(10), t.card);
-            let at = |y: f32| pos2(rect.left() + 14.0, rect.top() + y);
-            p.text(at(12.0), Align2::LEFT_TOP, title, theme::regular(11.5), t.text2);
             let color = if change.is_some() {
                 change_color(t, change)
             } else {
                 t.text
             };
-            p.text(at(27.0), Align2::LEFT_TOP, figure, theme::semibold(18.0), color);
-            p.text(at(51.0), Align2::LEFT_TOP, place, theme::regular(12.0), t.text);
+            figure_card(ui, t, width, (title, &figure, &place), color);
         }
     });
+}
+
+/// A figure worth a card: what it is, the figure, and whose it is.
+pub(crate) fn figure_card(
+    ui: &mut Ui,
+    t: &Theme,
+    width: f32,
+    (title, figure, note): (&str, &str, &str),
+    color: egui::Color32,
+) {
+    let (rect, _) = ui.allocate_exact_size(vec2(width, 74.0), Sense::hover());
+    let p = ui.painter().with_clip_rect(rect.intersect(ui.clip_rect()));
+    p.rect_filled(rect, CornerRadius::same(10), t.card);
+    let at = |y: f32| pos2(rect.left() + 14.0, rect.top() + y);
+    p.text(at(12.0), Align2::LEFT_TOP, title, theme::regular(11.5), t.text2);
+    p.text(at(27.0), Align2::LEFT_TOP, figure, theme::semibold(18.0), color);
+    p.text(at(51.0), Align2::LEFT_TOP, note, theme::regular(12.0), t.text);
 }
 
 fn sparkline(p: &egui::Painter, rect: Rect, values: &[f64], color: egui::Color32) {
@@ -521,11 +526,11 @@ mod tests {
     fn a_picked_place_shows_its_chart_and_the_door_comes_back() {
         let mut d = crate::drive::Driver::new("housing-pick");
         d.app.housing_still("");
-        assert!(d.app.housing_open());
+        assert!(d.app.own_page_open());
         d.app.open_symbol(Symbol::bare("FHFA:CA"));
-        assert!(!d.app.housing_open(), "the chart has the screen");
+        assert!(!d.app.own_page_open(), "the chart has the screen");
         assert_eq!(d.app.chart.symbol.id, "FHFA:CA");
         d.app.housing_still("");
-        assert!(d.app.housing_open());
+        assert!(d.app.own_page_open());
     }
 }

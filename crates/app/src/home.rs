@@ -105,6 +105,7 @@ enum Dest {
     Formula,
     Indices,
     RealEstate,
+    Rounds,
     Planned,
 }
 
@@ -218,6 +219,14 @@ const RESEARCH: &[OptionDef] = &[
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
         dest: Dest::Research,
+    },
+    OptionDef {
+        id: "rounds",
+        title: nt!("Private rounds"),
+        desc: nt!("Money raised by private companies and funds in the US, as filed with the SEC"),
+        icon: ph::HANDSHAKE,
+        status: Status::Partial,
+        dest: Dest::Rounds,
     },
     OptionDef {
         id: "fundamentals",
@@ -345,8 +354,19 @@ impl HomeNav {
 
     /// The Real estate door is the one in use.
     pub fn is_real_estate(&self) -> bool {
-        matches!(self.view, View::Working { block: Some(b), id }
-            if find(b, id).is_some_and(|o| o.dest == Dest::RealEstate))
+        self.door() == Some(Dest::RealEstate)
+    }
+
+    /// The Private rounds door is the one in use.
+    pub fn is_rounds(&self) -> bool {
+        self.door() == Some(Dest::Rounds)
+    }
+
+    fn door(&self) -> Option<Dest> {
+        match self.view {
+            View::Working { block: Some(b), id } => find(b, id).map(|o| o.dest),
+            _ => None,
+        }
     }
 
     /// Leaves a block's door for the plain screens, so the mode
@@ -483,7 +503,7 @@ impl App {
                 self.set_mode(Mode::Charts);
                 self.layout.tab = Some(Tab::Indices);
             }
-            Dest::RealEstate => {
+            Dest::RealEstate | Dest::Rounds => {
                 self.settings = None;
                 // Research, without asking for a market board this
                 // page doesn't show.
@@ -494,10 +514,19 @@ impl App {
         }
     }
 
+    /// A door with a page of its own (Real estate, Private rounds) has
+    /// the screen: its door is in use, and no chart opened from it or
+    /// Settings took over.
+    pub(crate) fn own_page_open(&self) -> bool {
+        (self.home.is_real_estate() || self.home.is_rounds())
+            && self.mode() == Mode::Research
+            && self.settings.is_none()
+    }
+
     /// A page of the directory has the screen instead of a chart or
-    /// Research: Home, a block, a planned notice or Real estate.
+    /// Research: Home, a block, a planned notice or a door's own page.
     pub(crate) fn directory_open(&self) -> bool {
-        self.home.is_menu() || self.home.is_planned() || self.housing_open()
+        self.home.is_menu() || self.home.is_planned() || self.own_page_open()
     }
 
     /// Settings at `cat`, without the gear's toggle-off behaviour.
@@ -536,8 +565,12 @@ impl App {
     pub(crate) fn home_page(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
-        if self.housing_open() {
-            self.housing_page(ui, t);
+        if self.own_page_open() {
+            if self.home.is_rounds() {
+                self.rounds_page(ui, t);
+            } else {
+                self.housing_page(ui, t);
+            }
             return;
         }
         // The clocks tick by the minute.
@@ -798,7 +831,7 @@ impl App {
             let label = open.then_some(tr(opt.title));
             let resp = side_button(ui, t, opt.icon, label, opt.id == current);
             if resp.on_hover_text(tr(opt.title)).clicked()
-                && (opt.id != current || (opt.dest == Dest::RealEstate && !self.housing_open()))
+                && (opt.id != current || (matches!(opt.dest, Dest::RealEstate | Dest::Rounds) && !self.own_page_open()))
             {
                 picked = Some(opt);
             }

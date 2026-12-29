@@ -404,6 +404,9 @@ msgstr "После закрытия"
 msgid "After trade {0}"
 msgstr "После сделки {0}"
 
+msgid "Against a year earlier"
+msgstr "К прошлому году"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Для рыночных, стоп- и скользящих исполнений; лимитные исполняются по своей цене"
 
@@ -1080,6 +1083,9 @@ msgstr "Доходность «купить и держать»"
 msgid "Buy order filled."
 msgstr "Заявка на покупку исполнена."
 
+msgid "By industry"
+msgstr "По отраслям"
+
 #, message
 msgid "Bybit has no {0} bars"
 msgstr "У Bybit нет баров {0}"
@@ -1542,6 +1548,9 @@ msgstr ""
 
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
+
+msgid "Companies"
+msgstr "Компании"
 
 msgid "Company facts · SEC EDGAR"
 msgstr ""
@@ -2659,6 +2668,9 @@ msgstr "Временные зоны Фибоначчи"
 msgid "Fibonacci"
 msgstr "Фибоначчи"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Подано {date}: открыть на сайте SEC"
+
 msgid "Fill"
 msgstr "Заливка"
 
@@ -2688,6 +2700,9 @@ msgstr "Фильтр"
 
 msgid "Filters in symbol search"
 msgstr "Фильтры в поиске символа"
+
+msgid "Find a company, industry or place"
+msgstr "Найти компанию, отрасль или место"
 
 msgid "Find a place"
 msgstr "Найти место"
@@ -3213,6 +3228,9 @@ msgstr "Баров в выборке"
 msgid "Increment"
 msgstr "Шаг"
 
+msgid "Indefinite"
+msgstr "Не определён"
+
 msgid "Independence Day"
 msgstr "День независимости"
 
@@ -3258,6 +3276,9 @@ msgstr "Индикаторы, метрики и стратегии (/)"
 msgid "Indices"
 msgstr "Индексы"
 
+msgid "Industry"
+msgstr "Отрасль"
+
 msgid "Initial capital"
 msgstr "Начальный капитал"
 
@@ -3302,6 +3323,9 @@ msgstr "Перевернуть шкалу"
 
 msgid "Inverted curve · {date}"
 msgstr ""
+
+msgid "Investors"
+msgstr "Инвесторы"
 
 msgid "Istanbul"
 msgstr "Стамбул"
@@ -3491,6 +3515,9 @@ msgstr "Только ноутбук"
 
 msgid "Large numbers"
 msgstr "Большие числа"
+
+msgid "Largest industry"
+msgstr "Крупнейшая отрасль"
 
 msgid "Largest losing trade"
 msgstr "Крупнейшая убыточная сделка"
@@ -4150,6 +4177,9 @@ msgstr "понедельник"
 msgid "Money Flow Index"
 msgstr "Индекс денежного потока"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "Средства, привлечённые частными компаниями и фондами США, по данным SEC"
+
 msgid "Monte Carlo"
 msgstr "Монте-Карло"
 
@@ -4414,6 +4444,9 @@ msgstr "Новый макет"
 msgid "New list"
 msgstr "Новый список"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Новые уведомления в поданном виде, без последующих продаж"
+
 msgid "New pane"
 msgstr "Новая панель"
 
@@ -4582,6 +4615,9 @@ msgstr "Ошибок нет. Работает на графике."
 
 msgid "No quiet time"
 msgstr "Без тихого времени"
+
+msgid "No rounds match"
+msgstr "Нет подходящих раундов"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ни один прогон не выполнил условия (мало сделок или скрипт завершился ошибкой)."
@@ -4766,6 +4802,9 @@ msgstr "Выкл."
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Выкл.: изменения сохраняются, только когда вы сохраняете макет"
+
+msgid "Offering"
+msgstr "Размещение"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Официальный календарь проверен {0}; известен до {1}."
@@ -5423,6 +5462,9 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "Цены с {0}"
 
+msgid "Private rounds"
+msgstr "Частные раунды"
+
 msgid "Profit"
 msgstr "Прибыль"
 
@@ -5548,6 +5590,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Привлечено"
+
+msgid "Raised by companies"
+msgstr "Привлечено компаниями"
+
+msgid "Raised each quarter"
+msgstr "Привлечено за квартал"
 
 msgid "Random"
 msgstr "Случайный"
@@ -5918,6 +5969,9 @@ msgstr "Рим"
 
 msgid "Rotation"
 msgstr "Ротация"
+
+msgid "Rounds"
+msgstr "Раунды"
 
 msgid "Routine backups"
 msgstr "Регулярные резервные копии"
@@ -7012,6 +7066,14 @@ msgstr "ФРБ Нью-Йорка не прислал ставок."
 #, message
 msgid "The New York Fed's rates didn't load."
 msgstr "Не удалось загрузить ставки ФРБ Нью-Йорка."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "Счёт сброшен."
@@ -8610,6 +8672,9 @@ msgstr "{n} мин"
 
 msgid "{n} months"
 msgstr "{n} мес."
+
+msgid "{n} rounds"
+msgstr "Раундов: {n}"
 
 msgid "{n} seconds"
 msgstr "{n} с"

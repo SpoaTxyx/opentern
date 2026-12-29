@@ -729,7 +729,7 @@ impl App {
                     );
                     drawn_modes.push((m, resp.rect));
                     if resp.clicked() {
-                        if self.housing_open() {
+                        if self.own_page_open() {
                             self.home.leave_door();
                         }
                         self.set_mode(m);

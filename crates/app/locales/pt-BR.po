@@ -404,6 +404,9 @@ msgstr "Após o pregão"
 msgid "After trade {0}"
 msgstr "Após a operação {0}"
 
+msgid "Against a year earlier"
+msgstr "Em relação a um ano antes"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Contra execuções a mercado, stop e móveis; limitadas executam no próprio preço"
 
@@ -1080,6 +1083,9 @@ msgstr "Retorno de comprar e manter"
 msgid "Buy order filled."
 msgstr "Ordem de compra executada."
 
+msgid "By industry"
+msgstr "Por setor"
+
 #, message
 msgid "Bybit has no {0} bars"
 msgstr "Bybit não tem barras de {0}"
@@ -1542,6 +1548,9 @@ msgstr ""
 
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
+
+msgid "Companies"
+msgstr "Empresas"
 
 msgid "Company facts · SEC EDGAR"
 msgstr ""
@@ -2659,6 +2668,9 @@ msgstr "Zonas de tempo de Fibonacci"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Apresentado em {date}: abrir no site da SEC"
+
 msgid "Fill"
 msgstr "Preenchimento"
 
@@ -2688,6 +2700,9 @@ msgstr "Filtrar"
 
 msgid "Filters in symbol search"
 msgstr "Filtros na busca de símbolos"
+
+msgid "Find a company, industry or place"
+msgstr "Buscar empresa, setor ou lugar"
 
 msgid "Find a place"
 msgstr "Buscar um lugar"
@@ -3213,6 +3228,9 @@ msgstr "Barras dentro da amostra"
 msgid "Increment"
 msgstr "Incremento"
 
+msgid "Indefinite"
+msgstr "Indefinido"
+
 msgid "Independence Day"
 msgstr "Dia da Independência"
 
@@ -3258,6 +3276,9 @@ msgstr "Indicadores, métricas e estratégias (/)"
 msgid "Indices"
 msgstr "Índices"
 
+msgid "Industry"
+msgstr "Setor"
+
 msgid "Initial capital"
 msgstr "Capital inicial"
 
@@ -3302,6 +3323,9 @@ msgstr "Inverter escala"
 
 msgid "Inverted curve · {date}"
 msgstr ""
+
+msgid "Investors"
+msgstr "Investidores"
 
 msgid "Istanbul"
 msgstr "Istambul"
@@ -3491,6 +3515,9 @@ msgstr "Só o notebook"
 
 msgid "Large numbers"
 msgstr "Números grandes"
+
+msgid "Largest industry"
+msgstr "Maior setor"
 
 msgid "Largest losing trade"
 msgstr "Maior operação perdedora"
@@ -4150,6 +4177,9 @@ msgstr "segunda-feira"
 msgid "Money Flow Index"
 msgstr "Índice de fluxo de dinheiro"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "Dinheiro captado por empresas e fundos privados nos EUA, conforme declarado à SEC"
+
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
 
@@ -4414,6 +4444,9 @@ msgstr "Novo layout"
 msgid "New list"
 msgstr "Nova lista"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Novos avisos como apresentados, sem vendas posteriores"
+
 msgid "New pane"
 msgstr "Novo painel"
 
@@ -4582,6 +4615,9 @@ msgstr "Sem problemas. Rodando no gráfico."
 
 msgid "No quiet time"
 msgstr "Sem tempo de silêncio"
+
+msgid "No rounds match"
+msgstr "Nenhuma rodada corresponde"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Nenhum teste atendeu às condições (poucas operações, ou o script falhou)."
@@ -4766,6 +4802,9 @@ msgstr "Não"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Desligado: as alterações só ficam quando você salva o layout"
+
+msgid "Offering"
+msgstr "Oferta total"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Calendário oficial verificado em {0}; conhecido até {1}."
@@ -5423,6 +5462,9 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "Preços desde {0}"
 
+msgid "Private rounds"
+msgstr "Rodadas privadas"
+
 msgid "Profit"
 msgstr "Lucro"
 
@@ -5548,6 +5590,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Captado"
+
+msgid "Raised by companies"
+msgstr "Captado por empresas"
+
+msgid "Raised each quarter"
+msgstr "Captado por trimestre"
 
 msgid "Random"
 msgstr "Aleatória"
@@ -5918,6 +5969,9 @@ msgstr "Roma"
 
 msgid "Rotation"
 msgstr "Rotação"
+
+msgid "Rounds"
+msgstr "Rodadas"
 
 msgid "Routine backups"
 msgstr "Backups periódicos"
@@ -7012,6 +7066,14 @@ msgstr "O Fed de Nova York não enviou taxas."
 #, message
 msgid "The New York Fed's rates didn't load."
 msgstr "As taxas do Fed de Nova York não carregaram."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "A conta foi redefinida."
@@ -8610,6 +8672,9 @@ msgstr "{n} minutos"
 
 msgid "{n} months"
 msgstr "{n} meses"
+
+msgid "{n} rounds"
+msgstr "{n} rodadas"
 
 msgid "{n} seconds"
 msgstr "{n} segundos"

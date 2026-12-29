@@ -142,6 +142,8 @@ pub struct App {
     pub home: crate::home::HomeNav,
     /// The Real estate page (`housing.rs`).
     pub housing: crate::housing::Housing,
+    /// The Private rounds page (`rounds.rs`).
+    pub rounds: crate::rounds::Rounds,
     /// The saved screen presets (`presets.rs`), seeded at launch.
     pub presets: crate::presets::Presets,
     /// The presets page's passing state (names being typed).
@@ -425,6 +427,7 @@ impl App {
             overview,
             home: crate::home::HomeNav::for_launch(headless()),
             housing: Default::default(),
+            rounds: Default::default(),
             presets: Default::default(),
             presets_ui: Default::default(),
             lab: Default::default(),
@@ -697,6 +700,8 @@ impl App {
                 );
             } else if let Some(tab) = part.strip_prefix("housing") {
                 self.housing_still(tab.trim_start_matches(':'));
+            } else if let Some(tab) = part.strip_prefix("rounds") {
+                self.rounds_still(tab.trim_start_matches(':'));
             } else if part == "screen" {
                 self.layout.tab = Some(crate::shell::Tab::Screener);
                 self.run_screener();
@@ -1186,9 +1191,10 @@ impl App {
 
     pub fn open_symbol(&mut self, symbol: Symbol) {
         crate::diag::crumb(format!("symbol {}", symbol.id));
-        // The Real estate page covers the chart: a symbol picked from it,
-        // or searched for over it, shows its chart.
-        if self.housing_open() {
+        // A door's own page (Real estate, Private rounds) covers the
+        // chart: a symbol picked from it, or searched for over it, shows
+        // its chart.
+        if self.own_page_open() {
             self.set_mode(crate::shell::Mode::Charts);
         }
         self.save_drawings(true);

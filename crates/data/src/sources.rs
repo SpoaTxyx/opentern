@@ -1145,6 +1145,21 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "sec-form-d",
+        "SEC Form D (private rounds)",
+        Block::Fundamentals,
+        &[Category::TradFi],
+        CostClass::Free,
+        "Private rounds filed in the US: company or fund, industry, state, sum raised, offering size and number of investors",
+        "US private companies and funds",
+        Timing::Historical,
+        "Free, no key",
+        "One file per quarter (about 3.5 MB), the last eight; checked at most every three days. No investors' names or valuations",
+        "Public filings, fair-access rules; local storage allowed citing the SEC",
+        false,
+        true,
+    ),
+    src(
         "sosovalue",
         "SoSoValue (ETF flows)",
         Block::Crypto,
@@ -1476,7 +1491,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 70);
+        assert_eq!(CATALOG.len(), 71);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1778,7 +1793,7 @@ mod tests {
         assert!(source("coinmarketcap").unwrap().licence.contains("amber"));
         // COT, BIS and Deribit: implemented, no key, sync
         // state real; DVOL is personal-only with no export.
-        for id in ["cftc-cot", "bis", "deribit", "fhfa", "mivau"] {
+        for id in ["cftc-cot", "bis", "deribit", "fhfa", "mivau", "sec-form-d"] {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");

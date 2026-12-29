@@ -404,6 +404,9 @@ msgstr "時間外"
 msgid "After trade {0}"
 msgstr "{0}回目の取引後"
 
+msgid "Against a year earlier"
+msgstr "前年比"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "成行・逆指値・トレーリングの約定に適用。指値は指定価格で約定します"
 
@@ -1080,6 +1083,9 @@ msgstr "バイ&ホールドのリターン"
 msgid "Buy order filled."
 msgstr "買い注文が約定しました。"
 
+msgid "By industry"
+msgstr "業種別"
+
 #, message
 msgid "Bybit has no {0} bars"
 msgstr "Bybitに{0}足はありません"
@@ -1542,6 +1548,9 @@ msgstr ""
 
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
+
+msgid "Companies"
+msgstr "企業"
 
 msgid "Company facts · SEC EDGAR"
 msgstr ""
@@ -2659,6 +2668,9 @@ msgstr "フィボナッチ・タイムゾーン"
 msgid "Fibonacci"
 msgstr "フィボナッチ"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "{date}届出：SECのサイトで開く"
+
 msgid "Fill"
 msgstr "塗り"
 
@@ -2688,6 +2700,9 @@ msgstr "フィルター"
 
 msgid "Filters in symbol search"
 msgstr "銘柄検索のフィルター"
+
+msgid "Find a company, industry or place"
+msgstr "企業、業種、場所を検索"
 
 msgid "Find a place"
 msgstr "場所を検索"
@@ -3213,6 +3228,9 @@ msgstr "インサンプル足数"
 msgid "Increment"
 msgstr "増分"
 
+msgid "Indefinite"
+msgstr "上限なし"
+
 msgid "Independence Day"
 msgstr "独立記念日"
 
@@ -3258,6 +3276,9 @@ msgstr "インジケーター、指標、ストラテジー (/)"
 msgid "Indices"
 msgstr "指数"
 
+msgid "Industry"
+msgstr "業種"
+
 msgid "Initial capital"
 msgstr "初期資金"
 
@@ -3302,6 +3323,9 @@ msgstr "スケールを反転"
 
 msgid "Inverted curve · {date}"
 msgstr ""
+
+msgid "Investors"
+msgstr "投資家数"
 
 msgid "Istanbul"
 msgstr "イスタンブール"
@@ -3491,6 +3515,9 @@ msgstr "ノートPCのみ"
 
 msgid "Large numbers"
 msgstr "大きな数"
+
+msgid "Largest industry"
+msgstr "最大の業種"
 
 msgid "Largest losing trade"
 msgstr "最大負けトレード"
@@ -4150,6 +4177,9 @@ msgstr "月曜日"
 msgid "Money Flow Index"
 msgstr "マネーフローインデックス"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "米国の非公開企業とファンドの調達額（SECへの届出）"
+
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
 
@@ -4414,6 +4444,9 @@ msgstr "新しいレイアウト"
 msgid "New list"
 msgstr "新しいリスト"
 
+msgid "New notices as filed, later sales not included"
+msgstr "届出時点の新規通知。その後の販売は含みません"
+
 msgid "New pane"
 msgstr "新しいペイン"
 
@@ -4582,6 +4615,9 @@ msgstr "問題はありません。チャートで実行中です。"
 
 msgid "No quiet time"
 msgstr "静けさ時間なし"
+
+msgid "No rounds match"
+msgstr "一致するラウンドはありません"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
@@ -4766,6 +4802,9 @@ msgstr "オフ"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "オフ：レイアウトを保存したときだけ変更が残ります"
+
+msgid "Offering"
+msgstr "募集額"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "公式カレンダーを{0}に確認済み。{1}まで判明しています。"
@@ -5423,6 +5462,9 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "{0}からの価格"
 
+msgid "Private rounds"
+msgstr "プライベートラウンド"
+
 msgid "Profit"
 msgstr "損益"
 
@@ -5548,6 +5590,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "調達額"
+
+msgid "Raised by companies"
+msgstr "企業の調達額"
+
+msgid "Raised each quarter"
+msgstr "四半期ごとの調達額"
 
 msgid "Random"
 msgstr "ランダム"
@@ -5918,6 +5969,9 @@ msgstr "ローマ"
 
 msgid "Rotation"
 msgstr "ローテーション"
+
+msgid "Rounds"
+msgstr "ラウンド数"
 
 msgid "Routine backups"
 msgstr "定期バックアップ"
@@ -7012,6 +7066,14 @@ msgstr "ニューヨーク連銀から金利が届きませんでした。"
 #, message
 msgid "The New York Fed's rates didn't load."
 msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "口座をリセットしました。"
@@ -8610,6 +8672,9 @@ msgstr "{n}分"
 
 msgid "{n} months"
 msgstr "{n}か月"
+
+msgid "{n} rounds"
+msgstr "{n}件のラウンド"
 
 msgid "{n} seconds"
 msgstr "{n}秒"

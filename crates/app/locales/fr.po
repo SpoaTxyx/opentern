@@ -404,6 +404,9 @@ msgstr "Après clôture"
 msgid "After trade {0}"
 msgstr "Après la transaction {0}"
 
+msgid "Against a year earlier"
+msgstr "Par rapport à un an plus tôt"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Sur les ordres au marché, stop et suiveurs ; les ordres limite s'exécutent à leur prix"
 
@@ -1080,6 +1083,9 @@ msgstr "Rendement acheter et conserver"
 msgid "Buy order filled."
 msgstr "Ordre d'achat exécuté."
 
+msgid "By industry"
+msgstr "Par secteur"
+
 #, message
 msgid "Bybit has no {0} bars"
 msgstr "Bybit n'a pas de barres {0}"
@@ -1542,6 +1548,9 @@ msgstr ""
 
 msgid "Commodity Channel Index"
 msgstr "Commodity Channel Index"
+
+msgid "Companies"
+msgstr "Entreprises"
 
 msgid "Company facts · SEC EDGAR"
 msgstr ""
@@ -2659,6 +2668,9 @@ msgstr "Zones temporelles de Fibonacci"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Déposé le {date} : l'ouvrir sur le site de la SEC"
+
 msgid "Fill"
 msgstr "Remplissage"
 
@@ -2688,6 +2700,9 @@ msgstr "Filtrer"
 
 msgid "Filters in symbol search"
 msgstr "Filtres dans la recherche de symbole"
+
+msgid "Find a company, industry or place"
+msgstr "Chercher une entreprise, un secteur ou un lieu"
 
 msgid "Find a place"
 msgstr "Chercher un lieu"
@@ -3213,6 +3228,9 @@ msgstr "Barres dans l'échantillon"
 msgid "Increment"
 msgstr "Incrément"
 
+msgid "Indefinite"
+msgstr "Indéfini"
+
 msgid "Independence Day"
 msgstr "Jour de l'Indépendance"
 
@@ -3258,6 +3276,9 @@ msgstr "Indicateurs, métriques et stratégies (/)"
 msgid "Indices"
 msgstr "Indices"
 
+msgid "Industry"
+msgstr "Secteur"
+
 msgid "Initial capital"
 msgstr "Capital initial"
 
@@ -3302,6 +3323,9 @@ msgstr "Inverser l'échelle"
 
 msgid "Inverted curve · {date}"
 msgstr ""
+
+msgid "Investors"
+msgstr "Investisseurs"
 
 msgid "Istanbul"
 msgstr "Istanbul"
@@ -3491,6 +3515,9 @@ msgstr "Portable seul"
 
 msgid "Large numbers"
 msgstr "Grands nombres"
+
+msgid "Largest industry"
+msgstr "Premier secteur"
 
 msgid "Largest losing trade"
 msgstr "Plus grosse transaction perdante"
@@ -4150,6 +4177,9 @@ msgstr "lundi"
 msgid "Money Flow Index"
 msgstr "Money Flow Index"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "Fonds levés par des entreprises et fonds privés aux États-Unis, tels que déclarés à la SEC"
+
 msgid "Monte Carlo"
 msgstr "Monte-Carlo"
 
@@ -4414,6 +4444,9 @@ msgstr "Nouvelle disposition"
 msgid "New list"
 msgstr "Nouvelle liste"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Nouveaux avis tels que déposés, sans les ventes ultérieures"
+
 msgid "New pane"
 msgstr "Nouveau volet"
 
@@ -4582,6 +4615,9 @@ msgstr "Aucun problème. Actif sur le graphique."
 
 msgid "No quiet time"
 msgstr "Pas de temps de silence"
+
+msgid "No rounds match"
+msgstr "Aucune levée ne correspond"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Aucun essai ne remplit les conditions (trop peu de transactions, ou échec du script)."
@@ -4766,6 +4802,9 @@ msgstr "Non"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Désactivé : les modifications ne sont conservées qu'en enregistrant la disposition"
+
+msgid "Offering"
+msgstr "Offre"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Calendrier officiel vérifié le {0} ; connu jusqu'au {1}."
@@ -5423,6 +5462,9 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "Prix depuis {0}"
 
+msgid "Private rounds"
+msgstr "Levées de fonds privées"
+
 msgid "Profit"
 msgstr "Profit"
 
@@ -5548,6 +5590,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Levé"
+
+msgid "Raised by companies"
+msgstr "Levé par les entreprises"
+
+msgid "Raised each quarter"
+msgstr "Levé chaque trimestre"
 
 msgid "Random"
 msgstr "Aléatoire"
@@ -5918,6 +5969,9 @@ msgstr "Rome"
 
 msgid "Rotation"
 msgstr "Rotation"
+
+msgid "Rounds"
+msgstr "Levées"
 
 msgid "Routine backups"
 msgstr "Sauvegardes régulières"
@@ -7012,6 +7066,14 @@ msgstr "La Fed de New York n'a envoyé aucun taux."
 #, message
 msgid "The New York Fed's rates didn't load."
 msgstr "Les taux de la Fed de New York n'ont pas pu être chargés."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "Le compte a été réinitialisé."
@@ -8610,6 +8672,9 @@ msgstr "{n} minutes"
 
 msgid "{n} months"
 msgstr "{n} mois"
+
+msgid "{n} rounds"
+msgstr "{n} levées"
 
 msgid "{n} seconds"
 msgstr "{n} secondes"

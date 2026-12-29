@@ -210,6 +210,11 @@ impl App {
             let _ = std::thread::Builder::new().name("housing-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_housing();
             });
+            // US private rounds (SEC Form D): no key, a file per
+            // quarter, only the ones not stored yet.
+            let _ = std::thread::Builder::new().name("form-d-update".into()).spawn(|| {
+                let _ = opentern_data::form_d::update();
+            });
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
@@ -307,6 +312,7 @@ impl App {
                     "deribit",
                     "fhfa",
                     "mivau",
+                    "sec-form-d",
                 ]
                 .iter()
                 .map(|id| {

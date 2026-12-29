@@ -62,6 +62,7 @@ mod pine_host;
 mod popups;
 mod presets;
 mod proxywatch;
+mod rounds;
 mod screener;
 mod scripting;
 mod seasonal;
