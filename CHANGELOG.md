@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- **Horario de Tokio** en Inicio: la bolsa cierra a las 15:30, no a
+  las 15:00.
 - **Los precios de Inicio y Mundo ya no se quedan en blanco**: si Yahoo
   deja de contestar un momento, se quedan los últimos que llegaron, con su
   hora y un aviso, y se vuelve a pedir.
