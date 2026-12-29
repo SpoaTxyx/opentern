@@ -278,7 +278,7 @@ static MIVAU: Service = Service::new("MIVAU", 1_000);
 /// minutes at most, spaced a second.
 static FED: Service = Service::new("Federal Reserve", 1_000);
 static ECB_SITE: Service = Service::new("ECB", 1_000);
-static CNMV: Service = Service::new("CNMV", 1_000);
+static CNMV: Service = Service::new("CNMV", 500);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").

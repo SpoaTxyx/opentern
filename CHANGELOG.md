@@ -6,6 +6,18 @@
   estrecha, las de la segunda fila que no caben enteras se
   abren desde ese botón, y la que está abierta siempre se ve.
 
+- **Inicio es un mapa de toda la aplicación**: los precios del
+  día arriba y, debajo, cada ventana de Investigación, cada
+  mercado, tus espacios de gráficos y las herramientas, todas a
+  un clic. La lista de seguimiento queda al lado en todas las
+  pantallas. *Datos* abre directamente los proveedores, y al
+  cerrarlos se vuelve a Inicio.
+- **Ajustes ya no se mezcla con el gráfico**: mientras está
+  abierto se retiran las barras del gráfico, y pulsar un espacio
+  vuelve a él.
+- **Textos que se pisaban o se cortaban**: importes grandes en
+  Macro y las descripciones de Mercados.
+
 - **Calendario económico en Investigación**: lo que se publica en
   los próximos dos meses y lo que salió en el último, cada informe
   con sus series, el dato, el anterior y cuánto suele moverse. Un
@@ -38,6 +50,10 @@
   mapa de calor, con su sector, su capitalización en euros y las
   variaciones de siete periodos. Madrid aparece también entre las
   bolsas del calendario.
+- **Cuentas de empresas españolas**: la página *Empresa* tiene ahora
+  111 cotizadas de la Bolsa española (Inditex, Santander, Telefónica,
+  Mapfre…) con diez años de cuentas y sus semestres, leídos de los
+  informes que cada una presenta a la CNMV. Sin clave ni correo.
 - **La SEC pide un correo de contacto** a cada programa que la
   consulta y rechaza a quien no lo da. La página de empresa lo
   pide una vez; se guarda en este ordenador y solo va a sec.gov.

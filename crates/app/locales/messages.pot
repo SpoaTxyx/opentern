@@ -1876,9 +1876,6 @@ msgstr ""
 msgid "Connection refused"
 msgstr ""
 
-msgid "Connections and keys"
-msgstr ""
-
 msgid "Connors RSI"
 msgstr ""
 
@@ -2305,9 +2302,6 @@ msgstr ""
 msgid "Cyan list"
 msgstr ""
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr ""
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2345,9 +2339,6 @@ msgid "Dashed"
 msgstr ""
 
 msgid "Data"
-msgstr ""
-
-msgid "Data calendar"
 msgstr ""
 
 msgid "Data modification"
@@ -3486,6 +3477,9 @@ msgstr ""
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr ""
+
 msgid "Halifax"
 msgstr ""
 
@@ -4614,12 +4608,6 @@ msgstr ""
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr ""
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr ""
-
 #, message
 msgid "Made {name}."
 msgstr ""
@@ -4928,9 +4916,6 @@ msgid "Money Flow Index"
 msgstr ""
 
 msgid "Money and credit"
-msgstr ""
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
 msgstr ""
 
 msgid "Monte Carlo"
@@ -6254,9 +6239,6 @@ msgstr ""
 msgid "Price alerts on the price scale"
 msgstr ""
 
-msgid "Price and data alerts, also to your phone"
-msgstr ""
-
 msgid "Price cache"
 msgstr ""
 
@@ -6981,9 +6963,6 @@ msgstr ""
 msgid "SCALE"
 msgstr ""
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr ""
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr ""
 
@@ -7208,7 +7187,7 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
+msgid "Search for a company listed in the US or Spain"
 msgstr ""
 
 msgid "Search headlines"
@@ -7242,9 +7221,6 @@ msgid "Seconds"
 msgstr ""
 
 msgid "Secret key"
-msgstr ""
-
-msgid "Sections"
 msgstr ""
 
 msgid "Sectors"
@@ -7434,9 +7410,6 @@ msgid "Short position"
 msgstr ""
 
 msgid "Short {0}"
-msgstr ""
-
-msgid "Shortcuts"
 msgstr ""
 
 msgid "Shortcuts draw at the pointer"
@@ -7661,6 +7634,9 @@ msgid "Source"
 msgstr ""
 
 msgid "Source code"
+msgstr ""
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
 msgstr ""
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
@@ -8134,6 +8110,14 @@ msgstr ""
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr ""
 
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr ""
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr ""
+
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr ""
 
@@ -8416,6 +8400,9 @@ msgid "Tomorrow"
 msgstr ""
 
 msgid "Tone"
+msgstr ""
+
+msgid "Tools"
 msgstr ""
 
 msgid "Top"
@@ -8838,9 +8825,6 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr ""
-
 msgid "Update available"
 msgstr ""
 
@@ -9207,9 +9191,6 @@ msgstr ""
 msgid "What has changed"
 msgstr ""
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr ""
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr ""
 
@@ -9465,9 +9446,6 @@ msgid "Your email"
 msgstr ""
 
 msgid "Your go-to chart style. It applies to all charts across the app"
-msgstr ""
-
-msgid "Your layout and active symbol, as you left them"
 msgstr ""
 
 msgid "Your own index and ratios"
@@ -10020,9 +9998,6 @@ msgid "{n}{plus} yrs"
 msgstr ""
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
-msgstr ""
-
-msgid "{ready} of {total} doors open"
 msgstr ""
 
 msgid "{rows} rows ready, {bad} bad lines"

@@ -312,6 +312,15 @@ brings), `specs.rs` (which series each macro board shows, and how),
   other three, and the page says so. US GAAP first, then IFRS.
 - **The SEC answers 403 without a contact email in the User-Agent.** The
   company page asks for one (`sec-contact`); never put one in the code.
+- **Spanish companies** (`data/src/cnmv.rs`) come from the CNMV's half-yearly
+  XBRL reports, one code per line of the form (labels in
+  `http://www.cnmv.es/xbrl/ipp/<ge|en|se>/2019-01-01/…-label.xml`): `I1` the
+  group, `I0` the parent, `I8`/`I7` cash flows by the direct method. Their
+  tickers are Yahoo's (`ITX.MC`), since SAN and TEF are also New York's. A
+  first visit reads ten reports (two pages each), later ones only what's new.
+  `companies()` is a table made from the 2026 filers: add a new listing with
+  its tax number, checked on the CNMV's page. The annual report's ESEF package
+  has the same figures in files of 40 MB or more.
 - Recessions: `FRED:USREC` months joined into spans, passed to every chart
   through egui's temp data; `ChartStyle::recessions` turns them off.
 - **Calendar** (`calendar_page.rs`, still `research-calendar`): `FOLLOWED`
