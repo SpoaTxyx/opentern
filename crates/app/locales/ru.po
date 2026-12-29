@@ -3190,6 +3190,9 @@ msgstr "Финансовые условия, скорректированные"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "Финансовый стресс (ФРБ Канзас-Сити)"
 
+msgid "Financial stress (OFR)"
+msgstr "Финансовый стресс (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Финансовый стресс (ФРБ Сент-Луиса)"
 
@@ -3392,6 +3395,18 @@ msgstr "Общие"
 
 msgid "Geometric shapes"
 msgstr "Геометрические фигуры"
+
+msgid "Geopolitical acts"
+msgstr "Геополитические события"
+
+msgid "Geopolitical risk"
+msgstr "Геополитический риск"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "Геополитический риск, 30 дней"
+
+msgid "Geopolitical threats"
+msgstr "Геополитические угрозы"
 
 msgid "Germany 10 years"
 msgstr "Германия, 10 лет"
@@ -6185,6 +6200,12 @@ msgstr "Фон линий"
 msgid "Point & figure"
 msgstr "Крестики-нолики"
 
+msgid "Policy uncertainty"
+msgstr "Неопределённость политики"
+
+msgid "Policy uncertainty, daily"
+msgstr "Неопределённость политики, ежедневно"
+
 msgid "Port"
 msgstr "Порт"
 
@@ -6929,6 +6950,9 @@ msgstr "Растут"
 
 msgid "Risk"
 msgstr "Риск"
+
+msgid "Risk and uncertainty"
+msgstr "Риски и неопределённость"
 
 msgid "Risk premium over Germany, points"
 msgstr "Премия за риск к Германии, пункты"
@@ -7903,6 +7927,21 @@ msgstr "Настройки стратегии → Стиль позволяют 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Настройки стратегии: капитал, размер заявки, комиссия, проскальзывание и маржа"
 
+msgid "Stress from credit"
+msgstr "Стресс от кредита"
+
+msgid "Stress from emerging markets"
+msgstr "Стресс от развивающихся рынков"
+
+msgid "Stress from funding"
+msgstr "Стресс от фондирования"
+
+msgid "Stress from the US (OFR)"
+msgstr "Стресс от США (OFR)"
+
+msgid "Stress from volatility"
+msgstr "Стресс от волатильности"
+
 msgid "Strongest, 1 year"
 msgstr "Самый сильный, 1 год"
 
@@ -8792,6 +8831,18 @@ msgstr "Доля USDT в стейблкоинах"
 
 msgid "Ultimate Oscillator"
 msgstr "Окончательный осциллятор"
+
+msgid "Uncertainty, China"
+msgstr "Неопределённость, Китай"
+
+msgid "Uncertainty, Germany"
+msgstr "Неопределённость, Германия"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "Неопределённость, Великобритания"
+
+msgid "Uncertainty, global"
+msgstr "Неопределённость, в мире"
 
 msgid "Undo"
 msgstr "Отменить"
@@ -10039,7 +10090,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
