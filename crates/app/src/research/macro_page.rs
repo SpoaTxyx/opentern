@@ -35,7 +35,7 @@ enum Ask {
 }
 
 /// `value` as the row writes it.
-pub(super) fn written(unit: Unit, value: f64) -> String {
+pub(crate) fn written(unit: Unit, value: f64) -> String {
     let minus = |s: String| s.replacen('-', "\u{2212}", 1);
     minus(match unit {
         Unit::Pct => format!("{value:.2}%"),
@@ -50,7 +50,7 @@ pub(super) fn written(unit: Unit, value: f64) -> String {
 }
 
 /// A change, signed, without the percent sign: a rate moves in points.
-pub(super) fn moved(unit: Unit, change: f64) -> String {
+pub(crate) fn moved(unit: Unit, change: f64) -> String {
     let s = match unit {
         Unit::Pct => format!("{change:.2}"),
         Unit::Fine => format!("{change:.4}"),
@@ -68,7 +68,7 @@ pub(super) fn moved(unit: Unit, change: f64) -> String {
 
 /// A stored date for reading: the day for daily and weekly data, the
 /// month for the rest.
-pub(super) fn day(date: &str) -> String {
+pub(crate) fn day(date: &str) -> String {
     let Ok(d) = date.parse::<jiff::civil::Date>() else {
         return date.to_string();
     };
@@ -206,7 +206,7 @@ impl App {
 
     /// Opens a stored series' chart, on days if the chart was on a
     /// shorter interval than any stored series has.
-    pub(super) fn open_series(&mut self, symbol: &str) {
+    pub(crate) fn open_series(&mut self, symbol: &str) {
         self.open_symbol_synced(opentern_core::Symbol::bare(symbol));
         if self.chart.tf.is_intraday()
             && let Some(day) = opentern_core::Timeframe::parse("1D")

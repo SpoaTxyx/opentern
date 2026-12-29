@@ -290,7 +290,13 @@ msgstr ""
 msgid "52 weeks"
 msgstr ""
 
+msgid "52-week high"
+msgstr ""
+
 msgid "52-week highs {0} · lows {1}"
+msgstr ""
+
+msgid "52-week low"
 msgstr ""
 
 msgid "6M return"
@@ -431,6 +437,9 @@ msgid "Above their 200-day average"
 msgstr ""
 
 msgid "Above their 50-day average"
+msgstr ""
+
+msgid "Above {0}% of its last ten years"
 msgstr ""
 
 msgid "Absolute"
@@ -801,6 +810,9 @@ msgstr ""
 msgid "At a glance"
 msgstr ""
 
+msgid "At an extreme"
+msgstr ""
+
 msgid "Athens"
 msgstr ""
 
@@ -999,12 +1011,6 @@ msgstr ""
 msgid "Bangkok"
 msgstr ""
 
-msgid "Bank Rate"
-msgstr ""
-
-msgid "Bank of Canada assets"
-msgstr ""
-
 msgid "Bank reserves"
 msgstr ""
 
@@ -1072,6 +1078,9 @@ msgid "Belgrade"
 msgstr ""
 
 msgid "Below"
+msgstr ""
+
+msgid "Below {0}% of its last ten years"
 msgstr ""
 
 msgid "Berchtold's Day"
@@ -1349,6 +1358,12 @@ msgid "CPI"
 msgstr ""
 
 msgid "CPI, yearly"
+msgstr ""
+
+msgid "CPI-median, yearly"
+msgstr ""
+
+msgid "CPI-trim, yearly"
 msgstr ""
 
 msgid "CRSI"
@@ -1837,7 +1852,7 @@ msgstr ""
 msgid "Commodity Channel Index"
 msgstr ""
 
-msgid "Commodity price index"
+msgid "Commodity index"
 msgstr ""
 
 msgid "Communication"
@@ -2001,12 +2016,6 @@ msgid "Copy take profit"
 msgstr ""
 
 msgid "Copy this chart"
-msgstr ""
-
-msgid "Core CPI (median), yearly"
-msgstr ""
-
-msgid "Core CPI (trim), yearly"
 msgstr ""
 
 msgid "Core CPI, yearly"
@@ -3012,7 +3021,7 @@ msgstr ""
 msgid "Expected in 1 year (Michigan)"
 msgstr ""
 
-msgid "Expected inflation (RPI), 10 years"
+msgid "Expected inflation"
 msgstr ""
 
 msgid "Expected over 10 years (Cleveland Fed)"
@@ -4599,6 +4608,9 @@ msgstr ""
 msgid "M3 money, yearly"
 msgstr ""
 
+msgid "M4 money, yearly"
+msgstr ""
+
 msgid "MA"
 msgstr ""
 
@@ -4972,9 +4984,6 @@ msgstr ""
 msgid "Money and credit"
 msgstr ""
 
-msgid "Money supply (M4), yearly"
-msgstr ""
-
 msgid "Monte Carlo"
 msgstr ""
 
@@ -5007,9 +5016,6 @@ msgid "More scripts run"
 msgstr ""
 
 msgid "More than twice its usual change"
-msgstr ""
-
-msgid "Mortgage approvals"
 msgstr ""
 
 msgid "Mortgage rate, new loans"
@@ -5258,6 +5264,9 @@ msgid "New account"
 msgstr ""
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
+msgstr ""
+
+msgid "New data"
 msgstr ""
 
 msgid "New folder"
@@ -5572,6 +5581,9 @@ msgid "Nothing newer has arrived for a while"
 msgstr ""
 
 msgid "Nothing on the chart yet"
+msgstr ""
+
+msgid "Nothing out of the ordinary."
 msgstr ""
 
 msgid "Nothing to chart yet"
@@ -8907,6 +8919,9 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
+msgid "Unusual moves"
+msgstr ""
+
 msgid "Up"
 msgstr ""
 
@@ -9292,6 +9307,9 @@ msgid "What do you trade?"
 msgstr ""
 
 msgid "What fired opens its chart"
+msgstr ""
+
+msgid "What has changed"
 msgstr ""
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
@@ -9874,6 +9892,9 @@ msgstr ""
 
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
+msgstr ""
+
+msgid "{0} times its usual day"
 msgstr ""
 
 msgid "{0} up"

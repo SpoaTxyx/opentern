@@ -290,8 +290,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 Wochen"
 
+msgid "52-week high"
+msgstr "52-Wochen-Hoch"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-Wochen-Hochs {0} · Tiefs {1}"
+
+msgid "52-week low"
+msgstr "52-Wochen-Tief"
 
 msgid "6M return"
 msgstr "6M-Rendite"
@@ -432,6 +438,9 @@ msgstr "Über ihrem 200-Tage-Durchschnitt"
 
 msgid "Above their 50-day average"
 msgstr "Über ihrem 50-Tage-Durchschnitt"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Höher als {0} % der letzten zehn Jahre"
 
 msgid "Absolute"
 msgstr "Absolut"
@@ -801,6 +810,9 @@ msgstr "Auf 52-Wochen-Hoch / -Tief"
 msgid "At a glance"
 msgstr "Auf einen Blick"
 
+msgid "At an extreme"
+msgstr "Am äußersten Rand"
+
 msgid "Athens"
 msgstr "Athen"
 
@@ -999,12 +1011,6 @@ msgstr "Bänder und Kanäle"
 msgid "Bangkok"
 msgstr "Bangkok"
 
-msgid "Bank Rate"
-msgstr "Leitzins (Bank Rate)"
-
-msgid "Bank of Canada assets"
-msgstr "Bilanzsumme der Bank of Canada"
-
 msgid "Bank reserves"
 msgstr "Bankreserven"
 
@@ -1073,6 +1079,9 @@ msgstr "Belgrad"
 
 msgid "Below"
 msgstr "Darunter"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Niedriger als {0} % der letzten zehn Jahre"
 
 msgid "Berchtold's Day"
 msgstr "Berchtoldstag"
@@ -1350,6 +1359,12 @@ msgstr "VPI"
 
 msgid "CPI, yearly"
 msgstr "VPI, jährlich"
+
+msgid "CPI-median, yearly"
+msgstr "CPI-median, jährlich"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, jährlich"
 
 msgid "CRSI"
 msgstr ""
@@ -1837,8 +1852,8 @@ msgstr "Rohstoffe"
 msgid "Commodity Channel Index"
 msgstr "Commodity Channel Index"
 
-msgid "Commodity price index"
-msgstr "Rohstoffpreisindex"
+msgid "Commodity index"
+msgstr "Rohstoffindex"
 
 msgid "Communication"
 msgstr "Kommunikation"
@@ -2002,12 +2017,6 @@ msgstr "Take-Profit kopieren"
 
 msgid "Copy this chart"
 msgstr "Diesen Chart kopieren"
-
-msgid "Core CPI (median), yearly"
-msgstr "Kerninflation (Median), jährlich"
-
-msgid "Core CPI (trim), yearly"
-msgstr "Kerninflation (trim), jährlich"
 
 msgid "Core CPI, yearly"
 msgstr "Kern-VPI, jährlich"
@@ -3012,8 +3021,8 @@ msgstr "Symbolleiste ausklappen"
 msgid "Expected in 1 year (Michigan)"
 msgstr "In 1 Jahr erwartet (Michigan)"
 
-msgid "Expected inflation (RPI), 10 years"
-msgstr "Erwartete Inflation (RPI), 10 Jahre"
+msgid "Expected inflation"
+msgstr "Erwartete Inflation"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Über 10 Jahre erwartet (Cleveland Fed)"
@@ -4599,6 +4608,9 @@ msgstr "Geldmenge M2, jährlich"
 msgid "M3 money, yearly"
 msgstr "Geldmenge M3, jährlich"
 
+msgid "M4 money, yearly"
+msgstr "Geldmenge M4, jährlich"
+
 msgid "MA"
 msgstr ""
 
@@ -4972,9 +4984,6 @@ msgstr "Money Flow Index"
 msgid "Money and credit"
 msgstr "Geld und Kredit"
 
-msgid "Money supply (M4), yearly"
-msgstr "Geldmenge (M4), jährlich"
-
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
 
@@ -5008,9 +5017,6 @@ msgstr "Mehr Skripte laufen"
 
 msgid "More than twice its usual change"
 msgstr "Mehr als das Doppelte der üblichen Änderung"
-
-msgid "Mortgage approvals"
-msgstr "Bewilligte Hypotheken"
 
 msgid "Mortgage rate, new loans"
 msgstr "Hypothekenzins, neue Kredite"
@@ -5259,6 +5265,9 @@ msgstr "Neues Konto"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Neuer Kanal erstellt. Abonnieren Sie ihn in der ntfy-App; der alte funktioniert nicht mehr."
+
+msgid "New data"
+msgstr "Neue Daten"
 
 msgid "New folder"
 msgstr "Neuer Ordner"
@@ -5573,6 +5582,9 @@ msgstr "Seit einer Weile kam nichts Neues"
 
 msgid "Nothing on the chart yet"
 msgstr "Noch nichts auf dem Chart"
+
+msgid "Nothing out of the ordinary."
+msgstr "Nichts Ungewöhnliches."
 
 msgid "Nothing to chart yet"
 msgstr "Noch nichts darzustellen"
@@ -8907,6 +8919,9 @@ msgstr "Bis ich es stoppe"
 msgid "Untitled"
 msgstr "Unbenannt"
 
+msgid "Unusual moves"
+msgstr "Ungewöhnliche Bewegungen"
+
 msgid "Up"
 msgstr "Aufwärts"
 
@@ -9293,6 +9308,9 @@ msgstr "Was handelst du?"
 
 msgid "What fired opens its chart"
 msgstr "Ausgelöste Alarme öffnen ihren Chart"
+
+msgid "What has changed"
+msgstr "Was sich geändert hat"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Was diesen Computer verlässt: nur die minimale Regel jeder abgedeckten Mobilbenachrichtigung (Asset oder Reihe, Bedingung, Niveau und Zeiten), der ntfy-Kanal, der letzte öffentliche Wert einer Reihe und bei einem geplanten Ereignis sein öffentlicher Titel, seine Quelle, deine Zeitzone und die nächsten Termine. Cloudflare wird wissen, welche Assets und Niveaus du beobachtest. Es erhält nie dein Portfolio, Salden, Adressen, Anbieterschlüssel (der FRED-Schlüssel verlässt ihn nie), Positionsgröße, Alarmnamen oder Nachrichten. Das Geheimnis wird auf diesem Computer erstellt und in deinem Schlüsselbund aufbewahrt; füge es nie in einen Chat ein."
@@ -9875,6 +9893,9 @@ msgstr "{0} Symbole in {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} Symbole in {took}; {1} ließen sich nicht ausführen."
+
+msgid "{0} times its usual day"
+msgstr "{0}-mal so viel wie an einem üblichen Tag"
 
 msgid "{0} up"
 msgstr "{0} steigen"

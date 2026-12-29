@@ -290,8 +290,14 @@ msgstr "50 SMA"
 msgid "52 weeks"
 msgstr "52周"
 
+msgid "52-week high"
+msgstr "52周新高"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52周新高 {0} · 新低 {1}"
+
+msgid "52-week low"
+msgstr "52周新低"
 
 msgid "6M return"
 msgstr "6 个月收益"
@@ -432,6 +438,9 @@ msgstr "高于200日均线"
 
 msgid "Above their 50-day average"
 msgstr "高于50日均线"
+
+msgid "Above {0}% of its last ten years"
+msgstr "高于过去十年{0}%的读数"
 
 msgid "Absolute"
 msgstr "绝对值"
@@ -801,6 +810,9 @@ msgstr "处于52周高点 / 低点"
 msgid "At a glance"
 msgstr "一览"
 
+msgid "At an extreme"
+msgstr "处于极值"
+
 msgid "Athens"
 msgstr "雅典"
 
@@ -999,12 +1011,6 @@ msgstr "轨道与通道"
 msgid "Bangkok"
 msgstr "曼谷"
 
-msgid "Bank Rate"
-msgstr "政策利率（Bank Rate）"
-
-msgid "Bank of Canada assets"
-msgstr "加拿大央行资产"
-
 msgid "Bank reserves"
 msgstr "银行准备金"
 
@@ -1073,6 +1079,9 @@ msgstr "贝尔格莱德"
 
 msgid "Below"
 msgstr "下方"
+
+msgid "Below {0}% of its last ten years"
+msgstr "低于过去十年{0}%的读数"
 
 msgid "Berchtold's Day"
 msgstr "贝希托尔德日"
@@ -1350,6 +1359,12 @@ msgstr "CPI"
 
 msgid "CPI, yearly"
 msgstr "CPI，同比"
+
+msgid "CPI-median, yearly"
+msgstr "CPI-median，同比"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim，同比"
 
 msgid "CRSI"
 msgstr ""
@@ -1837,8 +1852,8 @@ msgstr "大宗商品"
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
-msgid "Commodity price index"
-msgstr "大宗商品价格指数"
+msgid "Commodity index"
+msgstr "大宗商品指数"
 
 msgid "Communication"
 msgstr "通信服务"
@@ -2002,12 +2017,6 @@ msgstr "复制止盈价"
 
 msgid "Copy this chart"
 msgstr "复制已选图表"
-
-msgid "Core CPI (median), yearly"
-msgstr "核心 CPI（中位数），同比"
-
-msgid "Core CPI (trim), yearly"
-msgstr "核心 CPI（trim），同比"
 
 msgid "Core CPI, yearly"
 msgstr "核心CPI，同比"
@@ -3012,8 +3021,8 @@ msgstr "展开工具栏"
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年预期 (密歇根)"
 
-msgid "Expected inflation (RPI), 10 years"
-msgstr "预期通胀（RPI），10 年"
+msgid "Expected inflation"
+msgstr "预期通胀"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年预期 (克利夫兰联储)"
@@ -4599,6 +4608,9 @@ msgstr "M2货币，同比"
 msgid "M3 money, yearly"
 msgstr "M3货币，同比"
 
+msgid "M4 money, yearly"
+msgstr "M4，同比"
+
 msgid "MA"
 msgstr ""
 
@@ -4972,9 +4984,6 @@ msgstr "资金流量指数"
 msgid "Money and credit"
 msgstr "货币与信贷"
 
-msgid "Money supply (M4), yearly"
-msgstr "货币供应（M4），同比"
-
 msgid "Monte Carlo"
 msgstr "蒙特卡洛"
 
@@ -5008,9 +5017,6 @@ msgstr "支持更多脚本"
 
 msgid "More than twice its usual change"
 msgstr "超过平常变化的两倍"
-
-msgid "Mortgage approvals"
-msgstr "房贷批准数"
 
 msgid "Mortgage rate, new loans"
 msgstr "房贷利率，新贷款"
@@ -5259,6 +5265,9 @@ msgstr "新建账户"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止工作。"
+
+msgid "New data"
+msgstr "新数据"
 
 msgid "New folder"
 msgstr "新建文件夹"
@@ -5573,6 +5582,9 @@ msgstr "已有一段时间没有更新的数据"
 
 msgid "Nothing on the chart yet"
 msgstr "图表上暂无内容"
+
+msgid "Nothing out of the ordinary."
+msgstr "没有异常情况。"
 
 msgid "Nothing to chart yet"
 msgstr "暂无可显示的内容"
@@ -8907,6 +8919,9 @@ msgstr "直到我停止"
 msgid "Untitled"
 msgstr "未命名"
 
+msgid "Unusual moves"
+msgstr "异常波动"
+
 msgid "Up"
 msgstr "上"
 
@@ -9293,6 +9308,9 @@ msgstr "你交易什么？"
 
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
+
+msgid "What has changed"
+msgstr "最新变化"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
@@ -9875,6 +9893,9 @@ msgstr "{took} 内 {0} 个品种。"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} 内 {0} 个品种，{1} 个无法运行。"
+
+msgid "{0} times its usual day"
+msgstr "为平常单日的{0}倍"
 
 msgid "{0} up"
 msgstr "{0} 上涨"

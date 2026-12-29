@@ -290,8 +290,14 @@ msgstr "50 SMA"
 msgid "52 weeks"
 msgstr "52週"
 
+msgid "52-week high"
+msgstr "52週高値"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52週高値 {0} · 安値 {1}"
+
+msgid "52-week low"
+msgstr "52週安値"
 
 msgid "6M return"
 msgstr "6か月リターン"
@@ -432,6 +438,9 @@ msgstr "200日平均より上"
 
 msgid "Above their 50-day average"
 msgstr "50日平均より上"
+
+msgid "Above {0}% of its last ten years"
+msgstr "過去10年の{0}%を上回る"
 
 msgid "Absolute"
 msgstr "絶対値"
@@ -801,6 +810,9 @@ msgstr "52週高値 / 安値"
 msgid "At a glance"
 msgstr "概要"
 
+msgid "At an extreme"
+msgstr "極端な水準"
+
 msgid "Athens"
 msgstr "アテネ"
 
@@ -999,12 +1011,6 @@ msgstr "バンドとチャネル"
 msgid "Bangkok"
 msgstr "バンコク"
 
-msgid "Bank Rate"
-msgstr "政策金利（Bank Rate）"
-
-msgid "Bank of Canada assets"
-msgstr "カナダ銀行の資産"
-
 msgid "Bank reserves"
 msgstr "銀行準備金"
 
@@ -1073,6 +1079,9 @@ msgstr "ベオグラード"
 
 msgid "Below"
 msgstr "下"
+
+msgid "Below {0}% of its last ten years"
+msgstr "過去10年の{0}%を下回る"
 
 msgid "Berchtold's Day"
 msgstr "ベルヒトルトの日"
@@ -1350,6 +1359,12 @@ msgstr "CPI"
 
 msgid "CPI, yearly"
 msgstr "CPI、前年比"
+
+msgid "CPI-median, yearly"
+msgstr "CPI-median、前年比"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim、前年比"
 
 msgid "CRSI"
 msgstr ""
@@ -1837,8 +1852,8 @@ msgstr "商品"
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
-msgid "Commodity price index"
-msgstr "商品価格指数"
+msgid "Commodity index"
+msgstr "商品指数"
 
 msgid "Communication"
 msgstr "通信サービス"
@@ -2002,12 +2017,6 @@ msgstr "テイクプロフィットをコピー"
 
 msgid "Copy this chart"
 msgstr "このチャートをコピー"
-
-msgid "Core CPI (median), yearly"
-msgstr "コアCPI（中央値）、前年比"
-
-msgid "Core CPI (trim), yearly"
-msgstr "コアCPI（trim）、前年比"
 
 msgid "Core CPI, yearly"
 msgstr "コアCPI、前年比"
@@ -3012,8 +3021,8 @@ msgstr "ツールバーを展開"
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年先の予想 (ミシガン)"
 
-msgid "Expected inflation (RPI), 10 years"
-msgstr "予想インフレ率（RPI）、10年"
+msgid "Expected inflation"
+msgstr "予想インフレ率"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年間の予想 (クリーブランド連銀)"
@@ -4599,6 +4608,9 @@ msgstr "M2、前年比"
 msgid "M3 money, yearly"
 msgstr "M3、前年比"
 
+msgid "M4 money, yearly"
+msgstr "M4、前年比"
+
 msgid "MA"
 msgstr ""
 
@@ -4972,9 +4984,6 @@ msgstr "マネーフローインデックス"
 msgid "Money and credit"
 msgstr "通貨と信用"
 
-msgid "Money supply (M4), yearly"
-msgstr "マネーサプライ（M4）、前年比"
-
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
 
@@ -5008,9 +5017,6 @@ msgstr "より多くのスクリプトが動作"
 
 msgid "More than twice its usual change"
 msgstr "通常の変化の2倍超"
-
-msgid "Mortgage approvals"
-msgstr "住宅ローン承認件数"
 
 msgid "Mortgage rate, new loans"
 msgstr "住宅ローン金利、新規"
@@ -5259,6 +5265,9 @@ msgstr "新しい口座"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "新しいチャンネルを作成しました。ntfyアプリでこうどくしてください。古いチャンネルは使えなくなります。"
+
+msgid "New data"
+msgstr "新しいデータ"
 
 msgid "New folder"
 msgstr "新しいフォルダー"
@@ -5573,6 +5582,9 @@ msgstr "しばらく新しいデータがありません"
 
 msgid "Nothing on the chart yet"
 msgstr "チャートにはまだ何もありません"
+
+msgid "Nothing out of the ordinary."
+msgstr "特に変わった動きはありません。"
 
 msgid "Nothing to chart yet"
 msgstr "まだ表示するものがありません"
@@ -8907,6 +8919,9 @@ msgstr "止めるまで"
 msgid "Untitled"
 msgstr "無題"
 
+msgid "Unusual moves"
+msgstr "異例の値動き"
+
 msgid "Up"
 msgstr "上"
 
@@ -9293,6 +9308,9 @@ msgstr "何を取引しますか?"
 
 msgid "What fired opens its chart"
 msgstr "発動したアラートからチャートへ"
+
+msgid "What has changed"
+msgstr "変化したこと"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "このコンピューターから出るもの: 対象のモバイルアラートの最小限のルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最新の公開値、そして予定されたイベントについてはその公開タイトル、出典、あなたのタイムゾーン、今後の日付のみです。Cloudflareは、あなたが監視している資産とレベルを知ることになります。ポートフォリオ、残高、アドレス、プロバイダーのキー（FREDキーは決して出ません）、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼り付けないでください。"
@@ -9875,6 +9893,9 @@ msgstr "{took}で{0}銘柄。"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took}で{0}銘柄、{1}銘柄は実行できませんでした。"
+
+msgid "{0} times its usual day"
+msgstr "普段の1日の{0}倍"
 
 msgid "{0} up"
 msgstr "上昇 {0}"

@@ -290,8 +290,14 @@ msgstr "50 SMA"
 msgid "52 weeks"
 msgstr "52 सप्ताह"
 
+msgid "52-week high"
+msgstr "52 हफ़्ते का उच्चतम"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
+
+msgid "52-week low"
+msgstr "52 हफ़्ते का न्यूनतम"
 
 msgid "6M return"
 msgstr "6 माह रिटर्न"
@@ -432,6 +438,9 @@ msgstr "अपने 200-दिन के औसत से ऊपर"
 
 msgid "Above their 50-day average"
 msgstr "अपने 50-दिन के औसत से ऊपर"
+
+msgid "Above {0}% of its last ten years"
+msgstr "पिछले दस साल के {0}% से ऊपर"
 
 msgid "Absolute"
 msgstr "निरपेक्ष"
@@ -801,6 +810,9 @@ msgstr "52 सप्ताह के उच्च / निम्न पर"
 msgid "At a glance"
 msgstr "एक नज़र में"
 
+msgid "At an extreme"
+msgstr "चरम पर"
+
 msgid "Athens"
 msgstr "एथेंस"
 
@@ -999,12 +1011,6 @@ msgstr "बैंड और चैनल"
 msgid "Bangkok"
 msgstr "बैंकॉक"
 
-msgid "Bank Rate"
-msgstr "बैंक दर (Bank Rate)"
-
-msgid "Bank of Canada assets"
-msgstr "बैंक ऑफ़ कनाडा की संपत्ति"
-
 msgid "Bank reserves"
 msgstr "बैंक रिज़र्व"
 
@@ -1073,6 +1079,9 @@ msgstr "बेलग्रेड"
 
 msgid "Below"
 msgstr "नीचे"
+
+msgid "Below {0}% of its last ten years"
+msgstr "पिछले दस साल के {0}% से नीचे"
 
 msgid "Berchtold's Day"
 msgstr "बेर्श्टोल्ड दिवस"
@@ -1350,6 +1359,12 @@ msgstr "CPI"
 
 msgid "CPI, yearly"
 msgstr "CPI, वार्षिक"
+
+msgid "CPI-median, yearly"
+msgstr "CPI-median, सालाना"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, सालाना"
 
 msgid "CRSI"
 msgstr ""
@@ -1837,8 +1852,8 @@ msgstr "कमोडिटी"
 msgid "Commodity Channel Index"
 msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
 
-msgid "Commodity price index"
-msgstr "कमोडिटी मूल्य सूचकांक"
+msgid "Commodity index"
+msgstr "कमोडिटी सूचकांक"
 
 msgid "Communication"
 msgstr "कम्युनिकेशन"
@@ -2002,12 +2017,6 @@ msgstr "टेक प्रॉफ़िट कॉपी करें"
 
 msgid "Copy this chart"
 msgstr "यह चार्ट कॉपी करें"
-
-msgid "Core CPI (median), yearly"
-msgstr "कोर CPI (माध्यिका), सालाना"
-
-msgid "Core CPI (trim), yearly"
-msgstr "कोर CPI (trim), सालाना"
 
 msgid "Core CPI, yearly"
 msgstr "कोर CPI, वार्षिक"
@@ -3012,8 +3021,8 @@ msgstr "टूलबार फैलाएँ"
 msgid "Expected in 1 year (Michigan)"
 msgstr "1 वर्ष में अपेक्षित (मिशिगन)"
 
-msgid "Expected inflation (RPI), 10 years"
-msgstr "अपेक्षित महंगाई (RPI), 10 वर्ष"
+msgid "Expected inflation"
+msgstr "अपेक्षित महंगाई"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10 वर्ष में अपेक्षित (क्लीवलैंड फ़ेड)"
@@ -4599,6 +4608,9 @@ msgstr "M2 मुद्रा, वार्षिक"
 msgid "M3 money, yearly"
 msgstr "M3 मुद्रा, वार्षिक"
 
+msgid "M4 money, yearly"
+msgstr "M4 मुद्रा, सालाना"
+
 msgid "MA"
 msgstr ""
 
@@ -4972,9 +4984,6 @@ msgstr "मनी फ़्लो इंडेक्स"
 msgid "Money and credit"
 msgstr "मुद्रा और लोन"
 
-msgid "Money supply (M4), yearly"
-msgstr "मुद्रा आपूर्ति (M4), सालाना"
-
 msgid "Monte Carlo"
 msgstr "मोंटे कार्लो"
 
@@ -5008,9 +5017,6 @@ msgstr "अब ज़्यादा स्क्रिप्ट चलती �
 
 msgid "More than twice its usual change"
 msgstr "सामान्य बदलाव के दोगुने से ज़्यादा"
-
-msgid "Mortgage approvals"
-msgstr "मंज़ूर होम लोन"
 
 msgid "Mortgage rate, new loans"
 msgstr "होम लोन दर, नए लोन"
@@ -5259,6 +5265,9 @@ msgstr "नया खाता"
 
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "नया चैनल बन गया। ntfy ऐप में इसकी सदस्यता लें; पुराना काम करना बंद कर देगा।"
+
+msgid "New data"
+msgstr "नया डेटा"
 
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
@@ -5573,6 +5582,9 @@ msgstr "कुछ समय से कुछ नया नहीं आया"
 
 msgid "Nothing on the chart yet"
 msgstr "चार्ट पर अभी कुछ नहीं"
+
+msgid "Nothing out of the ordinary."
+msgstr "कुछ असामान्य नहीं।"
 
 msgid "Nothing to chart yet"
 msgstr "अभी दिखाने को कुछ नहीं"
@@ -8907,6 +8919,9 @@ msgstr "जब तक मैं रोकूँ नहीं"
 msgid "Untitled"
 msgstr "शीर्षकहीन"
 
+msgid "Unusual moves"
+msgstr "असामान्य चालें"
+
 msgid "Up"
 msgstr "ऊपर"
 
@@ -9293,6 +9308,9 @@ msgstr "आप क्या ट्रेड करते हैं?"
 
 msgid "What fired opens its chart"
 msgstr "जो अलर्ट बजा, उसका चार्ट खुलता है"
+
+msgid "What has changed"
+msgstr "क्या बदला"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "इस कंप्यूटर से क्या बाहर जाता है: केवल हर कवर किए गए मोबाइल अलर्ट का न्यूनतम नियम (परिसंपत्ति या श्रृंखला, शर्त, स्तर और समय), ntfy चैनल, किसी श्रृंखला का अंतिम सार्वजनिक मान, और निर्धारित घटना के लिए उसका सार्वजनिक शीर्षक, स्रोत, आपका समय क्षेत्र और अगली तारीखें। Cloudflare जानेगा कि आप किन परिसंपत्तियों और स्तरों को देख रहे हैं। उसे आपका पोर्टफ़ोलियो, शेष, पते, प्रदाता कुंजियाँ (FRED कुंजी कभी बाहर नहीं जाती), स्थिति का आकार, अलर्ट नाम या संदेश कभी नहीं मिलते। रहस्य इसी कंप्यूटर पर बनाया जाता है और आपके कीचेन में रखा जाता है; उसे कभी चैट में न चिपकाएँ।"
@@ -9875,6 +9893,9 @@ msgstr "{took} में {0} सिंबल।"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} में {0} सिंबल; {1} नहीं चल सके।"
+
+msgid "{0} times its usual day"
+msgstr "आम दिन से {0} गुना"
 
 msgid "{0} up"
 msgstr "{0} ऊपर"

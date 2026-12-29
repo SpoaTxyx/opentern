@@ -529,7 +529,6 @@ const WORLD: &[Group] = &[
             pct("BOE:MORTGAGE_2Y", nt!("2-year fixed mortgage")),
             big("BOE:APPROVALS", nt!("Mortgage approvals"), "", 1.0),
             pct("BOE:M4_YOY", nt!("M4 money, yearly")),
-            big("BOE:RESERVES", nt!("Bank reserves"), "£", 1e6),
         ],
     },
     Group {
@@ -542,7 +541,6 @@ const WORLD: &[Group] = &[
             pct("BOC:CPI_YOY", nt!("CPI, yearly")),
             pct("BOC:CPI_TRIM", nt!("CPI-trim, yearly")),
             pct("BOC:CPI_MEDIAN", nt!("CPI-median, yearly")),
-            big("BOC:ASSETS", nt!("Central bank assets, C$"), "", 1e6),
             num("BOC:BCPI", nt!("Commodity index"), 0),
         ],
     },

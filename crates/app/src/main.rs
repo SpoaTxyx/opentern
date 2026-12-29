@@ -22,6 +22,7 @@ mod alerts;
 mod analysis;
 mod app;
 mod backup;
+mod changes;
 mod chart;
 mod complete;
 mod daemon;
