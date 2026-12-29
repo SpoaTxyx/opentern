@@ -774,7 +774,8 @@ fn chart(ui: &mut Ui, t: &Theme, r: Rect, c: &[Point], base: &str) {
     let p = ui.painter().clone();
     let blue = theme::rgb(0x5B8DEF);
     let bench = c.iter().any(|q| q.bench.is_some());
-    let mut lines: Vec<(&str, Color32, fn(&Point) -> Option<f64>)> = vec![
+    type Of = fn(&Point) -> Option<f64>;
+    let mut lines: Vec<(&str, Color32, Of)> = vec![
         (tr("Value"), t.accent, |q| Some(q.value)),
         (tr("Put in"), t.text3, |q| Some(q.put_in)),
     ];
