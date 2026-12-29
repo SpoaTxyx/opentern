@@ -6,6 +6,7 @@
 //! assets, so Research and the chart legend read one truth.
 
 use crate::bis;
+use crate::bls;
 use crate::central_banks;
 use crate::cot;
 use crate::cryptoquant;
@@ -410,6 +411,22 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: Bank for International Settlements (BIS) statistics.",
             ),
         },
+        "BLS" => match bls::series(&sym.id) {
+            Some(s) => provenance(
+                bls::SOURCE,
+                &format!("{} · {}", s.id, s.code),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                if s.adjusted {
+                    "seasonally adjusted"
+                } else {
+                    "not seasonally adjusted"
+                },
+                bls::LICENCE,
+            ),
+            None => provenance(bls::SOURCE, &sym.id, Delay::Scheduled, "", "", "", bls::LICENCE),
+        },
         "BOE" | "BOC" => match central_banks::series(&sym.id) {
             Some(s) => provenance(
                 s.bank.source(),
@@ -594,7 +611,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -922,6 +939,23 @@ pub fn central_banks_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The US jobs and prices series (`BLS:CPI`),
+/// for search, charts and ratio legs.
+pub fn bls_catalog() -> Vec<Instrument> {
+    bls::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
 /// The local-transformation variants of every stored catalogue
 /// series (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`, …), for search,
 /// charts and ratio legs. Which variants are listed follows the
@@ -945,6 +979,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(deribit_catalog())
         .chain(risk_catalog())
         .chain(central_banks_catalog())
+        .chain(bls_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -953,6 +988,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         let signed = base.id.starts_with("COT:")
             || base.id.starts_with("OFR:")
             || base.id.ends_with("_YOY")
+            || base.id == "BLS:PRODUCTIVITY"
             || base.id.starts_with("BIS:GAP_");
         let offered =
             crate::transform::Transform::for_frequency(if signed { "daily" } else { &base.provenance.calendar });
@@ -1233,6 +1269,7 @@ mod tests {
             .chain(deribit_catalog())
             .chain(risk_catalog())
             .chain(central_banks_catalog())
+            .chain(bls_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {

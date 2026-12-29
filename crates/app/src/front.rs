@@ -1536,9 +1536,25 @@ impl App {
             Stroke::new(1.0, lerp_color(t.border.gamma_multiply(0.7), t.text3, hover * 0.7)),
             egui::StrokeKind::Inside,
         );
-        let Some(row) = row else { return false };
         let inner = r.shrink2(vec2(10.0, 9.0));
         let f = theme::medium(12.0);
+        let Some(row) = row else {
+            // Prices that couldn't come: the tile still says whose it is.
+            if self.front.error.is_some()
+                && let Some((_, _, name)) = opentern_data::world::LIST.iter().find(|(_, x, _)| *x == id)
+            {
+                let name = crate::format::elide_to(&pr, tr(name), &f, inner.width());
+                pr.text(inner.min, Align2::LEFT_TOP, name, f, t.text2);
+                pr.text(
+                    inner.min + vec2(0.0, 18.0),
+                    Align2::LEFT_TOP,
+                    "—",
+                    theme::semibold(15.0),
+                    t.text3,
+                );
+            }
+            return false;
+        };
         let name = crate::format::elide_to(&pr, tr(row.name), &f, inner.width());
         pr.text(inner.min, Align2::LEFT_TOP, name, f, t.text2);
         pr.text(
@@ -2037,6 +2053,17 @@ mod tests {
                 .iter()
                 .all(|f| !f.label.contains("sector"))
         );
+    }
+
+    #[test]
+    fn tiles_without_prices_say_whose_they_are() {
+        let mut d = crate::drive::Driver::new("front-offline");
+        d.app.home = crate::home::HomeNav::default();
+        d.app.front.world = None;
+        d.app.front.asked = None;
+        d.app.front.error = Some(opentern_data::provider::NO_INTERNET.into());
+        d.app.front.failed = Some(Instant::now());
+        assert!(d.texts().iter().any(|x| x == "Nasdaq 100"));
     }
 
     #[test]

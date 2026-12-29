@@ -8,6 +8,14 @@
   si la venta estaba pactada de antemano. Al lado, los últimos
   comunicados de la empresa a la SEC, dichos con palabras corrientes;
   un clic abre el original.
+- **EE. UU. sin clave de FRED**: el tablero de *Macro* se llena ya
+  solo con inflación, empleo, salarios y tipos del Tesoro, leídos de
+  las oficinas que los publican (BLS y Tesoro). Con la clave de FRED
+  se siguen viendo los de FRED. Hay además 25 series nuevas para los
+  gráficos, desde 1997 (`BLS:CPI`, `BLS:PAYROLLS`).
+- **Números con coma**: las alertas de precio leían «1,12» como 112.
+  Ahora las alertas, las operaciones de la cartera y las órdenes de
+  prueba entienden la coma y el punto, también «48.500,67».
 - **Opciones de Bitcoin y Ether**: en Investigación, cuánto movimiento
   esperan las opciones, por vencimiento y por precio; qué parte apuesta
   a subidas y cuál a caídas; dónde se concentran los contratos, y el
@@ -878,6 +886,11 @@
 - **Modo personal local documentado**: sin distribución ni releases
   públicas; datos y clave solo en tu PC, con atribución y aviso de la API
   de FRED en la app y el README.
+- Sin conexión, el aviso del gráfico sale entero en el idioma de la
+  aplicación, y los recuadros de precios de Inicio y del Resumen
+  dicen de quién son en vez de quedarse vacíos. Al volver la
+  conexión, los precios de la lista con el mercado cerrado llegan
+  en medio minuto; antes podían tardar cinco.
 
 ## 0.1.0 (2026-12-16)
 

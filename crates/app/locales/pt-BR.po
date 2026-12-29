@@ -281,6 +281,9 @@ msgstr "Volume 24h"
 msgid "25 requests a day."
 msgstr ""
 
+msgid "25 requests a day; one or two are used."
+msgstr ""
+
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
@@ -355,9 +358,6 @@ msgstr "5 anos, daqui a 5 anos"
 
 msgid "50 SMA"
 msgstr "SMA 50"
-
-msgid "500 requests a day; without revisions."
-msgstr ""
 
 msgid "52 weeks"
 msgstr "52 semanas"
@@ -9394,6 +9394,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "A linha começa amanhã"
 
+#, message
+msgid "The live connection closed."
+msgstr "A conexão ao vivo foi encerrada."
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -9925,11 +9929,11 @@ msgstr "Vagas de emprego dos EUA (JOLTS)"
 msgid "US jobless claims"
 msgstr "Pedidos de seguro-desemprego dos EUA"
 
-msgid "US jobs and inflation from the office that measures them"
-msgstr ""
-
 msgid "US jobs report (Employment Situation)"
 msgstr "Relatório de emprego dos EUA (Employment Situation)"
+
+msgid "US jobs, wages and inflation from the office that measures them"
+msgstr ""
 
 msgid "US large caps"
 msgstr "Grandes empresas dos EUA"
@@ -11218,6 +11222,10 @@ msgid "{e} Left out of the index."
 msgstr "{e} Fora do índice."
 
 #, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Reconectando…"
+
+#, message
 msgid "{fe} no longer trades {fd}"
 msgstr "{fe} não negocia mais {fd}"
 
@@ -11354,7 +11362,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} ainda não tem pontos: a transformação {0} é calculada localmente a partir de {base_id} e precisa de histórico armazenado suficiente ({1}). O app baixa a série de origem sozinho; se a fonte usa uma chave gratuita, adicione-a em Configurações → Provedores de dados."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

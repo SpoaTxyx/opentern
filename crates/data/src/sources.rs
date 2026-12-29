@@ -1031,14 +1031,14 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro],
         CostClass::Free,
-        "US jobs and inflation from the office that measures them",
+        "US jobs, wages and inflation from the office that measures them",
         "US macro",
         Timing::Scheduled,
-        "Free with a key",
-        "500 requests a day; without revisions.",
+        "Free, no key",
+        "25 requests a day; one or two are used.",
         "Public domain, citing the BLS.",
-        true,
         false,
+        true,
     ),
     src(
         "bea",
@@ -1967,7 +1967,6 @@ mod tests {
             "mempool-space",
             "occ-putcall",
             "ici-flows",
-            "bls",
             "bea",
         ] {
             let s = source(id).unwrap();

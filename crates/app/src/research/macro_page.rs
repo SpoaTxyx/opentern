@@ -182,7 +182,7 @@ impl App {
                             vec2(r.width() - 2.0, ROW_H),
                         );
                         if let Some(reading) = loaded.readings.get(row.id) {
-                            series_row(ui, t, line, row, reading, &mut ask);
+                            series_row(ui, t, line, row, loaded.symbol(row.id), reading, &mut ask);
                         }
                     }
                 }
@@ -196,8 +196,9 @@ impl App {
             Some(Ask::Chart(row)) => self.open_series(&chart_symbol(row.id, row.view)),
             Some(Ask::Bell(row)) => {
                 let raw = loaded.readings.get(row.id).map(|r| r.raw);
-                let coverage = crate::external::series_coverage(row.id);
-                self.open_series_alert_dialog(row.id, tr(row.name), raw, coverage);
+                let id = loaded.symbol(row.id);
+                let coverage = crate::external::series_coverage(id);
+                self.open_series_alert_dialog(id, tr(row.name), raw, coverage);
             }
             Some(Ask::Event(event, label, source)) => self.open_event_alert_dialog(&event, &label, &source),
             None => {}
@@ -207,6 +208,9 @@ impl App {
     /// Opens a stored series' chart, on days if the chart was on a
     /// shorter interval than any stored series has.
     pub(crate) fn open_series(&mut self, symbol: &str) {
+        // A row that shows another source's figures opens theirs.
+        let own = self.research.loaded.as_ref().and_then(|l| l.own_symbol(symbol));
+        let symbol = own.as_deref().unwrap_or(symbol);
         self.open_symbol_synced(opentern_core::Symbol::bare(symbol));
         if self.chart.tf.is_intraday()
             && let Some(day) = opentern_core::Timeframe::parse("1D")
@@ -327,7 +331,7 @@ impl Columns {
     }
 }
 
-fn series_row(ui: &mut Ui, t: &Theme, r: Rect, row: &'static Row, v: &Reading, ask: &mut Option<Ask>) {
+fn series_row(ui: &mut Ui, t: &Theme, r: Rect, row: &'static Row, id: &str, v: &Reading, ask: &mut Option<Ask>) {
     let resp = ui
         .interact(r, ui.id().with(("series", row.id)), Sense::click())
         .on_hover_cursor(egui::CursorIcon::PointingHand);
@@ -391,12 +395,12 @@ fn series_row(ui: &mut Ui, t: &Theme, r: Rect, row: &'static Row, v: &Reading, a
         *ask = Some(Ask::Chart(row));
     }
     if !on_bell {
-        resp.on_hover_ui(|ui| reading_tip(ui, t, row, v));
+        resp.on_hover_ui(|ui| reading_tip(ui, t, row, id, v));
     }
 }
 
 /// The whole of a reading: its date, its ten years and its source.
-fn reading_tip(ui: &mut Ui, t: &Theme, row: &Row, v: &Reading) {
+fn reading_tip(ui: &mut Ui, t: &Theme, row: &Row, id: &str, v: &Reading) {
     ui.set_max_width(330.0);
     let line = |ui: &mut Ui, s: String| {
         ui.label(egui::RichText::new(s).font(theme::regular(12.0)).color(t.text2));
@@ -429,13 +433,13 @@ fn reading_tip(ui: &mut Ui, t: &Theme, row: &Row, v: &Reading) {
             ),
         );
     }
-    let sym = opentern_core::Symbol::bare(row.id);
+    let sym = opentern_core::Symbol::bare(id);
     let source = opentern_data::registry::provenance_for(&sym).provider;
     ui.label(
         egui::RichText::new(match row.view {
-            View::Yoy => format!("{} · {source} · {}", row.id, tr("yearly change calculated here")),
-            View::Step => format!("{} · {source} · {}", row.id, tr("change calculated here")),
-            View::Level => format!("{} · {source}", row.id),
+            View::Yoy => format!("{} · {source} · {}", id, tr("yearly change calculated here")),
+            View::Step => format!("{} · {source} · {}", id, tr("change calculated here")),
+            View::Level => format!("{} · {source}", id),
         })
         .font(theme::regular(11.5))
         .color(t.text3),
@@ -615,6 +619,7 @@ mod tests {
         h.register_deribit_catalog().unwrap();
         h.register_risk_catalog().unwrap();
         h.register_central_banks_catalog().unwrap();
+        h.register_bls_catalog().unwrap();
         for id in rows {
             assert!(
                 !h.frequency(opentern_data::board::key(id)).is_empty(),
@@ -656,5 +661,38 @@ mod tests {
         assert_eq!(d.app.chart.symbol.id, "FRED:UNRATE");
         assert!(!d.app.chart.tf.is_intraday());
         assert!(!d.app.overview_open());
+    }
+
+    #[test]
+    fn without_freds_data_a_row_shows_the_bls_figure() {
+        let mut d = Driver::new("macro-stand-in");
+        let mut h = History::open_at(&d.dir.join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        h.register_bls_catalog().unwrap();
+        let today = jiff::Zoned::now().date().first_of_month();
+        let rate = |now: f64| -> Vec<Observation> {
+            (0..30)
+                .rev()
+                .map(|i| Observation {
+                    date: today.checked_sub(jiff::Span::new().months(i)).unwrap().to_string(),
+                    value: if i == 0 { now } else { 3.0 },
+                    published: None,
+                })
+                .collect()
+        };
+        h.store("BLS:UNEMPLOYMENT", &rate(4.13), 1).unwrap();
+        h.store("BLS:PARTICIPATION", &rate(61.77), 1).unwrap();
+        // FRED's own wins where it's there.
+        h.store("CIVPART", &rate(62.55), 1).unwrap();
+        drop(h);
+        d.app.open_research(crate::research::Page::Macro);
+        d.app.research.board = Board::Us;
+        d.wait(|a| a.research.loaded.as_ref().is_some_and(|l| !l.readings.is_empty()));
+        let texts = d.texts();
+        assert!(texts.iter().any(|x| x == "62.55%"), "{texts:?}");
+        assert!(!texts.iter().any(|x| x == "61.77%"), "{texts:?}");
+        let at = d.text_rect("4.13%").unwrap();
+        d.click(at.center());
+        assert_eq!(d.app.chart.symbol.id, "BLS:UNEMPLOYMENT");
     }
 }

@@ -586,24 +586,45 @@ impl App {
                 egui::DragValue::new(&mut qty)
                     .range(0.0..=1e12)
                     .speed(0.1)
-                    .max_decimals(6),
+                    .max_decimals(6)
+                    .custom_parser(|s| crate::widgets::typed_number(s, None)),
             );
         });
         self.paper.qty = qty;
         let (mut price, mut limit, mut offset) = (self.paper.price, self.paper.limit, self.paper.offset);
         match self.paper.kind {
             OrderType::Limit => row(ui, tr("Limit price"), &mut |ui| {
-                ui.add(egui::DragValue::new(&mut price).speed(step).max_decimals(8));
+                ui.add(
+                    egui::DragValue::new(&mut price)
+                        .speed(step)
+                        .max_decimals(8)
+                        .custom_parser(|s| crate::widgets::typed_number(s, last)),
+                );
             }),
             OrderType::Stop => row(ui, tr("Stop price"), &mut |ui| {
-                ui.add(egui::DragValue::new(&mut price).speed(step).max_decimals(8));
+                ui.add(
+                    egui::DragValue::new(&mut price)
+                        .speed(step)
+                        .max_decimals(8)
+                        .custom_parser(|s| crate::widgets::typed_number(s, last)),
+                );
             }),
             OrderType::StopLimit => {
                 row(ui, tr("Stop price"), &mut |ui| {
-                    ui.add(egui::DragValue::new(&mut price).speed(step).max_decimals(8));
+                    ui.add(
+                        egui::DragValue::new(&mut price)
+                            .speed(step)
+                            .max_decimals(8)
+                            .custom_parser(|s| crate::widgets::typed_number(s, last)),
+                    );
                 });
                 row(ui, tr("Limit price"), &mut |ui| {
-                    ui.add(egui::DragValue::new(&mut limit).speed(step).max_decimals(8));
+                    ui.add(
+                        egui::DragValue::new(&mut limit)
+                            .speed(step)
+                            .max_decimals(8)
+                            .custom_parser(|s| crate::widgets::typed_number(s, last)),
+                    );
                 });
             }
             OrderType::Trailing => row(ui, tr("Trail by"), &mut |ui| {
@@ -611,6 +632,7 @@ impl App {
                     egui::DragValue::new(&mut offset)
                         .speed(step)
                         .max_decimals(8)
+                        .custom_parser(|s| crate::widgets::typed_number(s, last))
                         .range(0.0..=1e12),
                 );
             }),
@@ -639,7 +661,12 @@ impl App {
                 }
                 if let Some(v) = slot.as_mut() {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        ui.add(egui::DragValue::new(v).speed(step).max_decimals(8));
+                        ui.add(
+                            egui::DragValue::new(v)
+                                .speed(step)
+                                .max_decimals(8)
+                                .custom_parser(|s| crate::widgets::typed_number(s, last)),
+                        );
                     });
                 }
             });

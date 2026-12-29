@@ -218,6 +218,11 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // US jobs and prices (BLS): no key, one request at most
+            // twice a day.
+            let _ = std::thread::Builder::new().name("bls-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_bls();
+            });
             // Bank of England and Bank of Canada: no key, three
             // requests each at most twice a day.
             let _ = std::thread::Builder::new()
@@ -326,6 +331,7 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "bls",
                     "boe",
                     "boc",
                     "ofr",
