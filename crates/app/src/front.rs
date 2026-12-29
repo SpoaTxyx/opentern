@@ -15,6 +15,7 @@
 
 use crate::analysis::{self, Chart, ChartState, Item, Set};
 use crate::app::App;
+use crate::changes::{Changes, Line, Open};
 use crate::i18n::{nt, tr, trf, trm};
 use crate::icons::ph;
 use crate::motion::{self, lerp_color, with_alpha};
@@ -177,9 +178,15 @@ pub struct Front {
     world_sort: Option<(Col, bool)>,
     /// What was worked out from the market's board, on what it came from.
     digest: Option<(u64, Arc<Digest>)>,
+    /// What has changed, on what it came from.
+    changes: Option<(ChangesKey, Arc<Changes>)>,
     /// Where last frame drew what a click opens (tests click them).
     pub(crate) drawn: Vec<(String, Rect)>,
 }
+
+/// When the world board dates from, the market's prices (as its digest's
+/// key), when the readings date from, and the language.
+type ChangesKey = (i64, Option<u64>, (i64, i64), &'static str);
 
 /// A market's numbers for one period, kept until its prices change.
 pub(crate) struct Digest {
@@ -235,6 +242,8 @@ enum Go {
     World(Option<Class>),
     Charts(Chart),
     News,
+    /// A stored series' chart.
+    Series(String),
     Link(String),
 }
 
@@ -250,7 +259,7 @@ fn last_text(r: &Row) -> String {
 }
 
 /// Its change: percent, or basis points for a yield.
-fn change_text(r: &Row, p: Period) -> String {
+pub(crate) fn change_text(r: &Row, p: Period) -> String {
     if r.is_yield() {
         crate::format::bp(r.points(p))
     } else {
@@ -643,6 +652,119 @@ fn draw_facts(ui: &mut Ui, t: &Theme, r: Rect, facts: Vec<Fact>, drawn: &mut Vec
         let what = crate::format::elide_to(pr, &f.what, &wf, v.left() - 20.0 - l.right());
         pr.text(pos2(v.left() - 10.0, y), Align2::RIGHT_CENTER, what, wf, t.text);
         drawn.push((format!("fact:{}", f.label), row));
+    }
+    go
+}
+
+/// In "What has changed": a column's title, a line, the gap between
+/// columns.
+const CHANGE_HEAD: f32 = 24.0;
+const CHANGE_ROW: f32 = 38.0;
+const CHANGE_GAP: f32 = 28.0;
+
+fn change_parts(c: &Changes) -> Vec<(&str, &[Line])> {
+    [
+        (tr("Unusual moves"), &c.moves[..]),
+        (tr("New data"), &c.data[..]),
+        (tr("At an extreme"), &c.extremes[..]),
+    ]
+    .into_iter()
+    .filter(|p| !p.1.is_empty())
+    .collect()
+}
+
+/// Columns side by side in `width`, and how many are one under another.
+fn change_grid(parts: usize, width: f32) -> (usize, usize) {
+    let fit = ((width + CHANGE_GAP) / (250.0 + CHANGE_GAP)) as usize;
+    let cols = fit.clamp(1, parts.max(1));
+    (cols, parts.div_ceil(cols))
+}
+
+/// The card's height with every line shown.
+fn changes_height(c: &Changes, width: f32) -> f32 {
+    let parts = change_parts(c);
+    let most = parts.iter().map(|p| p.1.len()).max().unwrap_or(1) as f32;
+    let deep = change_grid(parts.len(), width).1.max(1) as f32;
+    // The card's own margins, title included, and a hair for rounding.
+    49.0 + deep * (CHANGE_HEAD + most * CHANGE_ROW)
+}
+
+/// What has changed, a column each for prices, new readings and series
+/// at an edge; one with nothing to say leaves its room to the others.
+fn draw_changes(
+    ui: &mut Ui,
+    t: &Theme,
+    r: Rect,
+    c: &Changes,
+    waiting: bool,
+    drawn: &mut Vec<(String, Rect)>,
+) -> Option<Go> {
+    let parts = change_parts(c);
+    if parts.is_empty() {
+        if waiting {
+            let s = Rect::from_center_size(r.center(), vec2(20.0, 20.0));
+            ui.put(s, egui::Spinner::new().size(18.0).color(t.text3));
+        } else {
+            let text = tr("Nothing out of the ordinary.");
+            let f = theme::regular(12.5);
+            ui.painter().text(r.center(), Align2::CENTER_CENTER, text, f, t.text3);
+        }
+        return None;
+    }
+    // Side by side where they fit, one under another where they don't.
+    let (cols, deep) = change_grid(parts.len(), r.width());
+    let wd = (r.width() - CHANGE_GAP * (cols as f32 - 1.0)) / cols as f32;
+    let h = r.height() / deep as f32;
+    let mut go = None;
+    for (k, (title, lines)) in parts.iter().enumerate() {
+        let at = r.min + vec2((k % cols) as f32 * (wd + CHANGE_GAP), (k / cols) as f32 * h);
+        let title_f = theme::regular(12.0);
+        ui.painter().text(at, Align2::LEFT_TOP, *title, title_f, t.text3);
+        let fit = (((h - CHANGE_HEAD) / CHANGE_ROW) as usize).max(1);
+        for (n, line) in lines.iter().take(fit).enumerate() {
+            let row = Rect::from_min_size(
+                at + vec2(0.0, CHANGE_HEAD + n as f32 * CHANGE_ROW),
+                vec2(wd, CHANGE_ROW),
+            );
+            if row_button(ui, t, row, Id::new(("front-change", k, n))) {
+                go = Some(match &line.open {
+                    Open::Symbol(s) => Go::Symbol(s.clone()),
+                    Open::Series(s) => Go::Series(opentern_data::board::chart_symbol(s.id, s.view)),
+                });
+            }
+            let pr = ui.painter();
+            let (nf, wf) = (theme::medium(12.5), theme::regular(11.5));
+            let v = pr.text(
+                pos2(row.right(), row.top() + 11.0),
+                Align2::RIGHT_CENTER,
+                &line.value,
+                nf.clone(),
+                sign_color(t, line.sign),
+            );
+            let name = crate::format::elide_to(pr, &line.name, &nf, v.left() - 12.0 - row.left());
+            let n = pr.text(
+                pos2(row.left(), row.top() + 11.0),
+                Align2::LEFT_CENTER,
+                name,
+                nf,
+                t.text,
+            );
+            let room = v.left() - 12.0 - n.right() - 8.0;
+            if !line.place.is_empty() && room > 40.0 {
+                let place = crate::format::elide_to(pr, &line.place, &wf, room);
+                let at = pos2(n.right() + 8.0, row.top() + 11.5);
+                pr.text(at, Align2::LEFT_CENTER, place, wf.clone(), t.text3);
+            }
+            let what = crate::format::elide_to(pr, &line.what, &wf, row.width());
+            pr.text(
+                pos2(row.left(), row.top() + 27.0),
+                Align2::LEFT_CENTER,
+                what,
+                wf,
+                t.text2,
+            );
+            drawn.push((format!("change:{}", line.name), row));
+        }
     }
     go
 }
@@ -1099,6 +1221,7 @@ fn draw_movers(
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Card {
     Facts,
+    Changes,
     Markets,
     Sectors,
     Movers,
@@ -1108,9 +1231,10 @@ enum Card {
     Returns,
 }
 
-const CARDS: [(Card, usize); 8] = [
+const CARDS: [(Card, usize); 9] = [
     (Card::Facts, 1),
     (Card::Markets, 2),
+    (Card::Changes, 3),
     (Card::Sectors, 1),
     (Card::Movers, 1),
     (Card::Breadth, 1),
@@ -1120,9 +1244,10 @@ const CARDS: [(Card, usize); 8] = [
 ];
 
 /// With two columns, in an order that leaves no half-empty row.
-const CARDS_TWO: [(Card, usize); 8] = [
+const CARDS_TWO: [(Card, usize); 9] = [
     (Card::Facts, 1),
     (Card::Sectors, 1),
+    (Card::Changes, 2),
     (Card::Markets, 2),
     (Card::Movers, 1),
     (Card::Breadth, 1),
@@ -1213,6 +1338,7 @@ impl App {
         match go {
             Go::Symbol(s) => self.open_symbol_synced(s),
             Go::News => self.research.page = Page::News,
+            Go::Series(symbol) => self.open_series(&symbol),
             Go::Link(url) => crate::app::open_url(&url),
             Go::Sector(s) => {
                 self.overview.sector = Some(s);
@@ -1275,6 +1401,7 @@ impl App {
     /// The summary: what matters first.
     pub(crate) fn front_page(&mut self, ui: &mut Ui, t: &Theme) {
         self.poll_front(ui.ctx());
+        self.research_poll(ui.ctx());
         self.front.drawn.clear();
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
@@ -1332,12 +1459,18 @@ impl App {
         let tile_h = 74.0;
         let tiles_h = tile_rows * (tile_h + 8.0) + 4.0;
         let rows = rows_of(cols);
+        let digest = self.digest();
+        let changes = self.changes();
         // Two rows of cards to a screen where there's room for them.
         let card_h = ((view_h - tiles_h - gap * 2.0) / 2.0).clamp(290.0, 360.0);
-        let total = tiles_h + rows.len() as f32 * (card_h + gap);
+        // What has changed takes the room it needs: a quiet day is short.
+        let span = |row: &[(Card, usize)]| match row {
+            [(Card::Changes, _)] => changes_height(&changes, width - 24.0).min(card_h),
+            _ => card_h,
+        };
+        let total = tiles_h + rows.iter().map(|r| span(r) + gap).sum::<f32>();
         let (all, _) = ui.allocate_exact_size(vec2(width, total), Sense::hover());
         let world = self.front.world.clone();
-        let digest = self.digest();
         let mut go = None;
 
         for (k, id) in TILES.iter().take(tiles).enumerate() {
@@ -1350,14 +1483,15 @@ impl App {
             }
         }
 
-        for (n, row) in rows.iter().enumerate() {
-            let y = all.top() + tiles_h + n as f32 * (card_h + gap);
+        let mut y = all.top() + tiles_h;
+        for row in &rows {
+            let h = span(row);
             let units: usize = row.iter().map(|x| x.1).sum();
             let unit = (width - gap * (units as f32 - 1.0)) / units as f32;
             let mut x = all.left();
             for (which, span) in row {
                 let wd = unit * *span as f32 + gap * (*span as f32 - 1.0);
-                let r = Rect::from_min_size(pos2(x, y), vec2(wd, card_h));
+                let r = Rect::from_min_size(pos2(x, y), vec2(wd, h));
                 x += wd + gap;
                 if ui.is_rect_visible(r)
                     && let Some(g) = self.front_card(ui, t, r, *which, world.as_ref(), digest.as_deref())
@@ -1365,6 +1499,7 @@ impl App {
                     go = Some(g);
                 }
             }
+            y += h + gap;
         }
         go
     }
@@ -1431,6 +1566,7 @@ impl App {
         };
         let (title, note, page) = match which {
             Card::Facts => (tr("At a glance"), tr(p.label()), None),
+            Card::Changes => (tr("What has changed"), "", None),
             Card::Markets => (
                 tr("Stock markets"),
                 own(Chart::Performance),
@@ -1450,6 +1586,10 @@ impl App {
         }
         if which == Card::News {
             return self.news_card(ui, t, inner);
+        }
+        if which == Card::Changes {
+            let c = self.changes();
+            return draw_changes(ui, t, inner, &c, world.is_none(), &mut self.front.drawn);
         }
         let from_world = matches!(which, Card::Markets | Card::Assets);
         let missing = if from_world { world.is_none() } else { digest.is_none() };
@@ -1524,8 +1664,34 @@ impl App {
                 None
             }
             // Drawn above: it needs no prices.
-            Card::News => None,
+            Card::News | Card::Changes => None,
         }
+    }
+
+    /// What has changed, worked out again when prices or readings come in.
+    fn changes(&mut self) -> Arc<Changes> {
+        let loaded = self.research.loaded.clone();
+        let world = self.front.world.as_ref();
+        let key = (
+            world.map_or(0, |x| x.at),
+            self.front.digest.as_ref().map(|d| d.0),
+            loaded.as_ref().map_or((0, 0), |l| l.stamp),
+            crate::i18n::current().code(),
+        );
+        if let Some((k, c)) = &self.front.changes
+            && *k == key
+        {
+            return c.clone();
+        }
+        let c = Arc::new(Changes::of(
+            world,
+            self.overview.boards.get(&self.overview.market),
+            loaded.as_ref().map(|l| &l.readings),
+            &self.research.seen,
+            jiff::Timestamp::now().as_millisecond(),
+        ));
+        self.front.changes = Some((key, c.clone()));
+        c
     }
 
     /// The newest official headlines, as many as fit.

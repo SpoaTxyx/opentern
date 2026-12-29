@@ -275,8 +275,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 semanas"
 
+msgid "52-week high"
+msgstr "Máxima de 52 semanas"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "máximas de 52 semanas {0} · mínimas {1}"
+
+msgid "52-week low"
+msgstr "Mínima de 52 semanas"
 
 msgid "6M return"
 msgstr "Retorno 6M"
@@ -417,6 +423,9 @@ msgstr "Acima da média de 200 dias"
 
 msgid "Above their 50-day average"
 msgstr "Acima da média de 50 dias"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Acima de {0}% dos últimos dez anos"
 
 msgid "Absolute"
 msgstr "Absoluto"
@@ -780,6 +789,9 @@ msgstr "Na máxima / mínima de 52 semanas"
 msgid "At a glance"
 msgstr "Em resumo"
 
+msgid "At an extreme"
+msgstr "Em um extremo"
+
 msgid "Athens"
 msgstr "Atenas"
 
@@ -1046,6 +1058,9 @@ msgstr "Belgrado"
 
 msgid "Below"
 msgstr "Abaixo"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Abaixo de {0}% dos últimos dez anos"
 
 msgid "Berchtold's Day"
 msgstr "Dia de Berchtold"
@@ -5200,6 +5215,9 @@ msgstr "Nova conta"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Novo canal criado. Assine-o no aplicativo ntfy; o antigo para de funcionar."
 
+msgid "New data"
+msgstr "Dados novos"
+
 msgid "New folder"
 msgstr "Nova pasta"
 
@@ -5510,6 +5528,9 @@ msgstr "Nada mais recente chegou há algum tempo"
 
 msgid "Nothing on the chart yet"
 msgstr "Nada no gráfico ainda"
+
+msgid "Nothing out of the ordinary."
+msgstr "Nada fora do normal."
 
 msgid "Nothing to chart yet"
 msgstr "Nada para mostrar ainda"
@@ -8790,6 +8811,9 @@ msgstr "Até eu parar"
 msgid "Untitled"
 msgstr "Sem título"
 
+msgid "Unusual moves"
+msgstr "Movimentos fora do normal"
+
 msgid "Up"
 msgstr "Alta"
 
@@ -9179,6 +9203,9 @@ msgstr "O que você negocia?"
 
 msgid "What fired opens its chart"
 msgstr "O alerta disparado abre seu gráfico"
+
+msgid "What has changed"
+msgstr "O que mudou"
 
 msgid "What is connected, when it last synced, and your keys on this PC only"
 msgstr "O que está conectado, quando sincronizou por último, e suas chaves só neste PC"
@@ -9764,6 +9791,9 @@ msgstr "{0} símbolos em {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} símbolos em {took}; {1} não rodaram."
+
+msgid "{0} times its usual day"
+msgstr "{0} vezes um dia normal"
 
 msgid "{0} up"
 msgstr "{0} sobem"

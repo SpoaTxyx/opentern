@@ -275,8 +275,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 недели"
 
+msgid "52-week high"
+msgstr "Максимум за 52 недели"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "максимумы 52 недель {0} · минимумы {1}"
+
+msgid "52-week low"
+msgstr "Минимум за 52 недели"
 
 msgid "6M return"
 msgstr "Доходность 6М"
@@ -417,6 +423,9 @@ msgstr "Выше 200-дневной средней"
 
 msgid "Above their 50-day average"
 msgstr "Выше 50-дневной средней"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Выше {0}% значений за десять лет"
 
 msgid "Absolute"
 msgstr "Абсолютное"
@@ -780,6 +789,9 @@ msgstr "На максимуме / минимуме за 52 недели"
 msgid "At a glance"
 msgstr "Коротко"
 
+msgid "At an extreme"
+msgstr "На крайних значениях"
+
 msgid "Athens"
 msgstr "Афины"
 
@@ -1046,6 +1058,9 @@ msgstr "Белград"
 
 msgid "Below"
 msgstr "Под линией"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Ниже {0}% значений за десять лет"
 
 msgid "Berchtold's Day"
 msgstr "День Берхтольда"
@@ -5200,6 +5215,9 @@ msgstr "Новый счёт"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Создан новый канал. Подпишитесь на него в приложении ntfy; старый перестанет работать."
 
+msgid "New data"
+msgstr "Новые данные"
+
 msgid "New folder"
 msgstr "Новая папка"
 
@@ -5510,6 +5528,9 @@ msgstr "Новых данных давно не было"
 
 msgid "Nothing on the chart yet"
 msgstr "На графике пока ничего нет"
+
+msgid "Nothing out of the ordinary."
+msgstr "Ничего необычного."
 
 msgid "Nothing to chart yet"
 msgstr "Пока нечего показать"
@@ -8790,6 +8811,9 @@ msgstr "Пока не остановлю"
 msgid "Untitled"
 msgstr "Без названия"
 
+msgid "Unusual moves"
+msgstr "Необычные движения"
+
 msgid "Up"
 msgstr "Вверх"
 
@@ -9179,6 +9203,9 @@ msgstr "Чем вы торгуете?"
 
 msgid "What fired opens its chart"
 msgstr "Сработавшее оповещение открывает свой график"
+
+msgid "What has changed"
+msgstr "Что изменилось"
 
 msgid "What is connected, when it last synced, and your keys on this PC only"
 msgstr "Что подключено, когда была последняя синхронизация, и ваши ключи только на этом ПК"
@@ -9764,6 +9791,9 @@ msgstr "Символов: {0}, за {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "Символов: {0}, за {took}; не удалось: {1}."
+
+msgid "{0} times its usual day"
+msgstr "В {0} раза больше обычного дня"
 
 msgid "{0} up"
 msgstr "растут: {0}"

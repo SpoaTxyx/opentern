@@ -275,8 +275,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 semanas"
 
+msgid "52-week high"
+msgstr "Máximo de 52 semanas"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "máximos de 52 semanas {0} · mínimos {1}"
+
+msgid "52-week low"
+msgstr "Mínimo de 52 semanas"
 
 msgid "6M return"
 msgstr "Rentabilidad 6M"
@@ -417,6 +423,9 @@ msgstr "Por encima de su media de 200 días"
 
 msgid "Above their 50-day average"
 msgstr "Por encima de su media de 50 días"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Por encima del {0} % de sus últimos diez años"
 
 msgid "Absolute"
 msgstr "Absoluto"
@@ -780,6 +789,9 @@ msgstr "En máximo / mínimo de 52 semanas"
 msgid "At a glance"
 msgstr "De un vistazo"
 
+msgid "At an extreme"
+msgstr "En un extremo"
+
 msgid "Athens"
 msgstr "Atenas"
 
@@ -1046,6 +1058,9 @@ msgstr "Belgrado"
 
 msgid "Below"
 msgstr "Debajo"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Por debajo del {0} % de sus últimos diez años"
 
 msgid "Berchtold's Day"
 msgstr "Día de Berchtold"
@@ -5200,6 +5215,9 @@ msgstr "Cuenta nueva"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Canal nuevo creado. Suscríbete a él en la aplicación ntfy; el anterior deja de funcionar."
 
+msgid "New data"
+msgstr "Datos nuevos"
+
 msgid "New folder"
 msgstr "Carpeta nueva"
 
@@ -5510,6 +5528,9 @@ msgstr "Hace tiempo que no llega nada más nuevo"
 
 msgid "Nothing on the chart yet"
 msgstr "Aún no hay nada en el gráfico"
+
+msgid "Nothing out of the ordinary."
+msgstr "Nada fuera de lo normal."
 
 msgid "Nothing to chart yet"
 msgstr "Aún no hay nada que mostrar"
@@ -8790,6 +8811,9 @@ msgstr "Hasta que lo detenga"
 msgid "Untitled"
 msgstr "Sin título"
 
+msgid "Unusual moves"
+msgstr "Movimientos fuera de lo normal"
+
 msgid "Up"
 msgstr "Alcista"
 
@@ -9179,6 +9203,9 @@ msgstr "¿En qué operas?"
 
 msgid "What fired opens its chart"
 msgstr "Lo que saltó abre su gráfico"
+
+msgid "What has changed"
+msgstr "Qué ha cambiado"
 
 msgid "What is connected, when it last synced, and your keys on this PC only"
 msgstr "Qué está conectado, cuándo sincronizó por última vez y tus claves solo en este PC"
@@ -9764,6 +9791,9 @@ msgstr "{0} símbolos en {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} símbolos en {took}; {1} no se pudieron ejecutar."
+
+msgid "{0} times its usual day"
+msgstr "{0} veces lo que se mueve un día normal"
 
 msgid "{0} up"
 msgstr "{0} suben"

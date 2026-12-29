@@ -275,8 +275,14 @@ msgstr "50 SMA"
 msgid "52 weeks"
 msgstr "52 सप्ताह"
 
+msgid "52-week high"
+msgstr "52 हफ़्ते का उच्चतम"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
+
+msgid "52-week low"
+msgstr "52 हफ़्ते का न्यूनतम"
 
 msgid "6M return"
 msgstr "6 माह रिटर्न"
@@ -417,6 +423,9 @@ msgstr "अपने 200-दिन के औसत से ऊपर"
 
 msgid "Above their 50-day average"
 msgstr "अपने 50-दिन के औसत से ऊपर"
+
+msgid "Above {0}% of its last ten years"
+msgstr "पिछले दस साल के {0}% से ऊपर"
 
 msgid "Absolute"
 msgstr "निरपेक्ष"
@@ -780,6 +789,9 @@ msgstr "52 सप्ताह के उच्च / निम्न पर"
 msgid "At a glance"
 msgstr "एक नज़र में"
 
+msgid "At an extreme"
+msgstr "चरम पर"
+
 msgid "Athens"
 msgstr "एथेंस"
 
@@ -1046,6 +1058,9 @@ msgstr "बेलग्रेड"
 
 msgid "Below"
 msgstr "नीचे"
+
+msgid "Below {0}% of its last ten years"
+msgstr "पिछले दस साल के {0}% से नीचे"
 
 msgid "Berchtold's Day"
 msgstr "बेर्श्टोल्ड दिवस"
@@ -5200,6 +5215,9 @@ msgstr "नया खाता"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "नया चैनल बन गया। ntfy ऐप में इसकी सदस्यता लें; पुराना काम करना बंद कर देगा।"
 
+msgid "New data"
+msgstr "नया डेटा"
+
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
 
@@ -5510,6 +5528,9 @@ msgstr "कुछ समय से कुछ नया नहीं आया"
 
 msgid "Nothing on the chart yet"
 msgstr "चार्ट पर अभी कुछ नहीं"
+
+msgid "Nothing out of the ordinary."
+msgstr "कुछ असामान्य नहीं।"
 
 msgid "Nothing to chart yet"
 msgstr "अभी दिखाने को कुछ नहीं"
@@ -8790,6 +8811,9 @@ msgstr "जब तक मैं रोकूँ नहीं"
 msgid "Untitled"
 msgstr "शीर्षकहीन"
 
+msgid "Unusual moves"
+msgstr "असामान्य चालें"
+
 msgid "Up"
 msgstr "ऊपर"
 
@@ -9179,6 +9203,9 @@ msgstr "आप क्या ट्रेड करते हैं?"
 
 msgid "What fired opens its chart"
 msgstr "जो अलर्ट बजा, उसका चार्ट खुलता है"
+
+msgid "What has changed"
+msgstr "क्या बदला"
 
 msgid "What is connected, when it last synced, and your keys on this PC only"
 msgstr "क्या जुड़ा है, आख़िरी बार कब सिंक हुआ, और आपकी कुंजियाँ केवल इस PC पर"
@@ -9764,6 +9791,9 @@ msgstr "{took} में {0} सिंबल।"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} में {0} सिंबल; {1} नहीं चल सके।"
+
+msgid "{0} times its usual day"
+msgstr "आम दिन से {0} गुना"
 
 msgid "{0} up"
 msgstr "{0} ऊपर"
