@@ -553,6 +553,9 @@ msgstr "सक्रिय पते"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "पहले चार्ट पर स्ट्रैटेजी जोड़ें। स्ट्रैटेजी वह स्क्रिप्ट है जो strategy(…) से शुरू होती है।"
 
+msgid "Add a trade"
+msgstr "सौदा जोड़ें"
+
 msgid "Add alert at {0}"
 msgstr "{0} पर अलर्ट जोड़ें"
 
@@ -588,6 +591,9 @@ msgstr "वॉचलिस्ट में जोड़ें"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "वॉचलिस्ट में जोड़ें (Shift+Enter)"
+
+msgid "Add what you own to see how it does"
+msgstr "जो आपके पास है उसे जोड़ें और देखें कैसा चल रहा है"
 
 #, message
 msgid "Added {file} to the chart."
@@ -954,6 +960,9 @@ msgstr "औसत ट्रू रेंज (ATR)"
 msgid "Average cost of holders, $"
 msgstr "धारकों की औसत लागत, $"
 
+msgid "Average paid"
+msgstr "औसत खरीद कीमत"
+
 msgid "Average {0}"
 msgstr "औसत {0}"
 
@@ -1191,6 +1200,9 @@ msgstr "सर्वोत्तम: {0}  →  {1} ({2}), {3} ट्रेड"
 msgid "Beta"
 msgstr "बीटा"
 
+msgid "Beta to the S&P 500"
+msgstr "S&P 500 के मुकाबले बीटा"
+
 msgid "Bets against US stocks (short interest) and trading outside exchanges"
 msgstr ""
 
@@ -1419,8 +1431,14 @@ msgstr ""
 msgid "By change"
 msgstr "बदलाव के अनुसार"
 
+msgid "By currency"
+msgstr "मुद्रा के अनुसार"
+
 msgid "By industry"
 msgstr "उद्योग के अनुसार"
+
+msgid "By type"
+msgstr "प्रकार के अनुसार"
 
 msgid "By weight"
 msgstr "वज़न के अनुसार"
@@ -2315,6 +2333,9 @@ msgstr "कंपनी के सभी शेयर गिनता है।"
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "NSE की तरह केवल आम लोगों के ट्रेड योग्य शेयर गिनता है।"
 
+msgid "Counts when each amount went in and out"
+msgstr "हर रकम कब आई और गई, यह गिनता है"
+
 msgid "Create"
 msgstr "बनाएँ"
 
@@ -2553,6 +2574,9 @@ msgstr "निर्णय फ्रैंकफर्ट समय 14:15 पर
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "गहरी परतें, बारीक किनारे, ताज़ा हरा रंग, और डार्क व लाइट दोनों में नए सिरे से बने डायलॉग, मेन्यू और कंट्रोल।"
+
+msgid "Deepest fall"
+msgstr "सबसे बड़ी गिरावट"
 
 msgid "Default"
 msgstr "डिफ़ॉल्ट"
@@ -2928,6 +2952,9 @@ msgstr "अलर्ट संपादित करें"
 
 msgid "Edit index"
 msgstr "सूचकांक संपादित करें"
+
+msgid "Edit trade"
+msgstr "सौदा बदलें"
 
 msgid "Efficiency"
 msgstr "दक्षता"
@@ -3655,6 +3682,9 @@ msgstr "@BotFather से"
 msgid "From a file"
 msgstr "फ़ाइल से"
 
+msgid "From a high to the low after it"
+msgstr "ऊपरी स्तर से उसके बाद के निचले स्तर तक"
+
 msgid "Full Moon"
 msgstr "पूर्णिमा"
 
@@ -3700,6 +3730,12 @@ msgstr "GDP"
 
 msgid "GDP, quarterly"
 msgstr "GDP, तिमाही"
+
+msgid "Gain"
+msgstr "लाभ"
+
+msgid "Gain %"
+msgstr "लाभ %"
 
 msgid "Gainers"
 msgstr "बढ़त वाले"
@@ -4086,6 +4122,9 @@ msgstr "भाव अपने 200-दिन औसत से कितना �
 msgid "How far the price is above or below its 50-day average"
 msgstr "भाव अपने 50-दिन औसत से कितना ऊपर या नीचे है"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "पिछले साल सूचकांक के हर 1% पर आज की होल्डिंग कितनी हिली"
+
 msgid "How large speculators are positioned in 12 US futures: indices, bonds, currencies, Bitcoin, gold, oil and gas"
 msgstr ""
 
@@ -4109,6 +4148,9 @@ msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the return swings in a year"
+msgstr "एक साल में रिटर्न कितना ऊपर-नीचे होता है"
 
 msgid "How often"
 msgstr "कितनी बार"
@@ -4364,6 +4406,9 @@ msgstr "इस्तांबुल"
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "यह Binance और Coinbase के स्पॉट मूल्य और गतिविधियाँ, ECB और Eurostat श्रृंखलाएँ, Coin Metrics BTC/ETH श्रृंखलाएँ और निर्धारित मैक्रो घटनाएँ (केंद्रीय बैंक निर्णय, बड़ी रिलीज़ और FRED कैलेंडर तारीखें) घटना से पहले, उसी समय या बाद में सूचना के साथ देख सकता है। FRED श्रृंखलाएँ, BGeometrics, DeFiLlama, शेयर, सूचकांक, परपेचुअल, खींची गई रेखाएँ, संकेतक और स्क्रिप्ट केवल कंप्यूटर चालू रहने पर रहते हैं, और हर अलर्ट बताता है कि क्या लागू है।"
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "उस दिन यह {0} पर बंद हुआ। अगर उसके बाद स्प्लिट हुआ है, तो यूनिट और कीमत वैसे लिखें जैसे स्प्लिट के बाद होते।"
 
 msgid "It doesn't say whether its data can be kept: personal use only, without exporting."
 msgstr ""
@@ -5827,6 +5872,9 @@ msgstr "कोई कंपनी मेल नहीं खाती"
 msgid "No daily history for this symbol."
 msgstr "इस सिंबल का दैनिक इतिहास नहीं है।"
 
+msgid "No daily prices for it"
+msgstr "इसकी दैनिक कीमतें नहीं हैं"
+
 msgid "No dividends, splits or earnings"
 msgstr "कोई डिविडेंड, स्प्लिट या नतीजे नहीं"
 
@@ -6003,6 +6051,9 @@ msgstr ""
 
 msgid "Not available yet"
 msgstr ""
+
+msgid "Not counted: {0}"
+msgstr "गिना नहीं गया: {0}"
 
 msgid "Not downloaded yet"
 msgstr "अभी डाउनलोड नहीं हुआ"
@@ -6764,6 +6815,9 @@ msgstr "पोज़िशन का औसत भाव"
 msgid "Position size"
 msgstr "पोज़िशन का आकार"
 
+msgid "Positions"
+msgstr "पोज़िशन"
+
 msgid "Positions {0}"
 msgstr "पोज़िशन {0}"
 
@@ -6998,6 +7052,9 @@ msgstr "बैंगनी सूची"
 msgid "Pushed it up most"
 msgstr "सबसे ज़्यादा ऊपर ले गया"
 
+msgid "Put in"
+msgstr "लगाया गया"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "सर्वोत्तम इनपुट चार्ट की स्ट्रैटेजी पर लगाएँ"
 
@@ -7192,6 +7249,9 @@ msgstr "वास्तविक खुदरा बिक्री, वार�
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox खाते से भारतीय रियल-टाइम भाव। upstox.com/developer पर ऐप बनाकर उसका एक्सेस टोकन पेस्ट करें (अगली सुबह तक चलता है)।"
+
+msgid "Realised gain"
+msgstr "बुक किया लाभ"
 
 msgid "Realized"
 msgstr "प्राप्त"
@@ -8015,6 +8075,9 @@ msgstr "शेयर बायबैक"
 msgid "Share of bank loans not being repaid in Spain (non-performing loans)"
 msgstr ""
 
+msgid "Share of the risk"
+msgstr "जोखिम में हिस्सा"
+
 msgid "Shares, average"
 msgstr "शेयर, औसत"
 
@@ -8183,6 +8246,9 @@ msgstr "चांदी"
 
 msgid "Silver, $ an ounce"
 msgstr "चांदी, $ प्रति औंस"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "पहले सौदे से, आने या जाने वाले पैसे को लाभ गिने बिना। लाभांश शामिल नहीं।"
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "{0} से: {1} से {2} तक; {3}% रीडिंग से ऊपर"
@@ -8771,6 +8837,9 @@ msgstr "यह भाव मान्य नहीं है।"
 msgid "That watchlist has no symbols."
 msgstr "उस वॉचलिस्ट में कोई सिंबल नहीं है।"
 
+msgid "That's more than you held on that day."
+msgstr "यह उस दिन आपके पास जितना था उससे ज़्यादा है।"
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "प्रति विंडो {0} संयोजन हैं, ग्रिड की सीमा {1} से अधिक। रेंज घटाएँ या यादृच्छिक या बेज़ियन चुनें।"
@@ -8904,6 +8973,9 @@ msgstr ""
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr "रेखा कल से शुरू होगी"
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -8928,6 +9000,9 @@ msgstr ""
 #, message
 msgid "The reply isn't a news feed."
 msgstr "जवाब कोई न्यूज़ फ़ीड नहीं है।"
+
+msgid "The same money in the S&P 500"
+msgstr "वही पैसा S&P 500 में"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "वही, और कंप्यूटर में लॉग इन करने पर भी शुरू होता है, ताकि रीस्टार्ट के बाद अलर्ट चलते रहें।"
@@ -9519,6 +9594,15 @@ msgstr "यूनाइटेड किंगडम, नीति दर"
 msgid "United States"
 msgstr "अमेरिका"
 
+msgid "Units"
+msgstr "यूनिट"
+
+msgid "Units and prices in {0}"
+msgstr "यूनिट और कीमतें {0} में"
+
+msgid "Unrealised gain"
+msgstr "बिना बुक किया लाभ"
+
 msgid "Unrealized"
 msgstr "अप्राप्त"
 
@@ -9957,6 +10041,9 @@ msgstr ""
 msgid "What was here is saved in the backups folder."
 msgstr "पहले जो था वह बैकअप फ़ोल्डर में सहेजा है।"
 
+msgid "What was sold, the oldest units first"
+msgstr "जो बेचा गया, सबसे पुरानी यूनिट पहले"
+
 msgid "What's new"
 msgstr "नया क्या है"
 
@@ -10180,6 +10267,9 @@ msgstr "{0} तक का वर्ष"
 
 msgid "Yearly"
 msgstr "वार्षिक"
+
+msgid "Yearly return on your money"
+msgstr "आपके पैसे पर सालाना रिटर्न"
 
 msgid "Yearly, 1 or 2 years late."
 msgstr ""

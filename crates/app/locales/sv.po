@@ -553,6 +553,9 @@ msgstr "Aktiva adresser"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Lägg först till en strategi i diagrammet. En strategi är ett skript som börjar med strategy(…)."
 
+msgid "Add a trade"
+msgstr "Lägg till affär"
+
 msgid "Add alert at {0}"
 msgstr "Lägg till larm vid {0}"
 
@@ -588,6 +591,9 @@ msgstr "Lägg till i bevakningslistan"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Lägg till i bevakningslistan (Skift+Retur)"
+
+msgid "Add what you own to see how it does"
+msgstr "Lägg till det du äger för att se hur det går"
 
 #, message
 msgid "Added {file} to the chart."
@@ -954,6 +960,9 @@ msgstr "Genomsnittligt sant intervall (ATR)"
 msgid "Average cost of holders, $"
 msgstr "Innehavarnas snittkostnad, $"
 
+msgid "Average paid"
+msgstr "Snittpris"
+
 msgid "Average {0}"
 msgstr "Snitt {0}"
 
@@ -1191,6 +1200,9 @@ msgstr "Bäst: {0}  →  {1} ({2}), {3} affärer"
 msgid "Beta"
 msgstr "Beta"
 
+msgid "Beta to the S&P 500"
+msgstr "Beta mot S&P 500"
+
 msgid "Bets against US stocks (short interest) and trading outside exchanges"
 msgstr ""
 
@@ -1419,8 +1431,14 @@ msgstr "Köpare mot säljare (taker)"
 msgid "By change"
 msgstr "Efter förändring"
 
+msgid "By currency"
+msgstr "Per valuta"
+
 msgid "By industry"
 msgstr "Per bransch"
+
+msgid "By type"
+msgstr "Per typ"
 
 msgid "By weight"
 msgstr "Efter vikt"
@@ -2315,6 +2333,9 @@ msgstr "Räknar alla bolagets aktier."
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "Räknar bara aktier som allmänheten kan handla, som NSE gör."
 
+msgid "Counts when each amount went in and out"
+msgstr "Räknar med när varje belopp gick in och ut"
+
 msgid "Create"
 msgstr "Skapa"
 
@@ -2553,6 +2574,9 @@ msgstr "Beslut kl. 14:15 Frankfurt-tid, presskonferens kl. 14:45."
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "Djupare lager, tunna kanter, en friskare grön, och dialoger, menyer och kontroller omritade så att de passar, i mörkt och ljust."
+
+msgid "Deepest fall"
+msgstr "Största fall"
 
 msgid "Default"
 msgstr "Standard"
@@ -2928,6 +2952,9 @@ msgstr "Redigera larm"
 
 msgid "Edit index"
 msgstr "Redigera index"
+
+msgid "Edit trade"
+msgstr "Redigera affär"
 
 msgid "Efficiency"
 msgstr "Effektivitet"
@@ -3655,6 +3682,9 @@ msgstr "Från @BotFather"
 msgid "From a file"
 msgstr "Från en fil"
 
+msgid "From a high to the low after it"
+msgstr "Från en topp till botten efter den"
+
 msgid "Full Moon"
 msgstr "Fullmåne"
 
@@ -3700,6 +3730,12 @@ msgstr "BNP"
 
 msgid "GDP, quarterly"
 msgstr "BNP, kvartalsvis"
+
+msgid "Gain"
+msgstr "Vinst"
+
+msgid "Gain %"
+msgstr "Vinst %"
 
 msgid "Gainers"
 msgstr "Vinnare"
@@ -4086,6 +4122,9 @@ msgstr "Hur långt priset är över eller under sitt 200-dagarsmedelvärde"
 msgid "How far the price is above or below its 50-day average"
 msgstr "Hur långt priset är över eller under sitt 50-dagarsmedelvärde"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "Hur mycket dagens innehav har rört sig per 1 % i indexet, det senaste året"
+
 msgid "How large speculators are positioned in 12 US futures: indices, bonds, currencies, Bitcoin, gold, oil and gas"
 msgstr ""
 
@@ -4109,6 +4148,9 @@ msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the return swings in a year"
+msgstr "Hur mycket avkastningen svänger på ett år"
 
 msgid "How often"
 msgstr "Hur ofta"
@@ -4364,6 +4406,9 @@ msgstr "Istanbul"
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "Den kan bevaka spotpriser och rörelser från Binance och Coinbase, serier från ECB och Eurostat, BTC/ETH-serier från Coin Metrics och schemalagda makrohandelser (centralbanksbeslut, stora publiceringar och datum i FRED-kalendern), med avisering före, vid eller efter händelsen. FRED-serier, BGeometrics, DeFiLlama, aktier, index, perpetuals, ritade linjer, indikatorer och skript stannar bara med datorn på, och varje larm säger vad som gäller."
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "Den dagen stängde den på {0}. Om det varit en split sedan dess, skriv antal och pris som de blir efter den."
 
 msgid "It doesn't say whether its data can be kept: personal use only, without exporting."
 msgstr ""
@@ -5827,6 +5872,9 @@ msgstr "Inget bolag matchar"
 msgid "No daily history for this symbol."
 msgstr "Ingen daglig historik för symbolen."
 
+msgid "No daily prices for it"
+msgstr "Inga dagliga kurser"
+
 msgid "No dividends, splits or earnings"
 msgstr "Inga utdelningar, splittar eller rapporter"
 
@@ -6003,6 +6051,9 @@ msgstr ""
 
 msgid "Not available yet"
 msgstr ""
+
+msgid "Not counted: {0}"
+msgstr "Räknas inte: {0}"
 
 msgid "Not downloaded yet"
 msgstr "Inte hämtat än"
@@ -6764,6 +6815,9 @@ msgstr "Positionens snittpris"
 msgid "Position size"
 msgstr "Positionsstorlek"
 
+msgid "Positions"
+msgstr "Positioner"
+
 msgid "Positions {0}"
 msgstr "Positioner {0}"
 
@@ -6998,6 +7052,9 @@ msgstr "Lila lista"
 msgid "Pushed it up most"
 msgstr "Lyfte mest"
 
+msgid "Put in"
+msgstr "Insatt"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Använd bästa indata i diagrammets strategi"
 
@@ -7192,6 +7249,9 @@ msgstr "Real detaljhandel, årligen"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Indiska realtidspriser med ett Upstox-konto. Skapa en app på upstox.com/developer och klistra in dess åtkomsttoken (den gäller till nästa morgon)."
+
+msgid "Realised gain"
+msgstr "Realiserad vinst"
 
 msgid "Realized"
 msgstr "Realiserat"
@@ -8015,6 +8075,9 @@ msgstr "Återköp av aktier"
 msgid "Share of bank loans not being repaid in Spain (non-performing loans)"
 msgstr ""
 
+msgid "Share of the risk"
+msgstr "Andel av risken"
+
 msgid "Shares, average"
 msgstr "Aktier, genomsnitt"
 
@@ -8183,6 +8246,9 @@ msgstr "Silver"
 
 msgid "Silver, $ an ounce"
 msgstr "Silver, $ per uns"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "Sedan första affären, utan att räkna insatta eller uttagna pengar som vinst. Utdelningar ingår inte."
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "Sedan {0}: från {1} till {2}; över {3}% av värdena"
@@ -8771,6 +8837,9 @@ msgstr "Priset är inte giltigt."
 msgid "That watchlist has no symbols."
 msgstr "Den bevakningslistan har inga symboler."
 
+msgid "That's more than you held on that day."
+msgstr "Det är mer än du hade den dagen."
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "Det blir {0} kombinationer per fönster, fler än rutnätets {1}. Minska intervallen eller använd Slumpmässig eller Bayesiansk."
@@ -8904,6 +8973,9 @@ msgstr ""
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr "Linjen börjar i morgon"
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -8928,6 +9000,9 @@ msgstr ""
 #, message
 msgid "The reply isn't a news feed."
 msgstr "Svaret är inget nyhetsflöde."
+
+msgid "The same money in the S&P 500"
+msgstr "Samma pengar i S&P 500"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "Samma sak, och den startar även när du loggar in på datorn, så att larmen fortsätter efter en omstart."
@@ -9519,6 +9594,15 @@ msgstr "Storbritannien, styrränta"
 msgid "United States"
 msgstr "USA"
 
+msgid "Units"
+msgstr "Antal"
+
+msgid "Units and prices in {0}"
+msgstr "Antal och priser i {0}"
+
+msgid "Unrealised gain"
+msgstr "Orealiserad vinst"
+
 msgid "Unrealized"
 msgstr "Orealiserat"
 
@@ -9957,6 +10041,9 @@ msgstr ""
 msgid "What was here is saved in the backups folder."
 msgstr "Det som fanns är sparat i mappen för säkerhetskopior."
 
+msgid "What was sold, the oldest units first"
+msgstr "Det som sålts, äldsta först"
+
 msgid "What's new"
 msgstr "Nyheter"
 
@@ -10180,6 +10267,9 @@ msgstr "År till {0}"
 
 msgid "Yearly"
 msgstr "Årsvis"
+
+msgid "Yearly return on your money"
+msgstr "Årlig avkastning på dina pengar"
 
 msgid "Yearly, 1 or 2 years late."
 msgstr ""
