@@ -21,7 +21,7 @@ const NAME_W: f32 = 190.0;
 const SPARK_W: f32 = 76.0;
 const COL_W: f32 = 82.0;
 /// Where the contact email for the SEC is kept.
-const CONTACT: &str = "sec-contact";
+pub(crate) const CONTACT: &str = "sec-contact";
 
 /// What the background thread brings: the list, a company, or why not.
 #[derive(Default)]
@@ -386,6 +386,7 @@ impl App {
                 ui.add_space(8.0);
                 if (w::button(ui, w::Kind::Primary, ok, None, tr("Save and try again")).clicked() || enter) && ok {
                     let _ = self.store.set_value(CONTACT, s.contact.trim());
+                    opentern_data::sec::set_contact(Some(s.contact.trim().to_string()));
                     again = true;
                 }
             } else {

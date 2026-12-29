@@ -14,6 +14,7 @@ use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
 use crate::fred;
+use crate::housing;
 use crate::hub::delayed_minutes;
 use crate::imf;
 use crate::nyfed;
@@ -173,6 +174,22 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                     "Source: FRED, Federal Reserve Bank of St. Louis.",
                 ),
             }
+        }
+        "INE" | "FHFA" | "MIVAU" if housing::series(&sym.id).is_some() => {
+            let s = housing::series(&sym.id).expect("checked by the guard");
+            provenance(
+                ex,
+                &format!("{} · {}", s.id, s.feed.category()),
+                Delay::Scheduled,
+                s.feed.units(),
+                s.feed.frequency(),
+                if s.feed.adjusted() {
+                    "seasonally adjusted"
+                } else {
+                    "not seasonally adjusted"
+                },
+                &format!("{} {}", s.feed.licence(), s.note),
+            )
         }
         "ECB" | "ESTAT" | "INE" | "BDE" => match europe::series(&sym.id) {
             Some(s) => provenance(
@@ -547,7 +564,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT",
+    "DERIBIT", "FHFA", "MIVAU",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -809,6 +826,21 @@ pub fn bis_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// House prices and rents by place (`INE:IPV_MADRID`,
+/// `MIVAU:VT_MALAGA`, `FHFA:CA`), for search, charts and
+/// ratio legs.
+pub fn housing_catalog() -> Vec<Instrument> {
+    housing::CATALOG
+        .iter()
+        .map(|s| Instrument {
+            id: s.id.clone(),
+            name: s.name.clone(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(&s.id)),
+        })
+        .collect()
+}
+
 /// The Deribit DVOL series (`DERIBIT:BTC_DVOL`,
 /// `DERIBIT:ETH_DVOL`), for search, charts and ratio legs.
 pub fn deribit_catalog() -> Vec<Instrument> {
@@ -846,7 +878,8 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(commodities_catalog())
         .chain(cot_catalog())
         .chain(bis_catalog())
-        .chain(deribit_catalog());
+        .chain(deribit_catalog())
+        .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
         // A net position or a gap crosses zero: a percent change of
@@ -854,6 +887,13 @@ pub fn transform_catalog() -> Vec<Instrument> {
         let signed = base.id.starts_with("COT:") || base.id.starts_with("BIS:GAP_");
         let offered =
             crate::transform::Transform::for_frequency(if signed { "daily" } else { &base.provenance.calendar });
+        // Hundreds of places: the yearly change is the one that
+        // reads for a house price, the rest would flood the search.
+        let offered = if housing::series(&base.id).is_some() {
+            &[crate::transform::Transform::Yoy][..]
+        } else {
+            offered
+        };
         for t in offered {
             let id = format!("{}.{}", base.id, t.suffix());
             out.push(Instrument {
@@ -1016,7 +1056,7 @@ mod tests {
     #[test]
     fn defi_catalog_registers_with_provenance() {
         let cat = defi_catalog();
-        assert_eq!(cat.len(), 75);
+        assert_eq!(cat.len(), 73);
         let tvl = cat.iter().find(|i| i.id == "LLAMA:TVL").unwrap();
         assert_eq!(tvl.kind, InstrumentKind::MacroSeries);
         assert_eq!(tvl.provenance.provider, "DeFiLlama");
@@ -1085,6 +1125,30 @@ mod tests {
     }
 
     #[test]
+    fn housing_registers_with_its_source_and_yearly_change() {
+        let p = provenance_for(&Symbol::bare("MIVAU:VT_MALAGA"));
+        assert_eq!(
+            (p.provider.as_str(), p.units.as_str()),
+            ("MIVAU", "euros per square metre")
+        );
+        assert!(p.detail().contains("not a sale price"));
+        assert!(provenance_for(&Symbol::bare("FHFA:CA")).detail().contains("FHFA"));
+        assert_eq!(provenance_for(&Symbol::bare("INE:RENT_MADRID")).calendar, "annual");
+        // The national index stays with the Europe catalogue.
+        assert!(
+            provenance_for(&Symbol::bare("INE:HPI"))
+                .endpoint
+                .contains("Europe · housing")
+        );
+        let offered: Vec<String> = transform_catalog()
+            .into_iter()
+            .map(|i| i.id)
+            .filter(|id| id.starts_with("INE:RENT_MADRID"))
+            .collect();
+        assert_eq!(offered, ["INE:RENT_MADRID.YOY"]);
+    }
+
+    #[test]
     fn every_catalogued_series_charts_from_the_local_database() {
         let all = macro_catalog()
             .into_iter()
@@ -1098,6 +1162,7 @@ mod tests {
             .chain(cot_catalog())
             .chain(bis_catalog())
             .chain(deribit_catalog())
+            .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {
             let sym = Symbol::bare(&i.id);

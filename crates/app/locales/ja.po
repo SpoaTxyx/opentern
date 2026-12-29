@@ -248,6 +248,9 @@ msgstr "30年実質金利"
 msgid "3M return"
 msgstr "3か月リターン"
 
+msgid "5 years"
+msgstr "5年"
+
 msgid "5 years ago"
 msgstr "5年前"
 
@@ -654,6 +657,18 @@ msgstr "アンカー出来高プロファイル"
 msgid "Annotation tools"
 msgstr "注釈ツール"
 
+msgid "Answers"
+msgstr "応答あり"
+
+msgid "Answers · latest data {date}"
+msgstr "応答あり · 最新データ {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "応答あり、ただし最新データが古い: {date}"
+
+msgid "Answers, but with no data"
+msgstr "応答あり、ただしデータなし"
+
 msgid "Any alert() call"
 msgstr "任意のalert()呼び出し"
 
@@ -683,6 +698,9 @@ msgstr "すべてのチャートに適用"
 
 msgid "Apply to all charts in current workspace"
 msgstr "現在のワークスペースのすべてのチャートに適用"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "鑑定評価額（売買価格ではありません）、四半期"
 
 msgid "Apr"
 msgstr "4月"
@@ -1466,6 +1484,9 @@ msgstr "チャット ID"
 msgid "Chatham Islands"
 msgstr "チャタム諸島"
 
+msgid "Check every source"
+msgstr "すべてのデータ元を確認"
+
 msgid "Check for updates"
 msgstr "更新を確認"
 
@@ -1477,6 +1498,9 @@ msgstr "確認中"
 
 msgid "Checking the download"
 msgstr "ダウンロードを確認しています"
+
+msgid "Checking {done} of {total}"
+msgstr "確認中 {done} / {total}"
 
 msgid "Chg%"
 msgstr "変化%"
@@ -1841,6 +1865,9 @@ msgstr "画像をコピー"
 msgid "Copy price {0}"
 msgstr "価格 {0} をコピー"
 
+msgid "Copy report"
+msgstr "レポートをコピー"
+
 msgid "Copy secret"
 msgstr "シークレットをコピー"
 
@@ -1886,6 +1913,9 @@ msgstr "バックアップできませんでした"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "バックアップできませんでした: {e}"
+
+msgid "Couldn't be reached"
+msgstr "接続できませんでした"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "今は更新を確認できません。後でもう一度お試しください。"
@@ -2335,6 +2365,9 @@ msgstr "{f}を削除しました。"
 
 msgid "Delta"
 msgstr "デルタ"
+
+msgid "Demo mode asks no one"
+msgstr "デモモードでは確認しません"
 
 msgid "Denver"
 msgstr "デンバー"
@@ -3022,6 +3055,9 @@ msgstr "金融ストレス (カンザスシティ連銀)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融ストレス (セントルイス連銀)"
 
+msgid "Find a place"
+msgstr "場所を検索"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3495,8 +3531,8 @@ msgstr "時給、前年比"
 msgid "Hours"
 msgstr "時間"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "スペインと米国の家価格指数と比較対象（予定）"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "スペインの州・県別、米国の州・都市圏別の住宅価格と家賃"
 
 msgid "Household consumption, quarterly"
 msgstr "家計消費、前期比"
@@ -3768,8 +3804,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "このコンピューターに保存し、sec.govへのリクエスト時にのみ送ります。"
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "リクエストが拒否されました（エラー 403）。"
+
 msgid "Italic"
 msgstr "斜体"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "応答を読み取れませんでした。"
 
 msgid "JSON"
 msgstr ""
@@ -3969,6 +4013,9 @@ msgstr "最大勝ちトレード (総利益比 %)"
 
 msgid "Last"
 msgstr "現在値"
+
+msgid "Last 10 years"
+msgstr "過去10年"
 
 msgid "Last backup {when}"
 msgstr "前回のバックアップ {when}"
@@ -5122,6 +5169,9 @@ msgstr "保有ポジションはありません。"
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "その名前の場所はありません"
+
 msgid "No presets yet"
 msgstr "プリセットはまだありません"
 
@@ -5206,6 +5256,15 @@ msgstr "ノーフォーク島"
 
 msgid "Normal"
 msgstr "通常"
+
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "無料枠を使わないため未確認 · 前回の同期に失敗: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "無料枠を使わないため未確認 · 前回の同期 {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "無料枠を使わないため未確認 · 未同期"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -5853,11 +5912,17 @@ msgstr "ピボットの足数"
 msgid "Pivots timeframe"
 msgstr "ピボットの時間枠"
 
+msgid "Place"
+msgstr "場所"
+
 msgid "Placed"
 msgstr "発注時刻"
 
 msgid "Placement"
 msgstr "配置"
+
+msgid "Places rising, 1 year"
+msgstr "上昇した場所、1年"
 
 msgid "Planned"
 msgstr "予定"
@@ -6291,6 +6356,9 @@ msgstr "やり直す"
 msgid "Refresh"
 msgstr "更新"
 
+msgid "Refused the key"
+msgstr "キーが拒否されました"
+
 msgid "Regenerate channel"
 msgstr "チャンネルを再生成"
 
@@ -6399,6 +6467,9 @@ msgstr "名前を変更"
 
 msgid "Renko"
 msgstr "練行足"
+
+msgid "Rent index, yearly"
+msgstr "家賃指数、年次"
 
 msgid "Reopen closed workspace"
 msgstr "閉じたワークスペースを再度開く"
@@ -6682,6 +6753,12 @@ msgstr "SOPR、短期保有者"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "サーム・ルール (0.50が警報)"
 
+msgid "Sale price index, quarterly"
+msgstr "売買価格指数、四半期"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "売買価格指数、季節調整済み、四半期"
+
 msgid "Same % scale"
 msgstr "同じ%スケール"
 
@@ -6738,6 +6815,9 @@ msgstr "レイアウトを保存"
 
 msgid "Save links"
 msgstr "リンクを保存"
+
+msgid "Save report"
+msgstr "レポートを保存"
 
 msgid "Save template as"
 msgstr "テンプレートとして保存"
@@ -7310,6 +7390,15 @@ msgstr "大豆、$/トン"
 msgid "Spain"
 msgstr "スペイン"
 
+msgid "Spain · rents"
+msgstr "スペイン · 家賃"
+
+msgid "Spain · sale prices"
+msgstr "スペイン · 売買価格"
+
+msgid "Spain · €/m²"
+msgstr "スペイン · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -7513,6 +7602,9 @@ msgstr "ストラテジー設定 → スタイルで、取引の連結線とポ�
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリッページ、証拠金"
+
+msgid "Strongest, 1 year"
+msgstr "最も強い、1年"
 
 msgid "Style"
 msgstr "スタイル"
@@ -7806,6 +7898,9 @@ msgstr "ゲートウェイURLは https://localhost:5000 の形式です"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "インストールコマンドは接続が切れると再試行し、一時フォルダーがいっぱいのときは別の場所にダウンロードします。"
+
+msgid "The last download failed"
+msgstr "前回のダウンロードに失敗しました"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -8220,6 +8315,9 @@ msgstr "米財務省"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション、ローカルで算出した NY Fed の景気後退確率（NYFED:REC_PROB）。CME FedWatch、ICE MOVE、Cboe put/call は手動またはライセンス制のままです"
 
+msgid "US cities"
+msgstr "米国の都市"
+
 msgid "US crude stocks, barrels"
 msgstr "米国の原油在庫、バレル"
 
@@ -8246,6 +8344,9 @@ msgstr ""
 
 msgid "US recessions"
 msgstr "米国の景気後退"
+
+msgid "US states"
+msgstr "米国の州"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -8586,6 +8687,9 @@ msgstr "WTI原油、$"
 msgid "Waiting at this price"
 msgstr "この価格で待機中"
 
+msgid "Waiting for the first download"
+msgstr "最初のダウンロードを待っています"
+
 msgid "Waiting to buy"
 msgstr "買い待ち"
 
@@ -8633,6 +8737,9 @@ msgstr "ウォッチリスト"
 
 msgid "Weakening"
 msgstr "減速"
+
+msgid "Weakest, 1 year"
+msgstr "最も弱い、1年"
 
 msgid "Webhook"
 msgstr "Webhook"
@@ -8720,6 +8827,9 @@ msgstr "描画テンプレートを保存するときに「テキストを保持
 
 msgid "Whit Monday"
 msgstr "聖霊降臨祭の月曜日"
+
+msgid "Whole country, 1 year"
+msgstr "全国、1年"
 
 msgid "Why an alert didn't arrive"
 msgstr "アラートが届かなかった理由"
@@ -9068,6 +9178,12 @@ msgstr "{m} 分後"
 msgid "in {n} days"
 msgstr "{n}日後"
 
+msgid "last sync failed: {e}"
+msgstr "前回の同期に失敗: {e}"
+
+msgid "last sync {date}"
+msgstr "前回の同期 {date}"
+
 msgid "log"
 msgstr "対数"
 
@@ -9094,6 +9210,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "行数: {n}"
 
 msgid "sell"
 msgstr "売り"
@@ -9351,6 +9470,9 @@ msgstr "{file}はスクリプトではありません"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file}はスクリプトフォルダーにありません"
 
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "正常 {good} · 失敗 {bad} · 要確認 {warn} · キーなし {none}"
+
 msgid "{here} and above"
 msgstr "{here} 以上"
 
@@ -9463,8 +9585,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown}にはまだ保存データがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA、CryptoQuantには設定 → データプロバイダーの無料キーが必要です。ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury、CFTC COT、BIS、Deribitには不要です）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -9519,6 +9641,9 @@ msgstr "{title} {0} 価格"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved}個のスクリプトに未保存の変更があります。含めるには保存してください。"
+
+msgid "{up} of {total}"
+msgstr "{total}件中{up}件"
 
 #, message
 msgid "{what} placed."

@@ -3,7 +3,7 @@
 //! yield curves and a company's accounts. Reading the database happens on
 //! a background thread; the page draws the last thing read.
 
-mod company_page;
+pub(crate) mod company_page;
 mod curve_page;
 mod macro_page;
 pub mod recession;

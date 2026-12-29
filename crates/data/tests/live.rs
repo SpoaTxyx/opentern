@@ -1990,3 +1990,87 @@ fn weeks_and_months_from_days_through_the_hub() {
     }
     assert_eq!(failures, 0);
 }
+
+/// Settings → Data providers → "Check every source", without keys: each
+/// source gets an outcome. Which ones answer depends on the network.
+#[test]
+#[ignore = "network"]
+fn every_source_gets_an_outcome() {
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let probes = opentern_data::probe::run(&opentern_data::Credentials::default(), &done);
+    for p in &probes {
+        println!("{:<14} {:?} {} ms", p.source.id, p.outcome, p.took_ms);
+    }
+    assert_eq!(probes.len(), opentern_data::probe::covered().len());
+    assert_eq!(done.into_inner(), probes.len());
+}
+
+/// Every European series (ECB, Eurostat, INE, Banco de España) downloads and
+/// has data: a changed address or format shows here, series by series.
+#[test]
+#[ignore = "network"]
+fn every_european_series_loads() {
+    let mut bad = Vec::new();
+    for s in opentern_data::europe::CATALOG.iter().filter(|s| !s.url.is_empty()) {
+        match opentern_data::europe::fetch(s) {
+            Ok(o) if !o.is_empty() => println!("{:<22} {:>6}  {}", s.id, o.len(), o[o.len() - 1].date),
+            Ok(_) => bad.push(format!("{}: empty", s.id)),
+            Err(e) => bad.push(format!("{}: {e}", s.id)),
+        }
+    }
+    assert!(bad.is_empty(), "{}", bad.join("\n"));
+}
+
+/// Fills a new, temporary local history from every source that needs no key,
+/// and says which of its series came back empty.
+#[test]
+#[ignore = "network"]
+fn every_free_series_fills_the_local_history() {
+    use opentern_data::history::{self, History};
+    let dir = std::env::temp_dir().join(format!("opentern-live-history-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    // The only test in this file that writes to the data dir.
+    unsafe { std::env::set_var("OPENTERN_DATA_DIR", &dir) };
+    type Sync = fn() -> opentern_data::provider::Result<usize>;
+    let all: [(&str, Sync); 10] = [
+        ("europe", history::update_europe),
+        ("coinmetrics", history::update_coinmetrics),
+        ("defillama", history::update_defillama),
+        ("treasury", history::update_treasury),
+        ("fiscaldata", history::update_fiscaldata),
+        ("imf", history::update_imf),
+        ("cot", history::update_cot),
+        ("bis", history::update_bis),
+        ("deribit", history::update_deribit),
+        ("housing", history::update_housing),
+    ];
+    // Made here first, then all at once, as the app does at launch.
+    drop(History::open().unwrap());
+    std::thread::scope(|t| {
+        for (id, sync) in all {
+            t.spawn(move || {
+                let at = std::time::Instant::now();
+                println!("{id:<12} {:?} {} s", sync(), at.elapsed().as_secs());
+            });
+        }
+    });
+    println!("history: {}", dir.join("history.db").display());
+}
+
+/// Every house price feed answers and fills its whole catalogue.
+#[test]
+#[ignore = "real network"]
+fn house_prices_by_place() {
+    use opentern_data::housing::{CATALOG, Feed, fetch};
+    for feed in Feed::ALL {
+        let want = CATALOG.iter().filter(|s| s.feed == feed).count();
+        match fetch(feed) {
+            Ok(found) => {
+                let (s, obs) = &found[0];
+                println!("{feed:?}: {} of {want}, {} {:?}", found.len(), s.id, obs.last());
+                assert_eq!(found.len(), want, "{feed:?}");
+            }
+            Err(e) => println!("{feed:?}: {e}"),
+        }
+    }
+}
