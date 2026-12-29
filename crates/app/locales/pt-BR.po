@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · BCE, {day}"
+
 msgid "1 chart"
 msgstr "1 gráfico"
 
@@ -253,6 +256,9 @@ msgstr "SMA 200"
 
 msgid "200 requests a minute."
 msgstr ""
+
+msgid "2026 table"
+msgstr "Tabela de 2026"
 
 msgid "24-hour Volume"
 msgstr "Volume de 24 horas"
@@ -550,6 +556,12 @@ msgstr "Ativo"
 msgid "Active addresses"
 msgstr "Endereços ativos"
 
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Add a sale"
+msgstr "Adicionar venda"
+
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Adicione primeiro uma estratégia ao gráfico. Uma estratégia é um script que começa com strategy(…)."
 
@@ -831,6 +843,9 @@ msgstr ""
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "Valor de avaliação, não preço de venda, trimestral"
 
+msgid "Approval and plates"
+msgstr "Homologação e placas"
+
 msgid "Apr"
 msgstr "abr"
 
@@ -879,11 +894,20 @@ msgstr "Dia da Ascensão"
 msgid "Asia-Pacific"
 msgstr "Ásia-Pacífico"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "Pergunte à agência tributária se o CO₂ precisava ser medido: se sim e não puder ser comprovado, vale a alíquota mais alta."
+
 msgid "Asked at most twice a day."
 msgstr ""
 
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
+
+msgid "Asking price"
+msgstr "Preço pedido"
+
+msgid "Asking prices left out"
+msgstr "Sem os preços pedidos"
 
 msgid "Asks"
 msgstr "Vendas"
@@ -908,6 +932,9 @@ msgstr "Em um extremo"
 
 msgid "Athens"
 msgstr "Atenas"
+
+msgid "Auction"
+msgstr "Leilão"
 
 msgid "Aug"
 msgstr "ago"
@@ -1316,8 +1343,14 @@ msgstr "Inferior"
 msgid "Bought"
 msgstr "Comprado"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "Se comprado de um particular, sua região também pode cobrar imposto de transmissão. Não está nesta soma."
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "Comprado aqui por compradores agredindo as vendas, desde {since}"
+
+msgid "Bought in"
+msgstr "Comprado em"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "Comprado menos vendido aqui nos últimos {win}"
@@ -1510,6 +1543,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr ""
 
+msgid "Can't be shown"
+msgstr "Não comprovável"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "Não foi possível acessar o gateway da IBKR. Inicie-o e faça login."
 
@@ -1519,6 +1555,9 @@ msgstr "Não foi possível acessar o gateway da IBKR. Inicie o gateway Client Po
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "Não foi possível acessar {name}. Verifique sua conexão ou o proxy (Configurações → Geral)."
+
+msgid "Canada"
+msgstr "Canadá"
 
 msgid "Canada Day"
 msgstr "Dia do Canadá"
@@ -1552,6 +1591,9 @@ msgstr "Bens de capital"
 
 msgid "Capital spending"
 msgstr "Investimento em capital"
+
+msgid "Car"
+msgstr "Carro"
 
 msgid "Caracas"
 msgstr "Caracas"
@@ -1930,6 +1972,9 @@ msgstr "Recolher a legenda"
 msgid "Collapse toolbar"
 msgstr "Recolher barra de ferramentas"
 
+msgid "Collectors' piece for customs"
+msgstr "Peça de coleção para a alfândega"
+
 msgid "Colombo"
 msgstr "Colombo"
 
@@ -2161,6 +2206,9 @@ msgstr "Correlação"
 
 msgid "Correlation Coefficient"
 msgstr "Coeficiente de correlação"
+
+msgid "Cost in Spain"
+msgstr "Custo na Espanha"
 
 msgid "Costs"
 msgstr "Custos"
@@ -2472,6 +2520,12 @@ msgstr "Índices personalizados"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Personalizado: 7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "A alfândega decide se é peça de coleção: 30 anos ou mais, estado original, fora de produção e de interesse histórico."
+
+msgid "Customs duty"
+msgstr "Imposto de importação"
 
 msgid "Cyan"
 msgstr "Ciano"
@@ -3029,6 +3083,9 @@ msgstr "Digite o ID do chat do Telegram que receberá os alertas."
 msgid "Enter the change in %, more than 0."
 msgstr "Digite a variação em %, maior que 0."
 
+msgid "Enter the price to see the total"
+msgstr "Digite o preço para ver o total"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Valor da empresa sobre o EBITDA de doze meses. Para o índice: EV total sobre EBITDA total"
 
@@ -3094,6 +3151,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "Mercados europeus"
+
+msgid "European Union"
+msgstr "União Europeia"
 
 msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
 msgstr ""
@@ -3376,14 +3436,23 @@ msgstr "Estresse financeiro (OFR)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Estresse financeiro (Fed de St. Louis)"
 
+msgid "Find a car"
+msgstr "Buscar um carro"
+
 msgid "Find a company, industry or place"
 msgstr "Buscar empresa, setor ou lugar"
 
 msgid "Find a place"
 msgstr "Buscar um lugar"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "Procure o carro na tabela do Ministério da Fazenda; a idade é descontada aqui."
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "Primeiro registro"
 
 msgid "First trade"
 msgstr "Primeira operação"
@@ -4248,6 +4317,9 @@ msgstr "Numa janela estreita, os botões marcados saem primeiro, depois as outra
 msgid "In a pane of its own, below"
 msgstr "Em um painel próprio, abaixo"
 
+msgid "In euros"
+msgstr "Em euros"
+
 msgid "In-sample P&L"
 msgstr "L&P dentro da amostra"
 
@@ -4487,6 +4559,9 @@ msgstr "jan"
 msgid "January"
 msgstr "janeiro"
 
+msgid "Japan"
+msgstr "Japão"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4592,6 +4667,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
 
+msgid "Kilometres"
+msgstr "Quilômetros"
+
 msgid "King's Birthday"
 msgstr "Aniversário do Rei"
 
@@ -4600,6 +4678,9 @@ msgstr "Oscilador de Klinger"
 
 msgid "Know Sure Thing"
 msgstr "Know Sure Thing"
+
+msgid "Known"
+msgstr "Conhecido"
 
 msgid "Kolkata"
 msgstr "Calcutá"
@@ -4836,6 +4917,9 @@ msgstr "Linha com marcadores"
 
 msgid "Linear Regression Channel"
 msgstr "Canal de regressão linear"
+
+msgid "Link"
+msgstr "Link"
 
 msgid "Links saved."
 msgstr "Links salvos."
@@ -5118,6 +5202,9 @@ msgstr "MVRV, detentores de curto prazo"
 msgid "Macro"
 msgstr ""
 
+msgid "Made there, with proof of origin"
+msgstr "Fabricado lá, com prova de origem"
+
 #, message
 msgid "Made {name}."
 msgstr "{name} criada."
@@ -5332,14 +5419,23 @@ msgstr "Período da mediana"
 msgid "Median P&L"
 msgstr "L&P mediano"
 
+msgid "Median abroad"
+msgstr "Mediana no exterior"
+
 msgid "Median change"
 msgstr "Variação mediana"
+
+msgid "Median in Spain"
+msgstr "Mediana na Espanha"
 
 msgid "Median max drawdown"
 msgstr "Drawdown máximo mediano"
 
 msgid "Median of {0}"
 msgstr "Mediana de {0}"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "Mediana vendida na Espanha, {n} no seu registro"
 
 msgid "Memes"
 msgstr "Memes"
@@ -5719,6 +5815,9 @@ msgstr "Lucro líquido ÷ drawdown máximo"
 msgid "Never"
 msgstr "Nunca"
 
+msgid "Never had to be measured"
+msgstr "Sem medição obrigatória"
+
 msgid "New"
 msgstr "Novo"
 
@@ -5751,6 +5850,9 @@ msgstr "Dados novos"
 
 msgid "New folder"
 msgstr "Nova pasta"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "Novo para o IVA: menos de 6 meses ou até 6.000 km. O IVA é pago na Espanha; digite o preço sem o IVA do outro país."
 
 msgid "New home sales"
 msgstr "Vendas de imóveis novos"
@@ -5840,6 +5942,9 @@ msgstr "Nove idiomas além do inglês. Ele segue o do sistema; escolha outro em 
 msgid "Nine more drawing tools"
 msgstr "Mais nove ferramentas de desenho"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "Sem taxa do BCE para esta moeda nesse dia"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5877,6 +5982,9 @@ msgstr "Sem preços diários"
 
 msgid "No dividends, splits or earnings"
 msgstr "Sem dividendos, desdobramentos ou resultados"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "Isento só com prova de origem. Um carro europeu comprado lá paga 10 %."
 
 msgid "No false gaps after splits"
 msgstr "Sem lacunas falsas após desdobramentos"
@@ -5972,11 +6080,20 @@ msgstr "Sem problemas. Rodando no gráfico."
 msgid "No quiet time"
 msgstr "Sem tempo de silêncio"
 
+msgid "No recent ECB rate for this currency"
+msgstr "Sem taxa recente do BCE para esta moeda"
+
 msgid "No rounds match"
 msgstr "Nenhuma rodada corresponde"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Nenhum teste atendeu às condições (poucas operações, ou o script falhou)."
+
+msgid "No sales match"
+msgstr "Nenhuma venda corresponde"
+
+msgid "No sales written down yet"
+msgstr "Nenhuma venda anotada ainda"
 
 msgid "No script"
 msgstr "Sem script"
@@ -6186,11 +6303,20 @@ msgstr "Desligado: as alterações só ficam quando você salva o layout"
 msgid "Offering"
 msgstr "Oferta total"
 
+msgid "Official CO₂"
+msgstr "CO₂ oficial"
+
 msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
 msgstr ""
 
+msgid "Official price as new"
+msgstr "Preço oficial de novo"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Calendário oficial verificado em {0}; conhecido até {1}."
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "Valor oficial da tabela de 2026, menos o IVA e a matrícula atuais; podem valer os do ano do primeiro registro."
 
 msgid "Offset"
 msgstr "Deslocamento"
@@ -6461,6 +6587,9 @@ msgstr "Oslo"
 
 msgid "Other"
 msgstr "Outros"
+
+msgid "Other country"
+msgstr "Outro país"
 
 msgid "Our Lady of Aparecida"
 msgstr "Nossa Senhora Aparecida"
@@ -6896,6 +7025,9 @@ msgstr "Preço sobre esse custo (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "Preço sobre o lucro de doze meses. Para o índice: valor de mercado total sobre lucro total"
 
+msgid "Price paid"
+msgstr "Preço pago"
+
 msgid "Price range"
 msgstr "Faixa de preço"
 
@@ -6964,6 +7096,9 @@ msgstr ""
 
 msgid "Private rounds"
 msgstr "Rodadas privadas"
+
+msgid "Private sale"
+msgstr "Venda privada"
 
 msgid "Producer prices, yearly"
 msgstr "Preços ao produtor, anual"
@@ -7307,6 +7442,15 @@ msgstr "Regenerar canal"
 msgid "Regenerate secret"
 msgstr "Regenerar segredo"
 
+msgid "Region"
+msgstr "Região"
+
+msgid "Registration tax"
+msgstr "Imposto de matrícula"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "Imposto calculado sobre o preço pago. Com a data do primeiro registro e o preço da tabela oficial, costuma ser mais exato."
+
 msgid "Regression trend"
 msgstr "Tendência de regressão"
 
@@ -7632,6 +7776,9 @@ msgstr "Backups periódicos"
 msgid "Ruin at drawdown"
 msgstr "Ruína no drawdown"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "Regras lidas em {date}. É uma estimativa, não consultoria fiscal. Não cobre Canárias, Ceuta e Melilla, motos, motorhomes, isenções nem reduções."
+
 msgid "Run"
 msgstr "Rodar"
 
@@ -7712,6 +7859,9 @@ msgstr "Índice de preços de venda, trimestral"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Índice de preços de venda, com ajuste sazonal, trimestral"
+
+msgid "Sales log"
+msgstr "Registro de vendas"
 
 msgid "Same % scale"
 msgstr "Mesma escala %"
@@ -8313,6 +8463,9 @@ msgstr "Vendido e comprado"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "Vendido aqui por vendedores agredindo as compras, desde {since}"
 
+msgid "Sold in"
+msgstr "Vendido em"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "Vendeu {qty} {sym} a {price}"
@@ -8365,11 +8518,17 @@ msgstr "Fonte: SEC EDGAR, documentos da própria empresa. O quarto trimestre é 
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "Coreia do Sul"
+
 msgid "Soybeans, $ a tonne"
 msgstr "Soja, $ por tonelada"
 
 msgid "Spain"
 msgstr "Espanha"
+
+msgid "Spain against abroad"
+msgstr "Espanha frente ao exterior"
 
 msgid "Spain · rents"
 msgstr "Espanha · aluguéis"
@@ -8389,8 +8548,8 @@ msgstr "Mercados espanhóis"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars: what they cost here against their country of origin"
-msgstr ""
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "Carros especiais: quanto custa trazer um para a Espanha e um registro de vendas daqui e de fora"
 
 msgid "Special hours"
 msgstr "Horário especial"
@@ -8655,6 +8814,9 @@ msgstr "Mudar para o tema claro"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "Trocar de símbolo não reconecta mais a lista inteira, então as corretoras não bloqueiam você e os preços continuam chegando."
+
+msgid "Switzerland"
+msgstr "Suíça"
 
 msgid "Sydney"
 msgstr ""
@@ -9054,6 +9216,9 @@ msgstr "Já existe algo chamado {name} aí."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Não há livro de ofertas gratuito para este mercado. As corretoras de cripto têm."
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "Estas são as regras de 2026: confira o que mudou desde então."
+
 msgid "They download by themselves, no key needed."
 msgstr "São baixadas sozinhas, sem chave."
 
@@ -9080,6 +9245,9 @@ msgstr "Esta é uma cópia de desenvolvimento: ela não se atualiza sozinha."
 
 msgid "This is a library: import it from another script."
 msgstr "É uma biblioteca: importe-a em outro script."
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "Esta região tem fazenda própria: aqui se usa a alíquota do Estado; confirme lá."
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Esta estratégia não pode ser compilada para outros símbolos."
@@ -9186,6 +9354,9 @@ msgstr "Total"
 msgid "Total P&L"
 msgstr "L&P total"
 
+msgid "Total in Spain"
+msgstr "Total na Espanha"
+
 msgid "Total open trades"
 msgstr "Total de operações abertas"
 
@@ -9251,6 +9422,9 @@ msgstr "Últimos doze meses. Para o índice: ponderado pela receita"
 
 msgid "Transactions"
 msgstr "Transações"
+
+msgid "Transport and insurance"
+msgstr "Transporte e seguro"
 
 msgid "Treasury cash account"
 msgstr "Caixa do Tesouro"
@@ -9570,6 +9744,9 @@ msgstr ""
 msgid "Undo"
 msgstr "Desfazer"
 
+msgid "Undo delete"
+msgstr "Desfazer exclusão"
+
 msgid "Unemployment rate"
 msgstr "Taxa de desemprego"
 
@@ -9581,6 +9758,9 @@ msgstr "Desagrupar"
 
 msgid "Union Budget session"
 msgstr "Sessão do orçamento da União"
+
+msgid "United Kingdom"
+msgstr "Reino Unido"
 
 msgid "United Kingdom, policy rate"
 msgstr "Reino Unido, juro básico"
@@ -9782,6 +9962,9 @@ msgstr "Costumam ser as horas mais movimentadas do dia"
 
 msgid "Utilities"
 msgstr "Serviços públicos"
+
+msgid "VAT"
+msgstr "IVA"
 
 msgid "VI +"
 msgstr ""
@@ -10723,6 +10906,9 @@ msgstr "{combos} combinações: demais para testar todas. Use Aleatória ou Baye
 msgid "{count} others"
 msgstr "Outros {count}"
 
+msgid "{diff} against this total"
+msgstr "{diff} em relação a este total"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} já tem {0}."
@@ -10841,6 +11027,9 @@ msgstr "{n} meses"
 msgid "{n} rounds"
 msgstr "{n} rodadas"
 
+msgid "{n} sales"
+msgstr "Vendas: {n}"
+
 msgid "{n} seconds"
 msgstr "{n} segundos"
 
@@ -10861,6 +11050,9 @@ msgstr "{n}{plus} ano"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} anos"
+
+msgid "{pct} % of {base}"
+msgstr "{pct} % de {base}"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} testes de {combos} combinações nas {n} barras do gráfico."
@@ -10948,198 +11140,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR de um dia"
-
-msgid "1 EUR = {rate} · ECB, {day}"
-msgstr "1 EUR = {rate} · BCE, {day}"
-
-msgid "2026 table"
-msgstr "Tabela de 2026"
-
-msgid "Add"
-msgstr "Adicionar"
-
-msgid "Add a sale"
-msgstr "Adicionar venda"
-
-msgid "Approval and plates"
-msgstr "Homologação e placas"
-
-msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
-msgstr "Pergunte à agência tributária se o CO₂ precisava ser medido: se sim e não puder ser comprovado, vale a alíquota mais alta."
-
-msgid "Asking price"
-msgstr "Preço pedido"
-
-msgid "Asking prices left out"
-msgstr "Sem os preços pedidos"
-
-msgid "Auction"
-msgstr "Leilão"
-
-msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
-msgstr "Se comprado de um particular, sua região também pode cobrar imposto de transmissão. Não está nesta soma."
-
-msgid "Bought in"
-msgstr "Comprado em"
-
-msgid "Can't be shown"
-msgstr "Não comprovável"
-
-msgid "Canada"
-msgstr "Canadá"
-
-msgid "Car"
-msgstr "Carro"
-
-msgid "Collectors' piece for customs"
-msgstr "Peça de coleção para a alfândega"
-
-msgid "Cost in Spain"
-msgstr "Custo na Espanha"
-
-msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
-msgstr "A alfândega decide se é peça de coleção: 30 anos ou mais, estado original, fora de produção e de interesse histórico."
-
-msgid "Customs duty"
-msgstr "Imposto de importação"
-
-msgid "Enter the price to see the total"
-msgstr "Digite o preço para ver o total"
-
-msgid "European Union"
-msgstr "União Europeia"
-
-msgid "Find a car"
-msgstr "Buscar um carro"
-
-msgid "Find the car in the Finance Ministry's table; its age is taken off here."
-msgstr "Procure o carro na tabela do Ministério da Fazenda; a idade é descontada aqui."
-
-msgid "First registered"
-msgstr "Primeiro registro"
-
-msgid "In euros"
-msgstr "Em euros"
-
-msgid "Japan"
-msgstr "Japão"
-
-msgid "Kilometres"
-msgstr "Quilômetros"
-
-msgid "Known"
-msgstr "Conhecido"
-
-msgid "Link"
-msgstr "Link"
-
-msgid "Made there, with proof of origin"
-msgstr "Fabricado lá, com prova de origem"
-
-msgid "Median abroad"
-msgstr "Mediana no exterior"
-
-msgid "Median in Spain"
-msgstr "Mediana na Espanha"
-
-msgid "Median sold in Spain, {n} in your log"
-msgstr "Mediana vendida na Espanha, {n} no seu registro"
-
-msgid "Never had to be measured"
-msgstr "Sem medição obrigatória"
-
-msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
-msgstr "Novo para o IVA: menos de 6 meses ou até 6.000 km. O IVA é pago na Espanha; digite o preço sem o IVA do outro país."
-
-msgid "No ECB rate for this currency on that day"
-msgstr "Sem taxa do BCE para esta moeda nesse dia"
-
-msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
-msgstr "Isento só com prova de origem. Um carro europeu comprado lá paga 10 %."
-
-msgid "No recent ECB rate for this currency"
-msgstr "Sem taxa recente do BCE para esta moeda"
-
-msgid "No sales match"
-msgstr "Nenhuma venda corresponde"
-
-msgid "No sales written down yet"
-msgstr "Nenhuma venda anotada ainda"
-
-msgid "Official CO₂"
-msgstr "CO₂ oficial"
-
-msgid "Official price as new"
-msgstr "Preço oficial de novo"
-
-msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
-msgstr "Valor oficial da tabela de 2026, menos o IVA e a matrícula atuais; podem valer os do ano do primeiro registro."
-
-msgid "Other country"
-msgstr "Outro país"
-
-msgid "Price paid"
-msgstr "Preço pago"
-
-msgid "Private sale"
-msgstr "Venda privada"
-
-msgid "Region"
-msgstr "Região"
-
-msgid "Registration tax"
-msgstr "Imposto de matrícula"
-
-msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
-msgstr "Imposto calculado sobre o preço pago. Com a data do primeiro registro e o preço da tabela oficial, costuma ser mais exato."
-
-msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
-msgstr "Regras lidas em {date}. É uma estimativa, não consultoria fiscal. Não cobre Canárias, Ceuta e Melilla, motos, motorhomes, isenções nem reduções."
-
-msgid "Sales log"
-msgstr "Registro de vendas"
-
-msgid "Sold in"
-msgstr "Vendido em"
-
-msgid "South Korea"
-msgstr "Coreia do Sul"
-
-msgid "Spain against abroad"
-msgstr "Espanha frente ao exterior"
-
-msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
-msgstr "Carros especiais: quanto custa trazer um para a Espanha e um registro de vendas daqui e de fora"
-
-msgid "Switzerland"
-msgstr "Suíça"
-
-msgid "These are the 2026 rules: check what changed since."
-msgstr "Estas são as regras de 2026: confira o que mudou desde então."
-
-msgid "This region has its own tax office: the State's rate is used here, check it there."
-msgstr "Esta região tem fazenda própria: aqui se usa a alíquota do Estado; confirme lá."
-
-msgid "Total in Spain"
-msgstr "Total na Espanha"
-
-msgid "Transport and insurance"
-msgstr "Transporte e seguro"
-
-msgid "Undo delete"
-msgstr "Desfazer exclusão"
-
-msgid "United Kingdom"
-msgstr "Reino Unido"
-
-msgid "VAT"
-msgstr "IVA"
-
-msgid "{diff} against this total"
-msgstr "{diff} em relação a este total"
-
-msgid "{n} sales"
-msgstr "Vendas: {n}"
-
-msgid "{pct} % of {base}"
-msgstr "{pct} % de {base}"
