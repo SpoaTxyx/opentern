@@ -29,6 +29,7 @@ fn main() {
         h.register_bis_catalog(),
         h.register_deribit_catalog(),
         h.register_risk_catalog(),
+        h.register_central_banks_catalog(),
     ];
     for r in registered {
         r.expect("register");

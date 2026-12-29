@@ -14,6 +14,7 @@ use std::time::Instant;
 
 use opentern_core::{Symbol, Timeframe, Unit};
 
+use crate::central_banks::Bank;
 use crate::check::{Keyed, Problem, problem};
 use crate::creds::Credentials;
 use crate::fred::Observation;
@@ -147,6 +148,8 @@ fn how(id: &str) -> Option<How> {
             },
             Some(DAILY),
         ),
+        "boe" => How::Ask(|_, today| central_bank(Bank::England, today), Some(DAILY)),
+        "boc" => How::Ask(|_, today| central_bank(Bank::Canada, today), Some(DAILY)),
         "ofr" => How::Ask(|_, _| gauges(crate::risk::File::Stress), Some(DAILY)),
         "gpr" => How::Ask(|_, _| gauges(crate::risk::File::GeoDaily), Some(DAILY)),
         "epu" => How::Ask(|_, _| gauges(crate::risk::File::PolicyMonthly), Some(MONTHLY)),
@@ -267,6 +270,12 @@ fn europe(id: &str) -> Result<Got> {
 
 fn housing(feed: crate::housing::Feed) -> Result<Got> {
     crate::housing::fetch(feed).map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
+}
+
+fn central_bank(bank: Bank, today: &str) -> Result<Got> {
+    let from = add_days(today, -30);
+    crate::central_banks::fetch(bank, crate::central_banks::Every::Day, Some(&from))
+        .map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
 }
 
 fn gauges(file: crate::risk::File) -> Result<Got> {

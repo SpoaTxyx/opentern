@@ -890,6 +890,36 @@ pub const CATALOG: &[Source] = &[
         false,
     ),
     src(
+        "boe",
+        "Bank of England",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "UK Bank Rate, SONIA, gilt yields, mortgage rates and approvals, money and bank reserves, as BOE: series in the local history database",
+        "United Kingdom",
+        Timing::Scheduled,
+        "Free, no key",
+        "Three requests at most twice a day",
+        "Open Government Licence v3.0: reuse with attribution; exchange rates and LSEG data are excluded and not used",
+        false,
+        true,
+    ),
+    src(
+        "boc",
+        "Bank of Canada",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Canada policy rate, CORRA, prime and mortgage rates, core inflation, balance sheet and commodity index, as BOC: series in the local history database",
+        "Canada",
+        Timing::Scheduled,
+        "Free, no key",
+        "Three requests at most twice a day",
+        "Reuse naming the Bank; its bond yields (CanDeal) and exchange rates (LSEG) belong to others and are not used",
+        false,
+        true,
+    ),
+    src(
         "ofr",
         "OFR Financial Stress Index",
         Block::MacroUs,
@@ -1583,7 +1613,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 77);
+        assert_eq!(CATALOG.len(), 79);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [

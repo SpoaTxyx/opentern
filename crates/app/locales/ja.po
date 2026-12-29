@@ -212,6 +212,12 @@ msgstr "2年、AAA発行体"
 msgid "2-year Treasury"
 msgstr "米国債2年"
 
+msgid "2-year fixed mortgage"
+msgstr "2年固定住宅ローン"
+
+msgid "20-year bond"
+msgstr "20年国債"
+
 msgid "200 SMA"
 msgstr "200 SMA"
 
@@ -226,6 +232,9 @@ msgstr "24時間出来高"
 
 msgid "3-month Treasury"
 msgstr "米国債3か月"
+
+msgid "3-month bill"
+msgstr "3か月物短期国債"
 
 msgid "30 minutes after"
 msgstr "30分後"
@@ -260,8 +269,14 @@ msgstr "5年前"
 msgid "5-year Treasury"
 msgstr "米国債5年"
 
+msgid "5-year bond"
+msgstr "5年国債"
+
 msgid "5-year breakeven"
 msgstr "5年期待インフレ率"
+
+msgid "5-year mortgage rate"
+msgstr "5年住宅ローン金利"
 
 msgid "5-year real yield"
 msgstr "5年実質金利"
@@ -984,6 +999,12 @@ msgstr "バンドとチャネル"
 msgid "Bangkok"
 msgstr "バンコク"
 
+msgid "Bank Rate"
+msgstr "政策金利（Bank Rate）"
+
+msgid "Bank of Canada assets"
+msgstr "カナダ銀行の資産"
+
 msgid "Bank reserves"
 msgstr "銀行準備金"
 
@@ -1366,6 +1387,9 @@ msgstr "IBKRゲートウェイに接続できません。Client Portalゲート�
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "{name} に接続できません。接続またはプロキシを確認してください（設定 → 一般）。"
+
+msgid "Canada"
+msgstr "カナダ"
 
 msgid "Canada Day"
 msgstr "カナダ・デー"
@@ -1813,6 +1837,9 @@ msgstr "商品"
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
+msgid "Commodity price index"
+msgstr "商品価格指数"
+
 msgid "Communication"
 msgstr "通信サービス"
 
@@ -1975,6 +2002,12 @@ msgstr "テイクプロフィットをコピー"
 
 msgid "Copy this chart"
 msgstr "このチャートをコピー"
+
+msgid "Core CPI (median), yearly"
+msgstr "コアCPI（中央値）、前年比"
+
+msgid "Core CPI (trim), yearly"
+msgstr "コアCPI（trim）、前年比"
 
 msgid "Core CPI, yearly"
 msgstr "コアCPI、前年比"
@@ -2978,6 +3011,9 @@ msgstr "ツールバーを展開"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年先の予想 (ミシガン)"
+
+msgid "Expected inflation (RPI), 10 years"
+msgstr "予想インフレ率（RPI）、10年"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年間の予想 (クリーブランド連銀)"
@@ -4936,6 +4972,9 @@ msgstr "マネーフローインデックス"
 msgid "Money and credit"
 msgstr "通貨と信用"
 
+msgid "Money supply (M4), yearly"
+msgstr "マネーサプライ（M4）、前年比"
+
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
 
@@ -4969,6 +5008,9 @@ msgstr "より多くのスクリプトが動作"
 
 msgid "More than twice its usual change"
 msgstr "通常の変化の2倍超"
+
+msgid "Mortgage approvals"
+msgstr "住宅ローン承認件数"
 
 msgid "Mortgage rate, new loans"
 msgstr "住宅ローン金利、新規"
@@ -5895,6 +5937,12 @@ msgstr "チャートに重ね、独自スケール"
 msgid "Overbought"
 msgstr "買われすぎ"
 
+msgid "Overnight rate (CORRA)"
+msgstr "翌日物金利（CORRA）"
+
+msgid "Overnight rate (SONIA)"
+msgstr "翌日物金利（SONIA）"
+
 msgid "Oversold"
 msgstr "売られすぎ"
 
@@ -6178,6 +6226,9 @@ msgstr "プロットの背景"
 
 msgid "Point & figure"
 msgstr "ポイント&フィギュア"
+
+msgid "Policy rate"
+msgstr "政策金利"
 
 msgid "Policy uncertainty"
 msgstr "政策の不確実性"
@@ -8838,8 +8889,8 @@ msgstr "グループ解除"
 msgid "Union Budget session"
 msgstr "連邦予算セッション"
 
-msgid "United Kingdom, policy rate"
-msgstr "英国、政策金利"
+msgid "United Kingdom"
+msgstr "英国"
 
 msgid "United States"
 msgstr "米国"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -12,6 +12,7 @@ pub mod book;
 pub mod builder;
 pub mod bybit;
 pub mod cache;
+pub mod central_banks;
 pub mod check;
 pub mod cnmv;
 pub mod coinbase;

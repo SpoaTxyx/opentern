@@ -212,6 +212,12 @@ msgstr "2年，AAA发行人"
 msgid "2-year Treasury"
 msgstr "2年期美国国债"
 
+msgid "2-year fixed mortgage"
+msgstr "2 年固定房贷"
+
+msgid "20-year bond"
+msgstr "20 年期国债"
+
 msgid "200 SMA"
 msgstr "200 SMA"
 
@@ -226,6 +232,9 @@ msgstr "24h 成交量"
 
 msgid "3-month Treasury"
 msgstr "3个月美国国债"
+
+msgid "3-month bill"
+msgstr "3 个月期国库券"
 
 msgid "30 minutes after"
 msgstr "30分钟后"
@@ -260,8 +269,14 @@ msgstr "5年前"
 msgid "5-year Treasury"
 msgstr "5年期美国国债"
 
+msgid "5-year bond"
+msgstr "5 年期国债"
+
 msgid "5-year breakeven"
 msgstr "5年期通胀预期"
+
+msgid "5-year mortgage rate"
+msgstr "5 年期房贷利率"
 
 msgid "5-year real yield"
 msgstr "5年期实际利率"
@@ -984,6 +999,12 @@ msgstr "轨道与通道"
 msgid "Bangkok"
 msgstr "曼谷"
 
+msgid "Bank Rate"
+msgstr "政策利率（Bank Rate）"
+
+msgid "Bank of Canada assets"
+msgstr "加拿大央行资产"
+
 msgid "Bank reserves"
 msgstr "银行准备金"
 
@@ -1366,6 +1387,9 @@ msgstr "无法连接 IBKR 网关。请启动 Client Portal 网关并登录，然
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "无法连接 {name}。请检查网络连接或代理（设置 → 常规）。"
+
+msgid "Canada"
+msgstr "加拿大"
 
 msgid "Canada Day"
 msgstr "加拿大国庆日"
@@ -1813,6 +1837,9 @@ msgstr "大宗商品"
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
+msgid "Commodity price index"
+msgstr "大宗商品价格指数"
+
 msgid "Communication"
 msgstr "通信服务"
 
@@ -1975,6 +2002,12 @@ msgstr "复制止盈价"
 
 msgid "Copy this chart"
 msgstr "复制已选图表"
+
+msgid "Core CPI (median), yearly"
+msgstr "核心 CPI（中位数），同比"
+
+msgid "Core CPI (trim), yearly"
+msgstr "核心 CPI（trim），同比"
 
 msgid "Core CPI, yearly"
 msgstr "核心CPI，同比"
@@ -2978,6 +3011,9 @@ msgstr "展开工具栏"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年预期 (密歇根)"
+
+msgid "Expected inflation (RPI), 10 years"
+msgstr "预期通胀（RPI），10 年"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年预期 (克利夫兰联储)"
@@ -4936,6 +4972,9 @@ msgstr "资金流量指数"
 msgid "Money and credit"
 msgstr "货币与信贷"
 
+msgid "Money supply (M4), yearly"
+msgstr "货币供应（M4），同比"
+
 msgid "Monte Carlo"
 msgstr "蒙特卡洛"
 
@@ -4969,6 +5008,9 @@ msgstr "支持更多脚本"
 
 msgid "More than twice its usual change"
 msgstr "超过平常变化的两倍"
+
+msgid "Mortgage approvals"
+msgstr "房贷批准数"
 
 msgid "Mortgage rate, new loans"
 msgstr "房贷利率，新贷款"
@@ -5895,6 +5937,12 @@ msgstr "叠加在图表上，使用独立刻度"
 msgid "Overbought"
 msgstr "超买"
 
+msgid "Overnight rate (CORRA)"
+msgstr "隔夜利率（CORRA）"
+
+msgid "Overnight rate (SONIA)"
+msgstr "隔夜利率（SONIA）"
+
 msgid "Oversold"
 msgstr "超卖"
 
@@ -6178,6 +6226,9 @@ msgstr "绘图背景"
 
 msgid "Point & figure"
 msgstr "点数图"
+
+msgid "Policy rate"
+msgstr "政策利率"
 
 msgid "Policy uncertainty"
 msgstr "政策不确定性"
@@ -8838,8 +8889,8 @@ msgstr "取消编组"
 msgid "Union Budget session"
 msgstr "联邦预算特别时段"
 
-msgid "United Kingdom, policy rate"
-msgstr "英国，政策利率"
+msgid "United Kingdom"
+msgstr "英国"
 
 msgid "United States"
 msgstr "美国"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

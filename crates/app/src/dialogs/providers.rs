@@ -218,6 +218,13 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Bank of England and Bank of Canada: no key, three
+            // requests each at most twice a day.
+            let _ = std::thread::Builder::new()
+                .name("central-banks-update".into())
+                .spawn(|| {
+                    let _ = opentern_data::history::update_central_banks();
+                });
             // Stress and risk gauges (OFR, GPR, EPU): no key, five
             // files a few times a day at most.
             let _ = std::thread::Builder::new().name("risk-update".into()).spawn(|| {
@@ -319,6 +326,8 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "boe",
+                    "boc",
                     "ofr",
                     "gpr",
                     "epu",

@@ -212,6 +212,12 @@ msgstr "2 वर्ष, AAA जारीकर्ता"
 msgid "2-year Treasury"
 msgstr "2-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "2-year fixed mortgage"
+msgstr "2 वर्ष का फिक्स्ड होम लोन"
+
+msgid "20-year bond"
+msgstr "20 वर्षीय बॉन्ड"
+
 msgid "200 SMA"
 msgstr "200 SMA"
 
@@ -226,6 +232,9 @@ msgstr "24घं वॉल्यूम"
 
 msgid "3-month Treasury"
 msgstr "3-महीने अमेरिकी ट्रेज़री"
+
+msgid "3-month bill"
+msgstr "3 महीने का बिल"
 
 msgid "30 minutes after"
 msgstr "30 मिनट बाद"
@@ -260,8 +269,14 @@ msgstr "5 वर्ष पहले"
 msgid "5-year Treasury"
 msgstr "5-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "5-year bond"
+msgstr "5 वर्षीय बॉन्ड"
+
 msgid "5-year breakeven"
 msgstr "5-वर्षीय अपेक्षित महंगाई"
+
+msgid "5-year mortgage rate"
+msgstr "5 वर्षीय होम लोन दर"
 
 msgid "5-year real yield"
 msgstr "5-वर्षीय वास्तविक दर"
@@ -984,6 +999,12 @@ msgstr "बैंड और चैनल"
 msgid "Bangkok"
 msgstr "बैंकॉक"
 
+msgid "Bank Rate"
+msgstr "बैंक दर (Bank Rate)"
+
+msgid "Bank of Canada assets"
+msgstr "बैंक ऑफ़ कनाडा की संपत्ति"
+
 msgid "Bank reserves"
 msgstr "बैंक रिज़र्व"
 
@@ -1366,6 +1387,9 @@ msgstr "IBKR गेटवे से संपर्क नहीं हो र�
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "{name} तक नहीं पहुँच पा रहे। अपना कनेक्शन या प्रॉक्सी जाँचें (सेटिंग्स → सामान्य)।"
+
+msgid "Canada"
+msgstr "कनाडा"
 
 msgid "Canada Day"
 msgstr "कनाडा दिवस"
@@ -1813,6 +1837,9 @@ msgstr "कमोडिटी"
 msgid "Commodity Channel Index"
 msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
 
+msgid "Commodity price index"
+msgstr "कमोडिटी मूल्य सूचकांक"
+
 msgid "Communication"
 msgstr "कम्युनिकेशन"
 
@@ -1975,6 +2002,12 @@ msgstr "टेक प्रॉफ़िट कॉपी करें"
 
 msgid "Copy this chart"
 msgstr "यह चार्ट कॉपी करें"
+
+msgid "Core CPI (median), yearly"
+msgstr "कोर CPI (माध्यिका), सालाना"
+
+msgid "Core CPI (trim), yearly"
+msgstr "कोर CPI (trim), सालाना"
 
 msgid "Core CPI, yearly"
 msgstr "कोर CPI, वार्षिक"
@@ -2978,6 +3011,9 @@ msgstr "टूलबार फैलाएँ"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "1 वर्ष में अपेक्षित (मिशिगन)"
+
+msgid "Expected inflation (RPI), 10 years"
+msgstr "अपेक्षित महंगाई (RPI), 10 वर्ष"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10 वर्ष में अपेक्षित (क्लीवलैंड फ़ेड)"
@@ -4936,6 +4972,9 @@ msgstr "मनी फ़्लो इंडेक्स"
 msgid "Money and credit"
 msgstr "मुद्रा और लोन"
 
+msgid "Money supply (M4), yearly"
+msgstr "मुद्रा आपूर्ति (M4), सालाना"
+
 msgid "Monte Carlo"
 msgstr "मोंटे कार्लो"
 
@@ -4969,6 +5008,9 @@ msgstr "अब ज़्यादा स्क्रिप्ट चलती �
 
 msgid "More than twice its usual change"
 msgstr "सामान्य बदलाव के दोगुने से ज़्यादा"
+
+msgid "Mortgage approvals"
+msgstr "मंज़ूर होम लोन"
 
 msgid "Mortgage rate, new loans"
 msgstr "होम लोन दर, नए लोन"
@@ -5895,6 +5937,12 @@ msgstr "चार्ट के ऊपर, अपने स्केल के �
 msgid "Overbought"
 msgstr "ओवरबॉट"
 
+msgid "Overnight rate (CORRA)"
+msgstr "ओवरनाइट दर (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "ओवरनाइट दर (SONIA)"
+
 msgid "Oversold"
 msgstr "ओवरसोल्ड"
 
@@ -6178,6 +6226,9 @@ msgstr "प्लॉट पृष्ठभूमि"
 
 msgid "Point & figure"
 msgstr "पॉइंट और फ़िगर"
+
+msgid "Policy rate"
+msgstr "नीतिगत दर"
 
 msgid "Policy uncertainty"
 msgstr "नीतिगत अनिश्चितता"
@@ -8838,8 +8889,8 @@ msgstr "समूह हटाएँ"
 msgid "Union Budget session"
 msgstr "केंद्रीय बजट सत्र"
 
-msgid "United Kingdom, policy rate"
-msgstr "यूनाइटेड किंगडम, नीति दर"
+msgid "United Kingdom"
+msgstr "यूनाइटेड किंगडम"
 
 msgid "United States"
 msgstr "अमेरिका"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

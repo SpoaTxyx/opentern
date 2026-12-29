@@ -212,6 +212,12 @@ msgstr "2 år, AAA-emittenter"
 msgid "2-year Treasury"
 msgstr "USA:s 2-åriga statsobligation"
 
+msgid "2-year fixed mortgage"
+msgstr "2-årigt bundet bolån"
+
+msgid "20-year bond"
+msgstr "20-årig obligation"
+
 msgid "200 SMA"
 msgstr "SMA 200"
 
@@ -226,6 +232,9 @@ msgstr "24h-volym"
 
 msgid "3-month Treasury"
 msgstr "USA:s 3-månaders statspapper"
+
+msgid "3-month bill"
+msgstr "3-månaders statsskuldväxel"
 
 msgid "30 minutes after"
 msgstr "30 minuter efter"
@@ -260,8 +269,14 @@ msgstr "För 5 år sedan"
 msgid "5-year Treasury"
 msgstr "USA:s 5-åriga statsobligation"
 
+msgid "5-year bond"
+msgstr "5-årig obligation"
+
 msgid "5-year breakeven"
 msgstr "5-årig inflationsförväntan"
+
+msgid "5-year mortgage rate"
+msgstr "5-årig bolåneränta"
 
 msgid "5-year real yield"
 msgstr "5-årig realränta"
@@ -984,6 +999,12 @@ msgstr "Band och kanaler"
 msgid "Bangkok"
 msgstr "Bangkok"
 
+msgid "Bank Rate"
+msgstr "Styrränta (Bank Rate)"
+
+msgid "Bank of Canada assets"
+msgstr "Bank of Canadas tillgångar"
+
 msgid "Bank reserves"
 msgstr "Bankreserver"
 
@@ -1366,6 +1387,9 @@ msgstr "Når inte IBKR-gatewayen. Starta Client Portal-gatewayen, logga in och f
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "Kan inte nå {name}. Kontrollera anslutningen eller proxyn (Inställningar → Allmänt)."
+
+msgid "Canada"
+msgstr "Kanada"
 
 msgid "Canada Day"
 msgstr "Kanadas nationaldag"
@@ -1813,6 +1837,9 @@ msgstr "Råvaror"
 msgid "Commodity Channel Index"
 msgstr "Råvarukanalindex (CCI)"
 
+msgid "Commodity price index"
+msgstr "Råvaruprisindex"
+
 msgid "Communication"
 msgstr "Kommunikation"
 
@@ -1975,6 +2002,12 @@ msgstr "Kopiera ta hem vinst"
 
 msgid "Copy this chart"
 msgstr "Kopiera detta diagram"
+
+msgid "Core CPI (median), yearly"
+msgstr "Kärn-KPI (median), årlig"
+
+msgid "Core CPI (trim), yearly"
+msgstr "Kärn-KPI (trim), årlig"
 
 msgid "Core CPI, yearly"
 msgstr "Kärn-KPI, årligen"
@@ -2978,6 +3011,9 @@ msgstr "Expandera verktygsfältet"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "Förväntad om 1 år (Michigan)"
+
+msgid "Expected inflation (RPI), 10 years"
+msgstr "Förväntad inflation (RPI), 10 år"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Förväntad över 10 år (Cleveland Fed)"
@@ -4936,6 +4972,9 @@ msgstr "Penningflödesindex"
 msgid "Money and credit"
 msgstr "Pengar och krediter"
 
+msgid "Money supply (M4), yearly"
+msgstr "Penningmängd (M4), årlig"
+
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
 
@@ -4969,6 +5008,9 @@ msgstr "Fler skript fungerar"
 
 msgid "More than twice its usual change"
 msgstr "Mer än dubbla den vanliga förändringen"
+
+msgid "Mortgage approvals"
+msgstr "Beviljade bolån"
 
 msgid "Mortgage rate, new loans"
 msgstr "Bolåneränta, nya lån"
@@ -5895,6 +5937,12 @@ msgstr "Över diagrammet, med egen skala"
 msgid "Overbought"
 msgstr "Överköpt"
 
+msgid "Overnight rate (CORRA)"
+msgstr "Dagslåneränta (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "Dagslåneränta (SONIA)"
+
 msgid "Oversold"
 msgstr "Översålt"
 
@@ -6178,6 +6226,9 @@ msgstr "Plottarnas bakgrund"
 
 msgid "Point & figure"
 msgstr "Punkt och figur"
+
+msgid "Policy rate"
+msgstr "Styrränta"
 
 msgid "Policy uncertainty"
 msgstr "Politisk osäkerhet"
@@ -8838,8 +8889,8 @@ msgstr "Dela upp grupp"
 msgid "Union Budget session"
 msgstr "Budgetsession"
 
-msgid "United Kingdom, policy rate"
-msgstr "Storbritannien, styrränta"
+msgid "United Kingdom"
+msgstr "Storbritannien"
 
 msgid "United States"
 msgstr "USA"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

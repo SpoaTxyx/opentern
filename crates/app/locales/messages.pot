@@ -212,6 +212,12 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr ""
 
+msgid "2-year fixed mortgage"
+msgstr ""
+
+msgid "20-year bond"
+msgstr ""
+
 msgid "200 SMA"
 msgstr ""
 
@@ -225,6 +231,9 @@ msgid "24h volume"
 msgstr ""
 
 msgid "3-month Treasury"
+msgstr ""
+
+msgid "3-month bill"
 msgstr ""
 
 msgid "30 minutes after"
@@ -260,7 +269,13 @@ msgstr ""
 msgid "5-year Treasury"
 msgstr ""
 
+msgid "5-year bond"
+msgstr ""
+
 msgid "5-year breakeven"
+msgstr ""
+
+msgid "5-year mortgage rate"
 msgstr ""
 
 msgid "5-year real yield"
@@ -984,6 +999,12 @@ msgstr ""
 msgid "Bangkok"
 msgstr ""
 
+msgid "Bank Rate"
+msgstr ""
+
+msgid "Bank of Canada assets"
+msgstr ""
+
 msgid "Bank reserves"
 msgstr ""
 
@@ -1365,6 +1386,9 @@ msgid "Can't reach the IBKR gateway. Start the Client Portal gateway and log in,
 msgstr ""
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
+msgstr ""
+
+msgid "Canada"
 msgstr ""
 
 msgid "Canada Day"
@@ -1813,6 +1837,9 @@ msgstr ""
 msgid "Commodity Channel Index"
 msgstr ""
 
+msgid "Commodity price index"
+msgstr ""
+
 msgid "Communication"
 msgstr ""
 
@@ -1974,6 +2001,12 @@ msgid "Copy take profit"
 msgstr ""
 
 msgid "Copy this chart"
+msgstr ""
+
+msgid "Core CPI (median), yearly"
+msgstr ""
+
+msgid "Core CPI (trim), yearly"
 msgstr ""
 
 msgid "Core CPI, yearly"
@@ -2977,6 +3010,9 @@ msgid "Expand toolbar"
 msgstr ""
 
 msgid "Expected in 1 year (Michigan)"
+msgstr ""
+
+msgid "Expected inflation (RPI), 10 years"
 msgstr ""
 
 msgid "Expected over 10 years (Cleveland Fed)"
@@ -4936,6 +4972,9 @@ msgstr ""
 msgid "Money and credit"
 msgstr ""
 
+msgid "Money supply (M4), yearly"
+msgstr ""
+
 msgid "Monte Carlo"
 msgstr ""
 
@@ -4968,6 +5007,9 @@ msgid "More scripts run"
 msgstr ""
 
 msgid "More than twice its usual change"
+msgstr ""
+
+msgid "Mortgage approvals"
 msgstr ""
 
 msgid "Mortgage rate, new loans"
@@ -5895,6 +5937,12 @@ msgstr ""
 msgid "Overbought"
 msgstr ""
 
+msgid "Overnight rate (CORRA)"
+msgstr ""
+
+msgid "Overnight rate (SONIA)"
+msgstr ""
+
 msgid "Oversold"
 msgstr ""
 
@@ -6177,6 +6225,9 @@ msgid "Plots Background"
 msgstr ""
 
 msgid "Point & figure"
+msgstr ""
+
+msgid "Policy rate"
 msgstr ""
 
 msgid "Policy uncertainty"
@@ -8838,7 +8889,7 @@ msgstr ""
 msgid "Union Budget session"
 msgstr ""
 
-msgid "United Kingdom, policy rate"
+msgid "United Kingdom"
 msgstr ""
 
 msgid "United States"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

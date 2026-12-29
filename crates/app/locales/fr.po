@@ -212,6 +212,12 @@ msgstr "2 ans, émetteurs AAA"
 msgid "2-year Treasury"
 msgstr "Trésor américain à 2 ans"
 
+msgid "2-year fixed mortgage"
+msgstr "Prêt immobilier fixe à 2 ans"
+
+msgid "20-year bond"
+msgstr "Obligation à 20 ans"
+
 msgid "200 SMA"
 msgstr "SMA 200"
 
@@ -226,6 +232,9 @@ msgstr "Volume 24 h"
 
 msgid "3-month Treasury"
 msgstr "Trésor américain à 3 mois"
+
+msgid "3-month bill"
+msgstr "Bon à 3 mois"
 
 msgid "30 minutes after"
 msgstr "30 minutes après"
@@ -260,8 +269,14 @@ msgstr "Il y a 5 ans"
 msgid "5-year Treasury"
 msgstr "Trésor américain à 5 ans"
 
+msgid "5-year bond"
+msgstr "Obligation à 5 ans"
+
 msgid "5-year breakeven"
 msgstr "Inflation attendue à 5 ans"
+
+msgid "5-year mortgage rate"
+msgstr "Taux hypothécaire à 5 ans"
 
 msgid "5-year real yield"
 msgstr "Taux réel à 5 ans"
@@ -984,6 +999,12 @@ msgstr "Bandes et canaux"
 msgid "Bangkok"
 msgstr "Bangkok"
 
+msgid "Bank Rate"
+msgstr "Taux directeur (Bank Rate)"
+
+msgid "Bank of Canada assets"
+msgstr "Bilan de la Banque du Canada"
+
 msgid "Bank reserves"
 msgstr "Réserves bancaires"
 
@@ -1366,6 +1387,9 @@ msgstr "Passerelle IBKR injoignable. Lancez la passerelle Client Portal, connect
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "Impossible de joindre {name}. Vérifiez votre connexion ou le proxy (Paramètres → Général)."
+
+msgid "Canada"
+msgstr "Canada"
 
 msgid "Canada Day"
 msgstr "Fête du Canada"
@@ -1813,6 +1837,9 @@ msgstr "Matières premières"
 msgid "Commodity Channel Index"
 msgstr "Commodity Channel Index"
 
+msgid "Commodity price index"
+msgstr "Indice des matières premières"
+
 msgid "Communication"
 msgstr "Communication"
 
@@ -1975,6 +2002,12 @@ msgstr "Copier la prise de profit"
 
 msgid "Copy this chart"
 msgstr "Copier ce graphique"
+
+msgid "Core CPI (median), yearly"
+msgstr "IPC sous-jacent (médiane), sur un an"
+
+msgid "Core CPI (trim), yearly"
+msgstr "IPC sous-jacent (trim), sur un an"
 
 msgid "Core CPI, yearly"
 msgstr "IPC sous-jacent, annuel"
@@ -2978,6 +3011,9 @@ msgstr "Développer la barre d'outils"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "Attendue à 1 an (Michigan)"
+
+msgid "Expected inflation (RPI), 10 years"
+msgstr "Inflation attendue (RPI), 10 ans"
 
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Attendue sur 10 ans (Fed de Cleveland)"
@@ -4936,6 +4972,9 @@ msgstr "Money Flow Index"
 msgid "Money and credit"
 msgstr "Monnaie et crédit"
 
+msgid "Money supply (M4), yearly"
+msgstr "Masse monétaire (M4), sur un an"
+
 msgid "Monte Carlo"
 msgstr "Monte-Carlo"
 
@@ -4969,6 +5008,9 @@ msgstr "Plus de scripts fonctionnent"
 
 msgid "More than twice its usual change"
 msgstr "Plus du double de sa variation habituelle"
+
+msgid "Mortgage approvals"
+msgstr "Prêts immobiliers approuvés"
 
 msgid "Mortgage rate, new loans"
 msgstr "Taux immobilier, nouveaux prêts"
@@ -5895,6 +5937,12 @@ msgstr "Sur le graphique, avec sa propre échelle"
 msgid "Overbought"
 msgstr "Suracheté"
 
+msgid "Overnight rate (CORRA)"
+msgstr "Taux au jour le jour (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "Taux au jour le jour (SONIA)"
+
 msgid "Oversold"
 msgstr "Survendu"
 
@@ -6178,6 +6226,9 @@ msgstr "Fond des tracés"
 
 msgid "Point & figure"
 msgstr "Points et figures"
+
+msgid "Policy rate"
+msgstr "Taux directeur"
 
 msgid "Policy uncertainty"
 msgstr "Incertitude politique"
@@ -8838,8 +8889,8 @@ msgstr "Dissocier"
 msgid "Union Budget session"
 msgstr "Séance du budget de l'Union"
 
-msgid "United Kingdom, policy rate"
-msgstr "Royaume-Uni, taux directeur"
+msgid "United Kingdom"
+msgstr "Royaume-Uni"
 
 msgid "United States"
 msgstr "États-Unis"
@@ -10060,7 +10111,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
