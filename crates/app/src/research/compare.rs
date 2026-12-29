@@ -150,7 +150,7 @@ fn lines(all: &All, list: &[Listed], member: &HashMap<String, (String, f64)>) ->
 }
 
 /// What a limit's field says, in the column's own unit: "15" is 15 % of
-/// a margin, "10B" ten billion.
+/// a margin, "10" ten billion dollars, "500M" half of one.
 fn typed(s: &str, fmt: Fmt) -> Option<f64> {
     let s = s
         .trim()
@@ -163,6 +163,7 @@ fn typed(s: &str, fmt: Fmt) -> Option<f64> {
         (i, 'm' | 'M') => (&s[..i], 1e6),
         (i, 'b' | 'B') => (&s[..i], 1e9),
         (i, 't' | 'T') => (&s[..i], 1e12),
+        _ if fmt == Fmt::Money => (s.as_str(), 1e9),
         _ => (s.as_str(), 1.0),
     };
     let n: f64 = n.trim().parse().ok().filter(|n: &f64| n.is_finite())?;
@@ -278,34 +279,33 @@ impl App {
             .id(Id::new("compare-filters"))
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
             .show(|ui| {
-                ui.set_width(340.0);
+                ui.set_width(380.0);
                 for (i, (name, fmt)) in NAMES.iter().enumerate().skip(if everyone { PRICED } else { 0 }) {
-                    let (r, _) = ui.allocate_exact_size(vec2(340.0, 32.0), Sense::hover());
+                    let (r, _) = ui.allocate_exact_size(vec2(380.0, 32.0), Sense::hover());
+                    let unit = match fmt {
+                        Fmt::Money => " ($B)",
+                        Fmt::Share => " (%)",
+                        Fmt::Times => "",
+                    };
                     super::clipped(
                         ui,
                         pos2(r.left() + 6.0, r.center().y),
                         Align2::LEFT_CENTER,
-                        tr(name),
+                        &format!("{}{unit}", tr(name)),
                         theme::regular(13.0),
                         t.text2,
-                        168.0,
+                        208.0,
                     );
-                    let unit = match fmt {
-                        Fmt::Money => "10B",
-                        Fmt::Share => "%",
-                        Fmt::Times => "",
-                    };
                     for (k, hint) in [tr("From"), tr("To")].into_iter().enumerate() {
                         let at = Rect::from_min_size(
                             pos2(r.right() - 160.0 + 82.0 * k as f32, r.top() + 2.0),
                             vec2(76.0, 28.0),
                         );
-                        let hint = format!("{hint} {unit}");
                         ui.put(
                             at,
                             w::field(&mut now[i][k])
                                 .id(Id::new(("compare-limit", i, k)))
-                                .hint_text(hint.trim_end().to_string())
+                                .hint_text(hint)
                                 .desired_width(60.0),
                         );
                     }
@@ -593,7 +593,10 @@ mod tests {
     fn limits_read_what_people_type() {
         assert_eq!(typed("15", Fmt::Share), Some(0.15));
         assert_eq!(typed(" 7,5 % ", Fmt::Share), Some(0.075));
-        assert_eq!(typed("10B", Fmt::Money), Some(1e10));
+        assert_eq!(
+            (typed("10", Fmt::Money), typed("500M", Fmt::Money)),
+            (Some(1e10), Some(5e8))
+        );
         assert_eq!(typed("-2", Fmt::Times), Some(-2.0));
         assert_eq!((typed("", Fmt::Money), typed("abc", Fmt::Times)), (None, None));
         let limit = ["1".to_string(), String::new()];

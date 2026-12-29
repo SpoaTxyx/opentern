@@ -147,15 +147,26 @@ pub(crate) fn ink(t: &Theme, fill: Color32) -> Color32 {
     if l > 200.0 { t.text } else { Color32::WHITE }
 }
 
-/// What a tile shows: the coin, not the pair.
+/// What a tile shows: the coin, not the pair; a European stock without
+/// Yahoo's ending for its exchange, unless two share the ticker.
 pub fn short(m: &Member) -> String {
-    let t = m.symbol.ticker();
-    if m.symbol.kind == opentern_core::AssetKind::Crypto {
+    short_symbol(&m.symbol)
+}
+
+pub(crate) fn short_symbol(s: &opentern_core::Symbol) -> String {
+    let t = s.ticker();
+    if s.kind == opentern_core::AssetKind::Crypto {
         for q in ["USDT", "USDC", "USD"] {
             if let Some(b) = t.strip_suffix(q).filter(|b| !b.is_empty()) {
                 return b.to_string();
             }
         }
+    }
+    if s.exchange() == "YAHOO"
+        && t != "SAN.PA"
+        && let Some((b, _)) = t.rsplit_once('.')
+    {
+        return b.to_string();
     }
     t.to_string()
 }
@@ -168,6 +179,7 @@ pub fn money(v: f64, currency: &str, market: Market) -> String {
     let sign = match currency {
         "INR" => "₹",
         "USD" => "$",
+        "EUR" => "€",
         _ => "",
     };
     let n = crate::format::big(v, market);
@@ -1077,8 +1089,14 @@ impl App {
             Sizing::Volume => tr("24h volume"),
             _ => tr("Market cap"),
         };
+        // Europe's stocks trade in several currencies.
+        let last = if m.symbol.currency != board.currency && m.symbol.exchange() == "YAHOO" {
+            format!("{} {}", price(m.price), m.symbol.currency)
+        } else {
+            price(m.price)
+        };
         let mut rows: Vec<(String, String, Color32)> = vec![
-            (tr("Price").into(), price(m.price), t.text),
+            (tr("Price").into(), last, t.text),
             (
                 trf!("Change {}", tr(period.label())),
                 crate::format::signed_pct(change),
@@ -1386,6 +1404,9 @@ fn cal_market(m: Market) -> opentern_core::calendar::Market {
         Market::Crypto => cal::Market::Crypto,
         Market::Us => cal::Market::Us,
         Market::India => cal::Market::India,
+        Market::Spain => cal::Market::Exchange(cal::Venue::Madrid),
+        // London, Paris and the rest share these hours.
+        Market::Europe => cal::Market::Exchange(cal::Venue::Frankfurt),
     }
 }
 

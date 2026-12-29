@@ -122,6 +122,7 @@ enum Dest {
     Formula,
     Indices,
     RealEstate,
+    Rounds,
     Planned,
 }
 
@@ -235,6 +236,14 @@ const RESEARCH: &[OptionDef] = &[
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
         dest: Dest::Macro,
+    },
+    OptionDef {
+        id: "rounds",
+        title: nt!("Private rounds"),
+        desc: nt!("Money raised by private companies and funds in the US, as filed with the SEC"),
+        icon: ph::HANDSHAKE,
+        status: Status::Partial,
+        dest: Dest::Rounds,
     },
     OptionDef {
         id: "fundamentals",
@@ -498,6 +507,7 @@ impl App {
             }
             Dest::Macro => self.open_research(Page::Macro),
             Dest::Company => self.open_research(Page::Company),
+            Dest::Rounds => self.open_research(Page::Rounds),
             Dest::Curve => self.open_research(Page::Curve),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {

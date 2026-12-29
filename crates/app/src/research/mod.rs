@@ -11,6 +11,7 @@ mod curve_page;
 mod macro_page;
 pub(crate) mod news;
 pub mod recession;
+mod rounds;
 pub mod specs;
 
 use crate::app::App;
@@ -45,12 +46,14 @@ pub enum Page {
     Company,
     /// What's about to be published, and what just was.
     Calendar,
+    /// Money raised privately, from Form D (`rounds.rs`).
+    Rounds,
     /// Headlines from the Fed, the ECB and the CNMV.
     News,
 }
 
 impl Page {
-    pub const ALL: [Page; 10] = [
+    pub const ALL: [Page; 11] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -60,6 +63,7 @@ impl Page {
         Page::Curve,
         Page::Company,
         Page::Calendar,
+        Page::Rounds,
         Page::News,
     ];
 
@@ -74,6 +78,7 @@ impl Page {
             Page::Curve => nt!("Yield curves"),
             Page::Company => nt!("Company"),
             Page::Calendar => nt!("Calendar"),
+            Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }
     }
@@ -104,6 +109,7 @@ pub struct Research {
     pub company: company_page::CompanyState,
     recessions: recession::Recessions,
     pub news: news::News,
+    pub rounds: rounds::Rounds,
     pub loaded: Option<Arc<Loaded>>,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
@@ -236,6 +242,7 @@ impl App {
                 self.research_poll(ui.ctx());
                 self.calendar_page(&mut c, t);
             }
+            Page::Rounds => self.rounds_page(&mut c, t),
             Page::News => self.news_page(&mut c, t),
         }
         self.research_escape(&c);

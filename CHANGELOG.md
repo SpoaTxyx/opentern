@@ -9,6 +9,10 @@
   S&P 500, lo que paga el precio. Arriba, la mediana de lo que se
   ve. Se ordena por cualquier columna y se filtra con mínimos y
   máximos; un clic abre las cuentas de la empresa.
+- **Las ventanas que no caben van a «Más»**: con la ventana
+  estrecha, las de la segunda fila que no caben enteras se
+  abren desde ese botón, y la que está abierta siempre se ve.
+
 - **Calendario económico en Investigación**: lo que se publica en
   los próximos dos meses y lo que salió en el último, cada informe
   con sus series, el dato, el anterior y cuánto suele moverse. Un
@@ -29,6 +33,13 @@
   trimestres de cualquier empresa que presente cuentas a la SEC,
   con márgenes, ratios y, si hay precio, su valoración. La franja
   de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **España y Europa en Investigación**. El selector de mercado
+  ofrece ahora los mercados españoles (75 empresas del Mercado
+  Continuo) y los europeos (las 150 mayores empresas cotizadas en
+  bolsas europeas) en el resumen, los sectores, los gráficos y el
+  mapa de calor, con su sector, su capitalización en euros y las
+  variaciones de siete periodos. Madrid aparece también entre las
+  bolsas del calendario.
 - **La SEC pide un correo de contacto** a cada programa que la
   consulta y rechaza a quien no lo da. La página de empresa lo
   pide una vez; se guarda en este ordenador y solo va a sec.gov.
@@ -70,6 +81,18 @@
   rechazan. También carga el balance semanal del BCE
   (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
   cuando responde despacio.
+
+- **Rondas privadas de EE. UU. (SEC, formulario D)**: nueva
+  ventana en Investigación con lo que captan empresas y
+  fondos privados: nombre, sector, lugar, dinero captado,
+  tamaño de la oferta y número de inversores, con buscador,
+  resumen por sector y evolución de los últimos ocho
+  trimestres. Al pulsar una fila se abre el documento en la
+  web de la SEC. Sin clave: un fichero por trimestre, y solo
+  los que faltan; si la SEC pide un correo de contacto, se
+  escribe ahí mismo o en Empresa. Son los avisos nuevos tal como se
+  presentaron: no recogen ventas posteriores, ni quién
+  invierte, ni la valoración.
 
 - **Inmobiliario: precios y alquileres por lugar**: la
   puerta Inmobiliario del menú Mercados abre por fin una
