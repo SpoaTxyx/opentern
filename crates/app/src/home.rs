@@ -521,7 +521,7 @@ impl App {
     }
 
     /// Follows one of Home's links.
-    fn follow(&mut self, to: Link) {
+    pub(crate) fn follow(&mut self, to: Link) {
         self.settings = None;
         match to {
             Link::Section(s) => self.go_section(s),
@@ -531,7 +531,7 @@ impl App {
                 self.open_research(p);
             }
             Link::Board(b) => {
-                self.research.board = b;
+                self.show_board(b);
                 self.follow(Link::Research(crate::research::Page::Macro));
             }
             Link::Relate(m) => {
@@ -560,7 +560,7 @@ impl App {
     /// The whole app at a glance: every window by subject, each a click
     /// away. The order is the reading order in one column; `home_directory`
     /// lays them out in more.
-    fn home_links(&self) -> [LinkGroup; 7] {
+    pub(crate) fn home_links(&self) -> [LinkGroup; 7] {
         use crate::research::Page as P;
         let pages = |topic: Topic| {
             P::ALL
@@ -907,7 +907,7 @@ impl Topic {
 
 /// Where one of Home's links leads.
 #[derive(Clone, Copy)]
-enum Link {
+pub(crate) enum Link {
     Section(Section),
     Block(Block),
     Research(crate::research::Page),
@@ -922,13 +922,36 @@ enum Link {
     Settings,
 }
 
+impl Link {
+    /// Its name's English key, so search finds it in English too.
+    pub(crate) fn english(self) -> &'static str {
+        match self {
+            Link::Section(_) | Link::Workspace(_) => "",
+            Link::Block(Block::Data) => "Data providers",
+            Link::Block(b) => b.title(),
+            Link::Research(p) => p.title(),
+            Link::Board(b) => b.label(),
+            Link::Company(CompanyView::Accounts) => "Accounts",
+            Link::Company(CompanyView::Filings) => "Executives",
+            Link::Company(CompanyView::Compare) => "Compare",
+            Link::Relate(RelateMode::Together) => "Correlations",
+            Link::Relate(RelateMode::After) => "What came next",
+            Link::Door(_, o) => o.title,
+            Link::NewWorkspace => "New workspace",
+            Link::Alerts => "Alerts",
+            Link::Presets => "Screen presets",
+            Link::Settings => "Settings",
+        }
+    }
+}
+
 /// A card of Home: a section and its windows. A row is its name and where it
 /// leads.
-struct LinkGroup {
-    title: &'static str,
-    icon: &'static str,
+pub(crate) struct LinkGroup {
+    pub(crate) title: &'static str,
+    pub(crate) icon: &'static str,
     head: Option<Link>,
-    rows: Vec<(String, Link)>,
+    pub(crate) rows: Vec<(String, Link)>,
 }
 
 /// A link's row on Home.

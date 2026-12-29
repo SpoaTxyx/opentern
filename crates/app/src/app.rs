@@ -3030,6 +3030,17 @@ impl App {
             if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
                 self.settings = None;
             }
+            // Search leads out of Settings too.
+            let search = self.keys.chord(crate::keys::Action::Search);
+            let pressed = ctx.input(|i| {
+                i.events.iter().any(|e| {
+                    matches!(e, egui::Event::Key { key, pressed: true, modifiers, .. }
+                        if search == Some(crate::keys::Chord::new(*key, *modifiers)))
+                })
+            });
+            if pressed {
+                self.run_shortcut(ctx, crate::keys::Action::Search);
+            }
             return;
         }
         let events = ctx.input(|i| i.events.clone());
@@ -3135,6 +3146,7 @@ impl App {
     fn run_shortcut(&mut self, ctx: &egui::Context, a: crate::keys::Action) {
         use crate::keys::Action;
         match a {
+            Action::Search => self.modal = Some(Modal::Symbol(crate::dialogs::SymbolSearch::new(""))),
             Action::Alert => self.open_alert_dialog(None),
             Action::ResetView => self.chart.reset_view(),
             Action::Snapshot => self.take_snapshot(crate::snapshot::Snap::Save),

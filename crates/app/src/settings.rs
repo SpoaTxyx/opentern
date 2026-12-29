@@ -36,7 +36,7 @@ impl Cat {
         Cat::About,
     ];
 
-    fn title(self) -> &'static str {
+    pub(crate) fn title(self) -> &'static str {
         match self {
             Cat::General => nt!("General"),
             Cat::Chart => nt!("Chart"),
@@ -49,7 +49,7 @@ impl Cat {
         }
     }
 
-    fn icon(self) -> &'static str {
+    pub(crate) fn icon(self) -> &'static str {
         match self {
             Cat::General => ph::SLIDERS_HORIZONTAL,
             Cat::Chart => ph::CHART_LINE,
@@ -1282,7 +1282,7 @@ impl App {
         }
         let fixed = |what: &'static str, keys: &'static str| (what, keys);
         let general_first = [
-            fixed(nt!("Symbol search"), nt!("Type anywhere")),
+            fixed(nt!("Search"), nt!("Type anywhere")),
             fixed(nt!("Change the interval"), nt!("Type a number")),
             fixed(nt!("Indicators"), "/"),
         ];

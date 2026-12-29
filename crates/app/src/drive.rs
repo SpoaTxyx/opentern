@@ -3581,7 +3581,7 @@ mod formula_tests {
         d.frame(vec![]);
         let texts = d.texts();
         assert!(
-            texts[texts.iter().position(|t| t == "Symbol search").unwrap()..]
+            texts[texts.iter().rposition(|t| t == "Search").unwrap()..]
                 .iter()
                 .any(|t| t == "SPY")
         );
@@ -3597,7 +3597,7 @@ mod formula_tests {
         let rel = d.text_rect("RELIANCE").expect("RELIANCE");
         let eth = d.text_rect("ETHUSDT").expect("ETHUSDT");
         assert!(rel.top() < eth.top());
-        let dialog = &texts[texts.iter().position(|t| t == "Symbol search").unwrap()..];
+        let dialog = &texts[texts.iter().rposition(|t| t == "Search").unwrap()..];
         assert!(!dialog.iter().any(|t| t == "SPY"), "{dialog:?}");
         // The Crypto tab: its recent pick only.
         let tab = d.text_rect("Crypto").unwrap();

@@ -21,6 +21,8 @@ const STORE_KEY: &str = "shortcuts";
 /// Something a shortcut does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Action {
+    /// Search for a screen, a figure or a symbol.
+    Search,
     Alert,
     ResetView,
     Snapshot,
@@ -131,7 +133,8 @@ impl Mod {
 
 impl Action {
     /// The general ones, in the sheet's order.
-    pub const GENERAL: [Action; 9] = [
+    pub const GENERAL: [Action; 10] = [
+        Action::Search,
         Action::Alert,
         Action::ResetView,
         Action::Snapshot,
@@ -189,6 +192,7 @@ impl Action {
     /// What it's called on the sheet (an English key; `tr` it).
     pub fn name(self) -> &'static str {
         match self {
+            Action::Search => nt!("Search"),
             Action::Alert => nt!("Create an alert"),
             Action::ResetView => nt!("Reset the chart view"),
             Action::Snapshot => nt!("Save a snapshot"),
@@ -250,6 +254,7 @@ impl Action {
 
     fn default_chord(self) -> Option<Chord> {
         let s = match self {
+            Action::Search => "Ctrl K",
             Action::Alert => "Alt A",
             Action::ResetView => "Alt R",
             Action::Snapshot => "Alt S",

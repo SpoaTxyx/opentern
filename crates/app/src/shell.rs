@@ -817,8 +817,10 @@ impl App {
                 ui,
                 t,
                 Some(ph::MAGNIFYING_GLASS),
-                tr("Symbol search"),
-                tr("Symbol search (start typing anywhere)"),
+                tr("Search"),
+                &self
+                    .keys
+                    .tip(tr("Search, or just start typing"), crate::keys::Action::Search),
                 false,
             )
             .clicked()
@@ -1065,7 +1067,9 @@ impl App {
                         t,
                         Some(ph::MAGNIFYING_GLASS),
                         &ticker,
-                        tr("Symbol search (start typing anywhere)"),
+                        &self
+                            .keys
+                            .tip(tr("Search, or just start typing"), crate::keys::Action::Search),
                         false,
                     )
                     .clicked()
