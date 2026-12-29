@@ -366,8 +366,7 @@ impl App {
     pub(crate) fn overview_open(&self) -> bool {
         self.mode() == crate::shell::Mode::Research
             && self.settings.is_none()
-            && !self.home.is_menu()
-            && !self.home.is_planned()
+            && !self.directory_open()
             && !self.presets_open()
     }
 

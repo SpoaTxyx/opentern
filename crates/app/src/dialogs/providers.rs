@@ -203,6 +203,11 @@ impl App {
             let _ = std::thread::Builder::new().name("bis-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_bis();
             });
+            // House prices and rents by place (INE, MIVAU, FHFA):
+            // no key, five files at most every three days.
+            let _ = std::thread::Builder::new().name("housing-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_housing();
+            });
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
@@ -298,6 +303,8 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "fhfa",
+                    "mivau",
                 ]
                 .iter()
                 .map(|id| {

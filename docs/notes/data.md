@@ -980,3 +980,31 @@ do not chart. Both sources are sown into
 (`history::seed_defi_sources`, INSERT OR IGNORE); the
 catalogue state derives from the sync log (DeFiLlama sync,
 DexScreener last live search), never a manual mark.
+
+## House prices and rents by place
+
+`housing.rs` (series) and `app/src/housing.rs` (Markets → Real
+estate). Checked 2026-12-29. Five files, no key, at most every
+three days (`history::update_housing`, thread `housing-update`):
+
+| Series | Source | File |
+|---|---|---|
+| `INE:IPV_<REGION>` | INE IPV, quarterly index | table 80270 |
+| `INE:RENT_<PROVINCE>`, `INE:RENT_ES` | INE IPVA, yearly index | table 59059 |
+| `MIVAU:VT_<PROVINCE>`, `MIVAU:VT_ES` | appraised €/m², quarterly | `VDP006_01.csv` |
+| `FHFA:<STATE>` | purchase-only index, quarterly, SA | `hpi_po_state.txt` |
+| `FHFA:<CBSA>` | the same, 100 largest metros | `hpi_po_metro.txt` |
+
+- **INE table 25171 is frozen** at 2025 Q4 (base 2015) and still
+  answers; the live one is 80270 (base 2025).
+- **An INE table asked for without `nult`** answers with an empty
+  redirect. Series are matched by `COD`, not by name.
+- The MIVAU file writes **0 for "no figure"** (Ceuta and Melilla's
+  early years): skipped. It is an appraisal, never call it a sale
+  price.
+- The national index stays `INE:HPI` in the Europe catalogue.
+  `register_europe_catalog` also registers the INE housing rows:
+  `sync_od_catalog` retires every `ine` series it isn't given.
+- The housing series are not in `macro_catalog` (Research's strip
+  would list all of them), and only `.YOY` is offered in search.
+- All four allow storing and exporting with attribution.

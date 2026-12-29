@@ -134,6 +134,9 @@ msgstr "1 周"
 msgid "1 workspace"
 msgstr "1 个工作区"
 
+msgid "1 year"
+msgstr "1年"
+
 msgid "15 minutes after"
 msgstr "15分钟后"
 
@@ -169,6 +172,9 @@ msgstr "提前30分钟"
 
 msgid "3M return"
 msgstr "3 个月收益"
+
+msgid "5 years"
+msgstr "5年"
 
 msgid "50 SMA"
 msgstr "50 SMA"
@@ -584,6 +590,9 @@ msgstr "应用到所有图表"
 
 msgid "Apply to all charts in current workspace"
 msgstr "应用到当前工作区的所有图表"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "评估价值，非售价，季度"
 
 msgid "Apr"
 msgstr "4月"
@@ -2653,6 +2662,9 @@ msgstr "筛选"
 msgid "Filters in symbol search"
 msgstr "品种搜索中的筛选"
 
+msgid "Find a place"
+msgstr "查找地点"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3063,8 +3075,8 @@ msgstr "热门榜"
 msgid "Hours"
 msgstr "小时"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "ES 和美国的住所价格指数与可比项，待定"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "西班牙各大区和省份、美国各州和都会区的房价与租金"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "该期间每日涨跌的同步程度，从 −1 到 1"
@@ -3459,6 +3471,9 @@ msgstr "最大盈利交易占总盈利 %"
 
 msgid "Last"
 msgstr "最新价"
+
+msgid "Last 10 years"
+msgstr "近10年"
 
 msgid "Last backup {when}"
 msgstr "上次备份 {when}"
@@ -4507,6 +4522,9 @@ msgstr "没有持仓。"
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "没有该名称的地点"
+
 msgid "No presets yet"
 msgstr "尚无预设"
 
@@ -5214,11 +5232,17 @@ msgstr "枢轴边数"
 msgid "Pivots timeframe"
 msgstr "枢轴时间周期"
 
+msgid "Place"
+msgstr "地点"
+
 msgid "Placed"
 msgstr "下单时间"
 
 msgid "Placement"
 msgstr "位置"
+
+msgid "Places rising, 1 year"
+msgstr "上涨地点，1年"
 
 msgid "Planned"
 msgstr "待定"
@@ -5665,6 +5689,9 @@ msgstr "重命名"
 msgid "Renko"
 msgstr "砖形图"
 
+msgid "Rent index, yearly"
+msgstr "租金指数，年度"
+
 msgid "Reopen closed workspace"
 msgstr "重新打开已关闭的工作区"
 
@@ -5920,6 +5947,12 @@ msgstr ""
 
 msgid "SMTP server"
 msgstr "SMTP 服务器"
+
+msgid "Sale price index, quarterly"
+msgstr "售价指数，季度"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "售价指数，季节性调整，季度"
 
 msgid "Same % scale"
 msgstr "同一百分比刻度"
@@ -6501,6 +6534,18 @@ msgstr ""
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "Spain"
+msgstr "西班牙"
+
+msgid "Spain · rents"
+msgstr "西班牙 · 租金"
+
+msgid "Spain · sale prices"
+msgstr "西班牙 · 售价"
+
+msgid "Spain · €/m²"
+msgstr "西班牙 · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -6698,6 +6743,9 @@ msgstr "策略设置 → 样式 可以关闭交易连线和持仓均价线。"
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "策略设置：资金、订单规模、手续费、滑点和保证金"
+
+msgid "Strongest, 1 year"
+msgstr "最强，1年"
 
 msgid "Style"
 msgstr "样式"
@@ -6969,6 +7017,9 @@ msgstr "网关 URL 应类似 https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "连接中断时，安装命令会自动重试；临时文件夹已满时，会改为下载到其他位置。"
+
+msgid "The last download failed"
+msgstr "上次下载失败"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -7368,6 +7419,9 @@ msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:�
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
+msgid "US cities"
+msgstr "美国城市"
+
 msgid "US index futures"
 msgstr "美国股指期货"
 
@@ -7385,6 +7439,9 @@ msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
+
+msgid "US states"
+msgstr "美国各州"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -7689,6 +7746,9 @@ msgstr "WMA 长度"
 msgid "Waiting at this price"
 msgstr "在此价位等待"
 
+msgid "Waiting for the first download"
+msgstr "正在等待首次下载"
+
 msgid "Waiting to buy"
 msgstr "等待买入"
 
@@ -7736,6 +7796,9 @@ msgstr "自选列表"
 
 msgid "Weakening"
 msgstr "转弱"
+
+msgid "Weakest, 1 year"
+msgstr "最弱，1年"
 
 msgid "Webhook"
 msgstr "Webhook"
@@ -7811,6 +7874,9 @@ msgstr "保存绘图模板时勾选“保留文字”，应用时文字也会一
 
 msgid "Whit Monday"
 msgstr "圣灵降临节星期一"
+
+msgid "Whole country, 1 year"
+msgstr "全国，1年"
 
 msgid "Why an alert didn't arrive"
 msgstr "警报为何没有送达"
@@ -8518,8 +8584,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown} 尚无存储数据。应用会自行下载（FRED、BGeometrics、EIA 和 CryptoQuant 需要您在设置 → 数据提供商中的免费密钥；欧洲央行、Eurostat、Coin Metrics、DeFiLlama、美国财政部、CFTC COT、BIS 和 Deribit 不需要）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8568,6 +8634,9 @@ msgstr "{title} {0} 价格"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved} 个脚本有未保存的更改。保存后才会包含在内。"
+
+msgid "{up} of {total}"
+msgstr "{total} 个中的 {up} 个"
 
 #, message
 msgid "{what} placed."

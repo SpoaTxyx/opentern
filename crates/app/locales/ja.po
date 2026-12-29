@@ -134,6 +134,9 @@ msgstr "1週間"
 msgid "1 workspace"
 msgstr "1 ワークスペース"
 
+msgid "1 year"
+msgstr "1年"
+
 msgid "15 minutes after"
 msgstr "15分後"
 
@@ -169,6 +172,9 @@ msgstr "イベントの30分前"
 
 msgid "3M return"
 msgstr "3か月リターン"
+
+msgid "5 years"
+msgstr "5年"
 
 msgid "50 SMA"
 msgstr "50 SMA"
@@ -584,6 +590,9 @@ msgstr "すべてのチャートに適用"
 
 msgid "Apply to all charts in current workspace"
 msgstr "現在のワークスペースのすべてのチャートに適用"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "鑑定評価額（売買価格ではありません）、四半期"
 
 msgid "Apr"
 msgstr "4月"
@@ -2653,6 +2662,9 @@ msgstr "フィルター"
 msgid "Filters in symbol search"
 msgstr "銘柄検索のフィルター"
 
+msgid "Find a place"
+msgstr "場所を検索"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3063,8 +3075,8 @@ msgstr "ホットリスト"
 msgid "Hours"
 msgstr "時間"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "スペインと米国の家価格指数と比較対象（予定）"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "スペインの州・県別、米国の州・都市圏別の住宅価格と家賃"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "期間中の日々の動きがどれだけ連動したか（−1〜1）"
@@ -3459,6 +3471,9 @@ msgstr "最大勝ちトレード (総利益比 %)"
 
 msgid "Last"
 msgstr "現在値"
+
+msgid "Last 10 years"
+msgstr "過去10年"
 
 msgid "Last backup {when}"
 msgstr "前回のバックアップ {when}"
@@ -4507,6 +4522,9 @@ msgstr "保有ポジションはありません。"
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "その名前の場所はありません"
+
 msgid "No presets yet"
 msgstr "プリセットはまだありません"
 
@@ -5214,11 +5232,17 @@ msgstr "ピボットの足数"
 msgid "Pivots timeframe"
 msgstr "ピボットの時間枠"
 
+msgid "Place"
+msgstr "場所"
+
 msgid "Placed"
 msgstr "発注時刻"
 
 msgid "Placement"
 msgstr "配置"
+
+msgid "Places rising, 1 year"
+msgstr "上昇した場所、1年"
 
 msgid "Planned"
 msgstr "予定"
@@ -5665,6 +5689,9 @@ msgstr "名前を変更"
 msgid "Renko"
 msgstr "練行足"
 
+msgid "Rent index, yearly"
+msgstr "家賃指数、年次"
+
 msgid "Reopen closed workspace"
 msgstr "閉じたワークスペースを再度開く"
 
@@ -5920,6 +5947,12 @@ msgstr ""
 
 msgid "SMTP server"
 msgstr "SMTPサーバー"
+
+msgid "Sale price index, quarterly"
+msgstr "売買価格指数、四半期"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "売買価格指数、季節調整済み、四半期"
 
 msgid "Same % scale"
 msgstr "同じ%スケール"
@@ -6501,6 +6534,18 @@ msgstr ""
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "Spain"
+msgstr "スペイン"
+
+msgid "Spain · rents"
+msgstr "スペイン · 家賃"
+
+msgid "Spain · sale prices"
+msgstr "スペイン · 売買価格"
+
+msgid "Spain · €/m²"
+msgstr "スペイン · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -6698,6 +6743,9 @@ msgstr "ストラテジー設定 → スタイルで、取引の連結線とポ�
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリッページ、証拠金"
+
+msgid "Strongest, 1 year"
+msgstr "最も強い、1年"
 
 msgid "Style"
 msgstr "スタイル"
@@ -6969,6 +7017,9 @@ msgstr "ゲートウェイURLは https://localhost:5000 の形式です"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "インストールコマンドは接続が切れると再試行し、一時フォルダーがいっぱいのときは別の場所にダウンロードします。"
+
+msgid "The last download failed"
+msgstr "前回のダウンロードに失敗しました"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -7368,6 +7419,9 @@ msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプ
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
+msgid "US cities"
+msgstr "米国の都市"
+
 msgid "US index futures"
 msgstr "米国株価指数先物"
 
@@ -7385,6 +7439,9 @@ msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
+
+msgid "US states"
+msgstr "米国の州"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -7689,6 +7746,9 @@ msgstr "WMA 期間"
 msgid "Waiting at this price"
 msgstr "この価格で待機中"
 
+msgid "Waiting for the first download"
+msgstr "最初のダウンロードを待っています"
+
 msgid "Waiting to buy"
 msgstr "買い待ち"
 
@@ -7736,6 +7796,9 @@ msgstr "ウォッチリスト"
 
 msgid "Weakening"
 msgstr "減速"
+
+msgid "Weakest, 1 year"
+msgstr "最も弱い、1年"
 
 msgid "Webhook"
 msgstr "Webhook"
@@ -7811,6 +7874,9 @@ msgstr "描画テンプレートを保存するときに「テキストを保持
 
 msgid "Whit Monday"
 msgstr "聖霊降臨祭の月曜日"
+
+msgid "Whole country, 1 year"
+msgstr "全国、1年"
 
 msgid "Why an alert didn't arrive"
 msgstr "アラートが届かなかった理由"
@@ -8518,8 +8584,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown}にはまだ保存データがありません。アプリが自動でダウンロードします（FRED、BGeometrics、EIA、CryptoQuantには設定 → データプロバイダーの無料キーが必要です。ECB、Eurostat、Coin Metrics、DeFiLlama、US Treasury、CFTC COT、BIS、Deribitには不要です）。"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8568,6 +8634,9 @@ msgstr "{title} {0} 価格"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved}個のスクリプトに未保存の変更があります。含めるには保存してください。"
+
+msgid "{up} of {total}"
+msgstr "{total}件中{up}件"
 
 #, message
 msgid "{what} placed."

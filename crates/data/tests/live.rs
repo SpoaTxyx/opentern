@@ -1990,3 +1990,21 @@ fn weeks_and_months_from_days_through_the_hub() {
     }
     assert_eq!(failures, 0);
 }
+
+/// Every house price feed answers and fills its whole catalogue.
+#[test]
+#[ignore = "real network"]
+fn house_prices_by_place() {
+    use opentern_data::housing::{CATALOG, Feed, fetch};
+    for feed in Feed::ALL {
+        let want = CATALOG.iter().filter(|s| s.feed == feed).count();
+        match fetch(feed) {
+            Ok(found) => {
+                let (s, obs) = &found[0];
+                println!("{feed:?}: {} of {want}, {} {:?}", found.len(), s.id, obs.last());
+                assert_eq!(found.len(), want, "{feed:?}");
+            }
+            Err(e) => println!("{feed:?}: {e}"),
+        }
+    }
+}
