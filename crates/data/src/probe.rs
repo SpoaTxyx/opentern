@@ -96,6 +96,7 @@ enum How {
 const DAILY: i64 = 10;
 const WEEKLY: i64 = 25;
 const MONTHLY: i64 = 130;
+const QUARTERLY: i64 = 290;
 
 fn how(id: &str) -> Option<How> {
     Some(match id {
@@ -225,6 +226,8 @@ fn how(id: &str) -> Option<How> {
         "eurostat" => How::Ask(|_, _| europe("ESTAT:HICP_EA"), Some(MONTHLY)),
         "ine" => How::Ask(|_, _| europe("INE:CORE_CPI"), Some(MONTHLY)),
         "bde" => How::Ask(|_, _| europe("BDE:NPL"), Some(MONTHLY)),
+        "mivau" => How::Ask(|_, _| housing(crate::housing::Feed::Appraised), Some(QUARTERLY)),
+        "fhfa" => How::Ask(|_, _| housing(crate::housing::Feed::States), Some(QUARTERLY)),
         "sec" => How::Ask(
             |_, _| {
                 crate::sec::lookup("AAPL").map(|f| Got {
@@ -240,6 +243,10 @@ fn how(id: &str) -> Option<How> {
 
 fn europe(id: &str) -> Result<Got> {
     first(crate::europe::CATALOG.iter().find(|s| s.id == id), crate::europe::fetch)
+}
+
+fn housing(feed: crate::housing::Feed) -> Result<Got> {
+    crate::housing::fetch(feed).map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
 }
 
 fn first<S>(s: Option<&'static S>, fetch: impl Fn(&'static S) -> Result<Vec<Observation>>) -> Result<Got> {

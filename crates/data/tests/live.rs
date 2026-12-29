@@ -2032,7 +2032,7 @@ fn every_free_series_fills_the_local_history() {
     // The only test in this file that writes to the data dir.
     unsafe { std::env::set_var("OPENTERN_DATA_DIR", &dir) };
     type Sync = fn() -> opentern_data::provider::Result<usize>;
-    let all: [(&str, Sync); 9] = [
+    let all: [(&str, Sync); 10] = [
         ("europe", history::update_europe),
         ("coinmetrics", history::update_coinmetrics),
         ("defillama", history::update_defillama),
@@ -2042,6 +2042,7 @@ fn every_free_series_fills_the_local_history() {
         ("cot", history::update_cot),
         ("bis", history::update_bis),
         ("deribit", history::update_deribit),
+        ("housing", history::update_housing),
     ];
     // Made here first, then all at once, as the app does at launch.
     drop(History::open().unwrap());
@@ -2054,4 +2055,22 @@ fn every_free_series_fills_the_local_history() {
         }
     });
     println!("history: {}", dir.join("history.db").display());
+}
+
+/// Every house price feed answers and fills its whole catalogue.
+#[test]
+#[ignore = "real network"]
+fn house_prices_by_place() {
+    use opentern_data::housing::{CATALOG, Feed, fetch};
+    for feed in Feed::ALL {
+        let want = CATALOG.iter().filter(|s| s.feed == feed).count();
+        match fetch(feed) {
+            Ok(found) => {
+                let (s, obs) = &found[0];
+                println!("{feed:?}: {} of {want}, {} {:?}", found.len(), s.id, obs.last());
+                assert_eq!(found.len(), want, "{feed:?}");
+            }
+            Err(e) => println!("{feed:?}: {e}"),
+        }
+    }
 }

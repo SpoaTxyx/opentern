@@ -1184,9 +1184,23 @@ pub fn parse_sdmx_csv(text: &str) -> Vec<Observation> {
 /// the period into the previous month. Secret/suppressed rows
 /// (`Secreto`) and missing values are skipped, never stored as zero.
 pub fn parse_tempus3(text: &str) -> Vec<Observation> {
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(text) else {
-        return Vec::new();
+    serde_json::from_str::<serde_json::Value>(text)
+        .map(|v| tempus3_rows(&v))
+        .unwrap_or_default()
+}
+
+/// Parses a Tempus3 `DATOS_TABLA` reply, an array of those
+/// objects, into each series' observations by its `COD`.
+pub fn parse_tempus3_table(text: &str) -> std::collections::HashMap<String, Vec<Observation>> {
+    let Ok(serde_json::Value::Array(all)) = serde_json::from_str(text) else {
+        return Default::default();
     };
+    all.iter()
+        .filter_map(|v| Some((v.get("COD")?.as_str()?.to_string(), tempus3_rows(v))))
+        .collect()
+}
+
+fn tempus3_rows(v: &serde_json::Value) -> Vec<Observation> {
     let Some(rows) = v.get("Data").and_then(|d| d.as_array()) else {
         return Vec::new();
     };

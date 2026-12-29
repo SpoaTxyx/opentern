@@ -134,6 +134,9 @@ msgstr "1 semaine"
 msgid "1 workspace"
 msgstr "1 espace"
 
+msgid "1 year"
+msgstr "1 an"
+
 msgid "15 minutes after"
 msgstr "15 minutes après"
 
@@ -169,6 +172,9 @@ msgstr "30 minutes avant l'événement"
 
 msgid "3M return"
 msgstr "Rendement 3M"
+
+msgid "5 years"
+msgstr "5 ans"
 
 msgid "50 SMA"
 msgstr "SMA 50"
@@ -596,6 +602,9 @@ msgstr "Appliquer à tous les graphiques"
 
 msgid "Apply to all charts in current workspace"
 msgstr "Appliquer à tous les graphiques de l’espace actuel"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "Valeur d'expertise, pas des prix de vente, trimestrielle"
 
 msgid "Apr"
 msgstr "avr."
@@ -2680,6 +2689,9 @@ msgstr "Filtrer"
 msgid "Filters in symbol search"
 msgstr "Filtres dans la recherche de symbole"
 
+msgid "Find a place"
+msgstr "Chercher un lieu"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3090,8 +3102,8 @@ msgstr "Palmarès"
 msgid "Hours"
 msgstr "Heures"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "Indices de prix des logements et comparables pour l'Espagne et les États-Unis, prévu"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "Prix des logements et loyers par région et province en Espagne, et par État et zone métropolitaine aux États-Unis"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "À quel point leurs variations quotidiennes ont évolué ensemble sur la période, de −1 à 1"
@@ -3494,6 +3506,9 @@ msgstr "Plus grosse transaction gagnante, % du profit brut"
 
 msgid "Last"
 msgstr "Dernier"
+
+msgid "Last 10 years"
+msgstr "10 dernières années"
 
 msgid "Last backup {when}"
 msgstr "Dernière sauvegarde : {when}"
@@ -4542,6 +4557,9 @@ msgstr "Aucune position ouverte."
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "Aucun lieu de ce nom"
+
 msgid "No presets yet"
 msgstr "Aucun préréglage pour le moment"
 
@@ -5258,11 +5276,17 @@ msgstr "Branches du pivot"
 msgid "Pivots timeframe"
 msgstr "Unité de temps des pivots"
 
+msgid "Place"
+msgstr "Lieu"
+
 msgid "Placed"
 msgstr "Passé"
 
 msgid "Placement"
 msgstr "Emplacement"
+
+msgid "Places rising, 1 year"
+msgstr "Lieux en hausse, 1 an"
 
 msgid "Planned"
 msgstr "Prévu"
@@ -5712,6 +5736,9 @@ msgstr "Renommer"
 msgid "Renko"
 msgstr "Renko"
 
+msgid "Rent index, yearly"
+msgstr "Indice des loyers, annuel"
+
 msgid "Reopen closed workspace"
 msgstr "Rouvrir l’espace fermé"
 
@@ -5967,6 +5994,12 @@ msgstr ""
 
 msgid "SMTP server"
 msgstr "Serveur SMTP"
+
+msgid "Sale price index, quarterly"
+msgstr "Indice des prix de vente, trimestriel"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "Indice des prix de vente, désaisonnalisé, trimestriel"
 
 msgid "Same % scale"
 msgstr "Même échelle %"
@@ -6551,6 +6584,18 @@ msgstr ""
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "Spain"
+msgstr "Espagne"
+
+msgid "Spain · rents"
+msgstr "Espagne · loyers"
+
+msgid "Spain · sale prices"
+msgstr "Espagne · prix de vente"
+
+msgid "Spain · €/m²"
+msgstr "Espagne · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -6748,6 +6793,9 @@ msgstr "Paramètres de la stratégie → Style peut masquer les liens des transa
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Paramètres de la stratégie : capital, taille d'ordre, commission, glissement et marge"
+
+msgid "Strongest, 1 year"
+msgstr "Le plus fort, 1 an"
 
 msgid "Style"
 msgstr "Style"
@@ -7019,6 +7067,9 @@ msgstr "L'URL de la passerelle doit ressembler à https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "La commande d'installation réessaie quand la connexion se coupe et télécharge ailleurs quand le dossier temporaire est plein."
+
+msgid "The last download failed"
+msgstr "Le dernier téléchargement a échoué"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -7418,6 +7469,9 @@ msgstr "Courbe du Trésor américain, bills, breakevens et spreads (UST:), dette
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
+msgid "US cities"
+msgstr "Villes américaines"
+
 msgid "US index futures"
 msgstr "Contrats à terme sur indices US"
 
@@ -7435,6 +7489,9 @@ msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
+
+msgid "US states"
+msgstr "États américains"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -7739,6 +7796,9 @@ msgstr "Longueur de la WMA"
 msgid "Waiting at this price"
 msgstr "En attente à ce prix"
 
+msgid "Waiting for the first download"
+msgstr "En attente du premier téléchargement"
+
 msgid "Waiting to buy"
 msgstr "En attente d’achat"
 
@@ -7786,6 +7846,9 @@ msgstr "Listes"
 
 msgid "Weakening"
 msgstr "En affaiblissement"
+
+msgid "Weakest, 1 year"
+msgstr "Le plus faible, 1 an"
 
 msgid "Webhook"
 msgstr "Webhook"
@@ -7861,6 +7924,9 @@ msgstr "En enregistrant un modèle de dessin, cochez Garder le texte : l'appliqu
 
 msgid "Whit Monday"
 msgstr "Lundi de Pentecôte"
+
+msgid "Whole country, 1 year"
+msgstr "Tout le pays, 1 an"
 
 msgid "Why an alert didn't arrive"
 msgstr "Pourquoi une alerte n'est pas arrivée"
@@ -8580,8 +8646,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown} n'a pas encore de données stockées. L'application les télécharge elle-même (FRED, BGeometrics, EIA et CryptoQuant ont besoin de votre clé gratuite dans Paramètres → Fournisseurs de données ; BCE, Eurostat, Coin Metrics, DeFiLlama, le Trésor américain, CFTC COT, BIS et Deribit n'en ont pas besoin)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8630,6 +8696,9 @@ msgstr "{title} {0} le prix"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved} scripts ont des modifications non enregistrées. Enregistrez-les pour les inclure."
+
+msgid "{up} of {total}"
+msgstr "{up} sur {total}"
 
 #, message
 msgid "{what} placed."
