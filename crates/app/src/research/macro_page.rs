@@ -80,6 +80,11 @@ pub(crate) fn day(date: &str) -> String {
 
 impl App {
     pub(super) fn macro_page(&mut self, ui: &mut Ui, t: &Theme) {
+        self.panel_load();
+        if self.research.panels.on {
+            self.panel_page(ui, t);
+            return;
+        }
         let area = ui.max_rect();
         let bar = Rect::from_min_size(area.min, vec2(area.width(), BAR_H));
         let mut c = ui.new_child(
@@ -219,14 +224,24 @@ impl App {
         }
     }
 
-    fn macro_bar(&mut self, ui: &mut Ui, t: &Theme) {
-        let mut board = self.research.board;
-        let tabs = Board::ALL.map(|b| (b, tr(b.label())));
-        let room = ui.available_width() - 200.0;
+    /// The boards, and last the person's own panels.
+    pub(super) fn macro_bar(&mut self, ui: &mut Ui, t: &Theme) {
+        let own = self.research.panels.on;
+        let mut board = (!own).then_some(self.research.board);
+        let mut tabs = Board::ALL.map(|b| (Some(b), tr(b.label()))).to_vec();
+        tabs.push((None, tr("My panels")));
+        let room = ui.available_width() - if own { 0.0 } else { 200.0 };
         if super::tabs_or_menu(ui, t, "macro-board", &mut board, &tabs, room) {
-            self.research.board = board;
+            self.research.panels.on = board.is_none();
+            self.panel_save();
+            if let Some(b) = board {
+                self.research.board = b;
+            }
             self.research.filter.clear();
             self.save_research();
+        }
+        if own {
+            return;
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             if ui.available_width() > 150.0 {

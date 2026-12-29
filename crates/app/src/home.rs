@@ -430,7 +430,7 @@ impl App {
                 self.open_research(Page::World);
             }
             Dest::Macro(board) => {
-                self.research.board = board;
+                self.show_board(board);
                 self.open_research(Page::Macro);
             }
             Dest::Curve => self.open_research(Page::Curve),

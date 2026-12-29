@@ -14,6 +14,7 @@ mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
 mod options_page;
+mod panel_page;
 pub(crate) mod portfolio;
 pub mod recession;
 pub(crate) mod relate_page;
@@ -155,6 +156,7 @@ pub struct Research {
     pub options: options_page::Options,
     pub relate: relate_page::Relate,
     pub after: after_page::After,
+    pub panels: panel_page::Panels,
     pub loaded: Option<Arc<Loaded>>,
     /// The newest reading seen of each series.
     pub seen: Seen,

@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+- **Mis paneles**: en *Macro*, tus propios paneles con los gráficos que
+  elijas (acciones, monedas, tipos o datos económicos), todos en el mismo
+  periodo. Hay plantillas de mercados, economía de EE. UU., España y el
+  euro, y cripto; los gráficos se arrastran para ordenarlos.
 - **Avisos de empresas**: la campana de *Empresa* → Directivos te avisa
   cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
   sus directivos compran o venden acciones, dicho con palabras

@@ -922,10 +922,13 @@ impl App {
                 self.rounds_still(tab.trim_start_matches(':'));
             } else if part == "research-news" {
                 self.open_research(crate::research::Page::News);
+            } else if let Some(n) = part.strip_prefix("panel") {
+                // `panel`, `panel:1`: the person's own, from a template.
+                self.panel_still(n.trim_start_matches(':').parse().ok());
             } else if let Some(b) = part.strip_prefix("macro") {
                 // `macro`, `macro:spain`: the macro page on a board.
                 if let Some(b) = crate::research::specs::Board::from_key(b.trim_start_matches(':')) {
-                    self.research.board = b;
+                    self.show_board(b);
                 }
                 self.open_research(crate::research::Page::Macro);
             } else if part == "company" || part == "company:quarters" {

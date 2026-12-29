@@ -15,7 +15,7 @@ use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, Color32, Layout, Pos2, Rect, Sense, Stroke, Ui, pos2, vec2};
 use opentern_core::{Bar, Symbol, Timeframe};
-use opentern_data::Request;
+use opentern_data::{Request, world};
 use opentern_engine::relate::{self, Every, Lag, Steps};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -96,7 +96,7 @@ const EXAMPLES: [(&str, &str); 6] = [
 #[derive(Default)]
 pub(super) struct Series {
     pub points: Vec<(i64, f64)>,
-    error: Option<String>,
+    pub error: Option<String>,
     pub asked: Option<Instant>,
     waiting: bool,
 }
@@ -145,6 +145,8 @@ pub(super) enum Slot {
     /// What the other page watches, and the market it follows after.
     Watched,
     Market,
+    /// The person's own panel, one more.
+    Panel,
 }
 
 pub struct PickSeries {
@@ -161,10 +163,12 @@ impl PickSeries {
                 Slot::Second => app.research.relate.b = s.id,
                 Slot::Watched => app.research.after.watch(s.id),
                 Slot::Market => app.research.after.market = s.id,
+                Slot::Panel => app.panel_add(s.id),
             }
             match self.slot {
                 Slot::First | Slot::Second => app.relate_changed(),
                 Slot::Watched | Slot::Market => app.after_changed(),
+                Slot::Panel => {}
             }
             return Done::Close;
         }
@@ -210,11 +214,27 @@ pub(super) fn on_board(id: &str) -> Option<(Board, &'static Group, &'static Row)
 /// A series' name: the macro boards', with the place it's about (or its
 /// group, where the name is the place), or its ticker.
 pub(super) fn name(id: &str) -> String {
-    match on_board(id) {
+    // A yearly change is named as its series.
+    let base = id.strip_suffix(".YOY").unwrap_or(id);
+    let yearly = base != id;
+    match on_board(base) {
         Some((b, g, r)) => {
             let place = matches!(b, Board::Us | Board::Euro | Board::Spain);
-            format!("{} · {}", tr(r.name), tr(if place { b.label() } else { g.name }))
+            // The board shows some by their change: the series itself has
+            // the plain name.
+            let mut own = tr(r.name).to_string();
+            let changes = r.view != opentern_data::board::View::Level
+                && (r.name.ends_with(", yearly") || r.name.ends_with(", monthly change"));
+            if changes && !(yearly && r.name.ends_with(", yearly")) {
+                let cut = own.rfind([',', '，', '、', '،']);
+                own.truncate(cut.unwrap_or(own.len()));
+                if yearly {
+                    own = format!("{own}, {}", tr("Yearly").to_lowercase());
+                }
+            }
+            format!("{own} · {}", tr(if place { b.label() } else { g.name }))
         }
+        None if let Some(x) = world::LIST.iter().find(|x| x.1 == id) => tr(x.2).to_string(),
         None => id.split_once(':').map_or(id, |x| x.1).to_string(),
     }
 }
@@ -224,6 +244,7 @@ pub(super) fn name(id: &str) -> String {
 pub(super) fn is_rate(id: &str) -> bool {
     use opentern_data::board::View;
     id.starts_with("UST:")
+        || id.ends_with(".YOY")
         || on_board(id).is_some_and(|(_, _, r)| matches!(r.unit, Unit::Pct | Unit::Fine) && r.view != View::Yoy)
 }
 
@@ -340,7 +361,7 @@ impl App {
     }
 
     /// Asks for the series' whole histories, for both ways.
-    pub(super) fn relate_want(&mut self, ids: [String; 2]) {
+    pub(super) fn relate_want(&mut self, ids: impl IntoIterator<Item = String>) {
         let r = &mut self.research.relate;
         for id in ids {
             let e = r.series.entry(id.clone()).or_default();
