@@ -5007,7 +5007,7 @@ mod formula_tests {
         let r = row(&mut d);
         assert!(has(&r, "Markets") && has(&r, "Macro"), "{r:?}");
         d.app.home.open_option(crate::home::Block::Markets, "vehicles");
-        assert_eq!(d.app.section(), Section::Research, "a planned door too");
+        assert_eq!(d.app.section(), Section::Research, "a door too");
 
         let at = section_rect(&d, Section::Home).center();
         d.click(at);
@@ -5029,7 +5029,7 @@ mod formula_tests {
         let r = row(&mut d);
         assert!(has(&r, "First") && has(&r, "Second"), "{r:?}");
         assert_eq!((d.app.ws.list.len(), d.app.ws.current), (2, 1));
-        // Picking a symbol from a planned door or the presets shows it.
+        // Picking a symbol from a door or the presets shows it.
         for door in [false, true] {
             if door {
                 d.app.home.open_option(crate::home::Block::Markets, "vehicles");

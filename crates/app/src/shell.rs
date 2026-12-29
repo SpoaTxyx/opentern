@@ -711,9 +711,7 @@ impl App {
         match self.home.view {
             View::Home => Section::Home,
             View::Section(b) => b.section(),
-            View::Working { block: Some(b), .. }
-                if self.home.is_planned() || (b.section() == Section::Home && self.settings.is_some()) =>
-            {
+            View::Working { block: Some(b), .. } if b.section() == Section::Home && self.settings.is_some() => {
                 b.section()
             }
             View::Working { .. } => match self.mode() {
@@ -734,12 +732,12 @@ impl App {
                 if self.section() != to && self.home.working_block().map(|b| b.section()) != Some(to) {
                     self.home.show("research");
                 }
-                if !self.home.is_menu() && !self.home.is_planned() {
+                if !self.home.is_menu() {
                     self.set_mode(Mode::Research);
                 }
             }
             Section::Charts => {
-                if self.home.is_menu() || self.home.is_planned() || self.presets_open() {
+                if self.home.is_menu() || self.presets_open() {
                     self.home.show("charts");
                 }
                 self.set_mode(Mode::Charts);
@@ -874,9 +872,7 @@ impl App {
         match self.home.view {
             View::Home => Some(Page::Home),
             View::Section(b) => Some(of(b)),
-            View::Working { block: Some(b), .. }
-                if self.home.is_planned() || self.housing_open() || self.section() == Section::Home =>
-            {
+            View::Working { block: Some(b), .. } if self.own_page_open() || self.section() == Section::Home => {
                 Some(of(b))
             }
             View::Working { .. } => (self.section() == Section::Research).then_some(view),
