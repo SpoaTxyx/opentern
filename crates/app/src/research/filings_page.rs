@@ -348,7 +348,7 @@ fn month_chart(ui: &mut Ui, t: &Theme, r: Rect, m: &[(String, f64, f64)], since:
         }
         // A month before the notices that were read isn't an empty one.
         let known = key.as_str() >= &since[..7];
-        if (m.len() - 1 - i) % every == 0 {
+        if (m.len() - 1 - i).is_multiple_of(every) {
             p.text(
                 pos2(x, plot.bottom() + 14.0),
                 Align2::CENTER_CENTER,

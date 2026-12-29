@@ -398,7 +398,7 @@ impl App {
         let mut views = vec![(View::Accounts, tr("Accounts"))];
         // Spanish companies don't file with the SEC.
         if s.company.as_ref().is_none_or(|c| !c.halves) {
-            views.push((View::Filings, tr("Executives and filings")));
+            views.push((View::Filings, tr("Executives")));
         } else if s.view == View::Filings {
             s.view = View::Accounts;
         }
@@ -429,7 +429,14 @@ impl App {
         });
         if let Some(symbol) = symbol {
             ui.add_space(4.0);
-            if w::bar_button(ui, t, Some(ph::CHART_LINE), tr("Open chart"), "", false).clicked() {
+            // Only its icon where the words wouldn't fit.
+            let words = w::widest(ui, theme::medium(13.0), [tr("Open chart")]) + 50.0;
+            let clicked = if ui.available_width() > words {
+                w::bar_button(ui, t, Some(ph::CHART_LINE), tr("Open chart"), "", false).clicked()
+            } else {
+                w::tool_button(ui, t, ph::CHART_LINE, tr("Open chart"), false, 28.0).clicked()
+            };
+            if clicked {
                 self.open_symbol_synced(opentern_core::Symbol::bare(&symbol));
             }
         }
