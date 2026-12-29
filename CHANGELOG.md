@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+- **Variación diaria del VIX**: de madrugada Yahoo puede mandar una
+  caída falsa (−49 %). Ahora se descarta y el día se calcula con los
+  cierres.
 - **Inicio, por temas**: *Hoy*, *Empresas*, *Economía*, *Análisis*,
   *Mercados*, *Gráficos* y *Herramientas*. Se llega de un clic a los
   directivos, a comparar empresas y a la economía de cada zona.
