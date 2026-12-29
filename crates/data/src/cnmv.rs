@@ -355,12 +355,14 @@ fn wanted(all: &[(u64, bool, i32)]) -> Vec<u64> {
             if r.2 >= covered - 1 || n == REPORTS {
                 continue;
             }
-            out.push(r.0);
+            out.push((n, r.0));
             covered = r.2;
             n += 1;
         }
     }
-    out
+    // The newest of each half first.
+    out.sort_by_key(|(n, _)| *n);
+    out.into_iter().map(|(_, r)| r).collect()
 }
 
 fn report_json(r: &Report) -> String {
@@ -392,6 +394,9 @@ fn report_from(s: &str) -> Option<Report> {
     })
 }
 
+/// Where a report's figures end: a first half's carries its whole PDF
+/// behind them (30 MB for a bank).
+const ATTACHED: &str = "SemestralContenido ";
 const SITE: &str = "https://www.cnmv.es/Portal";
 
 fn list_reports(nif: &str) -> Result<Vec<(u64, bool, i32)>> {
@@ -407,9 +412,10 @@ fn download(number: u64) -> Result<Report> {
     if !id.chars().all(|c| c.is_ascii_hexdigit() || c == '-') {
         return Err(bad());
     }
-    let xml = provider::get_text(
+    let xml = provider::get_text_until(
         &agent,
         &format!("{SITE}/consultas/wuc/descargaxbrlipp.ashx?t=%7B{id}%7D"),
+        Some(ATTACHED),
     )?;
     parse(&xml, number).ok_or_else(bad)
 }
@@ -421,8 +427,9 @@ pub fn check() -> Result<usize> {
 
 /// A company's accounts: the kept copy when it's under a day old, else
 /// with the reports that are new, else the kept one whatever its age.
-/// Reports never change, so each is downloaded once.
-pub fn load(data_dir: &Path, of: &Listed, offline: bool) -> Result<Company> {
+/// Reports never change, so each is downloaded once. A first visit takes a
+/// while: `early` gets what the newest reports say as soon as they are in.
+pub fn load(data_dir: &Path, of: &Listed, offline: bool, early: impl Fn(Company)) -> Result<Company> {
     let dir = data_dir.join("cnmv");
     let path = dir.join(format!("{}.json", of.ticker));
     let kept = std::fs::read_to_string(&path).ok().and_then(|s| company::from_json(&s));
@@ -456,23 +463,28 @@ pub fn load(data_dir: &Path, of: &Listed, offline: bool) -> Result<Company> {
         };
         // The site takes seconds to answer: a few at a time.
         let numbers = wanted(&list_reports(nif)?);
-        let got: Vec<Result<Option<Report>>> = std::thread::scope(|s| {
-            let workers: Vec<_> = (0..WORKERS)
-                .map(|w| {
-                    let mine = numbers.iter().skip(w).step_by(WORKERS);
-                    let one = &one;
-                    s.spawn(move || mine.map(|n| one(*n)).collect::<Vec<_>>())
-                })
-                .collect();
-            workers
-                .into_iter()
-                .flat_map(|w| w.join().unwrap_or_else(|_| vec![Err(Error::Offline)]))
-                .collect()
-        });
-        let reports = got
-            .into_iter()
-            .filter_map(Result::transpose)
-            .collect::<Result<Vec<_>>>()?;
+        let read = |numbers: &[u64]| -> Result<Vec<Report>> {
+            let got: Vec<Result<Option<Report>>> = std::thread::scope(|s| {
+                let workers: Vec<_> = (0..WORKERS)
+                    .map(|w| {
+                        let mine = numbers.iter().skip(w).step_by(WORKERS);
+                        let one = &one;
+                        s.spawn(move || mine.map(|n| one(*n)).collect::<Vec<_>>())
+                    })
+                    .collect();
+                workers
+                    .into_iter()
+                    .flat_map(|w| w.join().unwrap_or_else(|_| vec![Err(Error::Offline)]))
+                    .collect()
+            });
+            got.into_iter().filter_map(Result::transpose).collect()
+        };
+        let (newest, older) = numbers.split_at(numbers.len().min(WORKERS));
+        let mut reports = read(newest)?;
+        if let Some(c) = assemble(reports.clone(), of) {
+            early(c);
+        }
+        reports.extend(read(older)?);
         assemble(reports, of).ok_or_else(none)
     };
     match run() {
@@ -676,7 +688,7 @@ mod tests {
         let all = listed(&html);
         assert_eq!(all.len(), 7, "{all:?}");
         assert_eq!(all[0], (9, false, 2026));
-        assert_eq!(wanted(&all), [8, 2, 9, 3]);
+        assert_eq!(wanted(&all), [8, 9, 2, 3]);
         // The first of 2023, sent again after 2025's.
         assert_eq!(wanted(&[(3, true, 2023), (2, true, 2025), (1, true, 2023)]), [2, 3]);
     }

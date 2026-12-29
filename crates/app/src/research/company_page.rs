@@ -438,13 +438,14 @@ impl App {
         if got.list.is_some() {
             s.list = got.list;
         }
-        if let Some((ticker, r)) = got.company
-            && s.loading.as_deref() == Some(ticker.as_str())
-        {
-            s.loading = None;
+        if let Some((ticker, r)) = got.company {
+            let waited = s.loading.as_deref() == Some(ticker.as_str());
+            let shown = s.loading.is_none() && s.company.as_ref().is_some_and(|c| c.ticker == ticker);
             match r {
-                Ok(c) => (s.company, s.error) = (Some(c), None),
-                Err(e) => s.error = Some(e),
+                // What came first, or the rest of it.
+                Ok(c) if waited || shown => (s.company, s.error, s.loading) = (Some(c), None, None),
+                Err(e) if waited => (s.error, s.loading) = (Some(e), None),
+                _ => {}
             }
         }
         let sym = &self.chart.symbol;
@@ -476,33 +477,54 @@ impl App {
         let (asked, demo) = (ticker.to_string(), self.demo);
         let _ = std::thread::Builder::new().name("sec-company".into()).spawn(move || {
             let spanish = cnmv::companies();
-            let run = || -> opentern_data::provider::Result<Company> {
-                let contact = contact.as_deref();
-                let whole = have.filter(|l| l.len() > spanish.len());
-                let list = whole.map_or_else(
-                    || {
-                        let mut l = company::list(&dir, contact, demo)?;
-                        l.extend(spanish.iter().cloned());
-                        Ok(Arc::new(l))
-                    },
-                    Ok,
-                );
-                // Without the SEC's list the Spanish ones can still be found.
-                let known = list.as_ref().map_or_else(|_| Arc::new(spanish.clone()), Arc::clone);
-                slot.lock().unwrap_or_else(|e| e.into_inner()).list = Some(known);
-                if let Some(of) = spanish.iter().find(|l| l.ticker == asked) {
-                    return cnmv::load(&home, of, demo);
+            let put = |list: Option<Vec<Listed>>, company: Option<Result<Company, String>>| {
+                let mut got = slot.lock().unwrap_or_else(|e| e.into_inner());
+                if let Some(l) = list {
+                    got.list = Some(Arc::new(l));
                 }
+                if let Some(c) = company {
+                    got.company = Some((asked.clone(), c.map(Arc::new)));
+                }
+                ctx.request_repaint();
+            };
+            let contact = contact.as_deref();
+            let have = have.filter(|l| l.len() > spanish.len());
+            // The SEC's list with the Spanish ones, or these alone when the
+            // SEC doesn't answer: they can still be found.
+            let fetch = || match company::list(&dir, contact, demo) {
+                Ok(mut l) => {
+                    l.extend(spanish.iter().cloned());
+                    (l, None)
+                }
+                Err(e) => (spanish.clone(), Some(e)),
+            };
+            if let Some(of) = spanish.iter().find(|l| l.ticker == asked) {
+                if have.is_none() {
+                    put(Some(spanish.clone()), None);
+                }
+                let r = cnmv::load(&home, of, demo, |c| put(None, Some(Ok(c))));
+                put(None, Some(r.map_err(|e| e.to_string())));
+                if have.is_none() {
+                    put(Some(fetch().0), None);
+                }
+                return;
+            }
+            let run = || -> opentern_data::provider::Result<Company> {
+                let list = match have {
+                    Some(l) => l.to_vec(),
+                    None => {
+                        let (l, e) = fetch();
+                        put(Some(l.clone()), None);
+                        e.map_or(Ok(l), Err)?
+                    }
+                };
                 let ticker = asked.replace(['.', '/'], "-");
-                let list = list?;
                 let of = list.iter().find(|l| l.ticker == ticker).ok_or_else(|| {
                     opentern_data::provider::Error::Bad(format!("SEC EDGAR has no company for {ticker}."))
                 })?;
                 company::load(&dir, of, contact, demo)
             };
-            let r = run().map(Arc::new).map_err(|e| e.to_string());
-            slot.lock().unwrap_or_else(|e| e.into_inner()).company = Some((asked, r));
-            ctx.request_repaint();
+            put(None, Some(run().map_err(|e| e.to_string())));
         });
     }
 }

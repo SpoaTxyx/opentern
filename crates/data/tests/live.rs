@@ -2103,7 +2103,9 @@ fn spanish_accounts() {
     for t in asked.split(',') {
         let of = all.iter().find(|c| c.ticker == t).expect(t);
         let at = std::time::Instant::now();
-        let c = match cnmv::load(&dir, of, false) {
+        let c = match cnmv::load(&dir, of, false, |c| {
+            println!("{t}: {} years after {:.0?}", c.years.len(), at.elapsed())
+        }) {
             Ok(c) => c,
             Err(e) => {
                 println!("{t}: {e}");

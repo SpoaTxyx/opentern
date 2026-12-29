@@ -550,6 +550,27 @@ pub(crate) fn page_back(mut fetch: impl FnMut(i64) -> Result<Vec<Bar>>, end: i64
 /// A GET whose reply is text (SDMX-CSV from the ECB/Eurostat), in
 /// its turn at the service (`limits`), errors as `get_json`'s do.
 pub(crate) fn get_text(agent: &ureq::Agent, url: &str) -> Result<String> {
+    get_text_until(agent, url, None)
+}
+
+/// Reads up to a little past `stop`, or to the end.
+fn read_until(mut from: impl std::io::Read, stop: &str) -> std::io::Result<String> {
+    let mut bytes = Vec::new();
+    let mut chunk = [0u8; 16 * 1024];
+    loop {
+        let n = from.read(&mut chunk)?;
+        // The mark can start in the chunk before.
+        let seen = bytes.len().saturating_sub(stop.len());
+        bytes.extend_from_slice(&chunk[..n]);
+        if n == 0 || bytes[seen..].windows(stop.len()).any(|w| w == stop.as_bytes()) {
+            return Ok(String::from_utf8_lossy(&bytes).into_owned());
+        }
+    }
+}
+
+/// `get_text`, leaving the rest unread once `stop` appears: for a file with
+/// a large attachment behind what is wanted.
+pub(crate) fn get_text_until(agent: &ureq::Agent, url: &str, stop: Option<&str>) -> Result<String> {
     let svc = limits::service(url);
     limits::wait(svc)?;
     let mut resp = agent
@@ -586,12 +607,11 @@ pub(crate) fn get_text(agent: &ureq::Agent, url: &str) -> Result<String> {
             "The data service answered with an error ({status})."
         )));
     }
-    let text = resp
-        .body_mut()
-        .with_config()
-        .limit(64 * 1024 * 1024)
-        .read_to_string()
-        .map_err(|_| Error::Offline)?;
+    let body = resp.body_mut().with_config().limit(64 * 1024 * 1024);
+    let text = match stop {
+        None => body.read_to_string().map_err(|_| Error::Offline)?,
+        Some(stop) => read_until(body.reader(), stop).map_err(|_| Error::Offline)?,
+    };
     mark_ok();
     svc.answered();
     Ok(text)
@@ -847,6 +867,21 @@ mod yahoo_host_tests {
             }
         });
         format!("http://{addr}")
+    }
+
+    #[test]
+    fn reading_stops_at_the_mark() {
+        // Whatever the size of the pieces it comes in.
+        for lead in [0, 16 * 1024 - 2, 40_000] {
+            let whole = format!("{}MARK{}", "x".repeat(lead), "y".repeat(100_000));
+            let got = super::read_until(whole.as_bytes(), "MARK").unwrap();
+            assert!(
+                got.contains("MARK") && got.len() < lead + 33_000,
+                "{lead}: {}",
+                got.len()
+            );
+            assert_eq!(super::read_until(whole.as_bytes(), "NONE").unwrap(), whole);
+        }
     }
 
     #[test]
