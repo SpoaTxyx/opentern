@@ -22,6 +22,7 @@ use crate::growthepie;
 use crate::housing;
 use crate::hub::delayed_minutes;
 use crate::imf;
+use crate::japan;
 use crate::nyfed;
 use crate::oecd;
 use crate::onchain;
@@ -416,6 +417,35 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: Bank for International Settlements (BIS) statistics.",
             ),
         },
+        "BOJ" => match japan::series(&sym.id) {
+            Some(s) => provenance(
+                japan::BOJ_SOURCE,
+                &format!("{} · {}", s.id, s.code),
+                Delay::Scheduled,
+                s.units,
+                s.table.frequency,
+                "not seasonally adjusted",
+                japan::BOJ_LICENCE,
+            ),
+            None => provenance(
+                japan::BOJ_SOURCE,
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                japan::BOJ_LICENCE,
+            ),
+        },
+        "JGB" => provenance(
+            japan::JGB_SOURCE,
+            &sym.id,
+            Delay::Scheduled,
+            "percent",
+            "daily",
+            "not adjusted",
+            japan::JGB_LICENCE,
+        ),
         "GTP" => provenance(
             growthepie::SOURCE,
             &sym.id,
@@ -661,7 +691,8 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF", "GTP",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF", "GTP", "BOJ",
+    "JGB",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -1006,6 +1037,20 @@ pub fn bls_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// Japan's series (`BOJ:CALL`) and bond yields (`JGB:10Y`), for search,
+/// charts and ratio legs.
+pub fn japan_catalog() -> Vec<Instrument> {
+    let boj = japan::CATALOG.iter().map(|s| (s.id, s.name));
+    boj.chain(japan::BONDS.iter().map(|b| (b.id, b.name)))
+        .map(|(id, name)| Instrument {
+            id: id.into(),
+            name: name.into(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(id)),
+        })
+        .collect()
+}
+
 /// The daily activity of Ethereum and its layer 2s (`GTP:BASE_TX`),
 /// for search, charts and ratio legs.
 pub fn growthepie_catalog() -> Vec<Instrument> {
@@ -1109,6 +1154,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(fear_greed_catalog())
         .chain(factors_catalog())
         .chain(growthepie_catalog())
+        .chain(japan_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -1118,6 +1164,9 @@ pub fn transform_catalog() -> Vec<Instrument> {
             || base.id.starts_with("OECD:")
             || (base.id.starts_with("WB:") && base.provenance.units.starts_with("percent"))
             || base.id == fear_greed::ID
+            || japan::signed(&base.id)
+            // Japan's yields spent years below zero.
+            || base.id.starts_with("JGB:")
             // What a network keeps can go below zero.
             || (base.id.starts_with("GTP:") && base.id.ends_with("_PROFIT"))
             || base.id.starts_with("OFR:")
@@ -1409,6 +1458,7 @@ mod tests {
             .chain(fear_greed_catalog())
             .chain(factors_catalog())
             .chain(growthepie_catalog())
+            .chain(japan_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {

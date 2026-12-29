@@ -257,6 +257,9 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "2年期美国国债"
 
+msgid "2-year bond"
+msgstr "2年期国债"
+
 msgid "2-year fixed mortgage"
 msgstr "2 年固定房贷"
 
@@ -319,6 +322,9 @@ msgstr "30年，AAA发行人"
 
 msgid "30-year Treasury"
 msgstr "30年期美国国债"
+
+msgid "30-year bond"
+msgstr "30年期国债"
 
 msgid "30-year mortgage rate"
 msgstr "30年期房贷利率"
@@ -1187,6 +1193,12 @@ msgstr "轨道与通道"
 
 msgid "Bangkok"
 msgstr "曼谷"
+
+msgid "Bank lending, yearly"
+msgstr "银行贷款，年率"
+
+msgid "Bank of Japan assets"
+msgstr "日本央行资产"
 
 msgid "Bank reserves"
 msgstr "银行准备金"
@@ -3713,6 +3725,9 @@ msgstr ""
 msgid "For non-commercial use, kept on this computer. Its data can't be shared or exported."
 msgstr ""
 
+msgid "For non-commercial use, naming the Bank of Japan. Kept on this computer and left out of exports."
+msgstr ""
+
 msgid "For personal use and research. Its data can't be shared or used to build indices."
 msgstr ""
 
@@ -3876,6 +3891,9 @@ msgid "Free to use and keep, citing the FHFA."
 msgstr ""
 
 msgid "Free to use and keep, citing the INE."
+msgstr ""
+
+msgid "Free to use and keep, citing the Ministry of Finance."
 msgstr ""
 
 msgid "Free to use and keep, citing the Office of Financial Research."
@@ -4813,6 +4831,9 @@ msgid "Japan"
 msgstr "日本"
 
 msgid "Japan Exchange Group"
+msgstr ""
+
+msgid "Japan's interest rates, money, producer prices, central bank balance sheet and the Tankan business survey"
 msgstr ""
 
 msgid "Japan, policy rate"
@@ -6940,6 +6961,9 @@ msgstr "叠加在图表上，使用独立刻度"
 msgid "Overbought"
 msgstr "超买"
 
+msgid "Overnight rate"
+msgstr "隔夜利率"
+
 msgid "Overnight rate (CORRA)"
 msgstr "隔夜利率（CORRA）"
 
@@ -6978,6 +7002,9 @@ msgstr "PCE，同比"
 
 msgid "POC"
 msgstr ""
+
+msgid "PPI, yearly"
+msgstr "PPI，年率"
 
 msgid "PROBLEMS"
 msgstr "问题"
@@ -7736,6 +7763,9 @@ msgstr "实际有效美元"
 
 msgid "Real effective euro"
 msgstr "实际有效欧元"
+
+msgid "Real effective yen"
+msgstr "实际有效日元"
 
 msgid "Real effective yuan"
 msgstr "实际有效人民币"
@@ -8550,6 +8580,9 @@ msgstr "九月"
 msgid "Services"
 msgstr "服务"
 
+msgid "Services PPI, yearly"
+msgstr "服务业 PPI，年率"
+
 msgid "Services output, yearly"
 msgstr "服务业产出，同比"
 
@@ -9329,6 +9362,12 @@ msgstr "收购要约"
 msgid "Tallinn"
 msgstr "塔林"
 
+msgid "Tankan, manufacturers"
+msgstr "短观，制造业"
+
+msgid "Tankan, services"
+msgstr "短观，非制造业"
+
 msgid "Target {0}"
 msgstr "目标 {0}"
 
@@ -9582,6 +9621,9 @@ msgid "The market overview and the Indices tab get charts: performance, leaders 
 msgstr "市场概览和指数页新增图表：表现、领涨领跌、轮动、相关性、估值等。在热力图旁选择。"
 
 msgid "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018"
+msgstr ""
+
+msgid "The overnight rate twice a day at most, the rest every three days."
 msgstr ""
 
 msgid "The pencil is back"
@@ -10951,6 +10993,9 @@ msgstr "收益率"
 msgid "Yield curves"
 msgstr "收益率曲线"
 
+msgid "Yields of Japan's government bonds from 1 to 40 years, daily since 1974"
+msgstr ""
+
 msgid "You sign in again each morning."
 msgstr ""
 
@@ -11569,7 +11614,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -1036,6 +1036,24 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Japan (`data/src/japan.rs`)
+
+`BOJ:` and `JGB:`, keyless (`history::update_japan`, thread `japan-update`).
+
+- The Bank's API takes one database and one frequency per request, hence
+  twelve tables. Its metadata (`getMetadata?db=...`) lists every code.
+- Dates come as numbers: `20261225`, `202611`, and `202604` for a calendar
+  quarter. The Tankan's forecasts are other codes, dated a quarter ahead;
+  they aren't taken.
+- Producer prices carry their base year in the code (`PRCG20_`, `PRCS20_`):
+  a series that stops means a new base with new codes.
+- Non-commercial use naming the Bank, so `BOJ:` doesn't export. Their API
+  notice asks whoever *releases* a service on it to show a credit line
+  (`BOJ_LICENCE`) and to tell them by email.
+- `JGB:` is under the Public Data License 1.0 and exports. `jgbcme_all.csv`
+  ends with last month and `jgbcme.csv` has this one; the big one is asked
+  for again during the first ten days, in case it lags.
+
 ## Ethereum and its networks (`data/src/growthepie.rs`)
 
 `GTP:`, keyless (`history::update_growthepie`, thread `growthepie-update`).

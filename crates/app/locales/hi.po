@@ -257,6 +257,9 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "2-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "2-year bond"
+msgstr "2-वर्षीय बॉन्ड"
+
 msgid "2-year fixed mortgage"
 msgstr "2 वर्ष का फिक्स्ड होम लोन"
 
@@ -319,6 +322,9 @@ msgstr "30 वर्ष, AAA जारीकर्ता"
 
 msgid "30-year Treasury"
 msgstr "30-वर्षीय अमेरिकी ट्रेज़री"
+
+msgid "30-year bond"
+msgstr "30-वर्षीय बॉन्ड"
 
 msgid "30-year mortgage rate"
 msgstr "30-वर्षीय होम लोन दर"
@@ -1187,6 +1193,12 @@ msgstr "बैंड और चैनल"
 
 msgid "Bangkok"
 msgstr "बैंकॉक"
+
+msgid "Bank lending, yearly"
+msgstr "बैंक ऋण, वार्षिक"
+
+msgid "Bank of Japan assets"
+msgstr "BoJ की संपत्ति"
 
 msgid "Bank reserves"
 msgstr "बैंक रिज़र्व"
@@ -3713,6 +3725,9 @@ msgstr ""
 msgid "For non-commercial use, kept on this computer. Its data can't be shared or exported."
 msgstr ""
 
+msgid "For non-commercial use, naming the Bank of Japan. Kept on this computer and left out of exports."
+msgstr ""
+
 msgid "For personal use and research. Its data can't be shared or used to build indices."
 msgstr ""
 
@@ -3876,6 +3891,9 @@ msgid "Free to use and keep, citing the FHFA."
 msgstr ""
 
 msgid "Free to use and keep, citing the INE."
+msgstr ""
+
+msgid "Free to use and keep, citing the Ministry of Finance."
 msgstr ""
 
 msgid "Free to use and keep, citing the Office of Financial Research."
@@ -4813,6 +4831,9 @@ msgid "Japan"
 msgstr "जापान"
 
 msgid "Japan Exchange Group"
+msgstr ""
+
+msgid "Japan's interest rates, money, producer prices, central bank balance sheet and the Tankan business survey"
 msgstr ""
 
 msgid "Japan, policy rate"
@@ -6940,6 +6961,9 @@ msgstr "चार्ट के ऊपर, अपने स्केल के �
 msgid "Overbought"
 msgstr "ओवरबॉट"
 
+msgid "Overnight rate"
+msgstr "ओवरनाइट दर"
+
 msgid "Overnight rate (CORRA)"
 msgstr "ओवरनाइट दर (CORRA)"
 
@@ -6978,6 +7002,9 @@ msgstr "PCE, वार्षिक"
 
 msgid "POC"
 msgstr ""
+
+msgid "PPI, yearly"
+msgstr "PPI, वार्षिक"
 
 msgid "PROBLEMS"
 msgstr "समस्याएँ"
@@ -7736,6 +7763,9 @@ msgstr "वास्तविक प्रभावी डॉलर"
 
 msgid "Real effective euro"
 msgstr "वास्तविक प्रभावी यूरो"
+
+msgid "Real effective yen"
+msgstr "वास्तविक प्रभावी येन"
 
 msgid "Real effective yuan"
 msgstr "वास्तविक प्रभावी युआन"
@@ -8550,6 +8580,9 @@ msgstr "सितंबर"
 msgid "Services"
 msgstr "सेवाएँ"
 
+msgid "Services PPI, yearly"
+msgstr "सेवा PPI, वार्षिक"
+
 msgid "Services output, yearly"
 msgstr "सेवा उत्पादन, वार्षिक"
 
@@ -9329,6 +9362,12 @@ msgstr "अधिग्रहण प्रस्ताव"
 msgid "Tallinn"
 msgstr "तालिन"
 
+msgid "Tankan, manufacturers"
+msgstr "तानकान, विनिर्माता"
+
+msgid "Tankan, services"
+msgstr "तानकान, सेवाएँ"
+
 msgid "Target {0}"
 msgstr "लक्ष्य {0}"
 
@@ -9582,6 +9621,9 @@ msgid "The market overview and the Indices tab get charts: performance, leaders 
 msgstr "मार्केट ओवरव्यू और इंडेक्स टैब में चार्ट आए: प्रदर्शन, सबसे आगे और पीछे, रोटेशन, सहसंबंध, मूल्यांकन और भी। हीटमैप के पास से चुनें।"
 
 msgid "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018"
+msgstr ""
+
+msgid "The overnight rate twice a day at most, the rest every three days."
 msgstr ""
 
 msgid "The pencil is back"
@@ -10951,6 +10993,9 @@ msgstr "यील्ड"
 msgid "Yield curves"
 msgstr "यील्ड कर्व"
 
+msgid "Yields of Japan's government bonds from 1 to 40 years, daily since 1974"
+msgstr ""
+
 msgid "You sign in again each morning."
 msgstr ""
 
@@ -11569,7 +11614,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

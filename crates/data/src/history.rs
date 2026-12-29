@@ -32,6 +32,7 @@ use crate::fred::{self, Observation};
 use crate::growthepie;
 use crate::housing;
 use crate::imf;
+use crate::japan;
 use crate::nyfed;
 use crate::oecd;
 use crate::onchain;
@@ -727,6 +728,44 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Bank of Japan's series and the yields of Japan's
+    /// government bonds.
+    pub fn register_japan_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_japan_sources(&tx)?;
+        for s in japan::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                japan::BOJ_SOURCE,
+                japan::BOJ_LICENCE,
+                s.table.frequency,
+                s.units,
+                false,
+                japan::CATEGORY,
+                "",
+            )?;
+        }
+        for b in japan::BONDS {
+            insert_series_row(
+                &tx,
+                b.id,
+                b.name,
+                japan::JGB_SOURCE,
+                japan::JGB_LICENCE,
+                "daily",
+                "percent",
+                false,
+                japan::CATEGORY,
+                "",
+            )?;
+        }
+        sync_od_catalog(&tx, japan::CATALOG.iter().map(|s| s.id).collect(), &["boj"])?;
+        sync_od_catalog(&tx, japan::BONDS.iter().map(|b| b.id).collect(), &["mof-japan"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2440,6 +2479,61 @@ fn seed_growthepie_source(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the `od_source`/`od_source_terms` rows of Japan's two sources:
+/// the Bank's for non-commercial use, the Ministry's open.
+fn seed_japan_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('boj', 'Bank of Japan', 'Bank of Japan', 'api_free_key',
+             'https://www.stat-search.boj.or.jp/info/notice_en.html', 'public_no_key', 0, 'free', 'active',
+             NULL, 'boj', 'boj',
+             'Series BOJ: en history.db; tipos, dinero, precios, balance y encuesta Tankan de Japon.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Copia no comercial citando la fuente (comprobado 2026-12-29)',
+                'https://www.stat-search.boj.or.jp/info/notice_en.html', NULL, '2026-12-29T00:00:00Z',
+                'personal_noncommercial', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'This service uses the API provided by the \"Bank of Japan Time-Series Data Search.\" The Bank of Japan does not guarantee the content of the service.',
+                'almacenamiento_local_sin_plazo',
+                'Doce peticiones sin clave: la diaria dos veces al dia como mucho, el resto cada tres dias. Piden que se les avise por correo si se publica un servicio que use la API.'
+         FROM od_source WHERE code = 'boj';
+         INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('mof-japan', 'Ministry of Finance, Japan', 'Ministry of Finance, Japan', 'api_free_key',
+             'https://www.mof.go.jp/english/about_mof/notice/index.html', 'public_no_key', 0, 'free', 'active',
+             NULL, 'mof-japan', 'mof-japan',
+             'Series JGB: en history.db; rendimientos diarios de la deuda publica de Japon desde 1974.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Public Data License 1.0 (comprobado 2026-12-29)',
+                'https://www.mof.go.jp/english/about_mof/notice/index.html', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Ministry of Finance, Japan, Interest Rate.',
+                'almacenamiento_local_sin_plazo',
+                'Un fichero sin clave con el mes en curso dos veces al dia como mucho, y otro con todo lo anterior al empezar cada mes.'
+         FROM od_source WHERE code = 'mof-japan';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2516,7 +2610,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BOJ:%' OR ls.id LIKE 'JGB:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2539,16 +2633,17 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'fear-greed' THEN 'personal_only'
                      WHEN src.code = 'fama-french' THEN 'personal_only'
                      WHEN src.code = 'growthepie' THEN 'personal_noncommercial'
+                     WHEN src.code = 'boj' THEN 'personal_noncommercial'
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama', 'fear-greed', 'fama-french') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2587,6 +2682,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'FNG:%' THEN 'fear-greed'
                      WHEN ls.id LIKE 'FF:%' THEN 'fama-french'
                      WHEN ls.id LIKE 'GTP:%' THEN 'growthepie'
+                     WHEN ls.id LIKE 'BOJ:%' THEN 'boj'
+                     WHEN ls.id LIKE 'JGB:%' THEN 'mof-japan'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2720,7 +2817,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
                 ),
             }));
         }
@@ -3555,6 +3652,73 @@ pub fn update_deribit() -> Result<usize> {
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
     Ok(done)
+}
+
+/// Updates Japan's series (no key). The Bank's come whole, one request
+/// per table: the daily one at most twice a day, the rest every three
+/// days. The bonds' file of this month is asked for at most twice a day,
+/// and the one with everything before while days could be missing.
+/// Runs on the caller's thread.
+pub fn update_japan() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_japan_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut asked = false;
+    let mut error: Option<String> = None;
+    for table in japan::TABLES {
+        let newest = japan::batch(*table).map(|s| h.updated_at(s.id)).max();
+        let stale = if table.frequency == "daily" {
+            STALE_MS
+        } else {
+            72 * 3_600_000
+        };
+        if now - newest.unwrap_or(0) < stale {
+            continue;
+        }
+        asked = true;
+        match japan::fetch(*table) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => error = error.or(Some(e.to_string())),
+        }
+    }
+    if asked {
+        h.record_sync("boj", error.is_none(), error.as_deref());
+    }
+
+    let newest = japan::BONDS.iter().map(|b| h.updated_at(b.id)).max();
+    if now - newest.unwrap_or(0) < STALE_MS {
+        return Ok(done);
+    }
+    let today = today_utc(now);
+    let last = h.latest("JGB:10Y").map(|o| o.date);
+    let found = if bonds_need_history(last.as_deref(), &today) {
+        japan::fetch_bonds_all().and_then(|mut all| {
+            all.extend(japan::fetch_bonds_month()?);
+            Ok(all)
+        })
+    } else {
+        japan::fetch_bonds_month()
+    };
+    let error = found.as_ref().err().map(|e| e.to_string());
+    for (b, obs) in found.unwrap_or_default() {
+        h.store(b.id, &obs, now)?;
+        done += 1;
+    }
+    h.record_sync("mof-japan", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Whether the file of this month could leave a hole: nothing stored,
+/// the last day is from another month, or the month just began, when
+/// the big file may still lack the end of the one before.
+fn bonds_need_history(last: Option<&str>, today: &str) -> bool {
+    last.is_none_or(|d| d[..7] != today[..7]) || today[8..] <= *"10"
 }
 
 /// Updates the activity of Ethereum and its layer 2s (no key), at most
@@ -4892,6 +5056,28 @@ mod tests {
     }
 
     #[test]
+    fn japans_bonds_export_and_its_banks_series_do_not() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_japan_catalog().unwrap();
+        h.register_japan_catalog().unwrap();
+        assert_eq!(h.series_count(), japan::CATALOG.len() + japan::BONDS.len());
+        h.store("BOJ:CALL", &[obs("2026-12-25", 1.5, None)], 100).unwrap();
+        h.store("JGB:10Y", &[obs("2026-12-25", 2.8, None)], 100).unwrap();
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("JGB:10Y,2026-12-25,2.8") && csv.contains("Ministry of Finance, Japan"));
+        assert!(!csv.contains("BOJ:"));
+    }
+
+    #[test]
+    fn the_big_bonds_file_is_only_asked_for_when_days_could_be_missing() {
+        assert!(bonds_need_history(None, "2026-12-29"));
+        assert!(bonds_need_history(Some("2026-11-30"), "2026-12-29"));
+        assert!(bonds_need_history(Some("2027-01-05"), "2027-01-06"));
+        assert!(!bonds_need_history(Some("2026-12-25"), "2026-12-29"));
+    }
+
+    #[test]
     fn network_activity_is_stored_but_left_out_of_exports() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -4978,7 +5164,7 @@ mod tests {
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 14] = [
+        let registrations: [fn(&mut History) -> Result<()>; 15] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -4993,6 +5179,7 @@ mod tests {
             History::register_fear_greed_catalog,
             History::register_factors_catalog,
             History::register_growthepie_catalog,
+            History::register_japan_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -5020,6 +5207,8 @@ mod tests {
             "FNG:CRYPTO",
             "FF:US_VALUE",
             "GTP:BASE_TX",
+            "BOJ:CALL",
+            "JGB:10Y",
         ] {
             let n: i64 = h
                 .conn()

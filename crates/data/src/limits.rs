@@ -274,6 +274,11 @@ static DERIBIT: Service = Service::new("Deribit", 500);
 static OFR: Service = Service::new("Office of Financial Research", 1_000);
 static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
+/// No published number, but they ban "excessive access frequency":
+/// twelve small requests every three days, two seconds apart.
+static BOJ: Service = Service::new("Bank of Japan", 2_000);
+/// No published limit; one or two files, twice a day at most.
+static MOF_JAPAN: Service = Service::new("Ministry of Finance, Japan", 1_000);
 /// Ten requests a minute; two a day are used, four the first time.
 static GROWTHEPIE: Service = Service::new("growthepie", 6_500);
 /// No published limit; four files a week.
@@ -360,6 +365,8 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.alternative.me" => &FEAR_GREED,
         "mba.tuck.dartmouth.edu" => &FRENCH,
         "api.growthepie.com" => &GROWTHEPIE,
+        "www.stat-search.boj.or.jp" => &BOJ,
+        "www.mof.go.jp" => &MOF_JAPAN,
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,
         "www.financialresearch.gov" => &OFR,
