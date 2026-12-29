@@ -509,6 +509,9 @@ msgstr "После закрытия"
 msgid "After trade {0}"
 msgstr "После сделки {0}"
 
+msgid "Against a year earlier"
+msgstr "К прошлому году"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Для рыночных, стоп- и скользящих исполнений; лимитные исполняются по своей цене"
 
@@ -884,6 +887,9 @@ msgstr ""
 
 msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
 msgstr ""
+
+msgid "BME"
+msgstr "BME"
 
 msgid "BOP"
 msgstr ""
@@ -1274,6 +1280,9 @@ msgstr "Покупатели к продавцам (тейкеры)"
 
 msgid "By change"
 msgstr "По изменению"
+
+msgid "By industry"
+msgstr "По отраслям"
 
 msgid "By weight"
 msgstr "По весу"
@@ -1800,6 +1809,9 @@ msgstr "Индекс товарного канала (CCI)"
 
 msgid "Communication"
 msgstr "Коммуникации"
+
+msgid "Companies"
+msgstr "Компании"
 
 msgid "Company"
 msgstr "Компания"
@@ -2879,6 +2891,9 @@ msgstr "Европа"
 msgid "Europe macro"
 msgstr ""
 
+msgid "European Markets"
+msgstr "Рынки Европы"
+
 msgid "Eurosystem balance sheet"
 msgstr "Баланс Евросистемы"
 
@@ -3109,6 +3124,9 @@ msgstr "Фибоначчи"
 msgid "Figure"
 msgstr "Значение"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Подано {date}: открыть на сайте SEC"
+
 msgid "Fill"
 msgstr "Заливка"
 
@@ -3150,6 +3168,9 @@ msgstr "Финансовый стресс (ФРБ Канзас-Сити)"
 
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Финансовый стресс (ФРБ Сент-Луиса)"
+
+msgid "Find a company, industry or place"
+msgstr "Найти компанию, отрасль или место"
 
 msgid "Find a place"
 msgstr "Найти место"
@@ -3786,6 +3807,9 @@ msgstr "Отчёт о прибылях"
 msgid "Increment"
 msgstr "Шаг"
 
+msgid "Indefinite"
+msgstr "Не определён"
+
 msgid "Independence Day"
 msgstr "День независимости"
 
@@ -3839,6 +3863,9 @@ msgstr "Промышленное производство, за год"
 
 msgid "Industrials"
 msgstr "Промышленность"
+
+msgid "Industry"
+msgstr "Отрасль"
 
 msgid "Inflation"
 msgstr "Инфляция"
@@ -3908,6 +3935,9 @@ msgstr "Инвестиции, за год"
 
 msgid "Investment-grade spread"
 msgstr "Спред надёжных облигаций"
+
+msgid "Investors"
+msgstr "Инвесторы"
 
 msgid "Iron ore, $ a tonne"
 msgstr "Железная руда, $ за тонну"
@@ -4121,6 +4151,9 @@ msgstr "Только ноутбук"
 
 msgid "Large numbers"
 msgstr "Большие числа"
+
+msgid "Largest industry"
+msgstr "Крупнейшая отрасль"
 
 msgid "Largest losing trade"
 msgstr "Крупнейшая убыточная сделка"
@@ -4783,6 +4816,9 @@ msgstr "День памяти"
 msgid "Menus, dialogs and hovers ease in and out."
 msgstr "Меню, диалоги и подсветка плавно появляются и исчезают."
 
+msgid "Mercado Continuo"
+msgstr "Mercado Continuo"
+
 msgid "Merge"
 msgstr "Объединить"
 
@@ -5164,6 +5200,9 @@ msgstr "Новый список"
 msgid "New mortgages"
 msgstr "Новая ипотека"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Новые уведомления в поданном виде, без последующих продаж"
+
 msgid "New pane"
 msgstr "Новая панель"
 
@@ -5335,6 +5374,9 @@ msgstr "Ошибок нет. Работает на графике."
 
 msgid "No quiet time"
 msgstr "Без тихого времени"
+
+msgid "No rounds match"
+msgstr "Нет подходящих раундов"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ни один прогон не выполнил условия (мало сделок или скрипт завершился ошибкой)."
@@ -5531,6 +5573,9 @@ msgstr "Выкл."
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Выкл.: изменения сохраняются, только когда вы сохраняете макет"
+
+msgid "Offering"
+msgstr "Размещение"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Официальный календарь проверен {0}; известен до {1}."
@@ -6242,6 +6287,9 @@ msgstr "Частный кредит к ВВП"
 msgid "Private debt service"
 msgstr "Обслуживание частного долга"
 
+msgid "Private rounds"
+msgstr "Частные раунды"
+
 msgid "Producer prices, yearly"
 msgstr "Цены производителей, за год"
 
@@ -6397,6 +6445,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Привлечено"
+
+msgid "Raised by companies"
+msgstr "Привлечено компаниями"
+
+msgid "Raised each quarter"
+msgstr "Привлечено за квартал"
 
 msgid "Random"
 msgstr "Случайный"
@@ -6848,6 +6905,9 @@ msgstr "Рим"
 
 msgid "Rotation"
 msgstr "Ротация"
+
+msgid "Rounds"
+msgstr "Раунды"
 
 msgid "Routine backups"
 msgstr "Регулярные резервные копии"
@@ -7582,6 +7642,9 @@ msgstr "Испания · цены продажи"
 msgid "Spain · €/m²"
 msgstr "Испания · €/м²"
 
+msgid "Spanish Markets"
+msgstr "Рынки Испании"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -8043,11 +8106,19 @@ msgstr "Не удалось загрузить ставки ФРБ Нью-Йор
 
 #, message
 msgid "The SEC asks for a contact email before it answers."
-msgstr "SEC просит контактный email, прежде чем ответить."
+msgstr "SEC просит указать контактный e-mail, прежде чем ответить."
 
 #, message
 msgid "The SEC has no accounts for {0}."
 msgstr "У SEC нет отчётности {0}."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "Счёт сброшен."
@@ -9857,6 +9928,9 @@ msgstr "{n} мин"
 
 msgid "{n} months"
 msgstr "{n} мес."
+
+msgid "{n} rounds"
+msgstr "Раундов: {n}"
 
 msgid "{n} seconds"
 msgstr "{n} с"

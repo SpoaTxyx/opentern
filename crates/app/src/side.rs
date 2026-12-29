@@ -877,6 +877,7 @@ pub(crate) const CAL_MARKETS: &[CalMarket] = {
             EU,
         ),
         m("paris", M::Exchange(V::Paris), "Paris", "Paris", "Euronext", "fr", EU),
+        m("madrid", M::Exchange(V::Madrid), "Madrid", "Madrid", "BME", "es", EU),
         m("zurich", M::Exchange(V::Zurich), "Zurich", "Zurich", "SIX", "ch", EU),
         m("tokyo", M::Exchange(V::Tokyo), "Tokyo", "Tokyo", "JPX", "jp", AP),
         m(

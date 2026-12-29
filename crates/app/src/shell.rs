@@ -240,15 +240,48 @@ impl Page {
     }
 }
 
+/// Between the second row's tabs.
+const TAB_GAP: f32 = 4.0;
+
+fn window_tab_font(on: bool) -> egui::FontId {
+    if on { theme::medium(12.5) } else { theme::regular(12.5) }
+}
+
+fn window_tab_w(ui: &Ui, t: &Theme, title: &str, on: bool) -> f32 {
+    let text = ui
+        .painter()
+        .layout_no_wrap(title.to_string(), window_tab_font(on), t.text);
+    text.size().x + 20.0
+}
+
+/// Which tabs show in a row `room` wide, in order: all of them, or the first
+/// ones that leave space for "More", always with the one that's open (`now`).
+fn tabs_that_fit(widths: &[f32], more: f32, now: Option<usize>, room: f32) -> Vec<usize> {
+    let all: f32 = widths.iter().map(|w| w + TAB_GAP).sum();
+    if all - TAB_GAP <= room {
+        return (0..widths.len()).collect();
+    }
+    let mut left = room - more - now.map_or(0.0, |i| widths[i] + TAB_GAP);
+    let mut shown = Vec::new();
+    for (i, w) in widths.iter().enumerate() {
+        if now == Some(i) {
+            continue;
+        }
+        left -= w + TAB_GAP;
+        if left < 0.0 {
+            break;
+        }
+        shown.push(i);
+    }
+    shown.extend(now);
+    shown.sort_unstable();
+    shown
+}
+
 /// A window's name in the second row, looking like a workspace's pill.
 fn window_tab(ui: &mut Ui, t: &Theme, title: &str, on: bool) -> egui::Response {
-    let font = if on { theme::medium(12.5) } else { theme::regular(12.5) };
-    let text_w = ui
-        .painter()
-        .layout_no_wrap(title.to_string(), font.clone(), t.text)
-        .size()
-        .x;
-    let (r, resp) = ui.allocate_exact_size(vec2(text_w + 20.0, 24.0), Sense::click());
+    let font = window_tab_font(on);
+    let (r, resp) = ui.allocate_exact_size(vec2(window_tab_w(ui, t, title, on), 24.0), Sense::click());
     let hover = motion::hover(&resp);
     let (fill, ink) = if on {
         (t.accent_soft(), t.accent)
@@ -793,19 +826,28 @@ impl App {
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
                 self.side_menu_toggle(ui, t);
-                egui::ScrollArea::horizontal()
-                    .id_salt(("section-windows", section.title()))
-                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
-                    .show(ui, |ui| {
-                        ui.horizontal_centered(|ui| {
-                            ui.spacing_mut().item_spacing.x = 4.0;
-                            for p in Page::of(section) {
-                                if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
-                                    go = Some(p);
-                                }
+                ui.spacing_mut().item_spacing.x = TAB_GAP;
+                let pages = Page::of(section);
+                let widths: Vec<f32> = pages.iter().map(|p| window_tab_w(ui, t, tr(p.title()), true)).collect();
+                let more = format!("{}  {}", tr("More"), ph::CARET_DOWN);
+                let at = pages.iter().position(|p| now == Some(*p));
+                let shown = tabs_that_fit(&widths, window_tab_w(ui, t, &more, true), at, ui.available_width());
+                for &i in &shown {
+                    let p = pages[i];
+                    if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
+                        go = Some(p);
+                    }
+                }
+                if shown.len() < pages.len() {
+                    let resp = window_tab(ui, t, &more, false);
+                    egui::Popup::menu(&resp).show(|ui| {
+                        for (i, p) in pages.iter().enumerate() {
+                            if !shown.contains(&i) && w::menu_item(ui, t, None, tr(p.title()), "", false).clicked() {
+                                go = Some(*p);
                             }
-                        });
+                        }
                     });
+                }
             });
         });
         if let Some(p) = go {

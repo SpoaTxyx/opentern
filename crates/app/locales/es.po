@@ -509,6 +509,9 @@ msgstr "Fuera de horario"
 msgid "After trade {0}"
 msgstr "Tras la operación {0}"
 
+msgid "Against a year earlier"
+msgstr "Frente a un año antes"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "En órdenes a mercado, stop y dinámicas; las limitadas se ejecutan a su precio"
 
@@ -884,6 +887,9 @@ msgstr ""
 
 msgid "BGeometrics · Bitcoin on-chain cycle (optional)"
 msgstr "BGeometrics · ciclo on-chain de Bitcoin (opcional)"
+
+msgid "BME"
+msgstr "BME"
 
 msgid "BOP"
 msgstr ""
@@ -1274,6 +1280,9 @@ msgstr "Compradores sobre vendedores (taker)"
 
 msgid "By change"
 msgstr "Por variación"
+
+msgid "By industry"
+msgstr "Por sector"
 
 msgid "By weight"
 msgstr "Por peso"
@@ -1800,6 +1809,9 @@ msgstr "Índice de canal de materias primas (CCI)"
 
 msgid "Communication"
 msgstr "Comunicación"
+
+msgid "Companies"
+msgstr "Empresas"
 
 msgid "Company"
 msgstr "Empresa"
@@ -2879,6 +2891,9 @@ msgstr "Europa"
 msgid "Europe macro"
 msgstr "Macro de Europa"
 
+msgid "European Markets"
+msgstr "Mercados europeos"
+
 msgid "Eurosystem balance sheet"
 msgstr "Balance del Eurosistema"
 
@@ -3109,6 +3124,9 @@ msgstr "Fibonacci"
 msgid "Figure"
 msgstr "Dato"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Presentado el {date}: abrirlo en la web de la SEC"
+
 msgid "Fill"
 msgstr "Relleno"
 
@@ -3150,6 +3168,9 @@ msgstr "Tensión financiera (Fed de Kansas City)"
 
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Tensión financiera (Fed de San Luis)"
+
+msgid "Find a company, industry or place"
+msgstr "Buscar empresa, sector o lugar"
 
 msgid "Find a place"
 msgstr "Buscar un lugar"
@@ -3786,6 +3807,9 @@ msgstr "Cuenta de resultados"
 msgid "Increment"
 msgstr "Incremento"
 
+msgid "Indefinite"
+msgstr "Sin límite"
+
 msgid "Independence Day"
 msgstr "Día de la Independencia"
 
@@ -3839,6 +3863,9 @@ msgstr "Producción industrial, anual"
 
 msgid "Industrials"
 msgstr "Industria"
+
+msgid "Industry"
+msgstr "Sector"
 
 msgid "Inflation"
 msgstr "Inflación"
@@ -3908,6 +3935,9 @@ msgstr "Inversión, anual"
 
 msgid "Investment-grade spread"
 msgstr "Diferencial con grado de inversión"
+
+msgid "Investors"
+msgstr "Inversores"
 
 msgid "Iron ore, $ a tonne"
 msgstr "Mineral de hierro, $ por tonelada"
@@ -4121,6 +4151,9 @@ msgstr "Portátil solo"
 
 msgid "Large numbers"
 msgstr "Números grandes"
+
+msgid "Largest industry"
+msgstr "Sector con más dinero"
 
 msgid "Largest losing trade"
 msgstr "Mayor operación perdedora"
@@ -4783,6 +4816,9 @@ msgstr "Día de los Caídos"
 msgid "Menus, dialogs and hovers ease in and out."
 msgstr "Los menús, los diálogos y los resaltados aparecen y desaparecen con suavidad."
 
+msgid "Mercado Continuo"
+msgstr "Mercado Continuo"
+
 msgid "Merge"
 msgstr "Combinar"
 
@@ -5164,6 +5200,9 @@ msgstr "Lista nueva"
 msgid "New mortgages"
 msgstr "Hipotecas nuevas"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Avisos nuevos tal como se presentaron, sin ventas posteriores"
+
 msgid "New pane"
 msgstr "Panel nuevo"
 
@@ -5335,6 +5374,9 @@ msgstr "Sin problemas. Funcionando en el gráfico."
 
 msgid "No quiet time"
 msgstr "Sin tiempo de silencio"
+
+msgid "No rounds match"
+msgstr "Ninguna ronda coincide"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ninguna prueba cumplió las condiciones (pocas operaciones o falló el script)."
@@ -5531,6 +5573,9 @@ msgstr "No"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Desactivado: los cambios solo se conservan al guardar el diseño"
+
+msgid "Offering"
+msgstr "Oferta total"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Calendario oficial comprobado el {0}; conocido hasta el {1}."
@@ -6242,6 +6287,9 @@ msgstr "Crédito privado sobre el PIB"
 msgid "Private debt service"
 msgstr "Carga de la deuda privada"
 
+msgid "Private rounds"
+msgstr "Rondas privadas"
+
 msgid "Producer prices, yearly"
 msgstr "Precios de producción, anual"
 
@@ -6397,6 +6445,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Captado"
+
+msgid "Raised by companies"
+msgstr "Captado por empresas"
+
+msgid "Raised each quarter"
+msgstr "Por trimestre"
 
 msgid "Random"
 msgstr "Aleatoria"
@@ -6848,6 +6905,9 @@ msgstr "Roma"
 
 msgid "Rotation"
 msgstr "Rotación"
+
+msgid "Rounds"
+msgstr "Rondas"
 
 msgid "Routine backups"
 msgstr "Copias de seguridad periódicas"
@@ -7582,6 +7642,9 @@ msgstr "España · venta"
 msgid "Spain · €/m²"
 msgstr "España · €/m²"
 
+msgid "Spanish Markets"
+msgstr "Mercados españoles"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr "Español por defecto. ES / EN en la barra superior cambia al momento, conservando tu layout y tu símbolo; la elección se recuerda."
 
@@ -8048,6 +8111,14 @@ msgstr "La SEC pide un correo de contacto antes de responder."
 #, message
 msgid "The SEC has no accounts for {0}."
 msgstr "La SEC no tiene cuentas de {0}."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "La cuenta se restableció."
@@ -9857,6 +9928,9 @@ msgstr "{n} minutos"
 
 msgid "{n} months"
 msgstr "{n} meses"
+
+msgid "{n} rounds"
+msgstr "{n} rondas"
 
 msgid "{n} seconds"
 msgstr "{n} segundos"
