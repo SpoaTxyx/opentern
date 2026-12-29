@@ -11748,10 +11748,6 @@ msgstr "{rows} पंक्तियाँ तैयार, {bad} खराब �
 msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
-#, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
-msgstr ""
-
 msgid "{shown} of {total} sources"
 msgstr ""
 
@@ -11824,3 +11820,79 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR ओवरनाइट"
+
+msgid "Borrowed from brokers"
+msgstr "ब्रोकरों से उधार"
+
+msgid "Borrowed in repo"
+msgstr "रेपो से उधार"
+
+msgid "Funds, in Treasuries"
+msgstr "फंड, ट्रेजरी में"
+
+msgid "Funds, lent in repo"
+msgstr "फंड, रेपो में"
+
+msgid "Gross assets"
+msgstr "सकल संपत्ति"
+
+msgid "Hedge funds, by quarter"
+msgstr "हेज फंड, तिमाही"
+
+msgid "Leverage, ten largest"
+msgstr "लीवरेज, शीर्ष दस"
+
+msgid "Money market funds"
+msgstr "मनी मार्केट फंड"
+
+msgid "Net assets"
+msgstr "शुद्ध संपत्ति"
+
+msgid "Repo and money market funds"
+msgstr "रेपो और मनी मार्केट फंड"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "रेपो दर, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "रेपो दर, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "रेपो दर, त्रिपक्षीय"
+
+msgid "Repo volume, cleared"
+msgstr "रेपो मात्रा, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "रेपो मात्रा, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "रेपो मात्रा, त्रिपक्षीय"
+
+msgid "Return, credit"
+msgstr "रिटर्न, क्रेडिट"
+
+msgid "Return, equity"
+msgstr "रिटर्न, इक्विटी"
+
+msgid "Return, macro"
+msgstr "रिटर्न, मैक्रो"
+
+msgid "Return, multi-strategy"
+msgstr "रिटर्न, मल्टी"
+
+msgid "Treasuries not delivered"
+msgstr "डिलीवर न हुई ट्रेजरी"
+
+msgid "Treasuries sold short"
+msgstr "शॉर्ट की गई ट्रेजरी"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
+msgstr ""

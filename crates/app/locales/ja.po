@@ -11748,10 +11748,6 @@ msgstr "{rows} 行の準備完了、{bad} 行が不正"
 msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
-#, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
-msgstr ""
-
 msgid "{shown} of {total} sources"
 msgstr ""
 
@@ -11824,3 +11820,79 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR翌日物"
+
+msgid "Borrowed from brokers"
+msgstr "ブローカー借入"
+
+msgid "Borrowed in repo"
+msgstr "レポ借入"
+
+msgid "Funds, in Treasuries"
+msgstr "MMF、米国債"
+
+msgid "Funds, lent in repo"
+msgstr "MMF、レポ"
+
+msgid "Gross assets"
+msgstr "総資産"
+
+msgid "Hedge funds, by quarter"
+msgstr "ヘッジファンド、四半期"
+
+msgid "Leverage, ten largest"
+msgstr "レバレッジ、上位10"
+
+msgid "Money market funds"
+msgstr "MMF"
+
+msgid "Net assets"
+msgstr "純資産"
+
+msgid "Repo and money market funds"
+msgstr "レポとMMF"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "レポ金利、DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "レポ金利、GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "レポ金利、三者間"
+
+msgid "Repo volume, cleared"
+msgstr "レポ取引高、DVP"
+
+msgid "Repo volume, dealers"
+msgstr "レポ取引高、GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "レポ取引高、三者間"
+
+msgid "Return, credit"
+msgstr "収益率、クレジット"
+
+msgid "Return, equity"
+msgstr "収益率、株式"
+
+msgid "Return, macro"
+msgstr "収益率、マクロ"
+
+msgid "Return, multi-strategy"
+msgstr "収益率、マルチ"
+
+msgid "Treasuries not delivered"
+msgstr "未受渡しの米国債"
+
+msgid "Treasuries sold short"
+msgstr "米国債ショート"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
+msgstr ""

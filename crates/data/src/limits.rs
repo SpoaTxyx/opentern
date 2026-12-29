@@ -373,6 +373,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,
         "www.financialresearch.gov" => &OFR,
+        "data.financialresearch.gov" => &OFR,
         "www.matteoiacoviello.com" => &GPR,
         "www.policyuncertainty.com" => &EPU,
         "servicios.ine.es" => &INE,

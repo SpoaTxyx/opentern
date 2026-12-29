@@ -35,6 +35,7 @@ use crate::imf;
 use crate::japan;
 use crate::nyfed;
 use crate::oecd;
+use crate::ofr;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use crate::psd;
@@ -729,6 +730,28 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers what hedge funds hold and how US markets are funded.
+    pub fn register_ofr_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_ofr_monitors_source(&tx)?;
+        for s in ofr::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                ofr::SOURCE,
+                s.monitor.licence(),
+                s.frequency,
+                s.units,
+                false,
+                s.monitor.category(),
+                "",
+            )?;
+        }
+        sync_od_catalog(&tx, ofr::CATALOG.iter().map(|s| s.id).collect(), &["ofr-monitors"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2535,6 +2558,39 @@ fn seed_psd_source(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the `od_source`/`od_source_terms` rows of the OFR's two
+/// monitors: public domain.
+fn seed_ofr_monitors_source(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('ofr-monitors', 'OFR monitors', 'Office of Financial Research', 'api_free_key',
+             'https://www.financialresearch.gov/hedge-fund-monitor/api/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'ofr-monitors', 'ofr-monitors',
+             'Series HFM: y STFM: en history.db; fondos de cobertura, repo, fondos monetarios y entregas fallidas de EE. UU.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico (comprobado 2026-12-29)',
+                'https://www.financialresearch.gov/hedge-fund-monitor/api/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Office of Financial Research.',
+                'almacenamiento_local_sin_plazo',
+                'Dos peticiones sin clave: la de financiacion una vez al dia como mucho y la de fondos cada tres dias.'
+         FROM od_source WHERE code = 'ofr-monitors';",
+    )
+    .map_err(db_err)
+}
+
 /// Sows the `od_source`/`od_source_terms` rows of Japan's two sources:
 /// the Bank's for non-commercial use, the Ministry's open.
 fn seed_japan_sources(tx: &rusqlite::Transaction) -> Result<()> {
@@ -2666,7 +2722,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BOJ:%' OR ls.id LIKE 'JGB:%' OR ls.id LIKE 'PSD:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BOJ:%' OR ls.id LIKE 'JGB:%' OR ls.id LIKE 'PSD:%' OR ls.id LIKE 'HFM:%' OR ls.id LIKE 'STFM:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2693,13 +2749,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd', 'ofr-monitors') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama', 'fear-greed', 'fama-french') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd', 'ofr-monitors') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd', 'ofr-monitors') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2741,6 +2797,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'BOJ:%' THEN 'boj'
                      WHEN ls.id LIKE 'JGB:%' THEN 'mof-japan'
                      WHEN ls.id LIKE 'PSD:%' THEN 'usda-psd'
+                     WHEN ls.id LIKE 'HFM:%' OR ls.id LIKE 'STFM:%' THEN 'ofr-monitors'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2874,7 +2931,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
                 ),
             }));
         }
@@ -3708,6 +3765,37 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the OFR's hedge fund and short-term funding series (no
+/// key), one request each. Runs on the caller's thread.
+pub fn update_ofr() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_ofr_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut asked = false;
+    let mut error: Option<String> = None;
+    for monitor in ofr::Monitor::ALL {
+        let newest = ofr::batch(monitor).map(|s| h.updated_at(s.id)).max();
+        if now - newest.unwrap_or(0) < monitor.stale_ms() {
+            continue;
+        }
+        asked = true;
+        match ofr::fetch(monitor) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => error = error.or(Some(e.to_string())),
+        }
+    }
+    if asked {
+        h.record_sync("ofr-monitors", error.is_none(), error.as_deref());
+    }
     Ok(done)
 }
 
@@ -5181,6 +5269,26 @@ mod tests {
     }
 
     #[test]
+    fn hedge_funds_and_repo_export_with_their_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_ofr_catalog().unwrap();
+        h.register_ofr_catalog().unwrap();
+        assert_eq!(h.series_count(), ofr::CATALOG.len());
+        h.store("HFM:COUNT", &[obs("2026-09-30", 2347.0, None)], 100).unwrap();
+        h.store("STFM:DVP_RATE", &[obs("2026-12-24", 4.23, None)], 100).unwrap();
+        let csv = h.export_csv().unwrap();
+        for text in [
+            "HFM:COUNT,2026-09-30,2347",
+            "Hedge Fund Monitor",
+            "STFM:DVP_RATE,2026-12-24,4.23",
+            "Short-term Funding Monitor",
+        ] {
+            assert!(csv.contains(text), "{text}: {csv}");
+        }
+    }
+
+    #[test]
     fn network_activity_is_stored_but_left_out_of_exports() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -5267,7 +5375,7 @@ mod tests {
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 16] = [
+        let registrations: [fn(&mut History) -> Result<()>; 17] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -5284,6 +5392,7 @@ mod tests {
             History::register_growthepie_catalog,
             History::register_japan_catalog,
             History::register_psd_catalog,
+            History::register_ofr_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -5314,6 +5423,8 @@ mod tests {
             "BOJ:CALL",
             "JGB:10Y",
             "PSD:CORN_STOCKS_USE",
+            "HFM:NET_ASSETS",
+            "STFM:DVP_RATE",
         ] {
             let n: i64 = h
                 .conn()
