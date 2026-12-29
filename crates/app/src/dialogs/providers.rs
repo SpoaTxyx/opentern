@@ -1241,7 +1241,7 @@ impl Providers {
             ui,
             t,
             tr(
-                "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected.",
+                "Where the app's data comes from. Green means connected or ready to use; the date is its last download.",
             ),
         );
         self.source_check
@@ -1275,7 +1275,11 @@ impl Providers {
                 .hint_text(tr("Search sources…"))
                 .desired_width(ui.available_width().min(260.0)),
         );
-        let visible = opentern_data::sources::filtered(self.cat_filter, self.cost_filter, &self.search);
+        let mut visible = opentern_data::sources::filtered(self.cat_filter, self.cost_filter, "");
+        visible.retain(|s| {
+            let shown = [s.gives, s.cost, s.limits, s.licence].map(tr).join(" ");
+            s.matches_as(&self.search, &shown)
+        });
         note(
             ui,
             t,
@@ -1366,9 +1370,9 @@ impl Providers {
                     State::KeySaved => (tr("Key saved · first sync pending").to_string(), t.warn),
                     State::Error { .. } => (tr("Error at last check/sync").to_string(), t.neg),
                     State::NotImplemented { key_saved: true } => {
-                        (tr("Key saved · adapter not active yet").to_string(), t.warn)
+                        (tr("Key saved · not available yet").to_string(), t.warn)
                     }
-                    State::NotImplemented { key_saved: false } => (tr("Not implemented yet").to_string(), t.text3),
+                    State::NotImplemented { key_saved: false } => (tr("Not available yet").to_string(), t.text3),
                 };
                 ui.horizontal_wrapped(|ui| {
                     ui.label(
@@ -1378,30 +1382,14 @@ impl Providers {
                     );
                     ui.label(egui::RichText::new(mark).color(colour).size(11.5));
                 });
-                let tags = s
-                    .categories
-                    .iter()
-                    .map(|c| tr(c.label()))
-                    .collect::<Vec<_>>()
-                    .join(" · ");
+                ui.label(egui::RichText::new(tr(s.gives)).color(t.text2).size(12.5));
                 note(
                     ui,
                     t,
-                    &format!(
-                        "{} · {} · {} · {} · {} · {}",
-                        tags,
-                        tr(s.cost_class.label()),
-                        tr(s.gives),
-                        tr(s.markets),
-                        tr(s.timing.label()),
-                        tr(s.cost)
-                    ),
+                    &format!("{} · {} · {}", tr(s.cost), tr(s.timing.label()), tr(s.limits)),
                 );
-                note(
-                    ui,
-                    t,
-                    &format!("{} · {}: {}", tr(s.limits), tr("Licence"), tr(s.licence)),
-                );
+                note(ui, t, &format!("{}: {}", tr("Licence"), tr(s.licence)));
+                ui.add_space(6.0);
             }
         }
         ui.add_space(6.0);
