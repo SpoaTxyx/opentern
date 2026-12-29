@@ -2090,3 +2090,46 @@ fn house_prices_by_place() {
         }
     }
 }
+
+/// Spanish companies' accounts from the CNMV: a company, a bank and an
+/// insurer whole (about a minute). `CNMV_TICKERS` checks others.
+#[test]
+#[ignore]
+fn spanish_accounts() {
+    use opentern_data::{cnmv, company::Item};
+    let dir = std::env::temp_dir().join(format!("opentern-cnmv-{}", std::process::id()));
+    let asked = std::env::var("CNMV_TICKERS").unwrap_or_else(|_| "ITX.MC,SAN.MC,MAP.MC".into());
+    let all = cnmv::companies();
+    for t in asked.split(',') {
+        let of = all.iter().find(|c| c.ticker == t).expect(t);
+        let at = std::time::Instant::now();
+        let c = match cnmv::load(&dir, of, false, |c| {
+            println!("{t}: {} years after {:.0?}", c.years.len(), at.elapsed())
+        }) {
+            Ok(c) => c,
+            Err(e) => {
+                println!("{t}: {e}");
+                continue;
+            }
+        };
+        let last = c.years.last().unwrap();
+        println!(
+            "{t}: {} years from {}, {} halves to {}, {:.0?}",
+            c.years.len(),
+            c.years[0].end,
+            c.quarters.len(),
+            c.quarters.last().map_or("", |q| &q.end),
+            at.elapsed()
+        );
+        for i in Item::ALL {
+            println!("   {i:?}: {:?}", last.get(i));
+        }
+        if std::env::var("CNMV_TICKERS").is_err() {
+            assert!(c.years.len() >= 10 && c.quarters.len() >= 18);
+            for i in [Item::Revenue, Item::NetIncome, Item::Assets, Item::Equity] {
+                assert!(c.years.iter().all(|y| y.get(i).is_some()), "{t} {i:?}");
+            }
+        }
+    }
+    let _ = std::fs::remove_dir_all(dir);
+}

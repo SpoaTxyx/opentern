@@ -3471,6 +3471,9 @@ msgstr "घंटे"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "छमाहियां"
+
 msgid "Halifax"
 msgstr "हैलिफ़ैक्स"
 
@@ -7187,8 +7190,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "अमेरिका में सूचीबद्ध कंपनी खोजें"
+msgid "Search for a company listed in the US or Spain"
+msgstr "अमेरिका या स्पेन में सूचीबद्ध कंपनी खोजें"
 
 msgid "Search headlines"
 msgstr "सुर्खियाँ खोजें"
@@ -7641,6 +7644,9 @@ msgstr "स्रोत"
 
 msgid "Source code"
 msgstr "स्रोत कोड"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "स्रोत: CNMV, कंपनी की अपनी छमाही रिपोर्टें। बैंक के लिए आय उसकी सकल आय है; बीमा कंपनी के लिए उसके अर्जित प्रीमियम।"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8112,6 +8118,14 @@ msgstr "{combos} संयोजन हैं, ग्रिड की सीम�
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "इंडिकेटर के पास का + एक और जोड़ता है, 15 तक, हर एक का अपना कॉलम और अपनी सेटिंग्स। सूची में खोजें, और जिन कॉलम की ज़रूरत नहीं उन्हें छिपाएँ।"
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV के पास {0} के खाते नहीं हैं।"
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "CNMV की रिपोर्ट पढ़ी नहीं जा सकती।"
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "कैलेंडर में ब्याज दर फ़ैसले, महँगाई, रोज़गार और GDP के आँकड़े बाज़ार की छुट्टियों के साथ दिखते हैं, अगले वाले तक उलटी गिनती के साथ। ऊपर दाईं ओर अपने बाज़ार चुनें।"
