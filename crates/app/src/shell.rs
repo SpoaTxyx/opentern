@@ -782,12 +782,7 @@ impl App {
                 ui,
                 t,
                 Some(ph::MAGNIFYING_GLASS),
-                // Narrow windows need the room for the windows' names.
-                if ui.available_width() < 1100.0 {
-                    ""
-                } else {
-                    tr("Symbol search")
-                },
+                tr("Symbol search"),
                 tr("Symbol search (start typing anywhere)"),
                 false,
             )

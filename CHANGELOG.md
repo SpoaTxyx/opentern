@@ -12,8 +12,7 @@
   abierto se retiran las barras del gráfico, y pulsar un espacio
   vuelve a él.
 - **Textos que se pisaban o se cortaban**: importes grandes en
-  Macro, las descripciones de Mercados y las pestañas de
-  Investigación en ventanas estrechas.
+  Macro y las descripciones de Mercados.
 
 - **Investigación tiene páginas nuevas**. *Macro*: tableros de
   EE. UU., zona euro, España, mundo y cripto con el último dato,

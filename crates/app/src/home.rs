@@ -1251,7 +1251,7 @@ mod tests {
     fn settings_hide_the_charts_own_bars() {
         let mut d = crate::drive::Driver::new("settings-bars");
         d.app.go_section(Section::Charts);
-        let bar = |d: &mut crate::drive::Driver| d.texts().iter().any(|x| x == "Indicators");
+        let bar = |d: &mut crate::drive::Driver| d.texts().iter().any(|x| x == "YTD");
         assert!(bar(&mut d), "the chart's bar is there");
         d.app.show_settings(crate::settings::Cat::General);
         assert!(!bar(&mut d), "and leaves with the chart");
