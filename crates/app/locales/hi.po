@@ -1418,6 +1418,12 @@ msgstr "बुक"
 msgid "Borders"
 msgstr "किनारे"
 
+msgid "Borrowed from brokers"
+msgstr "ब्रोकरों से उधार"
+
+msgid "Borrowed in repo"
+msgstr "रेपो से उधार"
+
 msgid "Bot token"
 msgstr "बॉट टोकन"
 
@@ -4059,6 +4065,12 @@ msgstr "फ़ंड"
 msgid "Funds, daily change"
 msgstr "फ़ंड, दैनिक बदलाव"
 
+msgid "Funds, in Treasuries"
+msgstr "फंड, ट्रेजरी में"
+
+msgid "Funds, lent in repo"
+msgstr "फंड, रेपो में"
+
 msgid "Futures"
 msgstr "फ़्यूचर्स"
 
@@ -4180,6 +4192,9 @@ msgstr "ग्रिड (हर संयोजन)"
 msgid "Gross"
 msgstr "सकल"
 
+msgid "Gross assets"
+msgstr "सकल संपत्ति"
+
 msgid "Gross loss"
 msgstr "सकल हानि"
 
@@ -4251,6 +4266,9 @@ msgstr "हीटमैप"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "भारी स्क्रिप्ट्स अब ऐप को नहीं रोकतीं"
+
+msgid "Hedge funds, by quarter"
+msgstr "हेज फंड, तिमाही"
 
 msgid "Heikin Ashi"
 msgstr "हाइकिन आशी"
@@ -5168,6 +5186,9 @@ msgstr "स्तर प्रारूप"
 msgid "Leverage"
 msgstr "लीवरेज"
 
+msgid "Leverage, ten largest"
+msgstr "लीवरेज, शीर्ष दस"
+
 msgid "Liabilities"
 msgstr "देनदारियां"
 
@@ -5849,6 +5870,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "मनी मार्केट फंड"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6106,6 +6130,9 @@ msgstr "शुद्ध लाभ-हानि (हर रन)"
 
 msgid "Net Volume"
 msgstr "शुद्ध वॉल्यूम"
+
+msgid "Net assets"
+msgstr "शुद्ध संपत्ति"
 
 msgid "Net foreign position to GDP"
 msgstr ""
@@ -8008,6 +8035,30 @@ msgstr "बदलकर फिर शुरू करें"
 msgid "Replay"
 msgstr "रीप्ले"
 
+msgid "Repo and money market funds"
+msgstr "रेपो और मनी मार्केट फंड"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "रेपो दर, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "रेपो दर, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "रेपो दर, त्रिपक्षीय"
+
+msgid "Repo volume, cleared"
+msgstr "रेपो मात्रा, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "रेपो मात्रा, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "रेपो मात्रा, त्रिपक्षीय"
+
 msgid "Republic Day"
 msgstr "गणतंत्र दिवस"
 
@@ -8106,6 +8157,18 @@ msgstr "इक्विटी पर रिटर्न"
 
 msgid "Return on initial capital"
 msgstr "प्रारंभिक पूँजी पर रिटर्न"
+
+msgid "Return, credit"
+msgstr "रिटर्न, क्रेडिट"
+
+msgid "Return, equity"
+msgstr "रिटर्न, इक्विटी"
+
+msgid "Return, macro"
+msgstr "रिटर्न, मैक्रो"
+
+msgid "Return, multi-strategy"
+msgstr "रिटर्न, मल्टी"
 
 msgid "Returns"
 msgstr "रिटर्न"
@@ -9959,6 +10022,12 @@ msgstr "लेनदेन"
 msgid "Transport and insurance"
 msgstr "परिवहन और बीमा"
 
+msgid "Treasuries not delivered"
+msgstr "डिलीवर न हुई ट्रेजरी"
+
+msgid "Treasuries sold short"
+msgstr "शॉर्ट की गई ट्रेजरी"
+
 msgid "Treasury cash account"
 msgstr "ट्रेज़री का नकद खाता"
 
@@ -10732,6 +10801,9 @@ msgstr "भार विधि"
 
 msgid "Welcome"
 msgstr "स्वागत है"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11653,7 +11725,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
