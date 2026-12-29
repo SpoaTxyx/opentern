@@ -19,6 +19,7 @@ use crate::hub::delayed_minutes;
 use crate::imf;
 use crate::nyfed;
 use crate::onchain;
+use crate::risk;
 use crate::treasury;
 use opentern_core::Symbol;
 use opentern_core::instrument::{Delay, Instrument, InstrumentKind, Provenance};
@@ -408,6 +409,18 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: Bank for International Settlements (BIS) statistics.",
             ),
         },
+        "OFR" | "GPR" | "EPU" => match risk::series(&sym.id) {
+            Some(s) => provenance(
+                s.file.source(),
+                &format!("{} · {}", s.id, s.file.category()),
+                Delay::Scheduled,
+                s.units(),
+                s.file.frequency(),
+                "not seasonally adjusted",
+                &format!("{} {}", s.file.licence(), s.file.note()),
+            ),
+            None => provenance(sym.exchange(), &sym.id, Delay::Scheduled, "", "", "", ""),
+        },
         "DERIBIT" => match deribit::series(&sym.id) {
             Some(s) => provenance(
                 "Deribit DVOL",
@@ -564,7 +577,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -858,6 +871,23 @@ pub fn deribit_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The stress and risk gauges (`OFR:FSI`, `GPR:DAILY`, `EPU:ES`),
+/// for search, charts and ratio legs.
+pub fn risk_catalog() -> Vec<Instrument> {
+    risk::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
 /// The local-transformation variants of every stored catalogue
 /// series (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`, …), for search,
 /// charts and ratio legs. Which variants are listed follows the
@@ -879,12 +909,13 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(cot_catalog())
         .chain(bis_catalog())
         .chain(deribit_catalog())
+        .chain(risk_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
         // A net position or a gap crosses zero: a percent change of
         // it means nothing, so only the window statistics are offered.
-        let signed = base.id.starts_with("COT:") || base.id.starts_with("BIS:GAP_");
+        let signed = base.id.starts_with("COT:") || base.id.starts_with("OFR:") || base.id.starts_with("BIS:GAP_");
         let offered =
             crate::transform::Transform::for_frequency(if signed { "daily" } else { &base.provenance.calendar });
         // Hundreds of places: the yearly change is the one that
@@ -1162,6 +1193,7 @@ mod tests {
             .chain(cot_catalog())
             .chain(bis_catalog())
             .chain(deribit_catalog())
+            .chain(risk_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {
@@ -1194,12 +1226,14 @@ mod tests {
             "BIS:HOUSE_ES.YOY",
             "COT:ES_NETPCT.PCTL10Y",
             "DERIBIT:BTC_DVOL.Z10Y",
+            "OFR:FSI.PCTL10Y",
+            "EPU:ES.PCTL10Y",
         ] {
             assert!(cat.iter().any(|i| i.id == id), "{id}");
         }
         assert!(
             !cat.iter()
-                .any(|i| i.id == "COT:ES_NETPCT.YOY" || i.id == "BIS:GAP_ES.YOY")
+                .any(|i| i.id == "COT:ES_NETPCT.YOY" || i.id == "OFR:FSI.YOY" || i.id == "BIS:GAP_ES.YOY")
         );
         let yoy = cat.iter().find(|i| i.id == "FRED:CPIAUCSL.YOY").unwrap();
         assert_eq!(yoy.kind, InstrumentKind::MacroSeries);

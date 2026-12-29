@@ -3175,6 +3175,9 @@ msgstr "Finansiella förhållanden, justerade"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "Finansiell stress (Kansas City Fed)"
 
+msgid "Financial stress (OFR)"
+msgstr "Finansiell stress (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Finansiell stress (St. Louis Fed)"
 
@@ -3371,6 +3374,18 @@ msgstr "Allmänt"
 
 msgid "Geometric shapes"
 msgstr "Geometriska former"
+
+msgid "Geopolitical acts"
+msgstr "Geopolitiska händelser"
+
+msgid "Geopolitical risk"
+msgstr "Geopolitisk risk"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "Geopolitisk risk, 30 dagar"
+
+msgid "Geopolitical threats"
+msgstr "Geopolitiska hot"
 
 msgid "Germany 10 years"
 msgstr "Tyskland 10 år"
@@ -6161,6 +6176,12 @@ msgstr "Plottarnas bakgrund"
 msgid "Point & figure"
 msgstr "Punkt och figur"
 
+msgid "Policy uncertainty"
+msgstr "Politisk osäkerhet"
+
+msgid "Policy uncertainty, daily"
+msgstr "Politisk osäkerhet, daglig"
+
 msgid "Port"
 msgstr "Port"
 
@@ -6908,6 +6929,9 @@ msgstr "Stiger"
 
 msgid "Risk"
 msgstr "Risk"
+
+msgid "Risk and uncertainty"
+msgstr "Risk och osäkerhet"
 
 msgid "Risk premium over Germany, points"
 msgstr "Riskpremie mot Tyskland, punkter"
@@ -7891,6 +7915,21 @@ msgstr "Strategiinställningar → Stil kan stänga av affärslänkarna och linj
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Strategiinställningar: kapital, orderstorlek, courtage, glidning och marginal"
 
+msgid "Stress from credit"
+msgstr "Stress från krediter"
+
+msgid "Stress from emerging markets"
+msgstr "Stress från tillväxtmarknader"
+
+msgid "Stress from funding"
+msgstr "Stress från finansiering"
+
+msgid "Stress from the US (OFR)"
+msgstr "Stress från USA (OFR)"
+
+msgid "Stress from volatility"
+msgstr "Stress från volatilitet"
+
 msgid "Strongest, 1 year"
 msgstr "Starkast, 1 år"
 
@@ -8770,6 +8809,18 @@ msgstr "USDT:s andel av stablecoins"
 
 msgid "Ultimate Oscillator"
 msgstr "Ultimate-oscillator"
+
+msgid "Uncertainty, China"
+msgstr "Osäkerhet, Kina"
+
+msgid "Uncertainty, Germany"
+msgstr "Osäkerhet, Tyskland"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "Osäkerhet, Storbritannien"
+
+msgid "Uncertainty, global"
+msgstr "Osäkerhet, global"
 
 msgid "Undo"
 msgstr "Ångra"
@@ -10017,7 +10068,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

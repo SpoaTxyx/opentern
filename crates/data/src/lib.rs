@@ -59,6 +59,7 @@ pub mod probe;
 pub mod provider;
 pub mod registry;
 pub mod resample;
+pub mod risk;
 pub mod sec;
 pub mod sources;
 pub mod transform;

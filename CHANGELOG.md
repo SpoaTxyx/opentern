@@ -2,6 +2,14 @@
 
 ## Sin publicar
 
+- **Estrés financiero, riesgo geopolítico e incertidumbre**: 57 series
+  nuevas sin clave. El índice de estrés de la OFR, diario desde 2000 y
+  con lo que aporta cada mercado (`OFR:FSI`); el riesgo geopolítico de
+  Caldara e Iacoviello, diario, mensual y de 21 países (`GPR:DAILY`,
+  `GPR:ES`); y la incertidumbre sobre la política económica, mundial,
+  de 20 países y diaria en EE. UU. (`EPU:ES`). Están en los tableros
+  de *Macro* (EE. UU., España y mundo) y en la búsqueda.
+
 - **Las ventanas que no caben van a «Más»**: con la ventana
   estrecha, las de la segunda fila que no caben enteras se
   abren desde ese botón, y la que está abierta siempre se ve.
