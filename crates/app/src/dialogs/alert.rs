@@ -73,6 +73,8 @@ pub struct AlertForm {
     error: String,
     /// The value as typed (None until the form first shows it).
     value_text: Option<String>,
+    /// The price now, to tell "1,125" from "48,500" as typed.
+    near: Option<f64>,
     /// The webhook chip (None until the form first shows: on when a URL is set).
     webhook_on: Option<bool>,
 }
@@ -261,6 +263,7 @@ impl App {
             mobile_ready,
             error: String::new(),
             value_text: None,
+            near: (price > 0.0).then_some(price),
             webhook_on: None,
         };
         if let Some(a) = edit {
@@ -691,6 +694,7 @@ impl AlertForm {
         let value_text = self.value_text.get_or_insert_with(|| grouped_text(self.value));
         let pct_text = self.pct_text.get_or_insert_with(|| number_text(self.pct));
         let (value, pct, vs_price) = (&mut self.value, &mut self.pct, &mut self.vs_price);
+        let near = self.near;
         let plot = matches!(src, Condition::Plot { .. });
         let mut value_field = |ui: &mut Ui, w: f32| {
             if moving {
@@ -728,7 +732,7 @@ impl AlertForm {
                             });
                     }
                     if r.changed()
-                        && let Ok(v) = value_text.trim().replace(',', "").parse::<f64>()
+                        && let Some(v) = crate::widgets::typed_number(value_text, None)
                     {
                         *value = v;
                     }
@@ -737,7 +741,7 @@ impl AlertForm {
                 let (r, b) = suffixed_field(ui, t, value_text, tr("Price"), w, &unit, can_switch);
                 switched |= b.is_some_and(|b| b.clicked());
                 if r.changed()
-                    && let Ok(v) = value_text.trim().replace(',', "").parse::<f64>()
+                    && let Some(v) = crate::widgets::typed_number(value_text, near)
                 {
                     *value = v;
                 }

@@ -572,6 +572,40 @@ pub fn decimals_of(x: f64) -> usize {
         .unwrap_or(4)
 }
 
+/// A number as people type it, in English or in Spanish: "1,5", "1.5",
+/// "48,500.67" and "48.500,67" all work. With one separator alone, a dot
+/// is the decimal mark, and a comma too unless three digits follow it, as
+/// our own prices are written; `near` (the current price) decides when
+/// only the other reading is anywhere close to it.
+pub fn typed_number(text: &str, near: Option<f64>) -> Option<f64> {
+    let s: String = text
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| if c == '\u{2212}' { '-' } else { c })
+        .collect();
+    let read = |s: &str| s.parse::<f64>().ok().filter(|v| v.is_finite());
+    let (Some(at), marks) = (s.rfind(['.', ',']), s.matches(['.', ',']).count()) else {
+        return read(&s);
+    };
+    let mark = &s[at..=at];
+    let whole = read(&s.replace(['.', ','], ""));
+    if marks > 1 && !s.contains(if mark == "." { "," } else { "." }) {
+        return whole;
+    }
+    let decimal = read(&format!("{}.{}", s[..at].replace(['.', ','], ""), &s[at + 1..]));
+    if marks > 1 {
+        return decimal;
+    }
+    let leading = s[..at].trim_start_matches('-');
+    let grouped = mark == "," && s.len() - at - 1 == 3 && !matches!(leading, "" | "0");
+    let (first, other) = if grouped { (whole, decimal) } else { (decimal, whole) };
+    let close = |v: Option<f64>| {
+        near.zip(v)
+            .is_some_and(|(n, v)| n > 0.0 && v > 0.0 && (v / n).ln().abs() < 20f64.ln())
+    };
+    if close(other) && !close(first) { other } else { first }
+}
+
 /// A number box. A click puts the cursor where it lands (nothing gets
 /// selected), typing edits the number, and ↑/↓ add or take away `step`,
 /// kept within `min..=max`. `decimals` is how many places it shows (0 for
@@ -628,8 +662,7 @@ pub fn number(ui: &mut Ui, id: egui::Id, value: &mut f64, step: f64, min: f64, m
         .x;
     let resp = ui.add(field(&mut text).id(id).desired_width((w + 34.0).clamp(56.0, 160.0)));
     if resp.changed()
-        && let Ok(v) = text.trim().parse::<f64>()
-        && v.is_finite()
+        && let Some(v) = typed_number(&text, None)
     {
         let v = if decimals == 0 { v.round() } else { v }.clamp(min, max);
         if v != *value {
@@ -1652,5 +1685,35 @@ mod tests {
         assert!((v - 2.6).abs() < 1e-12, "{v}");
         assert_eq!(decimals_of(0.25), 2);
         assert_eq!(decimals_of(3.0), 0);
+    }
+}
+
+#[cfg(test)]
+mod number_tests {
+    use super::typed_number;
+
+    #[test]
+    fn numbers_read_with_either_mark() {
+        for (text, near, want) in [
+            ("1,5", None, 1.5),
+            ("1.5", None, 1.5),
+            ("-0,25", None, -0.25),
+            ("0,125", None, 0.125),
+            ("48,500", None, 48_500.0),
+            ("48,500.67", None, 48_500.67),
+            ("48.500,67", None, 48_500.67),
+            ("1.250.000", None, 1_250_000.0),
+            ("1,12", Some(1.0669), 1.12),
+            ("1,125", Some(1.0669), 1.125),
+            ("1.125", Some(1.0669), 1.125),
+            ("49.500", Some(49_026.0), 49_500.0),
+            ("48,5000", Some(49_026.0), 485_000.0),
+            ("49500", Some(49_026.0), 49_500.0),
+        ] {
+            assert_eq!(typed_number(text, near), Some(want), "{text} near {near:?}");
+        }
+        for bad in ["", "abc", ".", "1,5x", "inf"] {
+            assert_eq!(typed_number(bad, None), None, "{bad:?}");
+        }
     }
 }

@@ -7,6 +7,9 @@
   las oficinas que los publican (BLS y Tesoro). Con la clave de FRED
   se siguen viendo los de FRED. Hay además 25 series nuevas para los
   gráficos, desde 1997 (`BLS:CPI`, `BLS:PAYROLLS`).
+- **Números con coma**: las alertas de precio leían «1,12» como 112.
+  Ahora las alertas, las operaciones de la cartera y las órdenes de
+  prueba entienden la coma y el punto, también «48.500,67».
 - **Bancos de Inglaterra y Canadá**: 28 series nuevas sin clave. Del
   Reino Unido, el tipo oficial, el SONIA, la deuda a 5, 10 y 20 años,
   la inflación esperada, las hipotecas, el dinero y las reservas
