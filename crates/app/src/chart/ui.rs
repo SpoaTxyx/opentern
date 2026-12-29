@@ -6441,7 +6441,12 @@ plot(bar_index == 2 ? na : close, linewidth=changed ? 4 : 1,
             t.iter()
                 .map(|&time| opentern_core::Bar {
                     time,
-                    ..Default::default()
+                    open: 1.0,
+                    high: 1.0,
+                    low: 1.0,
+                    close: 1.0,
+                    volume: 0.0,
+                    quote_volume: None,
                 })
                 .collect()
         };

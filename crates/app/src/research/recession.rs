@@ -4,7 +4,8 @@
 use crate::app::App;
 use egui::{Context, Id};
 use opentern_data::board;
-use opentern_data::history::{History, Observation};
+use opentern_data::fred::Observation;
+use opentern_data::history::History;
 use opentern_data::transform::{days, parse_date, shift_months};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};

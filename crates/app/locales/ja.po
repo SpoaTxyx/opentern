@@ -71,6 +71,9 @@ msgstr "%y年%-m月%-d日(%a) %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日(%a) %H:%M:%S"
 
+msgid "%b %y"
+msgstr ""
+
 msgid "%b '%y"
 msgstr "%y年%-m月"
 
@@ -116,6 +119,9 @@ msgstr "1分"
 msgid "1 month"
 msgstr "1か月"
 
+msgid "1 month ago"
+msgstr ""
+
 msgid "1 more trade"
 msgstr "他 1 件のトレード"
 
@@ -125,14 +131,62 @@ msgstr "1個のスクリプトに未保存の変更があります。含める�
 msgid "1 second"
 msgstr "1秒"
 
+msgid "1 series without data yet"
+msgstr ""
+
 msgid "1 symbol"
 msgstr "1銘柄"
 
 msgid "1 week"
 msgstr "1週間"
 
+msgid "1 week ago"
+msgstr ""
+
 msgid "1 workspace"
 msgstr "1 ワークスペース"
+
+msgid "1 year"
+msgstr ""
+
+msgid "1 year ago"
+msgstr ""
+
+msgid "10 years"
+msgstr ""
+
+msgid "10 years minus 2 years"
+msgstr ""
+
+msgid "10 years minus 3 months"
+msgstr ""
+
+msgid "10 years, AAA issuers"
+msgstr ""
+
+msgid "10 years, all issuers"
+msgstr ""
+
+msgid "10-year Treasury"
+msgstr ""
+
+msgid "10-year bond"
+msgstr ""
+
+msgid "10-year breakeven"
+msgstr ""
+
+msgid "10-year minus 2-year"
+msgstr ""
+
+msgid "10-year minus 3-month"
+msgstr ""
+
+msgid "10-year real yield"
+msgstr ""
+
+msgid "12-month Euribor"
+msgstr ""
 
 msgid "15 minutes after"
 msgstr "15分後"
@@ -149,6 +203,12 @@ msgstr "1年リターン"
 msgid "1× is cash only. Below half the margin in use, every position is closed"
 msgstr "1×は現金のみです。使用証拠金の半分を下回ると全ポジションが決済されます"
 
+msgid "2 years, AAA issuers"
+msgstr ""
+
+msgid "2-year Treasury"
+msgstr ""
+
 msgid "200 SMA"
 msgstr "200 SMA"
 
@@ -161,14 +221,47 @@ msgstr "24時間出来高"
 msgid "24h volume"
 msgstr "24時間出来高"
 
+msgid "3-month Treasury"
+msgstr ""
+
 msgid "30 minutes after"
 msgstr "30分後"
 
 msgid "30 minutes before the event"
 msgstr "イベントの30分前"
 
+msgid "30 years minus 5 years"
+msgstr ""
+
+msgid "30 years, AAA issuers"
+msgstr ""
+
+msgid "30-year Treasury"
+msgstr ""
+
+msgid "30-year mortgage rate"
+msgstr ""
+
+msgid "30-year real yield"
+msgstr ""
+
 msgid "3M return"
 msgstr "3か月リターン"
+
+msgid "5 years ago"
+msgstr ""
+
+msgid "5-year Treasury"
+msgstr ""
+
+msgid "5-year breakeven"
+msgstr ""
+
+msgid "5-year real yield"
+msgstr ""
+
+msgid "5-year, 5 years ahead"
+msgstr ""
 
 msgid "50 SMA"
 msgstr "50 SMA"
@@ -295,6 +388,9 @@ msgstr "ATR 期間"
 msgid "AVG"
 msgstr "平均"
 
+msgid "Aaa spread over 10 years"
+msgstr ""
+
 msgid "About"
 msgstr "このアプリについて"
 
@@ -337,6 +433,9 @@ msgstr "横軸"
 msgid "Active"
 msgstr "有効"
 
+msgid "Active addresses"
+msgstr ""
+
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "まずチャートにストラテジーを追加してください。ストラテジーは strategy(…) で始まるスクリプトです。"
 
@@ -376,9 +475,6 @@ msgstr "ウォッチリストに追加"
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "ウォッチリストに追加 (Shift+Enter)"
 
-msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
-msgstr ""
-
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file}をチャートに追加しました。"
@@ -401,6 +497,9 @@ msgstr "{0}回目の取引後"
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "成行・逆指値・トレーリングの約定に適用。指値は指定価格で約定します"
 
+msgid "Against the same period a year before"
+msgstr ""
+
 msgid "Against {0}"
 msgstr "{0}比"
 
@@ -415,9 +514,6 @@ msgstr "アラートライン"
 
 msgid "Alert on this data"
 msgstr "このデータのアラート"
-
-msgid "Alert on this event"
-msgstr "このイベントのアラート"
 
 msgid "Alert or line from the price scale"
 msgstr "価格スケールからアラートや水平線"
@@ -497,6 +593,9 @@ msgstr "コンピューターがオフでも、最後に同期した日付で通
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H、Alt V などの 1 点ツールは、ポインターのある位置に描画します。マグネットがオンのときは、十字線が始値・高値・安値・終値に吸い付きます。"
+
+msgid "Aluminium, $ a tonne"
+msgstr ""
 
 msgid "Always show stats"
 msgstr "統計を常に表示"
@@ -687,6 +786,9 @@ msgstr "平均方向性指数 (ADX)"
 msgid "Average True Range"
 msgstr "アベレージトゥルーレンジ (ATR)"
 
+msgid "Average cost of holders, $"
+msgstr ""
+
 msgid "Average {0}"
 msgstr "平均 {0}"
 
@@ -747,6 +849,9 @@ msgstr ""
 msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
 msgstr "ローカルデータベースのBTC/ETH DVOLインプライド・ボラティリティ（DERIBIT:）。オプションチェーンは計画中"
 
+msgid "Baa spread over 10 years"
+msgstr ""
+
 msgid "Back to alerts"
 msgstr "アラートに戻る"
 
@@ -774,6 +879,9 @@ msgstr "バックアップ"
 msgid "Backup folder"
 msgstr "バックアップ先フォルダー"
 
+msgid "Bad loans"
+msgstr ""
+
 msgid "Bahrain"
 msgstr "バーレーン"
 
@@ -785,6 +893,9 @@ msgstr "残高"
 
 msgid "Balance of Power"
 msgstr "バランス・オブ・パワー"
+
+msgid "Balance sheet"
+msgstr ""
 
 msgid "Bands Calculation Mode"
 msgstr "バンドの計算モード"
@@ -818,6 +929,12 @@ msgstr "バンドとチャネル"
 
 msgid "Bangkok"
 msgstr "バンコク"
+
+msgid "Bank reserves"
+msgstr ""
+
+msgid "Banks tightening loans, net"
+msgstr ""
 
 msgid "Bar change values"
 msgstr "足の変化値"
@@ -894,6 +1011,9 @@ msgstr "最良: {0}  →  {1} ({2})、{3}トレード"
 msgid "Beta"
 msgstr "ベータ"
 
+msgid "Bid to cover"
+msgstr ""
+
 msgid "Bids"
 msgstr "買い板"
 
@@ -903,6 +1023,18 @@ msgstr "直近{win}に追加 (+) または取り消し (−) された買い注�
 #, message
 msgid "Binance has no {0} bars"
 msgstr "Binanceに{0}足はありません"
+
+msgid "Bitcoin"
+msgstr ""
+
+msgid "Bitcoin cycle"
+msgstr ""
+
+msgid "Bitcoin derivatives"
+msgstr ""
+
+msgid "Bitcoin on-chain"
+msgstr ""
 
 msgid "Bitfinex and Gemini"
 msgstr "Bitfinex と Gemini"
@@ -959,9 +1091,6 @@ msgstr "ボリンジャーバンド %B"
 msgid "Bonds and rates"
 msgstr "金利"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
-msgstr "ボンド：UST:10Y、UST:TIPS10Y、UST:BE10Y、UST:2S10S はトレジャリー・フィードから表示されます。FD:DEBT_TOTAL、FD:TGA、FD:DEFICIT は Fiscal Data から国のローン、トレジャリー現金、月次予算を表示します。NYFED:REC_PROB は NY Fed のイールドカーブ・モデルによる12か月先の景気後退確率で、UST:3M10Y スプレッドの月平均からローカルで算出し、対象の月に日付付けされます（公式予測ではありません）。CME FedWatch の確率は自動化されません（スクレイピングはできません、API は有料）。ICE BofA MOVE と Cboe put/call はライセンスまたは同意が必要なデータのため、ここでは保存も表示もされません。"
-
 msgid "Book"
 msgstr "板"
 
@@ -1005,6 +1134,9 @@ msgstr "ブラジル株"
 msgid "Breadth · {0} · {1} (local approximation)"
 msgstr "市場の広がり · {0} · {1}（ローカル近似）"
 
+msgid "Brent crude, $"
+msgstr ""
+
 msgid "Bring forward"
 msgstr "前面へ移動"
 
@@ -1013,6 +1145,12 @@ msgstr "最前面へ移動"
 
 msgid "Brisbane"
 msgstr "ブリスベン"
+
+msgid "Broad dollar index"
+msgstr ""
+
+msgid "Broad unemployment (U-6)"
+msgstr ""
 
 msgid "Brush"
 msgstr "ブラシ"
@@ -1023,10 +1161,16 @@ msgstr "ブリュッセル"
 msgid "Buddha's Birthday"
 msgstr "釈迦誕生日"
 
+msgid "Budget balance to GDP"
+msgstr ""
+
 msgid "Buenos Aires"
 msgstr "ブエノスアイレス"
 
 msgid "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
+msgstr ""
+
+msgid "Building permits"
 msgstr ""
 
 msgid "Built-in"
@@ -1047,6 +1191,12 @@ msgstr "内蔵"
 msgid "Bull Bear Power"
 msgstr "ブルベアパワー"
 
+msgid "Business borrowing cost"
+msgstr ""
+
+msgid "Business loans, yearly"
+msgstr ""
+
 msgid "Buy"
 msgstr "買い"
 
@@ -1058,6 +1208,9 @@ msgstr "バイ&ホールドのリターン"
 
 msgid "Buy order filled."
 msgstr "買い注文が約定しました。"
+
+msgid "Buyers over sellers (taker)"
+msgstr ""
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1092,6 +1245,9 @@ msgstr ""
 
 msgid "CPI"
 msgstr "CPI"
+
+msgid "CPI, yearly"
+msgstr ""
 
 msgid "CRSI"
 msgstr ""
@@ -1151,8 +1307,14 @@ msgstr "ローソク足"
 msgid "Canvas"
 msgstr "背景と表示"
 
+msgid "Capacity utilisation"
+msgstr ""
+
 msgid "Capital and size"
 msgstr "資金とサイズ"
+
+msgid "Capital spending"
+msgstr ""
 
 msgid "Caracas"
 msgstr "カラカス"
@@ -1165,6 +1327,12 @@ msgstr "カサブランカ"
 
 msgid "Cash"
 msgstr "現金"
+
+msgid "Cash flow"
+msgstr ""
+
+msgid "Cash from operations"
+msgstr ""
 
 msgid "Categories"
 msgstr "カテゴリー"
@@ -1328,6 +1496,18 @@ msgstr "こどもの日"
 msgid "Chime"
 msgstr "チャイム"
 
+msgid "China, credit gap to its trend"
+msgstr ""
+
+msgid "China, policy rate"
+msgstr ""
+
+msgid "China, private credit to GDP"
+msgstr ""
+
+msgid "China, private debt service"
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Fib のバーの「水準」で水準を選び、どの描画のスタイルもテンプレートとして保存できます。"
 
@@ -1412,6 +1592,9 @@ msgstr "行の左端をクリックすると、7色のいずれかで銘柄に�
 msgid "Click an alert's card or its line in the history, and its chart opens in a new workspace, so the charts you're working on stay as they are."
 msgstr "アラートのカードや履歴の行をクリックすると、そのチャートが新しいワークスペースで開きます。作業中のチャートはそのままです。"
 
+msgid "Click for an alert"
+msgstr ""
+
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "価格スケール横の + をクリックすると、その価格にアラートや水平線を追加できます。"
 
@@ -1439,6 +1622,9 @@ msgstr "休場"
 msgid "Closed bars"
 msgstr "確定足のみ"
 
+msgid "Closed on {0}"
+msgstr ""
+
 #, message
 msgid "Closed {0}."
 msgstr "{0}を決済しました。"
@@ -1455,6 +1641,12 @@ msgstr "決済"
 msgid "Close|price"
 msgstr "終値"
 
+msgid "Cocoa, $ a tonne"
+msgstr ""
+
+msgid "Coffee, cents a pound"
+msgstr ""
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -1465,8 +1657,17 @@ msgstr ""
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbaseに{0}足はありません"
 
+msgid "Coinbase premium"
+msgstr ""
+
+msgid "Coinbase premium, $"
+msgstr ""
+
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "Coinbase、Kraken、Bitfinex、Gemini、OANDA とカスタム指数で、日足から作った月足チャートが使えるようになりました。"
+
+msgid "Coincident index, yearly"
+msgstr ""
 
 msgid "Collapse panel"
 msgstr "パネルをたたむ"
@@ -1501,6 +1702,9 @@ msgstr "カラム"
 msgid "Coming of Age Day"
 msgstr "成人の日"
 
+msgid "Coming up"
+msgstr ""
+
 msgid "Commission"
 msgstr "手数料"
 
@@ -1510,13 +1714,13 @@ msgstr "支払手数料"
 msgid "Commodities"
 msgstr "商品"
 
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""
-
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
-msgid "Company facts · SEC EDGAR"
+msgid "Company"
+msgstr ""
+
+msgid "Company or ticker"
 msgstr ""
 
 msgid "Compare"
@@ -1536,6 +1740,9 @@ msgstr "スクリプトエディターの入力補完"
 
 msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
 msgstr "このコンピューターで、マップ用に読み込み済みの {0} 銘柄から計算しました（{1}）。上昇・下落・中央値は選択した期間を使い、移動平均と52週高値/安値は各銘柄の保存済み日足終値を使います。このユニバースのみが対象で全上場銘柄ではないため、公式の騰落レシオではありません。"
+
+msgid "Confidence"
+msgstr ""
 
 msgid "Confirm inputs"
 msgstr "入力を確認"
@@ -1570,8 +1777,26 @@ msgstr "憲法記念日"
 msgid "Constitution Memorial Day"
 msgstr "憲法記念日"
 
+msgid "Construction spending, yearly"
+msgstr ""
+
+msgid "Construction, yearly"
+msgstr ""
+
+msgid "Consumer confidence"
+msgstr ""
+
+msgid "Consumer credit, yearly"
+msgstr ""
+
+msgid "Consumer sentiment (Michigan)"
+msgstr ""
+
 msgid "Continue"
 msgstr "続ける"
+
+msgid "Continued jobless claims"
+msgstr ""
 
 msgid "Contracts"
 msgstr "枚数"
@@ -1597,6 +1822,9 @@ msgstr "{name}にコピーしました。"
 
 msgid "Copied."
 msgstr "コピーしました。"
+
+msgid "Copper, $ a tonne"
+msgstr ""
 
 msgid "Coppock Curve"
 msgstr "コポック曲線"
@@ -1625,6 +1853,18 @@ msgstr "テイクプロフィットをコピー"
 msgid "Copy this chart"
 msgstr "このチャートをコピー"
 
+msgid "Core CPI, yearly"
+msgstr ""
+
+msgid "Core CPI, yearly (INE)"
+msgstr ""
+
+msgid "Core PCE, yearly"
+msgstr ""
+
+msgid "Core capital goods orders, yearly"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "聖体の祝日"
 
@@ -1636,6 +1876,9 @@ msgstr "相関係数"
 
 msgid "Costs"
 msgstr "コスト"
+
+msgid "Cotton, cents a pound"
+msgstr ""
 
 msgid "Couldn't back up"
 msgstr "バックアップできませんでした"
@@ -1811,6 +2054,12 @@ msgstr "アラートを作成 (Alt+A)"
 msgid "Create an alert"
 msgstr "アラートを作成"
 
+msgid "Credit and stress"
+msgstr ""
+
+msgid "Credit gap to its trend"
+msgstr ""
+
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
 
@@ -1847,6 +2096,9 @@ msgstr "主要な暗号資産"
 msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
 msgstr "CryptoQuant Basic · 暗号資産デリバティブ、日次（任意）"
 
+msgid "CryptoQuant and BGeometrics need a free key of yours; the rest download by themselves."
+msgstr ""
+
 #, message
 msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
 msgstr "CryptoQuantが402を返しました。今月のBasicクレジットを使い切ったようです。同期はここで止まります。保存済みシリーズは引き続き使えます。"
@@ -1870,8 +2122,26 @@ msgstr "累積損益"
 msgid "Currencies"
 msgstr "通貨"
 
+msgid "Currencies (ECB reference)"
+msgstr ""
+
 msgid "Currency"
 msgstr "通貨"
+
+msgid "Current account"
+msgstr ""
+
+msgid "Current account to GDP"
+msgstr ""
+
+msgid "Current assets"
+msgstr ""
+
+msgid "Current liabilities"
+msgstr ""
+
+msgid "Current ratio"
+msgstr ""
 
 msgid "Cursors"
 msgstr "カーソル"
@@ -1975,6 +2245,15 @@ msgstr "日時"
 msgid "Days"
 msgstr "日"
 
+msgid "DeFi and stablecoins"
+msgstr ""
+
+msgid "Debt held by the public"
+msgstr ""
+
+msgid "Debt to GDP"
+msgstr ""
+
 msgid "Debug: step through the bars and see every variable"
 msgstr "デバッグ: 足を1本ずつ進めて各変数を見る"
 
@@ -2001,6 +2280,9 @@ msgstr "既定の見た目"
 
 msgid "Defaults  {0}"
 msgstr "既定  {0}"
+
+msgid "Deficit of the month"
+msgstr ""
 
 msgid "Delete"
 msgstr "削除"
@@ -2099,8 +2381,14 @@ msgstr "表示設定"
 msgid "Dividend"
 msgstr "配当"
 
+msgid "Dividend yield"
+msgstr ""
+
 msgid "Dividend {0} {1}\nEx-date {2}"
 msgstr "配当 {0} {1}\n権利落ち日 {2}"
+
+msgid "Dividends paid"
+msgstr ""
 
 msgid "Divisor"
 msgstr "除数"
@@ -2109,6 +2397,12 @@ msgid "Diwali Balipratipada"
 msgstr ""
 
 msgid "Diwali Laxmi Pujan"
+msgstr ""
+
+msgid "Dollar index"
+msgstr ""
+
+msgid "Dollar stablecoins"
 msgstr ""
 
 msgid "Don't save"
@@ -2156,9 +2450,6 @@ msgstr "{0} をダウンロードしています"
 
 msgid "Downloading {0} ({1}%)"
 msgstr "{0} をダウンロードしています（{1}%）"
-
-msgid "Downloads by itself into the local database; no key needed."
-msgstr ""
 
 msgid "Downtrend Highlighter"
 msgstr "下降トレンドの強調"
@@ -2214,6 +2505,9 @@ msgstr "ダブリン"
 msgid "Duplicate"
 msgstr "複製"
 
+msgid "Durable goods orders, yearly"
+msgstr ""
+
 msgid "Dussehra"
 msgstr "ダシェラー"
 
@@ -2231,6 +2525,12 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "EBITDA マージン"
+
+msgid "ECB deposit rate"
+msgstr ""
+
+msgid "ECB main refinancing rate"
+msgstr ""
 
 msgid "ECB rate decision"
 msgstr "ECB 政策金利発表"
@@ -2269,9 +2569,6 @@ msgstr ""
 msgid "EOM"
 msgstr ""
 
-msgid "EPS (diluted)"
-msgstr ""
-
 msgid "EPS estimate {0}"
 msgstr "EPS 予想 {0}"
 
@@ -2305,6 +2602,9 @@ msgstr "短縮取引"
 msgid "Earnings"
 msgstr "決算"
 
+msgid "Earnings per share"
+msgstr ""
+
 msgid "Earnings {0}\nReported EPS {1}\nEstimate {2}"
 msgstr "決算 {0}\n実績EPS {1}\n予想 {2}"
 
@@ -2315,6 +2615,12 @@ msgid "Easter Monday"
 msgstr "イースターマンデー"
 
 msgid "Economic calendar"
+msgstr ""
+
+msgid "Economic policy uncertainty"
+msgstr ""
+
+msgid "Economic sentiment (100 is average)"
 msgstr ""
 
 msgid "Edit alert"
@@ -2356,8 +2662,17 @@ msgstr "メール"
 msgid "Emperor Naruhito's Birthday"
 msgstr "天皇誕生日"
 
+msgid "Employment to population"
+msgstr ""
+
 msgid "End of Year Holiday"
 msgstr "年末休業日"
+
+msgid "Energy"
+msgstr ""
+
+msgid "Energy needs a free EIA key of yours; the rest download by themselves."
+msgstr ""
 
 msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
 msgstr ""
@@ -2426,6 +2741,21 @@ msgstr "予想 {0}"
 msgid "Estimate {0}"
 msgstr "予想 {0}"
 
+msgid "Ethereum derivatives"
+msgstr ""
+
+msgid "Ethereum on-chain"
+msgstr ""
+
+msgid "Euro"
+msgstr ""
+
+msgid "Euro area"
+msgstr ""
+
+msgid "Euro area, AAA"
+msgstr ""
+
 msgid "Euronext Paris"
 msgstr ""
 
@@ -2435,7 +2765,7 @@ msgstr "ヨーロッパ"
 msgid "Europe macro"
 msgstr ""
 
-msgid "Europe macro · ECB, Eurostat, INE and Banco de España (no key)"
+msgid "Eurosystem balance sheet"
 msgstr ""
 
 msgid "Even trades"
@@ -2496,11 +2826,20 @@ msgstr "描画の正確な価格と日付"
 msgid "Exchange"
 msgstr "取引所"
 
+msgid "Existing home sales"
+msgstr ""
+
 msgid "Exit {side}"
 msgstr "{side} 手仕舞い"
 
 msgid "Expand toolbar"
 msgstr "ツールバーを展開"
+
+msgid "Expected in 1 year (Michigan)"
+msgstr ""
+
+msgid "Expected over 10 years (Cleveland Fed)"
+msgstr ""
 
 msgid "Expected payoff"
 msgstr "期待損益"
@@ -2531,6 +2870,9 @@ msgstr ""
 
 msgid "Exporting"
 msgstr "エクスポート中"
+
+msgid "Exports, yearly"
+msgstr ""
 
 msgid "Extend left"
 msgstr "左に延長"
@@ -2575,6 +2917,9 @@ msgstr "係数"
 msgid "Family Day"
 msgstr "ファミリー・デー"
 
+msgid "Farming (monthly average)"
+msgstr ""
+
 msgid "Fast Length"
 msgstr "短期期間"
 
@@ -2599,14 +2944,29 @@ msgstr "2月"
 msgid "February"
 msgstr "2月"
 
+msgid "Fed balance sheet"
+msgstr ""
+
+msgid "Fed funds rate"
+msgstr ""
+
 msgid "Fed rate decision"
 msgstr "FRB 政策金利発表"
 
 msgid "Fed rate decision (FOMC)"
 msgstr "Fedの金利決定（FOMC）"
 
+msgid "Fed reverse repo"
+msgstr ""
+
+msgid "Federal debt"
+msgstr ""
+
 msgid "Feed"
 msgstr "フィード"
+
+msgid "Fees, six chains, 30-day mean"
+msgstr ""
 
 msgid "Fetch and measure every symbol"
 msgstr "全銘柄を取得して計測"
@@ -2641,9 +3001,6 @@ msgstr "足の終値で注文を約定"
 msgid "Fills"
 msgstr "塗り"
 
-msgid "Fills in once the FRED database updates."
-msgstr ""
-
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "過去のバーの注文を、その中の小さなバーに従って約定させます（TradingView のバーマグニファイアと同じ）"
 
@@ -2653,14 +3010,26 @@ msgstr "フィルター"
 msgid "Filters in symbol search"
 msgstr "銘柄検索のフィルター"
 
+msgid "Financial conditions (Chicago Fed)"
+msgstr ""
+
+msgid "Financial conditions, adjusted"
+msgstr ""
+
+msgid "Financial stress (Kansas City Fed)"
+msgstr ""
+
+msgid "Financial stress (St. Louis Fed)"
+msgstr ""
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
 msgid "First trade"
 msgstr "最初のトレード"
 
-msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
-msgstr "Fiscal Data が応答しませんでした。作り話より、オークション結果は表示されません。"
+msgid "Fiscal Data didn't answer"
+msgstr ""
 
 msgid "Fisher"
 msgstr "フィッシャー"
@@ -2734,6 +3103,12 @@ msgstr ""
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
 msgstr ""
 
+msgid "Free cash flow"
+msgstr ""
+
+msgid "Free cash yield"
+msgstr ""
+
 msgid "Free float"
 msgstr "浮動株"
 
@@ -2792,14 +3167,23 @@ msgstr "ファンダメンタルズ: {e}"
 msgid "Funding"
 msgstr "資金調達"
 
+msgid "Funding rate"
+msgstr ""
+
 msgid "Funds"
 msgstr "ファンド"
+
+msgid "Funds, daily change"
+msgstr ""
 
 msgid "Futures"
 msgstr "先物"
 
 msgid "GDP"
 msgstr "GDP"
+
+msgid "GDP, quarterly"
+msgstr ""
 
 msgid "Gainers"
 msgstr "値上がり"
@@ -2823,6 +3207,12 @@ msgstr "一般"
 msgid "Geometric shapes"
 msgstr "図形"
 
+msgid "Germany 10 years"
+msgstr ""
+
+msgid "Germany, private credit to GDP"
+msgstr ""
+
 msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
 msgstr "数本のバーで価格が一定の割合だけ動いたら通知したり、ウォッチリストの全銘柄に一つのアラートを設定したりできます。「変化率 (%)」を選ぶか、銘柄にウォッチリストを選んでください。"
 
@@ -2840,6 +3230,12 @@ msgstr "トレンドライン、ライン、四角形にバーのTからテキ�
 
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail、Outlookなど多くのサービスではアプリパスワードが必要です。アカウントのセキュリティ設定で作成してください。"
+
+msgid "Gold"
+msgstr ""
+
+msgid "Gold, $ an ounce"
+msgstr ""
 
 msgid "Good Friday"
 msgstr "聖金曜日"
@@ -2898,6 +3294,9 @@ msgstr "描画のグループ"
 msgid "Growing a grid copies your chart"
 msgstr "グリッドを広げるとチャートをコピー"
 
+msgid "Growth and activity"
+msgstr ""
+
 msgid "Growth and margins"
 msgstr "成長と利益率"
 
@@ -2916,6 +3315,9 @@ msgstr "ハングルの日"
 msgid "Harp"
 msgstr "ハープ"
 
+msgid "Hash rate, EH/s"
+msgstr ""
+
 msgid "Head"
 msgstr "ヘッド"
 
@@ -2930,6 +3332,12 @@ msgstr "重いスクリプトでアプリが止まらない"
 
 msgid "Heikin Ashi"
 msgstr "平均足"
+
+msgid "Held by funds"
+msgstr ""
+
+msgid "Held on exchanges"
+msgstr ""
 
 msgid "Helsinki"
 msgstr "ヘルシンキ"
@@ -2979,6 +3387,9 @@ msgstr "高"
 msgid "High-low"
 msgstr "高値-安値"
 
+msgid "High-yield spread"
+msgstr ""
+
 msgid "Highlight big orders"
 msgstr "大口注文を強調"
 
@@ -2987,6 +3398,9 @@ msgstr "蛍光ペン"
 
 msgid "High|price"
 msgstr "高値"
+
+msgid "Hiring expectations (100 is average)"
+msgstr ""
 
 msgid "Histogram"
 msgstr "ヒストグラム"
@@ -3030,6 +3444,21 @@ msgstr "ホーム"
 msgid "Home directory"
 msgstr "ホームディレクトリ"
 
+msgid "Home loans, yearly"
+msgstr ""
+
+msgid "Home prices (Case-Shiller), yearly"
+msgstr ""
+
+msgid "Home prices (FHFA), yearly"
+msgstr ""
+
+msgid "Home prices, yearly"
+msgstr ""
+
+msgid "Home sales"
+msgstr ""
+
 msgid "Hong Kong"
 msgstr "香港"
 
@@ -3060,11 +3489,35 @@ msgstr "ホストが見つかりません"
 msgid "Hotlists"
 msgstr "ホットリスト"
 
+msgid "Hourly earnings, yearly"
+msgstr ""
+
 msgid "Hours"
 msgstr "時間"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "スペインと米国の家価格指数と比較対象（予定）"
+
+msgid "Household consumption, quarterly"
+msgstr ""
+
+msgid "Household debt service"
+msgstr ""
+
+msgid "Household deposits, yearly"
+msgstr ""
+
+msgid "Housing"
+msgstr ""
+
+msgid "Housing and consumer"
+msgstr ""
+
+msgid "Housing and public accounts"
+msgstr ""
+
+msgid "Housing starts"
+msgstr ""
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "期間中の日々の動きがどれだけ連動したか（−1〜1）"
@@ -3135,6 +3588,9 @@ msgstr "イード・アル＝フィトル"
 msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
 msgstr "コンピューターがオフだった場合、通知は最大12時間遅れて届き、それを表示します。それを過ぎるとスキップされます。"
 
+msgid "Implied volatility (DVOL)"
+msgstr ""
+
 msgid "Import"
 msgstr "インポート"
 
@@ -3150,11 +3606,17 @@ msgstr "{0}からインポート"
 msgid "Import manual rows"
 msgstr "手動行をインポート"
 
+msgid "Import prices, yearly"
+msgstr ""
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "手動行を {n} 件インポートしました。BW: を検索してグラフ化してください。"
 
 msgid "Importing"
 msgstr "インポート中"
+
+msgid "Imports, yearly"
+msgstr ""
 
 msgid "Improving"
 msgstr "改善"
@@ -3170,6 +3632,9 @@ msgstr "インサンプル損益"
 
 msgid "In-sample bars"
 msgstr "インサンプル足数"
+
+msgid "Income statement"
+msgstr ""
 
 msgid "Increment"
 msgstr "増分"
@@ -3219,8 +3684,20 @@ msgstr "インジケーター、指標、ストラテジー (/)"
 msgid "Indices"
 msgstr "指数"
 
+msgid "Industrial confidence"
+msgstr ""
+
+msgid "Industrial production, yearly"
+msgstr ""
+
+msgid "Inflation"
+msgstr ""
+
 msgid "Initial capital"
 msgstr "初期資金"
+
+msgid "Initial jobless claims"
+msgstr ""
 
 msgid "Inputs"
 msgstr "入力"
@@ -3246,6 +3723,9 @@ msgstr ""
 msgid "Interactive Brokers"
 msgstr ""
 
+msgid "Interest on reserves"
+msgstr ""
+
 msgid "Interface language"
 msgstr ""
 
@@ -3255,13 +3735,22 @@ msgstr "時間足"
 msgid "Intervals"
 msgstr "時間足"
 
+msgid "Inventories to sales"
+msgstr ""
+
 msgid "Invert"
 msgstr "反転"
 
 msgid "Invert scale"
 msgstr "スケールを反転"
 
-msgid "Inverted curve · {date}"
+msgid "Investment, yearly"
+msgstr ""
+
+msgid "Investment-grade spread"
+msgstr ""
+
+msgid "Iron ore, $ a tonne"
 msgstr ""
 
 msgid "Istanbul"
@@ -3274,6 +3763,9 @@ msgid "It is a fork of Opentern, also MIT licensed; the original copyright notic
 msgstr ""
 
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
+msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr ""
 
 msgid "Italic"
@@ -3294,6 +3786,12 @@ msgstr "1月"
 msgid "Japan Exchange Group"
 msgstr ""
 
+msgid "Japan, policy rate"
+msgstr ""
+
+msgid "Japan, private credit to GDP"
+msgstr ""
+
 msgid "Jaw"
 msgstr "ジョー"
 
@@ -3305,6 +3803,15 @@ msgstr "ジョーのオフセット"
 
 msgid "Jerusalem"
 msgstr "エルサレム"
+
+msgid "Job openings"
+msgstr ""
+
+msgid "Job vacancy rate"
+msgstr ""
+
+msgid "Jobs"
+msgstr ""
 
 msgid "Jobs report"
 msgstr "雇用統計"
@@ -3424,6 +3931,9 @@ msgstr "勤労感謝の日"
 msgid "Labour Day"
 msgstr "メーデー"
 
+msgid "Labour cost, yearly"
+msgstr ""
+
 msgid "Lagging"
 msgstr "劣後"
 
@@ -3485,7 +3995,10 @@ msgstr "最後のウォッチャー同期 · {when} · {0}件のルールを外�
 msgid "Later"
 msgstr "それ以降"
 
-msgid "Latest release · {date}"
+msgid "Latest US Treasury auctions"
+msgstr ""
+
+msgid "Layoffs rate"
 msgstr ""
 
 msgid "Layout {n}"
@@ -3495,6 +4008,9 @@ msgid "Layouts"
 msgstr "レイアウト"
 
 msgid "Layouts, drawings and indicators"
+msgstr ""
+
+msgid "Lead, $ a tonne"
 msgstr ""
 
 msgid "Leaders"
@@ -3550,6 +4066,9 @@ msgstr "水準の形式"
 
 msgid "Leverage"
 msgstr "レバレッジ"
+
+msgid "Liabilities"
+msgstr ""
 
 msgid "Licence"
 msgstr ""
@@ -3611,6 +4130,9 @@ msgstr "リップスのオフセット"
 msgid "Liquidity"
 msgstr ""
 
+msgid "Liquidity and dollar"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "リスボン"
 
@@ -3642,8 +4164,8 @@ msgstr "{line}行、{col}列      スペース: {0}      UTF-8      {1}"
 msgid "Loaded {0} of {1}…"
 msgstr "{1}件中{0}件を読み込み済み…"
 
-msgid "Loading the latest settled auctions…"
-msgstr "直近の確定したオークションを読み込んでいます…"
+msgid "Loading"
+msgstr ""
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3651,6 +4173,12 @@ msgstr "{0}銘柄を読み込み中…"
 
 msgid "Loading…"
 msgstr "読み込み中…"
+
+msgid "Loan delinquency rate"
+msgstr ""
+
+msgid "Loans to households, yearly"
+msgstr ""
 
 msgid "Local"
 msgstr "ローカル"
@@ -3663,6 +4191,12 @@ msgstr "ロック"
 
 msgid "Lock all drawings"
 msgstr "すべての描画をロック"
+
+msgid "Locked in DeFi"
+msgstr ""
+
+msgid "Locked on Ethereum"
+msgstr ""
 
 msgid "Log"
 msgstr "対数"
@@ -3710,6 +4244,12 @@ msgid "Long {0}"
 msgstr "ロング {0}"
 
 msgid "Long-term debt"
+msgstr ""
+
+msgid "Long-term debt to equity"
+msgstr ""
+
+msgid "Longs liquidated"
 msgstr ""
 
 msgid "Los Angeles"
@@ -3772,6 +4312,15 @@ msgstr "旧正月"
 msgid "L|ohlc"
 msgstr ""
 
+msgid "M1 money, yearly"
+msgstr ""
+
+msgid "M2 money, yearly"
+msgstr ""
+
+msgid "M3 money, yearly"
+msgstr ""
+
 msgid "MA"
 msgstr ""
 
@@ -3820,6 +4369,15 @@ msgstr "分"
 msgid "MR"
 msgstr ""
 
+msgid "MVRV Z-score"
+msgstr ""
+
+msgid "MVRV, long-term holders"
+msgstr ""
+
+msgid "MVRV, short-term holders"
+msgstr ""
+
 msgid "Macro"
 msgstr ""
 
@@ -3857,6 +4415,9 @@ msgstr "メイン"
 msgid "Main chart"
 msgstr "メインチャート"
 
+msgid "Maize, $ a tonne"
+msgstr ""
+
 msgid "Majority Rule"
 msgstr "多数決ルール"
 
@@ -3880,6 +4441,12 @@ msgstr "マニラ"
 
 msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
 msgstr "手動記録：CSV 行を BW:系列,YYYY-MM-DD,値,メモ の形式で貼り付けてインポートします。系列と日付が重複する場合は最後の行が残ります。"
+
+msgid "Manufacturing jobs, yearly"
+msgstr ""
+
+msgid "Manufacturing output, yearly"
+msgstr ""
 
 msgid "Map"
 msgstr "マップ"
@@ -3914,6 +4481,9 @@ msgstr "使用証拠金 {0}{unit} · 買付余力 {1}{unit}"
 msgid "Margins"
 msgstr "マージン"
 
+msgid "Margins and ratios"
+msgstr ""
+
 msgid "Marimba"
 msgstr "マリンバ"
 
@@ -3940,6 +4510,9 @@ msgstr "市場は閉場{when}"
 
 msgid "Market holiday"
 msgstr "市場休業日"
+
+msgid "Market map"
+msgstr ""
 
 msgid "Market open"
 msgstr "市場は開場中"
@@ -4034,6 +4607,9 @@ msgstr "メニュー、ダイアログ、ホバーが滑らかに表示され、
 msgid "Merge"
 msgstr "統合"
 
+msgid "Metals (monthly average)"
+msgstr ""
+
 msgid "Method"
 msgstr "方法"
 
@@ -4097,8 +4673,14 @@ msgstr "月"
 msgid "Monday"
 msgstr "月曜日"
 
+msgid "Monetary base, yearly"
+msgstr ""
+
 msgid "Money Flow Index"
 msgstr "マネーフローインデックス"
+
+msgid "Money and credit"
+msgstr ""
 
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
@@ -4131,8 +4713,14 @@ msgstr "ロゴを追加"
 msgid "More scripts run"
 msgstr "より多くのスクリプトが動作"
 
+msgid "Mortgage rate, new loans"
+msgstr ""
+
 msgid "Moscow"
 msgstr "モスクワ"
+
+msgid "Most come from FRED, with a free key of yours."
+msgstr ""
 
 msgid "Mountain Day"
 msgstr "山の日"
@@ -4283,6 +4871,9 @@ msgstr "名前"
 msgid "Nasdaq sent no earnings."
 msgstr "Nasdaqから決算が届きませんでした。"
 
+msgid "Nasdaq-100"
+msgstr ""
+
 msgid "National Day"
 msgstr "建国記念日"
 
@@ -4295,6 +4886,18 @@ msgstr "建国記念の日"
 msgid "National Liberation Day"
 msgstr "光復節"
 
+msgid "National activity (Chicago Fed)"
+msgstr ""
+
+msgid "National activity, 3 months (Chicago Fed)"
+msgstr ""
+
+msgid "Natural gas"
+msgstr ""
+
+msgid "Natural gas (Henry Hub), $"
+msgstr ""
+
 msgid "Net P&L"
 msgstr "純損益"
 
@@ -4306,6 +4909,9 @@ msgstr "純損益 (全実行)"
 
 msgid "Net Volume"
 msgstr "純出来高"
+
+msgid "Net foreign position to GDP"
+msgstr ""
 
 msgid "Net income"
 msgstr ""
@@ -4355,6 +4961,9 @@ msgstr "新しいチャンネルを作成しました。ntfyアプリでこう�
 msgid "New folder"
 msgstr "新しいフォルダー"
 
+msgid "New home sales"
+msgstr ""
+
 msgid "New index"
 msgstr "新しい指数"
 
@@ -4363,6 +4972,9 @@ msgstr "新しいレイアウト"
 
 msgid "New list"
 msgstr "新しいリスト"
+
+msgid "New mortgages"
+msgstr ""
 
 msgid "New pane"
 msgstr "新しいペイン"
@@ -4415,6 +5027,9 @@ msgstr "次のワークスペース"
 
 msgid "Next: {0} · {1}"
 msgstr "次回: {0} · {1}"
+
+msgid "Nickel, $ a tonne"
+msgstr ""
 
 msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
 msgstr "英語のほかに9言語に対応しました。システムの言語に従い、設定 → 一般 → 言語で変更できます。"
@@ -4545,6 +5160,9 @@ msgstr "スクリプトはまだありません。+を押して始めましょ�
 msgid "No section"
 msgstr "セクションなし"
 
+msgid "No series found"
+msgstr ""
+
 msgid "No sound player found"
 msgstr "サウンドプレーヤーが見つかりません"
 
@@ -4624,6 +5242,9 @@ msgstr "復旧するまで何も読み込まれません。起動しているか
 msgid "Nothing matches"
 msgstr "一致なし"
 
+msgid "Nothing newer has arrived for a while"
+msgstr ""
+
 msgid "Nothing on the chart yet"
 msgstr "チャートにはまだ何もありません"
 
@@ -4673,6 +5294,9 @@ msgstr "OANDAがトークンを拒否しました。設定 → データプロ�
 
 msgid "OANDA · forex and CFDs"
 msgstr "OANDA · FXとCFD"
+
+msgid "OECD leading indicator"
+msgstr ""
 
 #, message
 msgid "OKX has no {0} bars"
@@ -4768,8 +5392,8 @@ msgstr "{here} のみ"
 msgid "Opacity"
 msgstr "不透明度"
 
-msgid "Open CME FedWatch by hand"
-msgstr "CME FedWatch を手動で開く"
+msgid "Open Data providers"
+msgstr ""
 
 msgid "Open Interest"
 msgstr "オープンインタレスト"
@@ -4779,9 +5403,6 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "評価損益"
-
-msgid "Open a US stock to see its filed annual figures."
-msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "銘柄を新しいワークスペースで開く"
@@ -4902,6 +5523,9 @@ msgstr "始値"
 msgid "Operating income"
 msgstr ""
 
+msgid "Operating margin"
+msgstr ""
+
 msgid "Optimize"
 msgstr "最適化"
 
@@ -5002,6 +5626,9 @@ msgstr "純利益率"
 msgid "PCE inflation"
 msgstr "PCE インフレ"
 
+msgid "PCE, yearly"
+msgstr ""
+
 msgid "POC"
 msgstr ""
 
@@ -5018,6 +5645,9 @@ msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay
 msgstr "カウントダウン終了時にロングとショートの間で支払われます。プラスならロングがショートに支払います。"
 
 msgid "Paid, with a free plan"
+msgstr ""
+
+msgid "Palm oil, $ a tonne"
 msgstr ""
 
 msgid "Pane above"
@@ -5056,6 +5686,9 @@ msgstr "パリ"
 msgid "Partial"
 msgstr "一部"
 
+msgid "Participation rate"
+msgstr ""
+
 msgid "Password"
 msgstr "パスワード"
 
@@ -5090,11 +5723,17 @@ msgstr "一時停止"
 msgid "Pause alerts"
 msgstr "アラートを停止"
 
+msgid "Payrolls, monthly change"
+msgstr ""
+
 msgid "Peace Memorial Day"
 msgstr "平和記念日"
 
 msgid "Pearson's R"
 msgstr "ピアソンのR"
+
+msgid "People employed (EPA)"
+msgstr ""
 
 msgid "Per contract"
 msgstr "1枚あたり"
@@ -5322,6 +5961,9 @@ msgstr "価格ラベル"
 msgid "Price labels"
 msgstr "価格ラベル"
 
+msgid "Price over that cost (MVRV)"
+msgstr ""
+
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "株価 ÷ 直近12か月の利益。指数では合計時価総額 ÷ 合計利益"
 
@@ -5331,6 +5973,15 @@ msgstr "価格範囲"
 msgid "Price scale"
 msgstr "価格スケール"
 
+msgid "Price to book"
+msgstr ""
+
+msgid "Price to earnings"
+msgstr ""
+
+msgid "Price to sales"
+msgstr ""
+
 #, message
 msgid "Price {0} the line"
 msgstr "価格 {0} ライン"
@@ -5338,6 +5989,9 @@ msgstr "価格 {0} ライン"
 #, message
 msgid "Price {0} {1}"
 msgstr "価格 {0} {1}"
+
+msgid "Price, $"
+msgstr ""
 
 msgid "Prices"
 msgstr "価格"
@@ -5355,6 +6009,15 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "{0}からの価格"
 
+msgid "Private credit to GDP"
+msgstr ""
+
+msgid "Private debt service"
+msgstr ""
+
+msgid "Producer prices, yearly"
+msgstr ""
+
 msgid "Profit"
 msgstr "損益"
 
@@ -5366,6 +6029,9 @@ msgstr "これまでの損益は保持されます"
 
 msgid "Profit factor"
 msgstr "プロフィットファクター"
+
+msgid "Profit on coins spent (SOPR)"
+msgstr ""
 
 msgid "Profitable"
 msgstr "利益あり"
@@ -5388,8 +6054,20 @@ msgstr "プロキシ"
 msgid "Proxy support"
 msgstr "プロキシ対応"
 
+msgid "Public accounts and trade"
+msgstr ""
+
+msgid "Public revenue to GDP"
+msgstr ""
+
+msgid "Public spending to GDP"
+msgstr ""
+
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "ニューヨーク連銀がニューヨーク時間の午前9時ごろ、前営業日分を公表します。"
+
+msgid "Puell multiple"
+msgstr ""
 
 msgid "Purple"
 msgstr "紫"
@@ -5421,6 +6099,9 @@ msgstr "四半期"
 msgid "Quarterly"
 msgstr "四半期"
 
+msgid "Quarters"
+msgstr ""
+
 msgid "Quicker chart controls"
 msgstr "チャート操作がもっと手軽に"
 
@@ -5429,6 +6110,9 @@ msgstr "くりかえしの間の静けさ"
 
 msgid "Quieter when markets are shut"
 msgstr "市場が閉まっているときは控えめに"
+
+msgid "Quits rate"
+msgstr ""
 
 msgid "RBI rate decision"
 msgstr "RBI 政策金利発表"
@@ -5496,6 +6180,15 @@ msgstr "期間中の変化で順位付け"
 msgid "Rate Of Change"
 msgstr "変化率 (ROC)"
 
+msgid "Rates and credit"
+msgstr ""
+
+msgid "Rates and credit by country"
+msgstr ""
+
+msgid "Rates and curve"
+msgstr ""
+
 msgid "Ratio avg win / avg loss"
 msgstr "平均利益 / 平均損失"
 
@@ -5517,8 +6210,35 @@ msgstr ""
 msgid "Ready, no key · last sync {date}"
 msgstr ""
 
+msgid "Real GDP, yearly"
+msgstr ""
+
+msgid "Real consumption, yearly"
+msgstr ""
+
+msgid "Real disposable income, yearly"
+msgstr ""
+
+msgid "Real effective dollar"
+msgstr ""
+
+msgid "Real effective euro"
+msgstr ""
+
+msgid "Real effective yuan"
+msgstr ""
+
 msgid "Real estate"
 msgstr "不動産"
+
+msgid "Real estate loans, yearly"
+msgstr ""
+
+msgid "Real home prices, 2010 = 100"
+msgstr ""
+
+msgid "Real retail sales, yearly"
+msgstr ""
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
@@ -5535,8 +6255,20 @@ msgstr "リバランス"
 msgid "Rebalancing…"
 msgstr "リバランス中…"
 
-msgid "Recent Treasury auctions · Fiscal Data"
-msgstr "直近の米国ボンド・オークション · Fiscal Data"
+msgid "Receipts of the month"
+msgstr ""
+
+msgid "Recession and cycle"
+msgstr ""
+
+msgid "Recession in 12 months, from the curve"
+msgstr ""
+
+msgid "Recession now (1 is yes)"
+msgstr ""
+
+msgid "Recession probability (Chauvet-Piger)"
+msgstr ""
 
 msgid "Reconnecting"
 msgstr "再接続中"
@@ -5647,6 +6379,9 @@ msgstr "インジケーターを削除"
 msgid "Remove section"
 msgstr "セクションを削除"
 
+msgid "Remove the picked date"
+msgstr ""
+
 msgid "Remove {0} indicators"
 msgstr "{0} 個のインジケーターを削除"
 
@@ -5693,6 +6428,9 @@ msgid "Research"
 msgstr ""
 
 msgid "Research and charts in one window, in Spanish: markets, crypto, US macro and fundamentals, with every source and delay labelled."
+msgstr ""
+
+msgid "Research and development"
 msgstr ""
 
 msgid "Reset"
@@ -5755,6 +6493,12 @@ msgstr "元のサイズに戻す"
 msgid "Resyncing"
 msgstr "再同期中"
 
+msgid "Retail sales, yearly"
+msgstr ""
+
+msgid "Retail trade, yearly"
+msgstr ""
+
 msgid "Return"
 msgstr "リターン"
 
@@ -5763,6 +6507,9 @@ msgstr "最大ドローダウン比リターン"
 
 msgid "Return on account size required"
 msgstr "必要口座資金比リターン"
+
+msgid "Return on equity"
+msgstr ""
 
 msgid "Return on initial capital"
 msgstr "初期資金比リターン"
@@ -5781,6 +6528,9 @@ msgstr ""
 
 msgid "Revenue growth"
 msgstr "増収率"
+
+msgid "Revenue, six chains, 30-day mean"
+msgstr ""
 
 msgid "Revenue, year on year. For the index: the members' revenue together"
 msgstr "売上高の前年比。指数では構成銘柄の売上合計"
@@ -5826,6 +6576,9 @@ msgstr "上昇と下落"
 
 msgid "Risk"
 msgstr "リスク"
+
+msgid "Risk premium over Germany, points"
+msgstr ""
 
 msgid "Risk/performance ratios"
 msgstr "リスク/パフォーマンス比率"
@@ -5875,10 +6628,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "スケール"
 
-#, message
-msgid "SEC EDGAR has no company for {ticker}."
-msgstr ""
-
 msgid "SEC filings for US companies: income, balance sheet and ratios"
 msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
 
@@ -5921,6 +6670,18 @@ msgstr ""
 msgid "SMTP server"
 msgstr "SMTPサーバー"
 
+msgid "SOFR"
+msgstr ""
+
+msgid "SOPR, long-term holders"
+msgstr ""
+
+msgid "SOPR, short-term holders"
+msgstr ""
+
+msgid "Sahm rule (0.50 is the alarm)"
+msgstr ""
+
 msgid "Same % scale"
 msgstr "同じ%スケール"
 
@@ -5944,6 +6705,9 @@ msgstr "保存してチャートに追加 ({0})"
 
 msgid "Save and sync"
 msgstr "保存して同期"
+
+msgid "Save and try again"
+msgstr ""
 
 msgid "Save and update the chart ({0})"
 msgstr "保存してチャートを更新 ({0})"
@@ -6010,6 +6774,9 @@ msgstr "選んだフォルダーにすべてを保存します。OneDrive、Goog
 msgid "Saving a backup"
 msgstr "バックアップを保存中"
 
+msgid "Saving rate"
+msgstr ""
+
 msgid "Scale and more"
 msgstr "スケールなど"
 
@@ -6030,9 +6797,6 @@ msgstr "スケールと線"
 
 msgid "Scales text"
 msgstr "スケールの文字"
-
-msgid "Scheduled macro events"
-msgstr "予定されたマクロイベント"
 
 msgid "Schiff"
 msgstr "シフ"
@@ -6082,8 +6846,14 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
+msgid "Search for a company listed in the US"
+msgstr ""
+
 msgid "Search lists"
 msgstr "リストを検索"
+
+msgid "Search series"
+msgstr ""
 
 msgid "Search shows prices"
 msgstr "検索に価格を表示"
@@ -6166,6 +6936,9 @@ msgstr "最背面へ移動"
 msgid "Sending"
 msgstr "送信中"
 
+msgid "Sent to exchanges"
+msgstr ""
+
 msgid "Sent. Check Telegram."
 msgstr "送信しました。Telegram を確認してください。"
 
@@ -6183,6 +6956,9 @@ msgstr "9月"
 
 msgid "September"
 msgstr "9月"
+
+msgid "Services output, yearly"
+msgstr ""
 
 msgid "Session"
 msgstr "セッション"
@@ -6241,11 +7017,20 @@ msgstr ""
 msgid "Shapes"
 msgstr "図形"
 
+msgid "Share buybacks"
+msgstr ""
+
+msgid "Shares, average"
+msgstr ""
+
 msgid "Sharpe"
 msgstr "シャープ"
 
 msgid "Sharpe ratio"
 msgstr "シャープレシオ"
+
+msgid "Shelter, yearly"
+msgstr ""
 
 msgid "Shift and Ctrl while drawing"
 msgstr "描画中の Shift と Ctrl"
@@ -6282,6 +7067,9 @@ msgstr "ショートカット"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "ショートカットはポインターの位置に描画"
+
+msgid "Shorts liquidated"
+msgstr ""
 
 msgid "Show"
 msgstr "表示"
@@ -6392,6 +7180,15 @@ msgstr "シグナルラベル"
 msgid "Signal line"
 msgstr "シグナル線"
 
+msgid "Silver"
+msgstr ""
+
+msgid "Silver, $ an ounce"
+msgstr ""
+
+msgid "Since {0}: from {1} to {2}; above {3}% of readings"
+msgstr ""
+
 msgid "Singapore"
 msgstr "シンガポール"
 
@@ -6498,7 +7295,19 @@ msgstr ""
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
 
+msgid "Source: SEC EDGAR, the company's own filings."
+msgstr ""
+
+msgid "Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three."
+msgstr ""
+
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
+msgstr ""
+
+msgid "Soybeans, $ a tonne"
+msgstr ""
+
+msgid "Spain"
 msgstr ""
 
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
@@ -6513,8 +7322,14 @@ msgstr "特別時間"
 msgid "Special session"
 msgstr "特別セッション"
 
+msgid "Speculators' net position, % of contracts"
+msgstr ""
+
 msgid "Speed: time per bar (click to change)"
 msgstr "速度: 足あたりの時間 (クリックで変更)"
+
+msgid "Spending of the month"
+msgstr ""
 
 msgid "Split"
 msgstr "分割"
@@ -6702,6 +7517,9 @@ msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリ�
 msgid "Style"
 msgstr "スタイル"
 
+msgid "Sugar, cents a pound"
+msgstr ""
+
 msgid "Summer Bank Holiday"
 msgstr "夏の銀行休業日"
 
@@ -6713,6 +7531,9 @@ msgstr "日曜日"
 
 msgid "Supertrend"
 msgstr "スーパートレンド"
+
+msgid "Supply in profit"
+msgstr ""
 
 msgid "Swatches"
 msgstr "スウォッチ"
@@ -6765,6 +7586,9 @@ msgstr "システム ({0})"
 msgid "São Paulo"
 msgstr "サンパウロ"
 
+msgid "TARGET balance"
+msgstr ""
+
 msgid "THIS LAYOUT"
 msgstr "このレイアウト"
 
@@ -6791,6 +7615,9 @@ msgstr "スナップショットを撮る (Alt+S)"
 
 msgid "Take profit"
 msgstr "テイクプロフィット"
+
+msgid "Taken from exchanges"
+msgstr ""
 
 msgid "Tallinn"
 msgstr "タリン"
@@ -6842,6 +7669,9 @@ msgstr "テンプレート"
 
 msgid "Templates that keep the text"
 msgstr "テキストを保持するテンプレート"
+
+msgid "Temporary help, yearly"
+msgstr ""
 
 msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
 msgstr "前回の会合で確認されるまで仮の予定です。2027年10月は決定のない戦略会合です。"
@@ -6915,6 +7745,10 @@ msgstr "ニューヨーク連銀から金利が届きませんでした。"
 msgid "The New York Fed's rates didn't load."
 msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
 
+#, message
+msgid "The SEC has no accounts for {0}."
+msgstr ""
+
 msgid "The account was reset."
 msgstr "口座をリセットしました。"
 
@@ -6938,6 +7772,9 @@ msgstr "そこで保存するとチャートが再読み込みされます"
 
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "カラーピッカーに「カスタム」タブを追加。スペクトラム、色相バー、hexとRGB。"
+
+msgid "The curve downloads by itself, no key needed"
+msgstr ""
 
 #, message
 msgid "The data service answered with an error ({c})."
@@ -7044,6 +7881,9 @@ msgstr "{name}という名前のものがすでにあります。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "この市場には無料の板情報がありません。暗号資産の取引所にはあります。"
 
+msgid "They download by themselves, no key needed."
+msgstr ""
+
 msgid "Third-party licenses"
 msgstr ""
 
@@ -7116,6 +7956,9 @@ msgstr "時間枠"
 msgid "Timezone"
 msgstr "タイムゾーン"
 
+msgid "Tin, $ a tonne"
+msgstr ""
+
 msgid "Tiradentes"
 msgstr "チラデンテス"
 
@@ -7179,6 +8022,9 @@ msgstr "取引"
 msgid "Trade #"
 msgstr "トレード番号"
 
+msgid "Trade balance"
+msgstr ""
+
 msgid "Trade is on: click a bid to buy there, an ask to sell there. Paper trading only."
 msgstr "取引オン: 買い板をクリックでその価格で買い、売り板をクリックでその価格で売り。ペーパートレードのみ。"
 
@@ -7223,6 +8069,12 @@ msgstr "トレーリングストップ"
 
 msgid "Trailing twelve months. For the index: weighted by revenue"
 msgstr "直近12か月。指数では売上高で加重"
+
+msgid "Transactions"
+msgstr ""
+
+msgid "Treasury cash account"
+msgstr ""
 
 msgid "Trend"
 msgstr "トレンド"
@@ -7362,10 +8214,19 @@ msgstr ""
 msgid "US Markets"
 msgstr "米国市場"
 
+msgid "US Treasury"
+msgstr ""
+
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション、ローカルで算出した NY Fed の景気後退確率（NYFED:REC_PROB）。CME FedWatch、ICE MOVE、Cboe put/call は手動またはライセンス制のままです"
 
-msgid "US Treasury yield curve · FRED (H.15)"
+msgid "US crude stocks, barrels"
+msgstr ""
+
+msgid "US distillate stocks, barrels"
+msgstr ""
+
+msgid "US gasoline stocks, barrels"
 msgstr ""
 
 msgid "US index futures"
@@ -7383,20 +8244,38 @@ msgstr "米国大型株"
 msgid "US macro and cycle"
 msgstr ""
 
-msgid "US macro · FRED (official releases)"
+msgid "US recessions"
 msgstr ""
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
 
+msgid "US, after inflation"
+msgstr ""
+
 msgid "USA"
 msgstr "米国"
+
+msgid "USDC"
+msgstr ""
+
+msgid "USDC share of stablecoins"
+msgstr ""
+
+msgid "USDT"
+msgstr ""
+
+msgid "USDT share of stablecoins"
+msgstr ""
 
 msgid "Ultimate Oscillator"
 msgstr "アルティメットオシレーター"
 
 msgid "Undo"
 msgstr "元に戻す"
+
+msgid "Unemployment rate"
+msgstr ""
 
 msgid "Unexpected reply from the watcher"
 msgstr "ウォッチャーから予期しない返答"
@@ -7407,8 +8286,17 @@ msgstr "グループ解除"
 msgid "Union Budget session"
 msgstr "連邦予算セッション"
 
+msgid "United Kingdom, policy rate"
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
 msgid "Unrealized"
 msgstr "未実現"
+
+msgid "Unrealized profit (NUPL)"
+msgstr ""
 
 msgid "Until I stop it"
 msgstr "止めるまで"
@@ -7442,9 +8330,6 @@ msgstr "今後の予定"
 
 msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
-
-msgid "Upcoming US releases · FRED calendar"
-msgstr ""
 
 msgid "Update available"
 msgstr "更新があります"
@@ -7587,6 +8472,9 @@ msgstr ""
 msgid "VI -"
 msgstr ""
 
+msgid "VIX"
+msgstr ""
+
 msgid "VWAP"
 msgstr ""
 
@@ -7616,6 +8504,9 @@ msgstr "値"
 
 msgid "Vancouver"
 msgstr "バンクーバー"
+
+msgid "Vehicle sales"
+msgstr ""
 
 msgid "Vehicles"
 msgstr "クルマ"
@@ -7686,6 +8577,12 @@ msgstr ""
 msgid "WMA Length"
 msgstr "WMA 期間"
 
+msgid "WTI crude"
+msgstr ""
+
+msgid "WTI crude, $"
+msgstr ""
+
 msgid "Waiting at this price"
 msgstr "この価格で待機中"
 
@@ -7755,8 +8652,17 @@ msgstr "週"
 msgid "Weekly"
 msgstr "週次"
 
+msgid "Weekly economic index"
+msgstr ""
+
+msgid "Weekly hours"
+msgstr ""
+
 msgid "Weeks"
 msgstr "週"
+
+msgid "Weeks unemployed, average"
+msgstr ""
 
 msgid "Weight"
 msgstr "ウェイト"
@@ -7790,6 +8696,9 @@ msgstr "以前の内容はバックアップフォルダーに保存されてい
 
 msgid "What's new"
 msgstr "新機能"
+
+msgid "Wheat, $ a tonne"
+msgstr ""
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -7893,6 +8802,9 @@ msgstr "ワークスペース"
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "ワークスペースはブラウザのタブのように使えます。それぞれに専用のレイアウトと描画があり、新しいワークスペースは空の状態から始まります。自動保存はレイアウトメニューでオフにできます。"
 
+msgid "World and commodities"
+msgstr ""
+
 msgid "XABCD pattern"
 msgstr "XABCDパターン"
 
@@ -7970,8 +8882,20 @@ msgstr "年"
 msgid "Yearly"
 msgstr "年次"
 
+msgid "Years"
+msgstr ""
+
+msgid "Yen"
+msgstr ""
+
 msgid "Yes, reset"
 msgstr "リセットする"
+
+msgid "Yield"
+msgstr ""
+
+msgid "Yield curves"
+msgstr ""
 
 msgid "Your Fib levels and drawing templates"
 msgstr "Fib の水準と描画テンプレート"
@@ -7990,6 +8914,9 @@ msgstr "コンピューターのプロキシ ({u}) が応答しません: 直接
 
 msgid "Your computer's proxy isn't answering"
 msgstr "コンピューターのプロキシが応答しません"
+
+msgid "Your email"
+msgstr ""
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
@@ -8015,6 +8942,9 @@ msgstr "プロキシが応答しません"
 msgid "Your watchlists, layouts, drawings, alerts and scripts stay."
 msgstr "ウォッチリスト、レイアウト、描画、アラート、スクリプトは残ります。"
 
+msgid "Youth unemployment"
+msgstr ""
+
 msgid "Zero"
 msgstr "ゼロ"
 
@@ -8023,6 +8953,9 @@ msgstr "ゼロライン"
 
 msgid "Zig Zag"
 msgstr "ジグザグ"
+
+msgid "Zinc, $ a tonne"
+msgstr ""
 
 msgid "Zoom in"
 msgstr "拡大"
@@ -8051,11 +8984,17 @@ msgstr "本"
 msgid "below"
 msgstr "下"
 
+msgid "bp"
+msgstr ""
+
 msgid "buy"
 msgstr "買い"
 
 msgid "by"
 msgstr "刻み"
+
+msgid "change calculated here"
+msgstr ""
 
 msgid "close"
 msgstr "終値"
@@ -8174,6 +9113,9 @@ msgstr "対 SMA 200 %"
 msgid "vs SMA 50 %"
 msgstr "対 SMA 50 %"
 
+msgid "yearly change calculated here"
+msgstr ""
+
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\n{1}間、新しい価格がありません"
 
@@ -8271,6 +9213,9 @@ msgstr "注文あたり {0}"
 #, message
 msgid "{0} runs in {took}."
 msgstr "{took}で{0}回実行。"
+
+msgid "{0} since a year earlier"
+msgstr ""
 
 msgid "{0} starts at {1}"
 msgstr "{0}は{1}から"
@@ -8371,9 +9316,6 @@ msgstr "{combos}通りは多すぎて総当たりできません。ランダム�
 msgid "{count} others"
 msgstr "その他{count}件"
 
-msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
-msgstr "{date} · {desc} · 最高利回り {high_yield} · bid-to-cover {bid_to_cover}"
-
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir}にはすでに{0}があります。"
@@ -8435,6 +9377,9 @@ msgstr "{label}: 予定されたイベント"
 
 msgid "{left} left"
 msgstr "残り{left}"
+
+msgid "{missing} series without data yet"
+msgstr ""
 
 msgid "{mm} min"
 msgstr "{mm}分"
@@ -8540,6 +9485,12 @@ msgstr "{state} · {0} · {1}回発動"
 msgid "{study}: any alert() call"
 msgstr "{study}: 任意のalert()呼び出し"
 
+msgid "{s} bp"
+msgstr ""
+
+msgid "{s} bp, inverted"
+msgstr ""
+
 msgid "{text}\n{0}\nEarlier prices adjusted"
 msgstr "{text}\n{0}\n過去の価格は調整済み"
 
@@ -8580,6 +9531,9 @@ msgid "{w} windows × {p} runs on the chart's {n} bars."
 msgstr "チャートの{n}本で、{w}期間 × {p}回。"
 
 msgid "{w}px"
+msgstr ""
+
+msgid "€STR overnight"
 msgstr ""
 
 msgid "← Home"
