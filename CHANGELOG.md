@@ -22,6 +22,11 @@
 - **Sincronizar ya no bloquea la base local**: copiar una serie
   diaria larga al esquema nuevo tardaba alrededor de medio minuto
   cada vez, y ahora es inmediato.
+- **En el primer arranque llegan todas las fuentes**: al abrir a
+  la vez la base recién creada, varias (Tesoro, Fiscal Data,
+  DeFiLlama…) fallaban en silencio y no volvían a intentarlo
+  hasta el siguiente arranque. La curva del Tesoro trae primero
+  los dos últimos años y luego el resto desde 1990.
 
 - **La línea de amplitud se adapta al ancho**: con la
   ventana estrecha o la lista lateral abierta muestra solo

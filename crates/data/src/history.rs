@@ -86,13 +86,21 @@ pub fn path() -> PathBuf {
 
 impl History {
     pub fn open_at(path: &Path) -> Result<History> {
+        // Every source updates on its own thread at launch: one at a
+        // time creates or migrates the file, the rest find it done.
+        static OPENING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir).map_err(|e| Error::Bad(e.to_string()))?;
         }
         let existed = std::fs::metadata(path).map(|m| m.len() > 0).unwrap_or(false);
         let mut conn = Connection::open(path).map_err(|e| Error::Bad(e.to_string()))?;
-        conn.busy_timeout(std::time::Duration::from_secs(5))
+        conn.busy_timeout(std::time::Duration::from_secs(15))
             .map_err(|e| Error::Bad(e.to_string()))?;
+        // A transaction that reads first and writes later fails at once,
+        // without waiting, if another thread wrote in between: take the
+        // write turn from the start, so sources queue instead.
+        conn.set_transaction_behavior(rusqlite::TransactionBehavior::Immediate);
         let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.pragma_update(None, "foreign_keys", "ON");
         // Additive od_* v1.1 migration, pending until od_schema_meta
@@ -2534,6 +2542,20 @@ pub fn update_treasury() -> Result<usize> {
     }
     let mut done = 0;
     let mut error: Option<String> = None;
+    // Today's curve first: the backfill below takes a couple of
+    // minutes, and starts in 1990.
+    if h.latest("UST:10Y").is_none() {
+        for (dataset, _) in treasury::DATASETS {
+            for year in [this_year, this_year - 1] {
+                if let Ok(by_series) = treasury::fetch_year(dataset, year) {
+                    for (id, obs) in by_series.iter().filter(|(_, o)| !o.is_empty()) {
+                        h.store(id, obs, now)?;
+                    }
+                }
+                std::thread::sleep(std::time::Duration::from_millis(1_000));
+            }
+        }
+    }
     for (dataset, first_year) in treasury::DATASETS {
         let key = format!("treasury_backfill_{dataset}");
         let through: i64 = h.meta_get(&key).and_then(|v| v.parse().ok()).unwrap_or(first_year - 1);
@@ -3818,5 +3840,26 @@ mod tests {
         assert!(csv.contains("BIS:TC_ES,2024-10-01,124,"), "{csv}");
         assert!(csv.contains("Bank for International Settlements"), "{csv}");
         assert!(!csv.contains("DERIBIT:"), "{csv}");
+    }
+
+    /// At launch every source opens the file on its own thread, and on a
+    /// new computer all of them find it empty.
+    #[test]
+    fn many_threads_can_open_a_new_file_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        let all: Vec<_> = (0..8)
+            .map(|_| {
+                let path = path.clone();
+                std::thread::spawn(move || {
+                    let mut h = History::open_at(&path).map_err(|e| e.to_string())?;
+                    h.register_catalog().map_err(|e| e.to_string())?;
+                    h.migration_error.clone().map_or(Ok(()), Err)
+                })
+            })
+            .collect();
+        for t in all {
+            assert_eq!(t.join().unwrap(), Ok(()));
+        }
     }
 }
