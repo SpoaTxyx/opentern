@@ -104,6 +104,8 @@ pub struct Providers {
     check_due: Option<Vec<(String, Option<String>)>>,
     /// What the last check found (filled by its thread).
     checks: Arc<Mutex<Checked>>,
+    /// "Check every source", at the top of the catalogue.
+    source_check: super::source_check::SourceCheck,
 }
 
 /// The credentials in the keychain and settings (call off the UI thread:
@@ -206,6 +208,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Official headlines (Fed, ECB, CNMV): no key. They keep
+            // being read while the app is open, because the CNMV's
+            // company feeds only carry the current session.
+            opentern_data::official_news::keep_updated();
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -298,6 +304,9 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "fed-news",
+                    "ecb-news",
+                    "cnmv",
                 ]
                 .iter()
                 .map(|id| {
@@ -358,6 +367,11 @@ impl App {
             saved: false,
             check_due: self.key_checks().then(|| self.provider_settings()),
             checks: Default::default(),
+            source_check: if std::env::var("OPENTERN_STILL").is_ok_and(|v| v.split(',').any(|p| p == "source-check")) {
+                super::source_check::SourceCheck::sample()
+            } else {
+                Default::default()
+            },
         }
     }
 
@@ -501,7 +515,7 @@ impl Providers {
     /// The form's sections (shared by the dialog and the Settings page).
     fn fields(&mut self, ui: &mut Ui, t: &Theme, app: &mut App) {
         self.start_check(ui.ctx());
-        self.catalogue(ui, t);
+        self.catalogue(ui, t, app);
         // Labels take less room when the form is narrow (Settings beside
         // the widget panel in a small window).
         let lw = (ui.available_width() * 0.36).clamp(110.0, 170.0);
@@ -1199,7 +1213,7 @@ impl Providers {
     /// The source catalogue: every connectable source, grouped by
     /// block, with its state on this computer derived from saved
     /// keys, the last check and the last sync — never a manual mark.
-    fn catalogue(&mut self, ui: &mut Ui, t: &Theme) {
+    fn catalogue(&mut self, ui: &mut Ui, t: &Theme, app: &App) {
         use opentern_data::sources::{Block, Category, CostClass, State};
         super::section_beta(ui, t, tr("Data sources"));
         note(
@@ -1209,6 +1223,8 @@ impl Providers {
                 "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected.",
             ),
         );
+        self.source_check
+            .show(ui, t, app.key_checks(), || app.provider_settings());
         ui.horizontal_wrapped(|ui| {
             crate::widgets::segmented(
                 ui,

@@ -980,3 +980,26 @@ do not chart. Both sources are sown into
 (`history::seed_defi_sources`, INSERT OR IGNORE); the
 catalogue state derives from the sync log (DeFiLlama sync,
 DexScreener last live search), never a manual mark.
+
+## Check every source (`data/src/probe.rs`)
+Settings → Data providers has a button that asks each implemented source
+of `sources::CATALOG` once and makes a report to copy or save
+(`dialogs/source_check.rs`). A new source needs a row in `probe::how` (a
+test says so): the lightest request that returns a date, and how old its
+newest data can be. EODHD, BGeometrics and CryptoQuant aren't asked, to
+save their free quota: their last sync is shown. Reports go to other
+people, so they never hold a price, key, account, address or path
+(`probe::scrub`). Still: `OPENTERN_STILL=settings:providers,source-check`.
+
+## Official headlines (`data/src/official_news.rs`)
+
+Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read
+by `keep_updated` at launch and every 15 minutes (the CNMV's `ttl`). Only
+the headline, company, topic, time and link are stored, in `official_news`
+in `history.db`, for two years. The CNMV's two company feeds carry only
+the current session, so older days are whatever was stored while the app
+was open; an empty reply is normal, not an error. Its press notes all share
+one link: the `guid` is the key. The ECB's feed mixes press releases,
+speeches and interviews: the address tells them apart. Still:
+`OPENTERN_STILL=research-news`. `News::headlines(n)` gives another page the
+newest few, without the daily buyback notices.

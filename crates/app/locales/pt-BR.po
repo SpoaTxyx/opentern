@@ -20,6 +20,9 @@ msgstr "\"{0}\" não é um endereço de e-mail."
 msgid "% of equity"
 msgstr "% do capital"
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr ""
 
@@ -663,6 +666,18 @@ msgstr "Perfil de volume ancorado"
 msgid "Annotation tools"
 msgstr "Ferramentas de anotação"
 
+msgid "Answers"
+msgstr "Responde"
+
+msgid "Answers · latest data {date}"
+msgstr "Responde · dado mais recente {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Responde, mas o dado mais recente é antigo: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Responde, mas sem dados"
+
 msgid "Any alert() call"
 msgstr "Qualquer chamada alert()"
 
@@ -1245,6 +1260,9 @@ msgstr "Retorno de comprar e manter"
 msgid "Buy order filled."
 msgstr "Ordem de compra executada."
 
+msgid "Buybacks"
+msgstr "Recompras"
+
 msgid "Buyers over sellers (taker)"
 msgstr "Compradores sobre vendedores (taker)"
 
@@ -1511,6 +1529,9 @@ msgstr "ID do chat"
 msgid "Chatham Islands"
 msgstr "Ilhas Chatham"
 
+msgid "Check every source"
+msgstr "Verificar todas as fontes"
+
 msgid "Check for updates"
 msgstr "Buscar atualizações"
 
@@ -1522,6 +1543,9 @@ msgstr "Verificando"
 
 msgid "Checking the download"
 msgstr "Verificando o download"
+
+msgid "Checking {done} of {total}"
+msgstr "Verificando {done} de {total}"
 
 msgid "Chemicals"
 msgstr "Química"
@@ -1916,6 +1940,9 @@ msgstr "Copiar imagem"
 msgid "Copy price {0}"
 msgstr "Copiar preço {0}"
 
+msgid "Copy report"
+msgstr "Copiar relatório"
+
 msgid "Copy secret"
 msgstr "Copiar segredo"
 
@@ -1964,6 +1991,9 @@ msgstr "Não foi possível fazer o backup"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "Não foi possível fazer o backup: {e}"
+
+msgid "Couldn't be reached"
+msgstr "Não foi possível conectar"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "Não foi possível buscar atualizações agora. Tente mais tarde."
@@ -2417,6 +2447,9 @@ msgstr ""
 msgid "Demo"
 msgstr "Demo"
 
+msgid "Demo mode asks no one"
+msgstr "O modo demo não consulta ninguém"
+
 msgid "Denver"
 msgstr "Denver"
 
@@ -2606,6 +2639,9 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "Margem EBITDA"
+
+msgid "ECB"
+msgstr "BCE"
 
 msgid "ECB deposit rate"
 msgstr "Taxa de depósito do BCE"
@@ -3045,6 +3081,9 @@ msgstr "Decisão de juros do Fed (FOMC)"
 
 msgid "Fed reverse repo"
 msgstr "Recompra reversa do Fed"
+
+msgid "Federal Reserve"
+msgstr "Federal Reserve"
 
 msgid "Federal debt"
 msgstr "Dívida federal"
@@ -3819,6 +3858,9 @@ msgstr "As entradas dividem linhas, mostram ajuda e ficam acinzentadas até outr
 msgid "Inside"
 msgstr "Dentro"
 
+msgid "Inside information"
+msgstr "Informação privilegiada"
+
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
 msgstr "Instale o aplicativo ntfy no seu celular, assine o canal acima e ative Celular em cada alerta que deve chegar até você. O nome do canal é a única senha: quem o conhece pode ler estes avisos, então trate-o como uma senha. Ele é criado neste computador e guardado no seu chaveiro."
 
@@ -3845,6 +3887,9 @@ msgstr "Intervalo"
 
 msgid "Intervals"
 msgstr "Intervalos"
+
+msgid "Interview"
+msgstr "Entrevista"
 
 msgid "Inventories to sales"
 msgstr "Estoques sobre vendas"
@@ -3879,8 +3924,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "Ele fica neste computador e só vai para sec.gov, em cada pedido."
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "A solicitação foi recusada (erro 403)."
+
 msgid "Italic"
 msgstr "Itálico"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "Não foi possível ler a resposta."
 
 msgid "JSON"
 msgstr ""
@@ -5339,6 +5392,15 @@ msgstr "Ilha Norfolk"
 msgid "Normal"
 msgstr "Normal"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "Não consultada, para poupar a cota gratuita · a última sincronização falhou: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "Não consultada, para poupar a cota gratuita · última sincronização {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "Não consultada, para poupar a cota gratuita · nunca sincronizada aqui"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "Barras insuficientes: cada etapa precisa de {0} barras da amostra e algumas depois, e há {1}."
@@ -6066,6 +6128,9 @@ msgstr "Aperte Enter para {0}"
 msgid "Press keys"
 msgstr "Pressione as teclas"
 
+msgid "Press release"
+msgstr "Comunicado"
+
 msgid "Previous bar"
 msgstr "Barra anterior"
 
@@ -6447,6 +6512,9 @@ msgstr "Refazer"
 msgid "Refresh"
 msgstr "Atualizar"
 
+msgid "Refused the key"
+msgstr "Recusou a chave"
+
 msgid "Regenerate channel"
 msgstr "Regenerar canal"
 
@@ -6491,6 +6559,9 @@ msgstr "Notas da versão"
 
 msgid "Released at 08:30 Eastern Time."
 msgstr "Divulgado às 08:30, horário do Leste."
+
+msgid "Relevant information"
+msgstr "Informação relevante"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -6898,6 +6969,9 @@ msgstr "Salvar layout"
 msgid "Save links"
 msgstr "Salvar links"
 
+msgid "Save report"
+msgstr "Salvar relatório"
+
 msgid "Save template as"
 msgstr "Salvar modelo como"
 
@@ -7007,6 +7081,9 @@ msgstr ""
 
 msgid "Search for a company listed in the US"
 msgstr "Busque uma empresa listada nos EUA"
+
+msgid "Search headlines"
+msgstr "Buscar manchetes"
 
 msgid "Search lists"
 msgstr "Buscar listas"
@@ -7492,6 +7569,9 @@ msgstr "Sessão especial"
 
 msgid "Speculators' net position, % of contracts"
 msgstr "Posição líquida dos especuladores, % dos contratos"
+
+msgid "Speech"
+msgstr "Discurso"
 
 msgid "Speed: time per bar (click to change)"
 msgstr "Velocidade: tempo por barra (clique para mudar)"
@@ -8010,6 +8090,10 @@ msgstr "O proxy não está respondendo"
 
 msgid "The quantity rounds down to it; 0 for any."
 msgstr "A quantidade é arredondada para baixo; 0 para qualquer."
+
+#, message
+msgid "The reply isn't a news feed."
+msgstr "A resposta não é um feed de notícias."
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "O mesmo, e também inicia quando você entra no computador, para os alertas continuarem após reiniciar."
@@ -9107,6 +9191,9 @@ msgstr "Iene"
 msgid "Yes, reset"
 msgstr "Sim, redefinir"
 
+msgid "Yesterday"
+msgstr "Ontem"
+
 msgid "Yield"
 msgstr "Rendimento"
 
@@ -9284,6 +9371,12 @@ msgstr "em {m} min"
 msgid "in {n} days"
 msgstr "em {n} dias"
 
+msgid "last sync failed: {e}"
+msgstr "a última sincronização falhou: {e}"
+
+msgid "last sync {date}"
+msgstr "última sincronização {date}"
+
 msgid "log"
 msgstr "log"
 
@@ -9310,6 +9403,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "linhas: {n}"
 
 msgid "sell"
 msgstr "venda"
@@ -9572,6 +9668,9 @@ msgstr "{file} não é um script"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} não está na pasta de scripts"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} funcionando · {bad} com falha · {warn} a revisar · {none} sem chave"
 
 msgid "{here} and above"
 msgstr "{here} e acima"

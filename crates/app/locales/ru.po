@@ -20,6 +20,9 @@ msgstr "«{0}» — не адрес почты."
 msgid "% of equity"
 msgstr "% капитала"
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr ""
 
@@ -663,6 +666,18 @@ msgstr "Профиль объёма с привязкой"
 msgid "Annotation tools"
 msgstr "Инструменты аннотаций"
 
+msgid "Answers"
+msgstr "Отвечает"
+
+msgid "Answers · latest data {date}"
+msgstr "Отвечает · последние данные {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Отвечает, но последние данные устарели: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Отвечает, но без данных"
+
 msgid "Any alert() call"
 msgstr "Любой вызов alert()"
 
@@ -1245,6 +1260,9 @@ msgstr "Доходность «купить и держать»"
 msgid "Buy order filled."
 msgstr "Заявка на покупку исполнена."
 
+msgid "Buybacks"
+msgstr "Обратный выкуп"
+
 msgid "Buyers over sellers (taker)"
 msgstr "Покупатели к продавцам (тейкеры)"
 
@@ -1511,6 +1529,9 @@ msgstr "ID чата"
 msgid "Chatham Islands"
 msgstr "Острова Чатем"
 
+msgid "Check every source"
+msgstr "Проверить все источники"
+
 msgid "Check for updates"
 msgstr "Проверить обновления"
 
@@ -1522,6 +1543,9 @@ msgstr "Проверка"
 
 msgid "Checking the download"
 msgstr "Проверка загрузки"
+
+msgid "Checking {done} of {total}"
+msgstr "Проверено {done} из {total}"
 
 msgid "Chemicals"
 msgstr "Химия"
@@ -1916,6 +1940,9 @@ msgstr "Копировать изображение"
 msgid "Copy price {0}"
 msgstr "Копировать цену {0}"
 
+msgid "Copy report"
+msgstr "Копировать отчёт"
+
 msgid "Copy secret"
 msgstr "Копировать секрет"
 
@@ -1964,6 +1991,9 @@ msgstr "Не удалось создать копию"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "Не удалось создать копию: {e}"
+
+msgid "Couldn't be reached"
+msgstr "Нет связи"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "Сейчас не удалось проверить обновления. Попробуйте позже."
@@ -2417,6 +2447,9 @@ msgstr "Дельта"
 msgid "Demo"
 msgstr "Демо"
 
+msgid "Demo mode asks no one"
+msgstr "В деморежиме запросы не отправляются"
+
 msgid "Denver"
 msgstr "Денвер"
 
@@ -2606,6 +2639,9 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "Маржа EBITDA"
+
+msgid "ECB"
+msgstr "ЕЦБ"
 
 msgid "ECB deposit rate"
 msgstr "Депозитная ставка ЕЦБ"
@@ -3045,6 +3081,9 @@ msgstr "Решение ФРС по ставке (FOMC)"
 
 msgid "Fed reverse repo"
 msgstr "Обратное репо ФРС"
+
+msgid "Federal Reserve"
+msgstr "ФРС"
 
 msgid "Federal debt"
 msgstr "Федеральный долг"
@@ -3819,6 +3858,9 @@ msgstr "Параметры делят строку, показывают под�
 msgid "Inside"
 msgstr "Внутри"
 
+msgid "Inside information"
+msgstr "Инсайдерская информация"
+
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
 msgstr "Установите приложение ntfy на телефон, подпишитесь на канал выше и включите «Мобильный» в каждом оповещении, которое должно до вас доходить. Имя канала — единственный пароль: любой, кто его знает, может читать эти уведомления, поэтому обращайтесь с ним как с паролем. Оно создаётся на этом компьютере и хранится в вашей связке ключей."
 
@@ -3845,6 +3887,9 @@ msgstr "Интервал"
 
 msgid "Intervals"
 msgstr "Интервалы"
+
+msgid "Interview"
+msgstr "Интервью"
 
 msgid "Inventories to sales"
 msgstr "Запасы к продажам"
@@ -3879,8 +3924,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "Адрес остаётся на этом компьютере и уходит только на sec.gov с каждым запросом."
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "Запрос отклонён (ошибка 403)."
+
 msgid "Italic"
 msgstr "Курсив"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "Не удалось прочитать ответ."
 
 msgid "JSON"
 msgstr ""
@@ -5339,6 +5392,15 @@ msgstr "Остров Норфолк"
 msgid "Normal"
 msgstr "Обычный"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "Без запроса, чтобы не тратить бесплатный лимит · ошибка последней синхронизации: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "Без запроса, чтобы не тратить бесплатный лимит · последняя синхронизация {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "Без запроса, чтобы не тратить бесплатный лимит · здесь ещё не синхронизировался"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "Мало баров: каждому шагу нужно {0} баров выборки и немного после них, а есть {1}."
@@ -6066,6 +6128,9 @@ msgstr "Нажмите Enter для {0}"
 msgid "Press keys"
 msgstr "Нажмите клавиши"
 
+msgid "Press release"
+msgstr "Пресс-релиз"
+
 msgid "Previous bar"
 msgstr "Предыдущий бар"
 
@@ -6447,6 +6512,9 @@ msgstr "Повторить"
 msgid "Refresh"
 msgstr "Обновить"
 
+msgid "Refused the key"
+msgstr "Ключ отклонён"
+
 msgid "Regenerate channel"
 msgstr "Создать канал заново"
 
@@ -6491,6 +6559,9 @@ msgstr "Список изменений"
 
 msgid "Released at 08:30 Eastern Time."
 msgstr "Публикуется в 08:30 по восточному времени."
+
+msgid "Relevant information"
+msgstr "Существенная информация"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -6898,6 +6969,9 @@ msgstr "Сохранить макет"
 msgid "Save links"
 msgstr "Сохранить ссылки"
 
+msgid "Save report"
+msgstr "Сохранить отчёт"
+
 msgid "Save template as"
 msgstr "Сохранить шаблон как"
 
@@ -7007,6 +7081,9 @@ msgstr ""
 
 msgid "Search for a company listed in the US"
 msgstr "Найдите компанию с листингом в США"
+
+msgid "Search headlines"
+msgstr "Поиск по заголовкам"
 
 msgid "Search lists"
 msgstr "Поиск списков"
@@ -7492,6 +7569,9 @@ msgstr "Особая сессия"
 
 msgid "Speculators' net position, % of contracts"
 msgstr "Чистая позиция спекулянтов, % контрактов"
+
+msgid "Speech"
+msgstr "Выступление"
 
 msgid "Speed: time per bar (click to change)"
 msgstr "Скорость: время на бар (щёлкните, чтобы изменить)"
@@ -8010,6 +8090,10 @@ msgstr "Прокси не отвечает"
 
 msgid "The quantity rounds down to it; 0 for any."
 msgstr "Количество округляется вниз до него; 0 — любое."
+
+#, message
+msgid "The reply isn't a news feed."
+msgstr "Ответ не является лентой новостей."
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "То же самое, и запускается при входе в систему, чтобы оповещения работали после перезагрузки."
@@ -9107,6 +9191,9 @@ msgstr "Иена"
 msgid "Yes, reset"
 msgstr "Да, сбросить"
 
+msgid "Yesterday"
+msgstr "Вчера"
+
 msgid "Yield"
 msgstr "Доходность"
 
@@ -9284,6 +9371,12 @@ msgstr "через {m} мин"
 msgid "in {n} days"
 msgstr "через {n} дн."
 
+msgid "last sync failed: {e}"
+msgstr "ошибка последней синхронизации: {e}"
+
+msgid "last sync {date}"
+msgstr "последняя синхронизация {date}"
+
 msgid "log"
 msgstr "лог"
 
@@ -9310,6 +9403,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "строк: {n}"
 
 msgid "sell"
 msgstr "продажа"
@@ -9572,6 +9668,9 @@ msgstr "{file} — не скрипт"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} не в папке скриптов"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} работают · {bad} с ошибкой · {warn} проверить · {none} без ключа"
 
 msgid "{here} and above"
 msgstr "{here} и выше"

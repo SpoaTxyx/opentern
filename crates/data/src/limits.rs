@@ -269,6 +269,11 @@ static BIS: Service = Service::new("BIS", 1_000);
 /// Public DVOL endpoint, no key; two calls at most twice
 /// a day, spaced 500ms.
 static DERIBIT: Service = Service::new("Deribit", 500);
+/// Headline feeds: no published limits; a few small files every 15
+/// minutes at most, spaced a second.
+static FED: Service = Service::new("Federal Reserve", 1_000);
+static ECB_SITE: Service = Service::new("ECB", 1_000);
+static CNMV: Service = Service::new("CNMV", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -323,6 +328,9 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "publicreporting.cftc.gov" => &CFTC,
         "stats.bis.org" => &BIS,
         "www.deribit.com" => &DERIBIT,
+        "www.federalreserve.gov" => &FED,
+        "www.ecb.europa.eu" => &ECB_SITE,
+        "www.cnmv.es" => &CNMV,
         _ => other(h),
     }
 }

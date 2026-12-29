@@ -359,6 +359,8 @@ fn texts() -> Texts {
     add(&mut all, opentern_data::provider::REGION_BLOCKED, true);
     add(&mut all, opentern_data::provider::GONE, true);
     for m in [
+        opentern_data::probe::BROKE,
+        opentern_data::probe::TURNED_AWAY,
         opentern_data::nyfed::DAILY_ONLY,
         opentern_data::nyfed::NO_RATES,
         opentern_data::nyfed::DIDNT_LOAD,

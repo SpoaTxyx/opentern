@@ -7,6 +7,7 @@
 mod company_page;
 mod curve_page;
 mod macro_page;
+pub(crate) mod news;
 pub mod recession;
 pub mod specs;
 
@@ -40,10 +41,12 @@ pub enum Page {
     Macro,
     Curve,
     Company,
+    /// Headlines from the Fed, the ECB and the CNMV.
+    News,
 }
 
 impl Page {
-    pub const ALL: [Page; 8] = [
+    pub const ALL: [Page; 9] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -52,6 +55,7 @@ impl Page {
         Page::Macro,
         Page::Curve,
         Page::Company,
+        Page::News,
     ];
 
     pub fn title(self) -> &'static str {
@@ -64,6 +68,7 @@ impl Page {
             Page::Macro => nt!("Macro"),
             Page::Curve => nt!("Yield curves"),
             Page::Company => nt!("Company"),
+            Page::News => nt!("News"),
         }
     }
 }
@@ -88,6 +93,7 @@ pub struct Research {
     pub curve: curve_page::CurveState,
     pub company: company_page::CompanyState,
     recessions: recession::Recessions,
+    pub news: news::News,
     pub loaded: Option<Arc<Loaded>>,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
@@ -206,6 +212,7 @@ impl App {
                 self.curve_page(&mut c, t);
             }
             Page::Company => self.company_page(&mut c, t),
+            Page::News => self.news_page(&mut c, t),
         }
         self.research_escape(&c);
     }

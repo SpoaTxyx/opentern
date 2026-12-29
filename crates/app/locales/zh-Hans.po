@@ -20,6 +20,9 @@ msgstr "“{0}”不是有效的邮箱地址。"
 msgid "% of equity"
 msgstr "权益百分比"
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr "%-m月%-d日 %H:%M"
 
@@ -663,6 +666,18 @@ msgstr "锚定成交量分布"
 msgid "Annotation tools"
 msgstr "注释工具"
 
+msgid "Answers"
+msgstr "有响应"
+
+msgid "Answers · latest data {date}"
+msgstr "有响应 · 最新数据 {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "有响应，但最新数据较旧：{date}"
+
+msgid "Answers, but with no data"
+msgstr "有响应，但没有数据"
+
 msgid "Any alert() call"
 msgstr "任意 alert() 调用"
 
@@ -1245,6 +1260,9 @@ msgstr "买入并持有收益"
 msgid "Buy order filled."
 msgstr "买单已成交。"
 
+msgid "Buybacks"
+msgstr "股票回购"
+
 msgid "Buyers over sellers (taker)"
 msgstr "买方对卖方 (吃单)"
 
@@ -1511,6 +1529,9 @@ msgstr "聊天 ID"
 msgid "Chatham Islands"
 msgstr "查塔姆群岛"
 
+msgid "Check every source"
+msgstr "检查所有数据源"
+
 msgid "Check for updates"
 msgstr "检查更新"
 
@@ -1522,6 +1543,9 @@ msgstr "正在检查"
 
 msgid "Checking the download"
 msgstr "正在检查下载内容"
+
+msgid "Checking {done} of {total}"
+msgstr "正在检查 {done} / {total}"
 
 msgid "Chemicals"
 msgstr "化工"
@@ -1916,6 +1940,9 @@ msgstr "复制图片"
 msgid "Copy price {0}"
 msgstr "复制价格 {0}"
 
+msgid "Copy report"
+msgstr "复制报告"
+
 msgid "Copy secret"
 msgstr "复制密钥"
 
@@ -1964,6 +1991,9 @@ msgstr "无法备份"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "无法备份：{e}"
+
+msgid "Couldn't be reached"
+msgstr "无法连接"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "暂时无法检查更新，请稍后再试。"
@@ -2417,6 +2447,9 @@ msgstr "差值"
 msgid "Demo"
 msgstr "演示"
 
+msgid "Demo mode asks no one"
+msgstr "演示模式不会发出请求"
+
 msgid "Denver"
 msgstr "丹佛"
 
@@ -2606,6 +2639,9 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "EBITDA 利润率"
+
+msgid "ECB"
+msgstr "欧洲央行"
 
 msgid "ECB deposit rate"
 msgstr "欧洲央行存款利率"
@@ -3045,6 +3081,9 @@ msgstr "美联储利率决定（FOMC）"
 
 msgid "Fed reverse repo"
 msgstr "美联储逆回购"
+
+msgid "Federal Reserve"
+msgstr "美联储"
 
 msgid "Federal debt"
 msgstr "联邦债务"
@@ -3819,6 +3858,9 @@ msgstr "输入可以共用一行、显示帮助，并在另一个输入开启前
 msgid "Inside"
 msgstr "内部"
 
+msgid "Inside information"
+msgstr "内幕信息"
+
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
 msgstr "在手机上安装 ntfy 应用，订阅上面的频道，然后在每个需要送达的提醒中打开“移动端”。频道名是仅有的密码：知道它的人都能读取这些通知，请像对待密码一样对待它。它在本机生成并保存在您的钥匙串中。"
 
@@ -3845,6 +3887,9 @@ msgstr "周期"
 
 msgid "Intervals"
 msgstr "周期"
+
+msgid "Interview"
+msgstr "采访"
 
 msgid "Inventories to sales"
 msgstr "库存销售比"
@@ -3879,8 +3924,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "它只保存在这台电脑上，仅随每次请求发送给sec.gov。"
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "请求被拒绝（错误 403）。"
+
 msgid "Italic"
 msgstr "斜体"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "无法读取其响应。"
 
 msgid "JSON"
 msgstr ""
@@ -5339,6 +5392,15 @@ msgstr "诺福克岛"
 msgid "Normal"
 msgstr "普通"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "未请求，以保留免费额度 · 上次同步失败：{e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "未请求，以保留免费额度 · 上次同步 {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "未请求，以保留免费额度 · 从未在此同步"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "K 线不足：每一步需要 {0} 根样本内 K 线及其后若干根，目前只有 {1} 根。"
@@ -6066,6 +6128,9 @@ msgstr "按 Enter 切换到 {0}"
 msgid "Press keys"
 msgstr "请按键"
 
+msgid "Press release"
+msgstr "新闻发布"
+
 msgid "Previous bar"
 msgstr "上一根 K 线"
 
@@ -6447,6 +6512,9 @@ msgstr "重做"
 msgid "Refresh"
 msgstr "刷新"
 
+msgid "Refused the key"
+msgstr "密钥被拒绝"
+
 msgid "Regenerate channel"
 msgstr "重新生成频道"
 
@@ -6491,6 +6559,9 @@ msgstr "更新说明"
 
 msgid "Released at 08:30 Eastern Time."
 msgstr "于东部时间08:30发布。"
+
+msgid "Relevant information"
+msgstr "重要信息"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -6898,6 +6969,9 @@ msgstr "保存布局"
 msgid "Save links"
 msgstr ""
 
+msgid "Save report"
+msgstr "保存报告"
+
 msgid "Save template as"
 msgstr "将模板另存为"
 
@@ -7007,6 +7081,9 @@ msgstr ""
 
 msgid "Search for a company listed in the US"
 msgstr "搜索在美国上市的公司"
+
+msgid "Search headlines"
+msgstr "搜索标题"
 
 msgid "Search lists"
 msgstr "搜索列表"
@@ -7492,6 +7569,9 @@ msgstr "特别时段"
 
 msgid "Speculators' net position, % of contracts"
 msgstr "投机者净头寸，占合约%"
+
+msgid "Speech"
+msgstr "发言"
 
 msgid "Speed: time per bar (click to change)"
 msgstr "速度：每根 K 线的时间（点击更改）"
@@ -8010,6 +8090,10 @@ msgstr "代理没有响应"
 
 msgid "The quantity rounds down to it; 0 for any."
 msgstr "数量向下取整到该值；0 表示不限。"
+
+#, message
+msgid "The reply isn't a news feed."
+msgstr "返回的内容不是新闻源。"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "同上，并且在你登录电脑时也会启动，重启后警报仍会继续。"
@@ -9107,6 +9191,9 @@ msgstr "日元"
 msgid "Yes, reset"
 msgstr "是，重置"
 
+msgid "Yesterday"
+msgstr "前一天"
+
 msgid "Yield"
 msgstr "收益率"
 
@@ -9284,6 +9371,12 @@ msgstr "{m} 分钟后"
 msgid "in {n} days"
 msgstr "{n} 天后"
 
+msgid "last sync failed: {e}"
+msgstr "上次同步失败：{e}"
+
+msgid "last sync {date}"
+msgstr "上次同步 {date}"
+
 msgid "log"
 msgstr "对数"
 
@@ -9310,6 +9403,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "行数：{n}"
 
 msgid "sell"
 msgstr "卖出"
@@ -9572,6 +9668,9 @@ msgstr "{file} 不是脚本"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} 不在脚本文件夹中"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "正常 {good} · 失败 {bad} · 待查看 {warn} · 无密钥 {none}"
 
 msgid "{here} and above"
 msgstr "{here} 及以上"

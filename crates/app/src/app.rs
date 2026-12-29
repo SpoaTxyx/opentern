@@ -886,6 +886,8 @@ impl App {
                 self.seasonal.years = n.parse().ok();
             } else if let Some(h) = part.strip_prefix("overview-hover:") {
                 self.overview.still_hover = Some(h.to_string());
+            } else if part == "research-news" {
+                self.open_research(crate::research::Page::News);
             } else if let Some(b) = part.strip_prefix("macro") {
                 // `macro`, `macro:spain`: the macro page on a board.
                 if let Some(b) = crate::research::specs::Board::from_key(b.trim_start_matches(':')) {

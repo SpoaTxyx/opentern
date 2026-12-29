@@ -20,6 +20,9 @@ msgstr ""
 msgid "% of equity"
 msgstr ""
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr ""
 
@@ -663,6 +666,18 @@ msgstr ""
 msgid "Annotation tools"
 msgstr ""
 
+msgid "Answers"
+msgstr ""
+
+msgid "Answers · latest data {date}"
+msgstr ""
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr ""
+
+msgid "Answers, but with no data"
+msgstr ""
+
 msgid "Any alert() call"
 msgstr ""
 
@@ -1245,6 +1260,9 @@ msgstr ""
 msgid "Buy order filled."
 msgstr ""
 
+msgid "Buybacks"
+msgstr ""
+
 msgid "Buyers over sellers (taker)"
 msgstr ""
 
@@ -1511,6 +1529,9 @@ msgstr ""
 msgid "Chatham Islands"
 msgstr ""
 
+msgid "Check every source"
+msgstr ""
+
 msgid "Check for updates"
 msgstr ""
 
@@ -1521,6 +1542,9 @@ msgid "Checking"
 msgstr ""
 
 msgid "Checking the download"
+msgstr ""
+
+msgid "Checking {done} of {total}"
 msgstr ""
 
 msgid "Chemicals"
@@ -1916,6 +1940,9 @@ msgstr ""
 msgid "Copy price {0}"
 msgstr ""
 
+msgid "Copy report"
+msgstr ""
+
 msgid "Copy secret"
 msgstr ""
 
@@ -1963,6 +1990,9 @@ msgstr ""
 
 #, message
 msgid "Couldn't back up: {e}"
+msgstr ""
+
+msgid "Couldn't be reached"
 msgstr ""
 
 msgid "Couldn't check for updates right now. Try again later."
@@ -2417,6 +2447,9 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
+msgid "Demo mode asks no one"
+msgstr ""
+
 msgid "Denver"
 msgstr ""
 
@@ -2605,6 +2638,9 @@ msgid "EBITDA"
 msgstr ""
 
 msgid "EBITDA margin"
+msgstr ""
+
+msgid "ECB"
 msgstr ""
 
 msgid "ECB deposit rate"
@@ -3044,6 +3080,9 @@ msgid "Fed rate decision (FOMC)"
 msgstr ""
 
 msgid "Fed reverse repo"
+msgstr ""
+
+msgid "Federal Reserve"
 msgstr ""
 
 msgid "Federal debt"
@@ -3819,6 +3858,9 @@ msgstr ""
 msgid "Inside"
 msgstr ""
 
+msgid "Inside information"
+msgstr ""
+
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
 msgstr ""
 
@@ -3844,6 +3886,9 @@ msgid "Interval"
 msgstr ""
 
 msgid "Intervals"
+msgstr ""
+
+msgid "Interview"
 msgstr ""
 
 msgid "Inventories to sales"
@@ -3879,7 +3924,15 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr ""
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr ""
+
 msgid "Italic"
+msgstr ""
+
+#, message
+msgid "Its answer couldn't be read."
 msgstr ""
 
 msgid "JSON"
@@ -5339,6 +5392,15 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr ""
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr ""
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr ""
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr ""
@@ -6066,6 +6128,9 @@ msgstr ""
 msgid "Press keys"
 msgstr ""
 
+msgid "Press release"
+msgstr ""
+
 msgid "Previous bar"
 msgstr ""
 
@@ -6447,6 +6512,9 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
+msgid "Refused the key"
+msgstr ""
+
 msgid "Regenerate channel"
 msgstr ""
 
@@ -6490,6 +6558,9 @@ msgid "Release notes"
 msgstr ""
 
 msgid "Released at 08:30 Eastern Time."
+msgstr ""
+
+msgid "Relevant information"
 msgstr ""
 
 #, message
@@ -6898,6 +6969,9 @@ msgstr ""
 msgid "Save links"
 msgstr ""
 
+msgid "Save report"
+msgstr ""
+
 msgid "Save template as"
 msgstr ""
 
@@ -7006,6 +7080,9 @@ msgid "Search (1 credit)"
 msgstr ""
 
 msgid "Search for a company listed in the US"
+msgstr ""
+
+msgid "Search headlines"
 msgstr ""
 
 msgid "Search lists"
@@ -7491,6 +7568,9 @@ msgid "Special session"
 msgstr ""
 
 msgid "Speculators' net position, % of contracts"
+msgstr ""
+
+msgid "Speech"
 msgstr ""
 
 msgid "Speed: time per bar (click to change)"
@@ -8009,6 +8089,10 @@ msgid "The proxy isn't answering"
 msgstr ""
 
 msgid "The quantity rounds down to it; 0 for any."
+msgstr ""
+
+#, message
+msgid "The reply isn't a news feed."
 msgstr ""
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
@@ -9107,6 +9191,9 @@ msgstr ""
 msgid "Yes, reset"
 msgstr ""
 
+msgid "Yesterday"
+msgstr ""
+
 msgid "Yield"
 msgstr ""
 
@@ -9284,6 +9371,12 @@ msgstr ""
 msgid "in {n} days"
 msgstr ""
 
+msgid "last sync failed: {e}"
+msgstr ""
+
+msgid "last sync {date}"
+msgstr ""
+
 msgid "log"
 msgstr ""
 
@@ -9309,6 +9402,9 @@ msgid "real time"
 msgstr ""
 
 msgid "real-time"
+msgstr ""
+
+msgid "rows: {n}"
 msgstr ""
 
 msgid "sell"
@@ -9571,6 +9667,9 @@ msgstr ""
 
 #, message
 msgid "{file} isn't in the scripts folder"
+msgstr ""
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
 msgstr ""
 
 msgid "{here} and above"

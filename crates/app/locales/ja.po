@@ -20,6 +20,9 @@ msgstr "「{0}」はメールアドレスではありません。"
 msgid "% of equity"
 msgstr "資産の%"
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr "%-m月%-d日 %H:%M"
 
@@ -663,6 +666,18 @@ msgstr "アンカー出来高プロファイル"
 msgid "Annotation tools"
 msgstr "注釈ツール"
 
+msgid "Answers"
+msgstr "応答あり"
+
+msgid "Answers · latest data {date}"
+msgstr "応答あり · 最新データ {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "応答あり、ただし最新データが古い: {date}"
+
+msgid "Answers, but with no data"
+msgstr "応答あり、ただしデータなし"
+
 msgid "Any alert() call"
 msgstr "任意のalert()呼び出し"
 
@@ -1245,6 +1260,9 @@ msgstr "バイ&ホールドのリターン"
 msgid "Buy order filled."
 msgstr "買い注文が約定しました。"
 
+msgid "Buybacks"
+msgstr "自社株買い"
+
 msgid "Buyers over sellers (taker)"
 msgstr "買い手と売り手の比 (テイカー)"
 
@@ -1511,6 +1529,9 @@ msgstr "チャット ID"
 msgid "Chatham Islands"
 msgstr "チャタム諸島"
 
+msgid "Check every source"
+msgstr "すべてのデータ元を確認"
+
 msgid "Check for updates"
 msgstr "更新を確認"
 
@@ -1522,6 +1543,9 @@ msgstr "確認中"
 
 msgid "Checking the download"
 msgstr "ダウンロードを確認しています"
+
+msgid "Checking {done} of {total}"
+msgstr "確認中 {done} / {total}"
 
 msgid "Chemicals"
 msgstr "化学"
@@ -1916,6 +1940,9 @@ msgstr "画像をコピー"
 msgid "Copy price {0}"
 msgstr "価格 {0} をコピー"
 
+msgid "Copy report"
+msgstr "レポートをコピー"
+
 msgid "Copy secret"
 msgstr "シークレットをコピー"
 
@@ -1964,6 +1991,9 @@ msgstr "バックアップできませんでした"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "バックアップできませんでした: {e}"
+
+msgid "Couldn't be reached"
+msgstr "接続できませんでした"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "今は更新を確認できません。後でもう一度お試しください。"
@@ -2417,6 +2447,9 @@ msgstr "デルタ"
 msgid "Demo"
 msgstr "デモ"
 
+msgid "Demo mode asks no one"
+msgstr "デモモードでは確認しません"
+
 msgid "Denver"
 msgstr "デンバー"
 
@@ -2606,6 +2639,9 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "EBITDA マージン"
+
+msgid "ECB"
+msgstr "ECB"
 
 msgid "ECB deposit rate"
 msgstr "ECB預金金利"
@@ -3045,6 +3081,9 @@ msgstr "Fedの金利決定（FOMC）"
 
 msgid "Fed reverse repo"
 msgstr "FRBのリバースレポ"
+
+msgid "Federal Reserve"
+msgstr "FRB"
 
 msgid "Federal debt"
 msgstr "米連邦債務"
@@ -3819,6 +3858,9 @@ msgstr "入力は行を共有し、ヘルプを表示し、別の入力がオン
 msgid "Inside"
 msgstr "内側"
 
+msgid "Inside information"
+msgstr "内部情報"
+
 msgid "Install the ntfy app on your phone, subscribe to the channel above, then turn on Mobile in each alert that should reach you. The channel name is the only password: anyone who knows it can read these notices, so treat it like one. It is made on this computer and kept in your keychain."
 msgstr "スマートフォンにntfyアプリをインストールし、上記のチャンネルをこうどくして、届けたいアラートごとにモバイルをオンにしてください。チャンネル名がただ一つのパスワードです。知っている人はだれでもこれらの通知を読めるため、パスワードとしてあつかってください。このコンピューターで作成され、キーチェーンに保管されます。"
 
@@ -3845,6 +3887,9 @@ msgstr "時間足"
 
 msgid "Intervals"
 msgstr "時間足"
+
+msgid "Interview"
+msgstr "インタビュー"
 
 msgid "Inventories to sales"
 msgstr "在庫の対売上比"
@@ -3879,8 +3924,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "このコンピューターに保存し、sec.govへのリクエスト時にのみ送ります。"
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "リクエストが拒否されました（エラー 403）。"
+
 msgid "Italic"
 msgstr "斜体"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "応答を読み取れませんでした。"
 
 msgid "JSON"
 msgstr ""
@@ -5339,6 +5392,15 @@ msgstr "ノーフォーク島"
 msgid "Normal"
 msgstr "通常"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "無料枠を使わないため未確認 · 前回の同期に失敗: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "無料枠を使わないため未確認 · 前回の同期 {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "無料枠を使わないため未確認 · 未同期"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "足が足りません。各ステップにはインサンプル{0}本とその後の数本が必要ですが、{1}本しかありません。"
@@ -6066,6 +6128,9 @@ msgstr "Enterで{0}に変更"
 msgid "Press keys"
 msgstr "キーを押してください"
 
+msgid "Press release"
+msgstr "プレスリリース"
+
 msgid "Previous bar"
 msgstr "前の足"
 
@@ -6447,6 +6512,9 @@ msgstr "やり直す"
 msgid "Refresh"
 msgstr "更新"
 
+msgid "Refused the key"
+msgstr "キーが拒否されました"
+
 msgid "Regenerate channel"
 msgstr "チャンネルを再生成"
 
@@ -6491,6 +6559,9 @@ msgstr "リリースノート"
 
 msgid "Released at 08:30 Eastern Time."
 msgstr "東部時間08:30に発表されます。"
+
+msgid "Relevant information"
+msgstr "重要情報"
 
 #, message
 msgid "Reloaded {file}: it changed on disk."
@@ -6898,6 +6969,9 @@ msgstr "レイアウトを保存"
 msgid "Save links"
 msgstr "リンクを保存"
 
+msgid "Save report"
+msgstr "レポートを保存"
+
 msgid "Save template as"
 msgstr "テンプレートとして保存"
 
@@ -7007,6 +7081,9 @@ msgstr ""
 
 msgid "Search for a company listed in the US"
 msgstr "米国上場の企業を検索"
+
+msgid "Search headlines"
+msgstr "見出しを検索"
 
 msgid "Search lists"
 msgstr "リストを検索"
@@ -7492,6 +7569,9 @@ msgstr "特別セッション"
 
 msgid "Speculators' net position, % of contracts"
 msgstr "投機筋の純ポジション、契約の%"
+
+msgid "Speech"
+msgstr "スピーチ"
 
 msgid "Speed: time per bar (click to change)"
 msgstr "速度: 足あたりの時間 (クリックで変更)"
@@ -8010,6 +8090,10 @@ msgstr "プロキシが応答しません"
 
 msgid "The quantity rounds down to it; 0 for any."
 msgstr "数量はこの単位に切り下げます。0 で制限なし。"
+
+#, message
+msgid "The reply isn't a news feed."
+msgstr "応答はニュースフィードではありません。"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "同じ動作に加え、コンピューターへのログイン時にも起動するため、再起動後もアラートが続きます。"
@@ -9107,6 +9191,9 @@ msgstr "円"
 msgid "Yes, reset"
 msgstr "リセットする"
 
+msgid "Yesterday"
+msgstr "前日"
+
 msgid "Yield"
 msgstr "利回り"
 
@@ -9284,6 +9371,12 @@ msgstr "{m} 分後"
 msgid "in {n} days"
 msgstr "{n}日後"
 
+msgid "last sync failed: {e}"
+msgstr "前回の同期に失敗: {e}"
+
+msgid "last sync {date}"
+msgstr "前回の同期 {date}"
+
 msgid "log"
 msgstr "対数"
 
@@ -9310,6 +9403,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "行数: {n}"
 
 msgid "sell"
 msgstr "売り"
@@ -9572,6 +9668,9 @@ msgstr "{file}はスクリプトではありません"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file}はスクリプトフォルダーにありません"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "正常 {good} · 失敗 {bad} · 要確認 {warn} · キーなし {none}"
 
 msgid "{here} and above"
 msgstr "{here} 以上"

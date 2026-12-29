@@ -365,7 +365,12 @@ pub fn search_us(key: &str, query: &str) -> Result<Vec<Found>, String> {
 /// Fetches up to `outputsize` daily bars for one ticker (1 credit),
 /// stores them in `history.db`/`od_bar` as personal-only and
 /// returns them ascending. `end_date` pages backwards.
-fn fetch_daily(key: &str, ticker: &str, outputsize: usize, end_date: Option<&str>) -> Result<Vec<Bar>, String> {
+pub(crate) fn fetch_daily(
+    key: &str,
+    ticker: &str,
+    outputsize: usize,
+    end_date: Option<&str>,
+) -> Result<Vec<Bar>, String> {
     reserve_credit()?;
     let mut url = format!(
         "{API}/time_series?symbol={}&interval=1day&outputsize={}&order=asc&adjust=splits&country=United%20States",
