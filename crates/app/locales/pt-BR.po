@@ -248,8 +248,14 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "Tesouro dos EUA de 2 anos"
 
+msgid "2-year fixed mortgage"
+msgstr "Hipoteca fixa de 2 anos"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "Título de 20 anos"
 
 msgid "200 SMA"
 msgstr "SMA 200"
@@ -277,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "Tesouro dos EUA de 3 meses"
+
+msgid "3-month bill"
+msgstr "Letra de 3 meses"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -326,8 +335,14 @@ msgstr "Há 5 anos"
 msgid "5-year Treasury"
 msgstr "Tesouro dos EUA de 5 anos"
 
+msgid "5-year bond"
+msgstr "Título de 5 anos"
+
 msgid "5-year breakeven"
 msgstr "Inflação esperada em 5 anos"
+
+msgid "5-year mortgage rate"
+msgstr "Taxa hipotecária de 5 anos"
 
 msgid "5-year real yield"
 msgstr "Juro real de 5 anos"
@@ -1513,6 +1528,12 @@ msgstr "IPC"
 msgid "CPI, yearly"
 msgstr "Inflação ao consumidor, anual"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median, anual"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, anual"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1561,6 +1582,9 @@ msgstr "Canadá"
 
 msgid "Canada Day"
 msgstr "Dia do Canadá"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -2013,6 +2037,9 @@ msgstr "Commodities"
 
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
+
+msgid "Commodity index"
+msgstr "Commodities"
 
 msgid "Communication"
 msgstr "Comunicação"
@@ -3234,6 +3261,9 @@ msgstr "Expandir barra de ferramentas"
 msgid "Expected in 1 year (Michigan)"
 msgstr "Esperada em 1 ano (Michigan)"
 
+msgid "Expected inflation"
+msgstr "Inflação esperada"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Esperada em 10 anos (Fed de Cleveland)"
 
@@ -3644,6 +3674,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -5142,6 +5178,9 @@ msgstr "Moeda M2, anual"
 msgid "M3 money, yearly"
 msgstr "Moeda M3, anual"
 
+msgid "M4 money, yearly"
+msgstr "Moeda M4, anual"
+
 msgid "MA"
 msgstr ""
 
@@ -5587,6 +5626,9 @@ msgstr "Mais scripts funcionam"
 
 msgid "More than twice its usual change"
 msgstr "Mais que o dobro da variação habitual"
+
+msgid "Mortgage approvals"
+msgstr "Hipotecas aprovadas"
 
 msgid "Mortgage rate, new loans"
 msgstr "Juro imobiliário, novos empréstimos"
@@ -6618,6 +6660,12 @@ msgstr "Sobre o gráfico, com escala própria"
 msgid "Overbought"
 msgstr "Sobrecomprado"
 
+msgid "Overnight rate (CORRA)"
+msgstr "Taxa overnight (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "Taxa overnight (SONIA)"
+
 msgid "Oversold"
 msgstr "Sobrevendido"
 
@@ -6919,6 +6967,9 @@ msgstr "Fundo das plotagens"
 
 msgid "Point & figure"
 msgstr "Ponto e figura"
+
+msgid "Policy rate"
+msgstr "Taxa básica"
 
 msgid "Policy uncertainty"
 msgstr "Incerteza política"
@@ -9561,6 +9612,9 @@ msgstr ""
 msgid "Type anywhere"
 msgstr "Digite em qualquer lugar"
 
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
+
 msgid "UO"
 msgstr ""
 
@@ -9761,9 +9815,6 @@ msgstr "Sessão do orçamento da União"
 
 msgid "United Kingdom"
 msgstr "Reino Unido"
-
-msgid "United Kingdom, policy rate"
-msgstr "Reino Unido, juro básico"
 
 msgid "United States"
 msgstr "Estados Unidos"
@@ -11065,7 +11116,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} ainda não tem pontos: a transformação {0} é calculada localmente a partir de {base_id} e precisa de histórico armazenado suficiente ({1}). O app baixa a série de origem sozinho; se a fonte usa uma chave gratuita, adicione-a em Configurações → Provedores de dados."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

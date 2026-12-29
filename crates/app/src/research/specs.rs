@@ -517,9 +517,36 @@ const WORLD: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("United Kingdom"),
+        rows: &[
+            pct("BOE:RATE", nt!("Policy rate")),
+            pct("BOE:SONIA", nt!("Overnight rate (SONIA)")),
+            pct("BOE:GILT5Y", nt!("5-year bond")),
+            pct("BOE:GILT10Y", nt!("10-year bond")),
+            pct("BOE:GILT20Y", nt!("20-year bond")),
+            pct("BOE:REAL10Y", nt!("10-year real yield")),
+            pct("BOE:INFL10Y", nt!("Expected inflation")),
+            pct("BOE:MORTGAGE_2Y", nt!("2-year fixed mortgage")),
+            big("BOE:APPROVALS", nt!("Mortgage approvals"), "", 1.0),
+            pct("BOE:M4_YOY", nt!("M4 money, yearly")),
+        ],
+    },
+    Group {
+        name: nt!("Canada"),
+        rows: &[
+            pct("BOC:RATE", nt!("Policy rate")),
+            pct("BOC:CORRA", nt!("Overnight rate (CORRA)")),
+            pct("BOC:TBILL3M", nt!("3-month bill")),
+            pct("BOC:MORTGAGE_5Y", nt!("5-year mortgage rate")),
+            pct("BOC:CPI_YOY", nt!("CPI, yearly")),
+            pct("BOC:CPI_TRIM", nt!("CPI-trim, yearly")),
+            pct("BOC:CPI_MEDIAN", nt!("CPI-median, yearly")),
+            num("BOC:BCPI", nt!("Commodity index"), 0),
+        ],
+    },
+    Group {
         name: nt!("Rates and credit by country"),
         rows: &[
-            pct("BIS:POLICY_GB", nt!("United Kingdom, policy rate")),
             pct("BIS:POLICY_JP", nt!("Japan, policy rate")),
             pct("BIS:POLICY_CN", nt!("China, policy rate")),
             pct("BIS:TC_CN", nt!("China, private credit to GDP")),

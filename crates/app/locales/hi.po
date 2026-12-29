@@ -248,8 +248,14 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "2-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "2-year fixed mortgage"
+msgstr "2 वर्ष का फिक्स्ड होम लोन"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20 वर्षीय बॉन्ड"
 
 msgid "200 SMA"
 msgstr "200 SMA"
@@ -277,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "3-महीने अमेरिकी ट्रेज़री"
+
+msgid "3-month bill"
+msgstr "3 महीने का बिल"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -326,8 +335,14 @@ msgstr "5 वर्ष पहले"
 msgid "5-year Treasury"
 msgstr "5-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "5-year bond"
+msgstr "5 वर्षीय बॉन्ड"
+
 msgid "5-year breakeven"
 msgstr "5-वर्षीय अपेक्षित महंगाई"
+
+msgid "5-year mortgage rate"
+msgstr "5 वर्षीय होम लोन दर"
 
 msgid "5-year real yield"
 msgstr "5-वर्षीय वास्तविक दर"
@@ -1513,6 +1528,12 @@ msgstr "CPI"
 msgid "CPI, yearly"
 msgstr "CPI, वार्षिक"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median, सालाना"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, सालाना"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1561,6 +1582,9 @@ msgstr "कनाडा"
 
 msgid "Canada Day"
 msgstr "कनाडा दिवस"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -2013,6 +2037,9 @@ msgstr "कमोडिटी"
 
 msgid "Commodity Channel Index"
 msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
+
+msgid "Commodity index"
+msgstr "कमोडिटी सूचकांक"
 
 msgid "Communication"
 msgstr "कम्युनिकेशन"
@@ -3234,6 +3261,9 @@ msgstr "टूलबार फैलाएँ"
 msgid "Expected in 1 year (Michigan)"
 msgstr "1 वर्ष में अपेक्षित (मिशिगन)"
 
+msgid "Expected inflation"
+msgstr "अपेक्षित महंगाई"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10 वर्ष में अपेक्षित (क्लीवलैंड फ़ेड)"
 
@@ -3644,6 +3674,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -5142,6 +5178,9 @@ msgstr "M2 मुद्रा, वार्षिक"
 msgid "M3 money, yearly"
 msgstr "M3 मुद्रा, वार्षिक"
 
+msgid "M4 money, yearly"
+msgstr "M4 मुद्रा, सालाना"
+
 msgid "MA"
 msgstr ""
 
@@ -5587,6 +5626,9 @@ msgstr "अब ज़्यादा स्क्रिप्ट चलती �
 
 msgid "More than twice its usual change"
 msgstr "सामान्य बदलाव के दोगुने से ज़्यादा"
+
+msgid "Mortgage approvals"
+msgstr "मंज़ूर होम लोन"
 
 msgid "Mortgage rate, new loans"
 msgstr "होम लोन दर, नए लोन"
@@ -6618,6 +6660,12 @@ msgstr "चार्ट के ऊपर, अपने स्केल के �
 msgid "Overbought"
 msgstr "ओवरबॉट"
 
+msgid "Overnight rate (CORRA)"
+msgstr "ओवरनाइट दर (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "ओवरनाइट दर (SONIA)"
+
 msgid "Oversold"
 msgstr "ओवरसोल्ड"
 
@@ -6919,6 +6967,9 @@ msgstr "प्लॉट पृष्ठभूमि"
 
 msgid "Point & figure"
 msgstr "पॉइंट और फ़िगर"
+
+msgid "Policy rate"
+msgstr "नीतिगत दर"
 
 msgid "Policy uncertainty"
 msgstr "नीतिगत अनिश्चितता"
@@ -9561,6 +9612,9 @@ msgstr ""
 msgid "Type anywhere"
 msgstr "कहीं भी टाइप करें"
 
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
+
 msgid "UO"
 msgstr ""
 
@@ -9761,9 +9815,6 @@ msgstr "केंद्रीय बजट सत्र"
 
 msgid "United Kingdom"
 msgstr "यूनाइटेड किंगडम"
-
-msgid "United Kingdom, policy rate"
-msgstr "यूनाइटेड किंगडम, नीति दर"
 
 msgid "United States"
 msgstr "अमेरिका"
@@ -11065,7 +11116,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

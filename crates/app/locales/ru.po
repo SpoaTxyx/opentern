@@ -248,8 +248,14 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "Казначейские США, 2 года"
 
+msgid "2-year fixed mortgage"
+msgstr "Ипотека с фиксацией на 2 года"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20-летние облигации"
 
 msgid "200 SMA"
 msgstr "SMA 200"
@@ -277,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "Казначейские США, 3 месяца"
+
+msgid "3-month bill"
+msgstr "3-месячный вексель"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -326,8 +335,14 @@ msgstr "5 лет назад"
 msgid "5-year Treasury"
 msgstr "Казначейские США, 5 лет"
 
+msgid "5-year bond"
+msgstr "5-летние облигации"
+
 msgid "5-year breakeven"
 msgstr "Ожидаемая инфляция, 5 лет"
+
+msgid "5-year mortgage rate"
+msgstr "Ипотечная ставка, 5 лет"
 
 msgid "5-year real yield"
 msgstr "Реальная ставка, 5 лет"
@@ -1513,6 +1528,12 @@ msgstr "ИПЦ"
 msgid "CPI, yearly"
 msgstr "ИПЦ, за год"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median, за год"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, за год"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1561,6 +1582,9 @@ msgstr "Канада"
 
 msgid "Canada Day"
 msgstr "День Канады"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Отмена"
@@ -2013,6 +2037,9 @@ msgstr "Сырьё"
 
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
+
+msgid "Commodity index"
+msgstr "Индекс сырья"
 
 msgid "Communication"
 msgstr "Коммуникации"
@@ -3234,6 +3261,9 @@ msgstr "Развернуть панель инструментов"
 msgid "Expected in 1 year (Michigan)"
 msgstr "Ожидаемая через 1 год (Мичиган)"
 
+msgid "Expected inflation"
+msgstr "Ожидаемая инфляция"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Ожидаемая за 10 лет (ФРБ Кливленда)"
 
@@ -3644,6 +3674,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -5142,6 +5178,9 @@ msgstr "Денежная масса M2, за год"
 msgid "M3 money, yearly"
 msgstr "Денежная масса M3, за год"
 
+msgid "M4 money, yearly"
+msgstr "Деньги M4, за год"
+
 msgid "MA"
 msgstr ""
 
@@ -5587,6 +5626,9 @@ msgstr "Работает больше скриптов"
 
 msgid "More than twice its usual change"
 msgstr "Более чем вдвое больше обычного изменения"
+
+msgid "Mortgage approvals"
+msgstr "Одобренные ипотеки"
 
 msgid "Mortgage rate, new loans"
 msgstr "Ставка ипотеки, новые кредиты"
@@ -6618,6 +6660,12 @@ msgstr "Поверх графика, со своей шкалой"
 msgid "Overbought"
 msgstr "Перекупленность"
 
+msgid "Overnight rate (CORRA)"
+msgstr "Ставка овернайт (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "Ставка овернайт (SONIA)"
+
 msgid "Oversold"
 msgstr "Перепроданность"
 
@@ -6919,6 +6967,9 @@ msgstr "Фон линий"
 
 msgid "Point & figure"
 msgstr "Крестики-нолики"
+
+msgid "Policy rate"
+msgstr "Ключевая ставка"
 
 msgid "Policy uncertainty"
 msgstr "Неопределённость политики"
@@ -9561,6 +9612,9 @@ msgstr ""
 msgid "Type anywhere"
 msgstr "Печатайте где угодно"
 
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
+
 msgid "UO"
 msgstr ""
 
@@ -9761,9 +9815,6 @@ msgstr "Сессия бюджета Индии"
 
 msgid "United Kingdom"
 msgstr "Великобритания"
-
-msgid "United Kingdom, policy rate"
-msgstr "Великобритания, ключевая ставка"
 
 msgid "United States"
 msgstr "США"
@@ -11065,7 +11116,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

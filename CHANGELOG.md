@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- **Bancos de Inglaterra y Canadá**: 28 series nuevas sin clave. Del
+  Reino Unido, el tipo oficial, el SONIA, la deuda a 5, 10 y 20 años,
+  la inflación esperada, las hipotecas, el dinero y las reservas
+  (`BOE:RATE`, `BOE:GILT10Y`); de Canadá, el tipo oficial, el CORRA,
+  la inflación subyacente, el balance del banco y su índice de
+  materias primas (`BOC:RATE`). Cada país tiene su tablero en *Macro*
+  → Mundo.
 - **Mercados y proveedores, en lenguaje llano**: cada ficha dice
   en una línea qué da, y debajo cuánto cuesta, su límite y su
   licencia, todo en español y sin códigos internos. El buscador de

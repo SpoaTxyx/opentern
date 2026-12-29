@@ -248,8 +248,14 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "米国債2年"
 
+msgid "2-year fixed mortgage"
+msgstr "2年固定住宅ローン"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20年国債"
 
 msgid "200 SMA"
 msgstr "200 SMA"
@@ -277,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "米国債3か月"
+
+msgid "3-month bill"
+msgstr "3か月物短期国債"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -326,8 +335,14 @@ msgstr "5年前"
 msgid "5-year Treasury"
 msgstr "米国債5年"
 
+msgid "5-year bond"
+msgstr "5年国債"
+
 msgid "5-year breakeven"
 msgstr "5年期待インフレ率"
+
+msgid "5-year mortgage rate"
+msgstr "5年住宅ローン金利"
 
 msgid "5-year real yield"
 msgstr "5年実質金利"
@@ -1513,6 +1528,12 @@ msgstr "CPI"
 msgid "CPI, yearly"
 msgstr "CPI、前年比"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median、前年比"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim、前年比"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1561,6 +1582,9 @@ msgstr "カナダ"
 
 msgid "Canada Day"
 msgstr "カナダ・デー"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -2013,6 +2037,9 @@ msgstr "商品"
 
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
+
+msgid "Commodity index"
+msgstr "商品指数"
 
 msgid "Communication"
 msgstr "通信サービス"
@@ -3234,6 +3261,9 @@ msgstr "ツールバーを展開"
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年先の予想 (ミシガン)"
 
+msgid "Expected inflation"
+msgstr "予想インフレ率"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年間の予想 (クリーブランド連銀)"
 
@@ -3644,6 +3674,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -5142,6 +5178,9 @@ msgstr "M2、前年比"
 msgid "M3 money, yearly"
 msgstr "M3、前年比"
 
+msgid "M4 money, yearly"
+msgstr "M4、前年比"
+
 msgid "MA"
 msgstr ""
 
@@ -5587,6 +5626,9 @@ msgstr "より多くのスクリプトが動作"
 
 msgid "More than twice its usual change"
 msgstr "通常の変化の2倍超"
+
+msgid "Mortgage approvals"
+msgstr "住宅ローン承認件数"
 
 msgid "Mortgage rate, new loans"
 msgstr "住宅ローン金利、新規"
@@ -6618,6 +6660,12 @@ msgstr "チャートに重ね、独自スケール"
 msgid "Overbought"
 msgstr "買われすぎ"
 
+msgid "Overnight rate (CORRA)"
+msgstr "翌日物金利（CORRA）"
+
+msgid "Overnight rate (SONIA)"
+msgstr "翌日物金利（SONIA）"
+
 msgid "Oversold"
 msgstr "売られすぎ"
 
@@ -6919,6 +6967,9 @@ msgstr "プロットの背景"
 
 msgid "Point & figure"
 msgstr "ポイント&フィギュア"
+
+msgid "Policy rate"
+msgstr "政策金利"
 
 msgid "Policy uncertainty"
 msgstr "政策の不確実性"
@@ -9561,6 +9612,9 @@ msgstr ""
 msgid "Type anywhere"
 msgstr "どこでも入力"
 
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
+
 msgid "UO"
 msgstr ""
 
@@ -9761,9 +9815,6 @@ msgstr "連邦予算セッション"
 
 msgid "United Kingdom"
 msgstr "イギリス"
-
-msgid "United Kingdom, policy rate"
-msgstr "英国、政策金利"
 
 msgid "United States"
 msgstr "米国"
@@ -11065,7 +11116,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
