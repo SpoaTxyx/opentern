@@ -69,8 +69,6 @@ impl News {
     }
 
     /// The newest `n` worth a place on a summary: no buyback notices.
-    /// For Research's summary page, which is being built apart.
-    #[allow(dead_code)]
     pub fn headlines(&self, n: usize) -> Vec<Item> {
         let all = self.items.as_deref().map(Vec::as_slice).unwrap_or_default();
         all.iter().filter(|i| !i.routine()).take(n).cloned().collect()
@@ -97,8 +95,9 @@ fn local(ms: i64) -> Option<jiff::Zoned> {
 }
 
 /// One headline in `r`: its time, the headline, and who says it about
-/// whom. True when it was clicked.
-pub(super) fn headline(ui: &mut Ui, t: &Theme, r: Rect, i: &Item) -> bool {
+/// whom. `dated` gives the day instead of the time when it isn't today's
+/// (a list with no day over it). True when it was clicked.
+pub(crate) fn headline(ui: &mut Ui, t: &Theme, r: Rect, i: &Item, dated: bool) -> bool {
     let resp = ui
         .interact(r, ui.id().with(("headline", i.outlet, &i.key)), Sense::click())
         .on_hover_cursor(egui::CursorIcon::PointingHand);
@@ -112,7 +111,11 @@ pub(super) fn headline(ui: &mut Ui, t: &Theme, r: Rect, i: &Item) -> bool {
         ui.painter().text(
             pos2(r.left() + 12.0, y1),
             Align2::LEFT_CENTER,
-            z.strftime("%H:%M").to_string(),
+            if dated && z.date() != jiff::Zoned::now().date() {
+                crate::i18n::date(&z, "%-d %b")
+            } else {
+                z.strftime("%H:%M").to_string()
+            },
             theme::regular(12.0),
             t.text3,
         );
@@ -168,7 +171,7 @@ pub(super) fn headline(ui: &mut Ui, t: &Theme, r: Rect, i: &Item) -> bool {
 impl App {
     /// Takes what the background read left, and asks for another now and
     /// then. Any page showing headlines calls it.
-    pub(super) fn news_poll(&mut self, ctx: &egui::Context) {
+    pub(crate) fn news_poll(&mut self, ctx: &egui::Context) {
         let n = &mut self.research.news;
         if let Some(v) = n.slot.lock().unwrap_or_else(|e| e.into_inner()).take() {
             n.items = Some(Arc::new(v));
@@ -253,7 +256,7 @@ impl App {
                     }
                     let r = Rect::from_min_size(pos2(top.x, y), vec2(width, ROW_H));
                     y += ROW_H;
-                    if ui.is_rect_visible(r) && headline(ui, t, r, i) {
+                    if ui.is_rect_visible(r) && headline(ui, t, r, i, false) {
                         open = Some(i.link.clone());
                     }
                 }

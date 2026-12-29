@@ -1460,8 +1460,8 @@ fn returns(ui: &mut Ui, t: &Theme, set: &Set, sort: Period, rect: Rect) -> Optio
         }
     }
     let area = Rect::from_min_max(pos2(rect.left(), rect.top() + head_h + 2.0), rect.max);
-    let row_h = (area.height() / names.len() as f32).clamp(24.0, 34.0);
     let gap = if set.bench.is_some() { 6.0 } else { 0.0 };
+    let row_h = ((area.height() - gap) / names.len() as f32).clamp(24.0, 34.0);
     let total = row_h * names.len() as f32 + gap;
     let mut clicked = None;
     let mut hovered: Option<(usize, usize, Pos2)> = None;
