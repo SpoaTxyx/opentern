@@ -486,6 +486,23 @@ const WORLD: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Crop stocks, % of a year's use"),
+        rows: &[
+            pct("PSD:WHEAT_STOCKS_USE", nt!("Wheat, world")),
+            pct("PSD:CORN_STOCKS_USE", nt!("Corn, world")),
+            pct("PSD:RICE_STOCKS_USE", nt!("Rice, world")),
+            pct("PSD:SOYBEANS_STOCKS_USE", nt!("Soybeans, world")),
+            pct("PSD:PALM_OIL_STOCKS_USE", nt!("Palm oil, world")),
+            pct("PSD:SUGAR_STOCKS_USE", nt!("Sugar, world")),
+            pct("PSD:COFFEE_STOCKS_USE", nt!("Coffee, world")),
+            pct("PSD:COTTON_STOCKS_USE", nt!("Cotton, world")),
+            pct("PSD:US_WHEAT_STOCKS_USE", nt!("Wheat, US")),
+            pct("PSD:US_CORN_STOCKS_USE", nt!("Corn, US")),
+            pct("PSD:US_SOYBEANS_STOCKS_USE", nt!("Soybeans, US")),
+            pct("PSD:US_COTTON_STOCKS_USE", nt!("Cotton, US")),
+        ],
+    },
+    Group {
         name: nt!("Leading indicators"),
         rows: &[
             num("OECD:G20_CLI", nt!("G20"), 2),

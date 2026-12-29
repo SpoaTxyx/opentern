@@ -2082,6 +2082,9 @@ msgstr "Kakao, $ je Tonne"
 msgid "Coffee, cents a pound"
 msgstr "Kaffee, Cent je Pfund"
 
+msgid "Coffee, world"
+msgstr "Kaffee, Welt"
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -2348,6 +2351,12 @@ msgstr "Kernaufträge Investitionsgüter, jährlich"
 msgid "Corn"
 msgstr "Mais"
 
+msgid "Corn, US"
+msgstr "Mais, USA"
+
+msgid "Corn, world"
+msgstr "Mais, Welt"
+
 msgid "Corpus Christi"
 msgstr "Fronleichnam"
 
@@ -2369,8 +2378,14 @@ msgstr "Kosten der Absicherung"
 msgid "Costs"
 msgstr "Kosten"
 
+msgid "Cotton, US"
+msgstr "Baumwolle, USA"
+
 msgid "Cotton, cents a pound"
 msgstr "Baumwolle, Cent je Pfund"
+
+msgid "Cotton, world"
+msgstr "Baumwolle, Welt"
 
 msgid "Couldn't back up"
 msgstr "Sicherung fehlgeschlagen"
@@ -2560,6 +2575,9 @@ msgstr "Kreditlücke zum Trend"
 
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
+
+msgid "Crop stocks, % of a year's use"
+msgstr "Erntevorräte, % des Jahresverbrauchs"
 
 msgid "Cross"
 msgstr "Kreuz"
@@ -5856,9 +5874,6 @@ msgstr ""
 msgid "Monthly, about five weeks late."
 msgstr ""
 
-msgid "Monthly, since 2010."
-msgstr ""
-
 msgid "Monthly; bulk downloads aren't allowed."
 msgstr ""
 
@@ -7048,6 +7063,9 @@ msgstr ""
 msgid "Palm oil, $ a tonne"
 msgstr "Palmöl, $ je Tonne"
 
+msgid "Palm oil, world"
+msgstr "Palmöl, Welt"
+
 msgid "Pane above"
 msgstr "Bereich darüber"
 
@@ -7963,6 +7981,9 @@ msgstr "Entfernt Vorhandenes für die oben angekreuzten Elemente. Vorher wird ei
 msgid "Rename"
 msgstr "Umbenennen"
 
+msgid "Renewed once a month, with the WASDE report."
+msgstr ""
+
 msgid "Renko"
 msgstr "Renko"
 
@@ -8121,6 +8142,9 @@ msgstr "Reverse-Split 1:{0}"
 
 msgid "Reykjavík"
 msgstr "Reykjavík"
+
+msgid "Rice, world"
+msgstr "Reis, Welt"
 
 msgid "Riga"
 msgstr "Riga"
@@ -8981,6 +9005,12 @@ msgstr "Südkorea"
 msgid "Soybeans, $ a tonne"
 msgstr "Sojabohnen, $ je Tonne"
 
+msgid "Soybeans, US"
+msgstr "Sojabohnen, USA"
+
+msgid "Soybeans, world"
+msgstr "Sojabohnen, Welt"
+
 msgid "Spain"
 msgstr "Spanien"
 
@@ -9244,6 +9274,9 @@ msgstr "Stil"
 
 msgid "Sugar, cents a pound"
 msgstr "Zucker, Cent je Pfund"
+
+msgid "Sugar, world"
+msgstr "Zucker, Welt"
 
 msgid "Summary"
 msgstr "Übersicht"
@@ -10745,6 +10778,12 @@ msgstr "Weizen"
 msgid "Wheat, $ a tonne"
 msgstr "Weizen, $ je Tonne"
 
+msgid "Wheat, US"
+msgstr "Weizen, USA"
+
+msgid "Wheat, world"
+msgstr "Weizen, Welt"
+
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
 
@@ -10874,11 +10913,11 @@ msgstr "Arbeitsbereiche funktionieren wie Browser-Tabs: Jeder hat sein eigenes L
 msgid "World"
 msgstr "Welt"
 
+msgid "World and US crops (wheat, corn, rice, soy, palm oil, sugar, coffee, cotton): how much is grown, used and left over, since 1960"
+msgstr ""
+
 msgid "World and commodities"
 msgstr "Welt und Rohstoffe"
-
-msgid "World corn, soy and wheat: how much is grown, used and left over"
-msgstr ""
 
 msgid "Worst"
 msgstr "Schlechteste"
@@ -11614,7 +11653,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} hat noch keine Punkte: Die Transformation {0} wird lokal aus {base_id} berechnet und braucht genug gespeicherte Historie ({1}). Die App lädt die Ursprungsreihe selbst herunter; braucht ihre Quelle einen kostenlosen Schlüssel, füge ihn unter Einstellungen → Datenanbieter hinzu."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

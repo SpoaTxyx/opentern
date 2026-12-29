@@ -26,6 +26,7 @@ use crate::japan;
 use crate::nyfed;
 use crate::oecd;
 use crate::onchain;
+use crate::psd;
 use crate::risk;
 use crate::treasury;
 use crate::world_bank;
@@ -437,6 +438,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 japan::BOJ_LICENCE,
             ),
         },
+        "PSD" => provenance(
+            psd::SOURCE,
+            &sym.id,
+            Delay::Scheduled,
+            psd::series(&sym.id).map_or("", |s| s.units),
+            psd::FREQUENCY,
+            "not adjusted",
+            &format!("{} {}", psd::LICENCE, psd::NOTE),
+        ),
         "JGB" => provenance(
             japan::JGB_SOURCE,
             &sym.id,
@@ -692,7 +702,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
     "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF", "GTP", "BOJ",
-    "JGB",
+    "JGB", "PSD",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -1037,6 +1047,20 @@ pub fn bls_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The world's harvests (`PSD:WHEAT_STOCKS_USE`), for search, charts
+/// and ratio legs.
+pub fn psd_catalog() -> Vec<Instrument> {
+    psd::CATALOG
+        .iter()
+        .map(|s| Instrument {
+            id: s.id.clone(),
+            name: s.name.clone(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(&s.id)),
+        })
+        .collect()
+}
+
 /// Japan's series (`BOJ:CALL`) and bond yields (`JGB:10Y`), for search,
 /// charts and ratio legs.
 pub fn japan_catalog() -> Vec<Instrument> {
@@ -1155,6 +1179,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(factors_catalog())
         .chain(growthepie_catalog())
         .chain(japan_catalog())
+        .chain(psd_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -1459,6 +1484,7 @@ mod tests {
             .chain(factors_catalog())
             .chain(growthepie_catalog())
             .chain(japan_catalog())
+            .chain(psd_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {
