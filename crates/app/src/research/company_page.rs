@@ -10,6 +10,7 @@ use crate::icons::ph;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, Color32, CornerRadius, Id, Key, Layout, Rect, Sense, Stroke, Ui, pos2, vec2};
+use opentern_data::cnmv;
 use opentern_data::company::{self, Company, Item, Listed, Period};
 use std::sync::{Arc, Mutex};
 
@@ -149,7 +150,12 @@ impl App {
         }
         let Some(company) = s.company.clone() else {
             c.add_space(body.height() * 0.3);
-            w::empty_state(&mut c, t, ph::BUILDINGS, tr("Search for a company listed in the US"));
+            w::empty_state(
+                &mut c,
+                t,
+                ph::BUILDINGS,
+                tr("Search for a company listed in the US or Spain"),
+            );
             return;
         };
         c.style_mut().spacing.scroll = egui::style::ScrollStyle::floating();
@@ -221,7 +227,20 @@ impl App {
                 top.x + (i % cols) as f32 * (w1 + GAP),
                 y + (i / cols) as f32 * (170.0 + GAP),
             );
-            bars(ui, t, Rect::from_min_size(at, vec2(w1, 170.0)), def, all, quarterly);
+            let a_year = match (quarterly, c.halves) {
+                (false, _) => 1,
+                (true, true) => 2,
+                (true, false) => 4,
+            };
+            bars(
+                ui,
+                t,
+                Rect::from_min_size(at, vec2(w1, 170.0)),
+                def,
+                all,
+                quarterly,
+                a_year,
+            );
         }
         y += (4 / cols) as f32 * (170.0 + GAP);
 
@@ -253,7 +272,9 @@ impl App {
         p.text(
             pos2(top.x + 4.0, y + 4.0),
             Align2::LEFT_CENTER,
-            if quarterly {
+            if c.halves {
+                tr("Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums.")
+            } else if quarterly {
                 tr("Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three.")
             } else {
                 tr("Source: SEC EDGAR, the company's own filings.")
@@ -342,7 +363,11 @@ impl App {
             });
         ui.add_space(8.0);
         if s.company.as_ref().is_some_and(|c| !c.quarters.is_empty()) {
-            let options = [(false, tr("Years")), (true, tr("Quarters"))];
+            let short = match s.company.as_ref().is_some_and(|c| c.halves) {
+                true => tr("Half-years"),
+                false => tr("Quarters"),
+            };
+            let options = [(false, tr("Years")), (true, short)];
             w::segmented(ui, t, &mut s.quarterly, &options);
         }
         let symbol = s.company.as_ref().and_then(|c| {
@@ -405,7 +430,8 @@ impl App {
         }
     }
 
-    /// Takes what arrived, and follows the chart to a new US stock.
+    /// Takes what arrived, and follows the chart to a new US or Spanish
+    /// stock.
     fn company_poll(&mut self, ctx: &egui::Context) {
         let got = std::mem::take(&mut *self.research.company.slot.lock().unwrap_or_else(|e| e.into_inner()));
         let s = &mut self.research.company;
@@ -422,10 +448,9 @@ impl App {
             }
         }
         let sym = &self.chart.symbol;
-        let us = matches!(sym.exchange(), "NASDAQ" | "NYSE" | "AMEX");
+        let followed = followed(sym);
         let first = s.followed.is_none() && s.list.is_none();
-        if us && self.research.company.followed.as_deref() != Some(sym.ticker()) {
-            let ticker = sym.ticker().to_string();
+        if let Some(ticker) = followed.filter(|t| self.research.company.followed.as_ref() != Some(t)) {
             self.load_company(ctx, &ticker);
         } else if first && self.research.company.loading.is_none() && self.research.company.error.is_none() {
             // Something to look at from the start.
@@ -433,41 +458,64 @@ impl App {
         }
     }
 
-    pub(super) fn load_company(&mut self, ctx: &egui::Context, ticker: &str) {
+    pub(crate) fn load_company(&mut self, ctx: &egui::Context, ticker: &str) {
         let contact = self.store.value(CONTACT);
-        let dir = company::folder(self.history_path().parent().unwrap_or(std::path::Path::new(".")));
+        let home = self
+            .history_path()
+            .parent()
+            .unwrap_or(std::path::Path::new("."))
+            .to_path_buf();
+        let dir = company::folder(&home);
         let s = &mut self.research.company;
-        s.followed = Some(
-            match matches!(self.chart.symbol.exchange(), "NASDAQ" | "NYSE" | "AMEX") {
-                // Picked by hand: the chart isn't followed again until it moves.
-                true => self.chart.symbol.ticker().to_string(),
-                false => ticker.to_string(),
-            },
-        );
+        // Picked by hand: the chart isn't followed again until it moves.
+        s.followed = Some(followed(&self.chart.symbol).unwrap_or_else(|| ticker.to_string()));
         s.loading = Some(ticker.to_string());
         s.error = None;
         let (slot, have, ctx) = (s.slot.clone(), s.list.clone(), ctx.clone());
         // Berkshire is BRK.B on the exchange and BRK-B at the SEC.
-        let (asked, ticker, demo) = (ticker.to_string(), ticker.replace(['.', '/'], "-"), self.demo);
+        let (asked, demo) = (ticker.to_string(), self.demo);
         let _ = std::thread::Builder::new().name("sec-company".into()).spawn(move || {
-            let run = || -> opentern_data::provider::Result<(Arc<Vec<Listed>>, Company)> {
+            let spanish = cnmv::companies();
+            let run = || -> opentern_data::provider::Result<Company> {
                 let contact = contact.as_deref();
-                let list = match have {
-                    Some(l) => l,
-                    None => Arc::new(company::list(&dir, contact, demo)?),
-                };
-                slot.lock().unwrap_or_else(|e| e.into_inner()).list = Some(list.clone());
+                let whole = have.filter(|l| l.len() > spanish.len());
+                let list = whole.map_or_else(
+                    || {
+                        let mut l = company::list(&dir, contact, demo)?;
+                        l.extend(spanish.iter().cloned());
+                        Ok(Arc::new(l))
+                    },
+                    Ok,
+                );
+                // Without the SEC's list the Spanish ones can still be found.
+                let known = list.as_ref().map_or_else(|_| Arc::new(spanish.clone()), Arc::clone);
+                slot.lock().unwrap_or_else(|e| e.into_inner()).list = Some(known);
+                if let Some(of) = spanish.iter().find(|l| l.ticker == asked) {
+                    return cnmv::load(&home, of, demo);
+                }
+                let ticker = asked.replace(['.', '/'], "-");
+                let list = list?;
                 let of = list.iter().find(|l| l.ticker == ticker).ok_or_else(|| {
                     opentern_data::provider::Error::Bad(format!("SEC EDGAR has no company for {ticker}."))
                 })?;
-                let c = company::load(&dir, of, contact, demo)?;
-                Ok((list, c))
+                company::load(&dir, of, contact, demo)
             };
-            let r = run().map(|(_, c)| Arc::new(c)).map_err(|e| e.to_string());
+            let r = run().map(Arc::new).map_err(|e| e.to_string());
             slot.lock().unwrap_or_else(|e| e.into_inner()).company = Some((asked, r));
             ctx.request_repaint();
         });
     }
+}
+
+/// The ticker of a chart's stock when there are accounts for it: US ones,
+/// and Madrid's under Yahoo's or EODHD's name.
+fn followed(sym: &opentern_core::Symbol) -> Option<String> {
+    let known = match sym.exchange() {
+        "NASDAQ" | "NYSE" | "AMEX" => true,
+        "YAHOO" | "EOD" => sym.ticker().ends_with(".MC") && cnmv::companies().iter().any(|c| c.ticker == sym.ticker()),
+        _ => false,
+    };
+    known.then(|| sym.ticker().to_string())
 }
 
 /// A period's short name: the year it closed in, or its month.
@@ -484,7 +532,7 @@ fn period_name(p: &Period, quarterly: bool) -> String {
 }
 
 /// A card with a line's last periods as bars.
-fn bars(ui: &mut Ui, t: &Theme, r: Rect, def: &RowDef, all: &[Period], quarterly: bool) {
+fn bars(ui: &mut Ui, t: &Theme, r: Rect, def: &RowDef, all: &[Period], quarterly: bool, a_year: usize) {
     card(ui, t, r);
     let p = ui.painter().clone();
     let y = r.top() + 18.0;
@@ -507,7 +555,7 @@ fn bars(ui: &mut Ui, t: &Theme, r: Rect, def: &RowDef, all: &[Period], quarterly
         theme::semibold(16.0),
         t.text,
     );
-    if let Some(g) = growth(all, if quarterly { 4 } else { 1 }, def.of) {
+    if let Some(g) = growth(all, a_year, def.of) {
         p.text(
             pos2(value.right() + 8.0, y + 23.0),
             Align2::LEFT_CENTER,
@@ -706,9 +754,47 @@ mod tests {
             ]
             .map(|(d, k)| period(d.into(), k))
             .to_vec(),
+            halves: false,
             fetched_at: 1,
         };
         std::fs::write(folder.join("CIK0000000007.json"), company::to_json(&c)).unwrap();
+        // The same, as a Spanish company that reports twice a year.
+        let spanish = Company {
+            ticker: "ITX.MC".into(),
+            currency: "EUR".into(),
+            quarters: c.quarters[..3].to_vec(),
+            halves: true,
+            ..c
+        };
+        let folder = dir.join("cnmv");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("ITX.MC.json"), company::to_json(&spanish)).unwrap();
+    }
+
+    #[test]
+    fn a_spanish_company_is_found_and_shows_its_halves() {
+        let mut d = Driver::new("company-spain");
+        keep(&d.dir.clone());
+        d.app.open_research(Page::Company);
+        d.texts();
+        d.wait(|a| a.research.company.list.is_some() && a.research.company.loading.is_none());
+        d.app.research.company.typed = "inditex".into();
+        d.texts();
+        d.texts();
+        let at = d.text_rect("ITX.MC").unwrap();
+        d.click(at.center());
+        d.wait(|a| a.research.company.company.as_ref().is_some_and(|c| c.halves));
+        d.app.research.company.quarterly = true;
+        let texts = d.texts();
+        // Against two halves before, not four quarters.
+        for want in ["ITX.MC · EUR", "Half-years", "+25.00%"] {
+            assert!(texts.iter().any(|x| x == want), "{want} in {texts:?}");
+        }
+        let chart = |id: &str| followed(&opentern_core::Symbol::bare(id));
+        assert_eq!(chart("YAHOO:ITX.MC").as_deref(), Some("ITX.MC"));
+        assert_eq!(chart("NYSE:TEF").as_deref(), Some("TEF"));
+        assert_eq!(chart("YAHOO:XXX.MC"), None);
+        assert_eq!(chart("BINANCE:BTCUSDT"), None);
     }
 
     #[test]

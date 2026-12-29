@@ -1160,6 +1160,21 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "cnmv-accounts",
+        "CNMV company reports",
+        Block::Fundamentals,
+        &[Category::TradFi],
+        CostClass::Free,
+        "Half-yearly accounts of Spanish listed companies, banks and insurers: revenue, profit, cash, debt, EPS, margins",
+        "Spain, 111 listed companies, from 2016",
+        Timing::Historical,
+        "Free, no key",
+        "XBRL reports from the CNMV's public register, on demand from the company page; each is downloaded once",
+        "Private use is free; publishing must cite the CNMV and not alter the figures",
+        false,
+        true,
+    ),
+    src(
         "sec",
         "SEC EDGAR",
         Block::Fundamentals,
@@ -1508,7 +1523,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 72);
+        assert_eq!(CATALOG.len(), 73);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1535,6 +1550,7 @@ mod tests {
             "cboe-putcall",
             "eia",
             "cnmv",
+            "cnmv-accounts",
             "finnhub",
             "massive",
             "bis",

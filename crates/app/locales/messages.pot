@@ -3444,6 +3444,9 @@ msgstr ""
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr ""
+
 msgid "Halifax"
 msgstr ""
 
@@ -7106,7 +7109,7 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
+msgid "Search for a company listed in the US or Spain"
 msgstr ""
 
 msgid "Search headlines"
@@ -7559,6 +7562,9 @@ msgid "Source"
 msgstr ""
 
 msgid "Source code"
+msgstr ""
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
 msgstr ""
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
@@ -8027,6 +8033,14 @@ msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the
 msgstr ""
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
+msgstr ""
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr ""
+
+#, message
+msgid "The CNMV's report can't be read."
 msgstr ""
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."

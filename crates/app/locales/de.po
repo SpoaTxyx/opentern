@@ -3444,6 +3444,9 @@ msgstr "STUNDEN"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "Halbjahre"
+
 msgid "Halifax"
 msgstr "Halifax"
 
@@ -7106,8 +7109,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "Ein in den USA notiertes Unternehmen suchen"
+msgid "Search for a company listed in the US or Spain"
+msgstr "Ein in den USA oder Spanien notiertes Unternehmen suchen"
 
 msgid "Search headlines"
 msgstr "Schlagzeilen suchen"
@@ -7560,6 +7563,9 @@ msgstr "Quelle"
 
 msgid "Source code"
 msgstr "Quellcode"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "Quelle: CNMV, die eigenen Halbjahresberichte des Unternehmens. Bei einer Bank ist der Umsatz der Bruttoertrag, bei einem Versicherer die verdienten Prämien."
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8028,6 +8034,14 @@ msgstr "Das sind {combos} Kombinationen, mehr als die {MAX_GRID} des Rasters. Ve
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "Das + neben dem Indikator fügt einen weiteren hinzu, bis zu 15, jeder mit eigener Spalte und eigenen Einstellungen. Durchsuche die Liste und blende Spalten aus, die du nicht brauchst."
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "Die CNMV hat keine Abschlüsse für {0}."
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "Der Bericht der CNMV ist nicht lesbar."
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "Der Kalender zeigt Zinsentscheide, Inflation, Arbeitsmarkt- und BIP-Daten neben den Börsenfeiertagen, mit einem Countdown bis zur nächsten Veröffentlichung. Wähle deine Märkte oben rechts."

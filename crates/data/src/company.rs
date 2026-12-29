@@ -101,7 +101,7 @@ impl Item {
         }
     }
 
-    fn key(self) -> &'static str {
+    pub(crate) fn key(self) -> &'static str {
         match self {
             Item::Revenue => "revenue",
             Item::GrossProfit => "gross_profit",
@@ -124,7 +124,7 @@ impl Item {
         }
     }
 
-    fn from_key(s: &str) -> Option<Item> {
+    pub(crate) fn from_key(s: &str) -> Option<Item> {
         Item::ALL.into_iter().find(|i| i.key() == s)
     }
 
@@ -258,14 +258,21 @@ pub struct Company {
     pub years: Vec<Period>,
     /// Closed quarters, oldest first; empty for those that only file years.
     pub quarters: Vec<Period>,
+    /// `quarters` holds half-years: Spanish companies report twice a year.
+    pub halves: bool,
     /// When it was downloaded (ms).
     pub fetched_at: i64,
 }
 
 impl Company {
-    /// The last four quarters added up, when the newest four are really
-    /// one year: what a price is compared with.
+    /// The last four quarters added up (or two halves), when the newest
+    /// are really one year: what a price is compared with.
     pub fn trailing(&self, i: Item) -> Option<f64> {
+        if self.halves {
+            let h = self.quarters.last_chunk::<2>()?;
+            let span = days(parse_date(&h[1].end)?) - days(parse_date(&h[0].end)?);
+            return (170..=190).contains(&span).then(|| h.iter().map(|p| p.get(i)).sum())?;
+        }
         let q = self.quarters.last_chunk::<4>()?;
         let span = days(parse_date(&q[3].end)?) - days(parse_date(&q[0].end)?);
         if !(260..=290).contains(&span) {
@@ -365,7 +372,7 @@ fn quarters(s: &Spans, adds_up: bool) -> BTreeMap<i64, f64> {
     out
 }
 
-fn date_text(day: i64) -> String {
+pub(crate) fn date_text(day: i64) -> String {
     jiff::civil::date(1970, 1, 1)
         .checked_add(jiff::Span::new().days(day))
         .map(|d| d.to_string())
@@ -487,6 +494,7 @@ pub fn parse(v: &Value, ticker: &str) -> Option<Company> {
         currency: cur,
         years,
         quarters,
+        halves: false,
         fetched_at: 0,
     })
 }
@@ -524,7 +532,7 @@ pub fn to_json(c: &Company) -> String {
     json!({
         "cik": c.cik, "ticker": c.ticker, "name": c.name, "currency": c.currency,
         "years": periods_json(&c.years), "quarters": periods_json(&c.quarters),
-        "fetched_at": c.fetched_at,
+        "halves": c.halves, "fetched_at": c.fetched_at,
     })
     .to_string()
 }
@@ -538,11 +546,12 @@ pub fn from_json(s: &str) -> Option<Company> {
         currency: v["currency"].as_str()?.to_string(),
         years: periods_from(&v["years"]),
         quarters: periods_from(&v["quarters"]),
+        halves: v["halves"].as_bool().unwrap_or(false),
         fetched_at: v["fetched_at"].as_i64().unwrap_or(0),
     })
 }
 
-/// A company the SEC lists.
+/// A company the SEC lists, or a Spanish one (`cnmv.rs`).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Listed {
     pub cik: u64,
@@ -555,7 +564,11 @@ pub struct Listed {
 impl Listed {
     /// The chart symbol, for those on the exchanges the app has prices of.
     pub fn symbol(&self) -> Option<String> {
-        matches!(self.exchange.as_str(), "NASDAQ" | "NYSE").then(|| format!("{}:{}", self.exchange, self.ticker))
+        match self.exchange.as_str() {
+            "NASDAQ" | "NYSE" => Some(format!("{}:{}", self.exchange, self.ticker)),
+            crate::cnmv::EXCHANGE => Some(format!("YAHOO:{}", self.ticker)),
+            _ => None,
+        }
     }
 }
 
@@ -583,22 +596,38 @@ pub fn parse_list(v: &Value) -> Vec<Listed> {
         .collect()
 }
 
+/// Upper case without accents: "telefonica" finds Telefónica.
+fn plain(s: &str) -> String {
+    s.to_uppercase()
+        .chars()
+        .map(|c| match c {
+            'Á' | 'À' => 'A',
+            'É' | 'È' => 'E',
+            'Í' | 'Ï' => 'I',
+            'Ó' | 'Ò' => 'O',
+            'Ú' | 'Ü' => 'U',
+            'Ñ' => 'N',
+            c => c,
+        })
+        .collect()
+}
+
 /// Companies matching what's typed: the exact ticker, tickers starting
 /// with it, then names with a word starting with it.
 pub fn find<'a>(list: &'a [Listed], typed: &str, limit: usize) -> Vec<&'a Listed> {
-    let q = typed.trim().to_uppercase();
+    let q = plain(typed.trim());
     if q.is_empty() {
         return Vec::new();
     }
     let rank = |c: &Listed| {
-        let name = c.name.to_uppercase();
+        let name = plain(&c.name);
         if c.ticker == q {
             Some(0)
         } else if name.starts_with(&q) {
             Some(1)
         } else if c.ticker.starts_with(&q) {
             Some(2)
-        } else if name.split_whitespace().any(|w| w.starts_with(&q)) {
+        } else if name.split(|c: char| !c.is_alphanumeric()).any(|w| w.starts_with(&q)) {
             Some(3)
         } else {
             None
@@ -621,7 +650,7 @@ pub fn folder(data_dir: &Path) -> PathBuf {
     data_dir.join("sec")
 }
 
-fn write(path: &Path, text: &str) {
+pub(crate) fn write(path: &Path, text: &str) {
     if let Some(d) = path.parent() {
         let _ = std::fs::create_dir_all(d);
     }

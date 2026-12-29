@@ -234,6 +234,7 @@ fn how(id: &str) -> Option<How> {
         "fed-news" => How::Ask(|_, _| headlines(Outlet::Fed), Some(QUIET)),
         "ecb-news" => How::Ask(|_, _| headlines(Outlet::Ecb), Some(QUIET)),
         "cnmv" => How::Ask(|_, _| headlines(Outlet::Cnmv), Some(QUIET)),
+        "cnmv-accounts" => How::Ask(|_, _| crate::cnmv::check().map(|rows| Got { latest: None, rows }), None),
         // Without the contact the company page asks for, the SEC may refuse.
         "sec" => How::Ask(
             |_, _| {

@@ -13,6 +13,10 @@
   trimestres de cualquier empresa que presente cuentas a la SEC,
   con márgenes, ratios y, si hay precio, su valoración. La franja
   de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **Cuentas de empresas españolas**: la página *Empresa* tiene ahora
+  111 cotizadas de la Bolsa española (Inditex, Santander, Telefónica,
+  Mapfre…) con diez años de cuentas y sus semestres, leídos de los
+  informes que cada una presenta a la CNMV. Sin clave ni correo.
 - **La SEC pide un correo de contacto** a cada programa que la
   consulta y rechaza a quien no lo da. La página de empresa lo
   pide una vez; se guarda en este ordenador y solo va a sec.gov.

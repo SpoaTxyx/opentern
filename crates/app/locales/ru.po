@@ -3444,6 +3444,9 @@ msgstr "ЧАСЫ"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "Полугодия"
+
 msgid "Halifax"
 msgstr "Галифакс"
 
@@ -7106,8 +7109,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "Найдите компанию с листингом в США"
+msgid "Search for a company listed in the US or Spain"
+msgstr "Найдите компанию с листингом в США или Испании"
 
 msgid "Search headlines"
 msgstr "Поиск по заголовкам"
@@ -7560,6 +7563,9 @@ msgstr "Источник"
 
 msgid "Source code"
 msgstr "Исходный код"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "Источник: CNMV, полугодовые отчёты самой компании. Для банка выручка — это валовой доход, для страховщика — заработанные премии."
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8028,6 +8034,14 @@ msgstr "Это {combos} комбинаций, больше лимита сетк
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "Кнопка + рядом с индикатором добавляет ещё один, до 15, каждый со своим столбцом и настройками. Ищите по списку и скрывайте ненужные столбцы."
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "У CNMV нет отчётности {0}."
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "Не удаётся прочитать отчёт CNMV."
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "Календарь показывает решения по ставкам, инфляцию, занятость и ВВП рядом с выходными биржами, с обратным отсчётом до ближайшего события. Выберите рынки справа вверху."

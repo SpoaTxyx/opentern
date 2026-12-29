@@ -3444,6 +3444,9 @@ msgstr "小时"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "半年"
+
 msgid "Halifax"
 msgstr "哈利法克斯"
 
@@ -7106,8 +7109,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "搜索在美国上市的公司"
+msgid "Search for a company listed in the US or Spain"
+msgstr "搜索在美国或西班牙上市的公司"
 
 msgid "Search headlines"
 msgstr "搜索标题"
@@ -7560,6 +7563,9 @@ msgstr "来源"
 
 msgid "Source code"
 msgstr "源代码"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "来源：CNMV，公司自己的半年报告。银行的收入为总收入，保险公司为已计入的保费。"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8028,6 +8034,14 @@ msgstr "共有 {combos} 种组合，超过网格上限 {MAX_GRID}。请缩小范
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "点指标旁的 + 可再加一个，最多 15 个，每个都有自己的列和设置。可以搜索列表，并隐藏不需要的列。"
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV 没有 {0} 的报表。"
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "无法读取 CNMV 的报告。"
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "日历在市场休市日旁列出利率决议、通胀、就业和 GDP 数据，并倒计时到下一项发布。在右上角选择你的市场。"

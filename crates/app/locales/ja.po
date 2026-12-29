@@ -3444,6 +3444,9 @@ msgstr "時間"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "半期"
+
 msgid "Halifax"
 msgstr "ハリファックス"
 
@@ -7106,8 +7109,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "米国上場の企業を検索"
+msgid "Search for a company listed in the US or Spain"
+msgstr "米国またはスペイン上場の企業を検索"
 
 msgid "Search headlines"
 msgstr "見出しを検索"
@@ -7560,6 +7563,9 @@ msgstr "ソース"
 
 msgid "Source code"
 msgstr "ソースコード"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "出典: CNMV、企業自身の半期報告書。銀行の売上高は総収益、保険会社は保険料収入です。"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8028,6 +8034,14 @@ msgstr "{combos}通りで、グリッドの上限{MAX_GRID}を超えています
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "インジケーターの横の + で追加できます(最大15個)。それぞれに列と設定があります。リストを検索し、不要な列は非表示にできます。"
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV に {0} の決算はありません。"
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "CNMV の報告書を読み取れません。"
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "カレンダーに政策金利発表、インフレ、雇用、GDP の発表が市場の休場日と並んで表示され、次の発表までのカウントダウンも出ます。右上で市場を選べます。"
