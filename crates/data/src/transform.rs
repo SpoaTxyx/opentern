@@ -204,20 +204,19 @@ fn change(pts: &[Point], frequency: &str, months: i64, power: f64) -> Vec<Observ
 }
 
 fn window(pts: &[Point], t: Transform) -> Vec<Observation> {
-    // Prefix sums for the z-score; the percentile counts its
-    // window directly (a daily 10-year window is ~2,600 points,
-    // so even a 60-year daily series stays a few tens of
-    // millions of comparisons, once per chart load).
-    let mut prefix = vec![0.0f64; pts.len() + 1];
-    let mut prefix_sq = vec![0.0f64; pts.len() + 1];
-    for (i, p) in pts.iter().enumerate() {
-        prefix[i + 1] = prefix[i] + p.2;
-        prefix_sq[i + 1] = prefix_sq[i] + p.2 * p.2;
-    }
+    // Each window is read directly: a daily 10-year window is
+    // ~2,600 points, so even a 60-year daily series stays a few
+    // tens of millions of steps, once per chart load. (Running
+    // sums would carry the rounding of older, larger values.)
     let mut out = Vec::new();
     let mut start = 0usize;
-    for (i, &(day, ymd, value, o)) in pts.iter().enumerate() {
-        let _ = day;
+    // Where the value last changed: a window starting there or
+    // later never moved, so it has no z-score.
+    let mut changed = 0usize;
+    for (i, &(_, ymd, value, o)) in pts.iter().enumerate() {
+        if i > 0 && pts[i - 1].2 != value {
+            changed = i;
+        }
         let from = days(shift_months(ymd, -120));
         while start <= i && pts[start].0 <= from {
             start += 1;
@@ -228,11 +227,12 @@ fn window(pts: &[Point], t: Transform) -> Vec<Observation> {
         }
         let v = match t {
             Transform::Z10y => {
-                let mean = (prefix[i + 1] - prefix[start]) / n as f64;
-                let var = (prefix_sq[i + 1] - prefix_sq[start]) / n as f64 - mean * mean;
-                if var <= 0.0 {
+                if changed <= start {
                     continue;
                 }
+                let w = &pts[start..=i];
+                let mean = w.iter().map(|p| p.2).sum::<f64>() / n as f64;
+                let var = w.iter().map(|p| (p.2 - mean).powi(2)).sum::<f64>() / n as f64;
                 (value - mean) / var.sqrt()
             }
             _ => {
@@ -314,6 +314,17 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[test]
+    fn a_flat_window_has_no_z_score() {
+        // A rate held still for years after moving: every window that
+        // only sees the flat stretch must stay empty, not show noise.
+        let mut values: Vec<f64> = (0..60).map(|i| 3.1 + 0.37 * i as f64).collect();
+        values.extend(std::iter::repeat_n(0.1, 200));
+        let z = apply(&monthly((1990, 1), &values), "monthly", Transform::Z10y);
+        assert!(!z.is_empty());
+        assert!(z.iter().all(|o| o.date.as_str() < "2005-01-01"), "{:?}", z.last());
     }
 
     #[test]

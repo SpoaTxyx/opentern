@@ -2,6 +2,17 @@
 
 ## Sin publicar
 
+- **Arreglos al unir las piezas de datos**: las series del
+  INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin
+  su gráfico: se buscaban en Yahoo en vez de en la base
+  local. En la amplitud local, los máximos y mínimos de 52
+  semanas miran justo 52 semanas (antes, unos 13 meses) y
+  solo cuentan valores con un año de histórico. Las
+  transformaciones `.YOY`, `.Z10Y` y compañía salen también
+  en la búsqueda para `IMF:`, `COT:`, `BIS:` y `DERIBIT:`, y
+  una serie que no se ha movido en toda la ventana ya no
+  muestra un z-score inventado por el redondeo.
+
 - **Metales y agricultura: medias mensuales del FMI**:
   sin clave ni cuenta, los precios mundiales de referencia
   del Primary Commodity Price System (PCPS) del FMI como

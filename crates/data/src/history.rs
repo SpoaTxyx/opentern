@@ -2382,7 +2382,13 @@ pub fn update_defillama() -> Result<usize> {
     // Derived locally, in catalogue order (aggregates before
     // their means and ratios): legs are read back from the
     // database, so a partial fetch still derives what it can.
+    // Nothing fetched means nothing to recompute, unless a derived
+    // series has never been stored.
+    let fetched = done > 0;
     for s in defi::LLAMA_CATALOG.iter().filter(|s| defi::is_derived(s)) {
+        if !fetched && h.latest(s.id).is_some() {
+            continue;
+        }
         let legs: Vec<Vec<Observation>> = defi::derived_legs(s.metric)
             .iter()
             .map(|id| h.observations(id))

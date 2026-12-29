@@ -554,7 +554,8 @@ const LOCAL_SERIES: &[&str] = &[
 /// `NYFED:REC_PROB` is derived and stored there; `NYFED:EFFR` is
 /// live and is not.
 pub fn is_local_series(sym: &Symbol) -> bool {
-    sym.id == nyfed::REC_PROB_ID || LOCAL_SERIES.contains(&sym.exchange())
+    let base = crate::transform::parse_symbol(&sym.id).map(|(base, _)| base);
+    base.as_deref().unwrap_or(&sym.id) == nyfed::REC_PROB_ID || LOCAL_SERIES.contains(&sym.exchange())
 }
 
 /// A traded symbol as a registered instrument.
@@ -834,16 +835,26 @@ pub fn deribit_catalog() -> Vec<Instrument> {
 /// instead of four copies of it. The full origin name, formula
 /// and window travel in the provenance.
 pub fn transform_catalog() -> Vec<Instrument> {
+    // CryptoQuant is left out: its free plan starts with 30 days.
     let bases = macro_catalog()
         .into_iter()
         .chain(onchain_catalog())
         .chain(defi_catalog())
         .chain(energy_catalog())
         .chain(bonds_catalog())
-        .chain(fiscal_catalog());
+        .chain(fiscal_catalog())
+        .chain(commodities_catalog())
+        .chain(cot_catalog())
+        .chain(bis_catalog())
+        .chain(deribit_catalog());
     let mut out = Vec::new();
     for base in bases {
-        for t in crate::transform::Transform::for_frequency(&base.provenance.calendar) {
+        // A net position or a gap crosses zero: a percent change of
+        // it means nothing, so only the window statistics are offered.
+        let signed = base.id.starts_with("COT:") || base.id.starts_with("BIS:GAP_");
+        let offered =
+            crate::transform::Transform::for_frequency(if signed { "daily" } else { &base.provenance.calendar });
+        for t in offered {
             let id = format!("{}.{}", base.id, t.suffix());
             out.push(Instrument {
                 name: format!("{} · {}", base.id, t.label()),
@@ -1074,6 +1085,31 @@ mod tests {
     }
 
     #[test]
+    fn every_catalogued_series_charts_from_the_local_database() {
+        let all = macro_catalog()
+            .into_iter()
+            .chain(onchain_catalog())
+            .chain(derivatives_catalog())
+            .chain(defi_catalog())
+            .chain(energy_catalog())
+            .chain(bonds_catalog())
+            .chain(fiscal_catalog())
+            .chain(commodities_catalog())
+            .chain(cot_catalog())
+            .chain(bis_catalog())
+            .chain(deribit_catalog())
+            .chain(transform_catalog());
+        for i in all {
+            let sym = Symbol::bare(&i.id);
+            assert!(is_local_series(&sym), "{} would go to a price provider", i.id);
+            assert_eq!(instrument_for(&sym).kind, InstrumentKind::MacroSeries, "{}", i.id);
+        }
+        assert!(is_local_series(&Symbol::bare("BW:ETF_FLOW")));
+        assert!(!is_local_series(&Symbol::bare(nyfed::ID)));
+        assert!(!is_local_series(&Symbol::bare("NASDAQ:AAPL")));
+    }
+
+    #[test]
     fn transform_variants_register_as_derived_locally() {
         let cat = transform_catalog();
         // Monthly CPI gets all four; the daily 2s10s spread gets
@@ -1086,6 +1122,20 @@ mod tests {
         }
         assert!(cat.iter().any(|i| i.id == "UST:2S10S.Z10Y"));
         assert!(!cat.iter().any(|i| i.id == "UST:2S10S.YOY"));
+        // The newer catalogues have them too; a net position gets
+        // no percent change.
+        for id in [
+            "IMF:PGOLD.YOY",
+            "BIS:HOUSE_ES.YOY",
+            "COT:ES_NETPCT.PCTL10Y",
+            "DERIBIT:BTC_DVOL.Z10Y",
+        ] {
+            assert!(cat.iter().any(|i| i.id == id), "{id}");
+        }
+        assert!(
+            !cat.iter()
+                .any(|i| i.id == "COT:ES_NETPCT.YOY" || i.id == "BIS:GAP_ES.YOY")
+        );
         let yoy = cat.iter().find(|i| i.id == "FRED:CPIAUCSL.YOY").unwrap();
         assert_eq!(yoy.kind, InstrumentKind::MacroSeries);
         assert_eq!(yoy.provenance.provider, "Derived locally · FRED");

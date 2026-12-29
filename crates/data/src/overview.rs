@@ -266,13 +266,16 @@ pub struct Breadth {
     pub above_sma50: (usize, usize),
     /// (above, counted) for the 200-day simple average of closes.
     pub above_sma200: (usize, usize),
-    /// Last close at or above every earlier close held (~13 months).
+    /// Last close at or above every other close of the last 52 weeks.
     pub new_highs: usize,
-    /// Last close at or below every earlier close held (~13 months).
+    /// Last close at or below every other close of the last 52 weeks.
     pub new_lows: usize,
     /// Members with enough history for the 52-week extremes.
     pub extremes_counted: usize,
 }
+
+/// 52 weeks, in days.
+const YEAR_DAYS: i64 = 364;
 
 impl Breadth {
     /// Share of counted members that rose, 0–100; NaN when none.
@@ -329,16 +332,27 @@ impl Board {
                     }
                 }
             }
-            // A year of trading days, give or take: only members
-            // with that much history can make a 52-week extreme.
-            if closes.len() >= 200 {
+            // The board holds about 13 months: the extremes read only
+            // the last 52 weeks of it, and only for members whose
+            // history reaches back that far (ten days' slack for
+            // weekends and holidays).
+            if let (Some(&(first, _)), Some(&(end, last))) = (m.history.first(), m.history.last())
+                && last.is_finite()
+                && last > 0.0
+                && end - first >= (YEAR_DAYS - 10) * 86_400
+            {
                 b.extremes_counted += 1;
-                let (last, before) = closes.split_last().unwrap();
-                if before.iter().all(|c| last >= c) {
-                    b.new_highs += 1;
+                let (mut low, mut high) = (f32::INFINITY, f32::NEG_INFINITY);
+                for (at, c) in m.history.iter() {
+                    if *at < end && *at >= end - YEAR_DAYS * 86_400 && c.is_finite() && *c > 0.0 {
+                        low = low.min(*c);
+                        high = high.max(*c);
+                    }
                 }
-                if before.iter().all(|c| last <= c) {
-                    b.new_lows += 1;
+                // A price that never moved is at neither extreme.
+                if low < high || last != low {
+                    b.new_highs += usize::from(last >= high);
+                    b.new_lows += usize::from(last <= low);
                 }
             }
         }
@@ -1788,19 +1802,22 @@ mod tests {
             m.cap = cap;
             m.history = Vec::new().into();
         }
-        // Member 0: 210 rising closes, last one the highest held.
-        b.members[0].history = (0..210)
-            .map(|i| (i as i64, 100.0 + i as f32))
+        const D: i64 = 86_400;
+        // Member 0: 400 days. A spike 13 months ago is outside the
+        // 52 weeks, so today's close is still a 52-week high.
+        b.members[0].history = (0..400)
+            .map(|i| (i as i64 * D, if i < 20 { 900.0 } else { 100.0 + i as f32 }))
             .collect::<Vec<_>>()
             .into();
-        // Member 1: 210 falling closes, last one the lowest held.
+        // Member 1: 210 days falling: a 200-day average, but not a
+        // year of history, so no 52-week low is claimed for it.
         b.members[1].history = (0..210)
-            .map(|i| (i as i64, 310.0 - i as f32))
+            .map(|i| (i as i64 * D, 310.0 - i as f32))
             .collect::<Vec<_>>()
             .into();
         // Member 2: only 60 flat closes: counts for the 50-day
         // average (not above it), never for the 200 or the extremes.
-        b.members[2].history = (0..60).map(|i| (i as i64, 10.0)).collect::<Vec<_>>().into();
+        b.members[2].history = (0..60).map(|i| (i as i64 * D, 10.0)).collect::<Vec<_>>().into();
         let br = b.breadth(Period::Day);
         assert_eq!((br.counted, br.advancers, br.decliners, br.unchanged), (3, 1, 1, 1));
         assert!((br.pct_advancing() - 100.0 / 3.0).abs() < 1e-9);
@@ -1811,13 +1828,21 @@ mod tests {
         assert!((br.size_weighted - 1.25).abs() < 1e-9);
         assert_eq!(br.above_sma50, (1, 3));
         assert_eq!(br.above_sma200, (1, 2));
-        assert_eq!((br.new_highs, br.new_lows, br.extremes_counted), (1, 1, 2));
+        assert_eq!((br.new_highs, br.new_lows, br.extremes_counted), (1, 0, 1));
+        // A year falling is a low; a year flat is neither.
+        b.members[1].history = (0..400)
+            .map(|i| (i as i64 * D, 500.0 - i as f32))
+            .collect::<Vec<_>>()
+            .into();
+        b.members[2].history = (0..400).map(|i| (i as i64 * D, 10.0)).collect::<Vec<_>>().into();
+        let br = b.breadth(Period::Day);
+        assert_eq!((br.new_highs, br.new_lows, br.extremes_counted), (1, 1, 3));
         // A period nobody has a change for counts nobody, and the
         // averages/extremes still read the closes held.
         let none = b.breadth(Period::Year);
         assert_eq!(none.counted, 0);
         assert!(none.median.is_nan() && none.pct_advancing().is_nan());
-        assert_eq!(none.above_sma200, (1, 2));
+        assert_eq!(none.above_sma200, (1, 3));
     }
 
     #[test]
