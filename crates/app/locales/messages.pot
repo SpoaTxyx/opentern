@@ -553,6 +553,9 @@ msgstr ""
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr ""
 
+msgid "Add a trade"
+msgstr ""
+
 msgid "Add alert at {0}"
 msgstr ""
 
@@ -587,6 +590,9 @@ msgid "Add to watchlist"
 msgstr ""
 
 msgid "Add to watchlist (Shift+Enter)"
+msgstr ""
+
+msgid "Add what you own to see how it does"
 msgstr ""
 
 #, message
@@ -954,6 +960,9 @@ msgstr ""
 msgid "Average cost of holders, $"
 msgstr ""
 
+msgid "Average paid"
+msgstr ""
+
 msgid "Average {0}"
 msgstr ""
 
@@ -1191,6 +1200,9 @@ msgstr ""
 msgid "Beta"
 msgstr ""
 
+msgid "Beta to the S&P 500"
+msgstr ""
+
 msgid "Bets against US stocks (short interest) and trading outside exchanges"
 msgstr ""
 
@@ -1419,7 +1431,13 @@ msgstr ""
 msgid "By change"
 msgstr ""
 
+msgid "By currency"
+msgstr ""
+
 msgid "By industry"
+msgstr ""
+
+msgid "By type"
 msgstr ""
 
 msgid "By weight"
@@ -2315,6 +2333,9 @@ msgstr ""
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr ""
 
+msgid "Counts when each amount went in and out"
+msgstr ""
+
 msgid "Create"
 msgstr ""
 
@@ -2552,6 +2573,9 @@ msgid "Decision at 14:15 Frankfurt time, press conference at 14:45."
 msgstr ""
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
+msgstr ""
+
+msgid "Deepest fall"
 msgstr ""
 
 msgid "Default"
@@ -2927,6 +2951,9 @@ msgid "Edit alert"
 msgstr ""
 
 msgid "Edit index"
+msgstr ""
+
+msgid "Edit trade"
 msgstr ""
 
 msgid "Efficiency"
@@ -3655,6 +3682,9 @@ msgstr ""
 msgid "From a file"
 msgstr ""
 
+msgid "From a high to the low after it"
+msgstr ""
+
 msgid "Full Moon"
 msgstr ""
 
@@ -3699,6 +3729,12 @@ msgid "GDP"
 msgstr ""
 
 msgid "GDP, quarterly"
+msgstr ""
+
+msgid "Gain"
+msgstr ""
+
+msgid "Gain %"
 msgstr ""
 
 msgid "Gainers"
@@ -4086,6 +4122,9 @@ msgstr ""
 msgid "How far the price is above or below its 50-day average"
 msgstr ""
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr ""
+
 msgid "How large speculators are positioned in 12 US futures: indices, bonds, currencies, Bitcoin, gold, oil and gas"
 msgstr ""
 
@@ -4108,6 +4147,9 @@ msgid "How much movement the options market expects from Bitcoin and Ethereum (D
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
+msgid "How much the return swings in a year"
 msgstr ""
 
 msgid "How often"
@@ -4363,6 +4405,9 @@ msgid "Istanbul"
 msgstr ""
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
+msgstr ""
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
 msgstr ""
 
 msgid "It doesn't say whether its data can be kept: personal use only, without exporting."
@@ -5827,6 +5872,9 @@ msgstr ""
 msgid "No daily history for this symbol."
 msgstr ""
 
+msgid "No daily prices for it"
+msgstr ""
+
 msgid "No dividends, splits or earnings"
 msgstr ""
 
@@ -6002,6 +6050,9 @@ msgid "Not available to individuals."
 msgstr ""
 
 msgid "Not available yet"
+msgstr ""
+
+msgid "Not counted: {0}"
 msgstr ""
 
 msgid "Not downloaded yet"
@@ -6764,6 +6815,9 @@ msgstr ""
 msgid "Position size"
 msgstr ""
 
+msgid "Positions"
+msgstr ""
+
 msgid "Positions {0}"
 msgstr ""
 
@@ -6998,6 +7052,9 @@ msgstr ""
 msgid "Pushed it up most"
 msgstr ""
 
+msgid "Put in"
+msgstr ""
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr ""
 
@@ -7191,6 +7248,9 @@ msgid "Real retail sales, yearly"
 msgstr ""
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
+msgstr ""
+
+msgid "Realised gain"
 msgstr ""
 
 msgid "Realized"
@@ -8015,6 +8075,9 @@ msgstr ""
 msgid "Share of bank loans not being repaid in Spain (non-performing loans)"
 msgstr ""
 
+msgid "Share of the risk"
+msgstr ""
+
 msgid "Shares, average"
 msgstr ""
 
@@ -8182,6 +8245,9 @@ msgid "Silver"
 msgstr ""
 
 msgid "Silver, $ an ounce"
+msgstr ""
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
 msgstr ""
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
@@ -8771,6 +8837,9 @@ msgstr ""
 msgid "That watchlist has no symbols."
 msgstr ""
 
+msgid "That's more than you held on that day."
+msgstr ""
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr ""
@@ -8904,6 +8973,9 @@ msgstr ""
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr ""
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -8927,6 +8999,9 @@ msgstr ""
 
 #, message
 msgid "The reply isn't a news feed."
+msgstr ""
+
+msgid "The same money in the S&P 500"
 msgstr ""
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
@@ -9519,6 +9594,15 @@ msgstr ""
 msgid "United States"
 msgstr ""
 
+msgid "Units"
+msgstr ""
+
+msgid "Units and prices in {0}"
+msgstr ""
+
+msgid "Unrealised gain"
+msgstr ""
+
 msgid "Unrealized"
 msgstr ""
 
@@ -9957,6 +10041,9 @@ msgstr ""
 msgid "What was here is saved in the backups folder."
 msgstr ""
 
+msgid "What was sold, the oldest units first"
+msgstr ""
+
 msgid "What's new"
 msgstr ""
 
@@ -10179,6 +10266,9 @@ msgid "Year to {0}"
 msgstr ""
 
 msgid "Yearly"
+msgstr ""
+
+msgid "Yearly return on your money"
 msgstr ""
 
 msgid "Yearly, 1 or 2 years late."
@@ -10863,94 +10953,4 @@ msgid "{w}px"
 msgstr ""
 
 msgid "€STR overnight"
-msgstr ""
-
-msgid "Add a trade"
-msgstr ""
-
-msgid "Add what you own to see how it does"
-msgstr ""
-
-msgid "Average paid"
-msgstr ""
-
-msgid "Beta to the S&P 500"
-msgstr ""
-
-msgid "By currency"
-msgstr ""
-
-msgid "By type"
-msgstr ""
-
-msgid "Counts when each amount went in and out"
-msgstr ""
-
-msgid "Deepest fall"
-msgstr ""
-
-msgid "Edit trade"
-msgstr ""
-
-msgid "From a high to the low after it"
-msgstr ""
-
-msgid "Gain"
-msgstr ""
-
-msgid "Gain %"
-msgstr ""
-
-msgid "How far today's holdings have moved for each 1% of the index, over the last year"
-msgstr ""
-
-msgid "How much the return swings in a year"
-msgstr ""
-
-msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
-msgstr ""
-
-msgid "No daily prices for it"
-msgstr ""
-
-msgid "Not counted: {0}"
-msgstr ""
-
-msgid "Positions"
-msgstr ""
-
-msgid "Put in"
-msgstr ""
-
-msgid "Realised gain"
-msgstr ""
-
-msgid "Share of the risk"
-msgstr ""
-
-msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
-msgstr ""
-
-msgid "That's more than you held on that day."
-msgstr ""
-
-msgid "The line starts tomorrow"
-msgstr ""
-
-msgid "The same money in the S&P 500"
-msgstr ""
-
-msgid "Units"
-msgstr ""
-
-msgid "Units and prices in {0}"
-msgstr ""
-
-msgid "Unrealised gain"
-msgstr ""
-
-msgid "What was sold, the oldest units first"
-msgstr ""
-
-msgid "Yearly return on your money"
 msgstr ""
