@@ -30,6 +30,7 @@ use crate::fred::{self, Observation};
 use crate::housing;
 use crate::imf;
 use crate::nyfed;
+use crate::oecd;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use crate::risk;
@@ -722,6 +723,28 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the OECD's cycle gauges.
+    pub fn register_oecd_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_oecd_source(&tx)?;
+        for s in oecd::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                oecd::SOURCE,
+                oecd::LICENCE,
+                oecd::FREQUENCY,
+                oecd::UNITS,
+                true,
+                oecd::CATEGORY,
+                "",
+            )?;
+        }
+        sync_od_catalog(&tx, oecd::CATALOG.iter().map(|s| s.id).collect(), &["oecd-cli"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2162,6 +2185,38 @@ fn seed_bls_source(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the OECD's `od_source`/`od_source_terms` rows: CC BY 4.0.
+fn seed_oecd_source(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('oecd-cli', 'OECD CLI', 'OECD', 'api_free_key',
+             'https://www.oecd.org/en/about/terms-conditions.html', 'public_no_key', 0, 'free', 'active',
+             NULL, 'oecd-cli', 'oecd-cli',
+             'Series OECD: en history.db; indicador adelantado y confianza por pais.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'CC BY 4.0 (comprobado 2026-12-29)',
+                'https://www.oecd.org/en/about/terms-conditions.html', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: OECD, Composite leading indicators (CC BY 4.0).',
+                'almacenamiento_local_sin_plazo',
+                'Una peticion sin clave cada tres dias, con todo el historico porque se revisa entero.'
+         FROM od_source WHERE code = 'oecd-cli';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2238,7 +2293,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2261,13 +2316,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2301,6 +2356,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'BOE:%' THEN 'boe'
                      WHEN ls.id LIKE 'BOC:%' THEN 'boc'
                      WHEN ls.id LIKE 'BLS:%' THEN 'bls'
+                     WHEN ls.id LIKE 'OECD:%' THEN 'oecd-cli'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2434,7 +2490,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
                 ),
             }));
         }
@@ -3268,6 +3324,28 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the OECD's cycle gauges (no key) if they are over three
+/// days old: one request, the whole history, which the OECD revises
+/// each month. Runs on the caller's thread.
+pub fn update_oecd() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_oecd_catalog()?;
+    let now = crate::provider::now_ms();
+    let newest = oecd::CATALOG.iter().map(|s| h.updated_at(s.id)).max();
+    if now - newest.unwrap_or(0) < 72 * 3_600_000 {
+        return Ok(0);
+    }
+    let found = oecd::fetch("1960-01");
+    let error = found.as_ref().err().map(|e| e.to_string());
+    let mut done = 0;
+    for (s, obs) in found.unwrap_or_default() {
+        h.store(s.id, &obs, now)?;
+        done += 1;
+    }
+    h.record_sync("oecd-cli", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -4435,6 +4513,19 @@ mod tests {
     }
 
     #[test]
+    fn the_oecds_gauges_export_with_their_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_oecd_catalog().unwrap();
+        h.register_oecd_catalog().unwrap();
+        assert_eq!(h.series_count(), oecd::CATALOG.len());
+        h.store("OECD:ES_CLI", &[obs("2026-11-01", 99.37, None)], 100).unwrap();
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("OECD:ES_CLI,2026-11-01,99.37"), "{csv}");
+        assert!(csv.contains("Composite leading indicators"), "{csv}");
+    }
+
+    #[test]
     fn bls_exports_with_its_sentence_and_finds_the_years_it_lacks() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -4459,7 +4550,7 @@ mod tests {
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 9] = [
+        let registrations: [fn(&mut History) -> Result<()>; 10] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -4469,6 +4560,7 @@ mod tests {
             History::register_risk_catalog,
             History::register_central_banks_catalog,
             History::register_bls_catalog,
+            History::register_oecd_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -4491,6 +4583,7 @@ mod tests {
             "GPR:ES",
             "BOC:RATE",
             "BLS:CPI",
+            "OECD:ES_CLI",
         ] {
             let n: i64 = h
                 .conn()

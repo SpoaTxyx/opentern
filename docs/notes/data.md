@@ -1036,6 +1036,17 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## The OECD's cycle gauges (`data/src/oecd.rs`)
+
+`OECD:`, keyless, one request for all of them (`history::update_oecd`,
+thread `oecd-update`, every three days).
+
+- The whole history each time: the OECD smooths it again every month, so
+  old values move. Don't fetch only the tail.
+- The euro area is `EA20`; the older `EA19` stopped in January 2026, and a
+  new member brings a new code.
+- Levels around 100, so there are no percent-change variants.
+
 ## US jobs and prices (`data/src/bls.rs`)
 
 `BLS:`, keyless, through the first version of the BLS's API

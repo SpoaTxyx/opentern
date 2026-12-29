@@ -1383,6 +1383,9 @@ msgstr "Tamaño de caja"
 msgid "Boxing Day"
 msgstr "Boxing Day"
 
+msgid "Brazil"
+msgstr "Brasil"
+
 msgid "Brazilian Markets"
 msgstr "Mercados brasileños"
 
@@ -1451,6 +1454,9 @@ msgstr "Bull Bear Power"
 
 msgid "Business borrowing cost"
 msgstr "Coste del crédito a empresas"
+
+msgid "Business confidence"
+msgstr "Confianza empresarial"
 
 msgid "Business licence; its wallet labels are its own."
 msgstr "Licencia de empresa; sus etiquetas de carteras son suyas."
@@ -1810,6 +1816,9 @@ msgstr "Día del Niño"
 
 msgid "Chime"
 msgstr "Campanilla"
+
+msgid "China"
+msgstr "China"
 
 msgid "China, credit gap to its trend"
 msgstr "China, brecha de crédito con su tendencia"
@@ -3592,6 +3601,9 @@ msgstr "Fórmulas y diferencias"
 msgid "Forward one bar"
 msgstr "Avanzar una barra"
 
+msgid "France"
+msgstr "Francia"
+
 msgid "Frankfurt"
 msgstr ""
 
@@ -3878,6 +3890,9 @@ msgstr "Riesgo geopolítico, 30 días"
 
 msgid "Geopolitical threats"
 msgstr "Amenazas geopolíticas"
+
+msgid "Germany"
+msgstr "Alemania"
 
 msgid "Germany 10 years"
 msgstr "Alemania a 10 años"
@@ -4549,6 +4564,9 @@ msgstr "Ha rechazado la petición (error 403)."
 msgid "Italic"
 msgstr "Cursiva"
 
+msgid "Italy"
+msgstr "Italia"
+
 #, message
 msgid "Its answer couldn't be read."
 msgstr "No se ha podido leer su respuesta."
@@ -4869,6 +4887,12 @@ msgstr "Línea adelantada B"
 
 msgid "Leading Span B Length"
 msgstr "Longitud de la línea adelantada B"
+
+msgid "Leading indicator"
+msgstr "Indicador adelantado"
+
+msgid "Leading indicators"
+msgstr "Indicadores adelantados"
 
 msgid "Least Squares Moving Average"
 msgstr "Media móvil de mínimos cuadrados"
@@ -5499,6 +5523,9 @@ msgstr "Metales y minería"
 
 msgid "Method"
 msgstr "Método"
+
+msgid "Mexico"
+msgstr "México"
 
 msgid "Mexico City"
 msgstr "Ciudad de México"
@@ -11116,8 +11143,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
-msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC y BLS no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
+msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS y OECD no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"

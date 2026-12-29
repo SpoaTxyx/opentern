@@ -1383,6 +1383,9 @@ msgstr "Boxstorlek"
 msgid "Boxing Day"
 msgstr "Annandag jul"
 
+msgid "Brazil"
+msgstr "Brasilien"
+
 msgid "Brazilian Markets"
 msgstr "Brasilianska marknader"
 
@@ -1451,6 +1454,9 @@ msgstr "Bull Bear Power"
 
 msgid "Business borrowing cost"
 msgstr "Företagens lånekostnad"
+
+msgid "Business confidence"
+msgstr "Företagens förtroende"
 
 msgid "Business licence; its wallet labels are its own."
 msgstr ""
@@ -1810,6 +1816,9 @@ msgstr "Barnens dag"
 
 msgid "Chime"
 msgstr "Klocka"
+
+msgid "China"
+msgstr "Kina"
 
 msgid "China, credit gap to its trend"
 msgstr "Kina, kreditgap mot trenden"
@@ -3592,6 +3601,9 @@ msgstr "Formler och spreadar"
 msgid "Forward one bar"
 msgstr "Framåt en stapel"
 
+msgid "France"
+msgstr "Frankrike"
+
 msgid "Frankfurt"
 msgstr ""
 
@@ -3878,6 +3890,9 @@ msgstr "Geopolitisk risk, 30 dagar"
 
 msgid "Geopolitical threats"
 msgstr "Geopolitiska hot"
+
+msgid "Germany"
+msgstr "Tyskland"
 
 msgid "Germany 10 years"
 msgstr "Tyskland 10 år"
@@ -4549,6 +4564,9 @@ msgstr "Den avvisade förfrågan (fel 403)."
 msgid "Italic"
 msgstr "Kursiv"
 
+msgid "Italy"
+msgstr "Italien"
+
 #, message
 msgid "Its answer couldn't be read."
 msgstr "Svaret gick inte att läsa."
@@ -4869,6 +4887,12 @@ msgstr "Ledande linje B"
 
 msgid "Leading Span B Length"
 msgstr "Längd på ledande linje B"
+
+msgid "Leading indicator"
+msgstr "Ledande indikator"
+
+msgid "Leading indicators"
+msgstr "Ledande indikatorer"
 
 msgid "Least Squares Moving Average"
 msgstr "Minsta kvadrat-medelvärde"
@@ -5499,6 +5523,9 @@ msgstr "Metaller och gruvor"
 
 msgid "Method"
 msgstr "Metod"
+
+msgid "Mexico"
+msgstr "Mexiko"
 
 msgid "Mexico City"
 msgstr "Mexico City"
@@ -11116,7 +11143,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

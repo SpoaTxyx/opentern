@@ -1383,6 +1383,9 @@ msgstr "ボックスサイズ"
 msgid "Boxing Day"
 msgstr "ボクシング・デー"
 
+msgid "Brazil"
+msgstr "ブラジル"
+
 msgid "Brazilian Markets"
 msgstr "ブラジル市場"
 
@@ -1451,6 +1454,9 @@ msgstr "ブルベアパワー"
 
 msgid "Business borrowing cost"
 msgstr "企業の借入コスト"
+
+msgid "Business confidence"
+msgstr "企業信頼感"
 
 msgid "Business licence; its wallet labels are its own."
 msgstr ""
@@ -1810,6 +1816,9 @@ msgstr "こどもの日"
 
 msgid "Chime"
 msgstr "チャイム"
+
+msgid "China"
+msgstr "中国"
 
 msgid "China, credit gap to its trend"
 msgstr "中国、信用のトレンドとの差"
@@ -3592,6 +3601,9 @@ msgstr "数式とスプレッド"
 msgid "Forward one bar"
 msgstr "1本進める"
 
+msgid "France"
+msgstr "フランス"
+
 msgid "Frankfurt"
 msgstr "フランクフルト"
 
@@ -3878,6 +3890,9 @@ msgstr "地政学リスク、30日"
 
 msgid "Geopolitical threats"
 msgstr "地政学的な脅威"
+
+msgid "Germany"
+msgstr "ドイツ"
 
 msgid "Germany 10 years"
 msgstr "ドイツ10年"
@@ -4549,6 +4564,9 @@ msgstr "リクエストが拒否されました（エラー 403）。"
 msgid "Italic"
 msgstr "斜体"
 
+msgid "Italy"
+msgstr "イタリア"
+
 #, message
 msgid "Its answer couldn't be read."
 msgstr "応答を読み取れませんでした。"
@@ -4869,6 +4887,12 @@ msgstr "先行スパンB"
 
 msgid "Leading Span B Length"
 msgstr "先行スパンBの期間"
+
+msgid "Leading indicator"
+msgstr "先行指数"
+
+msgid "Leading indicators"
+msgstr "先行指数"
 
 msgid "Least Squares Moving Average"
 msgstr "最小二乗移動平均"
@@ -5499,6 +5523,9 @@ msgstr "金属・鉱業"
 
 msgid "Method"
 msgstr "方法"
+
+msgid "Mexico"
+msgstr "メキシコ"
 
 msgid "Mexico City"
 msgstr "メキシコシティ"
@@ -11116,7 +11143,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

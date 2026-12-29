@@ -1023,7 +1023,7 @@ pub const CATALOG: &[Source] = &[
         "60 downloads an hour.",
         "Free to use citing the OECD, except figures from third parties.",
         false,
-        false,
+        true,
     ),
     src(
         "bls",
@@ -1963,7 +1963,6 @@ mod tests {
             "chainalysis",
             "usda-wasde",
             "world-bank",
-            "oecd-cli",
             "mempool-space",
             "occ-putcall",
             "ici-flows",
