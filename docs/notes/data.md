@@ -1036,6 +1036,20 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Bank of England and Bank of Canada (`data/src/central_banks.rs`)
+
+`BOE:` and `BOC:`, keyless, one request per bank and frequency
+(`history::update_central_banks`, thread `central-banks-update`).
+
+- Left out on purpose, because the banks can't license them: the Bank of
+  Canada's benchmark bond yields (CanDeal's) and exchange rates (LSEG's), and
+  the Bank of England's exchange rates and LSEG data.
+- The Bank of England answers a wrong code with a web page and status 200;
+  its reader wants a heading that starts with `DATE`.
+- It dates months on their last day; they are stored on the first, like the
+  other sources. Its gilt yields arrive about a week late.
+- `V39079` (Canada's policy rate) starts in 2009.
+
 ## Official headlines (`data/src/official_news.rs`)
 
 Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read

@@ -8,6 +8,13 @@
   precio de máximo dolor de cada vencimiento. Son datos de Deribit, sin
   clave, que se renuevan cada minuto mientras la página está abierta y
   no se guardan.
+- **Bancos de Inglaterra y Canadá**: 28 series nuevas sin clave. Del
+  Reino Unido, el tipo oficial, el SONIA, la deuda a 5, 10 y 20 años,
+  la inflación esperada, las hipotecas, el dinero y las reservas
+  (`BOE:RATE`, `BOE:GILT10Y`); de Canadá, el tipo oficial, el CORRA,
+  la inflación subyacente, el balance del banco y su índice de
+  materias primas (`BOC:RATE`). Cada país tiene su tablero en *Macro*
+  → Mundo.
 - **Mercados y proveedores, en lenguaje llano**: cada ficha dice
   en una línea qué da, y debajo cuánto cuesta, su límite y su
   licencia, todo en español y sin códigos internos. El buscador de
@@ -29,6 +36,13 @@
   de cada día. Se guarda solo en este ordenador. No incluye
   dividendos ni efectivo, y las ventas usan primero las unidades
   más antiguas.
+- **Vehículos en Mercados**: calcula lo que cuesta un coche
+  comprado fuera y matriculado en España, con el arancel, el IVA
+  y la matriculación por separado, cada uno con su base, su tipo y
+  el enlace a la norma. Avisa de lo que no cubre. En «Registro de
+  ventas» se anotan subastas, ventas y precios pedidos, y se ve la
+  mediana en España frente a la de fuera; los precios pedidos no
+  cuentan. Todo se queda en este ordenador.
 - **Comparar empresas por sus cuentas**: en Investigación →
   Empresa, *Comparar* pone en una tabla las del S&P 500, por
   sectores, o todas las que presentan cuentas a la SEC en dólares:

@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · ECB、{day}"
+
 msgid "1 chart"
 msgstr "1チャート"
 
@@ -245,14 +248,23 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "米国債2年"
 
+msgid "2-year fixed mortgage"
+msgstr "2年固定住宅ローン"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20年国債"
 
 msgid "200 SMA"
 msgstr "200 SMA"
 
 msgid "200 requests a minute."
 msgstr ""
+
+msgid "2026 table"
+msgstr "2026年の表"
 
 msgid "24-hour Volume"
 msgstr "24時間出来高"
@@ -271,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "米国債3か月"
+
+msgid "3-month bill"
+msgstr "3か月物短期国債"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -320,8 +335,14 @@ msgstr "5年前"
 msgid "5-year Treasury"
 msgstr "米国債5年"
 
+msgid "5-year bond"
+msgstr "5年国債"
+
 msgid "5-year breakeven"
 msgstr "5年期待インフレ率"
+
+msgid "5-year mortgage rate"
+msgstr "5年住宅ローン金利"
 
 msgid "5-year real yield"
 msgstr "5年実質金利"
@@ -549,6 +570,12 @@ msgstr "有効"
 
 msgid "Active addresses"
 msgstr "アクティブアドレス"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add a sale"
+msgstr "売買を追加"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "まずチャートにストラテジーを追加してください。ストラテジーは strategy(…) で始まるスクリプトです。"
@@ -834,6 +861,9 @@ msgstr ""
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "鑑定評価額（売買価格ではありません）、四半期"
 
+msgid "Approval and plates"
+msgstr "認証と登録"
+
 msgid "Apr"
 msgstr "4月"
 
@@ -882,11 +912,20 @@ msgstr "キリスト昇天祭"
 msgid "Asia-Pacific"
 msgstr "アジア太平洋"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "CO₂の測定義務があったか税務当局に確認してください。義務があり証明できない場合は最高税率になります。"
+
 msgid "Asked at most twice a day."
 msgstr ""
 
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
+
+msgid "Asking price"
+msgstr "売り希望価格"
+
+msgid "Asking prices left out"
+msgstr "売り希望価格は除く"
 
 msgid "Asks"
 msgstr "売り板"
@@ -911,6 +950,9 @@ msgstr "極端な水準"
 
 msgid "Athens"
 msgstr "アテネ"
+
+msgid "Auction"
+msgstr "オークション"
 
 msgid "Aug"
 msgstr "8月"
@@ -1322,8 +1364,14 @@ msgstr "下"
 msgid "Bought"
 msgstr "買われた"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "個人から購入した場合、州が譲渡税も課すことがあります。この合計には含みません。"
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "売り板を買い上がった買い手の約定、{since}から"
+
+msgid "Bought in"
+msgstr "購入地"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "直近{win}のこの価格の買い − 売り"
@@ -1486,6 +1534,12 @@ msgstr "CPI"
 msgid "CPI, yearly"
 msgstr "CPI、前年比"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median、前年比"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim、前年比"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1519,6 +1573,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr "カマリラ"
 
+msgid "Can't be shown"
+msgstr "証明できない"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "IBKR ゲートウェイに接続できません。起動してログインしてください。"
 
@@ -1529,8 +1586,14 @@ msgstr "IBKRゲートウェイに接続できません。Client Portalゲート�
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "{name} に接続できません。接続またはプロキシを確認してください（設定 → 一般）。"
 
+msgid "Canada"
+msgstr "カナダ"
+
 msgid "Canada Day"
 msgstr "カナダ・デー"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -1561,6 +1624,9 @@ msgstr "資本財"
 
 msgid "Capital spending"
 msgstr "設備投資"
+
+msgid "Car"
+msgstr "車"
 
 msgid "Caracas"
 msgstr "カラカス"
@@ -1939,6 +2005,9 @@ msgstr "レジェンドをたたむ"
 msgid "Collapse toolbar"
 msgstr "ツールバーをたたむ"
 
+msgid "Collectors' piece for customs"
+msgstr "税関上の収集品"
+
 msgid "Colombo"
 msgstr "コロンボ"
 
@@ -1977,6 +2046,9 @@ msgstr "商品"
 
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
+
+msgid "Commodity index"
+msgstr "商品指数"
 
 msgid "Communication"
 msgstr "通信サービス"
@@ -2170,6 +2242,9 @@ msgstr "相関"
 
 msgid "Correlation Coefficient"
 msgstr "相関係数"
+
+msgid "Cost in Spain"
+msgstr "スペインでの費用"
 
 msgid "Cost of protection"
 msgstr "下落に備えるコスト"
@@ -2487,6 +2562,12 @@ msgstr "カスタム指数"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "カスタム: 7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "収集品かどうかは税関が判断します：30年以上経過、原形のまま、生産終了、歴史的価値があること。"
+
+msgid "Customs duty"
+msgstr "関税"
 
 msgid "Cyan"
 msgstr "シアン"
@@ -3051,6 +3132,9 @@ msgstr "アラートの送信先のTelegramチャットIDを入力してくだ�
 msgid "Enter the change in %, more than 0."
 msgstr "変化率 (%) を 0 より大きい値で入力してください。"
 
+msgid "Enter the price to see the total"
+msgstr "価格を入力すると合計が表示されます"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "企業価値 ÷ 直近12か月のEBITDA。指数では合計EV ÷ 合計EBITDA"
 
@@ -3116,6 +3200,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "欧州市場"
+
+msgid "European Union"
+msgstr "欧州連合"
 
 msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
 msgstr ""
@@ -3195,6 +3282,9 @@ msgstr "ツールバーを展開"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年先の予想 (ミシガン)"
+
+msgid "Expected inflation"
+msgstr "予想インフレ率"
 
 msgid "Expected move"
 msgstr "予想変動幅"
@@ -3416,14 +3506,23 @@ msgstr "金融ストレス（OFR）"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融ストレス (セントルイス連銀)"
 
+msgid "Find a car"
+msgstr "車を検索"
+
 msgid "Find a company, industry or place"
 msgstr "企業、業種、場所を検索"
 
 msgid "Find a place"
 msgstr "場所を検索"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "財務省の表で車を探してください。経年分はここで差し引かれます。"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "初度登録"
 
 msgid "First trade"
 msgstr "最初のトレード"
@@ -3615,6 +3714,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -4288,6 +4393,9 @@ msgstr "狭いウィンドウでは、まずお気に入りのボタンが、次
 msgid "In a pane of its own, below"
 msgstr "下の専用ペイン"
 
+msgid "In euros"
+msgstr "ユーロ換算"
+
 msgid "In-sample P&L"
 msgstr "インサンプル損益"
 
@@ -4527,6 +4635,9 @@ msgstr "1月"
 msgid "January"
 msgstr "1月"
 
+msgid "Japan"
+msgstr "日本"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4632,6 +4743,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
+msgid "Kilometres"
+msgstr "走行距離"
+
 msgid "King's Birthday"
 msgstr "国王誕生日"
 
@@ -4640,6 +4754,9 @@ msgstr "クリンガーオシレーター"
 
 msgid "Know Sure Thing"
 msgstr "ノウ・シュア・シング"
+
+msgid "Known"
+msgstr "判明"
 
 msgid "Kolkata"
 msgstr "コルカタ"
@@ -4877,6 +4994,9 @@ msgstr "マーカー付きライン"
 msgid "Linear Regression Channel"
 msgstr "線形回帰チャネル"
 
+msgid "Link"
+msgstr "リンク"
+
 msgid "Links saved."
 msgstr "リンクを保存しました。"
 
@@ -5098,6 +5218,9 @@ msgstr "M2、前年比"
 msgid "M3 money, yearly"
 msgstr "M3、前年比"
 
+msgid "M4 money, yearly"
+msgstr "M4、前年比"
+
 msgid "MA"
 msgstr ""
 
@@ -5157,6 +5280,9 @@ msgstr "MVRV、短期保有者"
 
 msgid "Macro"
 msgstr ""
+
+msgid "Made there, with proof of origin"
+msgstr "現地製造、原産地証明あり"
 
 #, message
 msgid "Made {name}."
@@ -5375,14 +5501,23 @@ msgstr "中央値の期間"
 msgid "Median P&L"
 msgstr "損益の中央値"
 
+msgid "Median abroad"
+msgstr "海外の中央値"
+
 msgid "Median change"
 msgstr "変動の中央値"
+
+msgid "Median in Spain"
+msgstr "スペインの中央値"
 
 msgid "Median max drawdown"
 msgstr "最大ドローダウンの中央値"
 
 msgid "Median of {0}"
 msgstr "{0}社の中央値"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "スペインでの売買の中央値、記録{n}件"
 
 msgid "Memes"
 msgstr "ミーム"
@@ -5534,6 +5669,9 @@ msgstr "より多くのスクリプトが動作"
 
 msgid "More than twice its usual change"
 msgstr "通常の変化の2倍超"
+
+msgid "Mortgage approvals"
+msgstr "住宅ローン承認件数"
 
 msgid "Mortgage rate, new loans"
 msgstr "住宅ローン金利、新規"
@@ -5762,6 +5900,9 @@ msgstr "純利益 ÷ 最大ドローダウン"
 msgid "Never"
 msgstr "なし"
 
+msgid "Never had to be measured"
+msgstr "測定義務なし"
+
 msgid "New"
 msgstr "新規"
 
@@ -5794,6 +5935,9 @@ msgstr "新しいデータ"
 
 msgid "New folder"
 msgstr "新しいフォルダー"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "VAT上は新車：6か月未満または6,000 km以下。VATはスペインで支払うため、相手国のVATを除いた価格を入力してください。"
 
 msgid "New home sales"
 msgstr "新築住宅販売"
@@ -5883,6 +6027,9 @@ msgstr "英語のほかに9言語に対応しました。システムの言語�
 msgid "Nine more drawing tools"
 msgstr "描画ツールが9つ追加"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "その日のこの通貨のECBレートがありません"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5920,6 +6067,9 @@ msgstr "日足の価格がありません"
 
 msgid "No dividends, splits or earnings"
 msgstr "配当・分割・決算はありません"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "無税は原産地証明がある場合のみ。現地で購入した欧州車には10 %かかります。"
 
 msgid "No false gaps after splits"
 msgstr "分割後の誤ったギャップを解消"
@@ -6015,11 +6165,20 @@ msgstr "問題はありません。チャートで実行中です。"
 msgid "No quiet time"
 msgstr "静けさ時間なし"
 
+msgid "No recent ECB rate for this currency"
+msgstr "この通貨の最近のECBレートがありません"
+
 msgid "No rounds match"
 msgstr "一致するラウンドはありません"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
+
+msgid "No sales match"
+msgstr "一致する売買はありません"
+
+msgid "No sales written down yet"
+msgstr "売買の記録はまだありません"
 
 msgid "No script"
 msgstr "スクリプトなし"
@@ -6229,11 +6388,20 @@ msgstr "オフ：レイアウトを保存したときだけ変更が残ります
 msgid "Offering"
 msgstr "募集額"
 
+msgid "Official CO₂"
+msgstr "公式CO₂"
+
 msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
 msgstr ""
 
+msgid "Official price as new"
+msgstr "公式の新車価格"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "公式カレンダーを{0}に確認済み。{1}まで判明しています。"
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "2026年の表の公式価額から現在のVATと登録税率を除いた額。初度登録年の税率が適用される場合もあります。"
 
 msgid "Offset"
 msgstr "オフセット"
@@ -6514,6 +6682,9 @@ msgstr "オスロ"
 msgid "Other"
 msgstr "その他"
 
+msgid "Other country"
+msgstr "その他の国"
+
 msgid "Our Lady of Aparecida"
 msgstr "聖母アパレシーダの日"
 
@@ -6540,6 +6711,12 @@ msgstr "チャートに重ね、独自スケール"
 
 msgid "Overbought"
 msgstr "買われすぎ"
+
+msgid "Overnight rate (CORRA)"
+msgstr "翌日物金利（CORRA）"
+
+msgid "Overnight rate (SONIA)"
+msgstr "翌日物金利（SONIA）"
 
 msgid "Oversold"
 msgstr "売られすぎ"
@@ -6828,12 +7005,6 @@ msgstr "配置"
 msgid "Places rising, 1 year"
 msgstr "上昇した場所、1年"
 
-msgid "Planned"
-msgstr "予定"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "予定：無料ソースがまだ接続されていないため、ここに表示するものはありません。実装されるとこのディレクトリに現れます。"
-
 msgid "Platinum"
 msgstr "プラチナ"
 
@@ -6848,6 +7019,9 @@ msgstr "プロットの背景"
 
 msgid "Point & figure"
 msgstr "ポイント&フィギュア"
+
+msgid "Policy rate"
+msgstr "政策金利"
 
 msgid "Policy uncertainty"
 msgstr "政策の不確実性"
@@ -6954,6 +7128,9 @@ msgstr "取得価格に対する価格 (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "株価 ÷ 直近12か月の利益。指数では合計時価総額 ÷ 合計利益"
 
+msgid "Price paid"
+msgstr "購入価格"
+
 msgid "Price range"
 msgstr "価格範囲"
 
@@ -7022,6 +7199,9 @@ msgstr ""
 
 msgid "Private rounds"
 msgstr "プライベートラウンド"
+
+msgid "Private sale"
+msgstr "個人売買"
 
 msgid "Producer prices, yearly"
 msgstr "生産者物価、前年比"
@@ -7374,6 +7554,15 @@ msgstr "チャンネルを再生成"
 msgid "Regenerate secret"
 msgstr "シークレットを再生成"
 
+msgid "Region"
+msgstr "州"
+
+msgid "Registration tax"
+msgstr "登録税"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "登録税は購入価格で計算しています。初度登録日と公式の表の価格があれば、通常はより正確です。"
+
 msgid "Regression trend"
 msgstr "回帰トレンド"
 
@@ -7699,6 +7888,9 @@ msgstr "定期バックアップ"
 msgid "Ruin at drawdown"
 msgstr "破産とみなすドローダウン"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "規則の確認日：{date}。概算であり税務助言ではありません。対象外：カナリア諸島、セウタとメリリャ、二輪車、キャンピングカー、免税・減税。"
+
 msgid "Run"
 msgstr "実行"
 
@@ -7779,6 +7971,9 @@ msgstr "売買価格指数、四半期"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "売買価格指数、季節調整済み、四半期"
+
+msgid "Sales log"
+msgstr "売買の記録"
 
 msgid "Same % scale"
 msgstr "同じ%スケール"
@@ -8380,6 +8575,9 @@ msgstr "売られた・買われた"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "買い板に売り叩いた売り手の約定、{since}から"
 
+msgid "Sold in"
+msgstr "販売地"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{sym}を{qty}、{price}で売りました"
@@ -8432,11 +8630,17 @@ msgstr "出典: SEC EDGAR、企業自身の提出書類。第4四半期はここ
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "韓国"
+
 msgid "Soybeans, $ a tonne"
 msgstr "大豆、$/トン"
 
 msgid "Spain"
 msgstr "スペイン"
+
+msgid "Spain against abroad"
+msgstr "海外に対するスペイン"
 
 msgid "Spain · rents"
 msgstr "スペイン · 家賃"
@@ -8456,8 +8660,8 @@ msgstr "スペイン市場"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars: what they cost here against their country of origin"
-msgstr ""
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "特別な車：スペインへの輸入費用と、国内外の売買の記録"
 
 msgid "Special hours"
 msgstr "特別時間"
@@ -8722,6 +8926,9 @@ msgstr "ライトテーマに切り替え"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "銘柄を切り替えてもウォッチリスト全体が再接続されなくなりました。取引所に制限されず、価格も途切れません。"
+
+msgid "Switzerland"
+msgstr "スイス"
 
 msgid "Sydney"
 msgstr "シドニー"
@@ -9127,6 +9334,9 @@ msgstr "{name}という名前のものがすでにあります。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "この市場には無料の板情報がありません。暗号資産の取引所にはあります。"
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "これは2026年の規則です。その後の変更を確認してください。"
+
 msgid "They download by themselves, no key needed."
 msgstr "自動で取得、キーは不要です。"
 
@@ -9153,6 +9363,9 @@ msgstr "これは開発用のコピーです。自動では更新されません
 
 msgid "This is a library: import it from another script."
 msgstr "これはライブラリです。別のスクリプトからインポートしてください。"
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "この州には独自の税務当局があります。ここでは国の税率を使用しているため、現地で確認してください。"
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "このストラテジーは他の銘柄向けにコンパイルできません。"
@@ -9259,6 +9472,9 @@ msgstr "合計"
 msgid "Total P&L"
 msgstr "総損益"
 
+msgid "Total in Spain"
+msgstr "スペインでの合計"
+
 msgid "Total open trades"
 msgstr "未決済トレード数"
 
@@ -9327,6 +9543,9 @@ msgstr "直近12か月。指数では売上高で加重"
 
 msgid "Transactions"
 msgstr "取引数"
+
+msgid "Transport and insurance"
+msgstr "輸送と保険"
 
 msgid "Treasury cash account"
 msgstr "財務省の手元資金"
@@ -9462,6 +9681,9 @@ msgstr ""
 
 msgid "Type anywhere"
 msgstr "どこでも入力"
+
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -9646,6 +9868,9 @@ msgstr ""
 msgid "Undo"
 msgstr "元に戻す"
 
+msgid "Undo delete"
+msgstr "削除を取り消す"
+
 msgid "Unemployment rate"
 msgstr "失業率"
 
@@ -9658,8 +9883,8 @@ msgstr "グループ解除"
 msgid "Union Budget session"
 msgstr "連邦予算セッション"
 
-msgid "United Kingdom, policy rate"
-msgstr "英国、政策金利"
+msgid "United Kingdom"
+msgstr "イギリス"
 
 msgid "United States"
 msgstr "米国"
@@ -9861,6 +10086,9 @@ msgstr "通常、1日で最も活発な時間帯"
 
 msgid "Utilities"
 msgstr "公益事業"
+
+msgid "VAT"
+msgstr "VAT"
 
 msgid "VI +"
 msgstr ""
@@ -10814,6 +11042,9 @@ msgstr "{combos}通りは多すぎて総当たりできません。ランダム�
 msgid "{count} others"
 msgstr "その他{count}件"
 
+msgid "{diff} against this total"
+msgstr "この合計に対して{diff}"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir}にはすでに{0}があります。"
@@ -10932,6 +11163,9 @@ msgstr "{n}か月"
 msgid "{n} rounds"
 msgstr "{n}件のラウンド"
 
+msgid "{n} sales"
+msgstr "{n}件"
+
 msgid "{n} seconds"
 msgstr "{n}秒"
 
@@ -10953,6 +11187,9 @@ msgstr "{n}{plus}年"
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus}年"
 
+msgid "{pct} % of {base}"
+msgstr "{base}の{pct} %"
+
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
 
@@ -10964,7 +11201,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

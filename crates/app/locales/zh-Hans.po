@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · 欧洲央行，{day}"
+
 msgid "1 chart"
 msgstr "1 张图表"
 
@@ -245,14 +248,23 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "2年期美国国债"
 
+msgid "2-year fixed mortgage"
+msgstr "2 年固定房贷"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20 年期国债"
 
 msgid "200 SMA"
 msgstr "200 SMA"
 
 msgid "200 requests a minute."
 msgstr ""
+
+msgid "2026 table"
+msgstr "2026 年价目表"
 
 msgid "24-hour Volume"
 msgstr "24 小时成交量"
@@ -271,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "3个月美国国债"
+
+msgid "3-month bill"
+msgstr "3 个月期国库券"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -320,8 +335,14 @@ msgstr "5年前"
 msgid "5-year Treasury"
 msgstr "5年期美国国债"
 
+msgid "5-year bond"
+msgstr "5 年期国债"
+
 msgid "5-year breakeven"
 msgstr "5年期通胀预期"
+
+msgid "5-year mortgage rate"
+msgstr "5 年期房贷利率"
 
 msgid "5-year real yield"
 msgstr "5年期实际利率"
@@ -549,6 +570,12 @@ msgstr "启用"
 
 msgid "Active addresses"
 msgstr "活跃地址"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add a sale"
+msgstr "添加成交"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "请先向图表添加策略。策略是以 strategy(…) 开头的脚本。"
@@ -834,6 +861,9 @@ msgstr ""
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "评估价值，非售价，季度"
 
+msgid "Approval and plates"
+msgstr "认证与上牌"
+
 msgid "Apr"
 msgstr "4月"
 
@@ -882,11 +912,20 @@ msgstr "耶稣升天节"
 msgid "Asia-Pacific"
 msgstr "亚太"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "请向税务机关确认其 CO₂ 是否必须测量：如必须且无法证明，则适用最高税率。"
+
 msgid "Asked at most twice a day."
 msgstr ""
 
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
+
+msgid "Asking price"
+msgstr "要价"
+
+msgid "Asking prices left out"
+msgstr "不含要价"
 
 msgid "Asks"
 msgstr "卖盘"
@@ -911,6 +950,9 @@ msgstr "处于极值"
 
 msgid "Athens"
 msgstr "雅典"
+
+msgid "Auction"
+msgstr "拍卖"
 
 msgid "Aug"
 msgstr "8月"
@@ -1322,8 +1364,14 @@ msgstr "底部"
 msgid "Bought"
 msgstr "买入"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "若从私人卖家购买，您所在地区可能还会征收转让税，未计入此总额。"
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "买方主动吃卖单在此成交，自{since}起"
+
+msgid "Bought in"
+msgstr "购买地"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "最近{win}内此价位买入减卖出"
@@ -1486,6 +1534,12 @@ msgstr "CPI"
 msgid "CPI, yearly"
 msgstr "CPI，同比"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median，同比"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim，同比"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1519,6 +1573,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr "卡玛利拉"
 
+msgid "Can't be shown"
+msgstr "无法证明"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "无法连接 IBKR 网关。请启动它并登录。"
 
@@ -1529,8 +1586,14 @@ msgstr "无法连接 IBKR 网关。请启动 Client Portal 网关并登录，然
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "无法连接 {name}。请检查网络连接或代理（设置 → 常规）。"
 
+msgid "Canada"
+msgstr "加拿大"
+
 msgid "Canada Day"
 msgstr "加拿大国庆日"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "取消"
@@ -1561,6 +1624,9 @@ msgstr "资本品"
 
 msgid "Capital spending"
 msgstr "资本支出"
+
+msgid "Car"
+msgstr "汽车"
 
 msgid "Caracas"
 msgstr "加拉加斯"
@@ -1939,6 +2005,9 @@ msgstr "收起图例"
 msgid "Collapse toolbar"
 msgstr "收起工具栏"
 
+msgid "Collectors' piece for customs"
+msgstr "海关认定的收藏品"
+
 msgid "Colombo"
 msgstr "科伦坡"
 
@@ -1977,6 +2046,9 @@ msgstr "大宗商品"
 
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
+
+msgid "Commodity index"
+msgstr "大宗商品指数"
 
 msgid "Communication"
 msgstr "通信服务"
@@ -2170,6 +2242,9 @@ msgstr "相关性"
 
 msgid "Correlation Coefficient"
 msgstr "相关系数"
+
+msgid "Cost in Spain"
+msgstr "在西班牙的成本"
 
 msgid "Cost of protection"
 msgstr "保护成本"
@@ -2487,6 +2562,12 @@ msgstr "自定义指数"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "自定义：7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "是否为收藏品由海关认定：车龄至少 30 年、保持原状、已停产且具有历史价值。"
+
+msgid "Customs duty"
+msgstr "关税"
 
 msgid "Cyan"
 msgstr "青色"
@@ -3051,6 +3132,9 @@ msgstr "请输入接收警报的 Telegram 聊天 ID。"
 msgid "Enter the change in %, more than 0."
 msgstr "请输入涨跌幅 (%)，需大于 0。"
 
+msgid "Enter the price to see the total"
+msgstr "输入价格以查看总额"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "企业价值与过去十二个月 EBITDA 之比。指数：总 EV 除以总 EBITDA"
 
@@ -3116,6 +3200,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "欧洲市场"
+
+msgid "European Union"
+msgstr "欧盟"
 
 msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
 msgstr ""
@@ -3195,6 +3282,9 @@ msgstr "展开工具栏"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "1年预期 (密歇根)"
+
+msgid "Expected inflation"
+msgstr "预期通胀"
 
 msgid "Expected move"
 msgstr "预期波动"
@@ -3416,14 +3506,23 @@ msgstr "金融压力（OFR）"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融压力 (圣路易斯联储)"
 
+msgid "Find a car"
+msgstr "查找汽车"
+
 msgid "Find a company, industry or place"
 msgstr "查找公司、行业或地点"
 
 msgid "Find a place"
 msgstr "查找地点"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "在财政部价目表中查找该车；车龄折旧在此扣除。"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "首次登记"
 
 msgid "First trade"
 msgstr "首笔交易"
@@ -3615,6 +3714,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -4288,6 +4393,9 @@ msgstr "窗口较小时，先隐藏收藏的按钮，再一个一个隐藏其他
 msgid "In a pane of its own, below"
 msgstr "在下方独立窗格中"
 
+msgid "In euros"
+msgstr "折合欧元"
+
 msgid "In-sample P&L"
 msgstr "样本内盈亏"
 
@@ -4527,6 +4635,9 @@ msgstr "1月"
 msgid "January"
 msgstr "一月"
 
+msgid "Japan"
+msgstr "日本"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4632,6 +4743,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
+msgid "Kilometres"
+msgstr "里程"
+
 msgid "King's Birthday"
 msgstr "国王诞辰"
 
@@ -4640,6 +4754,9 @@ msgstr "克林格震荡指标"
 
 msgid "Know Sure Thing"
 msgstr "确知指标 (KST)"
+
+msgid "Known"
+msgstr "已知"
 
 msgid "Kolkata"
 msgstr "加尔各答"
@@ -4877,6 +4994,9 @@ msgstr "带标记的线"
 msgid "Linear Regression Channel"
 msgstr "线性回归通道"
 
+msgid "Link"
+msgstr "链接"
+
 msgid "Links saved."
 msgstr ""
 
@@ -5098,6 +5218,9 @@ msgstr "M2货币，同比"
 msgid "M3 money, yearly"
 msgstr "M3货币，同比"
 
+msgid "M4 money, yearly"
+msgstr "M4，同比"
+
 msgid "MA"
 msgstr ""
 
@@ -5157,6 +5280,9 @@ msgstr "MVRV，短期持有者"
 
 msgid "Macro"
 msgstr ""
+
+msgid "Made there, with proof of origin"
+msgstr "当地制造，有原产地证明"
 
 #, message
 msgid "Made {name}."
@@ -5375,14 +5501,23 @@ msgstr "中位数长度"
 msgid "Median P&L"
 msgstr "盈亏中位数"
 
+msgid "Median abroad"
+msgstr "国外中位价"
+
 msgid "Median change"
 msgstr "涨跌中位数"
+
+msgid "Median in Spain"
+msgstr "西班牙中位价"
 
 msgid "Median max drawdown"
 msgstr "最大回撤中位数"
 
 msgid "Median of {0}"
 msgstr "{0}家的中位数"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "西班牙成交中位价，记录 {n} 笔"
 
 msgid "Memes"
 msgstr "模因币"
@@ -5534,6 +5669,9 @@ msgstr "支持更多脚本"
 
 msgid "More than twice its usual change"
 msgstr "超过平常变化的两倍"
+
+msgid "Mortgage approvals"
+msgstr "房贷批准数"
 
 msgid "Mortgage rate, new loans"
 msgstr "房贷利率，新贷款"
@@ -5762,6 +5900,9 @@ msgstr "净利润 ÷ 最大回撤"
 msgid "Never"
 msgstr "永不"
 
+msgid "Never had to be measured"
+msgstr "无需测量"
+
 msgid "New"
 msgstr "新建"
 
@@ -5794,6 +5935,9 @@ msgstr "新数据"
 
 msgid "New folder"
 msgstr "新建文件夹"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "按增值税视为新车：不足 6 个月或不超过 6,000 公里。增值税在西班牙缴纳，请输入不含对方国家增值税的价格。"
 
 msgid "New home sales"
 msgstr "新房销售"
@@ -5883,6 +6027,9 @@ msgstr "除英语外新增九种语言。默认跟随系统语言，可在设置
 msgid "Nine more drawing tools"
 msgstr "新增九种绘图工具"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "当天没有该货币的欧洲央行汇率"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5920,6 +6067,9 @@ msgstr "没有日线价格"
 
 msgid "No dividends, splits or earnings"
 msgstr "没有股息、拆股或财报"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "仅在有原产地证明时免关税。在当地购买的欧洲车需缴 10 %。"
 
 msgid "No false gaps after splits"
 msgstr "拆股后不再出现虚假缺口"
@@ -6015,11 +6165,20 @@ msgstr "没有问题，正在图表上运行。"
 msgid "No quiet time"
 msgstr "无静默时间"
 
+msgid "No recent ECB rate for this currency"
+msgstr "没有该货币的近期欧洲央行汇率"
+
 msgid "No rounds match"
 msgstr "没有匹配的融资"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "没有运行满足条件（交易太少或脚本失败）。"
+
+msgid "No sales match"
+msgstr "没有匹配的成交"
+
+msgid "No sales written down yet"
+msgstr "尚未记录成交"
 
 msgid "No script"
 msgstr "无脚本"
@@ -6229,11 +6388,20 @@ msgstr "关闭：仅在保存布局时保留更改"
 msgid "Offering"
 msgstr "募集总额"
 
+msgid "Official CO₂"
+msgstr "官方 CO₂"
+
 msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
 msgstr ""
 
+msgid "Official price as new"
+msgstr "官方新车价"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "官方日历已于{0}核查；已知至{1}。"
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "依据 2026 年价目表的官方价值，已扣除现行增值税和登记税率；也可能适用首次登记年份的税率。"
 
 msgid "Offset"
 msgstr "偏移"
@@ -6514,6 +6682,9 @@ msgstr "奥斯陆"
 msgid "Other"
 msgstr "其他"
 
+msgid "Other country"
+msgstr "其他国家"
+
 msgid "Our Lady of Aparecida"
 msgstr "阿帕雷西达圣母日"
 
@@ -6540,6 +6711,12 @@ msgstr "叠加在图表上，使用独立刻度"
 
 msgid "Overbought"
 msgstr "超买"
+
+msgid "Overnight rate (CORRA)"
+msgstr "隔夜利率（CORRA）"
+
+msgid "Overnight rate (SONIA)"
+msgstr "隔夜利率（SONIA）"
 
 msgid "Oversold"
 msgstr "超卖"
@@ -6828,12 +7005,6 @@ msgstr "位置"
 msgid "Places rising, 1 year"
 msgstr "上涨地点，1年"
 
-msgid "Planned"
-msgstr "待定"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "待定：尚未接入免费数据源，因此这里没有可显示的内容。落地后会出现在这个目录中。"
-
 msgid "Platinum"
 msgstr "铂金"
 
@@ -6848,6 +7019,9 @@ msgstr "绘图背景"
 
 msgid "Point & figure"
 msgstr "点数图"
+
+msgid "Policy rate"
+msgstr "政策利率"
 
 msgid "Policy uncertainty"
 msgstr "政策不确定性"
@@ -6954,6 +7128,9 @@ msgstr "价格与该成本之比 (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "股价与过去十二个月盈利之比。指数：总市值除以总盈利"
 
+msgid "Price paid"
+msgstr "购买价格"
+
 msgid "Price range"
 msgstr "价格范围"
 
@@ -7022,6 +7199,9 @@ msgstr ""
 
 msgid "Private rounds"
 msgstr "私募融资"
+
+msgid "Private sale"
+msgstr "私人成交"
 
 msgid "Producer prices, yearly"
 msgstr "生产者价格，同比"
@@ -7374,6 +7554,15 @@ msgstr "重新生成频道"
 msgid "Regenerate secret"
 msgstr "重新生成密钥"
 
+msgid "Region"
+msgstr "地区"
+
+msgid "Registration tax"
+msgstr "登记税"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "登记税按购买价格计算。填写首次登记日期和官方价目表价格通常更准确。"
+
 msgid "Regression trend"
 msgstr "回归趋势"
 
@@ -7699,6 +7888,9 @@ msgstr "定期备份"
 msgid "Ruin at drawdown"
 msgstr "破产回撤"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "规则查阅日期：{date}。仅为估算，非税务建议。不涵盖：加那利群岛、休达和梅利利亚、摩托车、房车、免税及减税。"
+
 msgid "Run"
 msgstr "运行"
 
@@ -7779,6 +7971,9 @@ msgstr "售价指数，季度"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "售价指数，季节性调整，季度"
+
+msgid "Sales log"
+msgstr "成交记录"
 
 msgid "Same % scale"
 msgstr "同一百分比刻度"
@@ -8380,6 +8575,9 @@ msgstr "卖出和买入"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "卖方主动砸买单在此成交，自{since}起"
 
+msgid "Sold in"
+msgstr "成交地"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "以 {price} 卖出 {qty} {sym}"
@@ -8432,11 +8630,17 @@ msgstr "来源：SEC EDGAR，公司自己提交的文件。第四季度在此计
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "韩国"
+
 msgid "Soybeans, $ a tonne"
 msgstr "大豆，$/吨"
 
 msgid "Spain"
 msgstr "西班牙"
+
+msgid "Spain against abroad"
+msgstr "西班牙相对国外"
 
 msgid "Spain · rents"
 msgstr "西班牙 · 租金"
@@ -8456,8 +8660,8 @@ msgstr "西班牙市场"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars: what they cost here against their country of origin"
-msgstr ""
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "特色汽车：运到西班牙的成本，以及国内外成交记录"
 
 msgid "Special hours"
 msgstr "特别时间"
@@ -8722,6 +8926,9 @@ msgstr "切换到浅色主题"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "切换品种不再重连整个自选列表，交易所不会再限制你，价格也持续更新。"
+
+msgid "Switzerland"
+msgstr "瑞士"
 
 msgid "Sydney"
 msgstr "悉尼"
@@ -9127,6 +9334,9 @@ msgstr "那里已有名为 {name} 的项目。"
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "此市场没有免费的订单簿。加密货币交易所有。"
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "这些是 2026 年的规则：请核对此后的变化。"
+
 msgid "They download by themselves, no key needed."
 msgstr "自动下载，无需密钥。"
 
@@ -9153,6 +9363,9 @@ msgstr "这是开发版本：它不会自行更新。"
 
 msgid "This is a library: import it from another script."
 msgstr "这是一个库：请从其他脚本导入。"
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "该地区有独立税务机关：此处采用国家税率，请向当地核实。"
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "此策略无法为其他品种编译。"
@@ -9259,6 +9472,9 @@ msgstr "合计"
 msgid "Total P&L"
 msgstr "总盈亏"
 
+msgid "Total in Spain"
+msgstr "在西班牙的总额"
+
 msgid "Total open trades"
 msgstr "未平仓交易总数"
 
@@ -9327,6 +9543,9 @@ msgstr "过去十二个月。指数：按营收加权"
 
 msgid "Transactions"
 msgstr "交易数"
+
+msgid "Transport and insurance"
+msgstr "运输与保险"
 
 msgid "Treasury cash account"
 msgstr "财政部现金账户"
@@ -9462,6 +9681,9 @@ msgstr ""
 
 msgid "Type anywhere"
 msgstr "随处输入"
+
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -9646,6 +9868,9 @@ msgstr ""
 msgid "Undo"
 msgstr "撤销"
 
+msgid "Undo delete"
+msgstr "撤销删除"
+
 msgid "Unemployment rate"
 msgstr "失业率"
 
@@ -9658,8 +9883,8 @@ msgstr "取消编组"
 msgid "Union Budget session"
 msgstr "联邦预算特别时段"
 
-msgid "United Kingdom, policy rate"
-msgstr "英国，政策利率"
+msgid "United Kingdom"
+msgstr "英国"
 
 msgid "United States"
 msgstr "美国"
@@ -9861,6 +10086,9 @@ msgstr "通常是一天中最活跃的时段"
 
 msgid "Utilities"
 msgstr "公用事业"
+
+msgid "VAT"
+msgstr "增值税"
 
 msgid "VI +"
 msgstr ""
@@ -10814,6 +11042,9 @@ msgstr "{combos} 种组合太多，无法全部尝试。请使用随机或贝叶
 msgid "{count} others"
 msgstr "其他 {count} 个"
 
+msgid "{diff} against this total"
+msgstr "相对此总额 {diff}"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} 中已有 {0}。"
@@ -10932,6 +11163,9 @@ msgstr "{n} 个月"
 msgid "{n} rounds"
 msgstr "{n} 轮融资"
 
+msgid "{n} sales"
+msgstr "{n} 笔成交"
+
 msgid "{n} seconds"
 msgstr "{n} 秒"
 
@@ -10953,6 +11187,9 @@ msgstr "{n}{plus} 年"
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} 年"
 
+msgid "{pct} % of {base}"
+msgstr "{base} 的 {pct} %"
+
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"
 
@@ -10964,7 +11201,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · ЕЦБ, {day}"
+
 msgid "1 chart"
 msgstr "1 график"
 
@@ -245,14 +248,23 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "Казначейские США, 2 года"
 
+msgid "2-year fixed mortgage"
+msgstr "Ипотека с фиксацией на 2 года"
+
 msgid "20 requests a day and 1 year of history."
 msgstr ""
+
+msgid "20-year bond"
+msgstr "20-летние облигации"
 
 msgid "200 SMA"
 msgstr "SMA 200"
 
 msgid "200 requests a minute."
 msgstr ""
+
+msgid "2026 table"
+msgstr "Таблица 2026 г."
 
 msgid "24-hour Volume"
 msgstr "Объём за 24 часа"
@@ -271,6 +283,9 @@ msgstr ""
 
 msgid "3-month Treasury"
 msgstr "Казначейские США, 3 месяца"
+
+msgid "3-month bill"
+msgstr "3-месячный вексель"
 
 msgid "30 history requests a minute."
 msgstr ""
@@ -320,8 +335,14 @@ msgstr "5 лет назад"
 msgid "5-year Treasury"
 msgstr "Казначейские США, 5 лет"
 
+msgid "5-year bond"
+msgstr "5-летние облигации"
+
 msgid "5-year breakeven"
 msgstr "Ожидаемая инфляция, 5 лет"
+
+msgid "5-year mortgage rate"
+msgstr "Ипотечная ставка, 5 лет"
 
 msgid "5-year real yield"
 msgstr "Реальная ставка, 5 лет"
@@ -549,6 +570,12 @@ msgstr "Активно"
 
 msgid "Active addresses"
 msgstr "Активные адреса"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add a sale"
+msgstr "Добавить продажу"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Сначала добавьте стратегию на график. Стратегия — это скрипт, который начинается с strategy(…)."
@@ -834,6 +861,9 @@ msgstr ""
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "Оценочная стоимость, не цены продажи, квартальная"
 
+msgid "Approval and plates"
+msgstr "Сертификация и номера"
+
 msgid "Apr"
 msgstr "апр."
 
@@ -882,11 +912,20 @@ msgstr "Вознесение"
 msgid "Asia-Pacific"
 msgstr "Азиатско-Тихоокеанский регион"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "Уточните в налоговой, требовалось ли измерять CO₂: если да, а подтвердить нельзя, действует высшая ставка."
+
 msgid "Asked at most twice a day."
 msgstr ""
 
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
+
+msgid "Asking price"
+msgstr "Цена в объявлении"
+
+msgid "Asking prices left out"
+msgstr "Без цен из объявлений"
 
 msgid "Asks"
 msgstr "Аски"
@@ -911,6 +950,9 @@ msgstr "На крайних значениях"
 
 msgid "Athens"
 msgstr "Афины"
+
+msgid "Auction"
+msgstr "Аукцион"
 
 msgid "Aug"
 msgstr "авг."
@@ -1322,8 +1364,14 @@ msgstr "Снизу"
 msgid "Bought"
 msgstr "Куплено"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "При покупке у частного лица регион может взять ещё налог на передачу. В сумму он не входит."
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "Куплено здесь покупателями по аскам, с {since}"
+
+msgid "Bought in"
+msgstr "Где куплена"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "Куплено минус продано здесь за последние {win}"
@@ -1486,6 +1534,12 @@ msgstr "ИПЦ"
 msgid "CPI, yearly"
 msgstr "ИПЦ, за год"
 
+msgid "CPI-median, yearly"
+msgstr "CPI-median, за год"
+
+msgid "CPI-trim, yearly"
+msgstr "CPI-trim, за год"
+
 msgid "CRSI"
 msgstr ""
 
@@ -1519,6 +1573,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr "Камарилья"
 
+msgid "Can't be shown"
+msgstr "Нельзя подтвердить"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "Не удаётся связаться со шлюзом IBKR. Запустите его и войдите."
 
@@ -1529,8 +1586,14 @@ msgstr "Нет связи со шлюзом IBKR. Запустите шлюз Cl
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "Не удаётся связаться с {name}. Проверьте подключение или прокси (Настройки → Общие)."
 
+msgid "Canada"
+msgstr "Канада"
+
 msgid "Canada Day"
 msgstr "День Канады"
+
+msgid "Canada's interest rates, core inflation, central bank balance sheet and commodity index"
+msgstr ""
 
 msgid "Cancel"
 msgstr "Отмена"
@@ -1561,6 +1624,9 @@ msgstr "Средства производства"
 
 msgid "Capital spending"
 msgstr "Капитальные затраты"
+
+msgid "Car"
+msgstr "Автомобиль"
 
 msgid "Caracas"
 msgstr "Каракас"
@@ -1939,6 +2005,9 @@ msgstr "Свернуть легенду"
 msgid "Collapse toolbar"
 msgstr "Свернуть панель инструментов"
 
+msgid "Collectors' piece for customs"
+msgstr "Предмет коллекционирования для таможни"
+
 msgid "Colombo"
 msgstr "Коломбо"
 
@@ -1977,6 +2046,9 @@ msgstr "Сырьё"
 
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
+
+msgid "Commodity index"
+msgstr "Индекс сырья"
 
 msgid "Communication"
 msgstr "Коммуникации"
@@ -2170,6 +2242,9 @@ msgstr "Корреляция"
 
 msgid "Correlation Coefficient"
 msgstr "Коэффициент корреляции"
+
+msgid "Cost in Spain"
+msgstr "Стоимость в Испании"
 
 msgid "Cost of protection"
 msgstr "Цена защиты"
@@ -2487,6 +2562,12 @@ msgstr "Свои индексы"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Свой: 7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "Коллекционный статус определяет таможня: от 30 лет, исходное состояние, снята с производства, историческая ценность."
+
+msgid "Customs duty"
+msgstr "Таможенная пошлина"
 
 msgid "Cyan"
 msgstr "Голубой"
@@ -3051,6 +3132,9 @@ msgstr "Введите ID чата Telegram для отправки оповещ
 msgid "Enter the change in %, more than 0."
 msgstr "Введите изменение в %, больше 0."
 
+msgid "Enter the price to see the total"
+msgstr "Введите цену, чтобы увидеть итог"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Стоимость компании к EBITDA за 12 месяцев. Для индекса: суммарная EV к суммарной EBITDA"
 
@@ -3116,6 +3200,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "Рынки Европы"
+
+msgid "European Union"
+msgstr "Европейский союз"
 
 msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
 msgstr ""
@@ -3195,6 +3282,9 @@ msgstr "Развернуть панель инструментов"
 
 msgid "Expected in 1 year (Michigan)"
 msgstr "Ожидаемая через 1 год (Мичиган)"
+
+msgid "Expected inflation"
+msgstr "Ожидаемая инфляция"
 
 msgid "Expected move"
 msgstr "Ожидаемое движение"
@@ -3416,14 +3506,23 @@ msgstr "Финансовый стресс (OFR)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Финансовый стресс (ФРБ Сент-Луиса)"
 
+msgid "Find a car"
+msgstr "Найти автомобиль"
+
 msgid "Find a company, industry or place"
 msgstr "Найти компанию, отрасль или место"
 
 msgid "Find a place"
 msgstr "Найти место"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "Найдите автомобиль в таблице Минфина; возраст вычитается здесь."
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "Первая регистрация"
 
 msgid "First trade"
 msgstr "С первой сделки"
@@ -3615,6 +3714,12 @@ msgid "Free to use and keep, citing the BIS."
 msgstr ""
 
 msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of Canada."
+msgstr ""
+
+msgid "Free to use and keep, citing the Bank of England."
 msgstr ""
 
 msgid "Free to use and keep, citing the ECB."
@@ -4288,6 +4393,9 @@ msgstr "В узком окне сначала уходят отмеченные 
 msgid "In a pane of its own, below"
 msgstr "В отдельной панели ниже"
 
+msgid "In euros"
+msgstr "В евро"
+
 msgid "In-sample P&L"
 msgstr "P&L в выборке"
 
@@ -4527,6 +4635,9 @@ msgstr "янв."
 msgid "January"
 msgstr "январь"
 
+msgid "Japan"
+msgstr "Япония"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4632,6 +4743,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "Горячие клавиши"
 
+msgid "Kilometres"
+msgstr "Пробег"
+
 msgid "King's Birthday"
 msgstr "День рождения короля"
 
@@ -4640,6 +4754,9 @@ msgstr "Осциллятор Клингера"
 
 msgid "Know Sure Thing"
 msgstr "Know Sure Thing"
+
+msgid "Known"
+msgstr "Известно"
 
 msgid "Kolkata"
 msgstr "Калькутта"
@@ -4877,6 +4994,9 @@ msgstr "Линия с маркерами"
 msgid "Linear Regression Channel"
 msgstr "Канал линейной регрессии"
 
+msgid "Link"
+msgstr "Ссылка"
+
 msgid "Links saved."
 msgstr "Ссылки сохранены."
 
@@ -5098,6 +5218,9 @@ msgstr "Денежная масса M2, за год"
 msgid "M3 money, yearly"
 msgstr "Денежная масса M3, за год"
 
+msgid "M4 money, yearly"
+msgstr "Деньги M4, за год"
+
 msgid "MA"
 msgstr ""
 
@@ -5157,6 +5280,9 @@ msgstr "MVRV, краткосрочные держатели"
 
 msgid "Macro"
 msgstr ""
+
+msgid "Made there, with proof of origin"
+msgstr "Сделана там, есть подтверждение"
 
 #, message
 msgid "Made {name}."
@@ -5375,14 +5501,23 @@ msgstr "Длина медианы"
 msgid "Median P&L"
 msgstr "Медианная P&L"
 
+msgid "Median abroad"
+msgstr "Медиана за рубежом"
+
 msgid "Median change"
 msgstr "Медианное изменение"
+
+msgid "Median in Spain"
+msgstr "Медиана в Испании"
 
 msgid "Median max drawdown"
 msgstr "Медианная макс. просадка"
 
 msgid "Median of {0}"
 msgstr "Медиана из {0}"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "Медиана продаж в Испании, в журнале: {n}"
 
 msgid "Memes"
 msgstr "Мемы"
@@ -5534,6 +5669,9 @@ msgstr "Работает больше скриптов"
 
 msgid "More than twice its usual change"
 msgstr "Более чем вдвое больше обычного изменения"
+
+msgid "Mortgage approvals"
+msgstr "Одобренные ипотеки"
 
 msgid "Mortgage rate, new loans"
 msgstr "Ставка ипотеки, новые кредиты"
@@ -5762,6 +5900,9 @@ msgstr "Чистая прибыль ÷ макс. просадка"
 msgid "Never"
 msgstr "Никогда"
 
+msgid "Never had to be measured"
+msgstr "Измерять не требовалось"
+
 msgid "New"
 msgstr "Новая"
 
@@ -5794,6 +5935,9 @@ msgstr "Новые данные"
 
 msgid "New folder"
 msgstr "Новая папка"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "Новая для НДС: младше 6 месяцев или до 6 000 км. НДС платится в Испании, поэтому введите цену без НДС другой страны."
 
 msgid "New home sales"
 msgstr "Продажи новостроек"
@@ -5883,6 +6027,9 @@ msgstr "Девять языков помимо английского. Язык 
 msgid "Nine more drawing tools"
 msgstr "Ещё девять инструментов рисования"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "Нет курса ЕЦБ для этой валюты на тот день"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5920,6 +6067,9 @@ msgstr "Нет дневных цен"
 
 msgid "No dividends, splits or earnings"
 msgstr "Нет дивидендов, сплитов и отчётности"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "Без пошлины только с подтверждением происхождения. Европейская машина, купленная там, облагается 10 %."
 
 msgid "No false gaps after splits"
 msgstr "Без ложных разрывов после сплитов"
@@ -6015,11 +6165,20 @@ msgstr "Ошибок нет. Работает на графике."
 msgid "No quiet time"
 msgstr "Без тихого времени"
 
+msgid "No recent ECB rate for this currency"
+msgstr "Нет свежего курса ЕЦБ для этой валюты"
+
 msgid "No rounds match"
 msgstr "Нет подходящих раундов"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ни один прогон не выполнил условия (мало сделок или скрипт завершился ошибкой)."
+
+msgid "No sales match"
+msgstr "Нет подходящих продаж"
+
+msgid "No sales written down yet"
+msgstr "Продаж пока не записано"
 
 msgid "No script"
 msgstr "Без скрипта"
@@ -6229,11 +6388,20 @@ msgstr "Выкл.: изменения сохраняются, только ко�
 msgid "Offering"
 msgstr "Размещение"
 
+msgid "Official CO₂"
+msgstr "Официальный CO₂"
+
 msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
 msgstr ""
 
+msgid "Official price as new"
+msgstr "Официальная цена новой"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Официальный календарь проверен {0}; известен до {1}."
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "Официальная стоимость по таблице 2026 г. за вычетом нынешних ставок НДС и регистрации; могут действовать ставки года первой регистрации."
 
 msgid "Offset"
 msgstr "Сдвиг"
@@ -6514,6 +6682,9 @@ msgstr "Осло"
 msgid "Other"
 msgstr "Прочее"
 
+msgid "Other country"
+msgstr "Другая страна"
+
 msgid "Our Lady of Aparecida"
 msgstr "Богоматерь Апаресида"
 
@@ -6540,6 +6711,12 @@ msgstr "Поверх графика, со своей шкалой"
 
 msgid "Overbought"
 msgstr "Перекупленность"
+
+msgid "Overnight rate (CORRA)"
+msgstr "Ставка овернайт (CORRA)"
+
+msgid "Overnight rate (SONIA)"
+msgstr "Ставка овернайт (SONIA)"
 
 msgid "Oversold"
 msgstr "Перепроданность"
@@ -6828,12 +7005,6 @@ msgstr "Размещение"
 msgid "Places rising, 1 year"
 msgstr "Места с ростом, 1 год"
 
-msgid "Planned"
-msgstr "Запланировано"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "Запланировано: бесплатный источник ещё не подключён, поэтому здесь нечего показать. Появится в этом каталоге, когда будет готово."
-
 msgid "Platinum"
 msgstr "Платина"
 
@@ -6848,6 +7019,9 @@ msgstr "Фон линий"
 
 msgid "Point & figure"
 msgstr "Крестики-нолики"
+
+msgid "Policy rate"
+msgstr "Ключевая ставка"
 
 msgid "Policy uncertainty"
 msgstr "Неопределённость политики"
@@ -6954,6 +7128,9 @@ msgstr "Цена к этой стоимости (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "Цена к прибыли за 12 месяцев. Для индекса: суммарная капитализация к суммарной прибыли"
 
+msgid "Price paid"
+msgstr "Цена покупки"
+
 msgid "Price range"
 msgstr "Диапазон цен"
 
@@ -7022,6 +7199,9 @@ msgstr ""
 
 msgid "Private rounds"
 msgstr "Частные раунды"
+
+msgid "Private sale"
+msgstr "Частная продажа"
 
 msgid "Producer prices, yearly"
 msgstr "Цены производителей, за год"
@@ -7374,6 +7554,15 @@ msgstr "Создать канал заново"
 msgid "Regenerate secret"
 msgstr "Создать новый секрет"
 
+msgid "Region"
+msgstr "Регион"
+
+msgid "Registration tax"
+msgstr "Регистрационный налог"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "Налог рассчитан от цены покупки. С датой первой регистрации и ценой из официальной таблицы он обычно точнее."
+
 msgid "Regression trend"
 msgstr "Тренд регрессии"
 
@@ -7699,6 +7888,9 @@ msgstr "Регулярные резервные копии"
 msgid "Ruin at drawdown"
 msgstr "Разорение при просадке"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "Правила прочитаны {date}. Это оценка, а не налоговая консультация. Не учтены Канары, Сеута и Мелилья, мотоциклы, автодома, освобождения и льготы."
+
 msgid "Run"
 msgstr "Запустить"
 
@@ -7779,6 +7971,9 @@ msgstr "Индекс цен продажи, квартальный"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Индекс цен продажи, с сезонной корректировкой, квартальный"
+
+msgid "Sales log"
+msgstr "Журнал продаж"
 
 msgid "Same % scale"
 msgstr "Та же шкала %"
@@ -8380,6 +8575,9 @@ msgstr "Продано и куплено"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "Продано здесь продавцами по бидам, с {since}"
 
+msgid "Sold in"
+msgstr "Где продана"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "Продано {qty} {sym} по {price}"
@@ -8432,11 +8630,17 @@ msgstr "Источник: SEC EDGAR, отчёты самой компании. �
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "Южная Корея"
+
 msgid "Soybeans, $ a tonne"
 msgstr "Соя, $ за тонну"
 
 msgid "Spain"
 msgstr "Испания"
+
+msgid "Spain against abroad"
+msgstr "Испания к загранице"
 
 msgid "Spain · rents"
 msgstr "Испания · аренда"
@@ -8456,8 +8660,8 @@ msgstr "Рынки Испании"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars: what they cost here against their country of origin"
-msgstr ""
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "Особые автомобили: сколько стоит ввоз в Испанию и журнал продаж здесь и за рубежом"
 
 msgid "Special hours"
 msgstr "Особые часы"
@@ -8722,6 +8926,9 @@ msgstr "Включить светлую тему"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "Смена символа больше не переподключает весь список, поэтому биржи вас не блокируют, а цены продолжают идти."
+
+msgid "Switzerland"
+msgstr "Швейцария"
 
 msgid "Sydney"
 msgstr "Сидней"
@@ -9127,6 +9334,9 @@ msgstr "Там уже есть {name}."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Для этого рынка нет бесплатного стакана. У криптобирж он есть."
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "Это правила 2026 года: проверьте, что изменилось."
+
 msgid "They download by themselves, no key needed."
 msgstr "Они загружаются сами, ключ не нужен."
 
@@ -9153,6 +9363,9 @@ msgstr "Это версия для разработки: она не обнов�
 
 msgid "This is a library: import it from another script."
 msgstr "Это библиотека: импортируйте её из другого скрипта."
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "В этом регионе своя налоговая служба: здесь взята государственная ставка, уточните там."
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Эту стратегию нельзя скомпилировать для других символов."
@@ -9259,6 +9472,9 @@ msgstr "Всего"
 msgid "Total P&L"
 msgstr "Всего P&L"
 
+msgid "Total in Spain"
+msgstr "Итого в Испании"
+
 msgid "Total open trades"
 msgstr "Всего открытых сделок"
 
@@ -9327,6 +9543,9 @@ msgstr "За последние 12 месяцев. Для индекса: взв
 
 msgid "Transactions"
 msgstr "Транзакции"
+
+msgid "Transport and insurance"
+msgstr "Доставка и страховка"
 
 msgid "Treasury cash account"
 msgstr "Счёт Казначейства"
@@ -9462,6 +9681,9 @@ msgstr ""
 
 msgid "Type anywhere"
 msgstr "Печатайте где угодно"
+
+msgid "UK interest rates: Bank Rate, SONIA, government bonds, mortgages, plus money supply and bank reserves"
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -9646,6 +9868,9 @@ msgstr ""
 msgid "Undo"
 msgstr "Отменить"
 
+msgid "Undo delete"
+msgstr "Отменить удаление"
+
 msgid "Unemployment rate"
 msgstr "Уровень безработицы"
 
@@ -9658,8 +9883,8 @@ msgstr "Разгруппировать"
 msgid "Union Budget session"
 msgstr "Сессия бюджета Индии"
 
-msgid "United Kingdom, policy rate"
-msgstr "Великобритания, ключевая ставка"
+msgid "United Kingdom"
+msgstr "Великобритания"
 
 msgid "United States"
 msgstr "США"
@@ -9861,6 +10086,9 @@ msgstr "Обычно самые активные часы дня"
 
 msgid "Utilities"
 msgstr "Коммунальные услуги"
+
+msgid "VAT"
+msgstr "НДС"
 
 msgid "VI +"
 msgstr ""
@@ -10814,6 +11042,9 @@ msgstr "Комбинаций: {combos} — слишком много для по
 msgid "{count} others"
 msgstr "Другие: {count}"
 
+msgid "{diff} against this total"
+msgstr "{diff} к этой сумме"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "В {dir} уже есть {0}."
@@ -10932,6 +11163,9 @@ msgstr "{n} мес."
 msgid "{n} rounds"
 msgstr "Раундов: {n}"
 
+msgid "{n} sales"
+msgstr "Продаж: {n}"
+
 msgid "{n} seconds"
 msgstr "{n} с"
 
@@ -10953,6 +11187,9 @@ msgstr "{n}{plus} г."
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} г."
 
+msgid "{pct} % of {base}"
+msgstr "{pct} % от {base}"
+
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "Прогонов: {p} из {combos} комбинаций, баров на графике: {n}."
 
@@ -10964,7 +11201,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

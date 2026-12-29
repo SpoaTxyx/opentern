@@ -144,6 +144,8 @@ pub struct App {
     pub home: crate::home::HomeNav,
     /// The Real estate page (`housing.rs`).
     pub housing: crate::housing::Housing,
+    /// The Vehicles page (`vehicles/`).
+    pub vehicles: crate::vehicles::Vehicles,
     /// The saved screen presets (`presets.rs`), seeded at launch.
     pub presets: crate::presets::Presets,
     /// The presets page's passing state (names being typed).
@@ -432,6 +434,7 @@ impl App {
             front: Default::default(),
             home,
             housing: Default::default(),
+            vehicles: Default::default(),
             presets: Default::default(),
             presets_ui: Default::default(),
             lab: Default::default(),
@@ -900,6 +903,8 @@ impl App {
                 self.open_research(crate::research::Page::Portfolio);
             } else if part == "crypto-options" {
                 self.open_research(crate::research::Page::Options);
+            } else if let Some(tab) = part.strip_prefix("vehicles") {
+                self.vehicles_still(tab.trim_start_matches(':'));
             } else if part == "research-calendar" {
                 self.open_research(crate::research::Page::Calendar);
             } else if let Some(tab) = part.strip_prefix("rounds") {
@@ -1252,9 +1257,9 @@ impl App {
 
     pub fn open_symbol(&mut self, symbol: Symbol) {
         crate::diag::crumb(format!("symbol {}", symbol.id));
-        // The Real estate page covers the chart: a symbol picked from it,
+        // A door's own page covers the chart: a symbol picked from it,
         // or searched for over it, shows its chart.
-        if self.housing_open() {
+        if self.own_page_open() {
             self.set_mode(crate::shell::Mode::Charts);
         }
         self.save_drawings(true);

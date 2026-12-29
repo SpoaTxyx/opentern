@@ -274,6 +274,10 @@ static DERIBIT: Service = Service::new("Deribit", 500);
 static OFR: Service = Service::new("Office of Financial Research", 1_000);
 static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
+/// Two central banks' own data: no published numeric limit; three
+/// requests each at most twice a day, spaced a second.
+static BOE: Service = Service::new("Bank of England", 1_000);
+static BOC: Service = Service::new("Bank of Canada", 1_000);
 /// Spain's statistics office: no key and no published limit.
 static INE: Service = Service::new("INE", 500);
 /// House price files, a couple at most every three days.
@@ -338,6 +342,8 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "publicreporting.cftc.gov" => &CFTC,
         "stats.bis.org" | "data.bis.org" => &BIS,
         "www.deribit.com" => &DERIBIT,
+        "www.bankofengland.co.uk" => &BOE,
+        "www.bankofcanada.ca" => &BOC,
         "www.financialresearch.gov" => &OFR,
         "www.matteoiacoviello.com" => &GPR,
         "www.policyuncertainty.com" => &EPU,

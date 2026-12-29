@@ -17,6 +17,7 @@
 //! redistributed; the CSV export is for the owner's own use.
 
 use crate::bis;
+use crate::central_banks;
 use crate::cot;
 use crate::cryptoquant;
 use crate::defi;
@@ -720,6 +721,31 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Bank of England's and Bank of Canada's series.
+    pub fn register_central_banks_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_central_bank_sources(&tx)?;
+        for s in central_banks::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.bank.source(),
+                s.bank.licence(),
+                s.every.label(),
+                s.units,
+                s.adjusted,
+                s.bank.category(),
+                "",
+            )?;
+        }
+        for bank in central_banks::Bank::ALL {
+            let source = bank.source_id();
+            sync_od_catalog(&tx, central_banks::ids(source).collect(), &[source])?;
+        }
         tx.commit().map_err(db_err)
     }
 
@@ -2026,6 +2052,61 @@ fn seed_risk_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the `od_source`/`od_source_terms` rows of the two central
+/// banks: open data, exported with their attribution.
+fn seed_central_bank_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('boe', 'Bank of England', 'Bank of England', 'api_free_key',
+             'https://www.bankofengland.co.uk/legal', 'public_no_key', 0, 'free', 'active',
+             NULL, 'boe', 'boe',
+             'Series BOE: en history.db; tipos, deuda publica, hipotecas, dinero y balance.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'OGL v3.0 (comprobado 2026-12-29)',
+                'https://www.bankofengland.co.uk/legal', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Bank of England. Contains data licensed under the Open Government Licence v3.0.',
+                'almacenamiento_local_sin_plazo',
+                'Tres peticiones sin clave como mucho dos veces al dia. Fuera quedan los tipos de cambio y los datos de LSEG, que la licencia excluye.'
+         FROM od_source WHERE code = 'boe';
+         INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('boc', 'Bank of Canada', 'Bank of Canada', 'api_free_key',
+             'https://www.bankofcanada.ca/terms/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'boc', 'boc',
+             'Series BOC: en history.db; tipos, inflacion, balance y materias primas.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Uso libre citando al Banco (comprobado 2026-12-29)',
+                'https://www.bankofcanada.ca/terms/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Bank of Canada.',
+                'almacenamiento_local_sin_plazo',
+                'Tres peticiones sin clave como mucho dos veces al dia. Fuera quedan los rendimientos de CanDeal y los tipos de cambio de LSEG, que el Banco no puede ceder.'
+         FROM od_source WHERE code = 'boc';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2102,7 +2183,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2125,13 +2206,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2162,6 +2243,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'OFR:%' THEN 'ofr'
                      WHEN ls.id LIKE 'GPR:%' THEN 'gpr'
                      WHEN ls.id LIKE 'EPU:%' THEN 'epu'
+                     WHEN ls.id LIKE 'BOE:%' THEN 'boe'
+                     WHEN ls.id LIKE 'BOC:%' THEN 'boc'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2295,7 +2378,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
                 ),
             }));
         }
@@ -3129,6 +3212,51 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the two central banks' series (no key) if stale: one
+/// request per bank and frequency, at most twice a day. Daily series
+/// ask for the last two months once stored; the rest, which get
+/// revised further back, come whole. Runs on the caller's thread.
+pub fn update_central_banks() -> Result<usize> {
+    use central_banks::{Bank, Every};
+    let mut h = History::open()?;
+    h.register_central_banks_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    for bank in Bank::ALL {
+        let mut asked = false;
+        let mut error: Option<String> = None;
+        for every in Every::ALL {
+            let fresh = central_banks::batch(bank, every).map(|s| h.updated_at(s.id)).max();
+            if now - fresh.unwrap_or(0) < STALE_MS {
+                continue;
+            }
+            asked = true;
+            // From the series furthest behind; one with nothing
+            // stored makes it the whole history.
+            let latest: Option<Vec<String>> = central_banks::batch(bank, every)
+                .map(|s| h.latest(s.id).map(|o| o.date))
+                .collect();
+            let from = latest
+                .filter(|_| every == Every::Day)
+                .and_then(|dates| dates.into_iter().min())
+                .map(|d| add_days(&d, -60));
+            match central_banks::fetch(bank, every, from.as_deref()) {
+                Ok(found) => {
+                    for (s, obs) in found {
+                        h.store(s.id, &obs, now)?;
+                        done += 1;
+                    }
+                }
+                Err(e) => error = error.or(Some(e.to_string())),
+            }
+        }
+        if asked {
+            h.record_sync(bank.source_id(), error.is_none(), error.as_deref());
+        }
+    }
     Ok(done)
 }
 
@@ -4183,13 +4311,33 @@ mod tests {
         }
     }
 
+    #[test]
+    fn central_banks_export_with_their_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_central_banks_catalog().unwrap();
+        h.register_central_banks_catalog().unwrap();
+        assert_eq!(h.series_count(), central_banks::CATALOG.len());
+        h.store("BOE:RATE", &[obs("2026-12-23", 4.0, None)], 100).unwrap();
+        h.store("BOC:RATE", &[obs("2026-12-23", 2.75, None)], 100).unwrap();
+        let csv = h.export_csv().unwrap();
+        for text in [
+            "BOE:RATE,2026-12-23,4",
+            "BOC:RATE,2026-12-23,2.75",
+            "Open Government Licence",
+            "Source: Bank of Canada",
+        ] {
+            assert!(csv.contains(text), "{text}: {csv}");
+        }
+    }
+
     /// The launch: every source registers on its own thread, on a
     /// database that doesn't exist yet. None may lose its turn.
     #[test]
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 7] = [
+        let registrations: [fn(&mut History) -> Result<()>; 8] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -4197,6 +4345,7 @@ mod tests {
             History::register_bis_catalog,
             History::register_deribit_catalog,
             History::register_risk_catalog,
+            History::register_central_banks_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -4217,6 +4366,7 @@ mod tests {
             "BIS:TC_ES",
             "DERIBIT:BTC_DVOL",
             "GPR:ES",
+            "BOC:RATE",
         ] {
             let n: i64 = h
                 .conn()
