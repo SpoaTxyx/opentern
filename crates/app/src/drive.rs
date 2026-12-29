@@ -4955,17 +4955,14 @@ mod formula_tests {
         let has = |row: &[String], t: &str| row.iter().any(|x| x == t);
         let bar = |d: &mut Driver| d.all_texts().iter().any(|(t, _)| t.contains("Indicators"));
         let r = row(&mut d);
-        assert!(has(&r, "First") && has(&r, "Second") && !has(&r, "Market map"), "{r:?}");
+        assert!(has(&r, "First") && has(&r, "Second") && !has(&r, "Heatmap"), "{r:?}");
         assert!(bar(&mut d));
 
         let at = section_rect(&d, Section::Research).center();
         d.click(at);
         assert_eq!(d.app.section(), Section::Research);
         let r = row(&mut d);
-        assert!(
-            has(&r, "Market map") && has(&r, "Markets") && !has(&r, "First"),
-            "{r:?}"
-        );
+        assert!(has(&r, "Heatmap") && has(&r, "Markets") && !has(&r, "First"), "{r:?}");
         assert!(!bar(&mut d), "the chart's bar is only in Charts");
         // Research's own pages are its windows too.
         let at = second_row(&mut d, "Macro");
