@@ -411,6 +411,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Deribit market data, personal use only: stored locally, no export or redistribution.",
             ),
         },
+        "BW" => provenance(
+            "Manual record",
+            &sym.id,
+            Delay::Scheduled,
+            "value",
+            "daily (manual)",
+            "not seasonally adjusted",
+            "Values transcribed or imported by the owner from their own CSV, stored only on this computer, personal only, never exported. Blockworks values keep Source: Blockworks; nothing is downloaded from Blockworks.",
+        ),
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -532,6 +541,22 @@ fn yahoo(sym: &Symbol) -> Provenance {
     )
 }
 
+/// The prefixes of series kept in the local history database.
+/// The chart's provider (`hub::provider_for`) and the instrument's
+/// kind both read this one list: when each had its own, INE: and
+/// BDE: series fell through to Yahoo and never charted.
+const LOCAL_SERIES: &[&str] = &[
+    "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
+    "DERIBIT",
+];
+
+/// Whether a symbol's points come from the local history database.
+/// `NYFED:REC_PROB` is derived and stored there; `NYFED:EFFR` is
+/// live and is not.
+pub fn is_local_series(sym: &Symbol) -> bool {
+    sym.id == nyfed::REC_PROB_ID || LOCAL_SERIES.contains(&sym.exchange())
+}
+
 /// A traded symbol as a registered instrument.
 pub fn instrument_for(sym: &Symbol) -> Instrument {
     Instrument {
@@ -545,27 +570,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if sym.id == nyfed::REC_PROB_ID
-            || matches!(
-                sym.exchange(),
-                "FRED"
-                    | "ECB"
-                    | "ESTAT"
-                    | "INE"
-                    | "BDE"
-                    | "CM"
-                    | "BGEO"
-                    | "LLAMA"
-                    | "EIA"
-                    | "UST"
-                    | "FD"
-                    | "IMF"
-                    | "CQ"
-                    | "COT"
-                    | "BIS"
-                    | "DERIBIT"
-            )
-        {
+        } else if is_local_series(sym) {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -652,6 +657,27 @@ pub fn defi_catalog() -> Vec<Instrument> {
             Instrument {
                 id: sym.id.clone(),
                 name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The manually recorded series (`BW:…`) already in the
+/// local database, as registered instruments for search,
+/// charts and ratio legs. Empty until the owner records one.
+pub fn manual_catalog() -> Vec<Instrument> {
+    let Ok(h) = crate::history::History::open() else {
+        return Vec::new();
+    };
+    h.manual_series()
+        .into_iter()
+        .map(|(id, name)| {
+            let sym = Symbol::bare(&id);
+            Instrument {
+                id: sym.id.clone(),
+                name,
                 kind: InstrumentKind::MacroSeries,
                 provenance: provenance_for(&sym),
             }
@@ -979,7 +1005,7 @@ mod tests {
     #[test]
     fn defi_catalog_registers_with_provenance() {
         let cat = defi_catalog();
-        assert_eq!(cat.len(), 4);
+        assert_eq!(cat.len(), 75);
         let tvl = cat.iter().find(|i| i.id == "LLAMA:TVL").unwrap();
         assert_eq!(tvl.kind, InstrumentKind::MacroSeries);
         assert_eq!(tvl.provenance.provider, "DeFiLlama");

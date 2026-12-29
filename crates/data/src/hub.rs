@@ -729,25 +729,7 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
-    if sym.id == crate::nyfed::REC_PROB_ID
-        || matches!(
-            sym.exchange(),
-            "FRED"
-                | "ECB"
-                | "ESTAT"
-                | "CM"
-                | "BGEO"
-                | "LLAMA"
-                | "EIA"
-                | "UST"
-                | "FD"
-                | "IMF"
-                | "CQ"
-                | "COT"
-                | "BIS"
-                | "DERIBIT"
-        )
-    {
+    if crate::registry::is_local_series(sym) {
         // A macro series charts from the local historical database
         // (and can be a ratio's leg); no network on this path. The
         // derived NYFED:REC_PROB charts the same way; NYFED:EFFR
@@ -2423,6 +2405,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             ..Symbol::bare(&i.id)
         }));
         known.extend(crate::registry::defi_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::manual_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,
             timezone: "UTC".into(),

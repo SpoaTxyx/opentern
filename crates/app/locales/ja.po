@@ -917,6 +917,12 @@ msgstr "黒人意識の日"
 msgid "Blank chart"
 msgstr "空のチャート"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr "Blockworks Intel は無料アカウントでその公式サイトで読みます。これらのリンクはブラウザで開き、Blockworks からは何もダウンロードも保存もされません（規約は社内利用のみを許可し、無料データ API はありません）。ここでの同等の系列は DeFiLlama 由来です（LLAMA:FEE_…、LLAMA:REV_…、LLAMA:STABLE_…）。自分で転記した値や自分の CSV からインポートした値は、以下に BW: 系列として記録できます。ローカルのみで、決してエクスポートされず、Blockworks の値は Source: Blockworks を保持します。"
+
+msgid "Blockworks · dashboards and manual record"
+msgstr "Blockworks · ダッシュボードと手動記録"
+
 msgid "Blue"
 msgstr "青"
 
@@ -1718,6 +1724,9 @@ msgstr "{file}を読み込めません: {e}"
 msgid "Couldn't rename it: {e}"
 msgstr "名前を変更できません: {e}"
 
+msgid "Couldn't save"
+msgstr "保存できませんでした"
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "チャンネルをキーチェーンに保存できませんでした: {e}"
@@ -1910,13 +1919,16 @@ msgid "Daily"
 msgstr "日次"
 
 msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
-msgstr "無料キーで使うCryptoQuant BasicのBTC/ETH日次ファンディング、建玉、清算（CQ:）と、指数、金利、為替、エネルギー、金属、ビットコインの週次CFTC COT投機ポジション（COT:）。無期限先物の価格は取引所のシンボルのままです"
+msgstr "無料キーで使うCryptoQuant BasicのBTC/ETH日次ファンディング、オープンインタレスト、清算（CQ:）と、指数、金利、為替、エネルギー、金属、ビットコインの週次CFTC COT投機ポジション（COT:）。無期限先物の価格は取引所のシンボルのままです"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "主要ペアのECB日次参考レート、クロスはローカルで算出。取引可能な価格ではありません"
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "通貨ペアの日足に実体が戻り、4時間足は月曜も含め毎日ニューヨーク時間17時から始まります。"
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr "ダッシュボードのリンク。1 行に 1 つ、ラベル | URL の形式（Blockworks の URL のみ）："
 
 msgid "Dashed"
 msgstr "破線"
@@ -3135,6 +3147,12 @@ msgstr "インポート完了"
 msgid "Import from {0}"
 msgstr "{0}からインポート"
 
+msgid "Import manual rows"
+msgstr "手動行をインポート"
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr "手動行を {n} 件インポートしました。BW: を検索してグラフ化してください。"
+
 msgid "Importing"
 msgstr "インポート中"
 
@@ -3578,6 +3596,9 @@ msgstr "マーカー付きライン"
 msgid "Linear Regression Channel"
 msgstr "線形回帰チャネル"
 
+msgid "Links saved."
+msgstr "リンクを保存しました。"
+
 msgid "Lips"
 msgstr "リップス"
 
@@ -3856,6 +3877,9 @@ msgstr "プリセットを管理"
 
 msgid "Manila"
 msgstr "マニラ"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr "手動記録：CSV 行を BW:系列,YYYY-MM-DD,値,メモ の形式で貼り付けてインポートします。系列と日付が重複する場合は最後の行が残ります。"
 
 msgid "Map"
 msgstr "マップ"
@@ -5947,6 +5971,9 @@ msgstr "インジケーターテンプレートを保存"
 
 msgid "Save layout"
 msgstr "レイアウトを保存"
+
+msgid "Save links"
+msgstr "リンクを保存"
 
 msgid "Save template as"
 msgstr "テンプレートとして保存"
@@ -8482,6 +8509,9 @@ msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
 
 msgid "{ready} of {total} doors open"
 msgstr "{total}件中{ready}件が開いています"
+
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr "{rows} 行の準備完了、{bad} 行が不正"
 
 #, message
 msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."

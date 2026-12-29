@@ -917,6 +917,12 @@ msgstr "अश्वेत चेतना दिवस"
 msgid "Blank chart"
 msgstr "खाली चार्ट"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr "Blockworks Intel आपके मुफ़्त खाते के साथ उसकी अपनी साइट पर पढ़ा जाता है: ये लिंक आपके ब्राउज़र में खुलते हैं, और Blockworks से कुछ भी डाउनलोड या संग्रहीत नहीं होता (उसकी शर्तें केवल आंतरिक व्यावसायिक उपयोग की अनुमति देती हैं, बिना मुफ़्त डेटा API के)। यहाँ समकक्ष श्रृंखलाएँ DeFiLlama से आती हैं (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…)। जो मान आप स्वयं लिखते हैं, या अपने CSV से आयात करते हैं, उन्हें नीचे BW: श्रृंखला के रूप में दर्ज किया जा सकता है: केवल स्थानीय, कभी निर्यात नहीं, और Blockworks मान Source: Blockworks रखते हैं।"
+
+msgid "Blockworks · dashboards and manual record"
+msgstr "Blockworks · डैशबोर्ड और मैनुअल रिकॉर्ड"
+
 msgid "Blue"
 msgstr "नीला"
 
@@ -1718,6 +1724,9 @@ msgstr "{file} नहीं पढ़ी जा सकी: {e}"
 msgid "Couldn't rename it: {e}"
 msgstr "नाम नहीं बदला जा सका: {e}"
 
+msgid "Couldn't save"
+msgstr "सहेजा नहीं जा सका"
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "चैनल आपके कीचेन में सहेजा नहीं जा सका: {e}"
@@ -1917,6 +1926,9 @@ msgstr "मुख्य जोड़ों के लिए दैनिक ECB 
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "करेंसी की दैनिक कैंडल में फिर से बॉडी दिखती है, और 4 घंटे की कैंडल हर दिन, सोमवार को भी, न्यूयॉर्क के शाम 5 बजे से शुरू होती हैं।"
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr "डैशबोर्ड लिंक, प्रति पंक्ति एक, लेबल | URL के रूप में (केवल Blockworks URL):"
 
 msgid "Dashed"
 msgstr "डैश वाली"
@@ -3135,6 +3147,12 @@ msgstr "आयात पूरा"
 msgid "Import from {0}"
 msgstr "{0} से आयात"
 
+msgid "Import manual rows"
+msgstr "मैनुअल पंक्तियाँ आयात करें"
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr "{n} मैनुअल पंक्तियाँ आयात हुईं। उन्हें चार्ट करने के लिए BW: खोजें।"
+
 msgid "Importing"
 msgstr "आयात हो रहा है"
 
@@ -3578,6 +3596,9 @@ msgstr "मार्कर वाली रेखा"
 msgid "Linear Regression Channel"
 msgstr "रैखिक प्रतिगमन चैनल"
 
+msgid "Links saved."
+msgstr "लिंक सहेजे गए।"
+
 msgid "Lips"
 msgstr "लिप्स"
 
@@ -3856,6 +3877,9 @@ msgstr "प्रीसेट प्रबंधित करें"
 
 msgid "Manila"
 msgstr "मनीला"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr "मैनुअल रिकॉर्ड: CSV पंक्तियाँ BW:श्रृंखला,YYYY-MM-DD,मान,नोट के रूप में चिपकाकर आयात करें। दोहरी श्रृंखला और तिथि पर अंतिम पंक्ति रहती है।"
 
 msgid "Map"
 msgstr "मानचित्र"
@@ -5947,6 +5971,9 @@ msgstr "इंडिकेटर टेम्पलेट सहेजें"
 
 msgid "Save layout"
 msgstr "लेआउट सहेजें"
+
+msgid "Save links"
+msgstr "लिंक सहेजें"
 
 msgid "Save template as"
 msgstr "टेम्पलेट इस नाम से सहेजें"
@@ -8482,6 +8509,9 @@ msgstr "चार्ट के {n} बार पर {combos} संयोजन�
 
 msgid "{ready} of {total} doors open"
 msgstr "{total} में से {ready} दरवाज़े खुले"
+
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr "{rows} पंक्तियाँ तैयार, {bad} खराब पंक्तियाँ"
 
 #, message
 msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."

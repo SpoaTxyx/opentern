@@ -71,6 +71,12 @@ pub struct Providers {
     cryptoquant_key: String,
     /// Live DexScreener pair search (no key, nothing stored).
     dex_query: String,
+    /// Editable Blockworks dashboard links (`Label | URL`).
+    bw_links: String,
+    /// Manual `BW:` CSV being pasted for import.
+    bw_csv: String,
+    /// Result of the last manual import / link save.
+    bw_msg: String,
     dex: Arc<Mutex<DexSearch>>,
     td_query: String,
     td: Arc<Mutex<TdSearch>>,
@@ -317,6 +323,20 @@ impl App {
             eia_key: String::new(),
             cryptoquant_key: String::new(),
             dex_query: String::new(),
+            bw_links: {
+                let saved = v("blockworks_links");
+                if saved.trim().is_empty() {
+                    opentern_data::defi::BLOCKWORKS_LINKS
+                        .iter()
+                        .map(|(label, url)| format!("{label} | {url}"))
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                } else {
+                    saved
+                }
+            },
+            bw_csv: String::new(),
+            bw_msg: String::new(),
             dex: Default::default(),
             td_query: String::new(),
             td: Default::default(),
@@ -403,7 +423,7 @@ impl Providers {
             egui::ScrollArea::vertical()
                 .auto_shrink([false, true])
                 .max_height(max_h)
-                .show(ui, |ui| self.fields(ui, t));
+                .show(ui, |ui| self.fields(ui, t, app));
             if !self.error.is_empty() {
                 ui.add_space(4.0);
                 ui.label(egui::RichText::new(trm(&self.error)).color(t.neg));
@@ -479,7 +499,7 @@ impl Providers {
     }
 
     /// The form's sections (shared by the dialog and the Settings page).
-    fn fields(&mut self, ui: &mut Ui, t: &Theme) {
+    fn fields(&mut self, ui: &mut Ui, t: &Theme, app: &mut App) {
         self.start_check(ui.ctx());
         self.catalogue(ui, t);
         // Labels take less room when the form is narrow (Settings beside
@@ -634,6 +654,7 @@ impl Providers {
             secret_field(ui, &mut self.cryptoquant_key, self.have[10], "")
         });
         self.dex_section(ui, t);
+        self.blockworks_section(ui, t, app);
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -679,7 +700,7 @@ impl Providers {
             self.eia_key.clone(),
             self.cryptoquant_key.clone(),
         );
-        self.fields(ui, t);
+        self.fields(ui, t, app);
         if let Some(sym) = self.pending_open.take() {
             app.chart.tf = opentern_core::Timeframe::parse("1D").expect("valid");
             app.open_symbol(sym);
@@ -1099,6 +1120,79 @@ impl Providers {
                     note(ui, t, &parts.join(" · "));
                 }
             }
+        }
+    }
+
+    /// Blockworks: links to its dashboards in the system
+    /// browser (the owner's free account, read on its own
+    /// site) and the manual `BW:` record. Nothing is scraped,
+    /// downloaded or stored from Blockworks: its terms licence
+    /// data for internal business use with deletion on
+    /// termination, and the free account has no CSV or data
+    /// API. Values the owner transcribes or imports from
+    /// their own CSV stay local, personal only, never exported.
+    fn blockworks_section(&mut self, ui: &mut Ui, t: &Theme, app: &mut App) {
+        super::section_beta(ui, t, tr("Blockworks · dashboards and manual record"));
+        note(
+            ui,
+            t,
+            tr(
+                "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks.",
+            ),
+        );
+        ui.horizontal_wrapped(|ui| {
+            for (label, url) in opentern_data::defi::parse_blockworks_links(&self.bw_links) {
+                if crate::widgets::secondary(ui, &label).clicked() {
+                    crate::app::open_url(&url);
+                }
+            }
+        });
+        note(
+            ui,
+            t,
+            tr("Dashboard links, one per line as Label | URL (Blockworks URLs only):"),
+        );
+        ui.add(
+            crate::widgets::area(&mut self.bw_links)
+                .desired_rows(4)
+                .desired_width(ui.available_width()),
+        );
+        if crate::widgets::secondary(ui, tr("Save links")).clicked() {
+            match app.store.set_value("blockworks_links", self.bw_links.trim()) {
+                Ok(()) => self.bw_msg = tr("Links saved.").to_string(),
+                Err(e) => self.bw_msg = format!("{}: {e}", tr("Couldn't save")),
+            }
+        }
+        note(
+            ui,
+            t,
+            tr(
+                "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line.",
+            ),
+        );
+        ui.add(
+            crate::widgets::area(&mut self.bw_csv)
+                .hint_text("BW:ETF_BTC_FLOW,2026-12-28,123456789,Source: Blockworks")
+                .desired_rows(4)
+                .desired_width(ui.available_width()),
+        );
+        let (rows, bad) = opentern_data::defi::parse_manual_csv(&self.bw_csv);
+        if !self.bw_csv.trim().is_empty() {
+            note(
+                ui,
+                t,
+                &trf!("{rows} rows ready, {bad} bad lines", rows = rows.len(), bad = bad.len()),
+            );
+        }
+        if crate::widgets::secondary(ui, tr("Import manual rows")).clicked() && !rows.is_empty() {
+            let result = opentern_data::history::History::open().and_then(|mut h| h.store_manual(&rows));
+            self.bw_msg = match result {
+                Ok(n) => trf!("Imported {n} manual rows. Search BW: to chart them.", n = n),
+                Err(e) => format!("{}: {e}", tr("Couldn't import")),
+            };
+        }
+        if !self.bw_msg.is_empty() {
+            note(ui, t, &self.bw_msg.clone());
         }
     }
 

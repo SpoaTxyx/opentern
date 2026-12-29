@@ -148,6 +148,14 @@ impl History {
                 last_ok_ms INTEGER NOT NULL DEFAULT 0,
                 last_error TEXT
             );
+            CREATE TABLE IF NOT EXISTS manual_observations (
+                series_id TEXT NOT NULL,
+                date TEXT NOT NULL,
+                value REAL NOT NULL,
+                note TEXT NOT NULL DEFAULT '',
+                entered_at INTEGER NOT NULL,
+                PRIMARY KEY (series_id, date)
+            );
             CREATE TABLE IF NOT EXISTS releases (
                 date TEXT NOT NULL,
                 name TEXT NOT NULL,
@@ -363,6 +371,84 @@ impl History {
         }
         sync_od_catalog(&tx, defi::LLAMA_CATALOG.iter().map(|s| s.id).collect(), &["defillama"])?;
         tx.commit().map_err(db_err)
+    }
+
+    /// Stores manually recorded `BW:…` rows (transcribed by
+    /// the owner or imported from their own CSV): the series
+    /// row, the `manual_observations` audit row and the
+    /// observation itself, personal only and never exported.
+    /// Re-entering a (series, date) replaces it. Returns how
+    /// many rows were written.
+    pub fn store_manual(&mut self, rows: &[defi::ManualRow]) -> Result<usize> {
+        let now = crate::provider::now_ms();
+        {
+            let tx = self.conn.transaction().map_err(db_err)?;
+            seed_defi_sources(&tx)?;
+            for row in rows {
+                tx.execute(
+                    "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                     VALUES (?1, ?2, 'Manual record', ?3, 'daily', 'value', 0, 'Crypto DeFi', ?4)
+                     ON CONFLICT(id) DO UPDATE SET note = ?4",
+                    params![
+                        row.series_id,
+                        format!("{} (manual record)", row.series_id),
+                        "Manual record by the owner, personal use only; local storage only, no export or redistribution. Blockworks values keep Source: Blockworks.",
+                        row.note
+                    ],
+                )
+                .map_err(db_err)?;
+                tx.execute(
+                    "INSERT INTO manual_observations (series_id, date, value, note, entered_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5)
+                     ON CONFLICT(series_id, date) DO UPDATE SET
+                         value = ?3, note = ?4, entered_at = ?5",
+                    params![row.series_id, row.date, row.value, row.note, now],
+                )
+                .map_err(db_err)?;
+            }
+            // Keep every manual series already registered:
+            // sync_od_catalog retires what it is not given.
+            let mut stmt = tx
+                .prepare("SELECT id FROM series WHERE id LIKE 'BW:%'")
+                .map_err(db_err)?;
+            let mut owned: Vec<String> = stmt
+                .query_map([], |r| r.get::<_, String>(0))
+                .map_err(db_err)?
+                .flatten()
+                .collect();
+            drop(stmt);
+            owned.extend(rows.iter().map(|r| r.series_id.clone()));
+            owned.sort_unstable();
+            owned.dedup();
+            sync_od_catalog(&tx, owned.iter().map(String::as_str).collect(), &["manual"])?;
+            tx.commit().map_err(db_err)?;
+        }
+        for row in rows {
+            self.store(
+                &row.series_id,
+                &[Observation {
+                    date: row.date.clone(),
+                    value: row.value,
+                    published: None,
+                }],
+                now,
+            )?;
+        }
+        Ok(rows.len())
+    }
+
+    /// The manually recorded series (`BW:…`) with their names,
+    /// for search and charts.
+    pub fn manual_series(&self) -> Vec<(String, String)> {
+        let Ok(mut stmt) = self
+            .conn
+            .prepare("SELECT id, name FROM series WHERE id LIKE 'BW:%' ORDER BY id")
+        else {
+            return Vec::new();
+        };
+        stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+            .map(|rows| rows.flatten().collect())
+            .unwrap_or_default()
     }
 
     /// Registers the EIA energy catalogue the same way,
@@ -1317,13 +1403,18 @@ fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
             ('defillama', 'DeFiLlama', 'DeFiLlama', 'api_free_key',
              'https://defillama.com', 'public_no_key', 0, 'free', 'active',
              NULL, 'defillama', 'defillama',
-             '4 series diarias DeFi en history.db legacy; id legacy = simbolo (LLAMA:TVL); sin clave.',
+             'Series diarias DeFi (TVL, stablecoins, fees/revenue/holders) en history.db legacy; id legacy = simbolo (LLAMA:TVL); sin clave.',
              '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
             ('dexscreener', 'DexScreener', 'DexScreener', 'api_free_key',
              'https://dexscreener.com', 'public_no_key', 0, 'free', 'active',
              NULL, 'dexscreener', 'dexscreener',
              'Busqueda de pares DEX en vivo en Ajustes; sin series, nada se guarda.',
-             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z');
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
+            ('manual', 'Manual record (BW:)', 'Owner', 'manual',
+             'https://app.blockworks.com/', 'manual', 0, 'free', 'active',
+             NULL, 'blockworks', 'manual',
+             'Valores transcritos o CSV propio del dueno (BW:...); solo local, personal, sin exportar. Enlaces Blockworks sin descargar ni guardar datos suyos.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
          INSERT OR IGNORE INTO od_source_terms
             (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
              personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
@@ -1348,7 +1439,19 @@ fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
                 'DexScreener.',
                 'sin_almacenamiento_solo_en_vivo',
                 'Sin clave, busqueda de pares 300 peticiones/minuto. Uso personal permitido; no revender ni dar acceso a terceros ni producto competidor directo. Archivo no concedido expresamente: solo en vivo, nada se guarda.'
-         FROM od_source WHERE code = 'dexscreener';",
+         FROM od_source WHERE code = 'dexscreener';
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Registro manual del dueno (comprobado 2026-12-28)',
+                'https://blockworks.com/terms', '2026-12-02T00:00:00Z', '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'Manual record; Blockworks values transcribed by the owner keep Source: Blockworks.',
+                'solo_base_local_personal',
+                'Blockworks no concede API gratuita ni archivo: solo enlaces a su web con la cuenta gratuita y valores que el dueno transcriba o importe de su propio CSV. Personal, sin exportar ni redistribuir.'
+         FROM od_source WHERE code = 'manual';",
     )
     .map_err(db_err)
 }
@@ -1756,7 +1859,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'DERIBIT:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1776,6 +1879,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'imf' THEN 'personal_only'
                      WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
                      WHEN src.code = 'deribit' THEN 'personal_only'
+                     WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
                      WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 0 ELSE 1 END,
@@ -1800,6 +1904,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
+                     WHEN ls.id LIKE 'BW:%' THEN 'manual'
                      WHEN ls.id LIKE 'EIA:%' THEN 'eia'
                      WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
                      WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
@@ -2230,20 +2335,31 @@ pub fn update_bgeometrics(key: &str) -> Result<usize> {
 }
 
 /// Updates the DeFiLlama catalogue (no key) if stale: one
-/// spaced request per series, the whole daily history each
-/// time (a few thousand points; the upsert deduplicates by
-/// period, so revisions land and nothing duplicates). At most
-/// twice a day per series, the same gate as Europe. A failure
-/// on one series is recorded and does not stop the rest.
-/// Runs on the caller's thread.
+/// spaced request per fetched series, the whole daily history
+/// each time (the upsert deduplicates by period, so revisions
+/// land and nothing duplicates). The original four series run
+/// at most twice a day; fees/revenue/holders and
+/// stablecoin-by-chain series at most once a day, and derived
+/// series are computed locally from the stored legs after the
+/// fetch. A 429/limiting reply stops the run; another failure
+/// is recorded and does not stop the rest. Runs on the
+/// caller's thread.
 pub fn update_defillama() -> Result<usize> {
     let mut h = History::open()?;
     h.register_defi_catalog()?;
     let now = crate::provider::now_ms();
     let mut done = 0;
     let mut error: Option<String> = None;
-    for s in defi::LLAMA_CATALOG {
-        if now - h.updated_at(s.id) < STALE_MS {
+    for s in defi::LLAMA_CATALOG.iter().filter(|s| !defi::is_derived(s)) {
+        let gate = if matches!(
+            s.id,
+            "LLAMA:TVL" | "LLAMA:TVL_ETH" | "LLAMA:STABLE_MCAP" | "LLAMA:STABLE_ETH"
+        ) {
+            STALE_MS
+        } else {
+            24 * 3_600_000
+        };
+        if now - h.updated_at(s.id) < gate {
             continue;
         }
         match defi::fetch_defillama(s) {
@@ -2252,9 +2368,30 @@ pub fn update_defillama() -> Result<usize> {
                 done += 1;
             }
             Ok(_) => error = Some(format!("DeFiLlama returned no observations for {}", s.id)),
-            Err(e) => error = Some(e.to_string()),
+            Err(e) => {
+                let message = e.to_string();
+                let stop = message.contains("limiting requests");
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
         }
         std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    // Derived locally, in catalogue order (aggregates before
+    // their means and ratios): legs are read back from the
+    // database, so a partial fetch still derives what it can.
+    for s in defi::LLAMA_CATALOG.iter().filter(|s| defi::is_derived(s)) {
+        let legs: Vec<Vec<Observation>> = defi::derived_legs(s.metric)
+            .iter()
+            .map(|id| h.observations(id))
+            .collect();
+        let obs = defi::derive(s.metric, &legs);
+        if !obs.is_empty() {
+            h.store(s.id, &obs, now + 1)?;
+            done += 1;
+        }
     }
     h.record_sync("defillama", error.is_none(), error.as_deref());
     Ok(done)
@@ -3239,6 +3376,49 @@ mod tests {
             )
             .unwrap();
         assert_eq!(dex_series, 0);
+    }
+
+    #[test]
+    fn manual_bw_rows_store_dedupe_and_never_export() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        let rows = vec![
+            defi::ManualRow {
+                series_id: "BW:ETF_FLOW".into(),
+                date: "2026-12-27".into(),
+                value: 100.0,
+                note: "Source: Blockworks".into(),
+            },
+            defi::ManualRow {
+                series_id: "BW:ETF_FLOW".into(),
+                date: "2026-12-28".into(),
+                value: 200.0,
+                note: "Source: Blockworks".into(),
+            },
+        ];
+        assert_eq!(h.store_manual(&rows).unwrap(), 2);
+        // Re-entering a date replaces it, in both tables.
+        let again = vec![defi::ManualRow {
+            value: 150.0,
+            ..rows[0].clone()
+        }];
+        assert_eq!(h.store_manual(&again).unwrap(), 1);
+        let obs = h.observations("BW:ETF_FLOW");
+        assert_eq!(obs.len(), 2);
+        assert_eq!(obs[0].value, 150.0);
+        assert_eq!(h.manual_series().len(), 1);
+        let (class, personal, export): (String, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT s.licence_class, s.personal_only, s.export_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'BW:ETF_FLOW' AND src.code = 'manual'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!((class.as_str(), personal, export), ("personal_only", 1, 0));
+        assert!(!h.export_csv().unwrap().contains("BW:ETF_FLOW"));
     }
 
     #[test]
