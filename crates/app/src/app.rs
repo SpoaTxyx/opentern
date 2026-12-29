@@ -355,10 +355,15 @@ impl App {
             .and_then(|j| crate::workspaces::LayoutSet::parse(&j))
             .is_none();
         let chart = {
-            // A brand-new workspace: Bitcoin hourly with volume, in the
-            // app's chart look (Settings → Chart).
-            let btc = opentern_core::starter_watchlist().remove(0);
-            let mut c = Chart::new(1, btc, Timeframe::parse("1h").expect("valid"));
+            // A brand-new workspace: an hourly chart with volume and no
+            // symbol, for the person to pick theirs, in the app's chart look
+            // (Settings → Chart). Demo mode shows Bitcoin.
+            let symbol = if demo {
+                opentern_core::starter_watchlist().remove(0)
+            } else {
+                Symbol::bare("")
+            };
+            let mut c = Chart::new(1, symbol, Timeframe::parse("1h").expect("valid"));
             if let Some(s) = app_chart_look(&store) {
                 c.style = s;
                 c.apply_timezone();
@@ -518,6 +523,9 @@ impl App {
             Some(r) => Some(r),
             None => crate::workspaces::migrate(&mut app.store, app.layout_id),
         };
+        if !demo {
+            crate::workspaces::clear_starter_chart(&mut app.store);
+        }
         if !rows.is_some_and(|r| app.install_rows(r)) {
             app.layout_drawings = app.legacy_drawings();
             app.load_drawings();
