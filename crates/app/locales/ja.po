@@ -3029,6 +3029,9 @@ msgstr ""
 msgid "Each symbol's own"
 msgstr "各銘柄の通貨"
 
+msgid "Each year's figure comes out the summer after."
+msgstr ""
+
 msgid "Early May Bank Holiday"
 msgstr "5月初旬の銀行休業日"
 
@@ -3761,10 +3764,10 @@ msgstr ""
 msgid "Free to use and keep, citing the USDA."
 msgstr ""
 
-msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
+msgid "Free to use and keep, citing the World Bank."
 msgstr ""
 
-msgid "Free to use and keep, citing the source (CC BY 4.0), except figures from third parties."
+msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
 msgstr ""
 
 msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Terms of Use at newyorkfed.org, which doesn't endorse this app."
@@ -5175,9 +5178,6 @@ msgstr ""
 
 msgid "Long-term debt to equity"
 msgstr "長期負債の対自己資本比"
-
-msgid "Long-term figures by country: size of the stock market, credit, reserves and public debt"
-msgstr ""
 
 msgid "Longs liquidated"
 msgstr "ロングの清算"
@@ -8819,6 +8819,9 @@ msgstr "ストキャスティクスモメンタム指数"
 msgid "Stochastic RSI"
 msgstr "ストキャスティクスRSI"
 
+msgid "Stock market to GDP"
+msgstr "株式時価総額の対GDP比"
+
 msgid "Stock markets"
 msgstr "株式市場"
 
@@ -10627,11 +10630,11 @@ msgstr "{0}までの年度"
 msgid "Yearly"
 msgstr "年次"
 
+msgid "Yearly figures by country, some since 1960: size of the stock market, growth, credit, reserves and trade"
+msgstr ""
+
 msgid "Yearly return on your money"
 msgstr "資金の年間リターン"
-
-msgid "Yearly, 1 or 2 years late."
-msgstr ""
 
 msgid "Years"
 msgstr "年次"
@@ -11251,7 +11254,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

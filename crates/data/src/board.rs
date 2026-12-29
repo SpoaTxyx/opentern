@@ -179,6 +179,8 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
         "weekly" => 21,
         "monthly" => 100,
         "quarterly" => 230,
+        // A year is dated on its first day and comes out the summer after.
+        "annual" => 930,
         _ => 550,
     };
     Some(Reading {

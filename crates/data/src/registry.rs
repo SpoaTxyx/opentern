@@ -25,6 +25,7 @@ use crate::oecd;
 use crate::onchain;
 use crate::risk;
 use crate::treasury;
+use crate::world_bank;
 use opentern_core::Symbol;
 use opentern_core::instrument::{Delay, Instrument, InstrumentKind, Provenance};
 
@@ -422,6 +423,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             "not adjusted",
             fear_greed::LICENCE,
         ),
+        "WB" => provenance(
+            world_bank::SOURCE,
+            &sym.id,
+            Delay::Scheduled,
+            world_bank::series(&sym.id).map_or("", |s| s.indicator.units),
+            world_bank::FREQUENCY,
+            "not adjusted",
+            world_bank::LICENCE,
+        ),
         "OECD" => provenance(
             oecd::SOURCE,
             &sym.id,
@@ -631,7 +641,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "FNG",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -988,6 +998,20 @@ pub fn fear_greed_catalog() -> Vec<Instrument> {
     }]
 }
 
+/// The World Bank's yearly figures (`WB:ES_MARKET_CAP`), for search,
+/// charts and ratio legs.
+pub fn world_bank_catalog() -> Vec<Instrument> {
+    world_bank::CATALOG
+        .iter()
+        .map(|s| Instrument {
+            id: s.id.clone(),
+            name: s.name.clone(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(&s.id)),
+        })
+        .collect()
+}
+
 /// The OECD's cycle gauges (`OECD:ES_CLI`),
 /// for search, charts and ratio legs.
 pub fn oecd_catalog() -> Vec<Instrument> {
@@ -1030,6 +1054,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(central_banks_catalog())
         .chain(bls_catalog())
         .chain(oecd_catalog())
+        .chain(world_bank_catalog())
         .chain(fear_greed_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
@@ -1038,6 +1063,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         // it means nothing, so only the window statistics are offered.
         let signed = base.id.starts_with("COT:")
             || base.id.starts_with("OECD:")
+            || (base.id.starts_with("WB:") && base.provenance.units.starts_with("percent"))
             || base.id == fear_greed::ID
             || base.id.starts_with("OFR:")
             || base.id.ends_with("_YOY")
@@ -1324,6 +1350,7 @@ mod tests {
             .chain(central_banks_catalog())
             .chain(bls_catalog())
             .chain(oecd_catalog())
+            .chain(world_bank_catalog())
             .chain(fear_greed_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
