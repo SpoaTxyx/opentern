@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3 meses"
+
 msgid "3-month Treasury"
 msgstr "Tesouro dos EUA de 3 meses"
 
@@ -382,6 +385,9 @@ msgstr "máximas de 52 semanas {0} · mínimas {1}"
 
 msgid "52-week low"
 msgstr "Mínima de 52 semanas"
+
+msgid "6 months"
+msgstr "6 meses"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -649,6 +655,9 @@ msgstr "Adelaide"
 
 msgid "Adjust prices for dividends"
 msgstr "Ajustar preços por dividendos"
+
+msgid "After"
+msgstr "Depois de"
 
 msgid "After drawing"
 msgstr "Depois de desenhar"
@@ -1568,6 +1577,9 @@ msgstr "Por moeda"
 
 msgid "By industry"
 msgstr "Por setor"
+
+msgid "By luck"
+msgstr "Por acaso"
 
 msgid "By type"
 msgstr "Por tipo"
@@ -4016,6 +4028,9 @@ msgstr "De um arquivo"
 msgid "From a high to the low after it"
 msgstr "De uma máxima até a mínima seguinte"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "Desde o dia em que passa a valer, e pelo menos um mês depois da anterior. Os números mensais contam mais ou menos desde a publicação"
+
 msgid "Frugal companies, Europe"
 msgstr "Que investem pouco, Europa"
 
@@ -4215,6 +4230,12 @@ msgstr "HORAS"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "Metade das vezes"
+
+msgid "Half the times it did better and half worse"
+msgstr "Metade das vezes foi melhor e metade pior"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
@@ -4498,6 +4519,9 @@ msgstr "Quanto o retorno oscila em um ano"
 msgid "How often"
 msgstr "Frequência"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "Com que frequência os mesmos dias, levados a outras datas, dão algo tão incomum. Abaixo de 5% e com cinco vezes ou mais, a mediana fica colorida"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
 
@@ -4776,6 +4800,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "Não aconteceu nos anos disponíveis"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5719,6 +5746,12 @@ msgstr "Período da mediana"
 
 msgid "Median P&L"
 msgstr "L&P mediano"
+
+msgid "Median a month later"
+msgstr "Mediana um mês depois"
+
+msgid "Median a year later"
+msgstr "Mediana um ano depois"
 
 msgid "Median abroad"
 msgstr "Mediana no exterior"
@@ -9613,6 +9646,9 @@ msgstr "O serviço de dados está limitando as solicitações. Nova tentativa em
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "O serviço de dados recusou a chave. Confira em Configurações → Provedores de dados."
 
+msgid "The day"
+msgstr "O dia"
+
 msgid "The download came through damaged. Try again."
 msgstr "O download chegou danificado. Tente de novo."
 
@@ -9636,6 +9672,9 @@ msgstr "O último download falhou"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "A última vez"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9824,6 +9863,12 @@ msgstr "Tempo esgotado"
 msgid "Timeframe"
 msgstr "Tempo gráfico"
 
+msgid "Times"
+msgstr "Vezes"
+
+msgid "Times it happened"
+msgstr "Vezes que aconteceu"
+
 msgid "Timezone"
 msgstr "Fuso horário"
 
@@ -9844,6 +9889,9 @@ msgstr "Hoje"
 
 msgid "Today's weight in the index"
 msgstr "Peso atual no índice"
+
+msgid "Together"
+msgstr "Juntas"
 
 msgid "Tokelau"
 msgstr "Tokelau"
@@ -10472,6 +10520,9 @@ msgstr "Usando o proxy do seu computador: {u}"
 msgid "Using {0}."
 msgstr "Usando {0}."
 
+msgid "Usual"
+msgstr "O habitual"
+
 msgid "Usual change"
 msgstr "Variação habitual"
 
@@ -10733,8 +10784,14 @@ msgstr "Ponderação"
 msgid "Welcome"
 msgstr "Bem-vindo"
 
+msgid "Went up"
+msgstr "Subiu"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "O que veio depois"
 
 msgid "What do you trade?"
 msgstr "O que você negocia?"
@@ -10783,6 +10840,9 @@ msgstr "Trigo, EUA"
 
 msgid "Wheat, world"
 msgstr "Trigo, mundo"
+
+msgid "When"
+msgstr "Quando"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11164,8 +11224,17 @@ msgstr "ex. Setup de swing"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "equiponderado {0} contra ponderado por tamanho {1}"
 
+msgid "falls at least"
+msgstr "cai pelo menos"
+
 msgid "from"
 msgstr "de"
+
+msgid "goes above"
+msgstr "passa acima de"
+
+msgid "goes below"
+msgstr "passa abaixo de"
 
 msgid "high"
 msgstr "máxima"
@@ -11185,8 +11254,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "em um dia"
+
 msgid "in a minute"
 msgstr "em um minuto"
+
+msgid "in a month"
+msgstr "em um mês"
+
+msgid "in a week"
+msgstr "em uma semana"
+
+msgid "in a year"
+msgstr "em um ano"
 
 msgid "in use"
 msgstr "em uso"
@@ -11239,6 +11320,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "sobe pelo menos"
+
 msgid "rows: {n}"
 msgstr "linhas: {n}"
 
@@ -11259,6 +11343,9 @@ msgstr "vs. SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "vs. SMA 50 %"
+
+msgid "what did it do:"
+msgstr "o que fez:"
 
 msgid "yearly change calculated here"
 msgstr "variação anual calculada aqui"
@@ -11312,6 +11399,12 @@ msgstr "{0} cópia"
 
 msgid "{0} days"
 msgstr "{0} dias"
+
+msgid "{0} days after"
+msgstr "{0} dias depois"
+
+msgid "{0} days before"
+msgstr "{0} dias antes"
 
 msgid "{0} dividend"
 msgstr "Dividendo de {0}"
@@ -11444,6 +11537,9 @@ msgstr "{0}, base {1}."
 
 msgid "{0}, by {1}"
 msgstr "{0}, por {1}"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}, de um mês antes a um ano depois"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}, com {1} movida {2} para a frente"
@@ -11728,99 +11824,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR de um dia"
-
-msgid "3 months"
-msgstr "3 meses"
-
-msgid "6 months"
-msgstr "6 meses"
-
-msgid "After"
-msgstr "Depois de"
-
-msgid "By luck"
-msgstr "Por acaso"
-
-msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
-msgstr "Desde o dia em que passa a valer, e pelo menos um mês depois da anterior. Os números mensais contam mais ou menos desde a publicação"
-
-msgid "Half the times"
-msgstr "Metade das vezes"
-
-msgid "Half the times it did better and half worse"
-msgstr "Metade das vezes foi melhor e metade pior"
-
-msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
-msgstr "Com que frequência os mesmos dias, levados a outras datas, dão algo tão incomum. Abaixo de 5% e com cinco vezes ou mais, a mediana fica colorida"
-
-msgid "It hasn't happened in the years there are"
-msgstr "Não aconteceu nos anos disponíveis"
-
-msgid "Median a month later"
-msgstr "Mediana um mês depois"
-
-msgid "Median a year later"
-msgstr "Mediana um ano depois"
-
-msgid "The day"
-msgstr "O dia"
-
-msgid "The last time"
-msgstr "A última vez"
-
-msgid "Times"
-msgstr "Vezes"
-
-msgid "Times it happened"
-msgstr "Vezes que aconteceu"
-
-msgid "Together"
-msgstr "Juntas"
-
-msgid "Usual"
-msgstr "O habitual"
-
-msgid "Went up"
-msgstr "Subiu"
-
-msgid "What came next"
-msgstr "O que veio depois"
-
-msgid "When"
-msgstr "Quando"
-
-msgid "falls at least"
-msgstr "cai pelo menos"
-
-msgid "goes above"
-msgstr "passa acima de"
-
-msgid "goes below"
-msgstr "passa abaixo de"
-
-msgid "in a day"
-msgstr "em um dia"
-
-msgid "in a month"
-msgstr "em um mês"
-
-msgid "in a week"
-msgstr "em uma semana"
-
-msgid "in a year"
-msgstr "em um ano"
-
-msgid "rises at least"
-msgstr "sobe pelo menos"
-
-msgid "what did it do:"
-msgstr "o que fez:"
-
-msgid "{0} days after"
-msgstr "{0} dias depois"
-
-msgid "{0} days before"
-msgstr "{0} dias antes"
-
-msgid "{0}, from a month before to a year after"
-msgstr "{0}, de um mês antes a um ano depois"

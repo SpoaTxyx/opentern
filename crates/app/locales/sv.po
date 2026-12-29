@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3 månader"
+
 msgid "3-month Treasury"
 msgstr "USA:s 3-månaders statspapper"
 
@@ -382,6 +385,9 @@ msgstr "52-veckors högsta {0} · lägsta {1}"
 
 msgid "52-week low"
 msgstr "52-veckorslägsta"
+
+msgid "6 months"
+msgstr "6 månader"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -649,6 +655,9 @@ msgstr "Adelaide"
 
 msgid "Adjust prices for dividends"
 msgstr "Justera priser för utdelningar"
+
+msgid "After"
+msgstr "Efter"
 
 msgid "After drawing"
 msgstr "Efter ritning"
@@ -1568,6 +1577,9 @@ msgstr "Per valuta"
 
 msgid "By industry"
 msgstr "Per bransch"
+
+msgid "By luck"
+msgstr "Av slump"
 
 msgid "By type"
 msgstr "Per typ"
@@ -4016,6 +4028,9 @@ msgstr "Från en fil"
 msgid "From a high to the low after it"
 msgstr "Från en topp till botten efter den"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "Från dagen då det börjar gälla, och minst en månad efter förra gången. Månadssiffror räknas ungefär från när de publiceras"
+
 msgid "Frugal companies, Europe"
 msgstr "Sparsamma bolag, Europa"
 
@@ -4215,6 +4230,12 @@ msgstr "TIMMAR"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "Hälften av gångerna"
+
+msgid "Half the times it did better and half worse"
+msgstr "Hälften av gångerna gick det bättre och hälften sämre"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
@@ -4498,6 +4519,9 @@ msgstr "Hur mycket avkastningen svänger på ett år"
 msgid "How often"
 msgstr "Hur ofta"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "Hur ofta samma dagar, flyttade till andra datum, ger något lika ovanligt. Under 5 % och med minst fem gånger visas medianen i färg"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
 
@@ -4776,6 +4800,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "Det har inte hänt under de år som finns"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5719,6 +5746,12 @@ msgstr "Medianlängd"
 
 msgid "Median P&L"
 msgstr "Medianresultat"
+
+msgid "Median a month later"
+msgstr "Median en månad senare"
+
+msgid "Median a year later"
+msgstr "Median ett år senare"
 
 msgid "Median abroad"
 msgstr "Median utomlands"
@@ -9613,6 +9646,9 @@ msgstr "Datatjänsten begränsar förfrågningarna. Nytt försök om {min} min."
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "Datatjänsten nekade nyckeln. Kontrollera den i Inställningar → Dataleverantörer."
 
+msgid "The day"
+msgstr "Dagen"
+
 msgid "The download came through damaged. Try again."
 msgstr "Nedladdningen kom fram skadad. Försök igen."
 
@@ -9636,6 +9672,9 @@ msgstr "Den senaste hämtningen misslyckades"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "Senaste gången"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9824,6 +9863,12 @@ msgstr "Tidsgränsen nåddes"
 msgid "Timeframe"
 msgstr "Tidsram"
 
+msgid "Times"
+msgstr "Gånger"
+
+msgid "Times it happened"
+msgstr "Gånger det hänt"
+
 msgid "Timezone"
 msgstr "Tidszon"
 
@@ -9844,6 +9889,9 @@ msgstr "Idag"
 
 msgid "Today's weight in the index"
 msgstr "Dagens vikt i indexet"
+
+msgid "Together"
+msgstr "Tillsammans"
 
 msgid "Tokelau"
 msgstr "Tokelau"
@@ -10472,6 +10520,9 @@ msgstr "Använder datorns proxy: {u}"
 msgid "Using {0}."
 msgstr "Använder {0}."
 
+msgid "Usual"
+msgstr "Vanligt"
+
 msgid "Usual change"
 msgstr "Vanlig förändring"
 
@@ -10733,8 +10784,14 @@ msgstr "Viktning"
 msgid "Welcome"
 msgstr "Välkommen"
 
+msgid "Went up"
+msgstr "Steg"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "Vad som hände sedan"
 
 msgid "What do you trade?"
 msgstr "Vad handlar du?"
@@ -10783,6 +10840,9 @@ msgstr "Vete, USA"
 
 msgid "Wheat, world"
 msgstr "Vete, världen"
+
+msgid "When"
+msgstr "När"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11164,8 +11224,17 @@ msgstr "t.ex. Swingupplägg"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "likaviktat {0} mot storleksviktat {1}"
 
+msgid "falls at least"
+msgstr "faller minst"
+
 msgid "from"
 msgstr "från"
+
+msgid "goes above"
+msgstr "går över"
+
+msgid "goes below"
+msgstr "går under"
 
 msgid "high"
 msgstr "högsta"
@@ -11185,8 +11254,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "på en dag"
+
 msgid "in a minute"
 msgstr "om en minut"
+
+msgid "in a month"
+msgstr "på en månad"
+
+msgid "in a week"
+msgstr "på en vecka"
+
+msgid "in a year"
+msgstr "på ett år"
 
 msgid "in use"
 msgstr "används"
@@ -11239,6 +11320,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "stiger minst"
+
 msgid "rows: {n}"
 msgstr "rader: {n}"
 
@@ -11259,6 +11343,9 @@ msgstr "mot SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "mot SMA 50 %"
+
+msgid "what did it do:"
+msgstr "vad gjorde:"
 
 msgid "yearly change calculated here"
 msgstr "årsförändringen räknad här"
@@ -11312,6 +11399,12 @@ msgstr "{0} kopia"
 
 msgid "{0} days"
 msgstr "{0} dagar"
+
+msgid "{0} days after"
+msgstr "{0} dagar efter"
+
+msgid "{0} days before"
+msgstr "{0} dagar före"
 
 msgid "{0} dividend"
 msgstr "Utdelning {0}"
@@ -11444,6 +11537,9 @@ msgstr "{0}, bas {1}."
 
 msgid "{0}, by {1}"
 msgstr "{0}, med {1}"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}, från en månad före till ett år efter"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}, med {1} flyttad {2} framåt"
@@ -11728,99 +11824,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR över natten"
-
-msgid "3 months"
-msgstr "3 månader"
-
-msgid "6 months"
-msgstr "6 månader"
-
-msgid "After"
-msgstr "Efter"
-
-msgid "By luck"
-msgstr "Av slump"
-
-msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
-msgstr "Från dagen då det börjar gälla, och minst en månad efter förra gången. Månadssiffror räknas ungefär från när de publiceras"
-
-msgid "Half the times"
-msgstr "Hälften av gångerna"
-
-msgid "Half the times it did better and half worse"
-msgstr "Hälften av gångerna gick det bättre och hälften sämre"
-
-msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
-msgstr "Hur ofta samma dagar, flyttade till andra datum, ger något lika ovanligt. Under 5 % och med minst fem gånger visas medianen i färg"
-
-msgid "It hasn't happened in the years there are"
-msgstr "Det har inte hänt under de år som finns"
-
-msgid "Median a month later"
-msgstr "Median en månad senare"
-
-msgid "Median a year later"
-msgstr "Median ett år senare"
-
-msgid "The day"
-msgstr "Dagen"
-
-msgid "The last time"
-msgstr "Senaste gången"
-
-msgid "Times"
-msgstr "Gånger"
-
-msgid "Times it happened"
-msgstr "Gånger det hänt"
-
-msgid "Together"
-msgstr "Tillsammans"
-
-msgid "Usual"
-msgstr "Vanligt"
-
-msgid "Went up"
-msgstr "Steg"
-
-msgid "What came next"
-msgstr "Vad som hände sedan"
-
-msgid "When"
-msgstr "När"
-
-msgid "falls at least"
-msgstr "faller minst"
-
-msgid "goes above"
-msgstr "går över"
-
-msgid "goes below"
-msgstr "går under"
-
-msgid "in a day"
-msgstr "på en dag"
-
-msgid "in a month"
-msgstr "på en månad"
-
-msgid "in a week"
-msgstr "på en vecka"
-
-msgid "in a year"
-msgstr "på ett år"
-
-msgid "rises at least"
-msgstr "stiger minst"
-
-msgid "what did it do:"
-msgstr "vad gjorde:"
-
-msgid "{0} days after"
-msgstr "{0} dagar efter"
-
-msgid "{0} days before"
-msgstr "{0} dagar före"
-
-msgid "{0}, from a month before to a year after"
-msgstr "{0}, från en månad före till ett år efter"
