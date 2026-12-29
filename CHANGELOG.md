@@ -6,11 +6,6 @@
   Europa (pequeñas, baratas, rentables, poco inversoras y las que ya
   subían), de la biblioteca de Kenneth French, sin clave y desde 1963 y
   1990. Están en *Macro* → Mundo y en los gráficos (`FF:US_VALUE`).
-- **Banco Mundial**: 143 series anuales de 19 países y regiones, sin
-  clave y algunas desde 1960: tamaño de la bolsa sobre el PIB, PIB y
-  crecimiento, crédito, reservas, exportaciones y balanza por cuenta
-  corriente (`WB:ES_MARKET_CAP`, `WB:US_GDP`). La bolsa sobre el PIB
-  tiene su tablero en *Macro* → Mundo.
 - **Directivos y comunicados**: en *Empresa*, qué acciones han comprado
   y vendido en el mercado los directivos, consejeros y grandes dueños
   de una empresa de EE. UU. en el último año, por meses y uno a uno, y
