@@ -54,6 +54,15 @@ pub(crate) fn get(url: &str, contact: Option<&str>) -> Result<serde_json::Value>
     })
 }
 
+/// A whole file. `None` when the SEC no longer has it.
+pub(crate) fn get_bytes(url: &str) -> Result<Option<Vec<u8>>> {
+    let agent = agent(contact().as_deref());
+    provider::get_bytes_with(&Shared, url, &[("User-Agent", &agent)]).map_err(|e| match e {
+        Error::Bad(m) if m.ends_with("(403).") => Error::Bad(REFUSED.into()),
+        e => e,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1019,7 +1019,6 @@ three days (`history::update_housing`, thread `housing-update`):
   would list all of them), and only `.YOY` is offered in search.
 - All four allow storing and exporting with attribution.
 
-
 ## Official headlines (`data/src/official_news.rs`)
 
 Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read
@@ -1032,3 +1031,26 @@ one link: the `guid` is the key. The ECB's feed mixes press releases,
 speeches and interviews: the address tells them apart. Still:
 `OPENTERN_STILL=research-news`. `News::headlines(n)` gives another page the
 newest few, without the daily buyback notices.
+
+## Private rounds (SEC Form D)
+
+`form_d.rs` and `app/src/research/rounds.rs` (Research → Private rounds).
+One zip per quarter, the last eight; table `form_d` in
+`history.db`, created on demand. Checked 2026-12-29 against the
+SEC's page and field guide.
+
+- **Never run against the real files**: www.sec.gov answers 403 to
+  the build machine. The first download on the user's computer is the
+  live check.
+- It introduces itself like the rest of `sec.rs`; refused without a
+  contact, the page asks for the same email as Company, and saving it
+  downloads at once.
+- **The zips' folder changes between quarters** (`structureddata`,
+  then `datastandardsinnovation` from 2026 Q2): addresses come from
+  the page, never built.
+- Amendments repeat an offering's running total: only new notices are
+  stored, so sums are what was sold when first filed.
+- `TOTALOFFERINGAMOUNT` can be the word "Indefinite".
+- The related persons' and signatures' tables are never read.
+- The monthly BDC data sets (private credit) are not wired in: 75 MB
+  some months, and equally untestable from the build machine.

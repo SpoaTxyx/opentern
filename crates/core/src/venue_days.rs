@@ -423,13 +423,74 @@ pub const ZURICH: VenueDays = VenueDays {
     special: &[],
 };
 
+/// XMAD, Europe/Madrid.
+pub const MADRID: VenueDays = VenueDays {
+    tz: "Europe/Madrid",
+    open: (9, 0),
+    close: (17, 30),
+    lunch: None,
+    until: (2031, 12, 31),
+    holidays: &[
+        (2025, 4, 18, "Good Friday"),
+        (2025, 4, 21, "Easter Monday"),
+        (2025, 5, 1, "Labour Day"),
+        (2025, 12, 25, "Christmas Day"),
+        (2025, 12, 26, "Boxing Day"),
+        (2026, 1, 1, "New Year's Day"),
+        (2026, 4, 3, "Good Friday"),
+        (2026, 4, 6, "Easter Monday"),
+        (2026, 5, 1, "Labour Day"),
+        (2026, 12, 25, "Christmas Day"),
+        (2027, 1, 1, "New Year's Day"),
+        (2027, 3, 26, "Good Friday"),
+        (2027, 3, 29, "Easter Monday"),
+        (2028, 4, 14, "Good Friday"),
+        (2028, 4, 17, "Easter Monday"),
+        (2028, 5, 1, "Labour Day"),
+        (2028, 12, 25, "Christmas Day"),
+        (2028, 12, 26, "Boxing Day"),
+        (2029, 1, 1, "New Year's Day"),
+        (2029, 3, 30, "Good Friday"),
+        (2029, 4, 2, "Easter Monday"),
+        (2029, 5, 1, "Labour Day"),
+        (2029, 12, 25, "Christmas Day"),
+        (2029, 12, 26, "Boxing Day"),
+        (2030, 1, 1, "New Year's Day"),
+        (2030, 4, 19, "Good Friday"),
+        (2030, 4, 22, "Easter Monday"),
+        (2030, 5, 1, "Labour Day"),
+        (2030, 12, 25, "Christmas Day"),
+        (2030, 12, 26, "Boxing Day"),
+        (2031, 1, 1, "New Year's Day"),
+        (2031, 4, 11, "Good Friday"),
+        (2031, 4, 14, "Easter Monday"),
+        (2031, 5, 1, "Labour Day"),
+        (2031, 12, 25, "Christmas Day"),
+        (2031, 12, 26, "Boxing Day"),
+    ],
+    special: &[
+        (2025, 12, 24, (9, 0), (14, 0), None),
+        (2025, 12, 31, (9, 0), (14, 0), None),
+        (2026, 12, 24, (9, 0), (14, 0), None),
+        (2026, 12, 31, (9, 0), (14, 0), None),
+        (2027, 12, 24, (9, 0), (14, 0), None),
+        (2027, 12, 31, (9, 0), (14, 0), None),
+        (2029, 12, 24, (9, 0), (14, 0), None),
+        (2029, 12, 31, (9, 0), (14, 0), None),
+        (2030, 12, 24, (9, 0), (14, 0), None),
+        (2030, 12, 31, (9, 0), (14, 0), None),
+        (2031, 12, 24, (9, 0), (14, 0), None),
+        (2031, 12, 31, (9, 0), (14, 0), None),
+    ],
+};
+
 /// XHKG, Asia/Hong_Kong.
 pub const HONGKONG: VenueDays = VenueDays {
     tz: "Asia/Hong_Kong",
     open: (9, 30),
     close: (16, 0),
     lunch: Some(((12, 0), (13, 0))),
-    until: (2027, 12, 10),
+    until: (2027, 12, 29),
     holidays: &[
         (2025, 1, 29, ""),
         (2025, 1, 30, ""),
@@ -471,6 +532,7 @@ pub const HONGKONG: VenueDays = VenueDays {
         (2027, 9, 16, ""),
         (2027, 10, 1, "National Day"),
         (2027, 10, 8, ""),
+        (2027, 12, 27, "Christmas Day"),
     ],
     special: &[
         (2025, 1, 28, (9, 30), (12, 0), None),
@@ -480,6 +542,7 @@ pub const HONGKONG: VenueDays = VenueDays {
         (2026, 12, 24, (9, 30), (12, 0), None),
         (2026, 12, 31, (9, 30), (12, 0), None),
         (2027, 2, 5, (9, 30), (12, 0), None),
+        (2027, 12, 24, (9, 30), (12, 0), None),
     ],
 };
 
@@ -537,7 +600,7 @@ pub const SEOUL: VenueDays = VenueDays {
     open: (9, 0),
     close: (15, 30),
     lunch: None,
-    until: (2027, 12, 10),
+    until: (2027, 12, 29),
     holidays: &[
         (2025, 1, 27, ""),
         (2025, 1, 28, "Lunar New Year"),
@@ -587,6 +650,7 @@ pub const SEOUL: VenueDays = VenueDays {
         (2027, 9, 16, "Chuseok"),
         (2027, 10, 4, "Korean National Foundation Day"),
         (2027, 10, 11, "Hangul Proclamation Day"),
+        (2027, 12, 27, ""),
     ],
     special: &[
         (2025, 1, 2, (10, 0), (15, 30), None),
@@ -602,7 +666,7 @@ pub const TAIPEI: VenueDays = VenueDays {
     open: (9, 0),
     close: (13, 30),
     lunch: None,
-    until: (2027, 12, 10),
+    until: (2027, 12, 29),
     holidays: &[
         (2025, 1, 23, ""),
         (2025, 1, 24, ""),

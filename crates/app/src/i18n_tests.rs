@@ -354,6 +354,7 @@ fn texts() -> Texts {
         }
     }
     add(&mut all, opentern_data::provider::NO_INTERNET, true);
+    add(&mut all, opentern_data::sec::REFUSED, true);
     add(&mut all, opentern_data::provider::KEY_REFUSED, true);
     add(&mut all, opentern_data::provider::UNREACHABLE, true);
     add(&mut all, opentern_data::provider::REGION_BLOCKED, true);
