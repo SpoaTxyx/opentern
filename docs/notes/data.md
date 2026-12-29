@@ -1019,6 +1019,23 @@ three days (`history::update_housing`, thread `housing-update`):
   would list all of them), and only `.YOY` is offered in search.
 - All four allow storing and exporting with attribution.
 
+## Stress and risk gauges (`data/src/risk.rs`)
+
+`OFR:` (financial stress), `GPR:` (geopolitical risk) and `EPU:` (policy
+uncertainty), five keyless files with the whole history, updated by
+`history::update_risk` (thread `risk-update`): daily files every 12 hours at
+most, monthly ones every three days.
+
+- Columns are read by heading, never by position. Notes under the tables
+  have no date, so they fall out.
+- The GPR files are old binary `.xls`, hence `calamine`. The daily one dates
+  days as `20261228`; the monthly one as Excel serials.
+- `EPU:ES` comes from `All_Country_Data.xlsx`: the site's own Spain file
+  stopped in October 2019.
+- All three allow reuse with attribution, so they export. `GPR:<country>` is a
+  percent of articles, not an index; EPU levels don't compare across countries.
+- `OFR:` crosses zero, so it gets no percent-change variants.
+
 ## Official headlines (`data/src/official_news.rs`)
 
 Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read
