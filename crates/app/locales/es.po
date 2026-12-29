@@ -1910,7 +1910,7 @@ msgid "Daily"
 msgstr "Diario"
 
 msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
-msgstr ""
+msgstr "Funding, interés abierto y liquidaciones diarias de BTC/ETH de CryptoQuant Basic con tu clave gratuita (CQ:), y posicionamiento especulativo semanal COT de la CFTC (COT:) en índices, tipos, divisas, energía, metales y bitcoin; los precios de perpetuos siguen en los símbolos de cada exchange"
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Fixings diarios de referencia del BCE para los pares principales, cruces derivados en local; no son precios negociables"
@@ -8482,6 +8482,10 @@ msgstr "{p} pruebas de {combos} combinaciones en las {n} barras del gráfico."
 
 msgid "{ready} of {total} doors open"
 msgstr "{ready} de {total} puertas abiertas"
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 #, message
 msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."

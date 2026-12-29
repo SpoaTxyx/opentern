@@ -894,6 +894,25 @@ impl History {
         out
     }
 
+    /// A stored series' catalogue frequency ("monthly", "daily",
+    /// …), empty when the series is not registered.
+    pub fn frequency(&self, series_id: &str) -> String {
+        self.conn
+            .query_row("SELECT frequency FROM series WHERE id = ?1", params![series_id], |r| {
+                r.get(0)
+            })
+            .unwrap_or_default()
+    }
+
+    /// A local transformation of a stored series (`.YOY`,
+    /// `.3MANN`, `.Z10Y`, `.PCTL10Y`; see `crate::transform`),
+    /// computed from the stored observations and never stored
+    /// back: the export only reads stored rows, so a transformed
+    /// `personal_only` series cannot leak into it.
+    pub fn transformed(&self, series_id: &str, t: crate::transform::Transform) -> Vec<Observation> {
+        crate::transform::apply(&self.observations(series_id), &self.frequency(series_id), t)
+    }
+
     /// When a series was last updated (ms), 0 if never.
     pub fn updated_at(&self, series_id: &str) -> i64 {
         self.conn
@@ -1889,22 +1908,43 @@ fn obs_bars(obs: &[Observation]) -> Vec<Bar> {
 
 impl FredSeries {
     fn all(&self, sym: &Symbol) -> Result<Vec<Bar>> {
+        // A transformation suffix (`FRED:CPIAUCSL.YOY`) charts the
+        // origin series transformed locally; see `crate::transform`.
+        let (base_id, transform) = match crate::transform::parse_symbol(&sym.id) {
+            Some((base, t)) => (base, Some(t)),
+            None => (sym.id.clone(), None),
+        };
+        let base = Symbol::bare(&base_id);
         // FRED series store under their bare id; Europe series under
         // their full symbol (`ECB:DFR`, `ESTAT:HICP_EA`).
-        let (key, shown) = if sym.exchange() == "FRED" {
-            (sym.ticker().to_string(), sym.id.clone())
+        let (key, shown) = if base.exchange() == "FRED" {
+            (base.ticker().to_string(), sym.id.clone())
         } else {
-            (sym.id.clone(), sym.id.clone())
+            (base_id.clone(), sym.id.clone())
         };
         let h = History::open()?;
-        let bars = obs_bars(&h.observations(&key));
+        let obs = match transform {
+            Some(t) => h.transformed(&key, t),
+            None => h.observations(&key),
+        };
+        let bars = obs_bars(&obs);
         if bars.is_empty() {
-            return Err(Error::Bad(format!(
-                "{shown} has no stored data yet. The app downloads it by itself \
-                 (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
-                 Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                 US Treasury, CFTC COT, BIS and Deribit need none)."
-            )));
+            return Err(Error::Bad(match transform {
+                Some(t) => format!(
+                    "{shown} has no points yet: the {} transformation is derived \
+                     locally from {base_id} and needs enough stored history \
+                     ({}). The app downloads the origin series by itself; if its \
+                     source uses a free key, add it in Settings → Data providers.",
+                    t.label(),
+                    t.formula()
+                ),
+                None => format!(
+                    "{shown} has no stored data yet. The app downloads it by itself \
+                     (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
+                     Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
+                     US Treasury, CFTC COT, BIS and Deribit need none)."
+                ),
+            }));
         }
         Ok(bars)
     }
@@ -2966,6 +3006,36 @@ mod tests {
         assert!(!csv.contains("DGS10"), "FRED excluded: {csv}");
         // The file is its own, separate from settings/cache.
         assert!(h.file().ends_with("history.db"));
+    }
+
+    #[test]
+    fn local_transformations_compute_without_storing_or_exporting() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        // 13 months of CPI level, +12% over the year.
+        let rows: Vec<Observation> = (0..13)
+            .map(|i| {
+                obs(
+                    &format!("{:04}-{:02}-01", 2025 + i / 12, i % 12 + 1),
+                    100.0 + i as f64,
+                    Some("2026-02-01"),
+                )
+            })
+            .collect();
+        h.store("CPIAUCSL", &rows, 100).unwrap();
+        assert_eq!(h.frequency("CPIAUCSL"), "monthly");
+        let yoy = h.transformed("CPIAUCSL", crate::transform::Transform::Yoy);
+        assert_eq!(yoy.len(), 1);
+        assert_eq!(yoy[0].date, "2026-01-01");
+        assert!((yoy[0].value - 12.0).abs() < 1e-9);
+        // Computed on the fly: nothing new is stored, and the
+        // personal-only origin (and its transformation) never
+        // reaches the CSV export.
+        assert_eq!(h.observations("CPIAUCSL").len(), 13);
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("CPIAUCSL"), "FRED excluded: {csv}");
+        assert!(!csv.contains(".YOY"), "transforms never export: {csv}");
     }
 
     #[test]

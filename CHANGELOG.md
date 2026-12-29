@@ -145,6 +145,26 @@
   La ficha «Local breadth» del catálogo de proveedores pasa de
   prevista a implementada.
 
+- **Derivadas macro locales (`.YOY`, `.3MANN`, `.Z10Y`,
+  `.PCTL10Y`)**: cualquier serie guardada en la base local se
+  puede graficar transformada en el propio ordenador, sin
+  pedir nada a ninguna fuente: variación interanual % (p. ej.
+  `FRED:CPIAUCSL.YOY` es la inflación de EE. UU.), variación de
+  3 meses anualizada % (`FRED:PCEPILFE.3MANN`, PCE subyacente),
+  y z-score y percentil sobre la ventana móvil de hasta 10
+  años (`UST:2S10S.Z10Y`, `FRED:BAMLH0A0HYM2.PCTL10Y`).
+  Buscables por el ticker de la serie origen y usables como
+  pata de ratio/fórmula; la procedencia del gráfico dice
+  «Derived locally», la fórmula y la ventana, y hereda la
+  fuente y licencia de la serie origen. Sin interpolación
+  silenciosa: si falta el periodo de comparación (o hay menos
+  de 24 observaciones en la ventana) ese punto no se dibuja, y
+  una variación % de un spread que cruza cero no se inventa.
+  Las transformaciones se calculan al vuelo y no se guardan
+  ni se exportan: una serie `personal_only` transformada sigue
+  sin salir en el CSV. Detalle en
+  `docs/derivadas-macro-locales.md`.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

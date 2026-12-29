@@ -98,6 +98,29 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
              each keeps its own source and terms.",
         );
     }
+    // A local transformation (`FRED:CPIAUCSL.YOY`) inherits its
+    // origin series' provenance and terms, with the formula and
+    // window stated: derived locally, never fetched or exported.
+    if let Some((base, t)) = crate::transform::parse_symbol(&sym.id) {
+        let origin = provenance_depth(&Symbol::bare(&base), depth + 1);
+        return provenance(
+            &format!("Derived locally · {}", origin.provider),
+            &format!("{base} · {}", t.label()),
+            origin.delay,
+            t.units(),
+            &origin.calendar,
+            &origin.adjustments,
+            &format!(
+                "Derived locally on this computer from {base} ({}): {}. \
+                 Nothing is fetched for the transformation and it is never \
+                 stored or exported, so the origin series' terms apply \
+                 unchanged. {}",
+                t.label(),
+                t.formula(),
+                origin.attribution
+            ),
+        );
+    }
     let ex = sym.exchange();
     if let Some((_, name)) = CRYPTO.iter().find(|(e, _)| *e == ex) {
         return provenance(
@@ -528,6 +551,8 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
                 "FRED"
                     | "ECB"
                     | "ESTAT"
+                    | "INE"
+                    | "BDE"
                     | "CM"
                     | "BGEO"
                     | "LLAMA"
@@ -774,6 +799,37 @@ pub fn deribit_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The local-transformation variants of every stored catalogue
+/// series (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`, …), for search,
+/// charts and ratio legs. Which variants are listed follows the
+/// series' frequency (`Transform::for_frequency`); the name is
+/// deliberately short — ticker plus bilingual transform label —
+/// so a description search still finds the origin series first
+/// instead of four copies of it. The full origin name, formula
+/// and window travel in the provenance.
+pub fn transform_catalog() -> Vec<Instrument> {
+    let bases = macro_catalog()
+        .into_iter()
+        .chain(onchain_catalog())
+        .chain(defi_catalog())
+        .chain(energy_catalog())
+        .chain(bonds_catalog())
+        .chain(fiscal_catalog());
+    let mut out = Vec::new();
+    for base in bases {
+        for t in crate::transform::Transform::for_frequency(&base.provenance.calendar) {
+            let id = format!("{}.{}", base.id, t.suffix());
+            out.push(Instrument {
+                name: format!("{} · {}", base.id, t.label()),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&Symbol::bare(&id)),
+                id,
+            });
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -989,5 +1045,34 @@ mod tests {
         assert_eq!(p.delay, Delay::Scheduled);
         assert!(p.endpoint.contains("COT:ES_NETPCT (CFTC COT)"));
         assert!(p.endpoint.contains("BIS:TC_US (BIS)"));
+    }
+
+    #[test]
+    fn transform_variants_register_as_derived_locally() {
+        let cat = transform_catalog();
+        // Monthly CPI gets all four; the daily 2s10s spread gets
+        // the window statistics, not a percent change.
+        for suffix in ["YOY", "3MANN", "Z10Y", "PCTL10Y"] {
+            assert!(
+                cat.iter().any(|i| i.id == format!("FRED:CPIAUCSL.{suffix}")),
+                "CPI {suffix} searchable"
+            );
+        }
+        assert!(cat.iter().any(|i| i.id == "UST:2S10S.Z10Y"));
+        assert!(!cat.iter().any(|i| i.id == "UST:2S10S.YOY"));
+        let yoy = cat.iter().find(|i| i.id == "FRED:CPIAUCSL.YOY").unwrap();
+        assert_eq!(yoy.kind, InstrumentKind::MacroSeries);
+        assert_eq!(yoy.provenance.provider, "Derived locally · FRED");
+        assert_eq!(yoy.provenance.units, "percent");
+        assert_eq!(yoy.provenance.calendar, "monthly");
+        assert!(yoy.provenance.detail().contains("Derived locally"));
+        assert!(yoy.provenance.detail().contains("12 months earlier"));
+        assert!(yoy.provenance.detail().contains("never"));
+        // The origin's licence travels with the transformation.
+        assert!(yoy.provenance.detail().contains("FRED"));
+        // A ratio leg keeps the transformation's provenance.
+        let p = provenance_for(&Symbol::bare("FRED:CPIAUCSL.YOY/FRED:PCEPILFE.YOY"));
+        assert_eq!(p.provider, "Formula");
+        assert!(p.endpoint.contains("Derived locally · FRED"));
     }
 }
