@@ -283,6 +283,13 @@ brings), `specs.rs` (which series each macro board shows, and how),
   series' newest reading belongs to that one, and its figure shows only
   once the series was downloaded after it came out. `Reading::usual` is the
   middle of five years' absolute changes. No forecasts: no free source.
+- **Compare** (`compare.rs`, still `compare`; data in `data/src/frames.rs`):
+  the SEC's `frames` gives one tag for every filer, so ~40 requests bring
+  everyone's newest year; kept a week in `<data dir>/sec/all.json`. A
+  company's year is taken whole (never last year's figure in this year's
+  gap); balances are the newest quarter's. Dollars and US GAAP only. Sector
+  and market cap come from the S&P 500 board, so others have no price
+  ratios. Its SEC list is its own (`Compare::list`), apart from the page's.
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

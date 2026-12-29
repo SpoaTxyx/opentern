@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- **Comparar empresas por sus cuentas**: en Investigación →
+  Empresa, *Comparar* pone en una tabla las del S&P 500, por
+  sectores, o todas las que presentan cuentas a la SEC en dólares:
+  tamaño, crecimiento, márgenes, rentabilidad, deuda y, en el
+  S&P 500, lo que paga el precio. Arriba, la mediana de lo que se
+  ve. Se ordena por cualquier columna y se filtra con mínimos y
+  máximos; un clic abre las cuentas de la empresa.
 - **Calendario económico en Investigación**: lo que se publica en
   los próximos dos meses y lo que salió en el último, cada informe
   con sus series, el dato, el anterior y cuánto suele moverse. Un

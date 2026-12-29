@@ -66,6 +66,8 @@ type Limits = [[String; 2]; COLS];
 
 pub struct Compare {
     pub all: Option<Arc<All>>,
+    /// The SEC's list, which names them.
+    pub list: Option<Arc<Vec<Listed>>>,
     pub loading: bool,
     pub error: Option<String>,
     /// Every filer, not only the S&P 500.
@@ -84,6 +86,7 @@ impl Default for Compare {
     fn default() -> Self {
         Compare {
             all: None,
+            list: None,
             loading: false,
             error: None,
             everyone: false,
@@ -199,7 +202,7 @@ impl App {
     /// The rows, rebuilt when the accounts or the prices change.
     fn compare_lines(&mut self) -> Option<Arc<Vec<Line>>> {
         let s: &mut CompanyState = &mut self.research.company;
-        let (all, list) = (s.compare.all.clone()?, s.list.clone()?);
+        let (all, list) = (s.compare.all.clone()?, s.compare.list.clone()?);
         let board = self.overview.boards.get(&Market::Us);
         let key = (all.at, board.map_or(0, |b| b.at));
         if s.compare.lines.as_ref().is_none_or(|(k, _)| *k != key) {

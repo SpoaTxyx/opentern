@@ -450,7 +450,7 @@ impl App {
         if let Some(r) = got.all {
             s.compare.loading = false;
             match r {
-                Ok((list, all)) => (s.list, s.compare.all) = (Some(list), Some(all)),
+                Ok((list, all)) => (s.compare.list, s.compare.all) = (Some(list), Some(all)),
                 Err(e) => s.compare.error = Some(e),
             }
         }
