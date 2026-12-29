@@ -295,6 +295,15 @@ brings), `specs.rs` (which series each macro board shows, and how),
   other three, and the page says so. US GAAP first, then IFRS.
 - **The SEC answers 403 without a contact email in the User-Agent.** The
   company page asks for one (`sec-contact`); never put one in the code.
+- **Spanish companies** (`data/src/cnmv.rs`) come from the CNMV's half-yearly
+  XBRL reports, one code per line of the form (labels in
+  `http://www.cnmv.es/xbrl/ipp/<ge|en|se>/2019-01-01/…-label.xml`): `I1` the
+  group, `I0` the parent, `I8`/`I7` cash flows by the direct method. Their
+  tickers are Yahoo's (`ITX.MC`), since SAN and TEF are also New York's. A
+  first visit reads ten reports (two pages each), later ones only what's new.
+  `companies()` is a table made from the 2026 filers: add a new listing with
+  its tax number, checked on the CNMV's page. The annual report's ESEF package
+  has the same figures in files of 40 MB or more.
 - Recessions: `FRED:USREC` months joined into spans, passed to every chart
   through egui's temp data; `ChartStyle::recessions` turns them off.
 - **Calendar** (`calendar_page.rs`, still `research-calendar`): `FOLLOWED`
@@ -304,6 +313,13 @@ brings), `specs.rs` (which series each macro board shows, and how),
   series' newest reading belongs to that one, and its figure shows only
   once the series was downloaded after it came out. `Reading::usual` is the
   middle of five years' absolute changes. No forecasts: no free source.
+- **Compare** (`compare.rs`, still `compare`; data in `data/src/frames.rs`):
+  the SEC's `frames` gives one tag for every filer, so ~40 requests bring
+  everyone's newest year; kept a week in `<data dir>/sec/all.json`. A
+  company's year is taken whole (never last year's figure in this year's
+  gap); balances are the newest quarter's. Dollars and US GAAP only. Sector
+  and market cap come from the S&P 500 board, so others have no price
+  ratios. Its SEC list is its own (`Compare::list`), apart from the page's.
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

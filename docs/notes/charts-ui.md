@@ -950,3 +950,9 @@ open as they were. `Block::section` says where a block's doors belong, and its
 side menu shows only there. The sections' row, not the workspaces', moves the
 window. A watchlist row dropped on the Charts button (from Home or Research)
 opens in a new workspace, as on the workspaces' row.
+Settings covers any section's page: the chart's bars, toolbar and panels leave
+with the chart, and closing it shows the page again. Home's *Data* window *is*
+Settings at the providers, so closing that goes Home (`leave_closed_door`). The
+widget panel (watchlist and friends) shows beside every page. Home's page is a
+map: `App::home_links` lists every window as a link, so a new `research::Page`
+or market door appears there by itself; a new tool needs a line in it.

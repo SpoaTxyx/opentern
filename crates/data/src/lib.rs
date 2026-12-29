@@ -13,6 +13,7 @@ pub mod builder;
 pub mod bybit;
 pub mod cache;
 pub mod check;
+pub mod cnmv;
 pub mod coinbase;
 pub mod company;
 pub mod cot;
@@ -32,6 +33,7 @@ pub mod expr;
 pub mod feeds;
 pub mod fiscaldata;
 pub mod form_d;
+pub mod frames;
 pub mod fred;
 pub mod fundamentals;
 #[cfg(test)]

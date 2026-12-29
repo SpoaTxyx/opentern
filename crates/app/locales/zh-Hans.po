@@ -445,6 +445,9 @@ msgstr "账户规模"
 msgid "Account size required"
 msgstr "所需账户规模"
 
+msgid "Accounts"
+msgstr "财报"
+
 msgid "Accumulation/Distribution"
 msgstr "累积/派发"
 
@@ -586,6 +589,9 @@ msgstr "全部已读"
 
 msgid "All exchanges"
 msgstr "全部交易所"
+
+msgid "All of the US"
+msgstr "全美"
 
 msgid "All sectors (Esc)"
 msgstr "所有板块 (Esc)"
@@ -1906,9 +1912,6 @@ msgstr "连接已中断，正在重试"
 msgid "Connection refused"
 msgstr "连接被拒绝"
 
-msgid "Connections and keys"
-msgstr "连接与密钥"
-
 msgid "Connors RSI"
 msgstr "康纳斯 RSI"
 
@@ -2344,9 +2347,6 @@ msgstr "青色"
 msgid "Cyan list"
 msgstr "青色列表"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "美国、ES 和欧元区的周期数据库，附来源"
-
 msgid "C|ohlc"
 msgstr "收="
 
@@ -2385,9 +2385,6 @@ msgstr "虚线"
 
 msgid "Data"
 msgstr "数据"
-
-msgid "Data calendar"
-msgstr "数据日历"
 
 msgid "Data modification"
 msgstr "数据调整"
@@ -3220,6 +3217,9 @@ msgstr "在历史K线上按照其内部更小的K线成交订单，与 TradingVi
 msgid "Filter"
 msgstr "筛选"
 
+msgid "Filters"
+msgstr "筛选"
+
 msgid "Filters in symbol search"
 msgstr "品种搜索中的筛选"
 
@@ -3337,6 +3337,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "自由现金流"
 
+msgid "Free cash margin"
+msgstr "自由现金流利润率"
+
 msgid "Free cash yield"
 msgstr "自由现金流收益率"
 
@@ -3366,6 +3369,9 @@ msgstr "周五"
 
 msgid "Friday"
 msgstr "星期五"
+
+msgid "From"
+msgstr "从"
 
 msgid "From @BotFather"
 msgstr "来自 @BotFather"
@@ -3539,6 +3545,9 @@ msgstr "小时"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half-years"
+msgstr "半年"
 
 msgid "Halifax"
 msgstr "哈利法克斯"
@@ -4683,12 +4692,6 @@ msgstr "MVRV，短期持有者"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "经济与周期"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "经济与周期、数据日历和公司基本面"
-
 msgid "Made there, with proof of origin"
 msgstr "当地制造，有原产地证明"
 
@@ -4915,6 +4918,9 @@ msgstr "西班牙中位价"
 msgid "Median max drawdown"
 msgstr "最大回撤中位数"
 
+msgid "Median of {0}"
+msgstr "{0}家的中位数"
+
 msgid "Median sold in Spain, {n} in your log"
 msgstr "西班牙成交中位价，记录 {n} 笔"
 
@@ -5010,9 +5016,6 @@ msgstr "资金流量指数"
 
 msgid "Money and credit"
 msgstr "货币与信贷"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "美国私营公司和基金向 SEC 申报的融资金额"
 
 msgid "Monte Carlo"
 msgstr "蒙特卡洛"
@@ -5412,6 +5415,9 @@ msgstr "这次未收到币价，请一分钟后重试。"
 #, message
 msgid "No company fundamentals for this market."
 msgstr "此市场没有公司基本面数据。"
+
+msgid "No company matches"
+msgstr "没有符合的公司"
 
 msgid "No daily history for this symbol."
 msgstr "此品种没有日线历史。"
@@ -6356,9 +6362,6 @@ msgstr "价量趋势"
 msgid "Price alerts on the price scale"
 msgstr "价格刻度上的价格警报"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "价格与数据提醒，也发送到你的手机"
-
 msgid "Price cache"
 msgstr "价格缓存"
 
@@ -7101,9 +7104,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "刻度"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "美国公司的 SEC 报告：利润、报表和比率"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP：来自全美交易所的价格，不只是 IEX"
 
@@ -7331,8 +7331,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "搜索在美国上市的公司"
+msgid "Search for a company listed in the US or Spain"
+msgstr "搜索在美国或西班牙上市的公司"
 
 msgid "Search headlines"
 msgstr "搜索标题"
@@ -7366,9 +7366,6 @@ msgstr "秒"
 
 msgid "Secret key"
 msgstr "私密密钥"
-
-msgid "Sections"
-msgstr "板块"
 
 msgid "Sectors"
 msgstr "板块"
@@ -7558,9 +7555,6 @@ msgstr "空头持仓"
 
 msgid "Short {0}"
 msgstr "空头 {0}"
-
-msgid "Shortcuts"
-msgstr "快捷方式"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "快捷键在指针处绘图"
@@ -7788,6 +7782,9 @@ msgstr "来源"
 
 msgid "Source code"
 msgstr "源代码"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "来源：CNMV，公司自己的半年报告。银行的收入为总收入，保险公司为已计入的保费。"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8269,6 +8266,14 @@ msgstr "共有 {combos} 种组合，超过网格上限 {MAX_GRID}。请缩小范
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "点指标旁的 + 可再加一个，最多 15 个，每个都有自己的列和设置。可以搜索列表，并隐藏不需要的列。"
 
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV 没有 {0} 的报表。"
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "无法读取 CNMV 的报告。"
+
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "日历在市场休市日旁列出利率决议、通胀、就业和 GDP 数据，并倒计时到下一项发布。在右上角选择你的市场。"
 
@@ -8289,6 +8294,10 @@ msgstr "纽约联储未发送任何利率。"
 #, message
 msgid "The New York Fed's rates didn't load."
 msgstr "未能加载纽约联储的利率。"
+
+#, message
+msgid "The SEC answered with no accounts."
+msgstr "SEC的答复中没有财报。"
 
 #, message
 msgid "The SEC asks for a contact email before it answers."
@@ -8535,6 +8544,9 @@ msgstr "蒂拉登特斯日"
 msgid "Title"
 msgstr "标题"
 
+msgid "To"
+msgstr "到"
+
 msgid "Today"
 msgstr "今天"
 
@@ -8558,6 +8570,9 @@ msgstr "明天"
 
 msgid "Tone"
 msgstr "提示音"
+
+msgid "Tools"
+msgstr "工具"
 
 msgid "Top"
 msgstr "顶部"
@@ -8988,9 +9003,6 @@ msgstr "涨跌长度"
 msgid "Upcoming"
 msgstr "即将到来"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FRED 即将发布的美国数据，在经济条旁边"
-
 msgid "Update available"
 msgstr "有可用更新"
 
@@ -9357,9 +9369,6 @@ msgstr "你交易什么？"
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "连接了什么、上次同步时间，以及只在这台电脑上的密钥"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
 
@@ -9572,6 +9581,9 @@ msgstr "仰光"
 msgid "Year"
 msgstr "年"
 
+msgid "Year to {0}"
+msgstr "截至{0}的年度"
+
 msgid "Yearly"
 msgstr "每年"
 
@@ -9616,9 +9628,6 @@ msgstr "你的邮箱"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "你的常用图表样式。它适用于整个应用中的所有图表"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "你的布局和当前代码，保持你离开时的样子"
 
 msgid "Your own index and ratios"
 msgstr ""
