@@ -36,6 +36,8 @@ enum Tab {
 
 const ROW: f32 = 30.0;
 const LABEL_W: f32 = 160.0;
+/// Under this the log's form takes one column, and the list loses some.
+const SMALL: f32 = 620.0;
 
 /// The calculator as typed.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -424,6 +426,10 @@ impl App {
         if v.draft.is_some() {
             save |= sale_form(ui, t, v);
             ui.add_space(10.0);
+            // The form alone fills a small window.
+            if v.draft.is_some() && ui.available_width() < SMALL {
+                return;
+            }
         }
         if v.sales.is_empty() {
             if v.draft.is_none() {
@@ -448,7 +454,13 @@ fn column(ui: &mut Ui, width: f32, add: impl FnOnce(&mut Ui)) {
 }
 
 fn cost_form(ui: &mut Ui, t: &Theme, f: &mut Form, rate: Option<&(f64, String)>) {
-    let row = |ui: &mut Ui, label: &str, add: &mut dyn FnMut(&mut Ui)| form_row_w(ui, t, LABEL_W, label, |ui| add(ui));
+    // With the watchlist open on a small window the labels give way.
+    let tight = ui.available_width() < 400.0;
+    let label_w = if tight { 120.0 } else { LABEL_W };
+    let row = |ui: &mut Ui, label: &str, add: &mut dyn FnMut(&mut Ui)| {
+        let w = if tight && label.is_empty() { 0.0 } else { label_w };
+        form_row_w(ui, t, w, label, |ui| add(ui))
+    };
     row(ui, tr("Car"), &mut |ui| {
         text_field(ui, &mut f.car, 230.0);
     });
@@ -645,10 +657,20 @@ fn cost_result(ui: &mut Ui, t: &Theme, v: &Vehicles, rate: Option<&(f64, String)
 fn sale_form(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
     let Some(d) = v.draft.as_mut() else { return false };
     let mut done = None;
-    let half = ((ui.available_width() - 24.0) / 2.0).max(300.0);
+    let stacked = ui.available_width() < SMALL;
+    let half = if stacked {
+        ui.available_width()
+    } else {
+        (ui.available_width() - 24.0) / 2.0
+    };
     let label = if half < 340.0 { 90.0 } else { 120.0 };
     let field = half - label - 16.0;
-    ui.horizontal_top(|ui| {
+    let dir = if stacked {
+        egui::Layout::top_down(egui::Align::Min)
+    } else {
+        egui::Layout::left_to_right(egui::Align::Min)
+    };
+    ui.with_layout(dir, |ui| {
         column(ui, half, |ui| {
             form_row_w(ui, t, label, tr("Car"), |ui| {
                 text_field(ui, &mut d.car, field.min(230.0));
@@ -727,9 +749,14 @@ fn sales_table(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
     let premium = here.zip(away).map(|(h, a)| (h / a - 1.0) * 100.0);
     let money = |v: Option<f64>| v.map_or("—".into(), euros);
     let width = ui.available_width();
-    let card = (width - 24.0) / 3.0;
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = 12.0;
+    let small = width < SMALL;
+    let card = if small {
+        (width - 12.0) / 2.0
+    } else {
+        (width - 24.0) / 3.0
+    };
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = vec2(12.0, 8.0);
         let sales = |n: usize| trf!("{n} sales", n = n);
         figure_card(
             ui,
@@ -742,7 +769,7 @@ fn sales_table(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
         figure_card(
             ui,
             t,
-            card,
+            if small { width } else { card },
             (
                 tr("Spain against abroad"),
                 &percent(premium),
@@ -757,8 +784,10 @@ fn sales_table(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
         return false;
     }
     // On a small window the price in its own currency gives way.
-    let narrow = width < 700.0;
-    let cols = if narrow {
+    let narrow = width < 900.0;
+    let cols = if small {
+        [0.0, 0.27, 0.0, 0.46, 0.0, 0.99]
+    } else if narrow {
         [0.0, 0.34, 0.54, 0.72, 0.0, 0.99]
     } else {
         [0.0, 0.30, 0.46, 0.60, 0.82, 0.99]
@@ -767,14 +796,15 @@ fn sales_table(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
     let x = |i: usize| 10.0 + cols[i] * (last - 10.0);
     let paint = |ui: &Ui, rect: Rect, cells: [(&str, egui::Color32); 6], font: egui::FontId| {
         for (i, (text, color)) in cells.into_iter().enumerate() {
-            if narrow && i == 4 {
+            if (narrow && i == 4) || (small && i == 2) {
                 continue;
             }
             let at = pos2(rect.left() + x(i), rect.center().y);
             if i >= 4 {
                 ui.painter().text(at, Align2::RIGHT_CENTER, text, font.clone(), color);
             } else {
-                let room = if i < 3 { x(i + 1) - x(i) - 8.0 } else { 90.0 };
+                let next = if small && i == 1 { 3 } else { i + 1 };
+                let room = if i < 3 { x(next) - x(i) - 8.0 } else { 90.0 };
                 let text = crate::format::elide_to(ui.painter(), text, &font, room);
                 ui.painter().text(at, Align2::LEFT_CENTER, text, font.clone(), color);
             }
@@ -886,6 +916,25 @@ mod tests {
             assert!(texts.iter().any(|x| x.contains(want)), "{want}: {texts:?}");
         }
         assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn a_sale_can_be_added_on_the_smallest_window() {
+        let mut d = Driver::new("vehicles-small");
+        d.screen = vec2(1000.0, 640.0);
+        d.app.layout.widget = Some(crate::shell::Widget::Watchlist);
+        d.app.vehicles_still("2");
+        d.frame(vec![]);
+        d.frame(vec![]);
+        let list = d.app.layout.widget.is_some();
+        assert!(list);
+        for want in ["Add", "Cancel", "Link"] {
+            let at = d.text_rects(want);
+            assert!(
+                at.iter().any(|r| r.right() < 640.0 && r.bottom() < 620.0),
+                "{want}: {at:?}"
+            );
+        }
     }
 
     #[test]
