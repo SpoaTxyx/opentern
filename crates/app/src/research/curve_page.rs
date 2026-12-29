@@ -313,7 +313,7 @@ impl App {
             return r.bottom();
         }
         let right = r.right() - 14.0;
-        for (x, s) in [(right - 110.0, tr("Yield")), (right, tr("Bid to cover"))] {
+        for (x, s) in [(right - 140.0, tr("Yield")), (right, tr("Bid to cover"))] {
             p.text(pos2(x, head), Align2::RIGHT_CENTER, s, theme::regular(11.0), t.text3);
         }
         for (i, a) in list.iter().enumerate() {
@@ -330,7 +330,7 @@ impl App {
             cell(r.left() + 120.0, Align2::LEFT_CENTER, a.desc.clone(), t.text2);
             let or = |v: Option<String>| v.unwrap_or_else(|| "—".into());
             cell(
-                right - 110.0,
+                right - 140.0,
                 Align2::RIGHT_CENTER,
                 or(a.high_yield.map(|v| format!("{v:.3}%"))),
                 t.text,

@@ -2633,6 +2633,20 @@ pub fn update_treasury() -> Result<usize> {
     }
     let mut done = 0;
     let mut error: Option<String> = None;
+    // Today's curve first: the backfill below takes a couple of
+    // minutes, and starts in 1990.
+    if h.latest("UST:10Y").is_none() {
+        for (dataset, _) in treasury::DATASETS {
+            for year in [this_year, this_year - 1] {
+                if let Ok(by_series) = treasury::fetch_year(dataset, year) {
+                    for (id, obs) in by_series.iter().filter(|(_, o)| !o.is_empty()) {
+                        h.store(id, obs, now)?;
+                    }
+                }
+                std::thread::sleep(std::time::Duration::from_millis(1_000));
+            }
+        }
+    }
     for (dataset, first_year) in treasury::DATASETS {
         let key = format!("treasury_backfill_{dataset}");
         let through: i64 = h.meta_get(&key).and_then(|v| v.parse().ok()).unwrap_or(first_year - 1);

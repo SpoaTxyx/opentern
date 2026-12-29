@@ -379,6 +379,7 @@ impl App {
         let overview = crate::overview::Overview::load(&store);
         let home = crate::home::HomeNav::for_launch(headless()).with_side(&store);
         let research = crate::research::Research::load(&store);
+        opentern_data::sec::set_contact(store.value(crate::research::company_page::CONTACT));
         crate::format::load_numbers(store.value(crate::format::NUMBERS_KEY).as_deref());
         let mut app = App {
             store,
