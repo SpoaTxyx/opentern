@@ -613,6 +613,7 @@ mod tests {
         h.register_cot_catalog().unwrap();
         h.register_bis_catalog().unwrap();
         h.register_deribit_catalog().unwrap();
+        h.register_risk_catalog().unwrap();
         for id in rows {
             assert!(
                 !h.frequency(opentern_data::board::key(id)).is_empty(),

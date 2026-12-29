@@ -3190,6 +3190,9 @@ msgstr ""
 msgid "Financial stress (Kansas City Fed)"
 msgstr ""
 
+msgid "Financial stress (OFR)"
+msgstr ""
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr ""
 
@@ -3391,6 +3394,18 @@ msgid "General"
 msgstr ""
 
 msgid "Geometric shapes"
+msgstr ""
+
+msgid "Geopolitical acts"
+msgstr ""
+
+msgid "Geopolitical risk"
+msgstr ""
+
+msgid "Geopolitical risk, 30 days"
+msgstr ""
+
+msgid "Geopolitical threats"
 msgstr ""
 
 msgid "Germany 10 years"
@@ -6185,6 +6200,12 @@ msgstr ""
 msgid "Point & figure"
 msgstr ""
 
+msgid "Policy uncertainty"
+msgstr ""
+
+msgid "Policy uncertainty, daily"
+msgstr ""
+
 msgid "Port"
 msgstr ""
 
@@ -6928,6 +6949,9 @@ msgid "Rising"
 msgstr ""
 
 msgid "Risk"
+msgstr ""
+
+msgid "Risk and uncertainty"
 msgstr ""
 
 msgid "Risk premium over Germany, points"
@@ -7903,6 +7927,21 @@ msgstr ""
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr ""
 
+msgid "Stress from credit"
+msgstr ""
+
+msgid "Stress from emerging markets"
+msgstr ""
+
+msgid "Stress from funding"
+msgstr ""
+
+msgid "Stress from the US (OFR)"
+msgstr ""
+
+msgid "Stress from volatility"
+msgstr ""
+
 msgid "Strongest, 1 year"
 msgstr ""
 
@@ -8795,6 +8834,18 @@ msgid "USDT share of stablecoins"
 msgstr ""
 
 msgid "Ultimate Oscillator"
+msgstr ""
+
+msgid "Uncertainty, China"
+msgstr ""
+
+msgid "Uncertainty, Germany"
+msgstr ""
+
+msgid "Uncertainty, United Kingdom"
+msgstr ""
+
+msgid "Uncertainty, global"
 msgstr ""
 
 msgid "Undo"
@@ -10047,7 +10098,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

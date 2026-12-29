@@ -3190,6 +3190,9 @@ msgstr "वित्तीय स्थिति, समायोजित"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "वित्तीय दबाव (कैनसस सिटी फ़ेड)"
 
+msgid "Financial stress (OFR)"
+msgstr "वित्तीय तनाव (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "वित्तीय दबाव (सेंट लुइस फ़ेड)"
 
@@ -3392,6 +3395,18 @@ msgstr "सामान्य"
 
 msgid "Geometric shapes"
 msgstr "ज्यामितीय आकृतियाँ"
+
+msgid "Geopolitical acts"
+msgstr "भू-राजनीतिक घटनाएँ"
+
+msgid "Geopolitical risk"
+msgstr "भू-राजनीतिक जोखिम"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "भू-राजनीतिक जोखिम, 30 दिन"
+
+msgid "Geopolitical threats"
+msgstr "भू-राजनीतिक धमकियाँ"
 
 msgid "Germany 10 years"
 msgstr "जर्मनी 10 वर्ष"
@@ -6185,6 +6200,12 @@ msgstr "प्लॉट पृष्ठभूमि"
 msgid "Point & figure"
 msgstr "पॉइंट और फ़िगर"
 
+msgid "Policy uncertainty"
+msgstr "नीतिगत अनिश्चितता"
+
+msgid "Policy uncertainty, daily"
+msgstr "नीतिगत अनिश्चितता, दैनिक"
+
 msgid "Port"
 msgstr "पोर्ट"
 
@@ -6929,6 +6950,9 @@ msgstr "बढ़त में"
 
 msgid "Risk"
 msgstr "जोखिम"
+
+msgid "Risk and uncertainty"
+msgstr "जोखिम और अनिश्चितता"
 
 msgid "Risk premium over Germany, points"
 msgstr "जर्मनी पर जोखिम प्रीमियम, अंक"
@@ -7903,6 +7927,21 @@ msgstr "स्ट्रैटेजी सेटिंग्स → शैली
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी, ऑर्डर आकार, कमीशन, स्लिपेज और मार्जिन"
 
+msgid "Stress from credit"
+msgstr "ऋण से तनाव"
+
+msgid "Stress from emerging markets"
+msgstr "उभरते बाज़ारों से तनाव"
+
+msgid "Stress from funding"
+msgstr "फंडिंग से तनाव"
+
+msgid "Stress from the US (OFR)"
+msgstr "अमेरिका से तनाव (OFR)"
+
+msgid "Stress from volatility"
+msgstr "अस्थिरता से तनाव"
+
 msgid "Strongest, 1 year"
 msgstr "सबसे मज़बूत, 1 वर्ष"
 
@@ -8796,6 +8835,18 @@ msgstr "स्टेबलकॉइन में USDT का हिस्सा"
 
 msgid "Ultimate Oscillator"
 msgstr "अल्टीमेट ऑसिलेटर"
+
+msgid "Uncertainty, China"
+msgstr "अनिश्चितता, चीन"
+
+msgid "Uncertainty, Germany"
+msgstr "अनिश्चितता, जर्मनी"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "अनिश्चितता, यूनाइटेड किंगडम"
+
+msgid "Uncertainty, global"
+msgstr "अनिश्चितता, वैश्विक"
 
 msgid "Undo"
 msgstr "पूर्ववत करें"
@@ -10047,7 +10098,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

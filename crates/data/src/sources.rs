@@ -890,6 +890,51 @@ pub const CATALOG: &[Source] = &[
         false,
     ),
     src(
+        "ofr",
+        "OFR Financial Stress Index",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Daily financial stress since 2000, with what credit, equities, safe assets, funding, volatility and each region add, as OFR: series in the local history database",
+        "Global markets",
+        Timing::Scheduled,
+        "Free, no key",
+        "One CSV with the whole history, at most twice a day",
+        "US government work: reuse citing the Office of Financial Research",
+        false,
+        true,
+    ),
+    src(
+        "gpr",
+        "Geopolitical Risk Index",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Newspaper-based geopolitical risk, daily and monthly since 1985, with threats, acts and 21 countries, as GPR: series in the local history database",
+        "World and 21 countries",
+        Timing::Scheduled,
+        "Free, no key",
+        "Two spreadsheets: the daily one at most twice a day, the monthly one every three days",
+        "CC BY: reuse with attribution to Caldara and Iacoviello",
+        false,
+        true,
+    ),
+    src(
+        "epu",
+        "Economic Policy Uncertainty",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Newspaper-based policy uncertainty: global and 20 countries monthly, United States daily since 1985, as EPU: series in the local history database",
+        "World and 20 countries",
+        Timing::Scheduled,
+        "Free, no key",
+        "Two files: the daily one at most twice a day, the monthly one every three days",
+        "CC BY 4.0: reuse with attribution to PolicyUncertainty.com",
+        false,
+        true,
+    ),
+    src(
         "bis",
         "BIS statistics",
         Block::MacroUs,
@@ -1538,7 +1583,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 74);
+        assert_eq!(CATALOG.len(), 77);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1841,7 +1886,17 @@ mod tests {
         assert!(source("coinmarketcap").unwrap().licence.contains("amber"));
         // COT, BIS and Deribit: implemented, no key, sync
         // state real; DVOL is personal-only with no export.
-        for id in ["cftc-cot", "bis", "deribit", "fhfa", "mivau", "sec-form-d"] {
+        for id in [
+            "cftc-cot",
+            "bis",
+            "deribit",
+            "fhfa",
+            "mivau",
+            "sec-form-d",
+            "ofr",
+            "gpr",
+            "epu",
+        ] {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");

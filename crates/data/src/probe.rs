@@ -147,6 +147,9 @@ fn how(id: &str) -> Option<How> {
             },
             Some(DAILY),
         ),
+        "ofr" => How::Ask(|_, _| gauges(crate::risk::File::Stress), Some(DAILY)),
+        "gpr" => How::Ask(|_, _| gauges(crate::risk::File::GeoDaily), Some(DAILY)),
+        "epu" => How::Ask(|_, _| gauges(crate::risk::File::PolicyMonthly), Some(MONTHLY)),
         "deribit" => How::Ask(
             |_, today| {
                 first(crate::deribit::CATALOG.first(), |s| {
@@ -264,6 +267,10 @@ fn europe(id: &str) -> Result<Got> {
 
 fn housing(feed: crate::housing::Feed) -> Result<Got> {
     crate::housing::fetch(feed).map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
+}
+
+fn gauges(file: crate::risk::File) -> Result<Got> {
+    crate::risk::fetch(file).map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
 }
 
 /// A publisher's press releases (the CNMV's company feeds are empty before
