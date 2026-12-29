@@ -13,6 +13,7 @@ use crate::fiscaldata;
 use crate::fred;
 use crate::hub::delayed_minutes;
 use crate::imf;
+use crate::nyfed;
 use crate::onchain;
 use crate::treasury;
 use opentern_core::Symbol;
@@ -388,6 +389,21 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             "unadjusted",
             "Prices are OANDA's, from your own account.",
         ),
+        // The derived recession probability registers like the
+        // other stored macro series; EFFR (the only other NYFED:
+        // symbol) keeps its live provenance below.
+        "NYFED" if nyfed::series(&sym.id).is_some() => {
+            let s = nyfed::series(&sym.id).expect("checked");
+            provenance(
+                "NY Fed",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            )
+        }
         "NYFED" => provenance(
             "NY Fed",
             "SOFR publication",
@@ -443,10 +459,12 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if matches!(
-            sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
-        ) {
+        } else if sym.id == nyfed::REC_PROB_ID
+            || matches!(
+                sym.exchange(),
+                "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
+            )
+        {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -561,23 +579,33 @@ pub fn energy_catalog() -> Vec<Instrument> {
 }
 
 /// The Treasury bonds series as registered instruments
-/// (`UST:10Y`, `UST:TIPS10Y`, `UST:BE10Y`, …), for search,
+/// (`UST:10Y`, `UST:TIPS10Y`, `UST:BE10Y`, …) plus the
+/// locally derived New York Fed recession probability
+/// (`NYFED:REC_PROB`, from the Treasury spread), for search,
 /// charts and ratio legs. Kept apart from `macro_catalog`
 /// like energy: bonds belong in search and charts, not in
 /// the macro overview strip (which keeps its FRED curve).
+/// EFFR is not here: it is a live symbol, already searchable.
 pub fn bonds_catalog() -> Vec<Instrument> {
-    treasury::CATALOG
-        .iter()
-        .map(|s| {
-            let sym = Symbol::bare(s.id);
-            Instrument {
-                id: sym.id.clone(),
-                name: s.name.to_string(),
-                kind: InstrumentKind::MacroSeries,
-                provenance: provenance_for(&sym),
-            }
-        })
-        .collect()
+    let ust = treasury::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(s.id);
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    let rec = nyfed::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(s.id);
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    ust.chain(rec).collect()
 }
 
 /// The Fiscal Data series as registered instruments
@@ -776,5 +804,37 @@ mod tests {
         assert!(tvl.provenance.detail().contains("attribution"));
         assert!(tvl.provenance.detail().contains("no export"));
         assert!(cat.iter().all(|i| i.id.starts_with("LLAMA:")));
+    }
+
+    #[test]
+    fn bonds_catalog_carries_the_derived_recession_probability() {
+        let cat = bonds_catalog();
+        assert_eq!(cat.len(), treasury::CATALOG.len() + nyfed::CATALOG.len());
+        let rec = cat.iter().find(|i| i.id == "NYFED:REC_PROB").unwrap();
+        assert_eq!(rec.kind, InstrumentKind::MacroSeries);
+        assert_eq!(rec.provenance.provider, "NY Fed");
+        assert_eq!(rec.provenance.units, "percent");
+        assert_eq!(rec.provenance.calendar, "monthly");
+        assert!(
+            rec.provenance.detail().contains("derived locally"),
+            "{}",
+            rec.provenance.detail()
+        );
+        assert!(rec.provenance.detail().contains("not an official"));
+        assert!(rec.provenance.detail().contains("t+12"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("NYFED:REC_PROB")).kind,
+            InstrumentKind::MacroSeries
+        );
+        // EFFR keeps its live provenance and is not a stored series.
+        assert!(!cat.iter().any(|i| i.id == "NYFED:EFFR"));
+        let effr = provenance_for(&Symbol::bare("NYFED:EFFR"));
+        assert_eq!(effr.provider, "NY Fed");
+        assert_eq!(effr.calendar, "daily");
+        // A ratio leg inherits the derived series' provenance.
+        let ratio = provenance_for(&Symbol::bare("NYFED:REC_PROB/UST:3M10Y"));
+        assert_eq!(ratio.provider, "Formula");
+        assert!(ratio.endpoint.contains("NYFED:REC_PROB (NY Fed)"));
+        assert!(ratio.endpoint.contains("UST:3M10Y (US Treasury)"));
     }
 }

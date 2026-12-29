@@ -729,12 +729,16 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
-    if matches!(
-        sym.exchange(),
-        "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
-    ) {
+    if sym.id == crate::nyfed::REC_PROB_ID
+        || matches!(
+            sym.exchange(),
+            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
+        )
+    {
         // A macro series charts from the local historical database
-        // (and can be a ratio's leg); no network on this path.
+        // (and can be a ratio's leg); no network on this path. The
+        // derived NYFED:REC_PROB charts the same way; NYFED:EFFR
+        // above stays the live New York Fed provider.
         return Arc::new(crate::history::FredSeries);
     }
     if demo {

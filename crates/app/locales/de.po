@@ -947,8 +947,8 @@ msgstr "Bollinger-Bänder %B"
 msgid "Bonds and rates"
 msgstr "Anleihen und Zinsen"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "Anleihen: UST:10Y, UST:TIPS10Y, UST:BE10Y und UST:2S10S kommen aus dem Treasury-Feed; FD:DEBT_TOTAL, FD:TGA und FD:DEFICIT zeigen Bundesschuld, Treasury-Kasse und Monatsbudget aus Fiscal Data. CME-FedWatch-Wahrscheinlichkeiten werden nicht automatisiert (Scraping ist verboten und die API ist kostenpflichtig), daher werden hier keine gezeigt."
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "Anleihen: UST:10Y, UST:TIPS10Y, UST:BE10Y und UST:2S10S kommen aus dem Treasury-Feed; FD:DEBT_TOTAL, FD:TGA und FD:DEFICIT zeigen Bundesschuld, Treasury-Kasse und Monatsbudget aus Fiscal Data. NYFED:REC_PROB ist die Rezessionswahrscheinlichkeit des NY-Fed-Zinskurvenmodells in 12 Monaten, lokal aus dem monatlichen Durchschnitt des UST:3M10Y-Spreads abgeleitet und auf den Monat datiert, auf den sie sich bezieht (keine offizielle Prognose). CME-FedWatch-Wahrscheinlichkeiten werden nicht automatisiert (Scraping ist verboten und die API ist kostenpflichtig), und ICE BofA MOVE und Cboe Put/Call sind lizenz- oder zustimmungspflichtige Daten, daher wird keines davon hier gespeichert oder gezeigt."
 
 msgid "Book"
 msgstr "Orderbuch"
@@ -7326,8 +7326,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "US-Märkte"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
-msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:), Bundesschuld, TGA-Kasse und Budget (FD:) mit aktuellen Auktionen; CME-FedWatch-Wahrscheinlichkeiten bleiben ein manuelles Webtool"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:), Bundesschuld, TGA-Kasse und Budget (FD:) mit aktuellen Auktionen und die lokal abgeleitete Rezessionswahrscheinlichkeit der NY Fed (NYFED:REC_PROB); CME FedWatch, ICE MOVE und Cboe Put/Call bleiben manuell oder lizenzpflichtig"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""

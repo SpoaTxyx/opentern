@@ -947,8 +947,8 @@ msgstr "बोलिंजर बैंड %B"
 msgid "Bonds and rates"
 msgstr "बॉन्ड और दरें"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "बॉन्ड: UST:10Y, UST:TIPS10Y, UST:BE10Y और UST:2S10S ट्रेजरी फ़ीड से आते हैं; FD:DEBT_TOTAL, FD:TGA और FD:DEFICIT Fiscal Data से संघीय ऋण, ट्रेजरी नकदी और मासिक बजट दिखाते हैं। CME FedWatch संभावनाएँ स्वचालित नहीं हैं (स्क्रैपिंग प्रतिबंधित है और इसका API सशुल्क है), इसलिए यहाँ कोई संभावना नहीं दिखाई जाती।"
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "बॉन्ड: UST:10Y, UST:TIPS10Y, UST:BE10Y और UST:2S10S ट्रेजरी फ़ीड से आते हैं; FD:DEBT_TOTAL, FD:TGA और FD:DEFICIT Fiscal Data से संघीय ऋण, ट्रेजरी नकदी और मासिक बजट दिखाते हैं। NYFED:REC_PROB NY Fed के यील्ड-कर्व मॉडल की 12 महीने आगे की मंदी संभावना है, जो UST:3M10Y स्प्रेड के मासिक औसत से स्थानीय रूप से निकाली गई है और उसी महीने की तारीख़ रखती है जिसकी ओर वह इशारा करती है (आधिकारिक पूर्वानुमान नहीं)। CME FedWatch संभावनाएँ स्वचालित नहीं हैं (स्क्रैपिंग प्रतिबंधित है और इसका API सशुल्क है), और ICE BofA MOVE तथा Cboe put/call लाइसेंस या सहमति वाले डेटा हैं, इसलिए इनमें से कोई यहाँ संग्रहीत या दिखाया नहीं जाता।"
 
 msgid "Book"
 msgstr "बुक"
@@ -7326,8 +7326,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "अमेरिकी बाज़ार"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
-msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ; CME FedWatch संभावनाएँ मैनुअल वेब टूल ही रहती हैं"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ, और स्थानीय रूप से निकाली गई NY Fed मंदी संभावना (NYFED:REC_PROB); CME FedWatch, ICE MOVE और Cboe put/call मैनुअल या लाइसेंस वाले ही रहते हैं"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""

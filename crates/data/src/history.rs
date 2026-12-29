@@ -23,6 +23,7 @@ use crate::europe;
 use crate::fiscaldata;
 use crate::fred::{self, Observation};
 use crate::imf;
+use crate::nyfed;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use crate::treasury;
@@ -508,6 +509,37 @@ impl History {
             cryptoquant::CATALOG.iter().map(|s| s.id).collect(),
             &["cryptoquant"],
         )?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the New York Fed catalogue the same way,
+    /// seeding its `od_source` and terms rows first. Only the
+    /// locally derived recession probability is stored; EFFR
+    /// stays live and stored nowhere.
+    pub fn register_nyfed_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_nyfed_sources(&tx)?;
+        for s in nyfed::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, nyfed::CATALOG.iter().map(|s| s.id).collect(), &["nyfed"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1415,6 +1447,48 @@ fn seed_cq_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the New York Fed `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the Fiscal Data ones). The Bank's
+/// terms (updated 2023-06-09, checked 2026-12-28) licence
+/// personal or business use, automated access that does not
+/// burden the site, downloading/storing, copying/distributing
+/// and creating derivatives, with attribution, no implied
+/// endorsement and derivatives labelled: so the locally
+/// derived recession probability (Treasury inputs, themselves
+/// open official) is exportable and redistributable with that
+/// attribution, not personal-only. EFFR is live only and gets
+/// no series row.
+fn seed_nyfed_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('nyfed', 'New York Fed', 'Federal Reserve Bank of New York', 'official',
+             'https://www.newyorkfed.org', 'public_no_key', 0, 'free', 'active',
+             NULL, 'nyfed', 'nyfed',
+             'EFFR en vivo sin guardar (NYFED:EFFR) y probabilidad de recesion a 12 meses derivada en local (NYFED:REC_PROB) desde UST:3M10Y con el modelo publicado; fichero oficial allmonth.xls solo manual, no se descarga ni se parsea.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Terminos NY Fed 2023-06-09 (comprobado 2026-12-28)',
+                'https://newyorkfed.org/privacy/termsofuse', '2023-06-09T00:00:00Z', '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                '© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.',
+                'almacenamiento_local_sin_plazo',
+                'Licencia no exclusiva para uso personal o empresarial; acceso automatizado si no dana el sitio; descargar, almacenar, copiar, distribuir y crear derivados permitidos con atribucion, sin implicar respaldo y con los derivados etiquetados. REC_PROB se deriva en local del spread del Tesoro (UST:3M10Y) sin peticion nueva; no es prevision oficial. ICE MOVE y Cboe put/call no se implementan: licencia ICE y consentimiento escrito Cboe respectivamente.'
+         FROM od_source WHERE code = 'nyfed';",
+    )
+    .map_err(db_err)
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1454,7 +1528,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1475,13 +1549,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1502,6 +1576,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
                      WHEN ls.id LIKE 'IMF:%' THEN 'imf'
                      WHEN ls.id LIKE 'CQ:%' THEN 'cryptoquant'
+                     WHEN ls.id LIKE 'NYFED:%' THEN 'nyfed'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1973,6 +2048,18 @@ pub fn update_eia(key: &str) -> Result<usize> {
     Ok(done)
 }
 
+/// Derives and stores `NYFED:REC_PROB` from the stored daily
+/// `UST:3M10Y` spread. Returns whether anything was stored;
+/// an empty spread stores nothing and is not an error.
+fn derive_recession(h: &mut History, now: i64) -> Result<bool> {
+    let derived = nyfed::recession_observations(&h.observations("UST:3M10Y"));
+    if derived.is_empty() {
+        return Ok(false);
+    }
+    h.store(nyfed::REC_PROB_ID, &derived, now)?;
+    Ok(true)
+}
+
 /// Updates the Treasury bonds catalogue (no key) if stale:
 /// one spaced request per dataset-year. The first run
 /// backfills every published year (nominal from 1990, real
@@ -1982,18 +2069,27 @@ pub fn update_eia(key: &str) -> Result<usize> {
 /// keeping a partial history. Once backfilled, only the
 /// current and previous year refresh (revisions), at most
 /// twice a day. Breakevens and spreads are then derived
-/// from the stored legs, costing no request. A failure on
+/// from the stored legs, costing no request, and so is the
+/// New York Fed recession probability (`NYFED:REC_PROB`)
+/// from the monthly average 3M10Y spread. A failure on
 /// one dataset-year is recorded and does not stop the rest.
 /// Runs on the caller's thread.
 pub fn update_treasury() -> Result<usize> {
     let mut h = History::open()?;
     h.register_treasury_catalog()?;
+    h.register_nyfed_catalog()?;
     let now = crate::provider::now_ms();
     let this_year: i64 = today_utc(now)[..4].parse().unwrap_or(2026);
     let backfilled = treasury::DATASETS
         .iter()
         .all(|(dataset, _)| h.meta_get(&format!("treasury_backfill_{dataset}")).as_deref() == Some("done"));
     if backfilled && now - h.updated_at("UST:10Y") < STALE_MS {
+        // Fresh Treasury data, but a database from before this
+        // series existed has no recession probability yet:
+        // derive it from the stored spread, still no request.
+        if h.latest(nyfed::REC_PROB_ID).is_none() && derive_recession(&mut h, now)? {
+            return Ok(1);
+        }
         return Ok(0);
     }
     let mut done = 0;
@@ -2038,6 +2134,12 @@ pub fn update_treasury() -> Result<usize> {
                 done += 1;
             }
         }
+    }
+    // The recession probability from the spread just derived:
+    // local arithmetic on stored legs, no request, and nothing
+    // stored (nor an error) while the spread is still empty.
+    if derive_recession(&mut h, now)? {
+        done += 1;
     }
     h.record_sync("us-treasury", error.is_none(), error.as_deref());
     Ok(done)
@@ -2967,5 +3069,62 @@ mod tests {
         assert_eq!(cryptoquant::calls_in(&h, now), 0);
         assert_eq!(cryptoquant::count_call(&mut h, now), 1);
         assert_eq!(cryptoquant::calls_in(&h, now), 1);
+    }
+
+    #[test]
+    fn nyfed_recession_registers_derives_and_exports_with_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_treasury_catalog().unwrap();
+        h.register_nyfed_catalog().unwrap();
+        h.register_nyfed_catalog().unwrap();
+        assert_eq!(h.series_count(), treasury::CATALOG.len() + nyfed::CATALOG.len());
+        // No spread stored yet: deriving stores nothing, no error.
+        assert!(!derive_recession(&mut h, 100).unwrap());
+        assert!(h.observations(nyfed::REC_PROB_ID).is_empty());
+        // A month of daily spread averaging 0.98128 derives the
+        // published 12.42%, dated t+12.
+        let spread: Vec<Observation> = (1..=20)
+            .map(|d| obs(&format!("2026-10-{d:02}"), 0.98128, None))
+            .collect();
+        h.store("UST:3M10Y", &spread, 100).unwrap();
+        assert!(derive_recession(&mut h, 200).unwrap());
+        let got = h.observations(nyfed::REC_PROB_ID);
+        assert_eq!(got.len(), 1);
+        assert_eq!(got[0].date, "2027-10-01");
+        assert!((got[0].value - 12.42).abs() < 0.01, "{}", got[0].value);
+        // od_* mapping: New York Fed source, open official, not
+        // personal only, export/redistribution with attribution;
+        // the terms row allows storing and deriving too.
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'NYFED:REC_PROB'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("nyfed", "open_official", 0, 1, 1)
+        );
+        let (store, display, derived): (i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT t.store_allowed, t.display_allowed, t.derived_allowed
+                 FROM od_source_terms t JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code = 'nyfed'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!((store, display, derived), (1, 1, 1));
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("NYFED:REC_PROB,2027-10-01,12.4"), "{csv}");
+        assert!(csv.contains("Federal Reserve Bank of New York"), "{csv}");
+        assert!(csv.contains("Terms of Use at newyorkfed.org"), "{csv}");
     }
 }
