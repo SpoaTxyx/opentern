@@ -11,6 +11,12 @@
   para no gastar su cuota gratuita: se muestra su última
   sincronización.
 
+- **La línea de amplitud se adapta al ancho**: con la
+  ventana estrecha o la lista lateral abierta muestra solo
+  los datos que caben enteros, con lo importante primero
+  (avance, mediana y extremos de 52 semanas); el resto sale
+  al pasar el ratón por el icono de información.
+
 - **Arreglos al unir las piezas de datos**: las series del
   INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin
   su gráfico: se buscaban en Yahoo en vez de en la base
