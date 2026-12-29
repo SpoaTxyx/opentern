@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3 महीने"
+
 msgid "3-month Treasury"
 msgstr "3-महीने अमेरिकी ट्रेज़री"
 
@@ -382,6 +385,9 @@ msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
 
 msgid "52-week low"
 msgstr "52 हफ़्ते का न्यूनतम"
+
+msgid "6 months"
+msgstr "6 महीने"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -649,6 +655,9 @@ msgstr "एडिलेड"
 
 msgid "Adjust prices for dividends"
 msgstr "लाभांश के अनुसार भाव समायोजित करें"
+
+msgid "After"
+msgstr "बाद"
 
 msgid "After drawing"
 msgstr "ड्रॉ करने के बाद"
@@ -1568,6 +1577,9 @@ msgstr "मुद्रा के अनुसार"
 
 msgid "By industry"
 msgstr "उद्योग के अनुसार"
+
+msgid "By luck"
+msgstr "संयोग से"
 
 msgid "By type"
 msgstr "प्रकार के अनुसार"
@@ -4016,6 +4028,9 @@ msgstr "फ़ाइल से"
 msgid "From a high to the low after it"
 msgstr "ऊपरी स्तर से उसके बाद के निचले स्तर तक"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "जिस दिन से शर्त पूरी होती है, और पिछली बार के कम से कम एक महीने बाद। मासिक आँकड़े लगभग जारी होने के समय से गिने जाते हैं"
+
 msgid "Frugal companies, Europe"
 msgstr "कम निवेश वाली कंपनियाँ, यूरोप"
 
@@ -4215,6 +4230,12 @@ msgstr "घंटे"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "आधी बार"
+
+msgid "Half the times it did better and half worse"
+msgstr "आधी बार इससे बेहतर रहा और आधी बार खराब"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
@@ -4498,6 +4519,9 @@ msgstr "एक साल में रिटर्न कितना ऊपर-
 msgid "How often"
 msgstr "कितनी बार"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "वही दिन दूसरी तारीखों पर ले जाने पर कितनी बार उतना ही असामान्य नतीजा आता है। 5% से कम और पाँच या अधिक बार होने पर माध्यिका रंग में दिखती है"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
 
@@ -4776,6 +4800,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "उपलब्ध वर्षों में ऐसा नहीं हुआ"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5719,6 +5746,12 @@ msgstr "माध्यिका लंबाई"
 
 msgid "Median P&L"
 msgstr "माध्यिका लाभ-हानि"
+
+msgid "Median a month later"
+msgstr "एक महीने बाद माध्यिका"
+
+msgid "Median a year later"
+msgstr "एक साल बाद माध्यिका"
 
 msgid "Median abroad"
 msgstr "विदेश में माध्यिका"
@@ -9613,6 +9646,9 @@ msgstr "डेटा सेवा अनुरोध सीमित कर र�
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "डेटा सेवा ने कुंजी अस्वीकार की। सेटिंग्स → डेटा प्रदाता में जाँचें।"
 
+msgid "The day"
+msgstr "वह दिन"
+
 msgid "The download came through damaged. Try again."
 msgstr "डाउनलोड खराब होकर आया। फिर से कोशिश करें।"
 
@@ -9636,6 +9672,9 @@ msgstr "पिछला डाउनलोड विफल रहा"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "पिछली बार"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9824,6 +9863,12 @@ msgstr "समय समाप्त"
 msgid "Timeframe"
 msgstr "टाइमफ़्रेम"
 
+msgid "Times"
+msgstr "बार"
+
+msgid "Times it happened"
+msgstr "कितनी बार हुआ"
+
 msgid "Timezone"
 msgstr "समय क्षेत्र"
 
@@ -9844,6 +9889,9 @@ msgstr "आज"
 
 msgid "Today's weight in the index"
 msgstr "सूचकांक में आज का भार"
+
+msgid "Together"
+msgstr "साथ में"
 
 msgid "Tokelau"
 msgstr "टोकेलाउ"
@@ -10472,6 +10520,9 @@ msgstr "आपके कंप्यूटर का प्रॉक्सी �
 msgid "Using {0}."
 msgstr "{0} इस्तेमाल में।"
 
+msgid "Usual"
+msgstr "सामान्य"
+
 msgid "Usual change"
 msgstr "सामान्य बदलाव"
 
@@ -10733,8 +10784,14 @@ msgstr "भार विधि"
 msgid "Welcome"
 msgstr "स्वागत है"
 
+msgid "Went up"
+msgstr "बढ़ा"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "उसके बाद क्या हुआ"
 
 msgid "What do you trade?"
 msgstr "आप क्या ट्रेड करते हैं?"
@@ -10783,6 +10840,9 @@ msgstr "गेहूँ, अमेरिका"
 
 msgid "Wheat, world"
 msgstr "गेहूँ, विश्व"
+
+msgid "When"
+msgstr "जब"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11164,8 +11224,17 @@ msgstr "जैसे स्विंग सेटअप"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "समान भार {0} बनाम आकार भार {1}"
 
+msgid "falls at least"
+msgstr "कम से कम गिरे"
+
 msgid "from"
 msgstr "से"
+
+msgid "goes above"
+msgstr "इससे ऊपर जाए"
+
+msgid "goes below"
+msgstr "इससे नीचे जाए"
 
 msgid "high"
 msgstr "उच्च"
@@ -11185,8 +11254,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "एक दिन में"
+
 msgid "in a minute"
 msgstr "एक मिनट में"
+
+msgid "in a month"
+msgstr "एक महीने में"
+
+msgid "in a week"
+msgstr "एक हफ़्ते में"
+
+msgid "in a year"
+msgstr "एक साल में"
 
 msgid "in use"
 msgstr "इस्तेमाल में"
@@ -11239,6 +11320,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "कम से कम बढ़े"
+
 msgid "rows: {n}"
 msgstr "पंक्तियाँ: {n}"
 
@@ -11259,6 +11343,9 @@ msgstr "SMA 200 से %"
 
 msgid "vs SMA 50 %"
 msgstr "SMA 50 से %"
+
+msgid "what did it do:"
+msgstr "इसने क्या किया:"
 
 msgid "yearly change calculated here"
 msgstr "वार्षिक बदलाव यहां निकाला गया"
@@ -11312,6 +11399,12 @@ msgstr "{0} प्रति"
 
 msgid "{0} days"
 msgstr "{0} दिन"
+
+msgid "{0} days after"
+msgstr "{0} दिन बाद"
+
+msgid "{0} days before"
+msgstr "{0} दिन पहले"
 
 msgid "{0} dividend"
 msgstr "{0} डिविडेंड"
@@ -11444,6 +11537,9 @@ msgstr "{0}, आधार {1}।"
 
 msgid "{0}, by {1}"
 msgstr "{0}, {1} पहले"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}, एक महीने पहले से एक साल बाद तक"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}, {1} को {2} आगे खिसकाकर"

@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3か月"
+
 msgid "3-month Treasury"
 msgstr "米国債3か月"
 
@@ -382,6 +385,9 @@ msgstr "52週高値 {0} · 安値 {1}"
 
 msgid "52-week low"
 msgstr "52週安値"
+
+msgid "6 months"
+msgstr "6か月"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -649,6 +655,9 @@ msgstr "アデレード"
 
 msgid "Adjust prices for dividends"
 msgstr "配当で価格を調整"
+
+msgid "After"
+msgstr "経過"
 
 msgid "After drawing"
 msgstr "描画後"
@@ -1568,6 +1577,9 @@ msgstr "通貨別"
 
 msgid "By industry"
 msgstr "業種別"
+
+msgid "By luck"
+msgstr "偶然"
 
 msgid "By type"
 msgstr "種類別"
@@ -4016,6 +4028,9 @@ msgstr "ファイルから"
 msgid "From a high to the low after it"
 msgstr "高値からその後の安値まで"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "条件を満たし始めた日から数え、前回から1か月以上空けます。月次の数値はおおよその公表日から数えます"
+
 msgid "Frugal companies, Europe"
 msgstr "低投資株、欧州"
 
@@ -4215,6 +4230,12 @@ msgstr "時間"
 
 msgid "HV"
 msgstr ""
+
+msgid "Half the times"
+msgstr "半数の範囲"
+
+msgid "Half the times it did better and half worse"
+msgstr "半数はこれより良く、半数は悪い結果でした"
 
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
@@ -4498,6 +4519,9 @@ msgstr "1年でリターンがどれだけ振れるか"
 msgid "How often"
 msgstr "頻度"
 
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "同じ日々を別の日付にずらしたとき、同じくらい珍しい結果になる頻度。5%未満で5回以上なら中央値に色が付きます"
+
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
 
@@ -4776,6 +4800,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "データのある期間には起きていません"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5719,6 +5746,12 @@ msgstr "中央値の期間"
 
 msgid "Median P&L"
 msgstr "損益の中央値"
+
+msgid "Median a month later"
+msgstr "1か月後の中央値"
+
+msgid "Median a year later"
+msgstr "1年後の中央値"
 
 msgid "Median abroad"
 msgstr "海外の中央値"
@@ -9613,6 +9646,9 @@ msgstr "データサービスがリクエストを制限しています。{min}�
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "データサービスがキーを拒否しました。設定 → データプロバイダーで確認してください。"
 
+msgid "The day"
+msgstr "当日"
+
 msgid "The download came through damaged. Try again."
 msgstr "ダウンロードが壊れていました。もう一度お試しください。"
 
@@ -9636,6 +9672,9 @@ msgstr "前回のダウンロードに失敗しました"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "前回"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9824,6 +9863,12 @@ msgstr "タイムアウトしました"
 msgid "Timeframe"
 msgstr "時間枠"
 
+msgid "Times"
+msgstr "回数"
+
+msgid "Times it happened"
+msgstr "起きた回数"
+
 msgid "Timezone"
 msgstr "タイムゾーン"
 
@@ -9844,6 +9889,9 @@ msgstr "今日"
 
 msgid "Today's weight in the index"
 msgstr "指数における本日のウェイト"
+
+msgid "Together"
+msgstr "一緒に"
 
 msgid "Tokelau"
 msgstr "トケラウ"
@@ -10472,6 +10520,9 @@ msgstr "コンピューターのプロキシを使用中: {u}"
 msgid "Using {0}."
 msgstr "{0}を使用中。"
 
+msgid "Usual"
+msgstr "通常"
+
 msgid "Usual change"
 msgstr "通常の変化"
 
@@ -10733,8 +10784,14 @@ msgstr "加重方法"
 msgid "Welcome"
 msgstr "ようこそ"
 
+msgid "Went up"
+msgstr "上昇"
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "その後の動き"
 
 msgid "What do you trade?"
 msgstr "何を取引しますか?"
@@ -10783,6 +10840,9 @@ msgstr "小麦、米国"
 
 msgid "Wheat, world"
 msgstr "小麦、世界"
+
+msgid "When"
+msgstr "条件"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11164,8 +11224,17 @@ msgstr "例: スイング設定"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "等加重 {0} 対 サイズ加重 {1}"
 
+msgid "falls at least"
+msgstr "が次以上下落"
+
 msgid "from"
 msgstr "開始"
+
+msgid "goes above"
+msgstr "が次を上回る"
+
+msgid "goes below"
+msgstr "が次を下回る"
 
 msgid "high"
 msgstr "高値"
@@ -11185,8 +11254,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "1日で"
+
 msgid "in a minute"
 msgstr "1 分以内"
+
+msgid "in a month"
+msgstr "1か月で"
+
+msgid "in a week"
+msgstr "1週間で"
+
+msgid "in a year"
+msgstr "1年で"
 
 msgid "in use"
 msgstr "使用中"
@@ -11239,6 +11320,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "が次以上上昇"
+
 msgid "rows: {n}"
 msgstr "行数: {n}"
 
@@ -11259,6 +11343,9 @@ msgstr "対 SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "対 SMA 50 %"
+
+msgid "what did it do:"
+msgstr "その後を見る:"
 
 msgid "yearly change calculated here"
 msgstr "前年比はここで計算"
@@ -11312,6 +11399,12 @@ msgstr "{0} コピー"
 
 msgid "{0} days"
 msgstr "{0}日"
+
+msgid "{0} days after"
+msgstr "{0}日後"
+
+msgid "{0} days before"
+msgstr "{0}日前"
 
 msgid "{0} dividend"
 msgstr "{0} 配当"
@@ -11444,6 +11537,9 @@ msgstr "{0}、基準値 {1}。"
 
 msgid "{0}, by {1}"
 msgstr "{0}、{1}先行"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}、1か月前から1年後まで"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}、{1}を{2}後ろへずらして表示"
