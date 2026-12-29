@@ -361,6 +361,10 @@ impl App {
                 timezone: "UTC".into(),
                 ..Symbol::bare(&id)
             });
+            // Quarterly and yearly figures have no hourly bars.
+            if let Some(tf) = opentern_core::Timeframe::parse("1M") {
+                self.set_interval(tf);
+            }
         }
     }
 }
