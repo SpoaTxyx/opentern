@@ -10,6 +10,13 @@
   de cada día. Se guarda solo en este ordenador. No incluye
   dividendos ni efectivo, y las ventas usan primero las unidades
   más antiguas.
+- **Estrés financiero, riesgo geopolítico e incertidumbre**: 57 series
+  nuevas sin clave. El índice de estrés de la OFR, diario desde 2000 y
+  con lo que aporta cada mercado (`OFR:FSI`); el riesgo geopolítico de
+  Caldara e Iacoviello, diario, mensual y de 21 países (`GPR:DAILY`,
+  `GPR:ES`); y la incertidumbre sobre la política económica, mundial,
+  de 20 países y diaria en EE. UU. (`EPU:ES`). Están en los tableros
+  de *Macro* (EE. UU., España y mundo) y en la búsqueda.
 - **Comparar empresas por sus cuentas**: en Investigación →
   Empresa, *Comparar* pone en una tabla las del S&P 500, por
   sectores, o todas las que presentan cuentas a la SEC en dólares:

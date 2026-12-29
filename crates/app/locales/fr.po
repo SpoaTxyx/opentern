@@ -3217,6 +3217,9 @@ msgstr "Conditions financières, ajustées"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "Tensions financières (Fed de Kansas City)"
 
+msgid "Financial stress (OFR)"
+msgstr "Stress financier (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Tensions financières (Fed de Saint-Louis)"
 
@@ -3428,6 +3431,18 @@ msgstr "Général"
 
 msgid "Geometric shapes"
 msgstr "Formes géométriques"
+
+msgid "Geopolitical acts"
+msgstr "Actes géopolitiques"
+
+msgid "Geopolitical risk"
+msgstr "Risque géopolitique"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "Risque géopolitique, 30 jours"
+
+msgid "Geopolitical threats"
+msgstr "Menaces géopolitiques"
 
 msgid "Germany 10 years"
 msgstr "Allemagne 10 ans"
@@ -6236,6 +6251,12 @@ msgstr "Fond des tracés"
 msgid "Point & figure"
 msgstr "Points et figures"
 
+msgid "Policy uncertainty"
+msgstr "Incertitude politique"
+
+msgid "Policy uncertainty, daily"
+msgstr "Incertitude politique, quotidienne"
+
 msgid "Port"
 msgstr "Port"
 
@@ -6989,6 +7010,9 @@ msgstr "En hausse"
 
 msgid "Risk"
 msgstr "Risque"
+
+msgid "Risk and uncertainty"
+msgstr "Risque et incertitude"
 
 msgid "Risk premium over Germany, points"
 msgstr "Prime de risque sur l'Allemagne, points"
@@ -7969,6 +7993,21 @@ msgstr "Paramètres de la stratégie → Style peut masquer les liens des transa
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Paramètres de la stratégie : capital, taille d'ordre, commission, glissement et marge"
 
+msgid "Stress from credit"
+msgstr "Stress lié au crédit"
+
+msgid "Stress from emerging markets"
+msgstr "Stress lié aux marchés émergents"
+
+msgid "Stress from funding"
+msgstr "Stress lié au financement"
+
+msgid "Stress from the US (OFR)"
+msgstr "Stress lié aux États-Unis (OFR)"
+
+msgid "Stress from volatility"
+msgstr "Stress lié à la volatilité"
+
 msgid "Strongest, 1 year"
 msgstr "Le plus fort, 1 an"
 
@@ -8867,6 +8906,18 @@ msgstr "Part de l'USDT dans les stablecoins"
 
 msgid "Ultimate Oscillator"
 msgstr "Ultimate Oscillator"
+
+msgid "Uncertainty, China"
+msgstr "Incertitude, Chine"
+
+msgid "Uncertainty, Germany"
+msgstr "Incertitude, Allemagne"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "Incertitude, Royaume-Uni"
+
+msgid "Uncertainty, global"
+msgstr "Incertitude, mondiale"
 
 msgid "Undo"
 msgstr "Annuler"
@@ -10129,7 +10180,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -218,6 +218,11 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Stress and risk gauges (OFR, GPR, EPU): no key, five
+            // files a few times a day at most.
+            let _ = std::thread::Builder::new().name("risk-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_risk();
+            });
             // Official headlines (Fed, ECB, CNMV): no key. They keep
             // being read while the app is open, because the CNMV's
             // company feeds only carry the current session.
@@ -314,6 +319,9 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "ofr",
+                    "gpr",
+                    "epu",
                     "fhfa",
                     "mivau",
                     "fed-news",

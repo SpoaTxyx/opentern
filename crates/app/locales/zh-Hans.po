@@ -3217,6 +3217,9 @@ msgstr "金融状况，调整后"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "金融压力 (堪萨斯城联储)"
 
+msgid "Financial stress (OFR)"
+msgstr "金融压力（OFR）"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融压力 (圣路易斯联储)"
 
@@ -3428,6 +3431,18 @@ msgstr "常规"
 
 msgid "Geometric shapes"
 msgstr "几何图形"
+
+msgid "Geopolitical acts"
+msgstr "地缘政治事件"
+
+msgid "Geopolitical risk"
+msgstr "地缘政治风险"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "地缘政治风险，30 日"
+
+msgid "Geopolitical threats"
+msgstr "地缘政治威胁"
 
 msgid "Germany 10 years"
 msgstr "德国10年"
@@ -6236,6 +6251,12 @@ msgstr "绘图背景"
 msgid "Point & figure"
 msgstr "点数图"
 
+msgid "Policy uncertainty"
+msgstr "政策不确定性"
+
+msgid "Policy uncertainty, daily"
+msgstr "政策不确定性，每日"
+
 msgid "Port"
 msgstr "端口"
 
@@ -6989,6 +7010,9 @@ msgstr "上涨"
 
 msgid "Risk"
 msgstr "风险"
+
+msgid "Risk and uncertainty"
+msgstr "风险与不确定性"
 
 msgid "Risk premium over Germany, points"
 msgstr "对德国的风险溢价，点"
@@ -7969,6 +7993,21 @@ msgstr "策略设置 → 样式 可以关闭交易连线和持仓均价线。"
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "策略设置：资金、订单规模、手续费、滑点和保证金"
 
+msgid "Stress from credit"
+msgstr "信用带来的压力"
+
+msgid "Stress from emerging markets"
+msgstr "新兴市场带来的压力"
+
+msgid "Stress from funding"
+msgstr "融资带来的压力"
+
+msgid "Stress from the US (OFR)"
+msgstr "美国带来的压力（OFR）"
+
+msgid "Stress from volatility"
+msgstr "波动率带来的压力"
+
 msgid "Strongest, 1 year"
 msgstr "最强，1年"
 
@@ -8867,6 +8906,18 @@ msgstr "USDT占稳定币比例"
 
 msgid "Ultimate Oscillator"
 msgstr "终极震荡指标"
+
+msgid "Uncertainty, China"
+msgstr "不确定性，中国"
+
+msgid "Uncertainty, Germany"
+msgstr "不确定性，德国"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "不确定性，英国"
+
+msgid "Uncertainty, global"
+msgstr "不确定性，全球"
 
 msgid "Undo"
 msgstr "撤销"
@@ -10129,7 +10180,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

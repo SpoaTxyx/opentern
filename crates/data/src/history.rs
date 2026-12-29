@@ -30,6 +30,7 @@ use crate::imf;
 use crate::nyfed;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
+use crate::risk;
 use crate::treasury;
 use opentern_core::{Bar, Symbol, Timeframe};
 use rusqlite::{Connection, params};
@@ -719,6 +720,30 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the stress and risk gauges the same way.
+    pub fn register_risk_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_risk_sources(&tx)?;
+        for s in risk::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.file.source(),
+                s.file.licence(),
+                s.file.frequency(),
+                s.units(),
+                false,
+                s.file.category(),
+                s.file.note(),
+            )?;
+        }
+        for source in ["ofr", "gpr", "epu"] {
+            sync_od_catalog(&tx, risk::ids(source).collect(), &[source])?;
+        }
         tx.commit().map_err(db_err)
     }
 
@@ -1924,6 +1949,83 @@ fn seed_deribit_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the `od_source`/`od_source_terms` rows of the stress and
+/// risk gauges: open data, exported with their attribution.
+fn seed_risk_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('ofr', 'OFR Financial Stress Index', 'Office of Financial Research', 'api_free_key',
+             'https://www.financialresearch.gov/financial-stress-index/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'ofr', 'ofr',
+             'Series OFR: en history.db; indice diario desde 2000 y sus partes por mercado y por region.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Obra del Gobierno de EE. UU. (comprobado 2026-12-29)',
+                'https://www.financialresearch.gov/financial-stress-index/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Office of Financial Research, OFR Financial Stress Index.',
+                'almacenamiento_local_sin_plazo',
+                'Un CSV sin clave, como mucho dos veces al dia.'
+         FROM od_source WHERE code = 'ofr';
+         INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('gpr', 'Geopolitical Risk Index', 'Dario Caldara y Matteo Iacoviello', 'api_free_key',
+             'https://www.matteoiacoviello.com/gpr.htm', 'public_no_key', 0, 'free', 'active',
+             NULL, 'gpr', 'gpr',
+             'Series GPR: en history.db; indice diario y mensual desde 1985, y porcentaje de articulos por pais.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'CC BY (comprobado 2026-12-29)',
+                'https://www.matteoiacoviello.com/gpr.htm', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Dario Caldara and Matteo Iacoviello, Geopolitical Risk Index.',
+                'almacenamiento_local_sin_plazo',
+                'Dos hojas de calculo sin clave: la diaria como mucho dos veces al dia, la mensual cada tres dias.'
+         FROM od_source WHERE code = 'gpr';
+         INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('epu', 'Economic Policy Uncertainty', 'PolicyUncertainty.com', 'api_free_key',
+             'https://www.policyuncertainty.com/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'epu', 'epu',
+             'Series EPU: en history.db; indices mensuales por pais y diario de EE. UU. desde 1985.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'CC BY 4.0 (comprobado 2026-12-29)',
+                'https://www.policyuncertainty.com/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Economic Policy Uncertainty, Baker, Bloom and Davis and country authors, PolicyUncertainty.com.',
+                'almacenamiento_local_sin_plazo',
+                'Dos ficheros sin clave: el diario como mucho dos veces al dia, el mensual cada tres dias.'
+         FROM od_source WHERE code = 'epu';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2000,7 +2102,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2023,13 +2125,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2057,6 +2159,9 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'FHFA:%' THEN 'fhfa'
                      WHEN ls.id LIKE 'MIVAU:%' THEN 'mivau'
                      WHEN ls.id LIKE 'DERIBIT:%' THEN 'deribit'
+                     WHEN ls.id LIKE 'OFR:%' THEN 'ofr'
+                     WHEN ls.id LIKE 'GPR:%' THEN 'gpr'
+                     WHEN ls.id LIKE 'EPU:%' THEN 'epu'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2190,7 +2295,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
                 ),
             }));
         }
@@ -3024,6 +3129,47 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the stress and risk gauges (no key): five files, the
+/// daily ones at most twice a day and the monthly ones every three
+/// days. A file that fails leaves the others and what is stored.
+/// Runs on the caller's thread.
+pub fn update_risk() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_risk_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut asked: Vec<(&str, Option<String>)> = Vec::new();
+    for file in risk::File::ALL {
+        let newest = risk::CATALOG
+            .iter()
+            .filter(|s| s.file == file)
+            .map(|s| h.updated_at(s.id))
+            .max()
+            .unwrap_or(0);
+        if now - newest < file.stale_hours() * 3_600_000 {
+            continue;
+        }
+        let error = match risk::fetch(file) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+                None
+            }
+            Err(e) => Some(e.to_string()),
+        };
+        match asked.iter_mut().find(|(s, _)| *s == file.source_id()) {
+            Some((_, was)) => *was = was.take().or(error),
+            None => asked.push((file.source_id(), error)),
+        }
+    }
+    for (source, error) in asked {
+        h.record_sync(source, error.is_none(), error.as_deref());
+    }
     Ok(done)
 }
 
@@ -4006,19 +4152,51 @@ mod tests {
         assert!(!csv.contains("DERIBIT:"), "{csv}");
     }
 
+    #[test]
+    fn risk_gauges_export_with_their_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_risk_catalog().unwrap();
+        h.register_risk_catalog().unwrap();
+        assert_eq!(h.series_count(), risk::CATALOG.len());
+        for (id, value) in [("OFR:FSI", -1.6), ("GPR:ES", 0.14), ("EPU:ES", 176.0)] {
+            h.store(id, &[obs("2026-11-01", value, None)], 100).unwrap();
+            let row: (String, i64) = h
+                .conn()
+                .query_row(
+                    "SELECT src.code, s.export_allowed FROM od_series s
+                     JOIN od_source src ON src.id = s.source_id WHERE s.legacy_series_id = ?1",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .unwrap();
+            assert_eq!(row, (risk::series(id).unwrap().file.source_id().to_string(), 1));
+        }
+        let csv = h.export_csv().unwrap();
+        for text in [
+            "OFR:FSI,2026-11-01,-1.6",
+            "Office of Financial Research",
+            "Caldara and Matteo Iacoviello",
+            "PolicyUncertainty.com",
+        ] {
+            assert!(csv.contains(text), "{text}: {csv}");
+        }
+    }
+
     /// The launch: every source registers on its own thread, on a
     /// database that doesn't exist yet. None may lose its turn.
     #[test]
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 6] = [
+        let registrations: [fn(&mut History) -> Result<()>; 7] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
             History::register_cot_catalog,
             History::register_bis_catalog,
             History::register_deribit_catalog,
+            History::register_risk_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -4038,6 +4216,7 @@ mod tests {
             "COT:ES_NETPCT",
             "BIS:TC_ES",
             "DERIBIT:BTC_DVOL",
+            "GPR:ES",
         ] {
             let n: i64 = h
                 .conn()
