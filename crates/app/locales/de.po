@@ -3112,6 +3112,9 @@ msgstr "Fib-Zeitzonen"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Figure"
+msgstr "Wert"
+
 msgid "Fill"
 msgstr "Füllung"
 
@@ -4904,6 +4907,9 @@ msgstr "Mehr Logos"
 msgid "More scripts run"
 msgstr "Mehr Skripte laufen"
 
+msgid "More than twice its usual change"
+msgstr "Mehr als das Doppelte der üblichen Änderung"
+
 msgid "Mortgage rate, new loans"
 msgstr "Hypothekenzins, neue Kredite"
 
@@ -5412,6 +5418,9 @@ msgstr "Nicht abgefragt, um das kostenlose Kontingent zu schonen · letzte Synch
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "Nicht abgefragt, um das kostenlose Kontingent zu schonen · hier nie synchronisiert"
+
+msgid "Not downloaded yet"
+msgstr "Noch nicht geladen"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6149,6 +6158,9 @@ msgstr "Tasten drücken"
 msgid "Press release"
 msgstr "Pressemitteilung"
 
+msgid "Previous"
+msgstr "Vorher"
+
 msgid "Previous bar"
 msgstr "Vorheriger Balken"
 
@@ -6292,6 +6304,9 @@ msgstr "Staatseinnahmen zum BIP"
 
 msgid "Public spending to GDP"
 msgstr "Staatsausgaben zum BIP"
+
+msgid "Published"
+msgstr "Veröffentlicht"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "Von der New York Fed gegen 9:00 Uhr New Yorker Zeit für den vorigen Geschäftstag veröffentlicht."
@@ -8535,6 +8550,9 @@ msgstr "USA 30 Jahre"
 msgid "US 5 years"
 msgstr "USA 5 Jahre"
 
+msgid "US GDP"
+msgstr "US-BIP"
+
 msgid "US Markets"
 msgstr "US-Märkte"
 
@@ -8544,8 +8562,20 @@ msgstr "US-Finanzministerium"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "US-Treasury-Kurve, Bills, Breakevens und Spreads (UST:), Bundesschuld, TGA-Kasse und Budget (FD:) mit aktuellen Auktionen und die lokal abgeleitete Rezessionswahrscheinlichkeit der NY Fed (NYFED:REC_PROB); CME FedWatch, ICE MOVE und Cboe Put/Call bleiben manuell oder lizenzpflichtig"
 
+msgid "US bank lending survey"
+msgstr "US-Umfrage zur Kreditvergabe"
+
 msgid "US cities"
 msgstr "US-Städte"
+
+msgid "US construction spending"
+msgstr "US-Bauausgaben"
+
+msgid "US consumer credit"
+msgstr "US-Konsumentenkredite"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "US-Verbraucherstimmung (Michigan)"
 
 msgid "US crude stocks, barrels"
 msgstr "US-Rohölvorräte, Barrel"
@@ -8553,14 +8583,47 @@ msgstr "US-Rohölvorräte, Barrel"
 msgid "US distillate stocks, barrels"
 msgstr "US-Destillatvorräte, Barrel"
 
+msgid "US durable goods and factory orders"
+msgstr "US-Gebrauchsgüter und Fabrikaufträge"
+
+msgid "US existing home sales"
+msgstr "US-Verkäufe bestehender Häuser"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "US-Werte kommen von FRED, mit einem kostenlosen Schlüssel von dir."
+
+msgid "US foreign trade"
+msgstr "US-Außenhandel"
+
 msgid "US gasoline stocks, barrels"
 msgstr "US-Benzinvorräte, Barrel"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "US-Hauspreise (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "US-Baubeginne"
+
+msgid "US import prices"
+msgstr "US-Importpreise"
+
+msgid "US income and spending (PCE)"
+msgstr "US-Einkommen und Ausgaben (PCE)"
 
 msgid "US index futures"
 msgstr "US-Index-Futures"
 
+msgid "US industrial production"
+msgstr "US-Industrieproduktion"
+
 msgid "US inflation (CPI)"
 msgstr "US-Inflation (CPI)"
+
+msgid "US job openings (JOLTS)"
+msgstr "Offene Stellen in den USA (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "US-Arbeitslosenanträge"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "US-Arbeitsmarktbericht (Employment Situation)"
@@ -8571,8 +8634,20 @@ msgstr "US-Large-Caps"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "US-Geldmenge"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "US-Aktivität (Chicago Fed)"
+
+msgid "US new home sales"
+msgstr "US-Verkäufe neuer Häuser"
+
 msgid "US recessions"
 msgstr "US-Rezessionen"
+
+msgid "US retail sales"
+msgstr "US-Einzelhandelsumsätze"
 
 msgid "US states"
 msgstr "US-Bundesstaaten"
@@ -8774,6 +8849,9 @@ msgstr "Proxy deines Computers wird genutzt: {u}"
 #, message
 msgid "Using {0}."
 msgstr "{0} wird verwendet."
+
+msgid "Usual change"
+msgstr "Übliche Änderung"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "Nur übliche Zeiten: Feiertage sind nicht enthalten"

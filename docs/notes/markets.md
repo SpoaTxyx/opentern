@@ -276,6 +276,13 @@ brings), `specs.rs` (which series each macro board shows, and how),
   company page asks for one (`sec-contact`); never put one in the code.
 - Recessions: `FRED:USREC` months joined into spans, passed to every chart
   through egui's temp data; `ChartStyle::recessions` turns them off.
+- **Calendar** (`calendar_page.rs`, still `research-calendar`): `FOLLOWED`
+  maps FRED's exact release names to series on the macro boards; the
+  official schedules (`macro_events`) give the hour and replace FRED's row
+  of the same day. Only a release's latest past date is listed, since a
+  series' newest reading belongs to that one, and its figure shows only
+  once the series was downloaded after it came out. `Reading::usual` is the
+  middle of five years' absolute changes. No forecasts: no free source.
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

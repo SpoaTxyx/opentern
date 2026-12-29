@@ -1224,18 +1224,37 @@ pub fn parse_releases(v: &serde_json::Value, from: &str) -> Vec<Release> {
     out
 }
 
+/// The most rows FRED sends at once.
+const RELEASES_PAGE: usize = 1000;
+
+fn releases_url(key: &str, from: &str, to: &str, offset: usize) -> String {
+    format!(
+        "https://api.stlouisfed.org/fred/releases/dates?api_key={key}&file_type=json\
+         &realtime_start={from}&realtime_end={to}\
+         &include_release_dates_with_no_data=true\
+         &order_by=release_date&sort_order=asc&limit={RELEASES_PAGE}&offset={offset}"
+    )
+}
+
 /// Fetches the release calendar from `from` to `to` (dates). Needs
 /// `include_release_dates_with_no_data=true`, or future dates with
-/// no data yet are left out — which is the whole point here.
+/// no data yet are left out — which is the whole point here. Some three
+/// hundred releases, many of them daily, take a few pages.
 pub fn fetch_releases(key: &str, from: &str, to: &str) -> Result<Vec<Release>> {
-    let url = format!(
-        "https://api.stlouisfed.org/fred/releases/dates?api_key={key}&file_type=json         &realtime_start={from}&realtime_end={to}         &include_release_dates_with_no_data=true         &order_by=release_date&sort_order=asc&limit=1000"
-    );
-    let v = provider::get_json(&Shared, &url).map_err(|e| match e {
-        Error::Bad(_) => Error::Bad("FRED refused the key. Check it in Settings → Data providers.".into()),
-        e => e,
-    })?;
-    Ok(parse_releases(&v, from))
+    let mut out = Vec::new();
+    for page in 0..10 {
+        let url = releases_url(key, from, to, page * RELEASES_PAGE);
+        let v = provider::get_json(&Shared, &url).map_err(|e| match e {
+            Error::Bad(_) => Error::Bad("FRED refused the key. Check it in Settings → Data providers.".into()),
+            e => e,
+        })?;
+        out.extend(parse_releases(&v, from));
+        if v["release_dates"].as_array().is_none_or(|r| r.len() < RELEASES_PAGE) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(600));
+    }
+    Ok(out)
 }
 
 /// One cheap request proving a FRED key works (Settings check).
@@ -1265,6 +1284,14 @@ mod tests {
         assert_eq!(obs[0].value, 4.12);
         assert_eq!(obs[0].published.as_deref(), Some("2026-12-01"));
         assert_eq!(obs[1].published, None);
+    }
+
+    #[test]
+    fn the_calendar_address_is_one_a_client_accepts() {
+        // Spaces left in it made every request fail before it was sent.
+        let url = releases_url("k", "2026-12-01", "2027-02-01", 1000);
+        assert!(!url.contains(char::is_whitespace), "{url}");
+        assert!(url.contains("json&realtime_start=2026-12-01&realtime_end=2027-02-01&include"));
     }
 
     #[test]

@@ -605,3 +605,11 @@ const CRYPTO: &[Group] = &[
         ],
     },
 ];
+/// A series' row, on whichever board lists it.
+pub fn find(id: &str) -> Option<&'static Row> {
+    Board::ALL
+        .into_iter()
+        .flat_map(|b| b.groups())
+        .flat_map(|g| g.rows)
+        .find(|r| r.id == id)
+}

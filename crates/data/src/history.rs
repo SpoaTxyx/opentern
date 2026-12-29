@@ -2285,10 +2285,10 @@ fn update_fred_inner(h: &mut History, key: &str) -> Result<usize> {
         }
         std::thread::sleep(std::time::Duration::from_millis(600));
     }
-    // The release calendar for the next two months, same key. A
+    // The release calendar, last month and the next two, same key. A
     // calendar failure does not fail the data update.
     let today = today_utc(now);
-    if let Ok(releases) = fred::fetch_releases(key, &today, &add_days(&today, 60)) {
+    if let Ok(releases) = fred::fetch_releases(key, &add_days(&today, -31), &add_days(&today, 60)) {
         let _ = h.store_releases("fred", &releases);
         h.record_sync("fred-calendar", true, None);
     }
@@ -2315,7 +2315,7 @@ pub fn today_utc(now_ms: i64) -> String {
     format!("{y:04}-{m:02}-{d:02}")
 }
 
-pub(crate) fn add_days(date: &str, days: i64) -> String {
+pub fn add_days(date: &str, days: i64) -> String {
     date_ms(date).map_or_else(|| date.to_string(), |ms| today_utc(ms + days * 86_400_000))
 }
 

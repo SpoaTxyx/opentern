@@ -3112,6 +3112,9 @@ msgstr "Zonas de tempo de Fibonacci"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Figure"
+msgstr "Dado"
+
 msgid "Fill"
 msgstr "Preenchimento"
 
@@ -4904,6 +4907,9 @@ msgstr "Mais logos"
 msgid "More scripts run"
 msgstr "Mais scripts funcionam"
 
+msgid "More than twice its usual change"
+msgstr "Mais que o dobro da variação habitual"
+
 msgid "Mortgage rate, new loans"
 msgstr "Juro imobiliário, novos empréstimos"
 
@@ -5412,6 +5418,9 @@ msgstr "Não consultada, para poupar a cota gratuita · última sincronização 
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "Não consultada, para poupar a cota gratuita · nunca sincronizada aqui"
+
+msgid "Not downloaded yet"
+msgstr "Ainda não baixado"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6149,6 +6158,9 @@ msgstr "Pressione as teclas"
 msgid "Press release"
 msgstr "Comunicado"
 
+msgid "Previous"
+msgstr "Anterior"
+
 msgid "Previous bar"
 msgstr "Barra anterior"
 
@@ -6292,6 +6304,9 @@ msgstr "Receita pública sobre o PIB"
 
 msgid "Public spending to GDP"
 msgstr "Gasto público sobre o PIB"
+
+msgid "Published"
+msgstr "Publicado"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "Publicada pelo Fed de Nova York por volta das 9h, horário de Nova York, para o dia útil anterior."
@@ -8535,6 +8550,9 @@ msgstr "EUA 30 anos"
 msgid "US 5 years"
 msgstr "EUA 5 anos"
 
+msgid "US GDP"
+msgstr "PIB dos EUA"
+
 msgid "US Markets"
 msgstr "Mercados dos EUA"
 
@@ -8544,8 +8562,20 @@ msgstr "Tesouro dos EUA"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "Curva do Tesouro dos EUA, bills, breakevens e spreads (UST:), dívida federal, caixa TGA e orçamento (FD:) com leilões recentes, e a probabilidade de recessão do NY Fed derivada localmente (NYFED:REC_PROB); CME FedWatch, ICE MOVE e o put/call da Cboe continuam manuais ou licenciados"
 
+msgid "US bank lending survey"
+msgstr "Pesquisa de crédito bancário dos EUA"
+
 msgid "US cities"
 msgstr "Cidades dos EUA"
+
+msgid "US construction spending"
+msgstr "Gasto em construção dos EUA"
+
+msgid "US consumer credit"
+msgstr "Crédito ao consumidor dos EUA"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "Sentimento do consumidor dos EUA (Michigan)"
 
 msgid "US crude stocks, barrels"
 msgstr "Estoques de petróleo dos EUA, barris"
@@ -8553,14 +8583,47 @@ msgstr "Estoques de petróleo dos EUA, barris"
 msgid "US distillate stocks, barrels"
 msgstr "Estoques de destilados dos EUA, barris"
 
+msgid "US durable goods and factory orders"
+msgstr "Bens duráveis e pedidos à indústria dos EUA"
+
+msgid "US existing home sales"
+msgstr "Vendas de imóveis usados dos EUA"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "Os dados dos EUA vêm do FRED, com uma chave gratuita sua."
+
+msgid "US foreign trade"
+msgstr "Comércio exterior dos EUA"
+
 msgid "US gasoline stocks, barrels"
 msgstr "Estoques de gasolina dos EUA, barris"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "Preço dos imóveis dos EUA (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "Construções iniciadas nos EUA"
+
+msgid "US import prices"
+msgstr "Preços de importação dos EUA"
+
+msgid "US income and spending (PCE)"
+msgstr "Renda e gastos dos EUA (PCE)"
 
 msgid "US index futures"
 msgstr "Futuros de índices dos EUA"
 
+msgid "US industrial production"
+msgstr "Produção industrial dos EUA"
+
 msgid "US inflation (CPI)"
 msgstr "Inflação dos EUA (CPI)"
+
+msgid "US job openings (JOLTS)"
+msgstr "Vagas de emprego dos EUA (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "Pedidos de seguro-desemprego dos EUA"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "Relatório de emprego dos EUA (Employment Situation)"
@@ -8571,8 +8634,20 @@ msgstr "Grandes empresas dos EUA"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "Oferta de moeda dos EUA"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "Atividade nacional dos EUA (Fed de Chicago)"
+
+msgid "US new home sales"
+msgstr "Vendas de imóveis novos dos EUA"
+
 msgid "US recessions"
 msgstr "Recessões dos EUA"
+
+msgid "US retail sales"
+msgstr "Vendas no varejo dos EUA"
 
 msgid "US states"
 msgstr "Estados dos EUA"
@@ -8774,6 +8849,9 @@ msgstr "Usando o proxy do seu computador: {u}"
 #, message
 msgid "Using {0}."
 msgstr "Usando {0}."
+
+msgid "Usual change"
+msgstr "Variação habitual"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "Só horários habituais: feriados não estão incluídos"
