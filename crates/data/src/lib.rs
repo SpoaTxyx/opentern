@@ -34,6 +34,7 @@ pub mod europe;
 pub mod expr;
 pub mod fear_greed;
 pub mod feeds;
+pub mod filings;
 pub mod fiscaldata;
 pub mod form_d;
 pub mod frames;

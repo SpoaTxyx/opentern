@@ -136,7 +136,7 @@ impl Item {
 
 /// `&amp;`, `&#8217;`, `&#x2019;`… to characters, in one pass, so an
 /// escaped escape stays as written.
-fn unescape(s: &str) -> String {
+pub(crate) fn unescape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut rest = s;
     while let Some(i) = rest.find('&') {

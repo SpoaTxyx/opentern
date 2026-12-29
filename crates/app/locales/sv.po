@@ -74,6 +74,9 @@ msgstr "%a %-d %b '%y %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %-d %b '%y %H:%M:%S"
 
+msgid "%b"
+msgstr "%b"
+
 msgid "%b %y"
 msgstr "%b %y"
 
@@ -813,6 +816,12 @@ msgstr "Förankrad volymprofil"
 msgid "Annotation tools"
 msgstr "Anteckningsverktyg"
 
+msgid "Announcement"
+msgstr "Meddelande"
+
+msgid "Annual report"
+msgstr "Årsrapport"
+
 msgid "Answers"
 msgstr "Svarar"
 
@@ -888,6 +897,9 @@ msgstr "Aroon ned"
 msgid "Aroon Up"
 msgstr "Aroon upp"
 
+msgid "Arranged in advance"
+msgstr "Avtalad i förväg"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -941,6 +953,9 @@ msgstr "Tillgång för tillgång"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "Nedskrivna tillgångar"
 
 msgid "At a 52-week high / low"
 msgstr "På 52-veckorshögsta / -lägsta"
@@ -1154,6 +1169,9 @@ msgstr "Bangkok"
 
 msgid "Bank reserves"
 msgstr "Bankreserver"
+
+msgid "Bankruptcy"
+msgstr "Konkurs"
 
 msgid "Banks tightening loans, net"
 msgstr "Banker som stramar åt krediter, netto"
@@ -1376,11 +1394,17 @@ msgstr "Köpt här av köpare som tar säljbud, sedan {since}"
 msgid "Bought in"
 msgstr "Köpt i"
 
+msgid "Bought in the market"
+msgstr "Köpt på marknaden"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "Köpt minus sålt här de senaste {win}"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "Köpt minus sålt här, sedan {since}"
+
+msgid "Bought or sold a business"
+msgstr "Köp eller försäljning av en verksamhet"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1700,6 +1724,12 @@ msgstr "Förändring i %"
 msgid "Change interval"
 msgstr "Ändra intervall"
 
+msgid "Change of auditor"
+msgstr "Byte av revisor"
+
+msgid "Change of control"
+msgstr "Ändrad kontroll"
+
 msgid "Change over the last 24 hours"
 msgstr "Förändring senaste 24 timmarna"
 
@@ -1726,6 +1756,12 @@ msgstr "Ändra intervallet"
 
 msgid "Change {0}"
 msgstr "Ändra {0}"
+
+msgid "Changes in executives or directors"
+msgstr "Ändringar i ledning eller styrelse"
+
+msgid "Changes in its bylaws"
+msgstr "Ändrade stadgar"
 
 msgid "Change|button"
 msgstr "Ändra"
@@ -1976,6 +2012,9 @@ msgstr "Stäng"
 
 msgid "Close|price"
 msgstr "Stängning"
+
+msgid "Closures or layoffs"
+msgstr "Nedläggningar eller uppsägningar"
 
 msgid "Cocoa, $ a tonne"
 msgstr "Kakao, $ per ton"
@@ -2587,6 +2626,9 @@ msgstr "Cyan"
 msgid "Cyan list"
 msgstr "Cyan lista"
 
+msgid "Cyberattack"
+msgstr "Cyberattack"
+
 msgid "C|ohlc"
 msgstr ""
 
@@ -2661,6 +2703,9 @@ msgstr "Dagar"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFi och stablecoins"
+
+msgid "Debt called in early"
+msgstr "Skuld krävd i förtid"
 
 msgid "Debt held by the public"
 msgstr "Skuld som allmänheten äger"
@@ -2750,6 +2795,9 @@ msgstr "Tog bort {0}."
 msgid "Deleted {f}."
 msgstr "Tog bort {f}."
 
+msgid "Delisting notice"
+msgstr "Varning om avnotering"
+
 msgid "Delta"
 msgstr ""
 
@@ -2795,6 +2843,9 @@ msgstr "Skillnad"
 
 msgid "Directional Movement Index"
 msgstr "Riktningsindex (DMI)"
+
+msgid "Director"
+msgstr "Styrelseledamot"
 
 msgid "Display cumulative volume"
 msgstr "Visa ackumulerad volym"
@@ -3282,6 +3333,12 @@ msgstr "Börs"
 
 msgid "Exchange tokens"
 msgstr "Börstokens"
+
+msgid "Executive"
+msgstr "Chef"
+
+msgid "Executives"
+msgstr "Ledning"
 
 msgid "Existing home sales"
 msgstr "Sålda befintliga bostäder"
@@ -4399,6 +4456,9 @@ msgstr "Importera manuella rader"
 msgid "Import prices, yearly"
 msgstr "Importpriser, årligen"
 
+msgid "Important contract ended"
+msgstr "Viktigt avtal avslutat"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "{n} manuella rader importerade. Sök BW: för att rita dem."
 
@@ -4615,6 +4675,9 @@ msgstr "Kursiv"
 
 msgid "Italy"
 msgstr "Italien"
+
+msgid "Its accounts will be late"
+msgstr "Räkenskaperna blir försenade"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4897,6 +4960,9 @@ msgstr "Senare"
 
 msgid "Latest US Treasury auctions"
 msgstr "USA:s senaste statsauktioner"
+
+msgid "Latest filings"
+msgstr "Senaste rapporterna"
 
 msgid "Layer 1"
 msgstr "Lager 1"
@@ -5567,6 +5633,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "Slå ihop"
 
+msgid "Merger or exchange of shares"
+msgstr "Fusion eller aktiebyte"
+
 msgid "Metals (monthly average)"
 msgstr "Metaller (månadssnitt)"
 
@@ -5969,6 +6038,9 @@ msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fung
 msgid "New data"
 msgstr "Nya data"
 
+msgid "New debt"
+msgstr "Ny skuld"
+
 msgid "New folder"
 msgstr "Ny mapp"
 
@@ -5977,6 +6049,9 @@ msgstr "Ny för momsen: under 6 månader eller högst 6 000 km. Momsen betalas i
 
 msgid "New home sales"
 msgstr "Sålda nya bostäder"
+
+msgid "New important contract"
+msgstr "Nytt viktigt avtal"
 
 msgid "New index"
 msgstr "Nytt index"
@@ -6016,6 +6091,12 @@ msgstr "Ny hemlighet skapad. Lägg den i Cloudflare som hemligheten WATCHER_SECR
 
 msgid "New section"
 msgstr "Nytt avsnitt"
+
+msgid "New shares registered"
+msgstr "Nya aktier registrerade"
+
+msgid "New shares sold"
+msgstr "Nya aktier sålda"
 
 msgid "New value"
 msgstr "Nytt värde"
@@ -6266,6 +6347,9 @@ msgstr "Ingen växelkurs {0}/{1} än."
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "Ingen växelkurs {0}/{1} än; försök igen om en stund."
 
+msgid "Nobody has bought or sold"
+msgstr "Ingen har köpt eller sålt"
+
 msgid "None"
 msgstr "Ingen"
 
@@ -6345,6 +6429,9 @@ msgstr "Inget att visa än"
 
 msgid "Nothing traded yet."
 msgstr "Inget har handlats än."
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "Anmälningar som inte kunde läsas: {0}."
 
 msgid "Notification"
 msgstr "Avisering"
@@ -6760,6 +6847,9 @@ msgstr "Översålt"
 msgid "Overview"
 msgstr "Översikt"
 
+msgid "Owns over 10%"
+msgstr "Äger över 10 %"
+
 msgid "O|ohlc"
 msgstr ""
 
@@ -6871,6 +6961,9 @@ msgstr "Lösenord"
 msgid "Password saved in your keychain"
 msgstr "Lösenordet sparat i din nyckelring"
 
+msgid "Past accounts can't be relied on"
+msgstr "Tidigare räkenskaper är inte tillförlitliga"
+
 msgid "Paste it anywhere."
 msgstr "Klistra in den var som helst."
 
@@ -6907,6 +7000,9 @@ msgstr "Fredens minnesdag"
 
 msgid "Pearson's R"
 msgstr "Pearsons R"
+
+msgid "People buying and selling"
+msgstr "Personer som köper och säljer"
 
 msgid "People employed (EPA)"
 msgstr "Sysselsatta (EPA)"
@@ -7070,6 +7166,9 @@ msgstr "Port"
 
 msgid "Portfolio"
 msgstr "Portfölj"
+
+msgid "Position"
+msgstr "Befattning"
 
 msgid "Position average price"
 msgstr "Positionens snittpris"
@@ -7314,6 +7413,15 @@ msgstr "Publiceras av New York Fed runt 9.00 New York-tid, för föregående ban
 msgid "Puell multiple"
 msgstr "Puell-multipel"
 
+msgid "Purchase"
+msgstr "Köp"
+
+msgid "Purchases"
+msgstr "Köp"
+
+msgid "Purchases and sales by month"
+msgstr "Köp och försäljningar per månad"
+
 msgid "Purple"
 msgstr "Lila"
 
@@ -7358,6 +7466,9 @@ msgstr "Kvartalsvis"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "Kvartalsrapport"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7798,6 +7909,9 @@ msgstr "Återställ panelen"
 msgid "Restore|window"
 msgstr "Återställ"
 
+msgid "Results"
+msgstr "Resultat"
+
 msgid "Resyncing"
 msgstr "Synkar om"
 
@@ -8002,14 +8116,26 @@ msgstr "SOPR, kortsiktiga innehavare"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "Sahm-regeln (0,50 är larmet)"
 
+msgid "Sale"
+msgstr "Försäljning"
+
 msgid "Sale price index, quarterly"
 msgstr "Försäljningsprisindex, kvartalsvis"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Försäljningsprisindex, säsongsrensat, kvartalsvis"
 
+msgid "Sales"
+msgstr "Försäljningar"
+
+msgid "Sales arranged in advance"
+msgstr "Försäljningar avtalade i förväg"
+
 msgid "Sales log"
 msgstr "Försäljningslogg"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "Försäljningar för att betala skatt på aktier som getts som lön räknas inte"
 
 msgid "Same % scale"
 msgstr "Samma %-skala"
@@ -8334,6 +8460,9 @@ msgstr "Ställ först in mobilaviseringar i Inställningar → Aviseringar."
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "Ställ in mobilaviseringar i Inställningar → Aviseringar."
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "Bestämda månader i förväg i en fast plan, så de säger mindre om vad säljaren tycker nu"
+
 msgid "Settings"
 msgstr "Inställningar"
 
@@ -8372,6 +8501,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "Andel av risken"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "Bolagsstämma och ledningens löner"
+
+msgid "Shareholders' vote"
+msgstr "Aktieägarnas omröstning"
+
+msgid "Shares"
+msgstr "Aktier"
 
 msgid "Shares, average"
 msgstr "Aktier, genomsnitt"
@@ -8617,6 +8755,9 @@ msgstr "Sålt här av säljare som tar köpbud, sedan {since}"
 msgid "Sold in"
 msgstr "Såld i"
 
+msgid "Sold in the market"
+msgstr "Sålt på marknaden"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "Sålde {qty} {sym} för {price}"
@@ -8626,6 +8767,9 @@ msgstr "Heldragen"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Vissa aktier visade ett plötsligt fall eller hopp den 1 januari där Yahoo bara delvis justerat för en split eller fondemission. De diagrammen är jämna igen."
+
+msgid "Someone holds over 5%"
+msgstr "Någon äger över 5 %"
 
 msgid "Something to remember"
 msgstr "Något att komma ihåg"
@@ -8659,6 +8803,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "Källa: SEC EDGAR, sedan {0}."
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "Källa: SEC EDGAR, företagets egna rapporter."
@@ -9040,6 +9187,9 @@ msgstr "Ta hem vinst"
 
 msgid "Taken from exchanges"
 msgstr "Uttaget från börser"
+
+msgid "Takeover bid"
+msgstr "Uppköpserbjudande"
 
 msgid "Tallinn"
 msgstr "Tallinn"
@@ -10486,6 +10636,9 @@ msgstr "Med skärm"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "När nya diagram startar som kopia kopierar en större layout det aktiva diagrammet i stället för att ta tillbaka gamla tomma celler."
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "Med egna pengar, av chefer, styrelseledamöter och ägare till över 10 %. Aktier som getts som lön räknas inte"
 
 msgid "Women and Children's Day"
 msgstr "Kvinnornas och barnens dag"

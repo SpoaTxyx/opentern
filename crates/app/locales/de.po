@@ -74,6 +74,9 @@ msgstr "%a %d. %b '%y %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %d. %b '%y %H:%M:%S"
 
+msgid "%b"
+msgstr "%b"
+
 msgid "%b %y"
 msgstr "%b %y"
 
@@ -813,6 +816,12 @@ msgstr "Verankertes Volumenprofil"
 msgid "Annotation tools"
 msgstr "Anmerkungswerkzeuge"
 
+msgid "Announcement"
+msgstr "Mitteilung"
+
+msgid "Annual report"
+msgstr "Jahresbericht"
+
 msgid "Answers"
 msgstr "Antwortet"
 
@@ -888,6 +897,9 @@ msgstr "Aroon Abwärts"
 msgid "Aroon Up"
 msgstr "Aroon Aufwärts"
 
+msgid "Arranged in advance"
+msgstr "Im Voraus vereinbart"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -941,6 +953,9 @@ msgstr "Anlage für Anlage"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "Vermögenswerte abgeschrieben"
 
 msgid "At a 52-week high / low"
 msgstr "Auf 52-Wochen-Hoch / -Tief"
@@ -1154,6 +1169,9 @@ msgstr "Bangkok"
 
 msgid "Bank reserves"
 msgstr "Bankreserven"
+
+msgid "Bankruptcy"
+msgstr "Insolvenz"
 
 msgid "Banks tightening loans, net"
 msgstr "Banken mit strengerer Kreditvergabe, netto"
@@ -1376,11 +1394,17 @@ msgstr "Hier von Käufern gekauft, die Asks nehmen, seit {since}"
 msgid "Bought in"
 msgstr "Gekauft in"
 
+msgid "Bought in the market"
+msgstr "Am Markt gekauft"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "Gekauft minus verkauft hier in den letzten {win}"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "Gekauft minus verkauft hier, seit {since}"
+
+msgid "Bought or sold a business"
+msgstr "Geschäft gekauft oder verkauft"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1700,6 +1724,12 @@ msgstr "Veränderung in %"
 msgid "Change interval"
 msgstr "Intervall ändern"
 
+msgid "Change of auditor"
+msgstr "Wechsel des Wirtschaftsprüfers"
+
+msgid "Change of control"
+msgstr "Kontrollwechsel"
+
 msgid "Change over the last 24 hours"
 msgstr "Änderung in den letzten 24 Stunden"
 
@@ -1726,6 +1756,12 @@ msgstr "Intervall ändern"
 
 msgid "Change {0}"
 msgstr "{0} ändern"
+
+msgid "Changes in executives or directors"
+msgstr "Wechsel in Führung oder Verwaltungsrat"
+
+msgid "Changes in its bylaws"
+msgstr "Satzungsänderungen"
 
 msgid "Change|button"
 msgstr "Ändern"
@@ -1976,6 +2012,9 @@ msgstr "Glattstellen"
 
 msgid "Close|price"
 msgstr "Schluss"
+
+msgid "Closures or layoffs"
+msgstr "Schließungen oder Entlassungen"
 
 msgid "Cocoa, $ a tonne"
 msgstr "Kakao, $ je Tonne"
@@ -2587,6 +2626,9 @@ msgstr "Cyan"
 msgid "Cyan list"
 msgstr "Cyan Liste"
 
+msgid "Cyberattack"
+msgstr "Cyberangriff"
+
 msgid "C|ohlc"
 msgstr ""
 
@@ -2661,6 +2703,9 @@ msgstr "Tage"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFi und Stablecoins"
+
+msgid "Debt called in early"
+msgstr "Schulden vorzeitig fällig gestellt"
 
 msgid "Debt held by the public"
 msgstr "Schulden in öffentlicher Hand"
@@ -2750,6 +2795,9 @@ msgstr "{0} gelöscht."
 msgid "Deleted {f}."
 msgstr "{f} gelöscht."
 
+msgid "Delisting notice"
+msgstr "Hinweis auf Delisting"
+
 msgid "Delta"
 msgstr ""
 
@@ -2795,6 +2843,9 @@ msgstr "Differenz"
 
 msgid "Directional Movement Index"
 msgstr "Directional Movement Index"
+
+msgid "Director"
+msgstr "Verwaltungsrat"
 
 msgid "Display cumulative volume"
 msgstr "Kumuliertes Volumen anzeigen"
@@ -3282,6 +3333,12 @@ msgstr "Börse"
 
 msgid "Exchange tokens"
 msgstr "Börsen-Token"
+
+msgid "Executive"
+msgstr "Führungskraft"
+
+msgid "Executives"
+msgstr "Führung"
 
 msgid "Existing home sales"
 msgstr "Verkäufe bestehender Häuser"
@@ -4399,6 +4456,9 @@ msgstr "Manuelle Zeilen importieren"
 msgid "Import prices, yearly"
 msgstr "Importpreise, jährlich"
 
+msgid "Important contract ended"
+msgstr "Wichtiger Vertrag beendet"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "{n} manuelle Zeilen importiert. Suche BW:, um sie zu zeichnen."
 
@@ -4615,6 +4675,9 @@ msgstr "Kursiv"
 
 msgid "Italy"
 msgstr "Italien"
+
+msgid "Its accounts will be late"
+msgstr "Abschluss kommt verspätet"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4897,6 +4960,9 @@ msgstr "Später"
 
 msgid "Latest US Treasury auctions"
 msgstr "Letzte Auktionen des US-Finanzministeriums"
+
+msgid "Latest filings"
+msgstr "Neueste Meldungen"
 
 msgid "Layer 1"
 msgstr "Layer 1"
@@ -5567,6 +5633,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "Zusammenführen"
 
+msgid "Merger or exchange of shares"
+msgstr "Fusion oder Aktientausch"
+
 msgid "Metals (monthly average)"
 msgstr "Metalle (Monatsmittel)"
 
@@ -5969,6 +6038,9 @@ msgstr "Neuer Kanal erstellt. Abonnieren Sie ihn in der ntfy-App; der alte funkt
 msgid "New data"
 msgstr "Neue Daten"
 
+msgid "New debt"
+msgstr "Neue Schulden"
+
 msgid "New folder"
 msgstr "Neuer Ordner"
 
@@ -5977,6 +6049,9 @@ msgstr "Neu für die MwSt.: unter 6 Monate alt oder bis 6.000 km. Die MwSt. fäl
 
 msgid "New home sales"
 msgstr "Verkäufe neuer Häuser"
+
+msgid "New important contract"
+msgstr "Neuer wichtiger Vertrag"
 
 msgid "New index"
 msgstr "Neuer Index"
@@ -6016,6 +6091,12 @@ msgstr "Neues Geheimnis erstellt. Hinterlegen Sie es in Cloudflare als WATCHER_S
 
 msgid "New section"
 msgstr "Neuer Abschnitt"
+
+msgid "New shares registered"
+msgstr "Neue Aktien registriert"
+
+msgid "New shares sold"
+msgstr "Neue Aktien verkauft"
 
 msgid "New value"
 msgstr "Neuer Wert"
@@ -6266,6 +6347,9 @@ msgstr "Noch kein Wechselkurs {0}/{1}."
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "Noch kein Wechselkurs {0}/{1}; versuche es gleich noch einmal."
 
+msgid "Nobody has bought or sold"
+msgstr "Niemand hat gekauft oder verkauft"
+
 msgid "None"
 msgstr "Keine"
 
@@ -6345,6 +6429,9 @@ msgstr "Noch nichts darzustellen"
 
 msgid "Nothing traded yet."
 msgstr "Noch nichts gehandelt."
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "Nicht lesbare Meldungen: {0}."
 
 msgid "Notification"
 msgstr "Benachrichtigung"
@@ -6760,6 +6847,9 @@ msgstr "Überverkauft"
 msgid "Overview"
 msgstr "Überblick"
 
+msgid "Owns over 10%"
+msgstr "Hält über 10 %"
+
 msgid "O|ohlc"
 msgstr ""
 
@@ -6871,6 +6961,9 @@ msgstr "Passwort"
 msgid "Password saved in your keychain"
 msgstr "Passwort im Schlüsselbund gespeichert"
 
+msgid "Past accounts can't be relied on"
+msgstr "Frühere Abschlüsse sind nicht verlässlich"
+
 msgid "Paste it anywhere."
 msgstr "Füge ihn irgendwo ein."
 
@@ -6907,6 +7000,9 @@ msgstr "Friedensgedenktag"
 
 msgid "Pearson's R"
 msgstr "Pearson-R"
+
+msgid "People buying and selling"
+msgstr "Käufer und Verkäufer"
 
 msgid "People employed (EPA)"
 msgstr "Beschäftigte (EPA)"
@@ -7070,6 +7166,9 @@ msgstr "Port"
 
 msgid "Portfolio"
 msgstr "Portfolio"
+
+msgid "Position"
+msgstr "Position"
 
 msgid "Position average price"
 msgstr "Durchschnittspreis der Position"
@@ -7314,6 +7413,15 @@ msgstr "Von der New York Fed gegen 9:00 Uhr New Yorker Zeit für den vorigen Ges
 msgid "Puell multiple"
 msgstr "Puell-Multiple"
 
+msgid "Purchase"
+msgstr "Kauf"
+
+msgid "Purchases"
+msgstr "Käufe"
+
+msgid "Purchases and sales by month"
+msgstr "Käufe und Verkäufe nach Monat"
+
 msgid "Purple"
 msgstr "Lila"
 
@@ -7358,6 +7466,9 @@ msgstr "Vierteljährlich"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "Quartalsbericht"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7798,6 +7909,9 @@ msgstr "Panel wiederherstellen"
 msgid "Restore|window"
 msgstr "Wiederherstellen"
 
+msgid "Results"
+msgstr "Ergebnisse"
+
 msgid "Resyncing"
 msgstr "Synchronisiere"
 
@@ -8002,14 +8116,26 @@ msgstr "SOPR, kurzfristige Halter"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "Sahm-Regel (0,50 ist der Alarm)"
 
+msgid "Sale"
+msgstr "Verkauf"
+
 msgid "Sale price index, quarterly"
 msgstr "Kaufpreisindex, vierteljährlich"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Kaufpreisindex, saisonbereinigt, vierteljährlich"
 
+msgid "Sales"
+msgstr "Verkäufe"
+
+msgid "Sales arranged in advance"
+msgstr "Im Voraus vereinbarte Verkäufe"
+
 msgid "Sales log"
 msgstr "Verkaufsprotokoll"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "Verkäufe zur Zahlung von Steuern auf als Vergütung erhaltene Aktien zählen nicht"
 
 msgid "Same % scale"
 msgstr "Gleiche %-Skala"
@@ -8334,6 +8460,9 @@ msgstr "Richten Sie zuerst mobile Benachrichtigungen in Einstellungen → Benach
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "Richten Sie mobile Benachrichtigungen in Einstellungen → Benachrichtigungen ein."
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "Monate vorher in einem festen Plan festgelegt; sie sagen daher weniger über die heutige Meinung des Verkäufers aus"
+
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -8372,6 +8501,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "Anteil am Risiko"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "Hauptversammlung und Vergütung der Führung"
+
+msgid "Shareholders' vote"
+msgstr "Abstimmung der Aktionäre"
+
+msgid "Shares"
+msgstr "Aktien"
 
 msgid "Shares, average"
 msgstr "Aktien, Durchschnitt"
@@ -8617,6 +8755,9 @@ msgstr "Hier von Verkäufern verkauft, die Bids nehmen, seit {since}"
 msgid "Sold in"
 msgstr "Verkauft in"
 
+msgid "Sold in the market"
+msgstr "Am Markt verkauft"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{qty} {sym} zu {price} verkauft"
@@ -8626,6 +8767,9 @@ msgstr "Durchgezogen"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Manche Aktien zeigten am 1. Januar einen plötzlichen Sprung oder Absturz, wo Yahoo einen Split oder Bonus nur teilweise bereinigt hatte. Diese Charts sind wieder glatt."
+
+msgid "Someone holds over 5%"
+msgstr "Jemand hält über 5 %"
 
 msgid "Something to remember"
 msgstr "Etwas zum Merken"
@@ -8659,6 +8803,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "Quelle: SEC EDGAR, seit {0}."
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "Quelle: SEC EDGAR, die eigenen Berichte des Unternehmens."
@@ -9040,6 +9187,9 @@ msgstr "Take-Profit"
 
 msgid "Taken from exchanges"
 msgstr "Von Börsen abgezogen"
+
+msgid "Takeover bid"
+msgstr "Übernahmeangebot"
 
 msgid "Tallinn"
 msgstr "Tallinn"
@@ -10486,6 +10636,9 @@ msgstr "Mit Monitor"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "Wenn neue Charts als Kopie starten, kopiert ein größeres Layout den aktiven Chart, statt alte leere Zellen zurückzubringen."
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "Mit eigenem Geld, von Führungskräften, Verwaltungsräten und Eigentümern von über 10 %. Als Vergütung erhaltene Aktien zählen nicht"
 
 msgid "Women and Children's Day"
 msgstr "Frauen- und Kindertag"
