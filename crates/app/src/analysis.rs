@@ -429,12 +429,30 @@ pub fn picker(ui: &mut Ui, t: &Theme, id: &str, chart: &mut Option<Chart>, offer
 }
 
 /// The period buttons, as the overview's; the ones a chart can't show
-/// are dimmed and do nothing.
+/// are dimmed and do nothing. A menu where the row wouldn't fit.
 pub fn periods(ui: &mut Ui, t: &Theme, period: &mut Period, chart: Option<Chart>) -> bool {
     let min = chart.map_or(Period::Day, Chart::min_period);
     let off = chart.is_some_and(|c| !c.uses_period());
     let shown = shown_period(*period, chart);
     let mut changed = false;
+    let row: f32 = Period::ALL
+        .iter()
+        .map(|p| (w::widest(ui, theme::medium(13.0), [tr(p.label())]) + 16.0).max(32.0))
+        .sum();
+    if row + ui.spacing().item_spacing.x * 6.0 > ui.available_width() {
+        let before = *period;
+        w::combo("period-menu")
+            .selected_text(tr(shown.label()))
+            .width(76.0)
+            .show_ui(ui, |ui| {
+                for p in Period::ALL {
+                    if !off && p.index() >= min.index() {
+                        w::option_value(ui, period, p, tr(p.label()));
+                    }
+                }
+            });
+        return *period != before;
+    }
     for p in Period::ALL {
         let usable = !off && p.index() >= min.index();
         let tip = match chart {

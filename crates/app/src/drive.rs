@@ -1739,6 +1739,10 @@ mod tests {
             for (key, r) in &d.app.front.drawn {
                 assert!(r.left() >= 200.0 && r.right() <= 1000.0, "{page:?}: {key} at {r:?}");
             }
+            // The periods are a menu rather than a row cut short.
+            if page == Page::Front {
+                assert!(d.text_rect("1D").is_some() && d.text_rect("6M").is_none());
+            }
         }
         assert_eq!(d.app.panics, 0);
     }
