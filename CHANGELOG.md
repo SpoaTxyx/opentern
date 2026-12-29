@@ -11,6 +11,13 @@
   para no gastar su cuota gratuita: se muestra su última
   sincronización.
 
+- **Eurostat y Banco de España vuelven a descargar**: las
+  series `ESTAT:` y `BDE:` no bajaban nada, porque la
+  aplicación pedía los datos en un formato que esos servicios
+  rechazan. También carga el balance semanal del BCE
+  (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
+  cuando responde despacio.
+
 - **La línea de amplitud se adapta al ancho**: con la
   ventana estrecha o la lista lateral abierta muestra solo
   los datos que caben enteros, con lo importante primero

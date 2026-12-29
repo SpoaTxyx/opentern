@@ -220,7 +220,8 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
-        "ecb" => How::Ask(|_, _| europe("ECB:DFR"), Some(DAILY)),
+        // Not the deposit rate: it only has the days it changed.
+        "ecb" => How::Ask(|_, _| europe("ECB:ESTR"), Some(DAILY)),
         "eurostat" => How::Ask(|_, _| europe("ESTAT:HICP_EA"), Some(MONTHLY)),
         "ine" => How::Ask(|_, _| europe("INE:CORE_CPI"), Some(MONTHLY)),
         "bde" => How::Ask(|_, _| europe("BDE:NPL"), Some(MONTHLY)),
@@ -474,7 +475,7 @@ mod tests {
     /// would say "nothing" for ever.
     #[test]
     fn the_series_asked_for_exist() {
-        for id in ["ECB:DFR", "ESTAT:HICP_EA", "INE:CORE_CPI", "BDE:NPL"] {
+        for id in ["ECB:ESTR", "ESTAT:HICP_EA", "INE:CORE_CPI", "BDE:NPL"] {
             let s = crate::europe::CATALOG.iter().find(|s| s.id == id);
             assert!(s.is_some_and(|s| !s.url.is_empty()), "{id}");
         }

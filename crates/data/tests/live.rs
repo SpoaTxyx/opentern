@@ -2004,3 +2004,19 @@ fn every_source_gets_an_outcome() {
     assert_eq!(probes.len(), opentern_data::probe::covered().len());
     assert_eq!(done.into_inner(), probes.len());
 }
+
+/// Every European series (ECB, Eurostat, INE, Banco de España) downloads and
+/// has data: a changed address or format shows here, series by series.
+#[test]
+#[ignore = "network"]
+fn every_european_series_loads() {
+    let mut bad = Vec::new();
+    for s in opentern_data::europe::CATALOG.iter().filter(|s| !s.url.is_empty()) {
+        match opentern_data::europe::fetch(s) {
+            Ok(o) if !o.is_empty() => println!("{:<22} {:>6}  {}", s.id, o.len(), o[o.len() - 1].date),
+            Ok(_) => bad.push(format!("{}: empty", s.id)),
+            Err(e) => bad.push(format!("{}: {e}", s.id)),
+        }
+    }
+    assert!(bad.is_empty(), "{}", bad.join("\n"));
+}

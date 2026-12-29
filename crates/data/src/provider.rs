@@ -554,8 +554,13 @@ pub(crate) fn get_text(agent: &ureq::Agent, url: &str) -> Result<String> {
     limits::wait(svc)?;
     let mut resp = agent
         .get(url)
-        .header("Accept", "text/csv")
+        // CSV first, but never only CSV: Eurostat calls its CSV something
+        // else (406 otherwise) and the Banco de España sends JSON (400).
+        .header("Accept", "text/csv, */*;q=0.8")
         .config()
+        // Whole histories, asked off the UI thread: the ECB can take half a
+        // minute to answer on a busy day.
+        .timeout_global(Some(Duration::from_secs(60)))
         .http_status_as_error(false)
         .build()
         .call()
