@@ -633,7 +633,7 @@ pub(super) fn name_line(ui: &Ui, t: &Theme, at: egui::Pos2, c: &Company) {
 
 /// The ticker of a chart's stock when there are accounts for it: US ones,
 /// and Madrid's under Yahoo's or EODHD's name.
-fn followed(sym: &opentern_core::Symbol) -> Option<String> {
+pub(crate) fn followed(sym: &opentern_core::Symbol) -> Option<String> {
     let known = match sym.exchange() {
         "NASDAQ" | "NYSE" | "AMEX" => true,
         "YAHOO" | "EOD" => sym.ticker().ends_with(".MC") && cnmv::companies().iter().any(|c| c.ticker == sym.ticker()),

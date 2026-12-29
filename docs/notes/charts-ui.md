@@ -959,3 +959,12 @@ doesn't compile without one), the parts of Macro, Company and Relationships are
 listed themselves, and market doors appear there on their own; a new tool needs a line
 in `App::home_links`. `research::Page::ALL` is the second row's order, the
 everyday windows first, since a narrow window puts the last ones under "More".
+
+## Search (Ctrl K)
+
+`dialogs/symbol.rs` opened to chart a symbol (`Pick::Chart`) also finds screens, Settings'
+pages, macro figures, the world board's markets and companies' accounts (`places.rs`), on
+the All tab only. The list is built from `home_links`, `Cat::ALL`, `Board::groups` and
+`world::LIST`, so a new screen or figure is found with no entry of its own; other words for
+a thing go in `places::ALSO`. A name typed whole comes first, then symbols it begins (an
+exact ticker or one the person follows), then the rest.
