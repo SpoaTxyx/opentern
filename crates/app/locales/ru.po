@@ -1861,9 +1861,6 @@ msgstr "Соединение прервалось, повторная попыт
 msgid "Connection refused"
 msgstr "Соединение отклонено"
 
-msgid "Connections and keys"
-msgstr "Подключения и ключи"
-
 msgid "Connors RSI"
 msgstr "RSI Коннорса"
 
@@ -2290,9 +2287,6 @@ msgstr "Голубой"
 msgid "Cyan list"
 msgstr "Голубой список"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "База цикла США, Испании и еврозоны, с указанием источника"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2331,9 +2325,6 @@ msgstr "Штриховая"
 
 msgid "Data"
 msgstr "Данные"
-
-msgid "Data calendar"
-msgstr "Календарь данных"
 
 msgid "Data modification"
 msgstr "Изменение данных"
@@ -4602,12 +4593,6 @@ msgstr "MVRV, краткосрочные держатели"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Макро и цикл"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Макро и цикл, календарь данных и фундаментальные показатели компаний"
-
 #, message
 msgid "Made {name}."
 msgstr "Создано: {name}."
@@ -6236,9 +6221,6 @@ msgstr "Тренд цены и объёма"
 msgid "Price alerts on the price scale"
 msgstr "Оповещения о цене на шкале цен"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Ценовые оповещения и оповещения о данных, также на телефон"
-
 msgid "Price cache"
 msgstr "Кэш цен"
 
@@ -6963,9 +6945,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ШКАЛА"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "Отчёты SEC американских компаний: прибыль, баланс и коэффициенты"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: цены со всех бирж США, а не только IEX"
 
@@ -7226,9 +7205,6 @@ msgstr "Секунды"
 msgid "Secret key"
 msgstr "Секретный ключ"
 
-msgid "Sections"
-msgstr "Разделы"
-
 msgid "Sectors"
 msgstr "Секторы"
 
@@ -7417,9 +7393,6 @@ msgstr "Короткая позиция"
 
 msgid "Short {0}"
 msgstr "Шорт {0}"
-
-msgid "Shortcuts"
-msgstr "Ярлыки"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Горячие клавиши рисуют у курсора"
@@ -8150,7 +8123,7 @@ msgstr "Не удалось загрузить ставки ФРБ Нью-Йор
 
 #, message
 msgid "The SEC asks for a contact email before it answers."
-msgstr "SEC просит указать контактный e-mail, прежде чем ответить."
+msgstr "SEC просит контактный email, прежде чем ответить."
 
 #, message
 msgid "The SEC has no accounts for {0}."
@@ -8828,9 +8801,6 @@ msgstr "Длина UpDown"
 msgid "Upcoming"
 msgstr "Предстоящее"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Ближайшие публикации данных США из FRED, рядом с макрополосой"
-
 msgid "Update available"
 msgstr "Доступно обновление"
 
@@ -9194,9 +9164,6 @@ msgstr "Чем вы торгуете?"
 msgid "What fired opens its chart"
 msgstr "Сработавшее оповещение открывает свой график"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "Что подключено, когда была последняя синхронизация, и ваши ключи только на этом ПК"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Что покидает этот компьютер: только минимальное правило каждого покрытого мобильного оповещения (актив или ряд, условие, уровень и время), канал ntfy, последнее публичное значение ряда, а для запланированного события — его публичное название, источник, ваш часовой пояс и ближайшие даты. Cloudflare будет знать, какие активы и уровни вы отслеживаете. Он никогда не получает ваш портфель, балансы, адреса, ключи провайдеров (ключ FRED никогда не покидает компьютер), размер позиции, названия оповещений или сообщения. Секрет создаётся на этом компьютере и хранится в вашей связке ключей; никогда не вставляйте его в чат."
 
@@ -9453,9 +9420,6 @@ msgstr "Ваша почта"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Ваш основной стиль графика. Он применяется ко всем графикам в приложении"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Ваша раскладка и активный символ, как вы их оставили"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10006,9 +9970,6 @@ msgstr "{n}{plus} г."
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "Прогонов: {p} из {combos} комбинаций, баров на графике: {n}."
 
-msgid "{ready} of {total} doors open"
-msgstr "Открыто дверей: {ready} из {total}"
-
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} строк готово, {bad} плохих строк"
 
@@ -10092,3 +10053,6 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR овернайт"
+
+msgid "Tools"
+msgstr "Инструменты"

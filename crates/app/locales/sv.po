@@ -1861,9 +1861,6 @@ msgstr "Anslutningen bröts, försöker igen"
 msgid "Connection refused"
 msgstr "Anslutningen nekades"
 
-msgid "Connections and keys"
-msgstr "Anslutningar och nycklar"
-
 msgid "Connors RSI"
 msgstr "Connors RSI"
 
@@ -2290,9 +2287,6 @@ msgstr "Cyan"
 msgid "Cyan list"
 msgstr "Cyan lista"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "Cykeldatabas för USA, Spanien och euroområdet, med ursprung"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2331,9 +2325,6 @@ msgstr "Streckad"
 
 msgid "Data"
 msgstr "Data"
-
-msgid "Data calendar"
-msgstr "Datakalender"
 
 msgid "Data modification"
 msgstr "Datajustering"
@@ -4602,12 +4593,6 @@ msgstr "MVRV, kortsiktiga innehavare"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Makro och cykel"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Makro och cykel, datakalender och företagsfundamenta"
-
 #, message
 msgid "Made {name}."
 msgstr "Skapade {name}."
@@ -6236,9 +6221,6 @@ msgstr "Pris-volymtrend"
 msgid "Price alerts on the price scale"
 msgstr "Prislarm på prisskalan"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Pris- och datalarm, även till din telefon"
-
 msgid "Price cache"
 msgstr "Priscache"
 
@@ -6963,9 +6945,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "SKALA"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "SEC-rapporter för amerikanska företag: resultat, balansräkning och nyckeltal"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: priser från alla USA-börser, inte bara IEX"
 
@@ -7226,9 +7205,6 @@ msgstr "Sekunder"
 msgid "Secret key"
 msgstr "Hemlig nyckel"
 
-msgid "Sections"
-msgstr "Avsnitt"
-
 msgid "Sectors"
 msgstr "Sektorer"
 
@@ -7417,9 +7393,6 @@ msgstr "Kort position"
 
 msgid "Short {0}"
 msgstr "Kort {0}"
-
-msgid "Shortcuts"
-msgstr "Genvägar"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Kortkommandon ritar vid pekaren"
@@ -8411,6 +8384,9 @@ msgstr "Imorgon"
 msgid "Tone"
 msgstr "Ton"
 
+msgid "Tools"
+msgstr "Verktyg"
+
 msgid "Top"
 msgstr "Överkant"
 
@@ -8828,9 +8804,6 @@ msgstr "UpDown-längd"
 msgid "Upcoming"
 msgstr "Kommande"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Kommande amerikanska datapubliceringar från FRED, bredvid makroraden"
-
 msgid "Update available"
 msgstr "Uppdatering finns"
 
@@ -9194,9 +9167,6 @@ msgstr "Vad handlar du?"
 msgid "What fired opens its chart"
 msgstr "Utlösta larm öppnar sitt diagram"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "Vad som är anslutet, när det senast synkades, och dina nycklar bara på den här datorn"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Vad som lämnar den här datorn: bara den minimala regeln för varje täckt mobilavisering (tillgång eller serie, villkor, nivå och tider), ntfy-kanalen, en series senaste offentliga värde och för en schemalagd händelse dess offentliga titel, källa, din tidszon och nästa datum. Cloudflare kommer att veta vilka tillgångar och nivåer du bevakar. Det får aldrig din portfölj, saldon, adresser, leverantörsnycklar (FRED-nyckeln lämnar aldrig), positionsstorlek, larmnamn eller meddelanden. Hemligheten skapas på den här datorn och förvaras i din nyckelring; klistra aldrig in den i en chatt."
 
@@ -9453,9 +9423,6 @@ msgstr "Din e-post"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Din självklara diagramstil. Den gäller alla diagram i appen"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Din layout och aktiva symbol, som du lämnade dem"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10005,9 +9972,6 @@ msgstr "{n}{plus} år"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} av {total} dörrar öppna"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} rader redo, {bad} felaktiga rader"
