@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Mercados y proveedores, en lenguaje llano**: cada ficha dice
+  en una línea qué da, y debajo cuánto cuesta, su límite y su
+  licencia, todo en español y sin códigos internos. El buscador de
+  fuentes entiende esas mismas palabras. *Opciones* y *Derivados*
+  abren el tablero donde están sus datos.
+
 - **Estrés financiero, riesgo geopolítico e incertidumbre**: 57 series
   nuevas sin clave. El índice de estrés de la OFR, diario desde 2000 y
   con lo que aporta cada mercado (`OFR:FSI`); el riesgo geopolítico de
@@ -9,6 +15,21 @@
   `GPR:ES`); y la incertidumbre sobre la política económica, mundial,
   de 20 países y diaria en EE. UU. (`EPU:ES`). Están en los tableros
   de *Macro* (EE. UU., España y mundo) y en la búsqueda.
+- **Cartera**: en Investigación, escribe tus compras y ventas y
+  verás lo que valen, la ganancia realizada y sin realizar, la
+  rentabilidad, la volatilidad, la mayor caída, el reparto por
+  tipo y divisa y qué parte del riesgo pone cada posición, contra
+  el mismo dinero en el S&P 500. Todo en tu divisa, con el cambio
+  de cada día. Se guarda solo en este ordenador. No incluye
+  dividendos ni efectivo, y las ventas usan primero las unidades
+  más antiguas.
+- **Vehículos en Mercados**: calcula lo que cuesta un coche
+  comprado fuera y matriculado en España, con el arancel, el IVA
+  y la matriculación por separado, cada uno con su base, su tipo y
+  el enlace a la norma. Avisa de lo que no cubre. En «Registro de
+  ventas» se anotan subastas, ventas y precios pedidos, y se ve la
+  mediana en España frente a la de fuera; los precios pedidos no
+  cuentan. Todo se queda en este ordenador.
 - **Comparar empresas por sus cuentas**: en Investigación →
   Empresa, *Comparar* pone en una tabla las del S&P 500, por
   sectores, o todas las que presentan cuentas a la SEC en dólares:

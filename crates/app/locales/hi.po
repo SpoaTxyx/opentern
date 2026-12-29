@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · ECB, {day}"
+
 msgid "1 chart"
 msgstr "1 चार्ट"
 
@@ -155,6 +158,12 @@ msgstr "1 वर्ष"
 msgid "1 year ago"
 msgstr "1 वर्ष पहले"
 
+msgid "10 requests a second."
+msgstr ""
+
+msgid "10 requests every 6 seconds; asked at most twice a day."
+msgstr ""
+
 msgid "10 years"
 msgstr "10 वर्ष"
 
@@ -169,6 +178,12 @@ msgstr "10 वर्ष, AAA जारीकर्ता"
 
 msgid "10 years, all issuers"
 msgstr "10 वर्ष, सभी जारीकर्ता"
+
+msgid "10,000 credits a month and about the last 30 days; asked once a day (checked 2026-12-28)."
+msgstr ""
+
+msgid "10,000 requests a month; only the last 30 days."
+msgstr ""
 
 msgid "10-year Treasury"
 msgstr "10-वर्षीय अमेरिकी ट्रेज़री"
@@ -188,14 +203,32 @@ msgstr "10 वर्ष घटा 3 महीने"
 msgid "10-year real yield"
 msgstr "10-वर्षीय वास्तविक दर"
 
+msgid "100 requests a minute and 10,000 a month; one year of history."
+msgstr ""
+
+msgid "100 requests a minute; without revisions."
+msgstr ""
+
 msgid "12-month Euribor"
 msgstr "12-महीने Euribor"
+
+msgid "120 requests a minute."
+msgstr ""
+
+msgid "120 requests a second."
+msgstr ""
 
 msgid "15 minutes after"
 msgstr "15 मिनट बाद"
 
 msgid "15 minutes before the event"
 msgstr "घटना से 15 मिनट पहले"
+
+msgid "15 requests a day; the last 4 years, most series without the latest 7 days."
+msgstr ""
+
+msgid "15,000 credits a month (checked 2026-12-28)."
+msgstr ""
 
 msgid "1M return"
 msgstr "1 माह रिटर्न"
@@ -209,11 +242,23 @@ msgstr "1× मतलब केवल नकद। इस्तेमाल म�
 msgid "2 years, AAA issuers"
 msgstr "2 वर्ष, AAA जारीकर्ता"
 
+msgid "2,000 requests a day (checked 2026-12-28)."
+msgstr ""
+
 msgid "2-year Treasury"
 msgstr "2-वर्षीय अमेरिकी ट्रेज़री"
 
+msgid "20 requests a day and 1 year of history."
+msgstr ""
+
 msgid "200 SMA"
 msgstr "200 SMA"
+
+msgid "200 requests a minute."
+msgstr ""
+
+msgid "2026 table"
+msgstr "2026 की तालिका"
 
 msgid "24-hour Volume"
 msgstr "24 घंटे का वॉल्यूम"
@@ -224,14 +269,26 @@ msgstr "24घं वॉल्यूम"
 msgid "24h volume"
 msgstr "24घं वॉल्यूम"
 
+msgid "25 requests a day."
+msgstr ""
+
+msgid "250 requests a day, on some symbols."
+msgstr ""
+
 msgid "3-month Treasury"
 msgstr "3-महीने अमेरिकी ट्रेज़री"
+
+msgid "30 history requests a minute."
+msgstr ""
 
 msgid "30 minutes after"
 msgstr "30 मिनट बाद"
 
 msgid "30 minutes before the event"
 msgstr "घटना से 30 मिनट पहले"
+
+msgid "30 requests a minute on its first plan (checked 2026-12-28)."
+msgstr ""
 
 msgid "30 years minus 5 years"
 msgstr "30 वर्ष घटा 5 वर्ष"
@@ -248,8 +305,17 @@ msgstr "30-वर्षीय होम लोन दर"
 msgid "30-year real yield"
 msgstr "30-वर्षीय वास्तविक दर"
 
+msgid "300 searches a minute; no price history."
+msgstr ""
+
 msgid "3M return"
 msgstr "3 माह रिटर्न"
+
+msgid "40 requests a minute (checked 2026-12-28)."
+msgstr ""
+
+msgid "5 requests a minute and 2 years of history."
+msgstr ""
 
 msgid "5 years"
 msgstr "5 वर्ष"
@@ -272,6 +338,9 @@ msgstr "5 वर्ष बाद के 5 वर्ष"
 msgid "50 SMA"
 msgstr "50 SMA"
 
+msgid "500 requests a day; without revisions."
+msgstr ""
+
 msgid "52 weeks"
 msgstr "52 सप्ताह"
 
@@ -284,8 +353,17 @@ msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
 msgid "52-week low"
 msgstr "52 हफ़्ते का न्यूनतम"
 
+msgid "60 downloads an hour."
+msgstr ""
+
+msgid "60 requests a minute; price history is paid."
+msgstr ""
+
 msgid "6M return"
 msgstr "6 माह रिटर्न"
+
+msgid "8 requests a minute and 800 a day."
+msgstr ""
 
 msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
 msgstr "लॉन्ग या शॉर्ट पोज़िशन अपना साइज़ बॉक्स तब दिखाती है जब वह चुनी हो या पॉइंटर उस पर हो, या हमेशा, आँकड़े हमेशा दिखाएँ के साथ।"
@@ -302,6 +380,9 @@ msgstr "गहरा इक्विटी चार्ट"
 msgid "A drawing tool stays picked after each drawing. Esc puts it down."
 msgstr "हर ड्रॉइंग के बाद ड्रॉइंग टूल चुना रहता है। Esc से उसे हटाएँ।"
 
+msgid "A free account can't download data (checked 2026-12-28)."
+msgstr ""
+
 msgid "A free, open-source market terminal: research and charts on your own computer."
 msgstr ""
 
@@ -317,6 +398,12 @@ msgstr "तीन टैब में लाइव ऑर्डर बुक: Bo
 #, message
 msgid "A market order has no price to move."
 msgstr "मार्केट ऑर्डर में बदलने के लिए कोई भाव नहीं होता।"
+
+msgid "A shared limit per internet connection."
+msgstr ""
+
+msgid "A shared limit per minute, plenty for normal use."
+msgstr ""
 
 msgid "A sharper, calmer look"
 msgstr "ज़्यादा साफ़ और शांत रूप"
@@ -409,6 +496,9 @@ msgstr ""
 msgid "About"
 msgstr "परिचय"
 
+msgid "About 1 request a second."
+msgstr ""
+
 msgid "About 150 more coins and tokenized stocks show their logo instead of a letter."
 msgstr "लगभग 150 और कॉइन और टोकनाइज़्ड शेयर अब अक्षर की जगह अपना लोगो दिखाते हैं।"
 
@@ -451,6 +541,9 @@ msgstr "आवश्यक खाता आकार"
 msgid "Accounts"
 msgstr "खाते"
 
+msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
+msgstr ""
+
 msgid "Accumulation/Distribution"
 msgstr "संचय/वितरण"
 
@@ -463,8 +556,17 @@ msgstr "सक्रिय"
 msgid "Active addresses"
 msgstr "सक्रिय पते"
 
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Add a sale"
+msgstr "बिक्री जोड़ें"
+
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "पहले चार्ट पर स्ट्रैटेजी जोड़ें। स्ट्रैटेजी वह स्क्रिप्ट है जो strategy(…) से शुरू होती है।"
+
+msgid "Add a trade"
+msgstr "सौदा जोड़ें"
 
 msgid "Add alert at {0}"
 msgstr "{0} पर अलर्ट जोड़ें"
@@ -501,6 +603,9 @@ msgstr "वॉचलिस्ट में जोड़ें"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "वॉचलिस्ट में जोड़ें (Shift+Enter)"
+
+msgid "Add what you own to see how it does"
+msgstr "जो आपके पास है उसे जोड़ें और देखें कैसा चल रहा है"
 
 #, message
 msgid "Added {file} to the chart."
@@ -651,6 +756,9 @@ msgstr ""
 msgid "An app password, not your login"
 msgstr "ऐप पासवर्ड, आपका लॉगिन नहीं"
 
+msgid "An approximation from the map's stocks, not the exchanges' official figure. The prices keep their own licences."
+msgstr ""
+
 msgid "An economic calendar"
 msgstr "आर्थिक कैलेंडर"
 
@@ -729,8 +837,14 @@ msgstr "सभी चार्ट पर लागू करें"
 msgid "Apply to all charts in current workspace"
 msgstr "मौजूदा वर्कस्पेस के सभी चार्ट पर लागू करें"
 
+msgid "Appraised price of housing per m² in each Spanish province since 1995"
+msgstr ""
+
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "मूल्यांकित मूल्य, बिक्री मूल्य नहीं, तिमाही"
+
+msgid "Approval and plates"
+msgstr "स्वीकृति और नंबर प्लेट"
 
 msgid "Apr"
 msgstr "अप्रैल"
@@ -756,6 +870,9 @@ msgstr "अरून डाउन"
 msgid "Aroon Up"
 msgstr "अरून अप"
 
+msgid "Arrives 2 to 4 weeks late."
+msgstr ""
+
 msgid "Arrow"
 msgstr "तीर"
 
@@ -776,6 +893,21 @@ msgstr "असेंशन दिवस"
 
 msgid "Asia-Pacific"
 msgstr "एशिया-प्रशांत"
+
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "कर एजेंसी से पूछें कि क्या CO₂ मापना ज़रूरी था: अगर हाँ और प्रमाण नहीं है, तो सबसे ऊँची दर लगती है।"
+
+msgid "Asked at most twice a day."
+msgstr ""
+
+msgid "Asked at most twice a day; countries, every three days."
+msgstr ""
+
+msgid "Asking price"
+msgstr "माँगी गई कीमत"
+
+msgid "Asking prices left out"
+msgstr "माँगी गई कीमतें शामिल नहीं"
 
 msgid "Asks"
 msgstr "आस्क"
@@ -800,6 +932,9 @@ msgstr "चरम पर"
 
 msgid "Athens"
 msgstr "एथेंस"
+
+msgid "Auction"
+msgstr "नीलामी"
 
 msgid "Aug"
 msgstr "अग"
@@ -851,6 +986,9 @@ msgstr "औसत ट्रू रेंज (ATR)"
 
 msgid "Average cost of holders, $"
 msgstr "धारकों की औसत लागत, $"
+
+msgid "Average paid"
+msgstr "औसत खरीद कीमत"
 
 msgid "Average {0}"
 msgstr "औसत {0}"
@@ -911,9 +1049,6 @@ msgstr "BME"
 
 msgid "BOP"
 msgstr ""
-
-msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
-msgstr "स्थानीय डेटाबेस में BTC/ETH DVOL निहित अस्थिरता (DERIBIT:); विकल्प शृंखलाएँ अभी योजनाबद्ध हैं"
 
 msgid "Baa spread over 10 years"
 msgstr ""
@@ -1053,6 +1188,9 @@ msgstr "आधार MA प्रकार"
 msgid "Bayesian"
 msgstr "बेज़ियन"
 
+msgid "Bearish against bullish options in the US (put/call ratio from Cboe)"
+msgstr ""
+
 msgid "Beep"
 msgstr "बीप"
 
@@ -1089,6 +1227,12 @@ msgstr "सर्वोत्तम: {0}  →  {1} ({2}), {3} ट्रेड"
 msgid "Beta"
 msgstr "बीटा"
 
+msgid "Beta to the S&P 500"
+msgstr "S&P 500 के मुकाबले बीटा"
+
+msgid "Bets against US stocks (short interest) and trading outside exchanges"
+msgstr ""
+
 msgid "Bid to cover"
 msgstr ""
 
@@ -1108,6 +1252,9 @@ msgstr "Binance के पास {0} बार नहीं हैं"
 msgid "Bitcoin"
 msgstr "बिटकॉइन"
 
+msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
+msgstr ""
+
 msgid "Bitcoin and payments"
 msgstr "बिटकॉइन और पेमेंट"
 
@@ -1119,6 +1266,9 @@ msgstr "बिटकॉइन डेरिवेटिव"
 
 msgid "Bitcoin on-chain"
 msgstr "बिटकॉइन ऑन-चेन"
+
+msgid "Bitcoin on-chain charts on its website; Coin Metrics and BGeometrics cover them here"
+msgstr ""
 
 msgid "Bitfinex and Gemini"
 msgstr "Bitfinex और Gemini"
@@ -1132,6 +1282,9 @@ msgstr "अश्वेत चेतना दिवस"
 
 msgid "Blank chart"
 msgstr "खाली चार्ट"
+
+msgid "Blockchain investigation and compliance for companies"
+msgstr ""
 
 msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
 msgstr "Blockworks Intel आपके मुफ़्त खाते के साथ उसकी अपनी साइट पर पढ़ा जाता है: ये लिंक आपके ब्राउज़र में खुलते हैं, और Blockworks से कुछ भी डाउनलोड या संग्रहीत नहीं होता (उसकी शर्तें केवल आंतरिक व्यावसायिक उपयोग की अनुमति देती हैं, बिना मुफ़्त डेटा API के)। यहाँ समकक्ष श्रृंखलाएँ DeFiLlama से आती हैं (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…)। जो मान आप स्वयं लिखते हैं, या अपने CSV से आयात करते हैं, उन्हें नीचे BW: श्रृंखला के रूप में दर्ज किया जा सकता है: केवल स्थानीय, कभी निर्यात नहीं, और Blockworks मान Source: Blockworks रखते हैं।"
@@ -1190,8 +1343,14 @@ msgstr "नीचे"
 msgid "Bought"
 msgstr "खरीदा"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "निजी विक्रेता से खरीदने पर आपका क्षेत्र हस्तांतरण कर भी माँग सकता है। वह इस जोड़ में नहीं है।"
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "आस्क लेने वाले खरीदारों ने यहाँ खरीदा, {since} से"
+
+msgid "Bought in"
+msgstr "कहाँ खरीदी"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "पिछले {win} में यहाँ खरीदा घटा बेचा"
@@ -1278,6 +1437,9 @@ msgstr "बुल बेयर पावर"
 msgid "Business borrowing cost"
 msgstr "कंपनियों की उधार लागत"
 
+msgid "Business licence; its wallet labels are its own."
+msgstr ""
+
 msgid "Business loans, yearly"
 msgstr "कंपनियों को लोन, वार्षिक"
 
@@ -1302,8 +1464,14 @@ msgstr ""
 msgid "By change"
 msgstr "बदलाव के अनुसार"
 
+msgid "By currency"
+msgstr "मुद्रा के अनुसार"
+
 msgid "By industry"
 msgstr "उद्योग के अनुसार"
+
+msgid "By type"
+msgstr "प्रकार के अनुसार"
 
 msgid "By weight"
 msgstr "वज़न के अनुसार"
@@ -1360,6 +1528,9 @@ msgstr "1 मार्च 2016 से सौदों के व्यापक 
 msgid "Calendar"
 msgstr "कैलेंडर"
 
+msgid "Calendar of upcoming US data: which day each figure comes out"
+msgstr ""
+
 msgid "Callout"
 msgstr "कॉलआउट"
 
@@ -1372,6 +1543,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr "कैमरिला"
 
+msgid "Can't be shown"
+msgstr "प्रमाण नहीं है"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "IBKR गेटवे तक नहीं पहुँच पा रहे। उसे चालू करें और लॉग इन करें।"
 
@@ -1381,6 +1555,9 @@ msgstr "IBKR गेटवे से संपर्क नहीं हो र�
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "{name} तक नहीं पहुँच पा रहे। अपना कनेक्शन या प्रॉक्सी जाँचें (सेटिंग्स → सामान्य)।"
+
+msgid "Canada"
+msgstr "कनाडा"
 
 msgid "Canada Day"
 msgstr "कनाडा दिवस"
@@ -1414,6 +1591,9 @@ msgstr "पूंजीगत सामान"
 
 msgid "Capital spending"
 msgstr "पूंजीगत खर्च"
+
+msgid "Car"
+msgstr "कार"
 
 msgid "Caracas"
 msgstr "काराकास"
@@ -1513,6 +1693,9 @@ msgstr "चैनल"
 
 msgid "Channel settings"
 msgstr "चैनल सेटिंग्स"
+
+msgid "Charged by request (checked 2026-12-28)."
+msgstr ""
 
 msgid "Chart"
 msgstr "चार्ट"
@@ -1789,6 +1972,9 @@ msgstr "लेजेंड समेटें"
 msgid "Collapse toolbar"
 msgstr "टूलबार समेटें"
 
+msgid "Collectors' piece for customs"
+msgstr "सीमा शुल्क के लिए संग्रहणीय वस्तु"
+
 msgid "Colombo"
 msgstr "कोलंबो"
 
@@ -1831,11 +2017,17 @@ msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
 msgid "Communication"
 msgstr "कम्युनिकेशन"
 
+msgid "Community dashboards and your own queries on more than 100 blockchains"
+msgstr ""
+
 msgid "Companies"
 msgstr "कंपनियाँ"
 
 msgid "Company"
 msgstr "कंपनी"
+
+msgid "Company accounts, ratios and closing prices, mainly US"
+msgstr ""
 
 msgid "Company or ticker"
 msgstr "कंपनी या टिकर"
@@ -2015,6 +2207,9 @@ msgstr "सहसंबंध"
 msgid "Correlation Coefficient"
 msgstr "सहसंबंध गुणांक"
 
+msgid "Cost in Spain"
+msgstr "स्पेन में लागत"
+
 msgid "Costs"
 msgstr "लागत"
 
@@ -2186,6 +2381,9 @@ msgstr "कंपनी के सभी शेयर गिनता है।"
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "NSE की तरह केवल आम लोगों के ट्रेड योग्य शेयर गिनता है।"
 
+msgid "Counts when each amount went in and out"
+msgstr "हर रकम कब आई और गई, यह गिनता है"
+
 msgid "Create"
 msgstr "बनाएँ"
 
@@ -2234,8 +2432,29 @@ msgstr "क्रिप्टो"
 msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
 msgstr ""
 
+msgid "Crypto derivatives across exchanges: funding, open interest, liquidations and long/short ratio"
+msgstr ""
+
+msgid "Crypto derivatives across exchanges: open interest, funding, liquidations and ETF flows"
+msgstr ""
+
+msgid "Crypto derivatives, day by day: funding, open interest, liquidations and Bitcoin held by funds"
+msgstr ""
+
 msgid "Crypto majors"
 msgstr "प्रमुख क्रिप्टो"
+
+msgid "Crypto perpetual prices, history and open interest"
+msgstr ""
+
+msgid "Crypto prices and recent history"
+msgstr ""
+
+msgid "Crypto prices and their history"
+msgstr ""
+
+msgid "Crypto prices in dollars and their history"
+msgstr ""
 
 msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
 msgstr "CryptoQuant Basic · क्रिप्टो डेरिवेटिव, दैनिक (वैकल्पिक)"
@@ -2302,6 +2521,12 @@ msgstr "कस्टम सूचकांक"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "कस्टम: 7m, 3h, 2D"
 
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "संग्रहणीय वस्तु है या नहीं, यह सीमा शुल्क तय करता है: कम से कम 30 वर्ष पुरानी, मूल अवस्था में, अब नहीं बनती और ऐतिहासिक महत्व की।"
+
+msgid "Customs duty"
+msgstr "सीमा शुल्क"
+
 msgid "Cyan"
 msgstr "आसमानी"
 
@@ -2329,14 +2554,11 @@ msgstr ""
 msgid "Daily"
 msgstr "दैनिक"
 
-msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
-msgstr "आपकी मुफ़्त कुंजी से CryptoQuant Basic का दैनिक BTC/ETH फ़ंडिंग, ओपन इंटरेस्ट और लिक्विडेशन (CQ:), और सूचकांक, दरों, विदेशी मुद्रा, ऊर्जा, धातु और बिटकॉइन के लिए साप्ताहिक CFTC COT सट्टा स्थिति (COT:); पर्पेचुअल के भाव एक्सचेंज के प्रतीकों पर रहते हैं"
-
-msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
-msgstr "मुख्य जोड़ों के लिए दैनिक ECB संदर्भ फिक्सिंग, क्रॉस स्थानीय रूप से व्युत्पन्न; व्यापार योग्य कीमतें नहीं"
-
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "करेंसी की दैनिक कैंडल में फिर से बॉडी दिखती है, और 4 घंटे की कैंडल हर दिन, सोमवार को भी, न्यूयॉर्क के शाम 5 बजे से शुरू होती हैं।"
+
+msgid "Daily prices of stocks, currencies and crypto, macro and news; kept in reserve"
+msgstr ""
 
 msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
 msgstr "डैशबोर्ड लिंक, प्रति पंक्ति एक, लेबल | URL के रूप में (केवल Blockworks URL):"
@@ -2406,6 +2628,9 @@ msgstr "निर्णय फ्रैंकफर्ट समय 14:15 पर
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "गहरी परतें, बारीक किनारे, ताज़ा हरा रंग, और डार्क व लाइट दोनों में नए सिरे से बने डायलॉग, मेन्यू और कंट्रोल।"
+
+msgid "Deepest fall"
+msgstr "सबसे बड़ी गिरावट"
 
 msgid "Default"
 msgstr "डिफ़ॉल्ट"
@@ -2737,6 +2962,9 @@ msgstr "हर ड्रॉइंग एक बार में; अगली �
 msgid "Each one's change over the period, from the same start"
 msgstr "अवधि में हर एक का बदलाव, एक ही शुरुआत से"
 
+msgid "Each report is downloaded once, when you open the company."
+msgstr ""
+
 msgid "Each symbol's own"
 msgstr "हर सिंबल की अपनी"
 
@@ -2745,6 +2973,9 @@ msgstr "मई का बैंक अवकाश"
 
 msgid "Early close"
 msgstr "जल्दी बंद"
+
+msgid "Early signs of where each economy is heading, month by month"
+msgstr ""
 
 msgid "Earnings"
 msgstr "नतीजे"
@@ -2775,6 +3006,9 @@ msgstr "अलर्ट संपादित करें"
 
 msgid "Edit index"
 msgstr "सूचकांक संपादित करें"
+
+msgid "Edit trade"
+msgstr "सौदा बदलें"
 
 msgid "Efficiency"
 msgstr "दक्षता"
@@ -2821,9 +3055,6 @@ msgstr "ऊर्जा"
 msgid "Energy needs a free EIA key of yours; the rest download by themselves."
 msgstr "ऊर्जा को आपकी मुफ़्त EIA कुंजी चाहिए; बाकी अपने आप डाउनलोड होते हैं।"
 
-msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
-msgstr ""
-
 msgid "Enter OpenDesk Terminal"
 msgstr ""
 
@@ -2851,6 +3082,9 @@ msgstr "Telegram चैट आईडी डालें जहाँ अलर�
 
 msgid "Enter the change in %, more than 0."
 msgstr "% में बदलाव लिखें, 0 से ज़्यादा।"
+
+msgid "Enter the price to see the total"
+msgstr "कुल देखने के लिए कीमत लिखें"
 
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "पिछले बारह महीनों के EBITDA पर उद्यम मूल्य। सूचकांक के लिए: कुल EV बटा कुल EBITDA"
@@ -2888,6 +3122,9 @@ msgstr "अनु. {0}"
 msgid "Estimate {0}"
 msgstr "अनुमान {0}"
 
+msgid "Estimates, revised later."
+msgstr ""
+
 msgid "Ethereum derivatives"
 msgstr "इथेरियम डेरिवेटिव"
 
@@ -2914,6 +3151,12 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "यूरोपीय बाज़ार"
+
+msgid "European Union"
+msgstr "यूरोपीय संघ"
+
+msgid "European stocks and ETFs at the close, Madrid included; the IBEX 35 through its ETFs"
+msgstr ""
 
 msgid "Eurosystem balance sheet"
 msgstr "यूरोसिस्टम बैलेंस शीट"
@@ -2969,9 +3212,6 @@ msgstr "सब कुछ"
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "बाकी सब आ गया, पर यह कंप्यूटर ये स्क्रिप्ट नहीं सहेज सकता: {0}। दूसरे डिवाइस पर नाम बदलकर फिर निर्यात करें।"
-
-msgid "Everything that can feed the terminal, and whether it is connected on this computer. Connected means a real sync has succeeded here (a saved key alone is only pending), or a source that needs no key; the date is its last successful sync. Catalogued sources without an adapter yet are never shown as connected."
-msgstr ""
 
 msgid "Exact prices and dates for drawings"
 msgstr "ड्रॉइंग के लिए सटीक भाव और तारीख"
@@ -3196,14 +3436,23 @@ msgstr "वित्तीय तनाव (OFR)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "वित्तीय दबाव (सेंट लुइस फ़ेड)"
 
+msgid "Find a car"
+msgstr "कार खोजें"
+
 msgid "Find a company, industry or place"
 msgstr "कंपनी, उद्योग या जगह खोजें"
 
 msgid "Find a place"
 msgstr "जगह खोजें"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "वित्त मंत्रालय की तालिका में कार खोजें; उम्र की कटौती यहाँ होती है।"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "पहला पंजीकरण"
 
 msgid "First trade"
 msgstr "पहला ट्रेड"
@@ -3241,8 +3490,53 @@ msgstr "ऐप थीम के अनुसार"
 msgid "Font"
 msgstr "फ़ॉन्ट"
 
+msgid "For individuals; showing its data to others needs a business plan."
+msgstr ""
+
 msgid "For networks that block the data sources. Every connection goes through it; one that doesn't answer stops loading rather than connecting directly. Leave it empty to use your computer's proxy, if it has one, while it answers."
 msgstr "उन नेटवर्क के लिए जो डेटा स्रोतों को रोकते हैं। हर कनेक्शन इसी से जाता है; जवाब न दे तो सीधे जुड़ने के बजाय कुछ लोड नहीं होता। खाली छोड़ें तो आपके कंप्यूटर का प्रॉक्सी, अगर है और जवाब देता है, इस्तेमाल होगा।"
+
+msgid "For non-commercial use, citing CoinGecko. Its data can't be shared."
+msgstr ""
+
+msgid "For non-commercial use, citing the source (CC BY-NC 4.0). Its data can't be shared or exported."
+msgstr ""
+
+msgid "For non-commercial use, kept on this computer. Its data can't be shared or exported."
+msgstr ""
+
+msgid "For personal use and research. Its data can't be shared or used to build indices."
+msgstr ""
+
+msgid "For personal use on this computer. Its data can't be shared."
+msgstr ""
+
+msgid "For personal use through its data service; its website's files can't be used to build a database."
+msgstr ""
+
+msgid "For personal use, citing the International Monetary Fund. Its data can't be shared or exported."
+msgstr ""
+
+msgid "For personal use, citing the source. Its data can't be resold or copied in bulk."
+msgstr ""
+
+msgid "For personal use, citing the source. Its data can't be shared or exported."
+msgstr ""
+
+msgid "For personal use, kept on this computer. Its data can't be shared or exported."
+msgstr ""
+
+msgid "For personal use, kept on this computer. Its data can't be shared, sold or exported."
+msgstr ""
+
+msgid "For personal use. It doesn't allow storing its data, so it's only shown live."
+msgstr ""
+
+msgid "For personal use. Its data can't be exported."
+msgstr ""
+
+msgid "For personal, non-commercial use."
+msgstr ""
 
 msgid "Forecasting and measurement tools"
 msgstr "पूर्वानुमान और माप टूल"
@@ -3283,6 +3577,9 @@ msgstr ""
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
 msgstr ""
 
+msgid "Free account; all exchanges are a paid extra"
+msgstr ""
+
 msgid "Free cash flow"
 msgstr "फ़्री कैश फ़्लो"
 
@@ -3292,8 +3589,17 @@ msgstr "फ़्री कैश मार्जिन"
 msgid "Free cash yield"
 msgstr "फ़्री कैश यील्ड"
 
+msgid "Free developer plan"
+msgstr ""
+
 msgid "Free float"
 msgstr "फ़्री फ़्लोट"
+
+msgid "Free for private use; publishing must cite the CNMV without altering the figures."
+msgstr ""
+
+msgid "Free for private use; publishing must cite the CNMV without altering the text. Only headline, time and link are kept."
+msgstr ""
 
 msgid "Free key: eodhd.com. End-of-day bars for European stocks and ETFs as EOD: symbols (for example EOD:SAN.MC for Santander in Madrid, EOD:SAP.XETRA), adjusted for splits and dividends, with weekly and monthly derived on this computer. The IBEX 35 itself has no clean free feed, so its shortcuts are ETFs tracking it (AMIBX.MC, BBVAI.MC, LYXIB.MC), not the official index. Personal non-commercial use: bars are stored only in this computer's local database, never exported or redistributed. Free limits: 20 calls/day (resets at midnight GMT) and 1 year of history; one search or one symbol costs 1 call, the app counts them, and the key is never checked on its own so no call is wasted. EODHD receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
@@ -3307,8 +3613,125 @@ msgstr ""
 msgid "Free key: register at portal.bgeometrics.com (no card). With it, the app keeps 12 Bitcoin cycle indicators (MVRV, SOPR, NUPL, realized price, STH/LTH splits) in the local historical database, at most 12 requests a day of the free 15, last 4 years, most series without the recent 7 days. The key is not checked on its own, so no quota is wasted: the first sync proves it. Without it, everything else works, and Coin Metrics on-chain data needs no key at all."
 msgstr ""
 
+msgid "Free practice account; a real account for real prices"
+msgstr ""
+
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "मुफ़्त रियल-टाइम भाव (IEX)। कुंजियाँ: app.alpaca.markets → API keys।"
+
+msgid "Free to look at on its website"
+msgstr ""
+
+msgid "Free to look at on its website; its data is paid"
+msgstr ""
+
+msgid "Free to look at on its website; its data needs a paid plan, from about $65 a month"
+msgstr ""
+
+msgid "Free to look at with an account; its data is paid, from $25 a month"
+msgstr ""
+
+msgid "Free to read; Pro costs $4,500 a year"
+msgstr ""
+
+msgid "Free to use and keep, citing Eurostat."
+msgstr ""
+
+msgid "Free to use and keep, citing the BEA."
+msgstr ""
+
+msgid "Free to use and keep, citing the BIS."
+msgstr ""
+
+msgid "Free to use and keep, citing the Banco de España (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the ECB."
+msgstr ""
+
+msgid "Free to use and keep, citing the FHFA."
+msgstr ""
+
+msgid "Free to use and keep, citing the INE."
+msgstr ""
+
+msgid "Free to use and keep, citing the Office of Financial Research."
+msgstr ""
+
+msgid "Free to use and keep, citing the U.S. Department of the Treasury, Bureau of the Fiscal Service."
+msgstr ""
+
+msgid "Free to use and keep, citing the U.S. Department of the Treasury."
+msgstr ""
+
+msgid "Free to use and keep, citing the USDA."
+msgstr ""
+
+msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use and keep, citing the source (CC BY 4.0), except figures from third parties."
+msgstr ""
+
+msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Terms of Use at newyorkfed.org, which doesn't endorse this app."
+msgstr ""
+
+msgid "Free to use citing the OECD, except figures from third parties."
+msgstr ""
+
+msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
+msgstr ""
+
+msgid "Free to use, citing PolicyUncertainty.com (CC BY 4.0)."
+msgstr ""
+
+msgid "Free to use, citing the ECB. Only headline, time and link are kept."
+msgstr ""
+
+msgid "Free weekly summary; the full figures are paid"
+msgstr ""
+
+msgid "Free with a key"
+msgstr ""
+
+msgid "Free with a key, no card; paid plans for more"
+msgstr ""
+
+msgid "Free with a key; on-chain data is paid, about $99 a month"
+msgstr ""
+
+msgid "Free with a key; paid from $29 a month"
+msgstr ""
+
+msgid "Free with a key; paid from about $29 a month"
+msgstr ""
+
+msgid "Free with a key; paid from about $50 a month"
+msgstr ""
+
+msgid "Free with a key; paid plans above"
+msgstr ""
+
+msgid "Free with an account"
+msgstr ""
+
+msgid "Free with the same FRED key"
+msgstr ""
+
+msgid "Free, computed on this computer"
+msgstr ""
+
+msgid "Free, no account"
+msgstr ""
+
+msgid "Free, no key"
+msgstr ""
+
+msgid "Free, no key; it asks for a contact email"
+msgstr ""
+
+msgid "Free, no key; its Pro plan is paid"
+msgstr ""
 
 msgid "Free-float market cap"
 msgstr "फ़्री-फ़्लोट मार्केट कैप"
@@ -3327,6 +3750,9 @@ msgstr "@BotFather से"
 
 msgid "From a file"
 msgstr "फ़ाइल से"
+
+msgid "From a high to the low after it"
+msgstr "ऊपरी स्तर से उसके बाद के निचले स्तर तक"
 
 msgid "Full Moon"
 msgstr "पूर्णिमा"
@@ -3356,6 +3782,9 @@ msgstr "फ़ंडिंग"
 msgid "Funding rate"
 msgstr "फ़ंडिंग दर"
 
+msgid "Funding rounds and acquisitions of crypto companies, with investors and valuations"
+msgstr ""
+
 msgid "Funds"
 msgstr "फ़ंड"
 
@@ -3370,6 +3799,12 @@ msgstr "GDP"
 
 msgid "GDP, quarterly"
 msgstr "GDP, तिमाही"
+
+msgid "Gain"
+msgstr "लाभ"
+
+msgid "Gain %"
+msgstr "लाभ %"
 
 msgid "Gainers"
 msgstr "बढ़त वाले"
@@ -3428,6 +3863,9 @@ msgstr "GitHub आपके नेटवर्क से अपडेट जा�
 
 msgid "Give a trend line, a line or a rectangle text from the T on its bar. Drag a text's handles to size or turn it."
 msgstr "ट्रेंड लाइन, लाइन या रेक्टेंगल में उसके बार के T से टेक्स्ट जोड़ें। टेक्स्ट के हैंडल खींचकर उसका आकार बदलें या घुमाएँ।"
+
+msgid "Gives the day, not the time."
+msgstr ""
 
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook और अधिकतर सेवाओं में ऐप पासवर्ड चाहिए: अपने खाते की सुरक्षा सेटिंग्स में बनाएँ।"
@@ -3505,6 +3943,9 @@ msgid "HOURS"
 msgstr "घंटे"
 
 msgid "HV"
+msgstr ""
+
+msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
 
 msgid "Half-years"
@@ -3711,6 +4152,9 @@ msgstr "घंटे"
 msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
 msgstr "स्पेन में क्षेत्र और प्रांत के अनुसार, और अमेरिका में राज्य और महानगर के अनुसार घरों की कीमतें और किराये"
 
+msgid "House prices in each US state and its 100 largest cities since 1991"
+msgstr ""
+
 msgid "Household consumption, quarterly"
 msgstr "घरेलू खपत, तिमाही"
 
@@ -3747,11 +4191,41 @@ msgstr "भाव अपने 200-दिन औसत से कितना �
 msgid "How far the price is above or below its 50-day average"
 msgstr "भाव अपने 50-दिन औसत से कितना ऊपर या नीचे है"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "पिछले साल सूचकांक के हर 1% पर आज की होल्डिंग कितनी हिली"
+
+msgid "How large speculators are positioned in 12 US futures: indices, bonds, currencies, Bitcoin, gold, oil and gas"
+msgstr ""
+
+msgid "How large speculators are positioned in futures: indices, bonds, currencies, metals and energy"
+msgstr ""
+
+msgid "How many stocks or coins rise with the market, how many are above their average and at yearly highs"
+msgstr ""
+
 msgid "How much each one added to or took from the total move"
 msgstr "कुल चाल में हर एक ने कितना जोड़ा या घटाया"
 
+msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
+msgstr ""
+
+msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
+msgstr ""
+
+msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
+msgstr ""
+
+msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
+msgid "How much the return swings in a year"
+msgstr "एक साल में रिटर्न कितना ऊपर-नीचे होता है"
+
 msgid "How often"
 msgstr "कितनी बार"
+
+msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
+msgstr ""
 
 msgid "Hull Moving Average"
 msgstr "हल मूविंग एवरेज"
@@ -3843,6 +4317,9 @@ msgstr "संकरी विंडो में पहले स्टार �
 msgid "In a pane of its own, below"
 msgstr "नीचे अपने अलग पेन में"
 
+msgid "In euros"
+msgstr "यूरो में"
+
 msgid "In-sample P&L"
 msgstr "इन-सैंपल लाभ-हानि"
 
@@ -3875,6 +4352,9 @@ msgstr "भारतीय बाज़ार"
 
 msgid "Indian large caps"
 msgstr "भारतीय लार्ज कैप"
+
+msgid "Indian stock prices"
+msgstr ""
 
 msgid "Indicator"
 msgstr "संकेतक"
@@ -3917,6 +4397,9 @@ msgstr "उद्योग"
 
 msgid "Inflation"
 msgstr "महंगाई"
+
+msgid "Inflation, activity, jobs, public accounts and house prices in the euro area and Spain"
+msgstr ""
 
 msgid "Infrastructure"
 msgstr "इंफ्रास्ट्रक्चर"
@@ -3996,6 +4479,24 @@ msgstr "इस्तांबुल"
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "यह Binance और Coinbase के स्पॉट मूल्य और गतिविधियाँ, ECB और Eurostat श्रृंखलाएँ, Coin Metrics BTC/ETH श्रृंखलाएँ और निर्धारित मैक्रो घटनाएँ (केंद्रीय बैंक निर्णय, बड़ी रिलीज़ और FRED कैलेंडर तारीखें) घटना से पहले, उसी समय या बाद में सूचना के साथ देख सकता है। FRED श्रृंखलाएँ, BGeometrics, DeFiLlama, शेयर, सूचकांक, परपेचुअल, खींची गई रेखाएँ, संकेतक और स्क्रिप्ट केवल कंप्यूटर चालू रहने पर रहते हैं, और हर अलर्ट बताता है कि क्या लागू है।"
 
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "उस दिन यह {0} पर बंद हुआ। अगर उसके बाद स्प्लिट हुआ है, तो यूनिट और कीमत वैसे लिखें जैसे स्प्लिट के बाद होते।"
+
+msgid "It doesn't say whether its data can be kept: personal use only, without exporting."
+msgstr ""
+
+msgid "It doesn't state a licence: personal use only, citing the source and without exporting."
+msgstr ""
+
+msgid "It forbids automatic reading, so nothing is shown here."
+msgstr ""
+
+msgid "It has no data to connect to, only its website."
+msgstr ""
+
+msgid "It has no official licence, so it's never the only source for something important."
+msgstr ""
+
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
 
@@ -4016,6 +4517,36 @@ msgstr "इटैलिक"
 msgid "Its answer couldn't be read."
 msgstr "इसका जवाब पढ़ा नहीं जा सका।"
 
+msgid "Its data can't be downloaded for free (checked 2026-12-28)."
+msgstr ""
+
+msgid "Its data can't be stored, and the addresses you look up would be sent to Zerion."
+msgstr ""
+
+msgid "Its first plan gives 14 days and 50 requests a day (checked 2026-12-28)."
+msgstr ""
+
+msgid "Its free files end in 2019, so nothing is shown."
+msgstr ""
+
+msgid "Its free plan only clearly allows storing data for a while, so nothing is kept from it."
+msgstr ""
+
+msgid "Its limits aren't published, and it can stop answering."
+msgstr ""
+
+msgid "Its program (Client Portal) must be open and signed in on this computer."
+msgstr ""
+
+msgid "Its research and dashboards open in your browser with your free account; you can note values by hand"
+msgstr ""
+
+msgid "Its terms aren't clear about keeping copies, so they stay on this computer, citing FRED, and are never shared or exported."
+msgstr ""
+
+msgid "Its terms contradict each other: personal use only, without sharing or exporting."
+msgstr ""
+
 msgid "JSON"
 msgstr ""
 
@@ -4027,6 +4558,9 @@ msgstr "जन"
 
 msgid "January"
 msgstr "जनवरी"
+
+msgid "Japan"
+msgstr "जापान"
 
 msgid "Japan Exchange Group"
 msgstr ""
@@ -4109,6 +4643,12 @@ msgstr "टेक्स्ट रखें"
 msgid "Keep the tool"
 msgstr "टूल बना रहे"
 
+msgid "Keeping its data needs its written permission, so nothing is stored."
+msgstr ""
+
+msgid "Keeping or copying it needs Cboe's written permission."
+msgstr ""
+
 msgid "Keeps what's here and updates anything with the same name. A backup is saved first."
 msgstr "मौजूद चीज़ें रखता है और समान नाम वाली अपडेट करता है। पहले बैकअप सहेजा जाता है।"
 
@@ -4118,14 +4658,17 @@ msgstr "केल्टनर चैनल"
 msgid "Key ID"
 msgstr "कुंजी आईडी"
 
-msgid "Key saved · adapter not active yet"
+msgid "Key saved · first sync pending"
 msgstr ""
 
-msgid "Key saved · first sync pending"
+msgid "Key saved · not available yet"
 msgstr ""
 
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
+
+msgid "Kilometres"
+msgstr "किलोमीटर"
 
 msgid "King's Birthday"
 msgstr "राजा का जन्मदिन"
@@ -4135,6 +4678,9 @@ msgstr "क्लिंगर ऑसिलेटर"
 
 msgid "Know Sure Thing"
 msgstr "नो श्योर थिंग"
+
+msgid "Known"
+msgstr "ज्ञात"
 
 msgid "Kolkata"
 msgstr "कोलकाता"
@@ -4372,6 +4918,9 @@ msgstr "मार्कर वाली रेखा"
 msgid "Linear Regression Channel"
 msgstr "रैखिक प्रतिगमन चैनल"
 
+msgid "Link"
+msgstr "लिंक"
+
 msgid "Links saved."
 msgstr "लिंक सहेजे गए।"
 
@@ -4407,6 +4956,18 @@ msgstr "सूची {0}"
 
 msgid "Live"
 msgstr "लाइव"
+
+msgid "Live crypto prices and history, order book and open interest"
+msgstr ""
+
+msgid "Live crypto prices and history, perpetuals included"
+msgstr ""
+
+msgid "Live crypto prices, history and open interest"
+msgstr ""
+
+msgid "Live currency, metal and index prices (CFDs)"
+msgstr ""
 
 msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
 msgstr ""
@@ -4505,6 +5066,9 @@ msgstr ""
 
 msgid "Long-term debt to equity"
 msgstr "इक्विटी की तुलना में दीर्घकालिक कर्ज़"
+
+msgid "Long-term figures by country: size of the stock market, credit, reserves and public debt"
+msgstr ""
 
 msgid "Longs liquidated"
 msgstr "लिक्विडेट हुए लॉन्ग"
@@ -4638,6 +5202,9 @@ msgstr "MVRV, अल्पकालिक धारक"
 msgid "Macro"
 msgstr ""
 
+msgid "Made there, with proof of origin"
+msgstr "वहीं बनी, मूल के प्रमाण सहित"
+
 #, message
 msgid "Made {name}."
 msgstr "{name} बनाया गया।"
@@ -4765,6 +5332,9 @@ msgstr "बाज़ार अवकाश"
 msgid "Market open"
 msgstr "बाज़ार खुला"
 
+msgid "Market size, dominance and rankings of thousands of coins (breadth)"
+msgstr ""
+
 msgid "Markets"
 msgstr "बाज़ार"
 
@@ -4849,14 +5419,23 @@ msgstr "माध्यिका लंबाई"
 msgid "Median P&L"
 msgstr "माध्यिका लाभ-हानि"
 
+msgid "Median abroad"
+msgstr "विदेश में माध्यिका"
+
 msgid "Median change"
 msgstr "माध्यिका बदलाव"
+
+msgid "Median in Spain"
+msgstr "स्पेन में माध्यिका"
 
 msgid "Median max drawdown"
 msgstr "माध्यिका अधिकतम ड्रॉडाउन"
 
 msgid "Median of {0}"
 msgstr "{0} की माध्यिका"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "स्पेन में बिक्री की माध्यिका, आपकी सूची में {n}"
 
 msgid "Memes"
 msgstr "मीम"
@@ -4951,6 +5530,21 @@ msgstr "मनी फ़्लो इंडेक्स"
 msgid "Money and credit"
 msgstr "मुद्रा और लोन"
 
+msgid "Money going in and out of Bitcoin and Ethereum ETFs"
+msgstr ""
+
+msgid "Money going in and out of US funds and ETFs, week by week"
+msgstr ""
+
+msgid "Money going in and out of each Bitcoin and Ethereum ETF, on its website"
+msgstr ""
+
+msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
+msgstr ""
+
+msgid "Money raised by private US companies and funds: who, how much and from how many investors"
+msgstr ""
+
 msgid "Monte Carlo"
 msgstr "मोंटे कार्लो"
 
@@ -4966,6 +5560,15 @@ msgstr "मासिक"
 
 msgid "Monthly charts everywhere"
 msgstr "हर जगह मासिक चार्ट"
+
+msgid "Monthly world prices of metals and food: gold, copper, wheat, coffee and more"
+msgstr ""
+
+msgid "Monthly, since 2010."
+msgstr ""
+
+msgid "Monthly; bulk downloads aren't allowed."
+msgstr ""
 
 msgid "Months"
 msgstr "महीने"
@@ -5173,6 +5776,12 @@ msgstr "प्राकृतिक गैस"
 msgid "Natural gas (Henry Hub), $"
 msgstr "प्राकृतिक गैस (Henry Hub), $"
 
+msgid "Needs an Upstox account"
+msgstr ""
+
+msgid "Needs an account and its market-data subscriptions"
+msgstr ""
+
 msgid "Net P&L"
 msgstr "शुद्ध लाभ-हानि"
 
@@ -5206,6 +5815,9 @@ msgstr "शुद्ध लाभ ÷ अधिकतम ड्रॉडाउन
 msgid "Never"
 msgstr "कभी नहीं"
 
+msgid "Never had to be measured"
+msgstr "मापना ज़रूरी नहीं था"
+
 msgid "New"
 msgstr "नया"
 
@@ -5238,6 +5850,9 @@ msgstr "नया डेटा"
 
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "VAT के लिए नई: 6 महीने से कम या 6,000 किमी तक। VAT स्पेन में लगता है, इसलिए दूसरे देश के VAT के बिना कीमत लिखें।"
 
 msgid "New home sales"
 msgstr "नए घरों की बिक्री"
@@ -5290,6 +5905,15 @@ msgstr "नया वर्कस्पेस"
 msgid "News"
 msgstr "समाचार"
 
+msgid "News headlines from Spanish listed companies, inside information included, and from the CNMV"
+msgstr ""
+
+msgid "News headlines from the European Central Bank: press releases, speeches and interviews"
+msgstr ""
+
+msgid "News headlines from the US Federal Reserve: press releases and speeches"
+msgstr ""
+
 msgid "Next bar"
 msgstr "अगला बार"
 
@@ -5317,6 +5941,9 @@ msgstr "अंग्रेज़ी के अलावा नौ भाषा�
 
 msgid "Nine more drawing tools"
 msgstr "नौ और ड्रॉइंग टूल"
+
+msgid "No ECB rate for this currency on that day"
+msgstr "उस दिन के लिए इस मुद्रा की ECB दर नहीं है"
 
 msgid "No European stock or ETF found for that search."
 msgstr ""
@@ -5350,8 +5977,14 @@ msgstr "कोई कंपनी मेल नहीं खाती"
 msgid "No daily history for this symbol."
 msgstr "इस सिंबल का दैनिक इतिहास नहीं है।"
 
+msgid "No daily prices for it"
+msgstr "इसकी दैनिक कीमतें नहीं हैं"
+
 msgid "No dividends, splits or earnings"
 msgstr "कोई डिविडेंड, स्प्लिट या नतीजे नहीं"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "केवल मूल के प्रमाण से शुल्क नहीं। वहाँ खरीदी यूरोपीय कार पर 10 % लगता है।"
 
 msgid "No false gaps after splits"
 msgstr "स्प्लिट के बाद कोई झूठा गैप नहीं"
@@ -5361,6 +5994,12 @@ msgstr "अभी कोई पसंदीदा नहीं"
 
 msgid "No file open"
 msgstr "कोई फ़ाइल नहीं खुली"
+
+msgid "No free official way to get it, so nothing is shown."
+msgstr ""
+
+msgid "No free source gives investors and valuations."
+msgstr ""
 
 #, message
 msgid "No funding rate for this symbol."
@@ -5376,6 +6015,15 @@ msgid "No indices yet"
 msgstr "अभी कोई सूचकांक नहीं"
 
 msgid "No key saved"
+msgstr ""
+
+msgid "No limit published; asked at most twice a day."
+msgstr ""
+
+msgid "No limit published; no history of fees."
+msgstr ""
+
+msgid "No limit published; requests are spaced out."
 msgstr ""
 
 msgid "No lists match"
@@ -5432,11 +6080,20 @@ msgstr "कोई समस्या नहीं। चार्ट पर च�
 msgid "No quiet time"
 msgstr "कोई शांत समय नहीं"
 
+msgid "No recent ECB rate for this currency"
+msgstr "इस मुद्रा की हाल की ECB दर नहीं है"
+
 msgid "No rounds match"
 msgstr "कोई राउंड मेल नहीं खाता"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "कोई रन शर्तें पूरी नहीं कर सका (ट्रेड बहुत कम या स्क्रिप्ट विफल)।"
+
+msgid "No sales match"
+msgstr "कोई बिक्री मेल नहीं खाती"
+
+msgid "No sales written down yet"
+msgstr "अभी कोई बिक्री दर्ज नहीं"
 
 msgid "No script"
 msgstr "कोई स्क्रिप्ट नहीं"
@@ -5506,6 +6163,15 @@ msgstr "मुफ़्त कोटा बचाने के लिए नह�
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "मुफ़्त कोटा बचाने के लिए नहीं पूछा गया · यहाँ कभी सिंक नहीं हुआ"
 
+msgid "Not available to individuals."
+msgstr ""
+
+msgid "Not available yet"
+msgstr ""
+
+msgid "Not counted: {0}"
+msgstr "गिना नहीं गया: {0}"
+
 msgid "Not downloaded yet"
 msgstr "अभी डाउनलोड नहीं हुआ"
 
@@ -5519,9 +6185,6 @@ msgstr "इस ऑर्डर के लिए क्रय शक्ति क
 
 msgid "Not enough weeks of history yet"
 msgstr "अभी पर्याप्त हफ़्तों का इतिहास नहीं"
-
-msgid "Not implemented yet"
-msgstr ""
 
 msgid "Not set up"
 msgstr "सेट नहीं है"
@@ -5537,6 +6200,9 @@ msgstr "अभी कुछ परिभाषित नहीं।"
 
 msgid "Nothing has fired yet"
 msgstr "अभी कुछ नहीं चला"
+
+msgid "Nothing is copied from it. The values you note stay on this computer, marked as Blockworks."
+msgstr ""
 
 msgid "Nothing loads until it's back. Check that it's running, or change or clear it in Settings → General."
 msgstr "उसके लौटने तक कुछ लोड नहीं होगा। देखें कि वह चल रहा है, या सेटिंग्स → सामान्य में उसे बदलें या हटाएँ।"
@@ -5637,14 +6303,32 @@ msgstr "बंद: बदलाव तभी रहेंगे जब आप �
 msgid "Offering"
 msgstr "कुल पेशकश"
 
+msgid "Official CO₂"
+msgstr "आधिकारिक CO₂"
+
+msgid "Official euro area rates, euribor, yield curves, money and credit, and the day's official exchange rates"
+msgstr ""
+
+msgid "Official price as new"
+msgstr "नई का आधिकारिक मूल्य"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "आधिकारिक कैलेंडर {0} को जाँचा गया; {1} तक ज्ञात है।"
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "2026 तालिका का आधिकारिक मूल्य, आज की VAT और पंजीकरण दरें घटाकर; पहले पंजीकरण के वर्ष की दरें लग सकती हैं।"
 
 msgid "Offset"
 msgstr "ऑफ़सेट"
 
 msgid "Oil and gas"
 msgstr "तेल और गैस"
+
+msgid "Oil and gas prices, and weekly US oil stocks"
+msgstr ""
+
+msgid "Oil, gas, gold and other metals, and crops"
+msgstr ""
 
 msgid "Ok"
 msgstr "ठीक है"
@@ -5670,6 +6354,9 @@ msgstr "चार्ट पर"
 msgid "On the line"
 msgstr "रेखा पर"
 
+msgid "On-chain metrics and indicators for Bitcoin, Ethereum and other large coins"
+msgstr ""
+
 msgid "OnBalanceVolume"
 msgstr "ऑन बैलेंस वॉल्यूम"
 
@@ -5685,11 +6372,23 @@ msgstr "बार बंद होने पर एक बार"
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "एक अलर्ट, एक क्षण: पहले एक सूचना और बाद में दूसरी के लिए, दूसरा अलर्ट बनाएँ।"
 
+msgid "One request a day would be enough."
+msgstr ""
+
 msgid "Only once"
 msgstr "केवल एक बार"
 
 msgid "Only the next one"
 msgstr "केवल अगला"
+
+msgid "Only to look at on its websites (checked 2026-12-28)."
+msgstr ""
+
+msgid "Only to read on its website; copying it needs CME's written permission."
+msgstr ""
+
+msgid "Only to read on its website; nothing is copied."
+msgstr ""
 
 msgid "Only with the computer on"
 msgstr "केवल कंप्यूटर चालू होने पर"
@@ -5889,6 +6588,9 @@ msgstr "ओस्लो"
 msgid "Other"
 msgstr "अन्य"
 
+msgid "Other country"
+msgstr "अन्य देश"
+
 msgid "Our Lady of Aparecida"
 msgstr "आवर लेडी ऑफ़ अपारेसिडा"
 
@@ -5958,7 +6660,31 @@ msgstr ""
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "उलटी गिनती के अंत में लॉन्ग और शॉर्ट के बीच भुगतान। धनात्मक: लॉन्ग शॉर्ट को देते हैं।"
 
+msgid "Paid licence"
+msgstr ""
+
+msgid "Paid licence only."
+msgstr ""
+
+msgid "Paid subscription"
+msgstr ""
+
+msgid "Paid, by company contract"
+msgstr ""
+
+msgid "Paid, from $35 a month"
+msgstr ""
+
+msgid "Paid, from about $49 a month"
+msgstr ""
+
+msgid "Paid, from about $69 a month"
+msgstr ""
+
 msgid "Paid, with a free plan"
+msgstr ""
+
+msgid "Paid; its trial is temporary and needs approval"
 msgstr ""
 
 msgid "Palm oil, $ a tonne"
@@ -6179,12 +6905,6 @@ msgstr "स्थान"
 msgid "Places rising, 1 year"
 msgstr "बढ़ती जगहें, 1 वर्ष"
 
-msgid "Planned"
-msgstr "नियोजित"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "नियोजित: अभी कोई मुफ़्त स्रोत नहीं जुड़ा है, इसलिए यहाँ दिखाने को कुछ नहीं है। जब यह आएगा तो इस निर्देशिका में दिखेगा।"
-
 msgid "Platinum"
 msgstr "प्लैटिनम"
 
@@ -6217,6 +6937,9 @@ msgstr "पोज़िशन का औसत भाव"
 
 msgid "Position size"
 msgstr "पोज़िशन का आकार"
+
+msgid "Positions"
+msgstr "पोज़िशन"
 
 msgid "Positions {0}"
 msgstr "पोज़िशन {0}"
@@ -6302,6 +7025,9 @@ msgstr "उस लागत पर कीमत (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "पिछले बारह महीनों की कमाई पर भाव। सूचकांक के लिए: कुल मार्केट कैप बटा कुल कमाई"
 
+msgid "Price paid"
+msgstr "चुकाई गई कीमत"
+
 msgid "Price range"
 msgstr "भाव सीमा"
 
@@ -6331,6 +7057,9 @@ msgstr "कीमत, $"
 msgid "Prices"
 msgstr "भाव"
 
+msgid "Prices and history of stocks, ETFs, currencies, indices and futures worldwide; not an official service"
+msgstr ""
+
 msgid "Prices and position size"
 msgstr "भाव और पोज़िशन का आकार"
 
@@ -6344,8 +7073,17 @@ msgstr "बाज़ार बंद रहने पर भाव हर 5 म�
 msgid "Prices are {name}'s own, not a consolidated feed."
 msgstr ""
 
+msgid "Prices of the markets your account subscribes to; only to look at, no execution"
+msgstr ""
+
 msgid "Prices since {0}"
 msgstr "{0} से भाव"
+
+msgid "Prices, market size and rankings of coins and exchanges; other sources already cover them here"
+msgstr ""
+
+msgid "Prices, today's movers and the map of the largest coins"
+msgstr ""
 
 msgid "Private credit to GDP"
 msgstr "निजी लोन, GDP का हिस्सा"
@@ -6353,8 +7091,14 @@ msgstr "निजी लोन, GDP का हिस्सा"
 msgid "Private debt service"
 msgstr "निजी कर्ज़ का बोझ"
 
+msgid "Private debt, house prices, currency strength and interest rates of the main countries"
+msgstr ""
+
 msgid "Private rounds"
 msgstr "निजी फंडिंग राउंड"
+
+msgid "Private sale"
+msgstr "निजी बिक्री"
 
 msgid "Producer prices, yearly"
 msgstr "उत्पादक कीमतें, वार्षिक"
@@ -6398,6 +7142,21 @@ msgstr "प्रॉक्सी सपोर्ट"
 msgid "Public accounts and trade"
 msgstr "सरकारी खाते और व्यापार"
 
+msgid "Public domain unless marked, citing the Federal Reserve. Only headline, time and link are kept."
+msgstr ""
+
+msgid "Public domain, citing the BLS."
+msgstr ""
+
+msgid "Public domain, citing the CFTC."
+msgstr ""
+
+msgid "Public domain, citing the U.S. Energy Information Administration."
+msgstr ""
+
+msgid "Public filings; free to keep, citing the SEC."
+msgstr ""
+
 msgid "Public revenue to GDP"
 msgstr "सरकारी आय, GDP का हिस्सा"
 
@@ -6422,6 +7181,9 @@ msgstr "बैंगनी सूची"
 msgid "Pushed it up most"
 msgstr "सबसे ज़्यादा ऊपर ले गया"
 
+msgid "Put in"
+msgstr "लगाया गया"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "सर्वोत्तम इनपुट चार्ट की स्ट्रैटेजी पर लगाएँ"
 
@@ -6445,6 +7207,15 @@ msgstr "तिमाही"
 
 msgid "Quarterly"
 msgstr "त्रैमासिक"
+
+msgid "Quarterly and monthly, published with a delay."
+msgstr ""
+
+msgid "Quarterly. Appraisals, not sale prices."
+msgstr ""
+
+msgid "Quarterly; purchases only."
+msgstr ""
 
 msgid "Quarters"
 msgstr "तिमाहियां"
@@ -6563,6 +7334,12 @@ msgstr "प्रतीकों के बीच अनुपात और अ�
 msgid "Ray"
 msgstr "किरण"
 
+msgid "Read every 15 minutes."
+msgstr ""
+
+msgid "Read every 15 minutes. It only gives the current day, so earlier days are those stored while the app was open."
+msgstr ""
+
 msgid "Ready, no key needed"
 msgstr ""
 
@@ -6601,6 +7378,9 @@ msgstr "वास्तविक खुदरा बिक्री, वार�
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox खाते से भारतीय रियल-टाइम भाव। upstox.com/developer पर ऐप बनाकर उसका एक्सेस टोकन पेस्ट करें (अगली सुबह तक चलता है)।"
+
+msgid "Realised gain"
+msgstr "बुक किया लाभ"
 
 msgid "Realized"
 msgstr "प्राप्त"
@@ -6661,6 +7441,15 @@ msgstr "चैनल फिर से बनाएँ"
 
 msgid "Regenerate secret"
 msgstr "रहस्य फिर से बनाएँ"
+
+msgid "Region"
+msgstr "क्षेत्र"
+
+msgid "Registration tax"
+msgstr "पंजीकरण कर"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "पंजीकरण कर चुकाई गई कीमत पर निकाला गया। पहले पंजीकरण की तारीख और आधिकारिक तालिका की कीमत से यह आमतौर पर अधिक सटीक होता है।"
 
 msgid "Regression trend"
 msgstr "रिग्रेशन ट्रेंड"
@@ -6954,6 +7743,9 @@ msgstr "जोखिम"
 msgid "Risk and uncertainty"
 msgstr "जोखिम और अनिश्चितता"
 
+msgid "Risk of wars and tension between countries, measured from newspapers since 1985, worldwide and in 21 countries"
+msgstr ""
+
 msgid "Risk premium over Germany, points"
 msgstr "जर्मनी पर जोखिम प्रीमियम, अंक"
 
@@ -6983,6 +7775,9 @@ msgstr "नियमित बैकअप"
 
 msgid "Ruin at drawdown"
 msgstr "इस ड्रॉडाउन पर बर्बादी"
+
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "नियम {date} को पढ़े गए। यह अनुमान है, कर सलाह नहीं। शामिल नहीं: कैनरी द्वीप, सेउटा और मेलिया, मोटरसाइकिल, मोटरहोम, छूट और कटौती।"
 
 msgid "Run"
 msgstr "चलाएँ"
@@ -7064,6 +7859,9 @@ msgstr "बिक्री मूल्य सूचकांक, तिमा�
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "बिक्री मूल्य सूचकांक, मौसमी समायोजित, तिमाही"
+
+msgid "Sales log"
+msgstr "बिक्री सूची"
 
 msgid "Same % scale"
 msgstr "समान % स्केल"
@@ -7230,6 +8028,9 @@ msgid "Search (1 call)"
 msgstr ""
 
 msgid "Search (1 credit)"
+msgstr ""
+
+msgid "Search any token on decentralised exchanges: price, liquidity, volume and size"
 msgstr ""
 
 msgid "Search for a company listed in the US or Spain"
@@ -7415,6 +8216,12 @@ msgstr "आकृतियाँ"
 msgid "Share buybacks"
 msgstr "शेयर बायबैक"
 
+msgid "Share of bank loans not being repaid in Spain (non-performing loans)"
+msgstr ""
+
+msgid "Share of the risk"
+msgstr "जोखिम में हिस्सा"
+
 msgid "Shares, average"
 msgstr "शेयर, औसत"
 
@@ -7529,6 +8336,12 @@ msgstr "वैल्यू एरिया उच्च और निम्न �
 msgid "Showa Day"
 msgstr "शोवा दिवस"
 
+msgid "Showing or keeping it needs an ICE licence."
+msgstr ""
+
+msgid "Showing or sharing its data needs a separate agreement."
+msgstr ""
+
 #, message
 msgid "Showing {te}'s {td} instead."
 msgstr "इसके बजाय {te} का {td} दिखा रहे हैं।"
@@ -7577,6 +8390,9 @@ msgstr "चांदी"
 
 msgid "Silver, $ an ounce"
 msgstr "चांदी, $ प्रति औंस"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "पहले सौदे से, आने या जाने वाले पैसे को लाभ गिने बिना। लाभांश शामिल नहीं।"
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "{0} से: {1} से {2} तक; {3}% रीडिंग से ऊपर"
@@ -7647,6 +8463,9 @@ msgstr "बेचा और खरीदा"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "बिड लेने वाले विक्रेताओं ने यहाँ बेचा, {since} से"
 
+msgid "Sold in"
+msgstr "कहाँ बिकी"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{qty} {sym} {price} पर बेचा"
@@ -7699,11 +8518,17 @@ msgstr "स्रोत: SEC EDGAR, कंपनी की अपनी फ़�
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "दक्षिण कोरिया"
+
 msgid "Soybeans, $ a tonne"
 msgstr "सोयाबीन, $ प्रति टन"
 
 msgid "Spain"
 msgstr "स्पेन"
+
+msgid "Spain against abroad"
+msgstr "विदेश की तुलना में स्पेन"
 
 msgid "Spain · rents"
 msgstr "स्पेन · किराये"
@@ -7714,14 +8539,17 @@ msgstr "स्पेन · बिक्री मूल्य"
 msgid "Spain · €/m²"
 msgstr "स्पेन · €/m²"
 
+msgid "Spain: inflation, jobs, mortgages, home sales, house prices by region and rents by province"
+msgstr ""
+
 msgid "Spanish Markets"
 msgstr "स्पेनी बाज़ार"
 
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars only: local market against origin, planned"
-msgstr "केवल विशेष कारें: स्थानीय बाज़ार बनाम मूल, नियोजित"
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "खास कारें: स्पेन लाने की लागत, और यहाँ व विदेश की बिक्री की सूची"
 
 msgid "Special hours"
 msgstr "विशेष समय"
@@ -7752,9 +8580,6 @@ msgstr "खेल दिवस"
 
 msgid "Spot"
 msgstr "स्पॉट"
-
-msgid "Spot prices, the crypto map and on-chain series in the local database"
-msgstr "स्पॉट मूल्य, क्रिप्टो मानचित्र और स्थानीय डेटाबेस में on-chain श्रृंखलाएँ"
 
 msgid "Spread {0}"
 msgstr "स्प्रेड {0}"
@@ -7797,6 +8622,9 @@ msgstr "आरंभिक पूँजी"
 
 msgid "Startup"
 msgstr "स्टार्टअप"
+
+msgid "State of the Bitcoin network: fees, waiting transactions and mining difficulty"
+msgstr ""
 
 msgid "Stats"
 msgstr "आँकड़े"
@@ -7854,6 +8682,9 @@ msgstr ""
 
 msgid "Stocks and indices"
 msgstr "शेयर और सूचकांक"
+
+msgid "Stocks come out on Wednesdays."
+msgstr ""
 
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "B3 के शेयर, FII और ETF, 15 मिनट की देरी से। PETR4 जैसा टिकर खोजें।"
@@ -7983,6 +8814,9 @@ msgstr "लाइट थीम पर जाएँ"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "सिंबल बदलने पर अब पूरी वॉचलिस्ट दोबारा कनेक्ट नहीं होती, इसलिए एक्सचेंज आपको ब्लॉक नहीं करते और भाव आते रहते हैं।"
+
+msgid "Switzerland"
+msgstr "स्विट्ज़रलैंड"
 
 msgid "Sydney"
 msgstr "सिडनी"
@@ -8159,6 +8993,9 @@ msgstr "यह भाव मान्य नहीं है।"
 msgid "That watchlist has no symbols."
 msgstr "उस वॉचलिस्ट में कोई सिंबल नहीं है।"
 
+msgid "That's more than you held on that day."
+msgstr "यह उस दिन आपके पास जितना था उससे ज़्यादा है।"
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "प्रति विंडो {0} संयोजन हैं, ग्रिड की सीमा {1} से अधिक। रेंज घटाएँ या यादृच्छिक या बेज़ियन चुनें।"
@@ -8187,6 +9024,9 @@ msgstr "कैलेंडर में फ़ॉरेक्स सेशन �
 #, message
 msgid "The Fed funds rate is published once a day. Pick 1D or longer."
 msgstr "फ़ेड फ़ंड्स दर दिन में एक बार प्रकाशित होती है। 1D या उससे लंबा चुनें।"
+
+msgid "The Fed's interest rate day by day, and the probability of a US recession within 12 months, worked out here from the yield curve (not an official forecast)"
+msgstr ""
 
 msgid "The IBKR gateway isn't logged in. Log in to it in your browser."
 msgstr "IBKR गेटवे में लॉग इन नहीं है। अपने ब्राउज़र में लॉग इन करें।"
@@ -8217,6 +9057,9 @@ msgstr ""
 
 #, message
 msgid "The SEC's Form D page lists no files."
+msgstr ""
+
+msgid "The US economy in 99 series: growth, jobs, inflation, rates, credit and housing, with their revisions"
 msgstr ""
 
 msgid "The account was reset."
@@ -8280,12 +9123,21 @@ msgstr "कनेक्शन टूटने पर इंस्टॉल क�
 msgid "The last download failed"
 msgstr "पिछला डाउनलोड विफल रहा"
 
+msgid "The last eight quarters. Without investors' names or valuations."
+msgstr ""
+
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
+
+msgid "The line starts tomorrow"
+msgstr "रेखा कल से शुरू होगी"
 
 #, message
 msgid "The live connection closed."
 msgstr "लाइव कनेक्शन बंद हो गया।"
+
+msgid "The main currencies against each other, and how they move"
+msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "मार्केट ओवरव्यू और इंडेक्स टैब में चार्ट आए: प्रदर्शन, सबसे आगे और पीछे, रोटेशन, सहसंबंध, मूल्यांकन और भी। हीटमैप के पास से चुनें।"
@@ -8302,9 +9154,15 @@ msgstr "प्रॉक्सी जवाब नहीं दे रहा"
 msgid "The quantity rounds down to it; 0 for any."
 msgstr "मात्रा इसके नीचे पूर्णांकित होती है; कोई भी हो तो 0।"
 
+msgid "The rate comes out once a day; the probability needs no requests."
+msgstr ""
+
 #, message
 msgid "The reply isn't a news feed."
 msgstr "जवाब कोई न्यूज़ फ़ीड नहीं है।"
+
+msgid "The same money in the S&P 500"
+msgstr "वही पैसा S&P 500 में"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "वही, और कंप्यूटर में लॉग इन करने पर भी शुरू होता है, ताकि रीस्टार्ट के बाद अलर्ट चलते रहें।"
@@ -8362,6 +9220,9 @@ msgstr "वहाँ {name} नाम से पहले से कुछ ह�
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "इस मार्केट की कोई मुफ़्त ऑर्डर बुक नहीं है। क्रिप्टो एक्सचेंजों की होती है।"
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "ये 2026 के नियम हैं: देखें कि तब से क्या बदला है।"
+
 msgid "They download by themselves, no key needed."
 msgstr "ये अपने आप डाउनलोड होते हैं, कुंजी नहीं चाहिए।"
 
@@ -8388,6 +9249,9 @@ msgstr "यह डेवलपमेंट कॉपी है: यह अपन
 
 msgid "This is a library: import it from another script."
 msgstr "यह लाइब्रेरी है: दूसरी स्क्रिप्ट से आयात करें।"
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "इस क्षेत्र का अपना कर कार्यालय है: यहाँ राज्य की दर ली गई है, वहाँ जाँच लें।"
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "यह स्ट्रैटेजी दूसरे सिंबल के लिए कंपाइल नहीं हो सकती।"
@@ -8494,6 +9358,9 @@ msgstr "कुल"
 msgid "Total P&L"
 msgstr "कुल लाभ-हानि"
 
+msgid "Total in Spain"
+msgstr "स्पेन में कुल"
+
 msgid "Total open trades"
 msgstr "कुल खुले ट्रेड"
 
@@ -8559,6 +9426,9 @@ msgstr "पिछले बारह महीने। सूचकांक �
 
 msgid "Transactions"
 msgstr "लेनदेन"
+
+msgid "Transport and insurance"
+msgstr "परिवहन और बीमा"
 
 msgid "Treasury cash account"
 msgstr "ट्रेज़री का नकद खाता"
@@ -8719,9 +9589,6 @@ msgstr "अमेरिकी बाज़ार"
 msgid "US Treasury"
 msgstr "अमेरिकी ट्रेज़री"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
-msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ, और स्थानीय रूप से निकाली गई NY Fed मंदी संभावना (NYFED:REC_PROB); CME FedWatch, ICE MOVE और Cboe put/call मैनुअल या लाइसेंस वाले ही रहते हैं"
-
 msgid "US bank lending survey"
 msgstr "अमेरिकी बैंक लोन सर्वे"
 
@@ -8758,6 +9625,9 @@ msgstr "अमेरिकी विदेश व्यापार"
 msgid "US gasoline stocks, barrels"
 msgstr "अमेरिकी पेट्रोल भंडार, बैरल"
 
+msgid "US growth, consumer prices, income and saving from the office that measures them"
+msgstr ""
+
 msgid "US home prices (Case-Shiller)"
 msgstr "अमेरिकी घर कीमतें (Case-Shiller)"
 
@@ -8785,6 +9655,9 @@ msgstr "अमेरिकी नौकरियों की रिक्ति
 msgid "US jobless claims"
 msgstr "अमेरिकी बेरोज़गारी दावे"
 
+msgid "US jobs and inflation from the office that measures them"
+msgstr ""
+
 msgid "US jobs report (Employment Situation)"
 msgstr "अमेरिकी रोज़गार रिपोर्ट (Employment Situation)"
 
@@ -8803,6 +9676,9 @@ msgstr "अमेरिकी राष्ट्रीय गतिविधि 
 msgid "US new home sales"
 msgstr "अमेरिकी नए घरों की बिक्री"
 
+msgid "US public debt, the government's cash, its monthly income and spending, and its debt auctions"
+msgstr ""
+
 msgid "US recessions"
 msgstr "अमेरिकी मंदी"
 
@@ -8812,7 +9688,19 @@ msgstr "अमेरिकी खुदरा बिक्री"
 msgid "US states"
 msgstr "अमेरिकी राज्य"
 
-msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
+msgid "US stock prices, live from one exchange (IEX); from all of them on its paid plan"
+msgstr ""
+
+msgid "US stock quotes, company profiles, earnings dates and basic accounts"
+msgstr ""
+
+msgid "US stocks and ETFs, one price a day; indices through their ETFs (SPY, QQQ, DIA, IWM)"
+msgstr ""
+
+msgid "US stocks and options at the close, splits and dividends"
+msgstr ""
+
+msgid "US stocks and the main indices: today's movers, sectors and the market map"
 msgstr ""
 
 msgid "US, after inflation"
@@ -8848,8 +9736,20 @@ msgstr "अनिश्चितता, यूनाइटेड किंगड
 msgid "Uncertainty, global"
 msgstr "अनिश्चितता, वैश्विक"
 
+msgid "Under each exchange's licence, through your subscriptions. Its data can't be shared."
+msgstr ""
+
+msgid "Under its paid plan's terms."
+msgstr ""
+
+msgid "Under your account's terms, for personal use. Its data can't be shared."
+msgstr ""
+
 msgid "Undo"
 msgstr "पूर्ववत करें"
+
+msgid "Undo delete"
+msgstr "हटाना वापस लें"
 
 msgid "Unemployment rate"
 msgstr "बेरोज़गारी दर"
@@ -8863,11 +9763,23 @@ msgstr "समूह हटाएँ"
 msgid "Union Budget session"
 msgstr "केंद्रीय बजट सत्र"
 
+msgid "United Kingdom"
+msgstr "यूनाइटेड किंगडम"
+
 msgid "United Kingdom, policy rate"
 msgstr "यूनाइटेड किंगडम, नीति दर"
 
 msgid "United States"
 msgstr "अमेरिका"
+
+msgid "Units"
+msgstr "यूनिट"
+
+msgid "Units and prices in {0}"
+msgstr "यूनिट और कीमतें {0} में"
+
+msgid "Unrealised gain"
+msgstr "बिना बुक किया लाभ"
 
 msgid "Unrealized"
 msgstr "अप्राप्त"
@@ -8928,6 +9840,9 @@ msgstr "{0} पर अपडेट करें"
 
 msgid "Update with current screen"
 msgstr "वर्तमान स्क्रीन से अपडेट करें"
+
+msgid "Updated twice a day."
+msgstr ""
 
 #, message
 msgid "Updated {file} on the chart."
@@ -9015,6 +9930,9 @@ msgstr "सिस्टम का टाइटल बार इस्तेम�
 msgid "Use this style for new drawings of this kind"
 msgstr "इस प्रकार की नई ड्रॉइंग के लिए यह शैली रखें"
 
+msgid "Uses the prices already downloaded."
+msgstr ""
+
 msgid "Using your computer's proxy: {u}"
 msgstr "आपके कंप्यूटर का प्रॉक्सी इस्तेमाल हो रहा है: {u}"
 
@@ -9048,6 +9966,9 @@ msgstr "आमतौर पर दिन के सबसे व्यस्त 
 
 msgid "Utilities"
 msgstr "यूटिलिटी"
+
+msgid "VAT"
+msgstr "VAT"
 
 msgid "VI +"
 msgstr ""
@@ -9151,6 +10072,9 @@ msgstr "वॉल्यूम भारित मूविंग एवरेज
 msgid "Volume leaders"
 msgstr "वॉल्यूम में आगे"
 
+msgid "Volume of US options, bearish against bullish, day by day"
+msgstr ""
+
 msgid "Vortex Indicator"
 msgstr "वॉर्टेक्स इंडिकेटर"
 
@@ -9247,6 +10171,9 @@ msgstr "साप्ताहिक आर्थिक इंडेक्स"
 msgid "Weekly hours"
 msgstr "साप्ताहिक घंटे"
 
+msgid "Weekly: Tuesday's positions, published on Friday."
+msgstr ""
+
 msgid "Weeks"
 msgstr "सप्ताह"
 
@@ -9265,6 +10192,9 @@ msgstr "भार विधि"
 msgid "Welcome"
 msgstr "स्वागत है"
 
+msgid "What a crypto wallet holds, by its address"
+msgstr ""
+
 msgid "What do you trade?"
 msgstr "आप क्या ट्रेड करते हैं?"
 
@@ -9280,8 +10210,20 @@ msgstr "इस कंप्यूटर से क्या बाहर जा�
 msgid "What leaves this computer: the notice's title, its short text, its priority and category, sent to ntfy.sh, which caches it for 12 hours and allows 250 notices a day. With the Google Play app the text can also pass through Google's notification service. There is no end-to-end encryption and no delivery guarantee, so notices never carry balances, addresses, keys or position size. Your alerts, rules and data stay on this computer."
 msgstr "इस कंप्यूटर से क्या बाहर जाता है: सूचना का शीर्षक, उसका छोटा पाठ, प्राथमिकता और श्रेणी, ntfy.sh को भेजा जाता है, जो इसे 12 घंटे रखता है और प्रतिदिन 250 सूचनाओं की अनुमति देता है। Google Play ऐप के साथ पाठ Google की सूचना सेवा से भी जा सकता है। कोई एंड-टू-एंड एन्क्रिप्शन या डिलीवरी की गारंटी नहीं है, इसलिए सूचनाओं में कभी शेष, पते, कुंजियाँ या स्थिति का आकार नहीं होता। आपके अलर्ट, नियम और डेटा इसी कंप्यूटर पर रहते हैं।"
 
+msgid "What the US and the euro area pay to borrow at each term, how it changes, and the latest US debt auctions"
+msgstr ""
+
+msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
+msgstr ""
+
+msgid "What the market expects the Fed to do at each meeting; opens on its website"
+msgstr ""
+
 msgid "What was here is saved in the backups folder."
 msgstr "पहले जो था वह बैकअप फ़ोल्डर में सहेजा है।"
+
+msgid "What was sold, the oldest units first"
+msgstr "जो बेचा गया, सबसे पुरानी यूनिट पहले"
 
 msgid "What's new"
 msgstr "नया क्या है"
@@ -9304,14 +10246,26 @@ msgstr "जब यह हो"
 msgid "When it's"
 msgstr "जब यह"
 
+msgid "When new tokens of each project come onto the market"
+msgstr ""
+
 msgid "When the price is"
 msgstr "जब भाव"
 
 msgid "When you save a drawing template, tick Keep text and applying it puts the text back too."
 msgstr "ड्रॉइंग टेम्पलेट सहेजते समय टेक्स्ट रखें चुनें, तो उसे लागू करने पर टेक्स्ट भी वापस आ जाता है।"
 
+msgid "Where Bitcoin is in its cycle: MVRV, NUPL, SOPR, supply in profit, miners and hash rate"
+msgstr ""
+
+msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
+msgstr ""
+
 msgid "Whit Monday"
 msgstr "व्हिट सोमवार"
+
+msgid "Who is behind crypto wallets, and what they move"
+msgstr ""
 
 msgid "Whole country, 1 year"
 msgstr "पूरा देश, 1 वर्ष"
@@ -9403,6 +10357,9 @@ msgstr "दुनिया"
 msgid "World and commodities"
 msgstr "दुनिया और कमोडिटी"
 
+msgid "World corn, soy and wheat: how much is grown, used and left over"
+msgstr ""
+
 msgid "Worst"
 msgstr "सबसे खराब"
 
@@ -9492,6 +10449,12 @@ msgstr "{0} तक का वर्ष"
 msgid "Yearly"
 msgstr "वार्षिक"
 
+msgid "Yearly return on your money"
+msgstr "आपके पैसे पर सालाना रिटर्न"
+
+msgid "Yearly, 1 or 2 years late."
+msgstr ""
+
 msgid "Years"
 msgstr "वर्ष"
 
@@ -9509,6 +10472,9 @@ msgstr "यील्ड"
 
 msgid "Yield curves"
 msgstr "यील्ड कर्व"
+
+msgid "You sign in again each morning."
+msgstr ""
 
 msgid "Your Fib levels and drawing templates"
 msgstr "आपके Fib स्तर और ड्रॉइंग टेम्पलेट"
@@ -9944,6 +10910,9 @@ msgstr "{combos} संयोजन: सबको आज़माने के �
 msgid "{count} others"
 msgstr "{count} अन्य"
 
+msgid "{diff} against this total"
+msgstr "इस कुल की तुलना में {diff}"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} में {0} पहले से है।"
@@ -10066,6 +11035,9 @@ msgstr "{n} महीने"
 msgid "{n} rounds"
 msgstr "{n} राउंड"
 
+msgid "{n} sales"
+msgstr "बिक्री: {n}"
+
 msgid "{n} seconds"
 msgstr "{n} सेकंड"
 
@@ -10086,6 +11058,9 @@ msgstr "{n}{plus} वर्ष"
 
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} वर्ष"
+
+msgid "{pct} % of {base}"
+msgstr "{base} का {pct} %"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "चार्ट के {n} बार पर {combos} संयोजनों में से {p} रन।"

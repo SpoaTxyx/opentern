@@ -430,6 +430,7 @@ impl App {
             .paper_symbols()
             .into_iter()
             .chain(self.indices.symbols())
+            .chain(self.research.portfolio.symbols())
             // Members too (the board's prices), ticked or not: one batch
             // request per twenty, shared with everything else.
             .chain(self.indices.defs.iter().flat_map(|d| d.members.iter().cloned()))
