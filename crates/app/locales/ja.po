@@ -1846,9 +1846,6 @@ msgstr "接続が切れました。もう一度試しています"
 msgid "Connection refused"
 msgstr "接続が拒否されました"
 
-msgid "Connections and keys"
-msgstr "接続とキー"
-
 msgid "Connors RSI"
 msgstr "コナーズRSI"
 
@@ -2275,9 +2272,6 @@ msgstr "シアン"
 msgid "Cyan list"
 msgstr "シアンのリスト"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "米国・スペイン・ユーロエリアのサイクルデータベース（出所付き）"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2316,9 +2310,6 @@ msgstr "破線"
 
 msgid "Data"
 msgstr "データ"
-
-msgid "Data calendar"
-msgstr "データカレンダー"
 
 msgid "Data modification"
 msgstr "データの調整"
@@ -4560,12 +4551,6 @@ msgstr "MVRV、短期保有者"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "マクロとサイクル"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "マクロとサイクル、データカレンダー、企業ファンダメンタルズ"
-
 #, message
 msgid "Made {name}."
 msgstr "{name}を作成しました。"
@@ -6170,9 +6155,6 @@ msgstr "価格出来高トレンド"
 msgid "Price alerts on the price scale"
 msgstr "価格スケールに価格アラート"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "価格とデータのアラート、スマホにも"
-
 msgid "Price cache"
 msgstr "価格キャッシュ"
 
@@ -6879,9 +6861,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "スケール"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: IEXだけでなく全米取引所の価格"
 
@@ -7142,9 +7121,6 @@ msgstr "秒"
 msgid "Secret key"
 msgstr "シークレットキー"
 
-msgid "Sections"
-msgstr "セクション"
-
 msgid "Sectors"
 msgstr "セクター"
 
@@ -7333,9 +7309,6 @@ msgstr "売りポジション"
 
 msgid "Short {0}"
 msgstr "ショート {0}"
-
-msgid "Shortcuts"
-msgstr "ショートカット"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "ショートカットはポインターの位置に描画"
@@ -8051,6 +8024,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr "SECは応答の前にメールアドレスを求めています。"
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr "SECに{0}の決算はありません。"
 
@@ -8300,6 +8277,9 @@ msgstr "明日"
 
 msgid "Tone"
 msgstr "トーン"
+
+msgid "Tools"
+msgstr "ツール"
 
 msgid "Top"
 msgstr "上"
@@ -8657,9 +8637,6 @@ msgstr "UpDown 期間"
 
 msgid "Upcoming"
 msgstr "今後の予定"
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
 
 msgid "Update available"
 msgstr "更新があります"
@@ -9021,9 +8998,6 @@ msgstr "何を取引しますか?"
 msgid "What fired opens its chart"
 msgstr "発動したアラートからチャートへ"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "接続、最終同期時刻、キーはこのPCのみ"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "このコンピューターから出るもの: 対象のモバイルアラートの最小限のルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最新の公開値、そして予定されたイベントについてはその公開タイトル、出典、あなたのタイムゾーン、今後の日付のみです。Cloudflareは、あなたが監視している資産とレベルを知ることになります。ポートフォリオ、残高、アドレス、プロバイダーのキー（FREDキーは決して出ません）、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼り付けないでください。"
 
@@ -9280,9 +9254,6 @@ msgstr "メールアドレス"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "レイアウトとアクティブシンボル、残したままに"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -9829,9 +9800,6 @@ msgstr "{n}{plus}年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total}件中{ready}件が開いています"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} 行の準備完了、{bad} 行が不正"

@@ -1846,9 +1846,6 @@ msgstr "कनेक्शन टूट गया, फिर से कोशि
 msgid "Connection refused"
 msgstr "कनेक्शन अस्वीकार हुआ"
 
-msgid "Connections and keys"
-msgstr "कनेक्शन और कुंजियाँ"
-
 msgid "Connors RSI"
 msgstr "कॉनर्स RSI"
 
@@ -2275,9 +2272,6 @@ msgstr "आसमानी"
 msgid "Cyan list"
 msgstr "आसमानी सूची"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "अमेरिका, स्पेन और यूरोज़ोन के लिए चक्र डेटाबेस, स्रोत सहित"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2316,9 +2310,6 @@ msgstr "डैश वाली"
 
 msgid "Data"
 msgstr "डेटा"
-
-msgid "Data calendar"
-msgstr "डेटा कैलेंडर"
 
 msgid "Data modification"
 msgstr "डेटा संशोधन"
@@ -4560,12 +4551,6 @@ msgstr "MVRV, अल्पकालिक धारक"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "मैक्रो और चक्र"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "मैक्रो और चक्र, डेटा कैलेंडर और कंपनी मूलभूत"
-
 #, message
 msgid "Made {name}."
 msgstr "{name} बनाया गया।"
@@ -6170,9 +6155,6 @@ msgstr "प्राइस वॉल्यूम ट्रेंड"
 msgid "Price alerts on the price scale"
 msgstr "प्राइस स्केल पर भाव अलर्ट"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "मूल्य और डेटा अलर्ट, आपके फ़ोन पर भी"
-
 msgid "Price cache"
 msgstr "भाव कैश"
 
@@ -6879,9 +6861,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "स्केल"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "अमेरिकी कंपनियों की SEC रिपोर्ट: आय, बैलेंस शीट और अनुपात"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: केवल IEX नहीं, सभी अमेरिकी एक्सचेंजों के भाव"
 
@@ -7142,9 +7121,6 @@ msgstr "सेकंड"
 msgid "Secret key"
 msgstr "गुप्त कुंजी"
 
-msgid "Sections"
-msgstr "खंड"
-
 msgid "Sectors"
 msgstr "सेक्टर"
 
@@ -7333,9 +7309,6 @@ msgstr "शॉर्ट पोज़िशन"
 
 msgid "Short {0}"
 msgstr "शॉर्ट {0}"
-
-msgid "Shortcuts"
-msgstr "शॉर्टकट"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "शॉर्टकट पॉइंटर पर ड्रॉ करते हैं"
@@ -8051,6 +8024,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "न्यूयॉर्क फ़ेड की दरें लोड नहीं हुईं।"
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr "SEC जवाब देने से पहले संपर्क ईमेल मांगता है।"
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr "SEC के पास {0} के खाते नहीं हैं।"
 
@@ -8300,6 +8277,9 @@ msgstr "कल"
 
 msgid "Tone"
 msgstr "टोन"
+
+msgid "Tools"
+msgstr "टूल"
 
 msgid "Top"
 msgstr "ऊपर"
@@ -8657,9 +8637,6 @@ msgstr "UpDown लंबाई"
 
 msgid "Upcoming"
 msgstr "आगामी"
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FRED से आने वाले अमेरिकी डेटा प्रकाशन, मैक्रो पट्टी के पास"
 
 msgid "Update available"
 msgstr "अपडेट उपलब्ध"
@@ -9021,9 +8998,6 @@ msgstr "आप क्या ट्रेड करते हैं?"
 msgid "What fired opens its chart"
 msgstr "जो अलर्ट बजा, उसका चार्ट खुलता है"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "क्या जुड़ा है, आख़िरी बार कब सिंक हुआ, और आपकी कुंजियाँ केवल इस PC पर"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "इस कंप्यूटर से क्या बाहर जाता है: केवल हर कवर किए गए मोबाइल अलर्ट का न्यूनतम नियम (परिसंपत्ति या श्रृंखला, शर्त, स्तर और समय), ntfy चैनल, किसी श्रृंखला का अंतिम सार्वजनिक मान, और निर्धारित घटना के लिए उसका सार्वजनिक शीर्षक, स्रोत, आपका समय क्षेत्र और अगली तारीखें। Cloudflare जानेगा कि आप किन परिसंपत्तियों और स्तरों को देख रहे हैं। उसे आपका पोर्टफ़ोलियो, शेष, पते, प्रदाता कुंजियाँ (FRED कुंजी कभी बाहर नहीं जाती), स्थिति का आकार, अलर्ट नाम या संदेश कभी नहीं मिलते। रहस्य इसी कंप्यूटर पर बनाया जाता है और आपके कीचेन में रखा जाता है; उसे कभी चैट में न चिपकाएँ।"
 
@@ -9280,9 +9254,6 @@ msgstr "आपका ईमेल"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "आपकी पसंदीदा चार्ट स्टाइल। यह पूरे ऐप के सभी चार्ट पर लागू होती है"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "आपका लेआउट और सक्रिय प्रतीक, जैसे आपने छोड़े थे"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -9829,9 +9800,6 @@ msgstr "{n}{plus} वर्ष"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "चार्ट के {n} बार पर {combos} संयोजनों में से {p} रन।"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total} में से {ready} दरवाज़े खुले"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} पंक्तियाँ तैयार, {bad} खराब पंक्तियाँ"

@@ -2,6 +2,19 @@
 
 ## Sin publicar
 
+- **Inicio es un mapa de toda la aplicación**: los precios del
+  día arriba y, debajo, cada ventana de Investigación, cada
+  mercado, tus espacios de gráficos y las herramientas, todas a
+  un clic. La lista de seguimiento queda al lado en todas las
+  pantallas. *Datos* abre directamente los proveedores, y al
+  cerrarlos se vuelve a Inicio.
+- **Ajustes ya no se mezcla con el gráfico**: mientras está
+  abierto se retiran las barras del gráfico, y pulsar un espacio
+  vuelve a él.
+- **Textos que se pisaban o se cortaban**: importes grandes en
+  Macro, las descripciones de Mercados y las pestañas de
+  Investigación en ventanas estrechas.
+
 - **Investigación tiene páginas nuevas**. *Macro*: tableros de
   EE. UU., zona euro, España, mundo y cripto con el último dato,
   su cambio, el de un año, dónde queda entre las lecturas de los

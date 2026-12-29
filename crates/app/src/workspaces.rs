@@ -868,6 +868,8 @@ impl App {
         if let Some((from, x)) = drop {
             self.move_workspace(from, drop_index(&centres, from, x));
         } else if let Some(i) = switch {
+            // The one shown too: Settings may be over it.
+            self.settings = None;
             self.switch_workspace(i);
         }
         if let Some((i, name)) = rename {

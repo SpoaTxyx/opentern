@@ -18,25 +18,24 @@ use crate::research::Page;
 use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
-use egui::{Align, Align2, CornerRadius, Layout, Margin, Sense, Stroke, Ui, pos2, vec2};
+use egui::{Align, Align2, CornerRadius, Layout, Margin, Rect, Sense, Stroke, Ui, pos2, vec2};
 use opentern_data::world::Class;
 
-/// One of the four top-level blocks of the directory.
+/// One of the directory's blocks. Research's windows are `research::Page`'s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Block {
     Markets,
-    Research,
     Data,
     Lab,
 }
 
 impl Block {
-    pub const ALL: [Block; 4] = [Block::Markets, Block::Research, Block::Data, Block::Lab];
+    #[cfg(test)]
+    const ALL: [Block; 3] = [Block::Markets, Block::Data, Block::Lab];
 
     pub fn title(self) -> &'static str {
         match self {
             Block::Markets => nt!("Markets"),
-            Block::Research => nt!("Research"),
             Block::Data => nt!("Data"),
             Block::Lab => nt!("Lab"),
         }
@@ -45,33 +44,17 @@ impl Block {
     fn desc(self) -> &'static str {
         match self {
             Block::Markets => nt!("Stocks, crypto, bonds, currencies and every other asset family"),
-            Block::Research => nt!("Macro and cycle, the data calendar and company fundamentals"),
             Block::Data => nt!("Data providers and APIs, their cost, connections and keys"),
             Block::Lab => nt!("Your own indicators, formulas and indices"),
-        }
-    }
-
-    fn icon(self) -> &'static str {
-        match self {
-            Block::Markets => ph::CHART_LINE_UP,
-            Block::Research => ph::GLOBE,
-            Block::Data => ph::DATABASE,
-            Block::Lab => ph::FLASK,
         }
     }
 
     /// The section of the window's first row its doors belong to.
     pub fn section(self) -> Section {
         match self {
-            Block::Markets | Block::Research => Section::Research,
+            Block::Markets => Section::Research,
             Block::Data | Block::Lab => Section::Home,
         }
-    }
-
-    /// How many of the block's doors already lead somewhere real.
-    fn ready(self) -> (usize, usize) {
-        let opts = options(self);
-        (opts.iter().filter(|o| o.status != Status::Planned).count(), opts.len())
     }
 }
 
@@ -115,8 +98,6 @@ enum Dest {
     Macro,
     /// Research, on the yield curves.
     Curve,
-    /// Research, on a company's accounts.
-    Company,
     Providers,
     Indicators,
     Formula,
@@ -219,51 +200,14 @@ const MARKETS: &[OptionDef] = &[
     },
 ];
 
-const RESEARCH: &[OptionDef] = &[
-    OptionDef {
-        id: "macro",
-        title: nt!("Macro and cycle"),
-        desc: nt!("Cycle database for the US, Spain and the euro area, with provenance"),
-        icon: ph::PULSE,
-        status: Status::Available,
-        dest: Dest::Macro,
-    },
-    OptionDef {
-        id: "calendar",
-        title: nt!("Data calendar"),
-        desc: nt!("Upcoming US data releases from FRED, beside the macro strip"),
-        icon: ph::CALENDAR_DOTS,
-        status: Status::Partial,
-        dest: Dest::Macro,
-    },
-    OptionDef {
-        id: "fundamentals",
-        title: nt!("Fundamentals"),
-        desc: nt!("SEC filings for US companies: income, balance sheet and ratios"),
-        icon: ph::RECEIPT,
-        status: Status::Partial,
-        dest: Dest::Company,
-    },
-];
-
-const DATA: &[OptionDef] = &[
-    OptionDef {
-        id: "providers",
-        title: nt!("Providers and APIs"),
-        desc: nt!("Every source, filterable by Macro / TradFi / Crypto and by cost"),
-        icon: ph::PLUGS,
-        status: Status::Available,
-        dest: Dest::Providers,
-    },
-    OptionDef {
-        id: "connections",
-        title: nt!("Connections and keys"),
-        desc: nt!("What is connected, when it last synced, and your keys on this PC only"),
-        icon: ph::LOCK_SIMPLE,
-        status: Status::Available,
-        dest: Dest::Providers,
-    },
-];
+const DATA: &[OptionDef] = &[OptionDef {
+    id: "providers",
+    title: nt!("Providers and APIs"),
+    desc: nt!("Every source, filterable by Macro / TradFi / Crypto and by cost"),
+    icon: ph::PLUGS,
+    status: Status::Available,
+    dest: Dest::Providers,
+}];
 
 const LAB: &[OptionDef] = &[
     OptionDef {
@@ -296,7 +240,6 @@ const LAB: &[OptionDef] = &[
 pub fn options(block: Block) -> &'static [OptionDef] {
     match block {
         Block::Markets => MARKETS,
-        Block::Research => RESEARCH,
         Block::Data => DATA,
         Block::Lab => LAB,
     }
@@ -497,7 +440,6 @@ impl App {
                 self.open_research(Page::World);
             }
             Dest::Macro => self.open_research(Page::Macro),
-            Dest::Company => self.open_research(Page::Company),
             Dest::Curve => self.open_research(Page::Curve),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
@@ -533,20 +475,40 @@ impl App {
         self.home.is_menu() || self.home.is_planned() || self.housing_open()
     }
 
-    /// A block's directory; Research's doors are windows of its section,
-    /// so it opens there.
+    /// A block's directory, or Data's window.
     fn open_block(&mut self, block: Block) {
-        if block == Block::Research {
-            self.home.show("research");
-            self.go_section(Section::Research);
-        } else {
-            self.home.open_section(block);
+        match block {
+            Block::Data => self.open_data(),
+            _ => self.home.open_section(block),
         }
     }
 
+    /// Home's Data window: Settings at the data providers.
+    pub(crate) fn open_data(&mut self) {
+        self.home.open_option(Block::Data, "providers");
+        self.show_settings(crate::settings::Cat::Providers);
+    }
+
+    /// Data's window is Settings: once that closes, nothing is behind it
+    /// but Home.
+    pub(crate) fn leave_closed_door(&mut self) {
+        if self.settings.is_none() && self.home.working_block() == Some(Block::Data) {
+            self.home.go_home();
+        }
+    }
+
+    /// The block whose side menu shows: only in the block's own section,
+    /// and not Data's (Settings has its own list).
+    pub(crate) fn side_block(&self) -> Option<Block> {
+        let section = self.section();
+        self.home
+            .working_block()
+            .filter(|b| *b != Block::Data && b.section() == section && self.settings.is_none())
+    }
+
     /// Settings at `cat`, without the gear's toggle-off behaviour.
+    /// It covers the page that's open, which is there again after it.
     pub(crate) fn show_settings(&mut self, cat: crate::settings::Cat) {
-        self.home.leave_menu("settings");
         match &mut self.settings {
             Some(s) => s.cat = cat,
             None => self.settings = Some(crate::settings::SettingsPage::new(cat)),
@@ -558,20 +520,80 @@ impl App {
         self.show_settings(crate::settings::Cat::General);
     }
 
-    fn open_shortcut(&mut self, id: &'static str) {
-        self.home.view = View::Working { block: None, id };
-        match id {
-            "charts" => {
-                self.settings = None;
-                self.set_mode(Mode::Charts);
+    /// Follows one of Home's links.
+    fn follow(&mut self, to: Link) {
+        self.settings = None;
+        match to {
+            Link::Section(s) => self.go_section(s),
+            Link::Block(b) => self.open_block(b),
+            Link::Research(p) => {
+                self.home.show("research");
+                self.open_research(p);
             }
-            "alerts" => {
-                self.settings = None;
-                self.layout.widget = Some(Widget::Alerts);
+            Link::Door(b, o) => self.open_home_option(b, o),
+            Link::Workspace(i) => {
+                self.go_section(Section::Charts);
+                self.switch_workspace(i);
             }
-            "presets" => self.open_presets(),
-            _ => {}
+            Link::NewWorkspace => {
+                self.go_section(Section::Charts);
+                self.new_workspace();
+            }
+            Link::Alerts => self.layout.widget = Some(Widget::Alerts),
+            Link::Presets => self.open_presets(),
+            Link::Settings => self.show_settings(crate::settings::Cat::General),
         }
+    }
+
+    /// The whole app at a glance: every section's windows, each a click
+    /// away.
+    fn home_links(&self) -> [LinkGroup; 4] {
+        let research = crate::research::Page::ALL
+            .into_iter()
+            .map(|p| (tr(p.title()).to_string(), Link::Research(p), false));
+        let door = |b: Block| {
+            options(b)
+                .iter()
+                .map(move |o| (tr(o.title).to_string(), Link::Door(b, o), o.status == Status::Planned))
+        };
+        let shown = self.ws.list.len().min(HOME_WORKSPACES);
+        let charts = (0..shown)
+            .map(|i| (self.ws_title(i), Link::Workspace(i), false))
+            .chain([(tr("New workspace").to_string(), Link::NewWorkspace, false)]);
+        let tools = [(tr("Data providers").to_string(), Link::Block(Block::Data), false)]
+            .into_iter()
+            .chain(door(Block::Lab))
+            .chain([
+                (tr("Screen presets").to_string(), Link::Presets, false),
+                (tr("Alerts").to_string(), Link::Alerts, false),
+                (tr("Settings").to_string(), Link::Settings, false),
+            ]);
+        [
+            LinkGroup {
+                title: tr("Research"),
+                icon: ph::GLOBE,
+                head: Some(Link::Section(Section::Research)),
+                rows: research.collect(),
+            },
+            LinkGroup {
+                title: tr("Markets"),
+                icon: ph::STACK,
+                head: Some(Link::Block(Block::Markets)),
+                rows: door(Block::Markets).collect(),
+            },
+            LinkGroup {
+                title: tr("Charts"),
+                icon: ph::CHART_LINE_UP,
+                head: Some(Link::Section(Section::Charts)),
+                rows: charts.collect(),
+            },
+            LinkGroup {
+                title: tr("Tools"),
+                icon: ph::FLASK,
+                head: None,
+                rows: tools.collect(),
+            },
+        ]
     }
 
     /// The full-page directory: Home, a block's doors, or a planned
@@ -600,92 +622,62 @@ impl App {
     }
 
     fn home_directory(&mut self, ui: &mut Ui, t: &Theme) {
-        ui.label(
-            egui::RichText::new(tr("Welcome"))
-                .font(theme::semibold(26.0))
-                .color(t.text),
-        );
-        let now = jiff::Zoned::now();
-        ui.label(
-            egui::RichText::new(format!("{} · {}", date(&now, "%A %-d %B %Y"), now.strftime("%H:%M")))
-                .color(t.text2)
-                .size(13.0),
-        );
-        ui.add_space(14.0);
-        self.exchange_clocks(ui, t);
-        ui.add_space(22.0);
-
-        // The four blocks, large cards, two by two when there's room.
-        let mut picked = None;
-        let blocks: Vec<(Block, String, String, Option<Status>)> = Block::ALL
-            .iter()
-            .map(|b| {
-                let (ready, total) = b.ready();
-                (
-                    *b,
-                    tr(b.title()).to_string(),
-                    format!(
-                        "{}\n{}",
-                        tr(b.desc()),
-                        crate::i18n::trf!("{ready} of {total} doors open", ready = ready, total = total)
-                    ),
-                    None,
-                )
-            })
-            .collect();
-        card_grid(ui, t, &blocks, 150.0, |i| picked = Some(blocks[i].0));
-        if let Some(block) = picked {
-            self.open_block(block);
-        }
-        ui.add_space(22.0);
-
-        ui.label(
-            egui::RichText::new(tr("Shortcuts"))
-                .font(theme::semibold(15.0))
-                .color(t.text),
-        );
-        ui.add_space(8.0);
-        let shortcuts: Vec<(&'static str, String, String, Option<Status>)> = vec![
-            (
-                "charts",
-                tr("Charts").to_string(),
-                tr("Your layout and active symbol, as you left them").to_string(),
-                Some(Status::Available),
-            ),
-            (
-                "presets",
-                tr("Screen presets").to_string(),
-                tr("Saved screen arrangements, like laptop-only and with-monitor").to_string(),
-                Some(Status::Available),
-            ),
-            (
-                "alerts",
-                tr("Alerts").to_string(),
-                tr("Price and data alerts, also to your phone").to_string(),
-                Some(Status::Available),
-            ),
-        ];
-        let mut picked = None;
-        card_grid(ui, t, &shortcuts, 104.0, |i| picked = Some(shortcuts[i].0));
-        if let Some(id) = picked {
-            self.open_shortcut(id);
-        }
-        ui.add_space(22.0);
-
-        // Discreet corner: local preferences and settings, no account.
         ui.horizontal(|ui| {
-            if w::secondary(ui, tr("Local preferences")).clicked() {
-                self.open_local_preferences();
-            }
-            if w::secondary(ui, tr("Settings")).clicked() {
-                self.show_settings(crate::settings::Cat::General);
-            }
-            ui.label(
-                egui::RichText::new(tr("No account: preferences and keys stay on this PC"))
-                    .color(t.text3)
-                    .size(11.5),
-            );
+            ui.vertical(|ui| {
+                ui.label(
+                    egui::RichText::new(tr("Welcome"))
+                        .font(theme::semibold(26.0))
+                        .color(t.text),
+                );
+                let now = jiff::Zoned::now();
+                ui.label(
+                    egui::RichText::new(format!("{} · {}", date(&now, "%A %-d %B %Y"), now.strftime("%H:%M")))
+                        .color(t.text2)
+                        .size(13.0),
+                );
+            });
+            self.world_stamp(ui, t);
         });
+        ui.add_space(14.0);
+        self.poll_front(ui.ctx());
+        if let Some(go) = self.price_tiles(ui, t) {
+            self.front_go(go);
+        }
+        ui.add_space(18.0);
+
+        let groups = self.home_links();
+        let gap = 14.0;
+        let width = ui.available_width();
+        let cols = match width {
+            w if w >= 860.0 => 4,
+            w if w >= 420.0 => 2,
+            _ => 1,
+        };
+        let card_w = (width - gap * (cols as f32 - 1.0)) / cols as f32;
+        let mut picked = None;
+        for chunk in groups.chunks(cols) {
+            let rows = chunk.iter().map(|g| g.rows.len()).max().unwrap_or(0);
+            let height = 58.0 + rows as f32 * LINK_H;
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = gap;
+                for g in chunk {
+                    let (r, _) = ui.allocate_exact_size(vec2(card_w, height), Sense::hover());
+                    picked = picked.or(link_card(ui, t, r, g));
+                }
+            });
+            ui.add_space(gap);
+        }
+        if let Some(to) = picked {
+            self.follow(to);
+        }
+        ui.add_space(8.0);
+        self.exchange_clocks(ui, t);
+        ui.add_space(10.0);
+        ui.label(
+            egui::RichText::new(tr("No account: preferences and keys stay on this PC"))
+                .color(t.text3)
+                .size(11.5),
+        );
         ui.add_space(16.0);
     }
 
@@ -744,7 +736,7 @@ impl App {
             .map(|o| (o, tr(o.title).to_string(), tr(o.desc).to_string(), Some(o.status)))
             .collect();
         let mut picked = None;
-        card_grid(ui, t, &cards, 132.0, |i| picked = Some(cards[i].0));
+        card_grid(ui, t, &cards, |i| picked = Some(cards[i].0));
         if let Some(opt) = picked {
             self.open_home_option(block, opt);
         }
@@ -800,8 +792,7 @@ impl App {
     /// Brings a hidden side menu back (and hides it), where the section
     /// has one.
     pub(crate) fn side_menu_toggle(&mut self, ui: &mut Ui, t: &Theme) {
-        let section = self.section();
-        if self.home.is_menu() || self.home.working_block().is_none_or(|b| b.section() != section) {
+        if self.side_block().is_none() {
             return;
         }
         let open = self.home.side_open;
@@ -862,26 +853,108 @@ impl App {
         if let Some(opt) = picked {
             self.open_home_option(block, opt);
         }
-        // The other blocks, one click away without going Home first.
-        ui.add_space(10.0);
-        ui.label(egui::RichText::new(tr("Sections")).color(t.text3).size(11.0));
-        let mut section = None;
-        for b in Block::ALL {
-            if b == block {
-                continue;
-            }
-            let label = Some(tr(b.title()));
-            if side_button(ui, t, b.icon(), label, false)
-                .on_hover_text(tr(b.title()))
-                .clicked()
-            {
-                section = Some(b);
-            }
-        }
-        if let Some(b) = section {
-            self.open_block(b);
-        }
     }
+}
+
+/// Where one of Home's links leads.
+#[derive(Clone, Copy)]
+enum Link {
+    Section(Section),
+    Block(Block),
+    Research(crate::research::Page),
+    Door(Block, &'static OptionDef),
+    Workspace(usize),
+    NewWorkspace,
+    Alerts,
+    Presets,
+    Settings,
+}
+
+/// A card of Home: a section and its windows. A row is its name, where it
+/// leads and whether it's only planned.
+struct LinkGroup {
+    title: &'static str,
+    icon: &'static str,
+    head: Option<Link>,
+    rows: Vec<(String, Link, bool)>,
+}
+
+/// A link's row on Home.
+const LINK_H: f32 = 29.0;
+/// How many workspaces Home lists.
+const HOME_WORKSPACES: usize = 8;
+
+fn link_card(ui: &mut Ui, t: &Theme, r: Rect, g: &LinkGroup) -> Option<Link> {
+    let p = ui.painter().clone();
+    p.rect(
+        r,
+        CornerRadius::same(12),
+        t.card,
+        Stroke::new(1.0, t.border),
+        egui::StrokeKind::Inside,
+    );
+    let id = ui.id().with(("home-card", g.icon));
+    let mut picked = None;
+    let mut row = |at: Rect, k: usize, to: Option<Link>| {
+        let to = to?;
+        let resp = ui
+            .interact(at, id.with(k), Sense::click())
+            .on_hover_cursor(egui::CursorIcon::PointingHand);
+        if resp.hovered() {
+            p.rect_filled(at, CornerRadius::same(7), t.hover_wash());
+        }
+        if resp.clicked() {
+            picked = Some(to);
+        }
+        Some(())
+    };
+    let inner = r.shrink2(vec2(8.0, 10.0));
+    let head = Rect::from_min_size(inner.min, vec2(inner.width(), 32.0));
+    row(head, 0, g.head);
+    let line = |k: usize| {
+        let y = head.bottom() + 4.0 + k as f32 * LINK_H;
+        Rect::from_min_size(pos2(inner.left(), y), vec2(inner.width(), LINK_H - 1.0))
+    };
+    for (k, (_, to, _)) in g.rows.iter().enumerate() {
+        row(line(k), k + 1, Some(*to));
+    }
+    p.text(
+        pos2(head.left() + 10.0, head.center().y),
+        Align2::LEFT_CENTER,
+        g.icon,
+        theme::regular(17.0),
+        t.accent,
+    );
+    p.text(
+        pos2(head.left() + 35.0, head.center().y),
+        Align2::LEFT_CENTER,
+        g.title,
+        theme::semibold(15.0),
+        t.text,
+    );
+    for (k, (name, _, planned)) in g.rows.iter().enumerate() {
+        let at = line(k);
+        let mut room = at.width() - 20.0;
+        if *planned {
+            let tag = p.text(
+                pos2(at.right() - 10.0, at.center().y),
+                Align2::RIGHT_CENTER,
+                tr(Status::Planned.label()),
+                theme::regular(11.5),
+                t.text3,
+            );
+            room -= tag.width() + 8.0;
+        }
+        let font = theme::regular(13.0);
+        p.text(
+            pos2(at.left() + 10.0, at.center().y),
+            Align2::LEFT_CENTER,
+            crate::format::elide_to(&p, name, &font, room),
+            font,
+            if *planned { t.text3 } else { t.text2 },
+        );
+    }
+    picked
 }
 
 /// One row of the side menu: icon, and the label when expanded.
@@ -917,13 +990,7 @@ fn side_button(ui: &mut Ui, t: &Theme, icon: &str, label: Option<&str>, active: 
 
 /// Large cards in a grid: name, what's inside, and its status. Two or
 /// three across when there's room, never compacted into a list.
-fn card_grid<K>(
-    ui: &mut Ui,
-    t: &Theme,
-    cards: &[(K, String, String, Option<Status>)],
-    height: f32,
-    mut picked: impl FnMut(usize),
-) {
+fn card_grid<K>(ui: &mut Ui, t: &Theme, cards: &[(K, String, String, Option<Status>)], mut picked: impl FnMut(usize)) {
     let gap = 14.0;
     let width = ui.available_width();
     let cols = if width > 1080.0 {
@@ -935,6 +1002,17 @@ fn card_grid<K>(
     };
     let card_w = (width - gap * (cols as f32 - 1.0)) / cols as f32;
     for (row, chunk) in cards.chunks(cols).enumerate() {
+        // As tall as the row's longest description needs.
+        let text_h = chunk
+            .iter()
+            .map(|(_, _, desc, _)| {
+                ui.painter()
+                    .layout(desc.clone(), theme::regular(12.5), t.text2, card_w - 36.0)
+                    .size()
+                    .y
+            })
+            .fold(0.0, f32::max);
+        let height = text_h + 72.0;
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = gap;
             for (col, (_, title, desc, status)) in chunk.iter().enumerate() {
@@ -999,8 +1077,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_directory_has_four_blocks_and_nine_market_doors() {
-        assert_eq!(Block::ALL.len(), 4);
+    fn the_directory_has_nine_market_doors() {
         assert_eq!(options(Block::Markets).len(), 9);
         let ids: Vec<&str> = Block::ALL
             .iter()
@@ -1101,7 +1178,7 @@ mod tests {
         let mut d = crate::drive::Driver::new("home-menu");
         d.app.home = HomeNav::default();
         let texts = d.texts();
-        for want in ["Welcome", "Markets", "Research", "Data", "Lab", "Madrid"] {
+        for want in ["Welcome", "Markets", "Yield curves", "Tools", "Indicators", "Madrid"] {
             assert!(texts.iter().any(|x| x.contains(want)), "Home shows {want}");
         }
         d.app.home.open_section(Block::Markets);
@@ -1117,5 +1194,68 @@ mod tests {
         d.app.home.go_home();
         let _ = d.texts();
         assert_eq!(d.app.chart.symbol.ticker(), symbol);
+    }
+
+    #[test]
+    fn every_link_of_home_leads_somewhere() {
+        let mut d = crate::drive::Driver::new("home-links");
+        d.app.home = HomeNav::default();
+        let links: Vec<(String, Link)> = d
+            .app
+            .home_links()
+            .into_iter()
+            .flat_map(|g| {
+                let title = g.title.to_string();
+                g.head
+                    .map(|l| (title, l))
+                    .into_iter()
+                    .chain(g.rows.into_iter().map(|(n, l, _)| (n, l)))
+            })
+            .collect();
+        assert!(links.len() > 25);
+        for (name, link) in links {
+            d.app.home.go_home();
+            d.app.modal = None;
+            d.app.layout.widget = None;
+            d.app.settings = None;
+            d.app.follow(link);
+            let _ = d.texts();
+            assert!(
+                d.app.home.view != View::Home || d.app.settings.is_some() || d.app.layout.widget.is_some(),
+                "{name} opens something"
+            );
+        }
+    }
+
+    #[test]
+    fn settings_close_to_the_page_they_covered() {
+        let mut d = crate::drive::Driver::new("home-settings");
+        d.app.home = HomeNav::default();
+        d.app.follow(Link::Block(Block::Data));
+        assert_eq!(d.app.section(), Section::Home);
+        assert!(d.app.settings.is_some());
+        let _ = d.texts();
+        d.app.settings = None;
+        let _ = d.texts();
+        assert_eq!(d.app.home.view, View::Home, "Data's window has nothing behind it");
+        // A market's door is there again after the gear.
+        d.app.home.open_section(Block::Markets);
+        d.app.show_settings(crate::settings::Cat::General);
+        let _ = d.texts();
+        assert_eq!(d.app.section(), Section::Research);
+        d.app.settings = None;
+        assert!(d.texts().iter().any(|x| x.contains("Vehicles")));
+    }
+
+    #[test]
+    fn settings_hide_the_charts_own_bars() {
+        let mut d = crate::drive::Driver::new("settings-bars");
+        d.app.go_section(Section::Charts);
+        let bar = |d: &mut crate::drive::Driver| d.texts().iter().any(|x| x == "Indicators");
+        assert!(bar(&mut d), "the chart's bar is there");
+        d.app.show_settings(crate::settings::Cat::General);
+        assert!(!bar(&mut d), "and leaves with the chart");
+        d.app.settings = None;
+        assert!(bar(&mut d));
     }
 }

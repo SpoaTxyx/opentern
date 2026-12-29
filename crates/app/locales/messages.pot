@@ -1846,9 +1846,6 @@ msgstr ""
 msgid "Connection refused"
 msgstr ""
 
-msgid "Connections and keys"
-msgstr ""
-
 msgid "Connors RSI"
 msgstr ""
 
@@ -2275,9 +2272,6 @@ msgstr ""
 msgid "Cyan list"
 msgstr ""
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr ""
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2315,9 +2309,6 @@ msgid "Dashed"
 msgstr ""
 
 msgid "Data"
-msgstr ""
-
-msgid "Data calendar"
 msgstr ""
 
 msgid "Data modification"
@@ -4560,12 +4551,6 @@ msgstr ""
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr ""
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr ""
-
 #, message
 msgid "Made {name}."
 msgstr ""
@@ -6170,9 +6155,6 @@ msgstr ""
 msgid "Price alerts on the price scale"
 msgstr ""
 
-msgid "Price and data alerts, also to your phone"
-msgstr ""
-
 msgid "Price cache"
 msgstr ""
 
@@ -6879,9 +6861,6 @@ msgstr ""
 msgid "SCALE"
 msgstr ""
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr ""
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr ""
 
@@ -7142,9 +7121,6 @@ msgstr ""
 msgid "Secret key"
 msgstr ""
 
-msgid "Sections"
-msgstr ""
-
 msgid "Sectors"
 msgstr ""
 
@@ -7332,9 +7308,6 @@ msgid "Short position"
 msgstr ""
 
 msgid "Short {0}"
-msgstr ""
-
-msgid "Shortcuts"
 msgstr ""
 
 msgid "Shortcuts draw at the pointer"
@@ -8051,6 +8024,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr ""
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr ""
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr ""
 
@@ -8299,6 +8276,9 @@ msgid "Tomorrow"
 msgstr ""
 
 msgid "Tone"
+msgstr ""
+
+msgid "Tools"
 msgstr ""
 
 msgid "Top"
@@ -8656,9 +8636,6 @@ msgid "UpDown Length"
 msgstr ""
 
 msgid "Upcoming"
-msgstr ""
-
-msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr ""
 
 msgid "Update available"
@@ -9021,9 +8998,6 @@ msgstr ""
 msgid "What fired opens its chart"
 msgstr ""
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr ""
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr ""
 
@@ -9279,9 +9253,6 @@ msgid "Your email"
 msgstr ""
 
 msgid "Your go-to chart style. It applies to all charts across the app"
-msgstr ""
-
-msgid "Your layout and active symbol, as you left them"
 msgstr ""
 
 msgid "Your own index and ratios"
@@ -9828,9 +9799,6 @@ msgid "{n}{plus} yrs"
 msgstr ""
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
-msgstr ""
-
-msgid "{ready} of {total} doors open"
 msgstr ""
 
 msgid "{rows} rows ready, {bad} bad lines"

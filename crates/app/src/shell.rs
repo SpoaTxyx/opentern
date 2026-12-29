@@ -378,8 +378,11 @@ impl App {
         let t = self.t();
         // The sections, above everything; under them, the windows of the
         // one shown. One colour, so the rows read as one band.
+        self.leave_closed_door();
         let section = self.section();
-        let charts = section == Section::Charts;
+        // Settings covers any section's page; the chart's own bars and
+        // panels go with the chart.
+        let charts = section == Section::Charts && self.settings.is_none();
         let frame = |left| {
             egui::Frame::new().fill(t.sidebar).inner_margin(Margin {
                 left,
@@ -428,18 +431,15 @@ impl App {
         // Research takes the charts' place and the bottom panel's;
         // the side panel (watchlists and friends) stays, shared.
         let ov = self.overview_open();
-        // The home directory (and a planned door's notice) takes nearly
-        // the whole window: no widget panel, bottom panel or toolbar.
-        let menu = self.directory_open() || self.presets_open();
+        // Home's pages and the markets' doors take the chart's place too.
+        let menu = (self.directory_open() || self.presets_open()) && self.settings.is_none();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
         let full = self.layout.panel_max && self.layout.tab.is_some();
         // What hides the bottom panel (and the range bar) for now, leaving
-        // the layout as it is: the overview, or Settings over a maximized
-        // panel (else Settings would have no room; closing it brings the
-        // panel back as it was).
-        let covered = !charts || menu || (full && self.settings.is_some());
-        let open = self.layout.widget.is_some() && !menu;
+        // the layout as it is: any page but a chart.
+        let covered = !charts || menu;
+        let open = self.layout.widget.is_some();
         let k = motion::toggle(ui.ctx(), Id::new("widget-open"), open, motion::STANDARD);
         if k > 0.001 {
             let width = self.layout.widget_w * k;
@@ -534,7 +534,7 @@ impl App {
             self.home.side_open,
             motion::STANDARD,
         );
-        let beside = self.home.working_block().filter(|b| b.section() == section);
+        let beside = self.side_block();
         if let Some(block) = beside.filter(|_| sk > 0.001) {
             egui::Panel::left("home-side-menu")
                 .exact_size(crate::home::SIDE_W * sk)
@@ -556,11 +556,7 @@ impl App {
         egui::CentralPanel::no_frame()
             .frame(egui::Frame::new().fill(t.sidebar).inner_margin(Margin {
                 left: (GAP * (1.0 - tk)).round() as i8,
-                right: if self.layout.widget.is_some() && !self.home.is_menu() {
-                    0
-                } else {
-                    GAP as i8
-                },
+                right: if self.layout.widget.is_some() { 0 } else { GAP as i8 },
                 top: GAP as i8,
                 bottom: if covered { GAP as i8 } else { 0 },
             }))
@@ -570,12 +566,12 @@ impl App {
                     return;
                 }
                 cards.push(ui.max_rect());
-                if self.presets_open() {
+                if self.settings.is_some() {
+                    self.settings_page(ui, &t);
+                } else if self.presets_open() {
                     self.presets_page(ui, &t);
                 } else if menu {
                     self.home_page(ui, &t);
-                } else if self.settings.is_some() {
-                    self.settings_page(ui, &t);
                 } else if ov {
                     self.research_area(ui, &t);
                 } else {
@@ -786,7 +782,12 @@ impl App {
                 ui,
                 t,
                 Some(ph::MAGNIFYING_GLASS),
-                tr("Symbol search"),
+                // Narrow windows need the room for the windows' names.
+                if ui.available_width() < 1100.0 {
+                    ""
+                } else {
+                    tr("Symbol search")
+                },
                 tr("Symbol search (start typing anywhere)"),
                 false,
             )
@@ -820,13 +821,16 @@ impl App {
     /// The window of the second row that's showing, in Home or Research.
     fn page(&self) -> Option<Page> {
         use crate::home::{Block, View};
+        // Settings covers the page (Data's is Settings, at the providers).
+        if self.settings.is_some() {
+            return (self.home.working_block() == Some(Block::Data)).then_some(Page::Data);
+        }
         if self.presets_open() {
             return Some(Page::Presets);
         }
         let view = Page::View(self.research.page);
         let of = |b| match b {
             Block::Markets => Page::Markets,
-            Block::Research => view,
             Block::Data => Page::Data,
             Block::Lab => Page::Lab,
         };
@@ -847,7 +851,7 @@ impl App {
         self.settings = None;
         match p {
             Page::Home => self.home.go_home(),
-            Page::Data => self.home.open_section(Block::Data),
+            Page::Data => self.open_data(),
             Page::Lab => self.home.open_section(Block::Lab),
             Page::Presets => self.open_presets(),
             Page::Markets => self.home.open_section(Block::Markets),

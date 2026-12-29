@@ -311,9 +311,10 @@ impl Columns {
         let right = r.right() - 14.0;
         let track = (right - 46.0, right);
         let year = (r.width() >= YEAR_W).then_some(track.0 - 12.0);
-        let change = year.map_or(track.0 - 12.0, |x| x - 58.0);
-        let value = change - 60.0;
-        let spark_r = value - 66.0;
+        // Room for "−$221.49B" in each.
+        let change = year.map_or(track.0 - 12.0, |x| x - 74.0);
+        let value = change - 76.0;
+        let spark_r = value - 70.0;
         let spark = (spark_r - 58.0, spark_r);
         Columns {
             name_w: spark.0 - 10.0 - r.left() - 14.0,
