@@ -13,6 +13,7 @@ pub mod builder;
 pub mod bybit;
 pub mod cache;
 pub mod check;
+pub mod cnmv;
 pub mod coinbase;
 pub mod company;
 pub mod cot;

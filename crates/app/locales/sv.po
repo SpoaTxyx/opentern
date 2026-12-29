@@ -3471,6 +3471,9 @@ msgstr "TIMMAR"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "Halvår"
+
 msgid "Halifax"
 msgstr "Halifax"
 
@@ -7187,8 +7190,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "Sök ett företag som är noterat i USA"
+msgid "Search for a company listed in the US or Spain"
+msgstr "Sök ett företag som är noterat i USA eller Spanien"
 
 msgid "Search headlines"
 msgstr "Sök rubriker"
@@ -7641,6 +7644,9 @@ msgstr "Källa"
 
 msgid "Source code"
 msgstr "Källkod"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "Källa: CNMV, företagets egna halvårsrapporter. För en bank är intäkterna bruttointäkten, för ett försäkringsbolag de intjänade premierna."
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8112,6 +8118,14 @@ msgstr "Det blir {combos} kombinationer, fler än rutnätets {MAX_GRID}. Minska 
 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "+ bredvid indikatorn lägger till en till, upp till 15, var och en med egen kolumn och egna inställningar. Sök i listan och dölj kolumner du inte behöver."
+
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV har inga räkenskaper för {0}."
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "CNMV:s rapport går inte att läsa."
 
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "Kalendern visar räntebesked, inflation, jobb- och BNP-siffror bredvid börsernas helgdagar, med en nedräkning till nästa. Välj dina marknader uppe till höger."

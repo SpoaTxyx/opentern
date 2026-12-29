@@ -33,6 +33,10 @@
   mapa de calor, con su sector, su capitalización en euros y las
   variaciones de siete periodos. Madrid aparece también entre las
   bolsas del calendario.
+- **Cuentas de empresas españolas**: la página *Empresa* tiene ahora
+  111 cotizadas de la Bolsa española (Inditex, Santander, Telefónica,
+  Mapfre…) con diez años de cuentas y sus semestres, leídos de los
+  informes que cada una presenta a la CNMV. Sin clave ni correo.
 - **La SEC pide un correo de contacto** a cada programa que la
   consulta y rechaza a quien no lo da. La página de empresa lo
   pide una vez; se guarda en este ordenador y solo va a sec.gov.
