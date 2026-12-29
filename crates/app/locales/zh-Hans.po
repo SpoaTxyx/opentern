@@ -4,18 +4,8 @@ msgstr ""
 "Language: zh-Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "\nSurprise {0}{1}%"
-msgstr "\n超预期 {0}{1}%"
-
-msgid "\nVol {0}"
-msgstr "\n成交量 {0}"
-
 msgid " · opens {0}"
 msgstr " · {0} 开市"
-
-#, message
-msgid "\"{0}\" isn't an email address."
-msgstr "“{0}”不是有效的邮箱地址。"
 
 msgid "% of equity"
 msgstr "权益百分比"
@@ -32,16 +22,13 @@ msgstr "%Y年%-m月%-d日 %A"
 msgid "%B %Y"
 msgstr "%Y年%-m月"
 
-msgid "%D"
-msgstr ""
-
 msgid "%D Length"
 msgstr "%D 长度"
 
 msgid "%D Smoothing"
 msgstr "%D 平滑"
 
-msgid "%K"
+msgid "%D"
 msgstr ""
 
 msgid "%K Length"
@@ -50,10 +37,10 @@ msgstr "%K 长度"
 msgid "%K Smoothing"
 msgstr "%K 平滑"
 
-msgid "%R"
+msgid "%K"
 msgstr ""
 
-msgid "%a"
+msgid "%R"
 msgstr ""
 
 msgid "%a %-d %b %Y"
@@ -62,14 +49,17 @@ msgstr "%Y年%-m月%-d日 %a"
 msgid "%a %H:%M"
 msgstr "%a %H:%M"
 
-msgid "%a %d %b '%y"
-msgstr "%y年%-m月%-d日 %a"
-
 msgid "%a %d %b '%y %H:%M"
 msgstr "%y年%-m月%-d日 %a %H:%M"
 
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日 %a %H:%M:%S"
+
+msgid "%a %d %b '%y"
+msgstr "%y年%-m月%-d日 %a"
+
+msgid "%a"
+msgstr ""
 
 msgid "%b %y"
 msgstr "%y年%-m月"
@@ -77,14 +67,14 @@ msgstr "%y年%-m月"
 msgid "%b '%y"
 msgstr "%y年%-m月"
 
-msgid "%d %b"
-msgstr "%-m月%-d日"
-
 msgid "%d %b %H:%M:%S"
 msgstr "%-m月%-d日 %H:%M:%S"
 
 msgid "%d %b %Y"
 msgstr "%Y年%-m月%-d日"
+
+msgid "%d %b"
+msgstr "%-m月%-d日"
 
 msgid "+DI"
 msgstr ""
@@ -95,17 +85,14 @@ msgstr ""
 msgid "1 chart"
 msgstr "1 张图表"
 
-msgid "1 day"
-msgstr "1 天"
-
 msgid "1 day after"
 msgstr "1天后"
 
 msgid "1 day before the event"
 msgstr "日程前1天"
 
-msgid "1 hour"
-msgstr "1 小时"
+msgid "1 day"
+msgstr "1 天"
 
 msgid "1 hour after"
 msgstr "1小时后"
@@ -113,14 +100,17 @@ msgstr "1小时后"
 msgid "1 hour before the event"
 msgstr "日程前1小时"
 
+msgid "1 hour"
+msgstr "1 小时"
+
 msgid "1 minute"
 msgstr "1 分钟"
 
-msgid "1 month"
-msgstr "1 个月"
-
 msgid "1 month ago"
 msgstr "1个月前"
+
+msgid "1 month"
+msgstr "1 个月"
 
 msgid "1 more trade"
 msgstr "另有 1 笔交易"
@@ -137,29 +127,29 @@ msgstr "1个序列暂无数据"
 msgid "1 symbol"
 msgstr "1 个品种"
 
-msgid "1 week"
-msgstr "1 周"
-
 msgid "1 week ago"
 msgstr "1周前"
+
+msgid "1 week"
+msgstr "1 周"
 
 msgid "1 workspace"
 msgstr "1 个工作区"
 
-msgid "1 year"
-msgstr "1年"
-
 msgid "1 year ago"
 msgstr "1年前"
 
-msgid "10 years"
-msgstr "10年"
+msgid "1 year"
+msgstr "1年"
 
 msgid "10 years minus 2 years"
 msgstr "10年减2年"
 
 msgid "10 years minus 3 months"
 msgstr "10年减3个月"
+
+msgid "10 years"
+msgstr "10年"
 
 msgid "10 years, AAA issuers"
 msgstr "10年，AAA发行人"
@@ -346,11 +336,11 @@ msgstr "复权"
 msgid "ADR"
 msgstr ""
 
-msgid "ADX"
-msgstr ""
-
 msgid "ADX Smoothing"
 msgstr "ADX 平滑"
+
+msgid "ADX"
+msgstr ""
 
 msgid "AO"
 msgstr ""
@@ -365,9 +355,6 @@ msgid "API token"
 msgstr "API 令牌"
 
 msgid "ASX"
-msgstr ""
-
-msgid "ATR"
 msgstr ""
 
 msgid "ATR %"
@@ -385,20 +372,23 @@ msgstr "ATR 乘数"
 msgid "ATR length"
 msgstr "ATR 长度"
 
+msgid "ATR"
+msgstr ""
+
 msgid "AVG"
 msgstr "均价"
 
 msgid "Aaa spread over 10 years"
 msgstr "Aaa对10年期利差"
 
-msgid "About"
-msgstr "关于"
-
 msgid "About 150 more coins and tokenized stocks show their logo instead of a letter."
 msgstr "约 150 个加密货币和代币化股票改为显示图标，而不是字母。"
 
 msgid "About {0}"
 msgstr "关于 {0}"
+
+msgid "About"
+msgstr "关于"
 
 msgid "Above"
 msgstr "上方"
@@ -409,20 +399,20 @@ msgstr "绝对值"
 msgid "Access token"
 msgstr "访问令牌"
 
-msgid "Account"
-msgstr "账户"
-
 msgid "Account ID"
 msgstr "账户 ID"
 
 msgid "Account settings"
 msgstr "账户设置"
 
+msgid "Account size required"
+msgstr "所需账户规模"
+
 msgid "Account size"
 msgstr "账户规模"
 
-msgid "Account size required"
-msgstr "所需账户规模"
+msgid "Account"
+msgstr "账户"
 
 msgid "Accumulation/Distribution"
 msgstr "累积/派发"
@@ -430,11 +420,11 @@ msgstr "累积/派发"
 msgid "Across"
 msgstr "横轴"
 
-msgid "Active"
-msgstr "启用"
-
 msgid "Active addresses"
 msgstr "活跃地址"
+
+msgid "Active"
+msgstr "启用"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "请先向图表添加策略。策略是以 strategy(…) 开头的脚本。"
@@ -469,11 +459,14 @@ msgstr "添加到图表"
 msgid "Add to favorites"
 msgstr "加入收藏"
 
+msgid "Add to watchlist (Shift+Enter)"
+msgstr "加入自选 (Shift+Enter)"
+
 msgid "Add to watchlist"
 msgstr "加入自选"
 
-msgid "Add to watchlist (Shift+Enter)"
-msgstr "加入自选 (Shift+Enter)"
+msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
+msgstr ""
 
 #, message
 msgid "Added {file} to the chart."
@@ -506,14 +499,14 @@ msgstr "相对 {0}"
 msgid "Alarm"
 msgstr "警报"
 
-msgid "Alert"
-msgstr "警报"
-
 msgid "Alert lines"
 msgstr "警报线"
 
 msgid "Alert on this data"
 msgstr "对此数据设置提醒"
+
+msgid "Alert on this event"
+msgstr "此日程的提醒"
 
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
@@ -521,7 +514,7 @@ msgstr "从价格刻度添加警报或水平线"
 msgid "Alert sounds of their own"
 msgstr "警报专属提示音"
 
-msgid "Alerts"
+msgid "Alert"
 msgstr "警报"
 
 msgid "Alerts in this file send to {0}."
@@ -539,8 +532,8 @@ msgstr "价格刻度上的警报"
 msgid "Alerts only fire while OpenDesk Terminal is open."
 msgstr ""
 
-msgid "All"
-msgstr "全部"
+msgid "Alerts"
+msgstr "警报"
 
 msgid "All Souls' Day"
 msgstr "追思亡者日"
@@ -563,6 +556,9 @@ msgstr "所有板块 (Esc)"
 msgid "All types"
 msgstr "全部类型"
 
+msgid "All"
+msgstr "全部"
+
 msgid "Almaty"
 msgstr "阿拉木图"
 
@@ -579,11 +575,11 @@ msgstr "同时更改已打开的图表，在每个工作区中"
 msgid "Also used by {0}"
 msgstr "{0}也在使用"
 
-msgid "Also with the computer off"
-msgstr "电脑关机时也可以"
-
 msgid "Also with the computer off for some symbols in this list, once the watcher is set up."
 msgstr "watcher设置好后，此列表中的某些品种在电脑关机时也可以。"
+
+msgid "Also with the computer off"
+msgstr "电脑关机时也可以"
 
 msgid "Also with the computer off, once the watcher is set up."
 msgstr "设置好监视器后，电脑关机时也可以。"
@@ -642,17 +638,29 @@ msgstr "锚定周期"
 msgid "Anchorage"
 msgstr "安克雷奇"
 
-msgid "Anchored"
-msgstr "锚定"
-
 msgid "Anchored VWAP"
 msgstr "锚定 VWAP"
 
 msgid "Anchored volume profile"
 msgstr "锚定成交量分布"
 
+msgid "Anchored"
+msgstr "锚定"
+
 msgid "Annotation tools"
 msgstr "注释工具"
+
+msgid "Answers · latest data {date}"
+msgstr "有响应 · 最新数据 {date}"
+
+msgid "Answers"
+msgstr "有响应"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "有响应，但最新数据较旧：{date}"
+
+msgid "Answers, but with no data"
+msgstr "有响应，但没有数据"
 
 msgid "Any alert() call"
 msgstr "任意 alert() 调用"
@@ -669,20 +677,20 @@ msgstr "澳新军团日"
 msgid "Applied to the chart."
 msgstr "已应用到图表。"
 
-msgid "Apply"
-msgstr "应用"
-
 msgid "Apply best"
 msgstr "应用最佳"
 
 msgid "Apply defaults"
 msgstr "应用默认值"
 
+msgid "Apply to all charts in current workspace"
+msgstr "应用到当前工作区的所有图表"
+
 msgid "Apply to all charts"
 msgstr "应用到所有图表"
 
-msgid "Apply to all charts in current workspace"
-msgstr "应用到当前工作区的所有图表"
+msgid "Apply"
+msgstr "应用"
 
 msgid "Apr"
 msgstr "4月"
@@ -690,17 +698,14 @@ msgstr "4月"
 msgid "April"
 msgstr "四月"
 
-msgid "Area"
-msgstr "面积图"
-
 msgid "Area with breaks"
 msgstr "带间断的区域"
 
+msgid "Area"
+msgstr "面积图"
+
 msgid "Arnaud Legoux Moving Average"
 msgstr "Arnaud Legoux 移动平均线"
-
-msgid "Aroon"
-msgstr "阿隆"
 
 msgid "Aroon Down"
 msgstr "阿隆下降"
@@ -708,8 +713,8 @@ msgstr "阿隆下降"
 msgid "Aroon Up"
 msgstr "阿隆上升"
 
-msgid "Arrow"
-msgstr "箭头"
+msgid "Aroon"
+msgstr "阿隆"
 
 msgid "Arrow keys in lists and menus"
 msgstr "列表和菜单支持方向键"
@@ -720,6 +725,9 @@ msgstr "向下箭头标记"
 msgid "Arrow mark up"
 msgstr "向上箭头标记"
 
+msgid "Arrow"
+msgstr "箭头"
+
 msgid "As you type, a list shows the language's built-ins and your script's own names. Enter or Tab takes one."
 msgstr "输入时，列表会显示语言的内置函数和脚本中已有的名称。按 Enter 或 Tab 选用。"
 
@@ -729,11 +737,11 @@ msgstr "耶稣升天节"
 msgid "Asia-Pacific"
 msgstr "亚太"
 
-msgid "Asks"
-msgstr "卖盘"
-
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "最近{win}内新增 (+) 或撤销 (−) 的卖单"
+
+msgid "Asks"
+msgstr "卖盘"
 
 msgid "Assets"
 msgstr ""
@@ -750,9 +758,6 @@ msgstr "八月"
 msgid "Australia Day"
 msgstr "澳大利亚国庆日"
 
-msgid "Auto"
-msgstr "自动"
-
 msgid "Auto (fits data to screen)"
 msgstr "自动（数据适应屏幕）"
 
@@ -765,6 +770,9 @@ msgstr "自动斐波那契回撤"
 msgid "Auto fits the candles; indicators far from the price go off screen"
 msgstr "自动只适配K线；偏离价格的指标会在屏幕之外"
 
+msgid "Auto"
+msgstr "自动"
+
 msgid "Auto-center"
 msgstr "自动居中"
 
@@ -773,9 +781,6 @@ msgstr "自动保存"
 
 msgid "Available"
 msgstr "可用"
-
-msgid "Average"
-msgstr "平均"
 
 msgid "Average Day Range"
 msgstr "平均日波幅"
@@ -792,7 +797,7 @@ msgstr "持有者平均成本，$"
 msgid "Average {0}"
 msgstr "均价 {0}"
 
-msgid "Avg"
+msgid "Average"
 msgstr "平均"
 
 msgid "Avg # bars in losing trades"
@@ -804,11 +809,11 @@ msgstr "交易平均 K 线数"
 msgid "Avg # bars in winning trades"
 msgstr "盈利交易平均 K 线数"
 
-msgid "Avg P&L"
-msgstr "平均盈亏"
-
 msgid "Avg P&L %"
 msgstr "平均盈亏 %"
+
+msgid "Avg P&L"
+msgstr "平均盈亏"
 
 msgid "Avg drawdown duration (bars)"
 msgstr "平均回撤时长（K 线）"
@@ -833,6 +838,9 @@ msgstr "平均上涨时长（K 线）"
 
 msgid "Avg winning trade"
 msgstr "平均盈利交易"
+
+msgid "Avg"
+msgstr "平均"
 
 msgid "Awesome Oscillator"
 msgstr "动量震荡指标 (AO)"
@@ -873,11 +881,11 @@ msgstr "正在备份"
 msgid "Backtest's max drawdown"
 msgstr "回测最大回撤"
 
-msgid "Backup"
-msgstr "备份"
-
 msgid "Backup folder"
 msgstr "备份文件夹"
+
+msgid "Backup"
+msgstr "备份"
 
 msgid "Bad loans"
 msgstr "不良贷款"
@@ -888,14 +896,14 @@ msgstr "巴林"
 msgid "Bakri Id"
 msgstr ""
 
-msgid "Balance"
-msgstr "余额"
-
 msgid "Balance of Power"
 msgstr "力量平衡"
 
 msgid "Balance sheet"
 msgstr "资产负债表"
+
+msgid "Balance"
+msgstr "余额"
 
 msgid "Bands Calculation Mode"
 msgstr "轨道计算模式"
@@ -942,11 +950,11 @@ msgstr "K 线涨跌值"
 msgid "Bar color"
 msgstr "K线颜色"
 
-msgid "Bar magnifier"
-msgstr "K线放大器"
-
 msgid "Bar magnifier for strategies"
 msgstr "策略的K线放大器"
+
+msgid "Bar magnifier"
+msgstr "K线放大器"
 
 msgid "Bar replay"
 msgstr "K 线回放"
@@ -954,23 +962,23 @@ msgstr "K 线回放"
 msgid "Bar {0} · {when}"
 msgstr "K 线 {0} · {when}"
 
-msgid "Bars"
-msgstr "美国线"
-
 msgid "Bars per symbol"
 msgstr "每个品种的 K 线数"
 
 msgid "Bars style"
 msgstr "K 线样式"
 
+msgid "Bars"
+msgstr "美国线"
+
 msgid "Base 100 on the first day every member has a price. A member with no price on a day counts at its last close; changing the members later keeps the level continuous (no jump)."
 msgstr ""
 
-msgid "Base Line"
-msgstr "基准线"
-
 msgid "Base Line Length"
 msgstr "基准线长度"
+
+msgid "Base Line"
+msgstr "基准线"
 
 msgid "Base level"
 msgstr "基准水平"
@@ -978,11 +986,11 @@ msgstr "基准水平"
 msgid "Baseline"
 msgstr "基线图"
 
-msgid "Basis"
-msgstr "中轨"
-
 msgid "Basis MA Type"
 msgstr "中轨均线类型"
+
+msgid "Basis"
+msgstr "中轨"
 
 msgid "Bayesian"
 msgstr "贝叶斯"
@@ -1014,18 +1022,15 @@ msgstr "贝塔"
 msgid "Bid to cover"
 msgstr "投标倍数"
 
-msgid "Bids"
-msgstr "买盘"
-
 msgid "Bids added (+) or pulled (−) in the last {win}"
 msgstr "最近{win}内新增 (+) 或撤销 (−) 的买单"
+
+msgid "Bids"
+msgstr "买盘"
 
 #, message
 msgid "Binance has no {0} bars"
 msgstr "Binance 没有 {0} K 线"
-
-msgid "Bitcoin"
-msgstr "比特币"
 
 msgid "Bitcoin cycle"
 msgstr "比特币周期"
@@ -1035,6 +1040,9 @@ msgstr "比特币衍生品"
 
 msgid "Bitcoin on-chain"
 msgstr "比特币链上"
+
+msgid "Bitcoin"
+msgstr "比特币"
 
 msgid "Bitfinex and Gemini"
 msgstr "Bitfinex 和 Gemini"
@@ -1055,11 +1063,11 @@ msgstr ""
 msgid "Blockworks · dashboards and manual record"
 msgstr ""
 
-msgid "Blue"
-msgstr "蓝色"
-
 msgid "Blue list"
 msgstr "蓝色列表"
+
+msgid "Blue"
+msgstr "蓝色"
 
 msgid "BoE rate decision"
 msgstr "英国央行利率决议"
@@ -1067,11 +1075,11 @@ msgstr "英国央行利率决议"
 msgid "BoJ rate decision"
 msgstr "日本央行利率决议"
 
-msgid "Body"
-msgstr "实体"
-
 msgid "Body Middle"
 msgstr "实体中点"
+
+msgid "Body"
+msgstr "实体"
 
 msgid "Bogotá"
 msgstr "波哥大"
@@ -1082,14 +1090,17 @@ msgstr "粗体"
 msgid "Bollinger BandWidth"
 msgstr "布林带宽度"
 
-msgid "Bollinger Bands"
-msgstr "布林带"
-
 msgid "Bollinger Bands %B"
 msgstr "布林带 %B"
 
+msgid "Bollinger Bands"
+msgstr "布林带"
+
 msgid "Bonds and rates"
 msgstr "利率"
+
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "固定收益：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 来自财政部数据源；FD:DEBT_TOTAL、FD:TGA 和 FD:DEFICIT 显示 Fiscal Data 的联邦总账、财政部现金和月度预算。NYFED:REC_PROB 是 NY Fed 收益率曲线模型的12个月后下行概率，由 UST:3M10Y 利差的月均值在本地推导，并标注为其所指月份（不是官方预测）。CME FedWatch 概率不做自动化（不做数据采集且其 API 收费），ICE BofA MOVE 和 Cboe put/call 是需许可或同意的数据，因此这里都不存储或显示。"
 
 msgid "Book"
 msgstr "盘口"
@@ -1103,9 +1114,6 @@ msgstr "机器人令牌"
 msgid "Bottom"
 msgstr "底部"
 
-msgid "Bought"
-msgstr "买入"
-
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "买方主动吃卖单在此成交，自{since}起"
 
@@ -1118,6 +1126,9 @@ msgstr "此价位买入减卖出，自{since}起"
 #, message
 msgid "Bought {qty} {sym} at {price}"
 msgstr "以 {price} 买入 {qty} {sym}"
+
+msgid "Bought"
+msgstr "买入"
 
 msgid "Box size"
 msgstr "砖块大小"
@@ -1173,17 +1184,17 @@ msgstr ""
 msgid "Building permits"
 msgstr "建筑许可"
 
-msgid "Built-in"
-msgstr "内置"
+msgid "Built-in indicators and your own scripts on the chart"
+msgstr "图表上的内置指标和你自己的脚本"
 
 msgid "Built-in indicators"
 msgstr "内置指标"
 
-msgid "Built-in indicators and your own scripts on the chart"
-msgstr "图表上的内置指标和你自己的脚本"
-
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "内置源码，只读。创建副本后可修改和运行。"
+
+msgid "Built-in"
+msgstr "内置"
 
 msgid "Built-ins"
 msgstr "内置"
@@ -1197,17 +1208,17 @@ msgstr "企业借贷成本"
 msgid "Business loans, yearly"
 msgstr "企业贷款，同比"
 
-msgid "Buy"
-msgstr "买入"
+msgid "Buy & hold return"
+msgstr "买入并持有收益"
 
 msgid "Buy & hold"
 msgstr "买入并持有"
 
-msgid "Buy & hold return"
-msgstr "买入并持有收益"
-
 msgid "Buy order filled."
 msgstr "买单已成交。"
+
+msgid "Buy"
+msgstr "买入"
 
 msgid "Buyers over sellers (taker)"
 msgstr "买方对卖方 (吃单)"
@@ -1222,20 +1233,20 @@ msgstr "买−卖"
 msgid "CAGR"
 msgstr ""
 
-msgid "CCI"
-msgstr ""
-
 msgid "CCI Histogram"
 msgstr "CCI 柱状图"
 
 msgid "CCI Length"
 msgstr "CCI 长度"
 
+msgid "CCI Turbo Length"
+msgstr "CCI Turbo 长度"
+
 msgid "CCI Turbo"
 msgstr "CCI Turbo"
 
-msgid "CCI Turbo Length"
-msgstr "CCI Turbo 长度"
+msgid "CCI"
+msgstr ""
 
 msgid "CHARTS IN THIS WINDOW"
 msgstr "此窗口中的图表"
@@ -1289,9 +1300,6 @@ msgstr "无法连接 {name}。请检查网络连接或代理（设置 → 常规
 msgid "Canada Day"
 msgstr "加拿大国庆日"
 
-msgid "Cancel"
-msgstr "取消"
-
 msgid "Cancel the working orders on this symbol"
 msgstr "撤销此品种的挂单"
 
@@ -1300,6 +1308,9 @@ msgstr "撤销此订单"
 
 msgid "Cancel {orders}"
 msgstr "撤销 {orders} 笔"
+
+msgid "Cancel"
+msgstr "取消"
 
 msgid "Candles"
 msgstr "K 线图"
@@ -1325,14 +1336,14 @@ msgstr "狂欢节"
 msgid "Casablanca"
 msgstr "卡萨布兰卡"
 
-msgid "Cash"
-msgstr "现金"
-
 msgid "Cash flow"
 msgstr "现金流"
 
 msgid "Cash from operations"
 msgstr "经营现金流"
+
+msgid "Cash"
+msgstr "现金"
 
 msgid "Categories"
 msgstr "分类"
@@ -1363,9 +1374,6 @@ msgstr "钱德 MO"
 
 msgid "Chande Momentum Oscillator"
 msgstr "钱德动量震荡指标"
-
-msgid "Change"
-msgstr "涨跌"
 
 msgid "Change %"
 msgstr "涨跌幅 %"
@@ -1406,17 +1414,17 @@ msgstr "更改周期"
 msgid "Change {0}"
 msgstr "更改 {0}"
 
+msgid "Change"
+msgstr "涨跌"
+
 msgid "Change|button"
 msgstr "更改"
-
-msgid "Channel"
-msgstr "频道"
 
 msgid "Channel settings"
 msgstr "通道设置"
 
-msgid "Chart"
-msgstr "图表"
+msgid "Channel"
+msgstr "频道"
 
 msgid "Chart above"
 msgstr "上方图表"
@@ -1430,11 +1438,11 @@ msgstr "下方图表"
 msgid "Chart margins"
 msgstr "图表边距"
 
-msgid "Chart settings"
-msgstr "图表设置"
-
 msgid "Chart settings → Canvas sets the space above and below the prices, and the empty bars after the latest candle."
 msgstr "图表设置 → 版面可设置价格上方和下方的空间，以及最新 K 线之后的空白 K 线。"
+
+msgid "Chart settings"
+msgstr "图表设置"
 
 msgid "Chart to the left"
 msgstr "左侧图表"
@@ -1445,7 +1453,7 @@ msgstr "右侧图表"
 msgid "Chart type"
 msgstr "图表类型"
 
-msgid "Charts"
+msgid "Chart"
 msgstr "图表"
 
 msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
@@ -1457,6 +1465,9 @@ msgstr "市场与指数图表"
 msgid "Charts in their own windows"
 msgstr "图表开在单独的窗口"
 
+msgid "Charts"
+msgstr "图表"
+
 msgid "Charts, scripts and backtests. All on your own machine."
 msgstr "图表、脚本和回测，全在你自己的电脑上。"
 
@@ -1466,26 +1477,32 @@ msgstr "聊天 ID"
 msgid "Chatham Islands"
 msgstr "查塔姆群岛"
 
-msgid "Check for updates"
-msgstr "检查更新"
+msgid "Check every source"
+msgstr "检查所有数据源"
 
 msgid "Check for updates automatically"
 msgstr "自动检查更新"
 
-msgid "Checking"
-msgstr "正在检查"
+msgid "Check for updates"
+msgstr "检查更新"
 
 msgid "Checking the download"
 msgstr "正在检查下载内容"
 
-msgid "Chg%"
-msgstr "涨跌%"
+msgid "Checking {done} of {total}"
+msgstr "正在检查 {done} / {total}"
+
+msgid "Checking"
+msgstr "正在检查"
 
 msgid "Chg% 24h"
 msgstr "24h 涨跌%"
 
 msgid "Chg% today"
 msgstr "今日涨跌%"
+
+msgid "Chg%"
+msgstr "涨跌%"
 
 msgid "Chicago"
 msgstr "芝加哥"
@@ -1529,14 +1546,14 @@ msgstr "震荡区域"
 msgid "Choppiness Index"
 msgstr "震荡指数"
 
-msgid "Christmas"
-msgstr "圣诞节"
-
 msgid "Christmas Day"
 msgstr "圣诞节"
 
 msgid "Christmas Eve"
 msgstr "平安夜"
+
+msgid "Christmas"
+msgstr "圣诞节"
 
 msgid "Chuseok"
 msgstr "中秋节"
@@ -1601,9 +1618,6 @@ msgstr "点价格刻度旁的 +，即可在该价格添加警报或水平线。"
 msgid "Click the + on a section's header to add a symbol straight into it."
 msgstr "点击分组标题上的 +，即可把品种直接添加到该分组。"
 
-msgid "Close"
-msgstr "关闭"
-
 msgid "Close ({0})"
 msgstr "关闭 ({0})"
 
@@ -1616,8 +1630,8 @@ msgstr "按市价平仓"
 msgid "Close workspace"
 msgstr "关闭工作区"
 
-msgid "Closed"
-msgstr "休市"
+msgid "Close"
+msgstr "关闭"
 
 msgid "Closed bars"
 msgstr "仅已收盘的 K 线"
@@ -1628,6 +1642,9 @@ msgstr "截至{0}"
 #, message
 msgid "Closed {0}."
 msgstr "已平仓 {0}。"
+
+msgid "Closed"
+msgstr "休市"
 
 msgid "Closer to TradingView"
 msgstr "更接近 TradingView"
@@ -1681,20 +1698,20 @@ msgstr "收起工具栏"
 msgid "Colombo"
 msgstr "科伦坡"
 
-msgid "Color"
-msgstr "颜色"
-
 msgid "Color bars based on previous close"
 msgstr "按前收盘价给 K 线着色"
 
 msgid "Color based on previous close"
 msgstr "按前收盘价着色"
 
-msgid "Colours"
+msgid "Color"
 msgstr "颜色"
 
 msgid "Colours each session's hours behind the candles, on intraday intervals"
 msgstr "在日内周期上，用颜色标出每个时段在K线后面的时间"
+
+msgid "Colours"
+msgstr "颜色"
 
 msgid "Columns"
 msgstr "柱状图"
@@ -1705,26 +1722,29 @@ msgstr "成人节"
 msgid "Coming up"
 msgstr "即将公布"
 
-msgid "Commission"
-msgstr "手续费"
-
 msgid "Commission paid"
 msgstr "已付手续费"
+
+msgid "Commission"
+msgstr "手续费"
 
 msgid "Commodities"
 msgstr "大宗商品"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
-msgid "Company"
-msgstr "公司"
+msgid "Company facts · SEC EDGAR"
+msgstr ""
 
 msgid "Company or ticker"
 msgstr "公司或代码"
 
-msgid "Compare"
-msgstr "对比"
+msgid "Company"
+msgstr "公司"
 
 msgid "Compare indices"
 msgstr "对比指数"
@@ -1734,6 +1754,9 @@ msgstr "对比或添加品种"
 
 msgid "Compare symbol"
 msgstr "对比品种"
+
+msgid "Compare"
+msgstr "对比"
 
 msgid "Completions in the Script Editor"
 msgstr "脚本编辑器中的自动补全"
@@ -1747,17 +1770,17 @@ msgstr "信心"
 msgid "Confirm inputs"
 msgstr "确认输入"
 
-msgid "Connected"
-msgstr ""
-
 msgid "Connected · last sync {date}"
 msgstr ""
 
-msgid "Connecting"
-msgstr "连接中"
+msgid "Connected"
+msgstr ""
 
 msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
 msgstr "恢复之前将直接连接。请检查它是否在运行，或在 设置 → 常规 中设置代理。"
+
+msgid "Connecting"
+msgstr "连接中"
 
 msgid "Connection dropped, trying again"
 msgstr "连接已中断，正在重试"
@@ -1804,11 +1827,11 @@ msgstr "合约"
 msgid "Contribution"
 msgstr "贡献"
 
-msgid "Conversion Line"
-msgstr "转换线"
-
 msgid "Conversion Line Length"
 msgstr "转换线长度"
+
+msgid "Conversion Line"
+msgstr "转换线"
 
 msgid "Coordinates"
 msgstr "坐标"
@@ -1841,6 +1864,9 @@ msgstr "复制图片"
 msgid "Copy price {0}"
 msgstr "复制价格 {0}"
 
+msgid "Copy report"
+msgstr "复制报告"
+
 msgid "Copy secret"
 msgstr "复制密钥"
 
@@ -1853,11 +1879,11 @@ msgstr "复制止盈价"
 msgid "Copy this chart"
 msgstr "复制已选图表"
 
-msgid "Core CPI, yearly"
-msgstr "核心CPI，同比"
-
 msgid "Core CPI, yearly (INE)"
 msgstr "核心CPI，同比 (INE)"
+
+msgid "Core CPI, yearly"
+msgstr "核心CPI，同比"
 
 msgid "Core PCE, yearly"
 msgstr "核心PCE，同比"
@@ -1868,11 +1894,11 @@ msgstr "核心资本品订单，同比"
 msgid "Corpus Christi"
 msgstr "基督圣体节"
 
-msgid "Correlation"
-msgstr "相关性"
-
 msgid "Correlation Coefficient"
 msgstr "相关系数"
+
+msgid "Correlation"
+msgstr "相关性"
 
 msgid "Costs"
 msgstr "成本"
@@ -1886,6 +1912,9 @@ msgstr "无法备份"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "无法备份：{e}"
+
+msgid "Couldn't be reached"
+msgstr "无法连接"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "暂时无法检查更新，请稍后再试。"
@@ -1967,9 +1996,6 @@ msgstr "无法读取 {file}：{e}"
 msgid "Couldn't rename it: {e}"
 msgstr "无法重命名：{e}"
 
-msgid "Couldn't save"
-msgstr ""
-
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "无法将频道保存到钥匙串：{e}"
@@ -2004,6 +2030,9 @@ msgstr "无法将令牌保存到钥匙串：{e}"
 #, message
 msgid "Couldn't save to your keychain: {e}"
 msgstr "无法保存到钥匙串：{e}"
+
+msgid "Couldn't save"
+msgstr ""
 
 #, message
 msgid "Couldn't save: {e}"
@@ -2042,17 +2071,17 @@ msgstr "计入公司全部股份。"
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "与 NSE 一样，只计入公众可交易的股份。"
 
-msgid "Create"
-msgstr "创建"
+msgid "Create alert (Alt+A)"
+msgstr "创建警报 (Alt+A)"
 
 msgid "Create alert"
 msgstr "创建警报"
 
-msgid "Create alert (Alt+A)"
-msgstr "创建警报 (Alt+A)"
-
 msgid "Create an alert"
 msgstr "创建警报"
+
+msgid "Create"
+msgstr "创建"
 
 msgid "Credit and stress"
 msgstr "信贷与压力"
@@ -2063,11 +2092,11 @@ msgstr "信贷与趋势之差"
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
 
-msgid "Cross"
-msgstr "十字"
-
 msgid "Cross line"
 msgstr "十字线"
+
+msgid "Cross"
+msgstr "十字"
 
 msgid "Crossed above and crossed below"
 msgstr "上穿和下穿"
@@ -2075,23 +2104,23 @@ msgstr "上穿和下穿"
 msgid "Crosshair"
 msgstr "十字光标"
 
-msgid "Crossing"
-msgstr "穿越"
-
 msgid "Crossing down"
 msgstr "下穿"
 
 msgid "Crossing up"
 msgstr "上穿"
 
-msgid "Crypto"
-msgstr "加密货币"
+msgid "Crossing"
+msgstr "穿越"
 
 msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken), Yahoo and SEC EDGAR need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain and are only sent to their own provider; each provider receives your IP and the symbols or series you ask for. Watchlists, layouts and alerts never leave this computer. No telemetry."
 msgstr ""
 
 msgid "Crypto majors"
 msgstr "主流加密货币"
+
+msgid "Crypto"
+msgstr "加密货币"
 
 msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
 msgstr "CryptoQuant Basic · 加密 derivatives，每日（可选）"
@@ -2119,20 +2148,20 @@ msgstr "文化日"
 msgid "Cum. profit"
 msgstr "累计盈亏"
 
-msgid "Currencies"
-msgstr "货币"
-
 msgid "Currencies (ECB reference)"
 msgstr "货币 (欧洲央行参考价)"
+
+msgid "Currencies"
+msgstr "货币"
 
 msgid "Currency"
 msgstr "货币"
 
-msgid "Current account"
-msgstr "经常账户"
-
 msgid "Current account to GDP"
 msgstr "经常账户占GDP"
+
+msgid "Current account"
+msgstr "经常账户"
 
 msgid "Current assets"
 msgstr "流动资产"
@@ -2146,23 +2175,23 @@ msgstr "流动比率"
 msgid "Cursors"
 msgstr "光标"
 
-msgid "Custom"
-msgstr "自定义"
-
 msgid "Custom index"
 msgstr ""
 
 msgid "Custom indices"
 msgstr "自定义指数"
 
+msgid "Custom"
+msgstr "自定义"
+
 msgid "Custom: 7m, 3h, 2D"
 msgstr "自定义：7m, 3h, 2D"
 
-msgid "Cyan"
-msgstr "青色"
-
 msgid "Cyan list"
 msgstr "青色列表"
+
+msgid "Cyan"
+msgstr "青色"
 
 msgid "Cycle database for the US, Spain and the euro area, with provenance"
 msgstr "美国、ES 和欧元区的周期数据库，附来源"
@@ -2185,9 +2214,6 @@ msgstr ""
 msgid "DOM"
 msgstr ""
 
-msgid "Daily"
-msgstr "每日"
-
 msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
 msgstr "使用您的免费密钥获取 CryptoQuant Basic 的 BTC/ETH 每日资金费率、未平仓量和清算（CQ:），以及指数、利率、外汇、能源、金属和比特币的每周 CFTC COT 投机持仓（COT:）；永续合约价格仍在交易所代码中"
 
@@ -2197,14 +2223,14 @@ msgstr "主要货币对的欧洲央行每日参考汇率，交叉汇率本地推
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "货币对日K线重新有了实体，4小时K线每天（包括周一）都从纽约时间下午5点开始。"
 
+msgid "Daily"
+msgstr "每日"
+
 msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
 msgstr ""
 
 msgid "Dashed"
 msgstr "虚线"
-
-msgid "Data"
-msgstr "数据"
 
 msgid "Data calendar"
 msgstr "数据日历"
@@ -2212,11 +2238,11 @@ msgstr "数据日历"
 msgid "Data modification"
 msgstr "数据调整"
 
-msgid "Data providers"
-msgstr "数据提供商"
-
 msgid "Data providers and APIs, their cost, connections and keys"
 msgstr "数据提供商与 API、其费用、连接和密钥"
+
+msgid "Data providers"
+msgstr "数据提供商"
 
 msgid "Data sources"
 msgstr ""
@@ -2227,8 +2253,8 @@ msgstr "数据已停止"
 msgid "Data window"
 msgstr "数据窗口"
 
-msgid "Date"
-msgstr "日期"
+msgid "Data"
+msgstr "数据"
 
 msgid "Date and price range"
 msgstr "日期与价格范围"
@@ -2238,6 +2264,9 @@ msgstr "日期和时间"
 
 msgid "Date range"
 msgstr "日期范围"
+
+msgid "Date"
+msgstr "日期"
 
 msgid "Date/Time"
 msgstr "日期/时间"
@@ -2269,23 +2298,20 @@ msgstr "决定于法兰克福时间14:15公布，新闻发布会于14:45举行�
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "更分明的层次、纤细的边框、更清新的绿色，对话框、菜单和控件也在深色与浅色下重新绘制。"
 
-msgid "Default"
-msgstr "默认"
-
 msgid "Default ({0})"
 msgstr "默认（{0}）"
 
 msgid "Default look"
 msgstr "默认外观"
 
+msgid "Default"
+msgstr "默认"
+
 msgid "Defaults  {0}"
 msgstr "默认  {0}"
 
 msgid "Deficit of the month"
 msgstr "当月赤字"
-
-msgid "Delete"
-msgstr "删除"
 
 msgid "Delete alert"
 msgstr "删除警报"
@@ -2321,6 +2347,9 @@ msgstr "删除此账户"
 msgid "Delete {f}? Choose Delete again to confirm."
 msgstr "删除 {f}？再次选择“删除”以确认。"
 
+msgid "Delete"
+msgstr "删除"
+
 #, message
 msgid "Deleted the folder {dir}."
 msgstr "已删除文件夹 {dir}。"
@@ -2335,6 +2364,9 @@ msgstr "已删除 {f}。"
 
 msgid "Delta"
 msgstr "差值"
+
+msgid "Demo mode asks no one"
+msgstr "演示模式不会发出请求"
 
 msgid "Denver"
 msgstr "丹佛"
@@ -2369,23 +2401,23 @@ msgstr "趋向指标 (DMI)"
 msgid "Display cumulative volume"
 msgstr "显示累计成交量"
 
-msgid "Display reversal price"
-msgstr "显示反转价格"
-
 msgid "Display reversal price change"
 msgstr "显示反转价格变化"
 
+msgid "Display reversal price"
+msgstr "显示反转价格"
+
 msgid "Display settings"
 msgstr "显示设置"
-
-msgid "Dividend"
-msgstr "股息"
 
 msgid "Dividend yield"
 msgstr "股息率"
 
 msgid "Dividend {0} {1}\nEx-date {2}"
 msgstr "股息 {0} {1}\n除息日 {2}"
+
+msgid "Dividend"
+msgstr "股息"
 
 msgid "Dividends paid"
 msgstr "已付股息"
@@ -2411,12 +2443,12 @@ msgstr "不保存"
 msgid "Donchian Channels"
 msgstr "唐奇安通道"
 
-msgid "Done."
-msgstr "完成。"
-
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "完成。{errors} 个无法加载（悬停可查看原因）。"
+
+msgid "Done."
+msgstr "完成。"
 
 msgid "Dotted"
 msgstr "点线"
@@ -2424,14 +2456,11 @@ msgstr "点线"
 msgid "Double EMA"
 msgstr "双重 EMA"
 
-msgid "Double-click"
-msgstr "双击"
-
 msgid "Double-click to put these inputs on the chart"
 msgstr "双击将这些参数应用到图表"
 
-msgid "Down"
-msgstr "下"
+msgid "Double-click"
+msgstr "双击"
 
 msgid "Down Trend"
 msgstr "下降趋势"
@@ -2439,17 +2468,23 @@ msgstr "下降趋势"
 msgid "Down volume"
 msgstr "下跌成交量"
 
+msgid "Down"
+msgstr "下"
+
 msgid "Download image"
 msgstr "下载图片"
 
 msgid "Download {0}"
 msgstr "下载 {0}"
 
+msgid "Downloading {0} ({1}%)"
+msgstr "正在下载 {0}（{1}%）"
+
 msgid "Downloading {0}"
 msgstr "正在下载 {0}"
 
-msgid "Downloading {0} ({1}%)"
-msgstr "正在下载 {0}（{1}%）"
+msgid "Downloads by itself into the local database; no key needed."
+msgstr ""
 
 msgid "Downtrend Highlighter"
 msgstr "下降趋势高亮"
@@ -2490,11 +2525,11 @@ msgstr "绘图设置"
 msgid "Drawing tools"
 msgstr "绘图工具"
 
-msgid "Drawings"
-msgstr "绘图"
-
 msgid "Drawings on the intervals you pick"
 msgstr "只在所选周期显示绘图"
+
+msgid "Drawings"
+msgstr "绘图"
 
 msgid "Dubai"
 msgstr "迪拜"
@@ -2514,17 +2549,17 @@ msgstr "十胜节"
 msgid "E-mini S&P 500, Nasdaq-100, Dow and Russell 2000 futures are in search under Futures. Type ES, NQ, YM or RTY. Each wears its index's badge."
 msgstr "标普 500、纳斯达克 100、道琼斯和罗素 2000 的 E-mini 期货已加入搜索的“期货”分类。输入 ES、NQ、YM 或 RTY 即可。每个都带有其指数的徽标。"
 
-msgid "EBIT"
-msgstr ""
-
 msgid "EBIT margin"
 msgstr "EBIT 利润率"
 
-msgid "EBITDA"
+msgid "EBIT"
 msgstr ""
 
 msgid "EBITDA margin"
 msgstr "EBITDA 利润率"
+
+msgid "EBITDA"
+msgstr ""
 
 msgid "ECB deposit rate"
 msgstr "欧洲央行存款利率"
@@ -2542,14 +2577,14 @@ msgstr ""
 msgid "EIA · energy spot and inventories (optional)"
 msgstr ""
 
-msgid "EMA"
-msgstr ""
-
 msgid "EMA Cross"
 msgstr "EMA 交叉"
 
 msgid "EMA Length"
 msgstr "EMA 长度"
+
+msgid "EMA"
+msgstr ""
 
 #, message
 msgid "EODHD daily call limit reached (20/day on Free, resets at midnight GMT). Stored daily bars remain available offline."
@@ -2567,6 +2602,9 @@ msgid "EODHD · Europe and IBEX, daily (optional)"
 msgstr ""
 
 msgid "EOM"
+msgstr ""
+
+msgid "EPS (diluted)"
 msgstr ""
 
 msgid "EPS estimate {0}"
@@ -2599,14 +2637,14 @@ msgstr "五月初银行假日"
 msgid "Early close"
 msgstr "提前收市"
 
-msgid "Earnings"
-msgstr "财报"
-
 msgid "Earnings per share"
 msgstr "每股收益"
 
 msgid "Earnings {0}\nReported EPS {1}\nEstimate {2}"
 msgstr "财报 {0}\n实际 EPS {1}\n预期 {2}"
+
+msgid "Earnings"
+msgstr "财报"
 
 msgid "Ease of Movement"
 msgstr "简易波动指标"
@@ -2668,14 +2706,14 @@ msgstr "就业人口比"
 msgid "End of Year Holiday"
 msgstr "年末假日"
 
-msgid "Energy"
-msgstr "能源"
-
 msgid "Energy needs a free EIA key of yours; the rest download by themselves."
 msgstr "能源需要你的免费EIA密钥；其余会自动下载。"
 
 msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
 msgstr ""
+
+msgid "Energy"
+msgstr "能源"
 
 msgid "Enter OpenDesk Terminal"
 msgstr ""
@@ -2708,20 +2746,20 @@ msgstr "请输入涨跌幅 (%)，需大于 0。"
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "企业价值与过去十二个月 EBITDA 之比。指数：总 EV 除以总 EBITDA"
 
-msgid "Entry"
-msgstr "入场"
-
 msgid "Entry {side}"
 msgstr "{side}入场"
+
+msgid "Entry"
+msgstr "入场"
 
 msgid "Envelope"
 msgstr "包络线"
 
-msgid "Equal"
-msgstr "等权"
-
 msgid "Equal weight"
 msgstr "等权重"
+
+msgid "Equal"
+msgstr "等权"
 
 msgid "Equal-weighted baskets of symbols, chartable like any symbol"
 msgstr "等权重代码组合，可像任何代码一样绘图"
@@ -2747,23 +2785,26 @@ msgstr "以太坊衍生品"
 msgid "Ethereum on-chain"
 msgstr "以太坊链上"
 
-msgid "Euro"
-msgstr "欧元"
-
 msgid "Euro area"
 msgstr "欧元区"
 
 msgid "Euro area, AAA"
 msgstr "欧元区，AAA"
 
+msgid "Euro"
+msgstr "欧元"
+
 msgid "Euronext Paris"
+msgstr ""
+
+msgid "Europe macro · ECB, Eurostat, INE and Banco de España (no key)"
+msgstr ""
+
+msgid "Europe macro"
 msgstr ""
 
 msgid "Europe"
 msgstr "欧洲"
-
-msgid "Europe macro"
-msgstr ""
 
 msgid "Eurosystem balance sheet"
 msgstr "欧元体系资产负债表"
@@ -2856,11 +2897,11 @@ msgstr "资源管理器"
 msgid "Exponential"
 msgstr "指数"
 
-msgid "Export"
-msgstr "导出"
-
 msgid "Export and import"
 msgstr "导出与导入"
+
+msgid "Export"
+msgstr "导出"
 
 msgid "Export: save the list of trades as a CSV file"
 msgstr "导出：将交易列表保存为 CSV 文件"
@@ -2950,11 +2991,11 @@ msgstr "美联储资产负债表"
 msgid "Fed funds rate"
 msgstr "联邦基金利率"
 
-msgid "Fed rate decision"
-msgstr "美联储利率决议"
-
 msgid "Fed rate decision (FOMC)"
 msgstr "美联储利率决定（FOMC）"
+
+msgid "Fed rate decision"
+msgstr "美联储利率决议"
 
 msgid "Fed reverse repo"
 msgstr "美联储逆回购"
@@ -2983,9 +3024,6 @@ msgstr "斐波那契时间周期"
 msgid "Fibonacci"
 msgstr "斐波那契"
 
-msgid "Fill"
-msgstr "填充"
-
 msgid "Fill in every field first."
 msgstr "请先填写所有字段。"
 
@@ -2998,11 +3036,17 @@ msgstr "按真实价格成交"
 msgid "Fill orders on bar close"
 msgstr "在 K 线收盘时成交"
 
-msgid "Fills"
+msgid "Fill"
 msgstr "填充"
+
+msgid "Fills in once the FRED database updates."
+msgstr ""
 
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "在历史K线上按照其内部更小的K线成交订单，与 TradingView 的 K线放大器相同"
+
+msgid "Fills"
+msgstr "填充"
 
 msgid "Filter"
 msgstr "筛选"
@@ -3028,14 +3072,17 @@ msgstr ""
 msgid "First trade"
 msgstr "首笔交易"
 
+msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
+msgstr "Fiscal Data 未响应；与其虚构，不如不显示投标结果。"
+
 msgid "Fiscal Data didn't answer"
 msgstr "Fiscal Data没有响应"
 
-msgid "Fisher"
-msgstr "费雪"
-
 msgid "Fisher Transform"
 msgstr "费雪变换"
+
+msgid "Fisher"
+msgstr "费雪"
 
 msgid "Fixed range volume profile"
 msgstr "固定范围成交量分布"
@@ -3067,9 +3114,6 @@ msgstr "用于屏蔽数据源的网络。所有连接都经过它；它不响应
 msgid "Forecasting and measurement tools"
 msgstr "预测与测量工具"
 
-msgid "Forex"
-msgstr "外汇"
-
 msgid "Forex Sessions"
 msgstr "外汇交易时段"
 
@@ -3078,6 +3122,9 @@ msgstr "外汇K线已修复"
 
 msgid "Forex sessions"
 msgstr "外汇时段"
+
+msgid "Forex"
+msgstr "外汇"
 
 msgid "Formula"
 msgstr ""
@@ -3090,9 +3137,6 @@ msgstr "前进一根 K 线"
 
 msgid "Frankfurt"
 msgstr "法兰克福"
-
-msgid "Free"
-msgstr ""
 
 msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
 msgstr "免费 Basic 密钥：在 cryptoquant.com 登记并创建 API 密钥。有了它，应用会将 BTC/ETH 每日 derivatives 序列作为 CQ: 代码保存在本地历史数据库中（CQ:BTC_FUNDING、CQ:BTC_OI、CQ:BTC_LIQ_LONG、CQ:ETH_FUNDING 以及另外十一个：funding、open interest、多/空清算、taker 买卖比、Coinbase premium 和 BTC 基金持仓及其在此推导的日变化）。Basic 仅限市场/derivatives：on-chain 数据需要付费 Professional plan，不会请求。限制：每月 10,000 点、每分钟 10 次请求、每日数据和约 30 天回溯，因此历史从那里开始并在此计算机上增长；更长的缺口无法在 Basic 上恢复。同步每天最多请求 10 次分组调用，间隔进行；每次调用的点数未公布，因此首次同步后，请将 CryptoQuant 账户（设置、API）中的点数余额与下面计数的调用进行比较。条件：CC BY-NC 4.0 下带标注的内部非商业使用；序列保留在此计算机的本地数据库中，永不导出或再分发。CryptoQuant 接收您的密钥、IP、时间和请求的端点；密钥本身保留在您的钥匙串中，没有余额或地址离开此计算机。密钥不会单独验证：首次同步证明它，仅保存的密钥本身不会标记为已连接。没有密钥，其他一切都能工作。"
@@ -3126,6 +3170,9 @@ msgstr ""
 
 msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
 msgstr "免费实时价格 (IEX)。密钥：app.alpaca.markets → API keys。"
+
+msgid "Free"
+msgstr ""
 
 msgid "Free-float market cap"
 msgstr "自由流通市值"
@@ -3164,10 +3211,10 @@ msgstr ""
 msgid "Fundamentals: {e}"
 msgstr "基本面：{e}"
 
-msgid "Funding"
+msgid "Funding rate"
 msgstr "资金费率"
 
-msgid "Funding rate"
+msgid "Funding"
 msgstr "资金费率"
 
 msgid "Funds"
@@ -3243,17 +3290,14 @@ msgstr "耶稣受难日"
 msgid "Got it"
 msgstr "知道了"
 
-msgid "Gradient"
-msgstr "渐变"
-
 msgid "Gradient fills, stacked backgrounds and bar colours, and plots that follow their own format and display."
 msgstr "渐变填充、可叠加的背景和 K 线颜色，以及遵循自身格式和显示设置的绘图。"
 
+msgid "Gradient"
+msgstr "渐变"
+
 msgid "Greater than"
 msgstr "大于"
-
-msgid "Green"
-msgstr "绿色"
 
 msgid "Green list"
 msgstr "绿色列表"
@@ -3261,14 +3305,14 @@ msgstr "绿色列表"
 msgid "Green up, red down"
 msgstr "绿涨红跌"
 
+msgid "Green"
+msgstr "绿色"
+
 msgid "Greenery Day"
 msgstr "绿之日"
 
 msgid "Grid (every combination)"
 msgstr "网格（所有组合）"
-
-msgid "Gross"
-msgstr "毛利"
 
 msgid "Gross loss"
 msgstr "总亏损"
@@ -3279,14 +3323,17 @@ msgstr "毛利率"
 msgid "Gross profit"
 msgstr "总盈利"
 
-msgid "Group"
-msgstr "编组"
+msgid "Gross"
+msgstr "毛利"
 
 msgid "Group selected drawings"
 msgstr "将所选绘图编组"
 
 msgid "Group {n}"
 msgstr "组 {n}"
+
+msgid "Group"
+msgstr "编组"
 
 msgid "Groups of drawings"
 msgstr "绘图编组"
@@ -3318,11 +3365,11 @@ msgstr "轻音"
 msgid "Hash rate, EH/s"
 msgstr "算力，EH/s"
 
-msgid "Head"
-msgstr "头部"
-
 msgid "Head and shoulders"
 msgstr "头肩形态"
+
+msgid "Head"
+msgstr "头部"
 
 msgid "Heatmap"
 msgstr "热力图"
@@ -3342,13 +3389,10 @@ msgstr "交易所持有"
 msgid "Helsinki"
 msgstr "赫尔辛基"
 
-msgid "Hidden"
-msgstr "隐藏"
-
 msgid "Hidden indicators fold away"
 msgstr "隐藏的指标会折叠"
 
-msgid "Hide"
+msgid "Hidden"
 msgstr "隐藏"
 
 msgid "Hide VWAP on 1D or Above"
@@ -3381,6 +3425,9 @@ msgstr "隐藏此菜单"
 msgid "Hide toolbar"
 msgstr "隐藏工具栏"
 
+msgid "Hide"
+msgstr "隐藏"
+
 msgid "High"
 msgstr "高"
 
@@ -3408,11 +3455,11 @@ msgstr "直方图"
 msgid "Historical Volatility"
 msgstr "历史波动率"
 
-msgid "History"
-msgstr "历史"
-
 msgid "History {0}"
 msgstr "历史 {0}"
+
+msgid "History"
+msgstr "历史"
 
 msgid "History|alerts"
 msgstr "历史"
@@ -3438,9 +3485,6 @@ msgstr "休市日"
 msgid "Hollow candles"
 msgstr "空心 K 线"
 
-msgid "Home"
-msgstr "主页"
-
 msgid "Home directory"
 msgstr "主页目录"
 
@@ -3459,14 +3503,17 @@ msgstr "房价，同比"
 msgid "Home sales"
 msgstr "房屋销售"
 
-msgid "Hong Kong"
-msgstr "香港"
+msgid "Home"
+msgstr "主页"
 
 msgid "Hong Kong Exchanges"
 msgstr ""
 
 msgid "Hong Kong Special Region Establishment Day"
 msgstr "香港特别行政区成立纪念日"
+
+msgid "Hong Kong"
+msgstr "香港"
 
 msgid "Honolulu"
 msgstr "檀香山"
@@ -3507,9 +3554,6 @@ msgstr "居民偿债负担"
 msgid "Household deposits, yearly"
 msgstr "居民存款，同比"
 
-msgid "Housing"
-msgstr "住房"
-
 msgid "Housing and consumer"
 msgstr "住房与消费者"
 
@@ -3518,6 +3562,9 @@ msgstr "住房与公共财政"
 
 msgid "Housing starts"
 msgstr "新屋开工"
+
+msgid "Housing"
+msgstr "住房"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "该期间每日涨跌的同步程度，从 −1 到 1"
@@ -3540,12 +3587,12 @@ msgstr "频率"
 msgid "Hull Moving Average"
 msgstr "赫尔移动平均线"
 
-msgid "Hyperliquid"
-msgstr "Hyperliquid"
-
 #, message
 msgid "Hyperliquid has no {0} bars"
 msgstr "Hyperliquid 没有 {0} K 线"
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
 msgstr "Hyperliquid 的永续合约，以及它的黄金、原油、外汇、指数和股票市场。在品种搜索中输入 HYPERLIQUID: 即可全部查看。"
@@ -3573,14 +3620,14 @@ msgstr "要变化的参数"
 msgid "Ichimoku Cloud"
 msgstr "一目均衡表"
 
-msgid "Icons"
-msgstr "图标"
-
 msgid "Icons and text line up"
 msgstr "图标与文字对齐"
 
 msgid "Icons sit level with the words beside them, in every language."
 msgstr "在所有语言中，图标都与旁边的文字对齐。"
+
+msgid "Icons"
+msgstr "图标"
 
 msgid "Id-Ul-Fitr"
 msgstr "开斋节"
@@ -3590,9 +3637,6 @@ msgstr "如果电脑当时关机，通知最多可能迟到12小时并会说明�
 
 msgid "Implied volatility (DVOL)"
 msgstr "隐含波动率 (DVOL)"
-
-msgid "Import"
-msgstr "导入"
 
 msgid "Import and restart"
 msgstr "导入并重启"
@@ -3608,6 +3652,9 @@ msgstr ""
 
 msgid "Import prices, yearly"
 msgstr "进口价格，同比"
+
+msgid "Import"
+msgstr "导入"
 
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr ""
@@ -3657,9 +3704,6 @@ msgstr "印度市场"
 msgid "Indian large caps"
 msgstr "印度大盘股"
 
-msgid "Indicator"
-msgstr "指标"
-
 msgid "Indicator inputs"
 msgstr "指标参数"
 
@@ -3674,6 +3718,9 @@ msgstr "指标数值标签"
 
 msgid "Indicator values"
 msgstr "指标数值"
+
+msgid "Indicator"
+msgstr "指标"
 
 msgid "Indicators"
 msgstr "指标"
@@ -3699,11 +3746,11 @@ msgstr "初始资金"
 msgid "Initial jobless claims"
 msgstr "初请失业金人数"
 
-msgid "Inputs"
-msgstr "参数"
-
 msgid "Inputs share rows, show help and grey out until another turns them on. Time inputs have a calendar, and a script's time and price points can be placed and dragged right on the chart."
 msgstr "输入可以共用一行、显示帮助，并在另一个输入开启前不可用。时间输入带有日历，脚本的时间和价格点可以直接在图表上放置和拖动。"
+
+msgid "Inputs"
+msgstr "参数"
 
 msgid "Inside"
 msgstr "内部"
@@ -3738,11 +3785,14 @@ msgstr "周期"
 msgid "Inventories to sales"
 msgstr "库存销售比"
 
+msgid "Invert scale"
+msgstr "反转刻度"
+
 msgid "Invert"
 msgstr "反转"
 
-msgid "Invert scale"
-msgstr "反转刻度"
+msgid "Inverted curve · {date}"
+msgstr ""
 
 msgid "Investment, yearly"
 msgstr "投资，同比"
@@ -3768,8 +3818,16 @@ msgstr ""
 msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr "它只保存在这台电脑上，仅随每次请求发送给sec.gov。"
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "请求被拒绝（错误 403）。"
+
 msgid "Italic"
 msgstr "斜体"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "无法读取其响应。"
 
 msgid "JSON"
 msgstr ""
@@ -3792,14 +3850,14 @@ msgstr "日本，政策利率"
 msgid "Japan, private credit to GDP"
 msgstr "日本，私人信贷占GDP"
 
-msgid "Jaw"
-msgstr "颚线"
-
 msgid "Jaw Length"
 msgstr "颚线长度"
 
 msgid "Jaw Offset"
 msgstr "颚线偏移"
+
+msgid "Jaw"
+msgstr "颚线"
 
 msgid "Jerusalem"
 msgstr "耶路撒冷"
@@ -3810,11 +3868,11 @@ msgstr "职位空缺"
 msgid "Job vacancy rate"
 msgstr "空缺率"
 
-msgid "Jobs"
-msgstr "就业"
-
 msgid "Jobs report"
 msgstr "非农就业报告"
+
+msgid "Jobs"
+msgstr "就业"
 
 msgid "Johannesburg"
 msgstr "约翰内斯堡"
@@ -3913,14 +3971,14 @@ msgstr "科威特"
 msgid "Lab"
 msgstr "实验室"
 
-msgid "Labels"
-msgstr "标签"
-
 msgid "Labels on price scale"
 msgstr "价格刻度上的标签"
 
 msgid "Labels position"
 msgstr "标签位置"
+
+msgid "Labels"
+msgstr "标签"
 
 msgid "Labor Day"
 msgstr "劳动节"
@@ -3934,11 +3992,11 @@ msgstr "劳动节"
 msgid "Labour cost, yearly"
 msgstr "劳动成本，同比"
 
-msgid "Lagging"
-msgstr "落后"
-
 msgid "Lagging Span"
 msgstr "迟行线"
+
+msgid "Lagging"
+msgstr "落后"
 
 msgid "Lagos"
 msgstr "拉各斯"
@@ -3967,9 +4025,6 @@ msgstr "最大盈利交易"
 msgid "Largest winning trade, % of gross profit"
 msgstr "最大盈利交易占总盈利 %"
 
-msgid "Last"
-msgstr "最新价"
-
 msgid "Last backup {when}"
 msgstr "上次备份 {when}"
 
@@ -3992,11 +4047,17 @@ msgstr "上次watcher同步失败 · {when} · {0}"
 msgid "Last watcher sync · {when} · {0} rules watched outside"
 msgstr "上次watcher同步 · {when} · {0} 条规则在外部查看"
 
+msgid "Last"
+msgstr "最新价"
+
 msgid "Later"
 msgstr "之后"
 
 msgid "Latest US Treasury auctions"
 msgstr "最近的美国国债拍卖"
+
+msgid "Latest release · {date}"
+msgstr ""
 
 msgid "Layoffs rate"
 msgstr "裁员率"
@@ -4013,23 +4074,23 @@ msgstr ""
 msgid "Lead, $ a tonne"
 msgstr "铅，$/吨"
 
-msgid "Leaders"
-msgstr "领涨"
-
 msgid "Leaders and laggards"
 msgstr "领涨与领跌"
 
-msgid "Leading"
-msgstr "领先"
+msgid "Leaders"
+msgstr "领涨"
 
 msgid "Leading Span A"
 msgstr "先行线 A"
 
+msgid "Leading Span B Length"
+msgstr "先行线 B 长度"
+
 msgid "Leading Span B"
 msgstr "先行线 B"
 
-msgid "Leading Span B Length"
-msgstr "先行线 B 长度"
+msgid "Leading"
+msgstr "领先"
 
 msgid "Least Squares Moving Average"
 msgstr "最小二乘移动平均线"
@@ -4040,14 +4101,14 @@ msgstr "移出指数"
 msgid "Leave out the bar that's still forming"
 msgstr "不计入仍在形成的 K 线"
 
-msgid "Left"
-msgstr "左"
-
 msgid "Left Bars"
 msgstr "左侧 K 线数"
 
 msgid "Left shoulder"
 msgstr "左肩"
+
+msgid "Left"
+msgstr "左"
 
 msgid "Length"
 msgstr "长度"
@@ -4058,11 +4119,11 @@ msgstr "小于"
 msgid "Level"
 msgstr "价位"
 
-msgid "Levels"
-msgstr "价位"
-
 msgid "Levels format"
 msgstr "价位格式"
+
+msgid "Levels"
+msgstr "价位"
 
 msgid "Leverage"
 msgstr "杠杆"
@@ -4082,14 +4143,11 @@ msgstr "如 15、4h、D、W 或 3M"
 msgid "Lima"
 msgstr "利马"
 
-msgid "Limit"
-msgstr "限价"
-
 msgid "Limit price"
 msgstr "限价"
 
-msgid "Line"
-msgstr "线形图"
+msgid "Limit"
+msgstr "限价"
 
 msgid "Line break"
 msgstr "新价线"
@@ -4112,14 +4170,14 @@ msgstr "断开线"
 msgid "Line with markers"
 msgstr "带标记的线"
 
+msgid "Line"
+msgstr "线形图"
+
 msgid "Linear Regression Channel"
 msgstr "线性回归通道"
 
 msgid "Links saved."
 msgstr ""
-
-msgid "Lips"
-msgstr "唇线"
 
 msgid "Lips Length"
 msgstr "唇线长度"
@@ -4127,17 +4185,17 @@ msgstr "唇线长度"
 msgid "Lips Offset"
 msgstr "唇线偏移"
 
-msgid "Liquidity"
-msgstr ""
+msgid "Lips"
+msgstr "唇线"
 
 msgid "Liquidity and dollar"
 msgstr "流动性与美元"
 
+msgid "Liquidity"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "里斯本"
-
-msgid "List"
-msgstr "列表"
 
 msgid "List menu (double-click to rename)"
 msgstr "列表菜单（双击重命名）"
@@ -4148,11 +4206,14 @@ msgstr "交易列表"
 msgid "List {0}"
 msgstr "列表 {0}"
 
-msgid "Live"
-msgstr "实时"
+msgid "List"
+msgstr "列表"
 
 msgid "Live only, nothing is stored: search a token, pair or address and the app asks DexScreener (300 requests/minute, no key) and shows price, liquidity and 24 h volume as they are now, in US dollars. DexScreener sends no candles or trade history, so these pairs do not chart here. Your query and IP go to DexScreener; nothing else leaves this computer."
 msgstr ""
+
+msgid "Live"
+msgstr "实时"
 
 msgid "Ln {line}"
 msgstr "第 {line} 行"
@@ -4164,12 +4225,15 @@ msgstr "第 {line} 行，第 {col} 列      空格：{0}      UTF-8      {1}"
 msgid "Loaded {0} of {1}…"
 msgstr "已加载 {0}/{1}…"
 
-msgid "Loading"
-msgstr "加载中"
+msgid "Loading the latest settled auctions…"
+msgstr "正在加载最近已结算的投标…"
 
 #, message
 msgid "Loading {0} symbols…"
 msgstr "正在加载 {0} 个品种…"
+
+msgid "Loading"
+msgstr "加载中"
 
 msgid "Loading…"
 msgstr "加载中…"
@@ -4180,17 +4244,17 @@ msgstr "贷款拖欠率"
 msgid "Loans to households, yearly"
 msgstr "居民贷款，同比"
 
-msgid "Local"
-msgstr "本地"
-
 msgid "Local preferences"
 msgstr "本地偏好"
 
-msgid "Lock"
-msgstr "锁定"
+msgid "Local"
+msgstr "本地"
 
 msgid "Lock all drawings"
 msgstr "锁定所有绘图"
+
+msgid "Lock"
+msgstr "锁定"
 
 msgid "Locked in DeFi"
 msgstr "DeFi锁仓"
@@ -4198,38 +4262,35 @@ msgstr "DeFi锁仓"
 msgid "Locked on Ethereum"
 msgstr "以太坊锁仓"
 
-msgid "Log"
-msgstr "对数"
+msgid "Log scale needs equity above zero"
+msgstr "对数刻度需要权益大于零"
 
 msgid "Log scale"
 msgstr "对数刻度"
 
-msgid "Log scale needs equity above zero"
-msgstr "对数刻度需要权益大于零"
-
-msgid "London"
-msgstr "伦敦"
+msgid "Log"
+msgstr "对数"
 
 msgid "London Stock Exchange"
 msgstr ""
 
-msgid "Long"
-msgstr "多头"
+msgid "London"
+msgstr "伦敦"
 
 msgid "Long Length"
 msgstr "长周期长度"
 
-msgid "Long MA"
-msgstr "长期均线"
-
 msgid "Long MA length"
 msgstr "长期均线长度"
 
-msgid "Long RCI"
-msgstr "长期 RCI"
+msgid "Long MA"
+msgstr "长期均线"
 
 msgid "Long RCI Length"
 msgstr "长期 RCI 长度"
+
+msgid "Long RCI"
+msgstr "长期 RCI"
 
 msgid "Long RoC Length"
 msgstr "长期 RoC 长度"
@@ -4243,11 +4304,14 @@ msgstr "多头持仓"
 msgid "Long {0}"
 msgstr "多头 {0}"
 
-msgid "Long-term debt"
-msgstr ""
+msgid "Long"
+msgstr "多头"
 
 msgid "Long-term debt to equity"
 msgstr "长期债务权益比"
+
+msgid "Long-term debt"
+msgstr ""
 
 msgid "Longs liquidated"
 msgstr "多头清算"
@@ -4273,12 +4337,6 @@ msgstr "手数"
 msgid "Low"
 msgstr "低"
 
-msgid "Lower"
-msgstr "下轨"
-
-msgid "Lower Band"
-msgstr "下轨"
-
 msgid "Lower Band #1"
 msgstr "下轨 1"
 
@@ -4287,6 +4345,9 @@ msgstr "下轨 2"
 
 msgid "Lower Band #3"
 msgstr "下轨 3"
+
+msgid "Lower Band"
+msgstr "下轨"
 
 msgid "Lower color"
 msgstr "下方颜色"
@@ -4302,6 +4363,9 @@ msgstr "下轨乘数"
 
 msgid "Lower offset"
 msgstr "下轨偏移"
+
+msgid "Lower"
+msgstr "下轨"
 
 msgid "Low|price"
 msgstr "最低"
@@ -4321,32 +4385,29 @@ msgstr "M2货币，同比"
 msgid "M3 money, yearly"
 msgstr "M3货币，同比"
 
-msgid "MA"
-msgstr ""
+msgid "MA #1 Length"
+msgstr "均线 1 长度"
 
 msgid "MA #1"
 msgstr "均线 1"
 
-msgid "MA #1 Length"
-msgstr "均线 1 长度"
+msgid "MA #2 Length"
+msgstr "均线 2 长度"
 
 msgid "MA #2"
 msgstr "均线 2"
 
-msgid "MA #2 Length"
-msgstr "均线 2 长度"
+msgid "MA #3 Length"
+msgstr "均线 3 长度"
 
 msgid "MA #3"
 msgstr "均线 3"
 
-msgid "MA #3 Length"
-msgstr "均线 3 长度"
+msgid "MA #4 Length"
+msgstr "均线 4 长度"
 
 msgid "MA #4"
 msgstr "均线 4"
-
-msgid "MA #4 Length"
-msgstr "均线 4 长度"
 
 msgid "MA Cross"
 msgstr "均线交叉"
@@ -4356,6 +4417,9 @@ msgstr "均线长度"
 
 msgid "MA Type"
 msgstr "均线类型"
+
+msgid "MA"
+msgstr ""
 
 msgid "MACD"
 msgstr ""
@@ -4378,14 +4442,14 @@ msgstr "MVRV，长期持有者"
 msgid "MVRV, short-term holders"
 msgstr "MVRV，短期持有者"
 
-msgid "Macro"
-msgstr ""
-
 msgid "Macro and cycle"
 msgstr "经济与周期"
 
 msgid "Macro and cycle, the data calendar and company fundamentals"
 msgstr "经济与周期、数据日历和公司基本面"
+
+msgid "Macro"
+msgstr ""
 
 #, message
 msgid "Made {name}."
@@ -4409,11 +4473,11 @@ msgstr "湿婆节"
 msgid "Mahatma Gandhi Jayanti"
 msgstr ""
 
-msgid "Main"
-msgstr "主要"
-
 msgid "Main chart"
 msgstr "主图"
+
+msgid "Main"
+msgstr "主要"
 
 msgid "Maize, $ a tonne"
 msgstr "玉米，$/吨"
@@ -4421,11 +4485,11 @@ msgstr "玉米，$/吨"
 msgid "Majority Rule"
 msgstr "多数规则"
 
-msgid "Make a copy"
-msgstr "创建副本"
-
 msgid "Make a copy to edit"
 msgstr "创建副本以编辑"
+
+msgid "Make a copy"
+msgstr "创建副本"
 
 msgid "Make another account first"
 msgstr "请先创建另一个账户"
@@ -4448,20 +4512,17 @@ msgstr "制造业就业，同比"
 msgid "Manufacturing output, yearly"
 msgstr "制造业产出，同比"
 
-msgid "Map"
-msgstr "地图"
-
 msgid "Map of every index"
 msgstr "所有指数的地图"
+
+msgid "Map"
+msgstr "地图"
 
 msgid "Mar"
 msgstr "3月"
 
 msgid "March"
 msgstr "三月"
-
-msgid "Margin"
-msgstr "保证金"
 
 msgid "Margin calls"
 msgstr "追加保证金次数"
@@ -4478,20 +4539,20 @@ msgstr "空头保证金"
 msgid "Margin in use {0}{unit} · Buying power {1}{unit}"
 msgstr "已用保证金 {0}{unit} · 购买力 {1}{unit}"
 
-msgid "Margins"
-msgstr "边距"
+msgid "Margin"
+msgstr "保证金"
 
 msgid "Margins and ratios"
 msgstr "利润率与比率"
+
+msgid "Margins"
+msgstr "边距"
 
 msgid "Marimba"
 msgstr "马林巴"
 
 msgid "Marine Day"
 msgstr "海之日"
-
-msgid "Market"
-msgstr "市价"
 
 msgid "Market and economic data belong to their providers; each series shows its original source and licence. This is a personal, local terminal: it is not distributed or sold, and your data and keys stay on this computer."
 msgstr ""
@@ -4517,6 +4578,9 @@ msgstr "市场地图"
 msgid "Market open"
 msgstr "开市"
 
+msgid "Market"
+msgstr "市价"
+
 msgid "Markets"
 msgstr "市场"
 
@@ -4535,11 +4599,11 @@ msgstr "最大回撤"
 msgid "Max contracts held"
 msgstr "最大持有合约数"
 
-msgid "Max drawdown"
-msgstr "最大回撤"
-
 msgid "Max drawdown %"
 msgstr "最大回撤 %"
+
+msgid "Max drawdown"
+msgstr "最大回撤"
 
 msgid "Max drawdown, worst 5%"
 msgstr "最大回撤（最差 5%）"
@@ -4556,9 +4620,6 @@ msgstr "最大已用保证金"
 msgid "Max value"
 msgstr "最大值"
 
-msgid "Maximize"
-msgstr "最大化目标"
-
 msgid "Maximize chart, or show all"
 msgstr "最大化图表或显示全部"
 
@@ -4567,6 +4628,9 @@ msgstr "最大化面板"
 
 msgid "Maximize this chart"
 msgstr "最大化此图表"
+
+msgid "Maximize"
+msgstr "最大化目标"
 
 msgid "Maximize|window"
 msgstr "最大化"
@@ -4577,14 +4641,11 @@ msgstr "5月"
 msgid "McGinley Dynamic"
 msgstr "麦金利动态"
 
-msgid "Measure"
-msgstr "测量"
-
 msgid "Measure (or Shift+drag)"
 msgstr "测量（或 Shift+拖动）"
 
-msgid "Median"
-msgstr "中位数"
+msgid "Measure"
+msgstr "测量"
 
 msgid "Median EMA"
 msgstr "中位数 EMA"
@@ -4597,6 +4658,9 @@ msgstr "盈亏中位数"
 
 msgid "Median max drawdown"
 msgstr "最大回撤中位数"
+
+msgid "Median"
+msgstr "中位数"
 
 msgid "Memorial Day"
 msgstr "阵亡将士纪念日"
@@ -4616,20 +4680,20 @@ msgstr "方法"
 msgid "Mexico City"
 msgstr "墨西哥城"
 
-msgid "Middle"
-msgstr "中轨"
-
 msgid "Middle Band"
 msgstr "中轨"
 
 msgid "Middle Length"
 msgstr "中轨长度"
 
+msgid "Middle RCI Length"
+msgstr "中期 RCI 长度"
+
 msgid "Middle RCI"
 msgstr "中期 RCI"
 
-msgid "Middle RCI Length"
-msgstr "中期 RCI 长度"
+msgid "Middle"
+msgstr "中轨"
 
 msgid "Middle-click"
 msgstr "中键单击"
@@ -4646,9 +4710,6 @@ msgstr "最小化"
 msgid "Minutes"
 msgstr "分钟"
 
-msgid "Mobile"
-msgstr "移动端"
-
 msgid "Mobile (ntfy)"
 msgstr "移动端 (ntfy)"
 
@@ -4658,14 +4719,17 @@ msgstr "移动提醒正常工作。"
 msgid "Mobile priority"
 msgstr "移动提醒优先级"
 
+msgid "Mobile"
+msgstr "移动端"
+
 msgid "Modified Schiff"
 msgstr "改良希夫"
 
-msgid "Momentum"
-msgstr "动量"
-
 msgid "Momentum ↑"
 msgstr "动量 ↑"
+
+msgid "Momentum"
+msgstr "动量"
 
 msgid "Mon"
 msgstr "周一"
@@ -4682,21 +4746,21 @@ msgstr "资金流量指数"
 msgid "Money and credit"
 msgstr "货币与信贷"
 
-msgid "Monte Carlo"
-msgstr "蒙特卡洛"
-
 #, message
 msgid "Monte Carlo needs at least two closed trades."
 msgstr "蒙特卡洛至少需要两笔已平仓交易。"
 
+msgid "Monte Carlo"
+msgstr "蒙特卡洛"
+
 msgid "Month"
 msgstr "月"
 
-msgid "Monthly"
-msgstr "每月"
-
 msgid "Monthly charts everywhere"
 msgstr "所有交易所都有月线"
+
+msgid "Monthly"
+msgstr "每月"
 
 msgid "Months"
 msgstr "月"
@@ -4704,14 +4768,14 @@ msgstr "月"
 msgid "Moon Phases"
 msgstr "月相"
 
-msgid "More"
-msgstr "更多"
-
 msgid "More logos"
 msgstr "更多图标"
 
 msgid "More scripts run"
 msgstr "支持更多脚本"
+
+msgid "More"
+msgstr "更多"
 
 msgid "Mortgage rate, new loans"
 msgstr "房贷利率，新贷款"
@@ -4740,14 +4804,14 @@ msgstr "右移"
 msgid "Move the pointer over the chart."
 msgstr "将指针移到图表上。"
 
-msgid "Move to"
-msgstr "移至"
-
 msgid "Move to section"
 msgstr "移到分组"
 
 msgid "Move to top"
 msgstr "移到顶部"
+
+msgid "Move to"
+msgstr "移至"
 
 msgid "Move up"
 msgstr "上移"
@@ -4780,9 +4844,6 @@ msgstr "加权移动平均线"
 msgid "Moving averages"
 msgstr "移动平均线"
 
-msgid "Moving down"
-msgstr "下跌"
-
 #, message
 msgid "Moving down {0}% in 1 bar"
 msgstr "1 根 K 线内下跌 {0}%"
@@ -4791,11 +4852,8 @@ msgstr "1 根 K 线内下跌 {0}%"
 msgid "Moving down {0}% in {bars} bars"
 msgstr "{bars} 根 K 线内下跌 {0}%"
 
-msgid "Moving up"
-msgstr "上涨"
-
-msgid "Moving up or down"
-msgstr "上涨或下跌"
+msgid "Moving down"
+msgstr "下跌"
 
 #, message
 msgid "Moving up or down {0}% in 1 bar"
@@ -4805,6 +4863,9 @@ msgstr "1 根 K 线内涨跌 {0}%"
 msgid "Moving up or down {0}% in {bars} bars"
 msgstr "{bars} 根 K 线内涨跌 {0}%"
 
+msgid "Moving up or down"
+msgstr "上涨或下跌"
+
 #, message
 msgid "Moving up {0}% in 1 bar"
 msgstr "1 根 K 线内上涨 {0}%"
@@ -4813,20 +4874,20 @@ msgstr "1 根 K 线内上涨 {0}%"
 msgid "Moving up {0}% in {bars} bars"
 msgstr "{bars} 根 K 线内上涨 {0}%"
 
+msgid "Moving up"
+msgstr "上涨"
+
 msgid "Muharram"
 msgstr "穆哈兰姆"
 
 msgid "Muhurat trading"
 msgstr "Muhurat 交易"
 
-msgid "Multi-chart"
-msgstr "多图表"
-
 msgid "Multi-chart view"
 msgstr "多图表视图"
 
-msgid "Multiplier"
-msgstr "乘数"
+msgid "Multi-chart"
+msgstr "多图表"
 
 msgid "Multiplier #1"
 msgstr "乘数 1"
@@ -4836,6 +4897,9 @@ msgstr "乘数 2"
 
 msgid "Multiplier #3"
 msgstr "乘数 3"
+
+msgid "Multiplier"
+msgstr "乘数"
 
 msgid "Municipal Corporation Elections (Maharashtra)"
 msgstr "市政选举（马哈拉施特拉）"
@@ -4874,11 +4938,11 @@ msgstr "Nasdaq 未返回财报。"
 msgid "Nasdaq-100"
 msgstr ""
 
-msgid "National Day"
-msgstr "国庆日"
-
 msgid "National Day of the Republic of China"
 msgstr "中华民国国庆日"
+
+msgid "National Day"
+msgstr "国庆日"
 
 msgid "National Foundation Day"
 msgstr "建国纪念日"
@@ -4892,20 +4956,20 @@ msgstr "全国活动 (芝加哥联储)"
 msgid "National activity, 3 months (Chicago Fed)"
 msgstr "全国活动，3个月 (芝加哥联储)"
 
-msgid "Natural gas"
-msgstr "天然气"
-
 msgid "Natural gas (Henry Hub), $"
 msgstr "天然气 (Henry Hub)，$"
 
-msgid "Net P&L"
-msgstr "净盈亏"
+msgid "Natural gas"
+msgstr "天然气"
 
 msgid "Net P&L %"
 msgstr "净盈亏 %"
 
 msgid "Net P&L (every run)"
 msgstr "净盈亏（每次运行）"
+
+msgid "Net P&L"
+msgstr "净盈亏"
 
 msgid "Net Volume"
 msgstr "净成交量"
@@ -4919,20 +4983,17 @@ msgstr ""
 msgid "Net margin"
 msgstr ""
 
-msgid "Net profit"
-msgstr "净利润"
-
 msgid "Net profit as % of largest loss"
 msgstr "净利润占最大亏损 %"
 
 msgid "Net profit ÷ max drawdown"
 msgstr "净利润 ÷ 最大回撤"
 
+msgid "Net profit"
+msgstr "净利润"
+
 msgid "Never"
 msgstr "永不"
-
-msgid "New"
-msgstr "新建"
 
 msgid "New Moon"
 msgstr "新月"
@@ -4976,14 +5037,14 @@ msgstr "新建列表"
 msgid "New mortgages"
 msgstr "新增房贷"
 
-msgid "New pane"
-msgstr "新窗格"
-
 msgid "New pane above"
 msgstr "上方新窗格"
 
 msgid "New pane below"
 msgstr "下方新窗格"
+
+msgid "New pane"
+msgstr "新窗格"
 
 msgid "New paper account"
 msgstr "新建模拟账户"
@@ -5005,6 +5066,9 @@ msgstr "新值"
 
 msgid "New workspace"
 msgstr "新建工作区"
+
+msgid "New"
+msgstr "新建"
 
 msgid "News"
 msgstr "新闻"
@@ -5100,11 +5164,11 @@ msgstr "没有匹配的列表"
 msgid "No matches"
 msgstr "没有匹配项"
 
-msgid "No monthly history"
-msgstr "没有月线历史"
-
 msgid "No monthly history for this symbol."
 msgstr "此品种没有月线历史。"
+
+msgid "No monthly history"
+msgstr "没有月线历史"
 
 msgid "No new prices for {0}"
 msgstr "已有 {0} 没有新价格"
@@ -5207,6 +5271,15 @@ msgstr "诺福克岛"
 msgid "Normal"
 msgstr "普通"
 
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "未请求，以保留免费额度 · 上次同步失败：{e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "未请求，以保留免费额度 · 上次同步 {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "未请求，以保留免费额度 · 从未在此同步"
+
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "K 线不足：每一步需要 {0} 根样本内 K 线及其后若干根，目前只有 {1} 根。"
@@ -5308,11 +5381,11 @@ msgstr "打开布局"
 msgid "OUTPUT"
 msgstr "输出"
 
-msgid "Object tree"
-msgstr "对象树"
-
 msgid "Object tree and data window"
 msgstr "对象树与数据窗口"
+
+msgid "Object tree"
+msgstr "对象树"
 
 msgid "Oct"
 msgstr "10月"
@@ -5338,9 +5411,6 @@ msgstr "偏移"
 msgid "Ok"
 msgstr "确定"
 
-msgid "On"
-msgstr "开"
-
 msgid "On Balance Volume"
 msgstr "能量潮 (OBV)"
 
@@ -5359,17 +5429,20 @@ msgstr "在图表上"
 msgid "On the line"
 msgstr "线上"
 
+msgid "On"
+msgstr "开"
+
 msgid "OnBalanceVolume"
 msgstr "能量潮 (OBV)"
 
-msgid "Once"
-msgstr "一次"
+msgid "Once per bar close"
+msgstr "每根 K 线收盘一次"
 
 msgid "Once per bar"
 msgstr "每根 K 线一次"
 
-msgid "Once per bar close"
-msgstr "每根 K 线收盘一次"
+msgid "Once"
+msgstr "一次"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "一个提醒，一个时刻：如需日程前和日程后各通知一次，请创建第二个提醒。"
@@ -5392,6 +5465,9 @@ msgstr "仅 {here}"
 msgid "Opacity"
 msgstr "不透明度"
 
+msgid "Open CME FedWatch by hand"
+msgstr "手动打开 CME FedWatch"
+
 msgid "Open Data providers"
 msgstr "打开数据提供商"
 
@@ -5404,17 +5480,20 @@ msgstr ""
 msgid "Open P&L"
 msgstr "浮动盈亏"
 
+msgid "Open a US stock to see its filed annual figures."
+msgstr ""
+
 msgid "Open a symbol in a new workspace"
 msgstr "在新工作区中打开品种"
 
 msgid "Open at startup"
 msgstr "开机时打开"
 
-msgid "Open chart"
-msgstr "打开图表"
-
 msgid "Open chart in new window"
 msgstr "在新窗口中打开图表"
+
+msgid "Open chart"
+msgstr "打开图表"
 
 msgid "Open daily chart"
 msgstr ""
@@ -5485,9 +5564,6 @@ msgstr ""
 msgid "OpenDesk Terminal test"
 msgstr "OpenDesk Terminal 测试"
 
-msgid "OpenDesk Terminal {0}"
-msgstr ""
-
 msgid "OpenDesk Terminal {0} is available. Click to update."
 msgstr ""
 
@@ -5503,6 +5579,9 @@ msgstr ""
 
 #, message
 msgid "OpenDesk Terminal {0} is ready to install from the rail."
+msgstr ""
+
+msgid "OpenDesk Terminal {0}"
 msgstr ""
 
 msgid "OpenDesk Terminal {version}"
@@ -5535,20 +5614,20 @@ msgstr "期权"
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "或显示全部K线：在策略报告中用常规和百分比旁的开关选择。"
 
-msgid "Orange"
-msgstr "橙色"
-
 msgid "Orange list"
 msgstr "橙色列表"
+
+msgid "Orange"
+msgstr "橙色"
 
 msgid "Order cancelled."
 msgstr "订单已取消。"
 
-msgid "Order flow"
-msgstr "订单流"
-
 msgid "Order flow settings"
 msgstr "订单流设置"
+
+msgid "Order flow"
+msgstr "订单流"
 
 #, message
 msgid "Order moved to {0}."
@@ -5617,11 +5696,11 @@ msgstr "盈亏（最差 5%）"
 msgid "PAPER"
 msgstr "模拟"
 
-msgid "PAT"
-msgstr "净利润"
-
 msgid "PAT margin"
 msgstr "净利率"
+
+msgid "PAT"
+msgstr "净利润"
 
 msgid "PCE inflation"
 msgstr "PCE 通胀"
@@ -5638,11 +5717,11 @@ msgstr "问题"
 msgid "PVT"
 msgstr ""
 
-msgid "Paid"
-msgstr ""
-
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "倒计时结束时在多空之间支付。为正时多头付给空头。"
+
+msgid "Paid"
+msgstr ""
 
 msgid "Paid, with a free plan"
 msgstr ""
@@ -5659,11 +5738,11 @@ msgstr "下方窗格"
 msgid "Paper Trading"
 msgstr "模拟交易"
 
-msgid "Paper account"
-msgstr "模拟账户"
-
 msgid "Paper account {k}"
 msgstr "模拟账户 {k}"
+
+msgid "Paper account"
+msgstr "模拟账户"
 
 msgid "Paper accounts"
 msgstr "模拟账户"
@@ -5689,11 +5768,11 @@ msgstr "部分"
 msgid "Participation rate"
 msgstr "劳动参与率"
 
-msgid "Password"
-msgstr "密码"
-
 msgid "Password saved in your keychain"
 msgstr "密码已保存在钥匙串中"
+
+msgid "Password"
+msgstr "密码"
 
 msgid "Paste it anywhere."
 msgstr "可粘贴到任何地方。"
@@ -5717,11 +5796,11 @@ msgstr "路径"
 msgid "Patterns"
 msgstr "形态"
 
-msgid "Pause"
-msgstr "暂停"
-
 msgid "Pause alerts"
 msgstr "暂停警报"
+
+msgid "Pause"
+msgstr "暂停"
 
 msgid "Payrolls, monthly change"
 msgstr "非农就业，月变化"
@@ -5741,9 +5820,6 @@ msgstr "每张合约"
 msgid "Per order"
 msgstr "每笔订单"
 
-msgid "Percent"
-msgstr "百分比"
-
 msgid "Percent change, on the chart's scale"
 msgstr "百分比涨跌，使用图表刻度"
 
@@ -5752,6 +5828,9 @@ msgstr "胜率"
 
 msgid "Percent scale"
 msgstr "百分比刻度"
+
+msgid "Percent"
+msgstr "百分比"
 
 msgid "Percentage"
 msgstr "百分比"
@@ -5820,11 +5899,11 @@ msgstr "与 TradingView 一致的 Pine 绘图"
 msgid "Ping"
 msgstr "短音"
 
-msgid "Pink"
-msgstr "粉色"
-
 msgid "Pink list"
 msgstr "粉色列表"
+
+msgid "Pink"
+msgstr "粉色"
 
 msgid "Pitchfork"
 msgstr "音叉线"
@@ -5898,11 +5977,11 @@ msgstr "模拟盘"
 msgid "Prakash Gurpurb Sri Guru Nanak Dev"
 msgstr ""
 
-msgid "Pre-market"
-msgstr "盘前"
-
 msgid "Pre-market and after hours for US stocks, on intraday charts"
 msgstr "美股的盘前和盘后交易，用于日内图表"
+
+msgid "Pre-market"
+msgstr "盘前"
 
 msgid "Pre/post market price label"
 msgstr "盘前/盘后价格标签"
@@ -5930,9 +6009,6 @@ msgstr "上一个布局"
 
 msgid "Previous workspace"
 msgstr "上一个工作区"
-
-msgid "Price"
-msgstr "价格"
 
 msgid "Price Oscillator"
 msgstr "价格震荡指标"
@@ -5990,11 +6066,11 @@ msgstr "价格{0}线条"
 msgid "Price {0} {1}"
 msgstr "价格{0} {1}"
 
+msgid "Price"
+msgstr "价格"
+
 msgid "Price, $"
 msgstr "价格，$"
-
-msgid "Prices"
-msgstr "价格"
 
 msgid "Prices and position size"
 msgstr "价格和仓位大小"
@@ -6009,6 +6085,9 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "{0} 起的价格"
 
+msgid "Prices"
+msgstr "价格"
+
 msgid "Private credit to GDP"
 msgstr "私人信贷占GDP"
 
@@ -6017,9 +6096,6 @@ msgstr "私人偿债负担"
 
 msgid "Producer prices, yearly"
 msgstr "生产者价格，同比"
-
-msgid "Profit"
-msgstr "盈利"
 
 msgid "Profit and loss in other currencies is converted at live rates"
 msgstr "其他货币的盈亏按实时汇率折算"
@@ -6033,8 +6109,8 @@ msgstr "盈利因子"
 msgid "Profit on coins spent (SOPR)"
 msgstr "已花费币的利润 (SOPR)"
 
-msgid "Profitable"
-msgstr "盈利占比"
+msgid "Profit"
+msgstr "盈利"
 
 msgid "Profitable trades"
 msgstr "盈利交易"
@@ -6042,17 +6118,20 @@ msgstr "盈利交易"
 msgid "Profitable windows"
 msgstr "盈利窗口"
 
+msgid "Profitable"
+msgstr "盈利占比"
+
 msgid "Properties"
 msgstr "属性"
 
 msgid "Providers and APIs"
 msgstr "提供商与 API"
 
-msgid "Proxy"
-msgstr "代理"
-
 msgid "Proxy support"
 msgstr "代理支持"
+
+msgid "Proxy"
+msgstr "代理"
 
 msgid "Public accounts and trade"
 msgstr "公共财政与贸易"
@@ -6069,11 +6148,11 @@ msgstr "由纽约联储于纽约时间上午 9:00 左右公布，对应上一个
 msgid "Puell multiple"
 msgstr "Puell倍数"
 
-msgid "Purple"
-msgstr "紫色"
-
 msgid "Purple list"
 msgstr "紫色列表"
+
+msgid "Purple"
+msgstr "紫色"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "将最佳参数应用到图表策略"
@@ -6117,20 +6196,14 @@ msgstr "离职率"
 msgid "RBI rate decision"
 msgstr "印度央行利率决议"
 
-msgid "RCI"
-msgstr ""
-
 msgid "RCI Ribbon"
 msgstr "RCI 带"
 
+msgid "RCI"
+msgstr ""
+
 msgid "RMA"
 msgstr ""
-
-msgid "ROC"
-msgstr ""
-
-msgid "ROC Length"
-msgstr "ROC 长度"
 
 msgid "ROC Length #1"
 msgstr "ROC 长度 1"
@@ -6144,7 +6217,10 @@ msgstr "ROC 长度 3"
 msgid "ROC Length #4"
 msgstr "ROC 长度 4"
 
-msgid "RSI"
+msgid "ROC Length"
+msgstr "ROC 长度"
+
+msgid "ROC"
 msgstr ""
 
 msgid "RSI (14)"
@@ -6155,6 +6231,9 @@ msgstr "RSI 长度"
 
 msgid "RSI Settings"
 msgstr "RSI 设置"
+
+msgid "RSI"
+msgstr ""
 
 msgid "RSI-based MA"
 msgstr "基于 RSI 的均线"
@@ -6180,11 +6259,11 @@ msgstr "按该期间涨跌排序"
 msgid "Rate Of Change"
 msgstr "变动率"
 
-msgid "Rates and credit"
-msgstr "利率与信贷"
-
 msgid "Rates and credit by country"
 msgstr "各国利率与信贷"
+
+msgid "Rates and credit"
+msgstr "利率与信贷"
 
 msgid "Rates and curve"
 msgstr "利率与曲线"
@@ -6195,11 +6274,11 @@ msgstr "平均盈利 / 平均亏损"
 msgid "Ratio: A/B charts one symbol divided by another, e.g. AAPL/SPY, BTCUSDT/ETHUSDT, or your index over SPY. Both sides need data at the same times."
 msgstr ""
 
-msgid "Ratios"
-msgstr "比率"
-
 msgid "Ratios and differences between symbols, like A/B in the search"
 msgstr "代码之间的比率与差，如搜索中的 A/B"
+
+msgid "Ratios"
+msgstr "比率"
 
 msgid "Ray"
 msgstr "射线"
@@ -6228,11 +6307,11 @@ msgstr "实际有效欧元"
 msgid "Real effective yuan"
 msgstr "实际有效人民币"
 
-msgid "Real estate"
-msgstr "不动产"
-
 msgid "Real estate loans, yearly"
 msgstr "房地产贷款，同比"
+
+msgid "Real estate"
+msgstr "不动产"
 
 msgid "Real home prices, 2010 = 100"
 msgstr "实际房价，2010 = 100"
@@ -6258,6 +6337,9 @@ msgstr "正在再平衡…"
 msgid "Receipts of the month"
 msgstr "当月收入"
 
+msgid "Recent Treasury auctions · Fiscal Data"
+msgstr "近期美国国库投标 · Fiscal Data"
+
 msgid "Recession and cycle"
 msgstr "衰退与周期"
 
@@ -6276,20 +6358,23 @@ msgstr "重新连接中"
 msgid "Rectangle"
 msgstr "矩形"
 
-msgid "Red"
-msgstr "红色"
-
 msgid "Red list"
 msgstr "红色列表"
 
 msgid "Red up, green down"
 msgstr "红涨绿跌"
 
+msgid "Red"
+msgstr "红色"
+
 msgid "Redo"
 msgstr "重做"
 
 msgid "Refresh"
 msgstr "刷新"
+
+msgid "Refused the key"
+msgstr "密钥被拒绝"
 
 msgid "Regenerate channel"
 msgstr "重新生成频道"
@@ -6324,11 +6409,11 @@ msgstr "相对波动率指数"
 msgid "Relative rotation, from weekly closes: strength against the benchmark across, and whether that strength is rising up the side. Tails show the last six weeks"
 msgstr "基于周收盘价的相对轮动：横轴为相对基准的强度，纵轴为该强度是否在上升。尾迹显示最近六周"
 
-msgid "Relative strength"
-msgstr "相对强度"
-
 msgid "Relative strength →"
 msgstr "相对强度 →"
+
+msgid "Relative strength"
+msgstr "相对强度"
 
 msgid "Release notes"
 msgstr "更新说明"
@@ -6340,9 +6425,6 @@ msgstr "于东部时间08:30发布。"
 msgid "Reloaded {file}: it changed on disk."
 msgstr "已重新加载 {file}：磁盘上的文件已更改。"
 
-msgid "Remove"
-msgstr "移除"
-
 msgid "Remove (Delete)"
 msgstr "移除 (Delete)"
 
@@ -6352,11 +6434,11 @@ msgstr "移除 1 个绘图"
 msgid "Remove 1 indicator"
 msgstr "移除 1 个指标"
 
-msgid "Remove drawings"
-msgstr "移除绘图"
-
 msgid "Remove drawings or indicators"
 msgstr "移除绘图或指标"
+
+msgid "Remove drawings"
+msgstr "移除绘图"
 
 msgid "Remove flag"
 msgstr "取消标记"
@@ -6367,11 +6449,11 @@ msgstr "取消收藏"
 msgid "Remove from the top bar"
 msgstr "从顶栏移除"
 
-msgid "Remove from watchlist"
-msgstr "移出自选"
-
 msgid "Remove from watchlist (Shift+Enter)"
 msgstr "移出自选 (Shift+Enter)"
+
+msgid "Remove from watchlist"
+msgstr "移出自选"
 
 msgid "Remove indicators"
 msgstr "移除指标"
@@ -6391,6 +6473,9 @@ msgstr "移除 {k} 个指标"
 msgid "Remove {n} drawings"
 msgstr "移除 {n} 个绘图"
 
+msgid "Remove"
+msgstr "移除"
+
 msgid "Removes what's here for the items ticked above. A backup is saved first."
 msgstr "删除上方勾选项目的现有内容。会先保存备份。"
 
@@ -6409,11 +6494,11 @@ msgstr "调整自选列表顺序"
 msgid "Repeat"
 msgstr "重复"
 
-msgid "Replace"
-msgstr "替换"
-
 msgid "Replace and restart"
 msgstr "替换并重启"
+
+msgid "Replace"
+msgstr "替换"
 
 msgid "Replay"
 msgstr "回放"
@@ -6424,17 +6509,14 @@ msgstr "共和国日"
 msgid "Republic Proclamation Day"
 msgstr "共和国宣言日"
 
-msgid "Research"
-msgstr ""
-
 msgid "Research and charts in one window, in Spanish: markets, crypto, US macro and fundamentals, with every source and delay labelled."
 msgstr ""
 
 msgid "Research and development"
 msgstr "研发"
 
-msgid "Reset"
-msgstr "重置"
+msgid "Research"
+msgstr ""
 
 msgid "Reset account"
 msgstr "重置账户"
@@ -6469,6 +6551,9 @@ msgstr "恢复默认"
 msgid "Reset traded"
 msgstr "重置成交"
 
+msgid "Reset"
+msgstr "重置"
+
 msgid "Resize and maximize charts"
 msgstr "调整图表大小并最大化"
 
@@ -6499,9 +6584,6 @@ msgstr "零售销售，同比"
 msgid "Retail trade, yearly"
 msgstr "零售业，同比"
 
-msgid "Return"
-msgstr "收益率"
-
 msgid "Return of max drawdown"
 msgstr "最大回撤收益率"
 
@@ -6514,20 +6596,23 @@ msgstr "净资产收益率"
 msgid "Return on initial capital"
 msgstr "初始资金收益率"
 
-msgid "Returns"
-msgstr "收益"
+msgid "Return"
+msgstr "收益率"
 
 msgid "Returns by period"
 msgstr "各期间收益"
 
+msgid "Returns"
+msgstr "收益"
+
 msgid "Rev growth"
+msgstr "营收增长"
+
+msgid "Revenue growth"
 msgstr "营收增长"
 
 msgid "Revenue"
 msgstr ""
-
-msgid "Revenue growth"
-msgstr "营收增长"
 
 msgid "Revenue, six chains, 30-day mean"
 msgstr "收入，六条链，30日均值"
@@ -6535,17 +6620,17 @@ msgstr "收入，六条链，30日均值"
 msgid "Revenue, year on year. For the index: the members' revenue together"
 msgstr "营收同比。指数：成分股营收合计"
 
-msgid "Reversal"
-msgstr "反转"
-
 msgid "Reversal amount"
 msgstr "反转幅度"
 
-msgid "Reverse"
-msgstr "反向"
+msgid "Reversal"
+msgstr "反转"
 
 msgid "Reverse split 1:{0}"
 msgstr "反向拆股 1:{0}"
+
+msgid "Reverse"
+msgstr "反向"
 
 msgid "Reykjavík"
 msgstr "雷克雅未克"
@@ -6553,14 +6638,14 @@ msgstr "雷克雅未克"
 msgid "Riga"
 msgstr "里加"
 
-msgid "Right"
-msgstr "右"
-
 msgid "Right Bars"
 msgstr "右侧 K 线数"
 
 msgid "Right shoulder"
 msgstr "右肩"
+
+msgid "Right"
+msgstr "右"
 
 msgid "Right-click a chart and pick Open in new window to put it on another monitor. It's saved with the layout."
 msgstr "右键点击图表，选择“在新窗口中打开”，即可放到另一台显示器上。它会随布局一起保存。"
@@ -6574,11 +6659,11 @@ msgstr "右键点击价格刻度使其适配K线，偏离价格的指标不再�
 msgid "Rises and falls"
 msgstr "涨跌"
 
-msgid "Risk"
-msgstr "风险"
-
 msgid "Risk premium over Germany, points"
 msgstr "对德国的风险溢价，点"
+
+msgid "Risk"
+msgstr "风险"
 
 msgid "Risk/performance ratios"
 msgstr "风险/表现比率"
@@ -6604,11 +6689,11 @@ msgstr "定期备份"
 msgid "Ruin at drawdown"
 msgstr "破产回撤"
 
-msgid "Run"
-msgstr "运行"
-
 msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
 msgstr "运行 IBKR 的 Client Portal 网关并登录，然后使用 IBKR:AAPL 这样的代码。需要 IBKR 行情订阅。"
+
+msgid "Run"
+msgstr "运行"
 
 msgid "Run-up"
 msgstr "上涨"
@@ -6628,6 +6713,10 @@ msgstr ""
 msgid "SCALE"
 msgstr "刻度"
 
+#, message
+msgid "SEC EDGAR has no company for {ticker}."
+msgstr ""
+
 msgid "SEC filings for US companies: income, balance sheet and ratios"
 msgstr "美国公司的 SEC 报告：利润、报表和比率"
 
@@ -6635,9 +6724,6 @@ msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP：来自全美交易所的价格，不只是 IEX"
 
 msgid "SIX Swiss Exchange"
-msgstr ""
-
-msgid "SMA"
 msgstr ""
 
 msgid "SMA Length #1"
@@ -6652,7 +6738,7 @@ msgstr "SMA 长度 3"
 msgid "SMA Length #4"
 msgstr "SMA 长度 4"
 
-msgid "SMI"
+msgid "SMA"
 msgstr ""
 
 msgid "SMI Ergodic Indicator"
@@ -6660,6 +6746,9 @@ msgstr "SMI 遍历指标"
 
 msgid "SMI Ergodic Oscillator"
 msgstr "SMI 遍历震荡指标"
+
+msgid "SMI"
+msgstr ""
 
 msgid "SMI-based EMA"
 msgstr "基于 SMI 的 EMA"
@@ -6694,9 +6783,6 @@ msgstr "周六"
 msgid "Saturday"
 msgstr "星期六"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Save a snapshot"
 msgstr "保存快照"
 
@@ -6712,11 +6798,11 @@ msgstr "保存并重试"
 msgid "Save and update the chart ({0})"
 msgstr "保存并更新图表 ({0})"
 
-msgid "Save as"
-msgstr "另存为"
-
 msgid "Save as default"
 msgstr "保存为默认"
+
+msgid "Save as"
+msgstr "另存为"
 
 msgid "Save changes to “{name}”?"
 msgstr "保存对“{name}”的更改？"
@@ -6739,6 +6825,9 @@ msgstr "保存布局"
 msgid "Save links"
 msgstr ""
 
+msgid "Save report"
+msgstr "保存报告"
+
 msgid "Save template as"
 msgstr "将模板另存为"
 
@@ -6747,6 +6836,9 @@ msgstr "将结果保存为 CSV"
 
 msgid "Save the results as JSON"
 msgstr "将结果保存为 JSON"
+
+msgid "Save"
+msgstr "保存"
 
 msgid "Saved in your keychain (paste to replace)"
 msgstr "已保存在钥匙串中（粘贴可替换）"
@@ -6762,11 +6854,11 @@ msgstr "已保存到 {0}"
 msgid "Saved {file}."
 msgstr "已保存 {file}。"
 
-msgid "Saved."
-msgstr "已保存。"
-
 msgid "Saved. Syncing…"
 msgstr "已保存。正在同步…"
+
+msgid "Saved."
+msgstr "已保存。"
 
 msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
 msgstr "将所有内容保存到你选择的文件夹。选择由 OneDrive、Google Drive 或 Dropbox 同步的文件夹，即可在线保留一份副本。"
@@ -6789,14 +6881,17 @@ msgstr "刻度设置"
 msgid "Scale the price chart only"
 msgstr "仅缩放价格图表"
 
-msgid "Scales"
-msgstr "刻度"
-
 msgid "Scales and lines"
 msgstr "刻度与线条"
 
 msgid "Scales text"
 msgstr "刻度文字"
+
+msgid "Scales"
+msgstr "刻度"
+
+msgid "Scheduled macro events"
+msgstr "预定的经济日程"
 
 msgid "Schiff"
 msgstr "希夫"
@@ -6807,14 +6902,11 @@ msgstr "筛选 RSI 刚刚上穿 60 的股票，而不是早已在其上方的。
 msgid "Screen presets"
 msgstr "屏幕预设"
 
-msgid "Screener"
-msgstr "筛选器"
-
 msgid "Screener settings"
 msgstr "筛选器设置"
 
-msgid "Script"
-msgstr "脚本"
+msgid "Screener"
+msgstr "筛选器"
 
 msgid "Script Editor"
 msgstr "脚本编辑器"
@@ -6822,11 +6914,14 @@ msgstr "脚本编辑器"
 msgid "Script failed"
 msgstr "脚本失败"
 
-msgid "Scripts"
+msgid "Script"
 msgstr "脚本"
 
 msgid "Scripts work through their history in the background, so prices and the rest of the app keep moving."
 msgstr "脚本在后台计算历史，价格和应用的其他部分照常运行。"
+
+msgid "Scripts"
+msgstr "脚本"
 
 msgid "Scroll over the price or time scale to zoom it, as on TradingView."
 msgstr "在价格轴或时间轴上滚动即可缩放，和 TradingView 一样。"
@@ -6836,9 +6931,6 @@ msgstr "向最新 K 线之后滚动，可在约两年的空白区域里画图，
 
 msgid "Scroll to the most recent bar"
 msgstr "滚动到最新 K 线"
-
-msgid "Search"
-msgstr "搜索"
 
 msgid "Search (1 call)"
 msgstr ""
@@ -6860,6 +6952,9 @@ msgstr "搜索显示价格"
 
 msgid "Search sources…"
 msgstr ""
+
+msgid "Search"
+msgstr "搜索"
 
 msgid "Searching DexScreener…"
 msgstr ""
@@ -6903,11 +6998,11 @@ msgstr "选中多个绘图，在它们的工具栏或对象树中编组，即可
 msgid "Select {0} on the chart"
 msgstr "在图表上选择{0}"
 
-msgid "Sell"
-msgstr "卖出"
-
 msgid "Sell order filled."
 msgstr "卖单已成交。"
+
+msgid "Sell"
+msgstr "卖出"
 
 msgid "Send a test email"
 msgstr "发送测试邮件"
@@ -6927,11 +7022,11 @@ msgstr "下移一层"
 msgid "Send the mobile notice"
 msgstr "发送移动通知"
 
-msgid "Send to"
-msgstr "发送到"
-
 msgid "Send to back"
 msgstr "置于底层"
+
+msgid "Send to"
+msgstr "发送到"
 
 msgid "Sending"
 msgstr "正在发送"
@@ -6960,11 +7055,11 @@ msgstr "九月"
 msgid "Services output, yearly"
 msgstr "服务业产出，同比"
 
-msgid "Session"
-msgstr "时段"
-
 msgid "Session Volume Profile"
 msgstr "时段成交量分布"
+
+msgid "Session"
+msgstr "时段"
 
 msgid "Sessions"
 msgstr "交易时段"
@@ -6987,9 +7082,6 @@ msgstr "请先在设置 → 通知中设置移动通知。"
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "请在设置 → 通知中设置移动通知。"
 
-msgid "Settings"
-msgstr "设置"
-
 msgid "Settings → Chart → Up/down colours flips them across the app, as many Asian markets show them."
 msgstr "设置 → 图表 → 涨跌配色可在整个应用中对调颜色，与许多亚洲市场的显示一致。"
 
@@ -6998,6 +7090,9 @@ msgstr "设置 → 绘图决定新绘图的样子。右键点击图表打开快�
 
 msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
 msgstr "设置 → 导出与导入 → 备份 会每天、每周或每月把所有内容保存到一个文件夹。选一个会在线同步的文件夹。"
+
+msgid "Settings"
+msgstr "设置"
 
 msgid "Several drawings at once"
 msgstr "一次处理多个绘图"
@@ -7008,11 +7103,11 @@ msgstr "筛选器支持多个指标"
 msgid "Shade forex sessions on the chart"
 msgstr "在图表上标出外汇时段"
 
-msgid "Shanghai"
-msgstr "上海"
-
 msgid "Shanghai Stock Exchange"
 msgstr ""
+
+msgid "Shanghai"
+msgstr "上海"
 
 msgid "Shapes"
 msgstr "形状"
@@ -7023,11 +7118,11 @@ msgstr "股票回购"
 msgid "Shares, average"
 msgstr "股数，平均"
 
-msgid "Sharpe"
-msgstr "夏普"
-
 msgid "Sharpe ratio"
 msgstr "夏普比率"
+
+msgid "Sharpe"
+msgstr "夏普"
 
 msgid "Shelter, yearly"
 msgstr "居住成本，同比"
@@ -7035,23 +7130,20 @@ msgstr "居住成本，同比"
 msgid "Shift and Ctrl while drawing"
 msgstr "绘图时的 Shift 和 Ctrl"
 
-msgid "Short"
-msgstr "空头"
-
 msgid "Short Length"
 msgstr "短周期长度"
-
-msgid "Short MA"
-msgstr "短期均线"
 
 msgid "Short MA length"
 msgstr "短期均线长度"
 
-msgid "Short RCI"
-msgstr "短期 RCI"
+msgid "Short MA"
+msgstr "短期均线"
 
 msgid "Short RCI Length"
 msgstr "短期 RCI 长度"
+
+msgid "Short RCI"
+msgstr "短期 RCI"
 
 msgid "Short RoC Length"
 msgstr "短期 RoC 长度"
@@ -7062,17 +7154,17 @@ msgstr "空头持仓"
 msgid "Short {0}"
 msgstr "空头 {0}"
 
-msgid "Shortcuts"
-msgstr "快捷方式"
+msgid "Short"
+msgstr "空头"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "快捷键在指针处绘图"
 
+msgid "Shortcuts"
+msgstr "快捷方式"
+
 msgid "Shorts liquidated"
 msgstr "空头清算"
-
-msgid "Show"
-msgstr "显示"
 
 msgid "Show POC"
 msgstr "显示 POC"
@@ -7134,6 +7226,9 @@ msgstr "显示成交额"
 msgid "Show value area high and low"
 msgstr "显示价值区高低点"
 
+msgid "Show"
+msgstr "显示"
+
 msgid "Showa Day"
 msgstr "昭和日"
 
@@ -7159,9 +7254,6 @@ msgstr "方向"
 msgid "Sigma"
 msgstr "西格玛"
 
-msgid "Signal"
-msgstr "信号"
-
 msgid "Signal Length"
 msgstr "信号长度"
 
@@ -7180,6 +7272,9 @@ msgstr "信号标签"
 msgid "Signal line"
 msgstr "信号线"
 
+msgid "Signal"
+msgstr "信号"
+
 msgid "Silver"
 msgstr "白银"
 
@@ -7189,11 +7284,11 @@ msgstr "白银，$/盎司"
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "自{0}起：{1}至{2}；高于{3}%的读数"
 
-msgid "Singapore"
-msgstr "新加坡"
-
 msgid "Singapore Exchange"
 msgstr ""
+
+msgid "Singapore"
+msgstr "新加坡"
 
 msgid "Size"
 msgstr "大小"
@@ -7231,11 +7326,11 @@ msgstr "动画更流畅"
 msgid "Smoother symbol switching"
 msgstr "切换品种更顺畅"
 
-msgid "Smoothing"
-msgstr "平滑"
-
 msgid "Smoothing Length"
 msgstr "平滑长度"
+
+msgid "Smoothing"
+msgstr "平滑"
 
 msgid "Snapshot copied"
 msgstr "快照已复制"
@@ -7246,9 +7341,6 @@ msgstr "快照已保存"
 msgid "Snapshots"
 msgstr "快照"
 
-msgid "Sold"
-msgstr "卖出"
-
 msgid "Sold and bought"
 msgstr "卖出和买入"
 
@@ -7258,6 +7350,9 @@ msgstr "卖方主动砸买单在此成交，自{since}起"
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "以 {price} 卖出 {qty} {sym}"
+
+msgid "Sold"
+msgstr "卖出"
 
 msgid "Solid"
 msgstr "实线"
@@ -7283,11 +7378,11 @@ msgstr "索提诺比率"
 msgid "Sound"
 msgstr "声音"
 
-msgid "Source"
-msgstr "来源"
-
 msgid "Source code"
 msgstr "源代码"
+
+msgid "Source"
+msgstr "来源"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -7295,11 +7390,11 @@ msgstr ""
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
 
-msgid "Source: SEC EDGAR, the company's own filings."
-msgstr "来源：SEC EDGAR，公司自己提交的文件。"
-
 msgid "Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three."
 msgstr "来源：SEC EDGAR，公司自己提交的文件。第四季度在此计算：全年减去其他三个季度。"
+
+msgid "Source: SEC EDGAR, the company's own filings."
+msgstr "来源：SEC EDGAR，公司自己提交的文件。"
 
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
@@ -7331,20 +7426,20 @@ msgstr "速度：每根 K 线的时间（点击更改）"
 msgid "Spending of the month"
 msgstr "当月支出"
 
-msgid "Split"
-msgstr "拆股"
-
 msgid "Split or bonus"
 msgstr "拆股或送股"
+
+msgid "Split"
+msgstr "拆股"
 
 msgid "Sports Day"
 msgstr "体育日"
 
-msgid "Spot"
-msgstr "现货"
-
 msgid "Spot prices, the crypto map and on-chain series in the local database"
 msgstr "现货价格、加密地图和本地数据库中的 on-chain 序列"
+
+msgid "Spot"
+msgstr "现货"
 
 msgid "Spread {0}"
 msgstr "价差 {0}"
@@ -7361,11 +7456,11 @@ msgstr "已停滞"
 msgid "Standard Deviation"
 msgstr "标准差"
 
-msgid "Standard Error"
-msgstr "标准误差"
-
 msgid "Standard Error Bands"
 msgstr "标准误差带"
+
+msgid "Standard Error"
+msgstr "标准误差"
 
 msgid "Standard deviations"
 msgstr "标准差"
@@ -7376,11 +7471,11 @@ msgstr "在K线样式菜单中为K线图、线形图或任何样式加星，它�
 msgid "Star tools in the drawing toolbar's lists for a small bar over the chart. Turn it on with the star in the drawing toolbar."
 msgstr "在绘图工具栏的列表中为工具加星，它们就会出现在图表上方的小工具栏里。用绘图工具栏中的星标打开它。"
 
-msgid "Start"
-msgstr "起点"
-
 msgid "Start Sold and Bought again from now"
 msgstr "从现在起重新统计卖出和买入"
+
+msgid "Start"
+msgstr "起点"
 
 msgid "Starting capital"
 msgstr "起始资金"
@@ -7391,11 +7486,11 @@ msgstr "启动"
 msgid "Stats"
 msgstr "统计"
 
-msgid "Status"
-msgstr "状态"
-
 msgid "Status line"
 msgstr "状态行"
+
+msgid "Status"
+msgstr "状态"
 
 msgid "Stay in drawing mode"
 msgstr "保持绘图模式"
@@ -7406,20 +7501,17 @@ msgstr "磁铁下方的「保持绘图模式」会在每次绘图后保持绘图
 msgid "StdDev"
 msgstr "标准差"
 
-msgid "Step line"
-msgstr "阶梯线"
-
 msgid "Step line with breaks"
 msgstr "带间断的阶梯线"
 
 msgid "Step line with diamonds"
 msgstr "带斜方形标记的阶梯线"
 
+msgid "Step line"
+msgstr "阶梯线"
+
 msgid "Step one bar"
 msgstr "前进一根 K 线"
-
-msgid "Stochastic"
-msgstr "随机指标"
 
 msgid "Stochastic Length"
 msgstr "随机指标长度"
@@ -7430,17 +7522,20 @@ msgstr "随机动量指数"
 msgid "Stochastic RSI"
 msgstr "随机 RSI"
 
+msgid "Stochastic"
+msgstr "随机指标"
+
 msgid "Stockholm"
 msgstr "斯德哥尔摩"
-
-msgid "Stocks"
-msgstr "股票"
 
 msgid "Stocks and forex"
 msgstr ""
 
 msgid "Stocks and indices"
 msgstr "股票与指数"
+
+msgid "Stocks"
+msgstr "股票"
 
 msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
 msgstr "来自 B3 的股票、FII 和 ETF，延迟 15 分钟。搜索 PETR4 这样的代码即可。"
@@ -7450,9 +7545,6 @@ msgstr "股票、加密、货币和所有其他资产类别"
 
 msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
 msgstr "图表上的股票、指数和外汇在市场开盘期间每 10 秒更新一次，1 分钟图现在每次更新都会跟着变动。"
-
-msgid "Stop"
-msgstr "停止"
 
 msgid "Stop Length"
 msgstr "止损长度"
@@ -7472,14 +7564,17 @@ msgstr "止损"
 msgid "Stop price"
 msgstr "止损价"
 
+msgid "Stop"
+msgstr "停止"
+
 msgid "Stop: {0} ({1})"
 msgstr "止损：{0} ({1})"
 
-msgid "Stopped"
-msgstr "已停止"
-
 msgid "Stopped here: {0}"
 msgstr "在此停止：{0}"
+
+msgid "Stopped"
+msgstr "已停止"
 
 msgid "Stopped."
 msgstr "已停止。"
@@ -7490,14 +7585,11 @@ msgstr "止损单"
 msgid "Strategies on live bars"
 msgstr "实时 K 线上的策略"
 
-msgid "Strategy"
-msgstr "策略"
+msgid "Strategy Lab settings"
+msgstr "策略实验室设置"
 
 msgid "Strategy Lab"
 msgstr "策略实验室"
-
-msgid "Strategy Lab settings"
-msgstr "策略实验室设置"
 
 msgid "Strategy Report"
 msgstr "策略报告"
@@ -7505,14 +7597,17 @@ msgstr "策略报告"
 msgid "Strategy outperformance"
 msgstr "策略超额收益"
 
-msgid "Strategy settings"
-msgstr "策略设置"
-
 msgid "Strategy settings → Style can turn off the trade links and the position's average price line."
 msgstr "策略设置 → 样式 可以关闭交易连线和持仓均价线。"
 
+msgid "Strategy settings"
+msgstr "策略设置"
+
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "策略设置：资金、订单规模、手续费、滑点和保证金"
+
+msgid "Strategy"
+msgstr "策略"
 
 msgid "Style"
 msgstr "样式"
@@ -7553,9 +7648,6 @@ msgstr "切换品种不再重连整个自选列表，交易所不会再限制你
 msgid "Sydney"
 msgstr "悉尼"
 
-msgid "Symbol"
-msgstr "品种"
-
 msgid "Symbol last price label"
 msgstr "品种最新价标签"
 
@@ -7568,14 +7660,17 @@ msgstr "品种图标"
 msgid "Symbol or formula, e.g. BTCUSDT, AAPL, BTCUSDT/ETHUSDT"
 msgstr "品种或公式，如 BTCUSDT、AAPL、BTCUSDT/ETHUSDT"
 
-msgid "Symbol search"
-msgstr "品种搜索"
-
 msgid "Symbol search (start typing anywhere)"
 msgstr "品种搜索（随处直接输入）"
 
+msgid "Symbol search"
+msgstr "品种搜索"
+
 msgid "Symbol watermark"
 msgstr "品种水印"
+
+msgid "Symbol"
+msgstr "品种"
 
 msgid "Symbols"
 msgstr "品种"
@@ -7643,14 +7738,14 @@ msgstr "教师节"
 msgid "Technicals"
 msgstr "技术面"
 
-msgid "Teeth"
-msgstr "齿线"
-
 msgid "Teeth Length"
 msgstr "齿线长度"
 
 msgid "Teeth Offset"
 msgstr "齿线偏移"
+
+msgid "Teeth"
+msgstr "齿线"
 
 msgid "Tehran"
 msgstr "德黑兰"
@@ -7658,17 +7753,17 @@ msgstr "德黑兰"
 msgid "Telegram"
 msgstr ""
 
-msgid "Template"
-msgstr "模板"
-
 msgid "Template  {0}"
 msgstr "模板  {0}"
 
-msgid "Templates"
+msgid "Template"
 msgstr "模板"
 
 msgid "Templates that keep the text"
 msgstr "保留文字的模板"
+
+msgid "Templates"
+msgstr "模板"
 
 msgid "Temporary help, yearly"
 msgstr "临时工，同比"
@@ -7676,16 +7771,16 @@ msgstr "临时工，同比"
 msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
 msgstr "在上一次会议确认之前为暂定。2027年10月是无决定的会议。"
 
-msgid "Text"
-msgstr "文字"
-
 msgid "Text on lines and boxes"
 msgstr "线条和矩形上的文字"
 
-msgid "Thanksgiving"
-msgstr "感恩节"
+msgid "Text"
+msgstr "文字"
 
 msgid "Thanksgiving Day"
+msgstr "感恩节"
+
+msgid "Thanksgiving"
 msgstr "感恩节"
 
 #, message
@@ -7941,11 +8036,11 @@ msgstr "更简明的持仓"
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "方块显示常规时段。悬停可查看延长时段价格。"
 
-msgid "Time"
-msgstr "时间"
-
 msgid "Time Weighted Average Price"
 msgstr "时间加权平均价"
+
+msgid "Time"
+msgstr "时间"
 
 msgid "Timed out"
 msgstr "超时"
@@ -7989,20 +8084,17 @@ msgstr "明天"
 msgid "Tone"
 msgstr "提示音"
 
-msgid "Top"
-msgstr "顶部"
-
 msgid "Top 150"
 msgstr "前 150"
 
-msgid "Toronto"
-msgstr "多伦多"
+msgid "Top"
+msgstr "顶部"
 
 msgid "Toronto Stock Exchange"
 msgstr ""
 
-msgid "Total"
-msgstr "合计"
+msgid "Toronto"
+msgstr "多伦多"
 
 msgid "Total P&L"
 msgstr "总盈亏"
@@ -8013,11 +8105,11 @@ msgstr "未平仓交易总数"
 msgid "Total trades"
 msgstr "交易总数"
 
+msgid "Total"
+msgstr "合计"
+
 msgid "TradFi"
 msgstr ""
-
-msgid "Trade"
-msgstr "交易"
 
 msgid "Trade #"
 msgstr "交易编号"
@@ -8034,17 +8126,20 @@ msgstr "交易连线"
 msgid "Trade {0} · {1}"
 msgstr "交易 {0} · {1}"
 
+msgid "Trade"
+msgstr "交易"
+
 msgid "Traded"
 msgstr "成交"
-
-msgid "Trades"
-msgstr "交易"
 
 msgid "Trades analysis"
 msgstr "交易分析"
 
 msgid "Trades on chart"
 msgstr "图表上的交易"
+
+msgid "Trades"
+msgstr "交易"
 
 msgid "Trading Sessions"
 msgstr "交易时段"
@@ -8076,17 +8171,17 @@ msgstr "交易数"
 msgid "Treasury cash account"
 msgstr "财政部现金账户"
 
-msgid "Trend"
-msgstr "趋势"
-
 msgid "Trend Strength Index"
 msgstr "趋势强度指数"
+
+msgid "Trend line tools"
+msgstr "趋势线工具"
 
 msgid "Trend line"
 msgstr "趋势线"
 
-msgid "Trend line tools"
-msgstr "趋势线工具"
+msgid "Trend"
+msgstr "趋势"
 
 msgid "Trend-based fib extension"
 msgstr "趋势斐波那契扩展"
@@ -8148,14 +8243,14 @@ msgstr "在图表设置中打开盘前和盘后。现在也可来自 Interactive
 msgid "Turn the price scale upside down from its right-click menu, or with Alt I."
 msgstr "通过价格刻度的右键菜单或 Alt I 将其上下翻转。"
 
-msgid "Turnover"
-msgstr "成交额"
-
 msgid "Turnover (est.)"
 msgstr "成交额（估算）"
 
 msgid "Turnover on the Volume indicator"
 msgstr "成交量指标显示成交额"
+
+msgid "Turnover"
+msgstr "成交额"
 
 #, message
 msgid "Twelve Data daily credit limit reached (800/day on Basic, resets at midnight UTC). Stored daily bars remain available offline."
@@ -8185,9 +8280,6 @@ msgstr "新增两家加密货币交易所，免费实时：图表、自选价格
 msgid "Two years of empty chart ahead"
 msgstr "前方两年的空白图表"
 
-msgid "Type"
-msgstr "类型"
-
 msgid "Type a horizontal line's price in its toolbar, or any drawing's points under Coordinates, with a calendar for the date."
 msgstr "在工具栏中输入水平线的价格，或在坐标中输入任何绘图的点，日期可用日历选择。"
 
@@ -8208,17 +8300,23 @@ msgstr ""
 msgid "Type anywhere"
 msgstr "随处输入"
 
+msgid "Type"
+msgstr "类型"
+
 msgid "UO"
 msgstr ""
 
 msgid "US Markets"
 msgstr "美国市场"
 
-msgid "US Treasury"
-msgstr "美国财政部"
-
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:），联邦总账、TGA 现金和预算（FD:）及近期投标，以及本地推导的 NY Fed 下行概率（NYFED:REC_PROB）；CME FedWatch、ICE MOVE 和 Cboe put/call 仍为手动或需许可"
+
+msgid "US Treasury yield curve · FRED (H.15)"
+msgstr ""
+
+msgid "US Treasury"
+msgstr "美国财政部"
 
 msgid "US crude stocks, barrels"
 msgstr "美国原油库存，桶"
@@ -8244,6 +8342,9 @@ msgstr "美国大盘股"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US macro · FRED (official releases)"
+msgstr ""
+
 msgid "US recessions"
 msgstr "美国衰退期"
 
@@ -8256,17 +8357,17 @@ msgstr "美国，扣除通胀"
 msgid "USA"
 msgstr "美国"
 
-msgid "USDC"
-msgstr ""
-
 msgid "USDC share of stablecoins"
 msgstr "USDC占稳定币比例"
 
-msgid "USDT"
+msgid "USDC"
 msgstr ""
 
 msgid "USDT share of stablecoins"
 msgstr "USDT占稳定币比例"
+
+msgid "USDT"
+msgstr ""
 
 msgid "Ultimate Oscillator"
 msgstr "终极震荡指标"
@@ -8292,20 +8393,17 @@ msgstr "英国，政策利率"
 msgid "United States"
 msgstr "美国"
 
-msgid "Unrealized"
-msgstr "未实现"
-
 msgid "Unrealized profit (NUPL)"
 msgstr "未实现利润 (NUPL)"
+
+msgid "Unrealized"
+msgstr "未实现"
 
 msgid "Until I stop it"
 msgstr "直到我停止"
 
 msgid "Untitled"
 msgstr "未命名"
-
-msgid "Up"
-msgstr "上"
 
 msgid "Up / down"
 msgstr "上 / 下"
@@ -8316,6 +8414,9 @@ msgstr "上升趋势"
 msgid "Up volume"
 msgstr "上涨成交量"
 
+msgid "Up"
+msgstr "上"
+
 msgid "Up/Down"
 msgstr "上/下"
 
@@ -8325,11 +8426,14 @@ msgstr "涨跌配色"
 msgid "UpDown Length"
 msgstr "涨跌长度"
 
-msgid "Upcoming"
-msgstr "即将到来"
-
 msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr "FRED 即将发布的美国数据，在经济条旁边"
+
+msgid "Upcoming US releases · FRED calendar"
+msgstr ""
+
+msgid "Upcoming"
+msgstr "即将到来"
 
 msgid "Update available"
 msgstr "有可用更新"
@@ -8356,17 +8460,11 @@ msgstr "用当前屏幕更新"
 msgid "Updated {file} on the chart."
 msgstr "已更新图表上的 {file}。"
 
-msgid "Updates"
-msgstr "更新"
-
 msgid "Updates that don't get stuck"
 msgstr "不会卡住的更新"
 
-msgid "Upper"
-msgstr "上轨"
-
-msgid "Upper Band"
-msgstr "上轨"
+msgid "Updates"
+msgstr "更新"
 
 msgid "Upper Band #1"
 msgstr "上轨 1"
@@ -8376,6 +8474,9 @@ msgstr "上轨 2"
 
 msgid "Upper Band #3"
 msgstr "上轨 3"
+
+msgid "Upper Band"
+msgstr "上轨"
 
 msgid "Upper color"
 msgstr "上方颜色"
@@ -8391,6 +8492,9 @@ msgstr "上轨乘数"
 
 msgid "Upper offset"
 msgstr "上轨偏移"
+
+msgid "Upper"
+msgstr "上轨"
 
 #, message
 msgid "Upstox doesn't list {0}."
@@ -8475,20 +8579,17 @@ msgstr ""
 msgid "VIX"
 msgstr ""
 
-msgid "VWAP"
-msgstr ""
-
 msgid "VWAP Settings"
 msgstr "VWAP 设置"
+
+msgid "VWAP"
+msgstr ""
 
 msgid "VWMA"
 msgstr ""
 
 msgid "Valuation"
 msgstr "估值"
-
-msgid "Value"
-msgstr "数值"
 
 msgid "Value area down"
 msgstr "价值区下跌"
@@ -8498,6 +8599,9 @@ msgstr "价值区上涨"
 
 msgid "Value area volume %"
 msgstr "价值区成交量 %"
+
+msgid "Value"
+msgstr "数值"
 
 msgid "Values"
 msgstr "数值"
@@ -8541,14 +8645,11 @@ msgstr "显示顺序和各周期的可见性"
 msgid "Vol {0}"
 msgstr "成交量 {0}"
 
-msgid "Volatility"
-msgstr "波动率"
-
 msgid "Volatility Stop"
 msgstr "波动率止损"
 
-msgid "Volume"
-msgstr "成交量"
+msgid "Volatility"
+msgstr "波动率"
 
 msgid "Volume MA"
 msgstr "成交量均线"
@@ -8568,14 +8669,17 @@ msgstr "成交量加权移动平均线"
 msgid "Volume leaders"
 msgstr "成交量榜"
 
+msgid "Volume"
+msgstr "成交量"
+
 msgid "Vortex Indicator"
 msgstr "涡旋指标"
 
-msgid "WMA"
-msgstr ""
-
 msgid "WMA Length"
 msgstr "WMA 长度"
+
+msgid "WMA"
+msgstr ""
 
 msgid "WTI crude"
 msgstr "WTI原油"
@@ -8610,11 +8714,11 @@ msgstr "华沙"
 msgid "Washington's Birthday"
 msgstr "华盛顿诞辰"
 
-msgid "Watch"
-msgstr "监视"
-
 msgid "Watch my mobile alerts while the computer is off"
 msgstr "电脑关机时查看我的移动警报"
+
+msgid "Watch"
+msgstr "监视"
 
 msgid "Watcher URL"
 msgstr "watcher URL"
@@ -8634,11 +8738,11 @@ msgstr "自选列表"
 msgid "Weakening"
 msgstr "转弱"
 
-msgid "Webhook"
-msgstr "Webhook"
-
 msgid "Webhook URL"
 msgstr "Webhook URL"
+
+msgid "Webhook"
+msgstr "Webhook"
 
 msgid "Wed"
 msgstr "周三"
@@ -8649,20 +8753,20 @@ msgstr "星期三"
 msgid "Week"
 msgstr "周"
 
-msgid "Weekly"
-msgstr "每周"
-
 msgid "Weekly economic index"
 msgstr "每周经济指数"
 
 msgid "Weekly hours"
 msgstr "每周工时"
 
-msgid "Weeks"
-msgstr "周"
+msgid "Weekly"
+msgstr "每周"
 
 msgid "Weeks unemployed, average"
 msgstr "失业周数，平均"
+
+msgid "Weeks"
+msgstr "周"
 
 msgid "Weight"
 msgstr "权重"
@@ -8796,11 +8900,11 @@ msgstr "工作区 8"
 msgid "Workspace 9"
 msgstr "工作区 9"
 
-msgid "Workspaces"
-msgstr "工作区"
-
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "工作区就像浏览器的标签页：每个都有自己的布局和绘图。新工作区从空白开始，自动保存可在布局菜单中关闭。"
+
+msgid "Workspaces"
+msgstr "工作区"
 
 msgid "World and commodities"
 msgstr "全球与大宗商品"
@@ -8891,11 +8995,11 @@ msgstr "日元"
 msgid "Yes, reset"
 msgstr "是，重置"
 
-msgid "Yield"
-msgstr "收益率"
-
 msgid "Yield curves"
 msgstr "收益率曲线"
+
+msgid "Yield"
+msgstr "收益率"
 
 msgid "Your Fib levels and drawing templates"
 msgstr "自定义 Fib 价位和绘图模板"
@@ -8945,11 +9049,11 @@ msgstr "你的自选、布局、绘图、警报和脚本都会保留。"
 msgid "Youth unemployment"
 msgstr "青年失业率"
 
-msgid "Zero"
-msgstr "零"
-
 msgid "Zero Line"
 msgstr "零线"
+
+msgid "Zero"
+msgstr "零"
 
 msgid "Zig Zag"
 msgstr "之字转向"
@@ -8957,11 +9061,11 @@ msgstr "之字转向"
 msgid "Zinc, $ a tonne"
 msgstr "锌，$/吨"
 
-msgid "Zoom in"
-msgstr "放大"
-
 msgid "Zoom in (drag a range)"
 msgstr "放大（拖选范围）"
+
+msgid "Zoom in"
+msgstr "放大"
 
 msgid "Zoom on the scales"
 msgstr "在坐标轴上缩放"
@@ -8971,6 +9075,16 @@ msgstr "苏黎世"
 
 msgid "[Ln {l}]"
 msgstr "[第 {l} 行]"
+
+#, message
+msgid "\"{0}\" isn't an email address."
+msgstr "“{0}”不是有效的邮箱地址。"
+
+msgid "\nSurprise {0}{1}%"
+msgstr "\n超预期 {0}{1}%"
+
+msgid "\nVol {0}"
+msgstr "\n成交量 {0}"
 
 msgid "above"
 msgstr "高于"
@@ -9011,10 +9125,10 @@ msgstr "仅日期，未给出时间"
 msgid "delay unknown"
 msgstr ""
 
-msgid "delayed"
+msgid "delayed ~{min} min"
 msgstr ""
 
-msgid "delayed ~{min} min"
+msgid "delayed"
 msgstr ""
 
 msgid "e.g. Nifty Auto"
@@ -9053,20 +9167,26 @@ msgstr "一分钟内"
 msgid "in use"
 msgstr "使用中"
 
-msgid "in {0}"
-msgstr "{0}后"
-
 msgid "in {0} h {1} min"
 msgstr "{0} 小时 {1} 分钟后"
 
 msgid "in {0} weeks"
 msgstr "{0} 周后"
 
+msgid "in {0}"
+msgstr "{0}后"
+
 msgid "in {m} min"
 msgstr "{m} 分钟后"
 
 msgid "in {n} days"
 msgstr "{n} 天后"
+
+msgid "last sync failed: {e}"
+msgstr "上次同步失败：{e}"
+
+msgid "last sync {date}"
+msgstr "上次同步 {date}"
 
 msgid "log"
 msgstr "对数"
@@ -9095,6 +9215,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rows: {n}"
+msgstr "行数：{n}"
+
 msgid "sell"
 msgstr "卖出"
 
@@ -9115,12 +9238,6 @@ msgstr "较 SMA 50 %"
 
 msgid "yearly change calculated here"
 msgstr "同比在此计算"
-
-msgid "{0}\nNo new price for {1}"
-msgstr "{0}\n已有 {1} 没有新价格"
-
-msgid "{0}\n{1}% of the map\n{2}: {3}"
-msgstr "{0}\n占地图 {1}%\n{2}：{3}"
 
 msgid "{0}  Add a watchlist"
 msgstr "{0}  添加自选列表"
@@ -9198,11 +9315,11 @@ msgstr "剩余{0}"
 msgid "{0} min"
 msgstr "{0} 分钟"
 
-msgid "{0} more"
-msgstr "另外 {0} 个"
-
 msgid "{0} more trades"
 msgstr "另有 {0} 笔交易"
+
+msgid "{0} more"
+msgstr "另外 {0} 个"
 
 msgid "{0} per contract"
 msgstr "每张合约 {0}"
@@ -9220,9 +9337,6 @@ msgstr "{0} 较上年"
 msgid "{0} starts at {1}"
 msgstr "{0}从 {1} 起"
 
-msgid "{0} symbols"
-msgstr "{0} 个品种"
-
 #, message
 msgid "{0} symbols in {took}."
 msgstr "{took} 内 {0} 个品种。"
@@ -9230,6 +9344,9 @@ msgstr "{took} 内 {0} 个品种。"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} 内 {0} 个品种，{1} 个无法运行。"
+
+msgid "{0} symbols"
+msgstr "{0} 个品种"
 
 msgid "{0} up"
 msgstr "{0} 上涨"
@@ -9277,6 +9394,12 @@ msgstr "{0}，基点 {1}。"
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}：Yahoo 已没有此品种，可能已更名或退市。按最后价格计算。可通过“编辑”替换。"
 
+msgid "{0}\nNo new price for {1}"
+msgstr "{0}\n已有 {1} 没有新价格"
+
+msgid "{0}\n{1}% of the map\n{2}: {3}"
+msgstr "{0}\n占地图 {1}%\n{2}：{3}"
+
 msgid "{0}d ago"
 msgstr "{0} 天前"
 
@@ -9316,6 +9439,9 @@ msgstr "{combos} 种组合太多，无法全部尝试。请使用随机或贝叶
 msgid "{count} others"
 msgstr "其他 {count} 个"
 
+msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
+msgstr "{date} · {desc} · 最高收益率 {high_yield} · bid-to-cover {bid_to_cover}"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} 中已有 {0}。"
@@ -9350,6 +9476,9 @@ msgstr "{file} 不是脚本"
 #, message
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} 不在脚本文件夹中"
+
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "正常 {good} · 失败 {bad} · 待查看 {warn} · 无密钥 {none}"
 
 msgid "{here} and above"
 msgstr "{here} 及以上"
@@ -9387,14 +9516,14 @@ msgstr "{mm}分钟"
 msgid "{m} min ago"
 msgstr "{m}分钟前"
 
-msgid "{m} minutes"
-msgstr "{m}分钟"
-
 msgid "{m} minutes after"
 msgstr "{m}分钟后"
 
 msgid "{m} minutes before the event"
 msgstr "日程前{m}分钟"
+
+msgid "{m} minutes"
+msgstr "{m}分钟"
 
 #, message
 msgid "{name} is limiting requests. Trying again in {min} min."
@@ -9469,11 +9598,11 @@ msgstr "{shown} 尚无存储数据。应用会自行下载（FRED、BGeometrics�
 msgid "{shown} of {total} sources"
 msgstr ""
 
-msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
-msgstr "{sign}{0} ({1})\n{bars} 根K线，{2} · {3}°"
-
 msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
 msgstr "{sign}{0} ({1}) {sign}{2}\n{nb} 根 K 线，{time}"
+
+msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
+msgstr "{sign}{0} ({1})\n{bars} 根K线，{2} · {3}°"
 
 msgid "{sign}{n} bp"
 msgstr "{sign}{n} 个基点"
@@ -9535,3 +9664,6 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR隔夜"
+
+msgid "← Home"
+msgstr "← 主页"

@@ -52,6 +52,7 @@ pub mod okx;
 pub mod onchain;
 pub mod overview;
 mod pricefeed;
+pub mod probe;
 pub mod provider;
 pub mod registry;
 pub mod resample;

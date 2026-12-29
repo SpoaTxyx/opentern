@@ -2,6 +2,16 @@
 
 ## Sin publicar
 
+- **Noticias oficiales en Investigación**: una página nueva
+  reúne los titulares de la Reserva Federal, el BCE y la CNMV
+  por días: comunicados, discursos y lo que publican las
+  empresas españolas cotizadas, con la información
+  privilegiada destacada. Un clic abre la página oficial. Se
+  consultan cada 15 minutos con la aplicación abierta; la CNMV
+  solo sirve la sesión en curso, así que los días anteriores
+  son los que se hayan guardado. Los avisos diarios de
+  recompra de acciones están ocultos hasta marcar su casilla.
+
 - **Dos niveles de pestañas arriba**: la primera fila tiene
   Inicio, Investigación y Gráficos; la segunda, las ventanas
   de la sección en la que estás. En Inicio: Resumen, Datos,
@@ -32,6 +42,22 @@
 - **Sincronizar ya no bloquea la base local**: copiar una serie
   diaria larga al esquema nuevo tardaba alrededor de medio minuto
   cada vez, y ahora es inmediato.
+
+- **Comprobar todas las fuentes**: en Ajustes → Proveedores de
+  datos, un botón pregunta una vez a cada fuente que usa la
+  aplicación y dice cuáles responden, de qué fecha es su último
+  dato y qué falla en las demás. El informe se copia o se guarda
+  en un archivo y no lleva claves, cuentas, direcciones, rutas ni
+  precios. A EODHD, BGeometrics y CryptoQuant no se les pregunta,
+  para no gastar su cuota gratuita: se muestra su última
+  sincronización.
+
+- **Eurostat y Banco de España vuelven a descargar**: las
+  series `ESTAT:` y `BDE:` no bajaban nada, porque la
+  aplicación pedía los datos en un formato que esos servicios
+  rechazan. También carga el balance semanal del BCE
+  (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
+  cuando responde despacio.
 
 - **La línea de amplitud se adapta al ancho**: con la
   ventana estrecha o la lista lateral abierta muestra solo
