@@ -3115,6 +3115,9 @@ msgstr "フィボナッチ・タイムゾーン"
 msgid "Fibonacci"
 msgstr "フィボナッチ"
 
+msgid "Figure"
+msgstr "結果"
+
 msgid "Fill"
 msgstr "塗り"
 
@@ -4907,6 +4910,9 @@ msgstr "ロゴを追加"
 msgid "More scripts run"
 msgstr "より多くのスクリプトが動作"
 
+msgid "More than twice its usual change"
+msgstr "通常の変化の2倍超"
+
 msgid "Mortgage rate, new loans"
 msgstr "住宅ローン金利、新規"
 
@@ -5415,6 +5421,9 @@ msgstr "無料枠を使わないため未確認 · 前回の同期 {date}"
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "無料枠を使わないため未確認 · 未同期"
+
+msgid "Not downloaded yet"
+msgstr "まだ取得していません"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6152,6 +6161,9 @@ msgstr "キーを押してください"
 msgid "Press release"
 msgstr "プレスリリース"
 
+msgid "Previous"
+msgstr "前回"
+
 msgid "Previous bar"
 msgstr "前の足"
 
@@ -6295,6 +6307,9 @@ msgstr "歳入の対GDP比"
 
 msgid "Public spending to GDP"
 msgstr "歳出の対GDP比"
+
+msgid "Published"
+msgstr "発表済み"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "ニューヨーク連銀がニューヨーク時間の午前9時ごろ、前営業日分を公表します。"
@@ -8538,6 +8553,9 @@ msgstr "米国30年"
 msgid "US 5 years"
 msgstr "米国5年"
 
+msgid "US GDP"
+msgstr "米国GDP"
+
 msgid "US Markets"
 msgstr "米国市場"
 
@@ -8547,8 +8565,20 @@ msgstr "米財務省"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション、ローカルで算出した NY Fed の景気後退確率（NYFED:REC_PROB）。CME FedWatch、ICE MOVE、Cboe put/call は手動またはライセンス制のままです"
 
+msgid "US bank lending survey"
+msgstr "米国の銀行融資調査"
+
 msgid "US cities"
 msgstr "米国の都市"
+
+msgid "US construction spending"
+msgstr "米国の建設支出"
+
+msgid "US consumer credit"
+msgstr "米国の消費者信用"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "米国の消費者マインド (ミシガン)"
 
 msgid "US crude stocks, barrels"
 msgstr "米国の原油在庫、バレル"
@@ -8556,14 +8586,47 @@ msgstr "米国の原油在庫、バレル"
 msgid "US distillate stocks, barrels"
 msgstr "米国の留出油在庫、バレル"
 
+msgid "US durable goods and factory orders"
+msgstr "米国の耐久財と製造業受注"
+
+msgid "US existing home sales"
+msgstr "米国の中古住宅販売"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "米国の数値はFREDから、無料キーで取得します。"
+
+msgid "US foreign trade"
+msgstr "米国の貿易"
+
 msgid "US gasoline stocks, barrels"
 msgstr "米国のガソリン在庫、バレル"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "米国の住宅価格 (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "米国の住宅着工"
+
+msgid "US import prices"
+msgstr "米国の輸入物価"
+
+msgid "US income and spending (PCE)"
+msgstr "米国の所得と支出 (PCE)"
 
 msgid "US index futures"
 msgstr "米国株価指数先物"
 
+msgid "US industrial production"
+msgstr "米国の鉱工業生産"
+
 msgid "US inflation (CPI)"
 msgstr "米国のインフレ（CPI）"
+
+msgid "US job openings (JOLTS)"
+msgstr "米国の求人件数 (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "米国の失業保険申請"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "米国の雇用報告（Employment Situation）"
@@ -8574,8 +8637,20 @@ msgstr "米国大型株"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "米国の通貨供給量"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "米国の全米活動 (シカゴ連銀)"
+
+msgid "US new home sales"
+msgstr "米国の新築住宅販売"
+
 msgid "US recessions"
 msgstr "米国の景気後退"
+
+msgid "US retail sales"
+msgstr "米国の小売売上高"
 
 msgid "US states"
 msgstr "米国の州"
@@ -8777,6 +8852,9 @@ msgstr "コンピューターのプロキシを使用中: {u}"
 #, message
 msgid "Using {0}."
 msgstr "{0}を使用中。"
+
+msgid "Usual change"
+msgstr "通常の変化"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "通常時間のみ：祝日は含まれません"
