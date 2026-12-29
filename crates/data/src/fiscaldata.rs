@@ -347,8 +347,8 @@ pub struct Auction {
     pub date: String,
     /// Term and type as Treasury writes it (`10-Year Note`).
     pub desc: String,
-    /// High (stop-out) yield, percent. Notes, bonds and TIPS
-    /// only; bills report a discount rate instead.
+    /// High (stop-out) yield, percent. For bills, their
+    /// investment rate: the same yield on a coupon basis.
     pub high_yield: Option<f64>,
     /// Dollars bid per dollar accepted.
     pub bid_to_cover: Option<f64>,
@@ -361,7 +361,7 @@ pub struct Auction {
 pub fn auctions_url(today: &str) -> String {
     format!(
         "{BASE}/v1/accounting/od/treasury_securities_auctions_v2\
-         ?fields=comp_auction_close_date,security_type,security_desc,high_yield,bid_to_cover_ratio\
+         ?fields=comp_auction_close_date,security_type,security_desc,high_yield,investment_rate,bid_to_cover_ratio\
          &filter=comp_auction_close_date:lte:{today}\
          &sort=-comp_auction_close_date&page[size]=25&page[number]=1"
     )
@@ -379,7 +379,9 @@ pub fn parse_auctions(v: &serde_json::Value) -> Vec<Auction> {
             if desc.is_empty() {
                 return None;
             }
-            let high_yield = provider::num(&row["high_yield"]).filter(|n| n.is_finite());
+            let high_yield = ["high_yield", "investment_rate"]
+                .iter()
+                .find_map(|k| provider::num(&row[*k]).filter(|n| n.is_finite()));
             let bid_to_cover = provider::num(&row["bid_to_cover_ratio"]).filter(|n| n.is_finite());
             // Announced, not yet settled: no results to show.
             if high_yield.is_none() && bid_to_cover.is_none() {
@@ -498,7 +500,7 @@ mod tests {
                 {"comp_auction_close_date":"2026-12-23","security_type":"Note",
                  "security_desc":"5-Year Note","high_yield":"4.010","bid_to_cover_ratio":"2.31"},
                 {"comp_auction_close_date":"2026-12-22","security_type":"Bill",
-                 "security_desc":"13-Week Bill","high_yield":"null","bid_to_cover_ratio":"2.85"},
+                 "security_desc":"13-Week Bill","high_yield":"null","investment_rate":"4.313","bid_to_cover_ratio":"2.85"},
                 {"comp_auction_close_date":"2026-12-29","security_type":"Note",
                  "security_desc":"10-Year Note","high_yield":"null","bid_to_cover_ratio":"null"}
             ]}"#,
@@ -508,7 +510,7 @@ mod tests {
         assert_eq!(got.len(), 2);
         assert_eq!(got[0].desc, "5-Year Note");
         assert_eq!(got[0].high_yield, Some(4.01));
-        assert_eq!(got[1].high_yield, None);
+        assert_eq!(got[1].high_yield, Some(4.313));
         assert_eq!(got[1].bid_to_cover, Some(2.85));
         assert!(parse_auctions(&serde_json::json!({})).is_empty());
     }
