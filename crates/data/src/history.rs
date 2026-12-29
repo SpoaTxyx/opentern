@@ -2927,16 +2927,19 @@ impl FredSeries {
                     t.label(),
                     t.formula()
                 ),
-                None => format!(
-                    "{shown} has no stored data yet. The app downloads it by itself \
-                     (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
-                     Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
+                None if needs_key(base.exchange()) => format!(
+                    "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
                 ),
+                None => format!("{shown} has no data yet. It downloads by itself; the first time takes a few minutes."),
             }));
         }
         Ok(bars)
     }
+}
+
+/// The stored sources that download nothing without the user's own key.
+fn needs_key(exchange: &str) -> bool {
+    matches!(exchange, "FRED" | "BGEO" | "EIA" | "CQ")
 }
 
 impl Provider for FredSeries {

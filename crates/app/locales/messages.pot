@@ -3454,6 +3454,9 @@ msgstr ""
 msgid "Executives"
 msgstr ""
 
+msgid "Executives' purchases and sales"
+msgstr ""
+
 msgid "Existing home sales"
 msgstr ""
 
@@ -3642,6 +3645,9 @@ msgid "Figure"
 msgstr ""
 
 msgid "Filed {date}: open it on the SEC's site"
+msgstr ""
+
+msgid "Filings and executives' trades"
 msgstr ""
 
 msgid "Fill"
@@ -9690,6 +9696,9 @@ msgstr ""
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr ""
 
+msgid "The company's filings"
+msgstr ""
+
 msgid "The curve downloads by itself, no key needed"
 msgstr ""
 
@@ -11463,6 +11472,9 @@ msgstr ""
 msgid "{0} bars aren't available for {1}."
 msgstr ""
 
+msgid "{0} bought {1}"
+msgstr ""
+
 msgid "{0} contracts"
 msgstr ""
 
@@ -11542,6 +11554,9 @@ msgid "{0} since a year earlier"
 msgstr ""
 
 msgid "{0} since {1}"
+msgstr ""
+
+msgid "{0} sold {1}"
 msgstr ""
 
 msgid "{0} starts at {1}"
@@ -11817,11 +11832,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr ""
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"

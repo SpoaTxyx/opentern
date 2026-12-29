@@ -3454,6 +3454,9 @@ msgstr "Führungskraft"
 msgid "Executives"
 msgstr "Führung"
 
+msgid "Executives' purchases and sales"
+msgstr "Käufe und Verkäufe der Führungskräfte"
+
 msgid "Existing home sales"
 msgstr "Verkäufe bestehender Häuser"
 
@@ -3643,6 +3646,9 @@ msgstr "Wert"
 
 msgid "Filed {date}: open it on the SEC's site"
 msgstr "Eingereicht am {date}: auf der SEC-Website öffnen"
+
+msgid "Filings and executives' trades"
+msgstr "Meldungen und Geschäfte der Führungskräfte"
 
 msgid "Fill"
 msgstr "Füllung"
@@ -9690,6 +9696,9 @@ msgstr "Der Chart lädt neu, wenn du dort speicherst"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "Die Farbauswahl hat einen Tab Benutzerdefiniert: Spektrum, Farbtonleiste sowie Hex und RGB."
 
+msgid "The company's filings"
+msgstr "Die Meldungen des Unternehmens"
+
 msgid "The curve downloads by itself, no key needed"
 msgstr "Die Kurve lädt von selbst, ohne Schlüssel"
 
@@ -11463,6 +11472,9 @@ msgstr "{0}-Balken sind für dieses Symbol nicht verfügbar."
 msgid "{0} bars aren't available for {1}."
 msgstr "{0}-Balken sind für {1} nicht verfügbar."
 
+msgid "{0} bought {1}"
+msgstr "{0} kaufte {1}"
+
 msgid "{0} contracts"
 msgstr "{0} Kontrakte"
 
@@ -11543,6 +11555,9 @@ msgstr "{0} seit dem Vorjahr"
 
 msgid "{0} since {1}"
 msgstr "{0} seit {1}"
+
+msgid "{0} sold {1}"
+msgstr "{0} verkaufte {1}"
 
 msgid "{0} starts at {1}"
 msgstr "{0} beginnt bei {1}"
@@ -11817,12 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} Zeilen bereit, {bad} fehlerhafte Zeilen"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} hat noch keine Punkte: Die Transformation {0} wird lokal aus {base_id} berechnet und braucht genug gespeicherte Historie ({1}). Die App lädt die Ursprungsreihe selbst herunter; braucht ihre Quelle einen kostenlosen Schlüssel, füge ihn unter Einstellungen → Datenanbieter hinzu."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} hat noch keine Daten. Der Download läuft von selbst, sobald dein kostenloser Schlüssel unter Einstellungen → Datenanbieter steht."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} hat noch keine Daten. Der Download läuft von selbst; beim ersten Mal dauert er einige Minuten."
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} hat noch keine Punkte: Die Transformation {0} wird lokal aus {base_id} berechnet und braucht genug gespeicherte Historie ({1}). Die App lädt die Ursprungsreihe selbst herunter; braucht ihre Quelle einen kostenlosen Schlüssel, füge ihn unter Einstellungen → Datenanbieter hinzu."
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -32,7 +32,7 @@ pub struct State {
 }
 
 /// "COOK TIMOTHY D" as people write it: capitals only at the start.
-fn person(s: &str) -> String {
+pub(crate) fn person(s: &str) -> String {
     if s.chars().any(char::is_lowercase) {
         return s.to_string();
     }
@@ -47,7 +47,7 @@ fn person(s: &str) -> String {
 }
 
 /// What they are in the company. A post is as filed, in English.
-fn role(x: &Trade) -> String {
+pub(crate) fn role(x: &Trade) -> String {
     // What some write in the box when the post is in a note.
     let given = x.title.trim();
     if !given.is_empty() && !given.eq_ignore_ascii_case("see remarks") {
@@ -63,7 +63,7 @@ fn role(x: &Trade) -> String {
 }
 
 /// What a filing is, in plain words: its form, and an 8-K's subject.
-fn about(f: &Filing) -> String {
+pub(crate) fn about(f: &Filing) -> String {
     let form = match f.form.as_str() {
         "8-K" => {
             let subject = |code: &str| {
@@ -115,7 +115,7 @@ fn about(f: &Filing) -> String {
     tr(form).to_string()
 }
 
-fn dollars(v: f64) -> String {
+pub(crate) fn dollars(v: f64) -> String {
     format!("${}", crate::format::compact(v))
 }
 
@@ -599,5 +599,50 @@ mod tests {
         for want in ["Example Corp", "Doe Jane Q", "$20K", "1 / 0"] {
             assert!(texts.iter().any(|x| x == want), "{want} in {texts:?}");
         }
+    }
+
+    #[test]
+    fn an_alert_tells_the_next_filing() {
+        let mut d = Driver::new("filings-alert");
+        let folder = company::folder(&d.dir).join("filings");
+        std::fs::create_dir_all(&folder).unwrap();
+        let mut f = Filings {
+            cik: 7,
+            ..Default::default()
+        };
+        let keep = |f: &Filings| std::fs::write(folder.join("CIK0000000007.json"), filings::to_json(f)).unwrap();
+        keep(&f);
+        use crate::filing_alerts::{What, series};
+        let id = series(7, What::Both);
+        let on = opentern_engine::alerts::Coverage::PcOnly;
+        d.app.open_series_alert_dialog(&id, "Example Corp", None, on);
+        d.texts();
+        let texts = d.texts();
+        for want in ["Example Corp", "Filings and executives' trades", "Every time"] {
+            assert!(texts.iter().any(|x| x == want), "{want} in {texts:?}");
+        }
+        d.app.modal = None;
+        d.app.save_alert(opentern_engine::alerts::Alert {
+            condition: opentern_engine::alerts::Condition::NewValue {
+                series: id,
+                label: "Example Corp".into(),
+                coverage: on,
+            },
+            freq: opentern_engine::alerts::Freq::OncePerBar,
+            ..Default::default()
+        });
+        let alert = d.app.alerts.list[0].0.id;
+        d.wait(|a| a.store.value(&format!("filings_seen:{alert}")).is_some());
+        f.latest = vec![Filing {
+            form: "8-K".into(),
+            date: "2026-12-01".into(),
+            items: "2.02,9.01".into(),
+            url: "u".into(),
+        }];
+        keep(&f);
+        d.app.alerts.filings = Default::default();
+        d.wait(|a| !a.alerts.log.is_empty());
+        assert_eq!(d.app.alerts.log[0].message, "Results (8-K)");
+        assert_eq!(d.app.alerts.log.len(), 1);
     }
 }

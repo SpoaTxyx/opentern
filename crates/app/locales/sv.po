@@ -3454,6 +3454,9 @@ msgstr "Chef"
 msgid "Executives"
 msgstr "Ledning"
 
+msgid "Executives' purchases and sales"
+msgstr "Ledningens köp och försäljningar"
+
 msgid "Existing home sales"
 msgstr "Sålda befintliga bostäder"
 
@@ -3643,6 +3646,9 @@ msgstr "Utfall"
 
 msgid "Filed {date}: open it on the SEC's site"
 msgstr "Inlämnat {date}: öppna på SEC:s webbplats"
+
+msgid "Filings and executives' trades"
+msgstr "Rapporter och ledningens affärer"
 
 msgid "Fill"
 msgstr "Fyllning"
@@ -9690,6 +9696,9 @@ msgstr "Diagrammet laddas om när du sparar där"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "Färgväljaren har en flik Anpassad: ett spektrum, en nyansrad, och hex och RGB."
 
+msgid "The company's filings"
+msgstr "Bolagets rapporter"
+
 msgid "The curve downloads by itself, no key needed"
 msgstr "Kurvan hämtas av sig själv, ingen nyckel behövs"
 
@@ -11463,6 +11472,9 @@ msgstr "{0}-staplar finns inte för symbolen."
 msgid "{0} bars aren't available for {1}."
 msgstr "{0}-staplar finns inte för {1}."
 
+msgid "{0} bought {1}"
+msgstr "{0} köpte för {1}"
+
 msgid "{0} contracts"
 msgstr "{0} kontrakt"
 
@@ -11543,6 +11555,9 @@ msgstr "{0} på ett år"
 
 msgid "{0} since {1}"
 msgstr "{0} sedan {1}"
+
+msgid "{0} sold {1}"
+msgstr "{0} sålde för {1}"
 
 msgid "{0} starts at {1}"
 msgstr "{0} börjar vid {1}"
@@ -11817,12 +11832,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} rader redo, {bad} felaktiga rader"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} har inga data än. Nedladdningen sker av sig själv när din kostnadsfria nyckel finns i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} har inga data än. Nedladdningen sker av sig själv; första gången tar det några minuter."
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 msgid "{shown} of {total} sources"
 msgstr ""

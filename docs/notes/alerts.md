@@ -28,6 +28,18 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   (Google Play app can pass content through FCM), no delivery guarantee.
 - Not yet: Telegram as a second mobile channel (designed, later piece).
 
+## Companies' filings (`filing_alerts.rs`)
+
+- A `Condition::NewValue` on `SEC:<cik>:<ALL|FILINGS|TRADES>`, made from
+  the bell on Company → Executives, so lists, delivery and edits are the
+  series alerts'. `poll_series` skips them; `Alerts::poll_filings` (app and
+  daemon) asks the SEC every 10 min per company, one at a time, through
+  `filings::load_within`, so it shares the page's kept file.
+- What's been told is in the store (`filings_seen:<alert>`): the first look
+  only takes note. A trade counts if its day is 7 days before the alert
+  was made or later, or a notice that couldn't be read at first would come
+  as news. Computer only: the external watcher doesn't know the SEC.
+
 ## External watcher (Dec 2026, piece 2)
 - `watcher/` is a dependency-free Cloudflare Worker + D1 database the
   user deploys in their own free account (`watcher/README.md` is the

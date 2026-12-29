@@ -130,6 +130,8 @@ pub struct Alerts {
     series_watches: HashMap<i64, opentern_engine::alerts::SeriesWatch>,
     /// When series alerts were last checked against the local database.
     series_checked_ms: i64,
+    /// Alerts on companies' filings.
+    pub filings: crate::filing_alerts::Watch,
     /// When event alerts were last checked against the calendar.
     events_checked_ms: i64,
     tx: Option<Sender<Delivery>>,
@@ -495,6 +497,7 @@ impl Alerts {
             seen: HashMap::new(),
             series_watches: HashMap::new(),
             series_checked_ms: 0,
+            filings: Default::default(),
             events_checked_ms: 0,
             tx,
             delivery,
@@ -744,7 +747,8 @@ impl Alerts {
         let mut history = None;
         for i in 0..self.list.len() {
             let a = self.list[i].0.clone();
-            if !a.active || !a.condition.on_series() {
+            // Companies' filings aren't in the database: `poll_filings`.
+            if !a.active || !a.condition.on_series() || crate::filing_alerts::of(&a).is_some() {
                 continue;
             }
             if a.expired(now) {
@@ -783,6 +787,27 @@ impl Alerts {
         }
         fire.retain(|(i, _)| !self.external.suppressed(self.list[*i].0.id, now));
         fire
+    }
+
+    /// Checks the alerts on companies' filings (`dir`: where the SEC's
+    /// files are kept). Returns the ones that fire, with what's new.
+    pub fn poll_filings(
+        &mut self,
+        store: &mut opentern_core::Store,
+        dir: &std::path::Path,
+        demo: bool,
+    ) -> Vec<(usize, String)> {
+        if !self
+            .list
+            .iter()
+            .any(|(a, _)| a.active && crate::filing_alerts::of(a).is_some())
+        {
+            return Vec::new();
+        }
+        let all: Vec<Alert> = self.list.iter().map(|(a, _)| a.clone()).collect();
+        let told = self.filings.poll(store, &all, dir, demo, now_ms());
+        let at = |id: i64| self.list.iter().position(|(a, _)| a.id == id);
+        told.into_iter().filter_map(|(id, s)| Some((at(id)?, s))).collect()
     }
 
     /// Checks scheduled-event alerts against the calendar, at most
@@ -987,6 +1012,9 @@ pub(crate) fn condition(c: &Condition) -> String {
             label, op: o, value, ..
         } => {
             format!("{label} {} {}", op(o), num(*value))
+        }
+        Condition::NewValue { series, .. } if crate::filing_alerts::parse(series).is_some() => {
+            crate::filing_alerts::parse(series).map_or_else(String::new, |(_, w)| w.label().to_string())
         }
         Condition::NewValue { label, .. } => trf!("{label}: new value"),
         Condition::Stale { label, hours, .. } => {
@@ -1458,6 +1486,15 @@ impl App {
             self.notify_alert_fired(&f.name, &body, rings.then_some(id), (id, f.symbol.clone()));
             self.egui_ctx.request_repaint();
         }
+        // Companies' filings, asked for in the background.
+        let sec = opentern_data::company::folder(self.history_path().parent().unwrap_or(std::path::Path::new(".")));
+        for (i, news) in self.alerts.poll_filings(&mut self.store, &sec, self.demo) {
+            let f = self.alerts.fire(&mut self.store, i, f64::NAN, news.clone(), None);
+            let id = self.alerts.list[i].0.id;
+            let rings = self.alerts.list[i].0.sound;
+            self.notify_alert_fired(&f.name, &news, rings.then_some(id), (id, f.symbol.clone()));
+            self.egui_ctx.request_repaint();
+        }
         // Scheduled macro events, on their own timer.
         for (i, occurrence) in self.alerts.poll_events(&mut self.store) {
             let (label, shown, source) = crate::macro_events::label_source(&self.alerts.list[i].0.condition)
@@ -1696,11 +1733,17 @@ impl App {
                     let one = format!("{} {}: {}", crate::icons::ph::WARNING, tr(&f.channel), trm(&f.reason));
                     if more > 0 { format!("{one} +{more}") } else { one }
                 });
-                let (line, c) = match (self.alerts.watcher.error(a.id), failed) {
+                let (line, c) = match (self.alerts.watcher.error(a.id).or(self.alerts.filings.error(a)), failed) {
                     (Some(e), _) if a.active => (trm(e).into_owned(), t.warn),
                     // A way of telling you that didn't work last time (issue #44).
                     (_, Some(f)) => (f, t.warn),
-                    _ => (trf!("{state} · {} · fired {}×", tr(a.freq.name()), a.fired), t.text3),
+                    _ => {
+                        let freq = match crate::filing_alerts::of(a) {
+                            Some(_) => crate::filing_alerts::freq_label(a.freq),
+                            None => tr(a.freq.name()),
+                        };
+                        (trf!("{state} · {} · fired {}×", freq, a.fired), t.text3)
+                    }
                 };
                 if !a.failures.is_empty() {
                     let tip: Vec<String> = a

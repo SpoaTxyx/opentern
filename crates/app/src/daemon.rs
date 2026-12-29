@@ -167,6 +167,7 @@ fn watch(dir: PathBuf, demo: bool) -> i32 {
     let scripts = crate::settings::Folders::load(&store)
         .scripts
         .unwrap_or_else(|| dir.join("scripts"));
+    opentern_data::sec::set_contact(store.value(crate::research::company_page::CONTACT));
     let mut alerts = Alerts::load(&store, scripts);
     alerts.away = true;
     if !alerts.list.iter().any(|(a, _)| a.active) {
@@ -243,6 +244,13 @@ fn watch(dir: PathBuf, demo: bool) -> i32 {
         // Series alerts read the local database the app keeps updated.
         for (i, value) in alerts.poll_series(&mut store) {
             alerts.fire(&mut store, i, value, String::new(), None);
+            fired_away += 1;
+            let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
+        }
+        let sec = opentern_data::history::path();
+        let sec = opentern_data::company::folder(sec.parent().unwrap_or(&dir));
+        for (i, news) in alerts.poll_filings(&mut store, &sec, demo) {
+            alerts.fire(&mut store, i, f64::NAN, news, None);
             fired_away += 1;
             let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
         }
