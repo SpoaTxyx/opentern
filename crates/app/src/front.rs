@@ -232,6 +232,8 @@ pub(crate) enum Go {
     Table(bool),
     World(Option<Class>),
     Charts(Chart),
+    News,
+    Link(String),
 }
 
 // ------------------------------------------------------------ numbers
@@ -1098,26 +1100,29 @@ enum Card {
     Movers,
     Breadth,
     Assets,
+    News,
     Returns,
 }
 
-const CARDS: [(Card, usize); 7] = [
+const CARDS: [(Card, usize); 8] = [
     (Card::Facts, 1),
     (Card::Markets, 2),
     (Card::Sectors, 1),
     (Card::Movers, 1),
     (Card::Breadth, 1),
     (Card::Assets, 1),
-    (Card::Returns, 2),
+    (Card::News, 2),
+    (Card::Returns, 3),
 ];
 
 /// With two columns, in an order that leaves no half-empty row.
-const CARDS_TWO: [(Card, usize); 7] = [
+const CARDS_TWO: [(Card, usize); 8] = [
     (Card::Facts, 1),
     (Card::Sectors, 1),
     (Card::Markets, 2),
     (Card::Movers, 1),
     (Card::Breadth, 1),
+    (Card::News, 2),
     (Card::Assets, 1),
     (Card::Returns, 1),
 ];
@@ -1223,6 +1228,8 @@ impl App {
         use crate::research::Page;
         match go {
             Go::Symbol(s) => self.open_symbol_synced(s),
+            Go::News => self.research.page = Page::News,
+            Go::Link(url) => crate::app::open_url(&url),
             Go::Sector(s) => {
                 self.overview.sector = Some(s);
                 self.research.page = Page::Table;
@@ -1449,12 +1456,16 @@ impl App {
             Card::Movers => (tr("Movers"), universe, Some(Go::Table(true))),
             Card::Breadth => (tr("How broad the move is"), universe, None),
             Card::Assets => (tr("Asset by asset"), "", Some(Go::World(None))),
+            Card::News => (tr("News"), "", Some(Go::News)),
             Card::Returns => (tr("Sectors, every period"), universe, Some(Go::Charts(Chart::Returns))),
         };
         let (inner, opened) = card(ui, t, r, title, note, page.is_some());
         self.front.drawn.push((format!("card:{which:?}"), r));
         if opened {
             return page;
+        }
+        if which == Card::News {
+            return self.news_card(ui, t, inner);
         }
         let from_world = matches!(which, Card::Markets | Card::Assets);
         let missing = if from_world { world.is_none() } else { digest.is_none() };
@@ -1528,7 +1539,31 @@ impl App {
                 draw_breadth(ui, t, inner, digest?, p);
                 None
             }
+            // Drawn above: it needs no prices.
+            Card::News => None,
         }
+    }
+
+    /// The newest official headlines, as many as fit.
+    fn news_card(&mut self, ui: &mut Ui, t: &Theme, r: Rect) -> Option<Go> {
+        const H: f32 = 46.0;
+        self.news_poll(ui.ctx());
+        let list = self.research.news.headlines((r.height() / H) as usize);
+        if list.is_empty() {
+            let f = theme::regular(12.5);
+            let text = tr("No headlines right now.");
+            ui.painter().text(r.center(), Align2::CENTER_CENTER, text, f, t.text3);
+            return None;
+        }
+        let mut go = None;
+        for (k, i) in list.iter().enumerate() {
+            // The headline's own margin stands in the card's.
+            let row = Rect::from_min_size(pos2(r.left() - 12.0, r.top() + k as f32 * H), vec2(r.width() + 24.0, H));
+            if crate::research::news::headline(ui, t, row, i, true) {
+                go = Some(Go::Link(i.link.clone()));
+            }
+        }
+        go
     }
 
     /// Every market on the world board, as a table or a chart.

@@ -7,7 +7,7 @@
 pub(crate) mod company_page;
 mod curve_page;
 mod macro_page;
-mod news;
+pub(crate) mod news;
 pub mod recession;
 pub mod specs;
 
