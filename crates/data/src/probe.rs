@@ -99,6 +99,7 @@ const DAILY: i64 = 10;
 const WEEKLY: i64 = 25;
 const MONTHLY: i64 = 130;
 const QUARTERLY: i64 = 290;
+const ANNUAL: i64 = 930;
 /// Press releases: August goes by with few.
 const QUIET: i64 = 45;
 
@@ -158,6 +159,13 @@ fn how(id: &str) -> Option<How> {
         "fear-greed" => How::Ask(
             |_, _| crate::fear_greed::fetch(7).map(|o| groups([(crate::fear_greed::ID, o)])),
             Some(DAILY),
+        ),
+        "world-bank" => How::Ask(
+            |_, _| {
+                let all = crate::world_bank::fetch(&crate::world_bank::INDICATORS[0]);
+                all.map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
+            },
+            Some(ANNUAL),
         ),
         "oecd-cli" => How::Ask(
             |_, today| {

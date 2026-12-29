@@ -3080,6 +3080,9 @@ msgstr "Cada informe se descarga una vez, al abrir la empresa."
 msgid "Each symbol's own"
 msgstr "La de cada símbolo"
 
+msgid "Each year's figure comes out the summer after."
+msgstr "La cifra de cada año sale el verano siguiente."
+
 msgid "Early May Bank Holiday"
 msgstr "Festivo bancario de mayo"
 
@@ -3818,11 +3821,11 @@ msgstr "Uso y copia libres, citando al Departamento del Tesoro de EE. UU."
 msgid "Free to use and keep, citing the USDA."
 msgstr "Uso y copia libres, citando al USDA."
 
+msgid "Free to use and keep, citing the World Bank."
+msgstr "Se puede usar y guardar citando al Banco Mundial."
+
 msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
 msgstr "Uso y copia libres, citando al ministerio (CC BY 4.0)."
-
-msgid "Free to use and keep, citing the source (CC BY 4.0), except figures from third parties."
-msgstr "Uso y copia libres, citando la fuente (CC BY 4.0), salvo las cifras de terceros."
 
 msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Terms of Use at newyorkfed.org, which doesn't endorse this app."
 msgstr "Uso libre citándolo: © Federal Reserve Bank of New York, según las condiciones de uso de newyorkfed.org, que no respalda esta aplicación."
@@ -5241,9 +5244,6 @@ msgstr "Deuda a largo plazo"
 
 msgid "Long-term debt to equity"
 msgstr "Deuda a largo plazo sobre patrimonio"
-
-msgid "Long-term figures by country: size of the stock market, credit, reserves and public debt"
-msgstr "Cifras a largo plazo por país: tamaño de la bolsa, crédito, reservas y deuda pública"
 
 msgid "Longs liquidated"
 msgstr "Largos liquidados"
@@ -8966,6 +8966,9 @@ msgstr "Índice de momento estocástico"
 msgid "Stochastic RSI"
 msgstr "RSI estocástico"
 
+msgid "Stock market to GDP"
+msgstr "Bolsa sobre el PIB"
+
 msgid "Stock markets"
 msgstr "Bolsas"
 
@@ -10780,11 +10783,11 @@ msgstr "Año hasta el {0}"
 msgid "Yearly"
 msgstr "Anual"
 
+msgid "Yearly figures by country, some since 1960: size of the stock market, growth, credit, reserves and trade"
+msgstr "Cifras anuales por país, algunas desde 1960: tamaño de la bolsa, crecimiento, crédito, reservas y comercio"
+
 msgid "Yearly return on your money"
 msgstr "Rentabilidad anual de tu dinero"
-
-msgid "Yearly, 1 or 2 years late."
-msgstr "Anual, con 1 o 2 años de retraso."
 
 msgid "Years"
 msgstr "Años"
@@ -11404,8 +11407,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD and FNG need none)."
-msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD y FNG no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
+msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB y FNG no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"
