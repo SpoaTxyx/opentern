@@ -37,6 +37,8 @@ const RETRY: Duration = Duration::from_secs(30);
 /// (the rest are proper names).
 #[allow(dead_code)]
 const WORDS: &[&str] = &[
+    nt!("Spanish Markets"),
+    nt!("European Markets"),
     nt!("Shanghai"),
     nt!("Taiwan"),
     nt!("US 3 months"),
@@ -454,12 +456,15 @@ fn card(ui: &mut Ui, t: &Theme, r: Rect, title: &str, note: &str, open: bool) ->
         theme::semibold(13.0),
         t.text,
     );
-    if !note.is_empty() {
+    // The note only where all of it fits.
+    let f = theme::regular(12.0);
+    let end = r.right() - if open { 34.0 } else { 14.0 };
+    if !note.is_empty() && at.right() + 8.0 + w::widest(ui, f.clone(), [note]) <= end {
         pr.text(
             at.right_center() + vec2(8.0, 0.0),
             Align2::LEFT_CENTER,
             note,
-            theme::regular(12.0),
+            f,
             t.text3,
         );
     }
@@ -1080,9 +1085,8 @@ fn draw_movers(
                 analysis::up_down(t, value(m)),
             );
             let f = theme::medium(12.5);
-            let ticker = m.symbol.ticker();
-            let ticker = ticker.strip_suffix("USDT").filter(|x| !x.is_empty()).unwrap_or(ticker);
-            let name = crate::format::elide_to(pr, ticker, &f, v.left() - row.left() - 32.0);
+            let ticker = crate::overview::short_symbol(&m.symbol);
+            let name = crate::format::elide_to(pr, &ticker, &f, v.left() - row.left() - 32.0);
             pr.text(pos2(row.left() + 24.0, y), Align2::LEFT_CENTER, name, f, t.text);
             drawn.push((format!("mover:{}", m.symbol.id), row));
         }
