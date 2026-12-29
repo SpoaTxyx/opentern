@@ -506,6 +506,9 @@ msgstr "Efterhandel"
 msgid "After trade {0}"
 msgstr "Efter affär {0}"
 
+msgid "Against a year earlier"
+msgstr "Mot ett år tidigare"
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Mot marknads-, stopp- och släpande avslut; limitorder fylls till sitt pris"
 
@@ -1272,6 +1275,9 @@ msgstr "Köpare mot säljare (taker)"
 msgid "By change"
 msgstr "Efter förändring"
 
+msgid "By industry"
+msgstr "Per bransch"
+
 msgid "By weight"
 msgstr "Efter vikt"
 
@@ -1797,6 +1803,9 @@ msgstr "Råvarukanalindex (CCI)"
 
 msgid "Communication"
 msgstr "Kommunikation"
+
+msgid "Companies"
+msgstr "Bolag"
 
 msgid "Company"
 msgstr "Företag"
@@ -3112,6 +3121,9 @@ msgstr "Fib-tidszoner"
 msgid "Fibonacci"
 msgstr "Fibonacci"
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr "Inlämnat {date}: öppna på SEC:s webbplats"
+
 msgid "Fill"
 msgstr "Fyllning"
 
@@ -3153,6 +3165,9 @@ msgstr "Finansiell stress (Kansas City Fed)"
 
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Finansiell stress (St. Louis Fed)"
+
+msgid "Find a company, industry or place"
+msgstr "Sök bolag, bransch eller plats"
 
 msgid "Find a place"
 msgstr "Sök en plats"
@@ -3789,6 +3804,9 @@ msgstr "Resultaträkning"
 msgid "Increment"
 msgstr "Steg"
 
+msgid "Indefinite"
+msgstr "Obestämt"
+
 msgid "Independence Day"
 msgstr "Självständighetsdagen"
 
@@ -3842,6 +3860,9 @@ msgstr "Industriproduktion, årligen"
 
 msgid "Industrials"
 msgstr "Industri"
+
+msgid "Industry"
+msgstr "Bransch"
 
 msgid "Inflation"
 msgstr "Inflation"
@@ -3911,6 +3932,9 @@ msgstr "Investeringar, årligen"
 
 msgid "Investment-grade spread"
 msgstr "Påslag för hög kreditvärdighet"
+
+msgid "Investors"
+msgstr "Investerare"
 
 msgid "Iron ore, $ a tonne"
 msgstr "Järnmalm, $ per ton"
@@ -4124,6 +4148,9 @@ msgstr "Endast bärbar dator"
 
 msgid "Large numbers"
 msgstr "Stora tal"
+
+msgid "Largest industry"
+msgstr "Största bransch"
 
 msgid "Largest losing trade"
 msgstr "Största förlustaffär"
@@ -4873,6 +4900,9 @@ msgstr "Penningflödesindex"
 msgid "Money and credit"
 msgstr "Pengar och krediter"
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr "Kapital som privata bolag och fonder i USA tagit in, enligt anmälan till SEC"
+
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
 
@@ -5170,6 +5200,9 @@ msgstr "Ny lista"
 msgid "New mortgages"
 msgstr "Nya bolån"
 
+msgid "New notices as filed, later sales not included"
+msgstr "Nya anmälningar som de lämnades in, utan senare försäljning"
+
 msgid "New pane"
 msgstr "Ny ruta"
 
@@ -5341,6 +5374,9 @@ msgstr "Inga problem. Körs i diagrammet."
 
 msgid "No quiet time"
 msgstr "Ingen tyst tid"
+
+msgid "No rounds match"
+msgstr "Inga rundor matchar"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ingen körning uppfyllde villkoren (för få affärer, eller så misslyckades skriptet)."
@@ -5534,6 +5570,9 @@ msgstr "Av"
 
 msgid "Off: changes are kept only when you save the layout"
 msgstr "Av: ändringar sparas bara när du sparar layouten"
+
+msgid "Offering"
+msgstr "Erbjudande"
 
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Officiell kalender kontrollerad {0}; känd till {1}."
@@ -6245,6 +6284,9 @@ msgstr "Privata krediter mot BNP"
 msgid "Private debt service"
 msgstr "Privat skuldtjänst"
 
+msgid "Private rounds"
+msgstr "Privata rundor"
+
 msgid "Producer prices, yearly"
 msgstr "Producentpriser, årligen"
 
@@ -6397,6 +6439,15 @@ msgstr ""
 
 msgid "RVI"
 msgstr ""
+
+msgid "Raised"
+msgstr "Intaget"
+
+msgid "Raised by companies"
+msgstr "Intaget av bolag"
+
+msgid "Raised each quarter"
+msgstr "Intaget per kvartal"
 
 msgid "Random"
 msgstr "Slumpmässig"
@@ -6848,6 +6899,9 @@ msgstr "Rom"
 
 msgid "Rotation"
 msgstr "Rotation"
+
+msgid "Rounds"
+msgstr "Rundor"
 
 msgid "Routine backups"
 msgstr "Regelbundna säkerhetskopior"
@@ -8051,8 +8105,20 @@ msgid "The New York Fed's rates didn't load."
 msgstr "New York Feds räntor kunde inte laddas."
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr "SEC vill ha en kontaktadress via e-post innan den svarar."
+
+#, message
 msgid "The SEC has no accounts for {0}."
 msgstr "SEC har inga räkenskaper för {0}."
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
+msgstr ""
 
 msgid "The account was reset."
 msgstr "Kontot återställdes."
@@ -9805,6 +9871,9 @@ msgstr "{n} minuter"
 
 msgid "{n} months"
 msgstr "{n} månader"
+
+msgid "{n} rounds"
+msgstr "{n} rundor"
 
 msgid "{n} seconds"
 msgstr "{n} sekunder"

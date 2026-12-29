@@ -892,6 +892,8 @@ impl App {
                 self.seasonal.years = n.parse().ok();
             } else if let Some(h) = part.strip_prefix("overview-hover:") {
                 self.overview.still_hover = Some(h.to_string());
+            } else if let Some(tab) = part.strip_prefix("rounds") {
+                self.rounds_still(tab.trim_start_matches(':'));
             } else if part == "research-news" {
                 self.open_research(crate::research::Page::News);
             } else if let Some(b) = part.strip_prefix("macro") {

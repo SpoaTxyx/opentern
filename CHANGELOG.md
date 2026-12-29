@@ -55,6 +55,18 @@
   (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
   cuando responde despacio.
 
+- **Rondas privadas de EE. UU. (SEC, formulario D)**: nueva
+  ventana en Investigación con lo que captan empresas y
+  fondos privados: nombre, sector, lugar, dinero captado,
+  tamaño de la oferta y número de inversores, con buscador,
+  resumen por sector y evolución de los últimos ocho
+  trimestres. Al pulsar una fila se abre el documento en la
+  web de la SEC. Sin clave: un fichero por trimestre, y solo
+  los que faltan; si la SEC pide un correo de contacto, se
+  escribe ahí mismo o en Empresa. Son los avisos nuevos tal como se
+  presentaron: no recogen ventas posteriores, ni quién
+  invierte, ni la valoración.
+
 - **Inmobiliario: precios y alquileres por lugar**: la
   puerta Inmobiliario del menú Mercados abre por fin una
   pantalla propia, con cinco tablas ordenables: precio de

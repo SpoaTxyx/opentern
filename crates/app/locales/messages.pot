@@ -506,6 +506,9 @@ msgstr ""
 msgid "After trade {0}"
 msgstr ""
 
+msgid "Against a year earlier"
+msgstr ""
+
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr ""
 
@@ -1272,6 +1275,9 @@ msgstr ""
 msgid "By change"
 msgstr ""
 
+msgid "By industry"
+msgstr ""
+
 msgid "By weight"
 msgstr ""
 
@@ -1796,6 +1802,9 @@ msgid "Commodity Channel Index"
 msgstr ""
 
 msgid "Communication"
+msgstr ""
+
+msgid "Companies"
 msgstr ""
 
 msgid "Company"
@@ -3112,6 +3121,9 @@ msgstr ""
 msgid "Fibonacci"
 msgstr ""
 
+msgid "Filed {date}: open it on the SEC's site"
+msgstr ""
+
 msgid "Fill"
 msgstr ""
 
@@ -3152,6 +3164,9 @@ msgid "Financial stress (Kansas City Fed)"
 msgstr ""
 
 msgid "Financial stress (St. Louis Fed)"
+msgstr ""
+
+msgid "Find a company, industry or place"
 msgstr ""
 
 msgid "Find a place"
@@ -3789,6 +3804,9 @@ msgstr ""
 msgid "Increment"
 msgstr ""
 
+msgid "Indefinite"
+msgstr ""
+
 msgid "Independence Day"
 msgstr ""
 
@@ -3841,6 +3859,9 @@ msgid "Industrial production, yearly"
 msgstr ""
 
 msgid "Industrials"
+msgstr ""
+
+msgid "Industry"
 msgstr ""
 
 msgid "Inflation"
@@ -3910,6 +3931,9 @@ msgid "Investment, yearly"
 msgstr ""
 
 msgid "Investment-grade spread"
+msgstr ""
+
+msgid "Investors"
 msgstr ""
 
 msgid "Iron ore, $ a tonne"
@@ -4123,6 +4147,9 @@ msgid "Laptop only"
 msgstr ""
 
 msgid "Large numbers"
+msgstr ""
+
+msgid "Largest industry"
 msgstr ""
 
 msgid "Largest losing trade"
@@ -4873,6 +4900,9 @@ msgstr ""
 msgid "Money and credit"
 msgstr ""
 
+msgid "Money raised by private companies and funds in the US, as filed with the SEC"
+msgstr ""
+
 msgid "Monte Carlo"
 msgstr ""
 
@@ -5170,6 +5200,9 @@ msgstr ""
 msgid "New mortgages"
 msgstr ""
 
+msgid "New notices as filed, later sales not included"
+msgstr ""
+
 msgid "New pane"
 msgstr ""
 
@@ -5340,6 +5373,9 @@ msgid "No problems. Running on the chart."
 msgstr ""
 
 msgid "No quiet time"
+msgstr ""
+
+msgid "No rounds match"
 msgstr ""
 
 msgid "No run met the conditions (too few trades, or the script failed)."
@@ -5533,6 +5569,9 @@ msgid "Off"
 msgstr ""
 
 msgid "Off: changes are kept only when you save the layout"
+msgstr ""
+
+msgid "Offering"
 msgstr ""
 
 msgid "Official schedule checked {0}; known until {1}."
@@ -6245,6 +6284,9 @@ msgstr ""
 msgid "Private debt service"
 msgstr ""
 
+msgid "Private rounds"
+msgstr ""
+
 msgid "Producer prices, yearly"
 msgstr ""
 
@@ -6396,6 +6438,15 @@ msgid "RVGI"
 msgstr ""
 
 msgid "RVI"
+msgstr ""
+
+msgid "Raised"
+msgstr ""
+
+msgid "Raised by companies"
+msgstr ""
+
+msgid "Raised each quarter"
 msgstr ""
 
 msgid "Random"
@@ -6847,6 +6898,9 @@ msgid "Rome"
 msgstr ""
 
 msgid "Rotation"
+msgstr ""
+
+msgid "Rounds"
 msgstr ""
 
 msgid "Routine backups"
@@ -8051,7 +8105,19 @@ msgid "The New York Fed's rates didn't load."
 msgstr ""
 
 #, message
+msgid "The SEC asks for a contact email before it answers."
+msgstr ""
+
+#, message
 msgid "The SEC has no accounts for {0}."
+msgstr ""
+
+#, message
+msgid "The SEC no longer has this file."
+msgstr ""
+
+#, message
+msgid "The SEC's Form D page lists no files."
 msgstr ""
 
 msgid "The account was reset."
@@ -9804,6 +9870,9 @@ msgid "{n} minutes"
 msgstr ""
 
 msgid "{n} months"
+msgstr ""
+
+msgid "{n} rounds"
 msgstr ""
 
 msgid "{n} seconds"
