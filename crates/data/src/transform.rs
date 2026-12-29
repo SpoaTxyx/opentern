@@ -143,7 +143,7 @@ pub fn parse_symbol(id: &str) -> Option<(String, Transform)> {
 /// earlier) and the observation actually compared against, by
 /// frequency: enough for weekends and month-end dating, always
 /// less than one period, so a missing period is a gap.
-fn tolerance_days(frequency: &str) -> i64 {
+pub(crate) fn tolerance_days(frequency: &str) -> i64 {
     match frequency {
         "daily" | "weekly" => 10,
         "quarterly" => 45,
@@ -251,7 +251,7 @@ fn window(pts: &[Point], t: Transform) -> Vec<Observation> {
     out
 }
 
-fn parse_date(date: &str) -> Option<(i64, i64, i64)> {
+pub(crate) fn parse_date(date: &str) -> Option<(i64, i64, i64)> {
     let mut it = date.split('-');
     let ymd = (
         it.next()?.parse().ok()?,
@@ -262,7 +262,7 @@ fn parse_date(date: &str) -> Option<(i64, i64, i64)> {
 }
 
 /// Days from civil (Howard Hinnant's algorithm), as in history.rs.
-fn days((y, m, d): (i64, i64, i64)) -> i64 {
+pub(crate) fn days((y, m, d): (i64, i64, i64)) -> i64 {
     let y = if m <= 2 { y - 1 } else { y };
     let era = if y >= 0 { y } else { y - 399 } / 400;
     let yoe = y - era * 400;
@@ -274,7 +274,7 @@ fn days((y, m, d): (i64, i64, i64)) -> i64 {
 
 /// The same calendar date `months` earlier/later, clamping the
 /// day to the target month (31 Mar − 1 month = 28/29 Feb).
-fn shift_months((y, m, d): (i64, i64, i64), months: i64) -> (i64, i64, i64) {
+pub(crate) fn shift_months((y, m, d): (i64, i64, i64), months: i64) -> (i64, i64, i64) {
     let total = y * 12 + (m - 1) + months;
     let (ny, nm) = (total.div_euclid(12), total.rem_euclid(12) + 1);
     let leap = ny % 4 == 0 && (ny % 100 != 0 || ny % 400 == 0);
