@@ -274,6 +274,8 @@ static DERIBIT: Service = Service::new("Deribit", 500);
 static OFR: Service = Service::new("Office of Financial Research", 1_000);
 static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
+/// No published limit; five files every three days at most.
+static USDA: Service = Service::new("Department of Agriculture", 1_000);
 /// No published number, but they ban "excessive access frequency":
 /// twelve small requests every three days, two seconds apart.
 static BOJ: Service = Service::new("Bank of Japan", 2_000);
@@ -366,6 +368,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "mba.tuck.dartmouth.edu" => &FRENCH,
         "api.growthepie.com" => &GROWTHEPIE,
         "www.stat-search.boj.or.jp" => &BOJ,
+        "apps.fas.usda.gov" => &USDA,
         "www.mof.go.jp" => &MOF_JAPAN,
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,

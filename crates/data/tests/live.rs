@@ -2048,7 +2048,7 @@ fn every_free_series_fills_the_local_history() {
     // The only test in this file that writes to the data dir.
     unsafe { std::env::set_var("OPENTERN_DATA_DIR", &dir) };
     type Sync = fn() -> opentern_data::provider::Result<usize>;
-    let all: [(&str, Sync); 19] = [
+    let all: [(&str, Sync); 20] = [
         ("europe", history::update_europe),
         ("coinmetrics", history::update_coinmetrics),
         ("defillama", history::update_defillama),
@@ -2067,6 +2067,7 @@ fn every_free_series_fills_the_local_history() {
         ("factors", history::update_factors),
         ("growthepie", history::update_growthepie),
         ("japan", history::update_japan),
+        ("harvests", history::update_psd),
         ("housing", history::update_housing),
     ];
     // Made here first, then all at once, as the app does at launch.

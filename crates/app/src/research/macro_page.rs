@@ -626,6 +626,7 @@ mod tests {
         h.register_factors_catalog().unwrap();
         h.register_growthepie_catalog().unwrap();
         h.register_japan_catalog().unwrap();
+        h.register_psd_catalog().unwrap();
         for id in rows {
             assert!(
                 !h.frequency(opentern_data::board::key(id)).is_empty(),

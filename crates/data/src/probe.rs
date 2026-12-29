@@ -156,6 +156,14 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "usda-psd" => How::Ask(
+            |_, _| {
+                crate::psd::fetch(crate::psd::File::Cotton)
+                    .map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
+            },
+            // Dated on the first day of the running year.
+            Some(ANNUAL),
+        ),
         "boj" => How::Ask(
             |_, _| {
                 crate::japan::fetch(crate::japan::TABLES[0]).map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))

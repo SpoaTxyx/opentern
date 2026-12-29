@@ -37,6 +37,7 @@ use crate::nyfed;
 use crate::oecd;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
+use crate::psd;
 use crate::risk;
 use crate::treasury;
 use crate::world_bank;
@@ -728,6 +729,28 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the world's harvests.
+    pub fn register_psd_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_psd_source(&tx)?;
+        for s in psd::CATALOG.iter() {
+            insert_series_row(
+                &tx,
+                &s.id,
+                &s.name,
+                psd::SOURCE,
+                psd::LICENCE,
+                psd::FREQUENCY,
+                s.units,
+                false,
+                psd::CATEGORY,
+                psd::NOTE,
+            )?;
+        }
+        sync_od_catalog(&tx, psd::CATALOG.iter().map(|s| s.id.as_str()).collect(), &["usda-psd"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2479,6 +2502,39 @@ fn seed_growthepie_source(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the Department of Agriculture's `od_source`/`od_source_terms`
+/// rows: public domain.
+fn seed_psd_source(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('usda-psd', 'USDA PSD Online', 'U.S. Department of Agriculture', 'api_free_key',
+             'https://apps.fas.usda.gov/psdonline/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'usda-psd', 'usda-psd',
+             'Series PSD: en history.db; cosechas, consumo y existencias por campana, mundo y EE. UU.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico (comprobado 2026-12-29)',
+                'https://apps.fas.usda.gov/psdonline/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Department of Agriculture, PSD Online.',
+                'almacenamiento_local_sin_plazo',
+                'Cinco ficheros sin clave cada tres dias como mucho. El departamento los renueva una vez al mes.'
+         FROM od_source WHERE code = 'usda-psd';",
+    )
+    .map_err(db_err)
+}
+
 /// Sows the `od_source`/`od_source_terms` rows of Japan's two sources:
 /// the Bank's for non-commercial use, the Ministry's open.
 fn seed_japan_sources(tx: &rusqlite::Transaction) -> Result<()> {
@@ -2610,7 +2666,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BOJ:%' OR ls.id LIKE 'JGB:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'GTP:%' OR ls.id LIKE 'BOJ:%' OR ls.id LIKE 'JGB:%' OR ls.id LIKE 'PSD:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2637,13 +2693,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama', 'fear-greed', 'fama-french') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank', 'mof-japan', 'usda-psd') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2684,6 +2740,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'GTP:%' THEN 'growthepie'
                      WHEN ls.id LIKE 'BOJ:%' THEN 'boj'
                      WHEN ls.id LIKE 'JGB:%' THEN 'mof-japan'
+                     WHEN ls.id LIKE 'PSD:%' THEN 'usda-psd'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2817,7 +2874,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
                 ),
             }));
         }
@@ -3651,6 +3708,39 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the world's harvests (no key): five files, renewed once a
+/// month, asked for if they are over three days old. Runs on the
+/// caller's thread.
+pub fn update_psd() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_psd_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut asked = false;
+    let mut error: Option<String> = None;
+    for file in psd::File::ALL {
+        let own = psd::CATALOG.iter().filter(|s| s.crop.file == file);
+        let newest = own.map(|s| h.updated_at(&s.id)).max();
+        if now - newest.unwrap_or(0) < 72 * 3_600_000 {
+            continue;
+        }
+        asked = true;
+        match psd::fetch(file) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(&s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => error = error.or(Some(e.to_string())),
+        }
+    }
+    if asked {
+        h.record_sync("usda-psd", error.is_none(), error.as_deref());
+    }
     Ok(done)
 }
 
@@ -5078,6 +5168,19 @@ mod tests {
     }
 
     #[test]
+    fn harvests_export_with_their_source() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_psd_catalog().unwrap();
+        h.register_psd_catalog().unwrap();
+        assert_eq!(h.series_count(), psd::CATALOG.len());
+        h.store("PSD:WHEAT_GROWN", &[obs("2026-01-01", 829158.0, None)], 100)
+            .unwrap();
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("PSD:WHEAT_GROWN,2026-01-01,829158") && csv.contains("U.S. Department of Agriculture"));
+    }
+
+    #[test]
     fn network_activity_is_stored_but_left_out_of_exports() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -5164,7 +5267,7 @@ mod tests {
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 15] = [
+        let registrations: [fn(&mut History) -> Result<()>; 16] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -5180,6 +5283,7 @@ mod tests {
             History::register_factors_catalog,
             History::register_growthepie_catalog,
             History::register_japan_catalog,
+            History::register_psd_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -5209,6 +5313,7 @@ mod tests {
             "GTP:BASE_TX",
             "BOJ:CALL",
             "JGB:10Y",
+            "PSD:CORN_STOCKS_USE",
         ] {
             let n: i64 = h
                 .conn()

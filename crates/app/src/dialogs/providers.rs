@@ -218,6 +218,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // World harvests: no key, five files a month old at most.
+            let _ = std::thread::Builder::new().name("harvests-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_psd();
+            });
             // Japan (its central bank and bonds): no key, small files.
             let _ = std::thread::Builder::new().name("japan-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_japan();
@@ -366,6 +370,7 @@ impl App {
                     "boc",
                     "boj",
                     "mof-japan",
+                    "usda-psd",
                     "ofr",
                     "gpr",
                     "epu",

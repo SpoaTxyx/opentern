@@ -67,6 +67,7 @@ pub mod overview;
 mod pricefeed;
 pub mod probe;
 pub mod provider;
+pub mod psd;
 pub mod registry;
 pub mod resample;
 pub mod risk;

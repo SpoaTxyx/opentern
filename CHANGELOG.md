@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
+  palma, azúcar, café y algodón se produce, se consume y queda en reserva
+  cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en
+  EE. UU. Del Departamento de Agricultura de EE. UU., sin clave; la campaña
+  en curso es su previsión. Están en *Macro* → Mundo y en los gráficos
+  (`PSD:WHEAT_STOCKS_USE`, `PSD:US_CORN_GROWN`).
 - **Japón**: el tipo a un día, los rendimientos de su deuda pública de 1 a
   40 años (diarios desde 1974), el yen real, los precios industriales y de
   servicios, la encuesta Tankan, la inflación que esperan sus empresas y el
