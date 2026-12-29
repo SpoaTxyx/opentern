@@ -8,10 +8,10 @@ mod macro_page;
 pub mod specs;
 
 use crate::app::App;
-use crate::i18n::{nt, tr};
+use crate::i18n::nt;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
-use egui::{Align, Color32, Layout, Pos2, Rect, Stroke, Ui, pos2, vec2};
+use egui::{Color32, Pos2, Rect, Stroke, Ui};
 use opentern_data::board::{self, Reading};
 use opentern_data::history::{self, History};
 use std::collections::HashMap;
@@ -19,8 +19,6 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-/// The row of page tabs over every Research page.
-pub const TABS_H: f32 = 44.0;
 /// How often an open page asks whether the database has something new.
 const CHECK: Duration = Duration::from_secs(60);
 
@@ -168,30 +166,13 @@ impl App {
         ctx.request_repaint_after(CHECK);
     }
 
-    /// The row of page tabs.
-    fn research_tabs(&mut self, ui: &mut Ui, t: &Theme, head: Rect) {
-        let mut c = ui.new_child(
-            egui::UiBuilder::new()
-                .max_rect(head.shrink2(vec2(10.0, 0.0)))
-                .layout(Layout::left_to_right(Align::Center)),
-        );
-        c.set_clip_rect(head.intersect(ui.clip_rect()));
-        let mut page = self.research.page;
-        let tabs = Page::ALL.map(|p| (p, tr(p.title())));
-        if tabs_or_menu(&mut c, t, "research-page", &mut page, &tabs, head.width() - 20.0) {
-            self.research.page = page;
-        }
-    }
-
-    /// Research mode's area: the page tabs, then the page.
+    /// Research mode's area: the page picked in the window's second row
+    /// (`shell.rs`).
     pub(crate) fn research_area(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
-        let head = Rect::from_min_size(area.min, vec2(area.width(), TABS_H));
-        self.research_tabs(ui, t, head);
-        let body = Rect::from_min_max(pos2(area.left(), head.bottom()), area.max);
-        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body));
-        c.set_clip_rect(body.intersect(ui.clip_rect()));
+        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
+        c.set_clip_rect(area.intersect(ui.clip_rect()));
         match self.research.page {
             Page::Front => self.front_page(&mut c, t),
             Page::World => self.world_page(&mut c, t),

@@ -251,14 +251,14 @@ pub fn world(demo: bool) -> Result<World> {
 
 type Line = (f64, [f64; PERIODS], Arc<[(i64, f32)]>);
 
-/// The regular session's price against the closes before it, as the
-/// charts and the watchlist measure it.
+/// The regular session's price against the closes before it; the day is
+/// Yahoo's own, since a future's bars skip sessions and change contract.
 fn from_spark(s: &overview::Spark, now_s: i64) -> Option<Line> {
     let last = s.regular;
     if !(last.is_finite() && last > 0.0) {
         return None;
     }
-    let change = overview::changes(&s.times, &s.closes, last, None, now_s);
+    let change = overview::changes(&s.times, &s.closes, last, s.day, now_s);
     Some((last, change, overview::history(&s.times, &s.closes)))
 }
 

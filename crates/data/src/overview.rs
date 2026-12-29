@@ -674,16 +674,15 @@ pub fn changes(times: &[i64], closes: &[f64], last: f64, day: Option<f64>, now_s
         Some(d) => d,
         // The last close of an earlier day than the latest bar's: the
         // previous session's close, as the watchlist and charts use.
-        None => {
-            let latest = (0..closes.len()).rev().find(|&i| closes[i].is_finite());
-            latest.map_or(f64::NAN, |i| {
-                let today = times[i].div_euclid(86_400);
-                (0..i)
-                    .rev()
-                    .find(|&j| closes[j].is_finite() && times[j].div_euclid(86_400) < today)
-                    .map_or(f64::NAN, |j| pct(closes[j]))
-            })
-        }
+        // That bar may have no close yet (Yahoo leaves it empty for hours
+        // after the session): `last` is still its price.
+        None => times.last().map_or(f64::NAN, |t| {
+            let today = t.div_euclid(86_400);
+            (0..times.len())
+                .rev()
+                .find(|&j| closes[j].is_finite() && times[j].div_euclid(86_400) < today)
+                .map_or(f64::NAN, |j| pct(closes[j]))
+        }),
     };
     out[Period::Week.index()] = pct(at(back(jiff::Span::new().days(7))));
     out[Period::Month.index()] = pct(at(back(jiff::Span::new().months(1))));
@@ -803,9 +802,11 @@ pub(crate) struct Spark {
 impl Spark {
     /// The watchlist's quote, (last, previous close), as `Yahoo::quote`
     /// gives it: the regular session's price against the session before.
-    /// Indian stocks take Yahoo's own day change (see above).
-    pub(crate) fn quote(&self, indian: bool) -> Option<(f64, f64)> {
-        if indian
+    /// Indian stocks and futures take Yahoo's own day change (`own_day`;
+    /// see above): a future's bars skip sessions and change contract
+    /// (NG=F read −20% on its roll, −0.9% within the new contract).
+    pub(crate) fn quote(&self, own_day: bool) -> Option<(f64, f64)> {
+        if own_day
             && let Some(d) = self.day
             && self.price > 0.0
         {
@@ -1899,6 +1900,12 @@ mod tests {
         assert!(short[Period::HalfYear.index()].is_nan());
         assert_eq!(short[Period::Day.index()], 1.5);
         assert!(short[Period::Month.index()].is_finite());
+        // The session's own bar still empty: against the close before it,
+        // not the one before that.
+        let mut open = closes.clone();
+        open[399] = f64::NAN;
+        let c = changes(&times, &open, 499.0, None, now);
+        assert!((c[Period::Day.index()] - (499.0 / 498.0 - 1.0) * 100.0).abs() < 1e-9);
     }
 
     /// NVDA before the open on 12 Nov 2026: yesterday +2.87% at the close,

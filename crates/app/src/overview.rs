@@ -98,7 +98,7 @@ pub struct Overview {
 pub(crate) struct Drawn {
     pub tiles: Vec<(String, Rect)>,
     pub sectors: Vec<(String, Rect)>,
-    pub mode: Vec<(crate::shell::Mode, Rect)>,
+    pub sections: Vec<(crate::shell::Section, Rect)>,
 }
 
 impl Overview {

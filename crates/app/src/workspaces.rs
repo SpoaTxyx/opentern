@@ -1,4 +1,4 @@
-//! Workspaces: the row of numbered pills above the top bar, like a
+//! Workspaces: Charts' row of numbered pills under the sections, like a
 //! browser's tabs. Each has one named layout open (its charts, grid,
 //! indicators and drawings), and the layout menu works on the shown one.
 //! Only the shown one is live; the others are kept as their state
@@ -185,6 +185,18 @@ impl LayoutSet {
             current: 0,
             workspaces: vec![SavedWs { name: None, layout }],
         }
+    }
+}
+
+impl Workspaces {
+    /// The watchlist symbol being dragged over the row. Set by the
+    /// watchlist, drawn after it: last pass's, while the drag goes on.
+    pub(crate) fn held(&self, ctx: &egui::Context) -> Option<String> {
+        let pass = ctx.cumulative_pass_nr();
+        self.incoming
+            .as_ref()
+            .filter(|(_, seen)| seen + 2 >= pass)
+            .map(|(s, _)| s.clone())
     }
 }
 
@@ -612,23 +624,14 @@ impl App {
             .unwrap_or_else(|| tr("New").to_string())
     }
 
-    /// The row above the top bar.
+    /// Charts' row of windows, between the sections and the chart's bar.
     pub(crate) fn workspace_bar(&mut self, ui: &mut Ui, t: &Theme) {
         let n = self.ws.list.len();
         // The whole row, its side margins too, takes a dropped symbol.
         self.ws.bar = ui.max_rect().expand2(vec2(10.0, 0.0));
         // Set by the watchlist, drawn after this row: last pass's, while
         // the drag goes on.
-        let pass = ui.ctx().cumulative_pass_nr();
-        let incoming = self
-            .ws
-            .incoming
-            .as_ref()
-            .filter(|(_, seen)| seen + 2 >= pass)
-            .map(|(s, _)| s.clone());
-        // What a press must reach rather than move the window (macOS:
-        // the row sits in the titlebar; `titlebar_drag`).
-        let mut solid: Vec<egui::Rect> = Vec::new();
+        let incoming = self.ws.held(ui.ctx());
         let mut switch = None;
         let mut close = None;
         let mut close_others = None;
@@ -640,21 +643,10 @@ impl App {
         let mut cur_rect = None;
         // The app's buttons at the right (laid out first, so the pills only
         // get what's left), the pills from the left.
-        // Windows and Linux: the row is the title bar (`titlebar.rs`). Its
-        // empty part moves the window: laid down first, under the pills.
-        let own = self.own_titlebar && crate::titlebar::shown(ui.ctx());
-        if own {
-            crate::titlebar::drag_area(ui, ui.max_rect(), self.titlebar_drag);
-        }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if own {
-                crate::titlebar::buttons(ui, t);
-                solid.push(ui.min_rect());
-            }
+            self.layout_buttons(ui, t);
             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
-                // Room for the window buttons (macOS, while windowed).
-                ui.add_space(traffic_lights_room(ui.ctx()));
                 // More pills than room: they scroll sideways (the wheel
                 // too), and the shown one is kept in sight.
                 let reveal = std::mem::take(&mut self.ws.reveal);
@@ -687,7 +679,6 @@ impl App {
                                         .x
                                         .max(48.0);
                                     let (pr, _) = ui.allocate_exact_size(vec2(tw + 41.0, 24.0), Sense::hover());
-                                    solid.push(pr.intersect(ui.clip_rect()));
                                     let p = ui.painter();
                                     p.rect_filled(pr, CornerRadius::same(7), t.accent_soft());
                                     p.rect_stroke(
@@ -743,7 +734,6 @@ impl App {
                                     .x;
                                 let (r, resp) =
                                     ui.allocate_exact_size(vec2(text_w + 35.0, 24.0), Sense::click_and_drag());
-                                solid.push(r.intersect(ui.clip_rect()));
                                 if on {
                                     cur_rect = Some(r);
                                 }
@@ -856,7 +846,6 @@ impl App {
                             }
                             let tip = self.keys.tip(tr("New workspace"), Action::NewWorkspace);
                             let plus = w::tool_button(ui, t, ph::PLUS, &tip, false, 24.0);
-                            solid.push(plus.rect.intersect(ui.clip_rect()));
                             if plus.clicked() {
                                 self.new_workspace();
                             }
@@ -868,15 +857,6 @@ impl App {
                     });
             });
         });
-        // Chosen before a press and kept until release, so a pill dragged
-        // across a gap still reorders, and a window drag over a pill still
-        // moves the window. A menu or dialog over the row takes its presses.
-        if !ui.input(|i| i.pointer.any_down()) {
-            let ctx = ui.ctx();
-            self.titlebar_drag = !ctx.pointer_hover_pos().is_some_and(|p| {
-                solid.iter().any(|r| r.contains(p)) || ctx.layer_id_at(p).is_some_and(|l| l != ui.layer_id())
-            });
-        }
         // Where a dragged pill would land: a short accent bar in the gap.
         if let (Some(from), Some(p)) = (self.ws.dragging, pointer) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
@@ -946,7 +926,7 @@ fn incoming_pill(ui: &mut Ui, t: &Theme, number: usize, ticker: &str) -> egui::R
 /// Room left of the pills for macOS's window buttons, which sit over the
 /// row while windowed (they span about 70 of the system's points, whatever
 /// egui's zoom). None in fullscreen or elsewhere.
-fn traffic_lights_room(ctx: &egui::Context) -> f32 {
+pub(crate) fn traffic_lights_room(ctx: &egui::Context) -> f32 {
     if cfg!(target_os = "macos") && !ctx.input(|i| i.viewport().fullscreen.unwrap_or(false)) {
         (80.0 / ctx.zoom_factor() - 10.0).max(0.0)
     } else {

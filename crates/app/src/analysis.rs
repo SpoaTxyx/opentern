@@ -1251,7 +1251,7 @@ fn ranking(ui: &mut Ui, t: &Theme, set: &Set, p: Period, rect: Rect) -> Option<S
                 .x
         })
         .fold(0.0_f32, f32::max)
-        .min(rect.width() * 0.3)
+        .min(rect.width() * 0.36)
         .min(170.0);
     let top_pad = if bench.is_some() { 22.0 } else { 4.0 };
     let area = Rect::from_min_max(rect.min + vec2(0.0, top_pad), rect.max);
