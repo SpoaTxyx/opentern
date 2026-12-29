@@ -907,6 +907,9 @@ impl App {
             } else if part == "company" || part == "company:quarters" {
                 self.research.company.quarterly = part.ends_with("quarters");
                 self.open_research(crate::research::Page::Company);
+            } else if part == "compare" {
+                self.research.company.comparing = true;
+                self.open_research(crate::research::Page::Company);
             } else if let Some(ticker) = part.strip_prefix("company:") {
                 self.open_research(crate::research::Page::Company);
                 self.load_company(&self.egui_ctx.clone(), ticker);

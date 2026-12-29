@@ -9,10 +9,28 @@
   `GPR:ES`); y la incertidumbre sobre la política económica, mundial,
   de 20 países y diaria en EE. UU. (`EPU:ES`). Están en los tableros
   de *Macro* (EE. UU., España y mundo) y en la búsqueda.
-
+- **Comparar empresas por sus cuentas**: en Investigación →
+  Empresa, *Comparar* pone en una tabla las del S&P 500, por
+  sectores, o todas las que presentan cuentas a la SEC en dólares:
+  tamaño, crecimiento, márgenes, rentabilidad, deuda y, en el
+  S&P 500, lo que paga el precio. Arriba, la mediana de lo que se
+  ve. Se ordena por cualquier columna y se filtra con mínimos y
+  máximos; un clic abre las cuentas de la empresa.
 - **Las ventanas que no caben van a «Más»**: con la ventana
   estrecha, las de la segunda fila que no caben enteras se
   abren desde ese botón, y la que está abierta siempre se ve.
+
+- **Inicio es un mapa de toda la aplicación**: los precios del
+  día arriba y, debajo, cada ventana de Investigación, cada
+  mercado, tus espacios de gráficos y las herramientas, todas a
+  un clic. La lista de seguimiento queda al lado en todas las
+  pantallas. *Datos* abre directamente los proveedores, y al
+  cerrarlos se vuelve a Inicio.
+- **Ajustes ya no se mezcla con el gráfico**: mientras está
+  abierto se retiran las barras del gráfico, y pulsar un espacio
+  vuelve a él.
+- **Textos que se pisaban o se cortaban**: importes grandes en
+  Macro y las descripciones de Mercados.
 
 - **Calendario económico en Investigación**: lo que se publica en
   los próximos dos meses y lo que salió en el último, cada informe

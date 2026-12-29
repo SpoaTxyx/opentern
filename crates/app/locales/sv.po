@@ -439,6 +439,9 @@ msgstr "Kontostorlek"
 msgid "Account size required"
 msgstr "Nödvändig kontostorlek"
 
+msgid "Accounts"
+msgstr "Räkenskaper"
+
 msgid "Accumulation/Distribution"
 msgstr "Ackumulation/distribution"
 
@@ -574,6 +577,9 @@ msgstr "Allt är läst"
 
 msgid "All exchanges"
 msgstr "Alla börser"
+
+msgid "All of the US"
+msgstr "Hela USA"
 
 msgid "All sectors (Esc)"
 msgstr "Alla sektorer (Esc)"
@@ -1861,9 +1867,6 @@ msgstr "Anslutningen bröts, försöker igen"
 msgid "Connection refused"
 msgstr "Anslutningen nekades"
 
-msgid "Connections and keys"
-msgstr "Anslutningar och nycklar"
-
 msgid "Connors RSI"
 msgstr "Connors RSI"
 
@@ -2290,9 +2293,6 @@ msgstr "Cyan"
 msgid "Cyan list"
 msgstr "Cyan lista"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "Cykeldatabas för USA, Spanien och euroområdet, med ursprung"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2331,9 +2331,6 @@ msgstr "Streckad"
 
 msgid "Data"
 msgstr "Data"
-
-msgid "Data calendar"
-msgstr "Datakalender"
 
 msgid "Data modification"
 msgstr "Datajustering"
@@ -3160,6 +3157,9 @@ msgstr "Fyller order på tidigare staplar längs de mindre staplarna inuti dem, 
 msgid "Filter"
 msgstr "Filter"
 
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Filters in symbol search"
 msgstr "Filter i symbolsökningen"
 
@@ -3271,6 +3271,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "Fritt kassaflöde"
 
+msgid "Free cash margin"
+msgstr "Marginal, fritt kassaflöde"
+
 msgid "Free cash yield"
 msgstr "Fri kassaflödesavkastning"
 
@@ -3300,6 +3303,9 @@ msgstr "fre"
 
 msgid "Friday"
 msgstr "fredag"
+
+msgid "From"
+msgstr "Från"
 
 msgid "From @BotFather"
 msgstr "Från @BotFather"
@@ -4617,12 +4623,6 @@ msgstr "MVRV, kortsiktiga innehavare"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Makro och cykel"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Makro och cykel, datakalender och företagsfundamenta"
-
 #, message
 msgid "Made {name}."
 msgstr "Skapade {name}."
@@ -4840,6 +4840,9 @@ msgstr "Medianförändring"
 msgid "Median max drawdown"
 msgstr "Median av största nedgång"
 
+msgid "Median of {0}"
+msgstr "Median av {0}"
+
 msgid "Memes"
 msgstr "Memer"
 
@@ -4932,9 +4935,6 @@ msgstr "Penningflödesindex"
 
 msgid "Money and credit"
 msgstr "Pengar och krediter"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "Kapital som privata bolag och fonder i USA tagit in, enligt anmälan till SEC"
 
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
@@ -5325,6 +5325,9 @@ msgstr "Inga myntpriser kom den här gången. Försök igen om en minut."
 #, message
 msgid "No company fundamentals for this market."
 msgstr "Inga bolagsfundamenta för den här marknaden."
+
+msgid "No company matches"
+msgstr "Inget bolag matchar"
 
 msgid "No daily history for this symbol."
 msgstr "Ingen daglig historik för symbolen."
@@ -6257,9 +6260,6 @@ msgstr "Pris-volymtrend"
 msgid "Price alerts on the price scale"
 msgstr "Prislarm på prisskalan"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Pris- och datalarm, även till din telefon"
-
 msgid "Price cache"
 msgstr "Priscache"
 
@@ -6987,9 +6987,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "SKALA"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "SEC-rapporter för amerikanska företag: resultat, balansräkning och nyckeltal"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: priser från alla USA-börser, inte bara IEX"
 
@@ -7250,9 +7247,6 @@ msgstr "Sekunder"
 msgid "Secret key"
 msgstr "Hemlig nyckel"
 
-msgid "Sections"
-msgstr "Avsnitt"
-
 msgid "Sectors"
 msgstr "Sektorer"
 
@@ -7441,9 +7435,6 @@ msgstr "Kort position"
 
 msgid "Short {0}"
 msgstr "Kort {0}"
-
-msgid "Shortcuts"
-msgstr "Genvägar"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Kortkommandon ritar vid pekaren"
@@ -8188,6 +8179,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "New York Feds räntor kunde inte laddas."
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "SEC svarade utan räkenskaper."
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "SEC vill ha en kontaktadress via e-post innan den svarar."
 
@@ -8426,6 +8421,9 @@ msgstr ""
 msgid "Title"
 msgstr "Titel"
 
+msgid "To"
+msgstr "Till"
+
 msgid "Today"
 msgstr "Idag"
 
@@ -8449,6 +8447,9 @@ msgstr "Imorgon"
 
 msgid "Tone"
 msgstr "Ton"
+
+msgid "Tools"
+msgstr "Verktyg"
 
 msgid "Top"
 msgstr "Överkant"
@@ -8879,9 +8880,6 @@ msgstr "UpDown-längd"
 msgid "Upcoming"
 msgstr "Kommande"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Kommande amerikanska datapubliceringar från FRED, bredvid makroraden"
-
 msgid "Update available"
 msgstr "Uppdatering finns"
 
@@ -9245,9 +9243,6 @@ msgstr "Vad handlar du?"
 msgid "What fired opens its chart"
 msgstr "Utlösta larm öppnar sitt diagram"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "Vad som är anslutet, när det senast synkades, och dina nycklar bara på den här datorn"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Vad som lämnar den här datorn: bara den minimala regeln för varje täckt mobilavisering (tillgång eller serie, villkor, nivå och tider), ntfy-kanalen, en series senaste offentliga värde och för en schemalagd händelse dess offentliga titel, källa, din tidszon och nästa datum. Cloudflare kommer att veta vilka tillgångar och nivåer du bevakar. Det får aldrig din portfölj, saldon, adresser, leverantörsnycklar (FRED-nyckeln lämnar aldrig), positionsstorlek, larmnamn eller meddelanden. Hemligheten skapas på den här datorn och förvaras i din nyckelring; klistra aldrig in den i en chatt."
 
@@ -9460,6 +9455,9 @@ msgstr "Yangon"
 msgid "Year"
 msgstr "År"
 
+msgid "Year to {0}"
+msgstr "År till {0}"
+
 msgid "Yearly"
 msgstr "Årsvis"
 
@@ -9504,9 +9502,6 @@ msgstr "Din e-post"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Din självklara diagramstil. Den gäller alla diagram i appen"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Din layout och aktiva symbol, som du lämnade dem"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10056,9 +10051,6 @@ msgstr "{n}{plus} år"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} av {total} dörrar öppna"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} rader redo, {bad} felaktiga rader"

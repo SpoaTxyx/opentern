@@ -439,6 +439,9 @@ msgstr "Tamanho da conta"
 msgid "Account size required"
 msgstr "Tamanho de conta necessário"
 
+msgid "Accounts"
+msgstr "Contas"
+
 msgid "Accumulation/Distribution"
 msgstr "Acumulação/Distribuição"
 
@@ -574,6 +577,9 @@ msgstr "Tudo em dia"
 
 msgid "All exchanges"
 msgstr "Todas as bolsas"
+
+msgid "All of the US"
+msgstr "Todos dos EUA"
 
 msgid "All sectors (Esc)"
 msgstr "Todos os setores (Esc)"
@@ -1861,9 +1867,6 @@ msgstr "A conexão caiu, tentando de novo"
 msgid "Connection refused"
 msgstr "Conexão recusada"
 
-msgid "Connections and keys"
-msgstr "Conexões e chaves"
-
 msgid "Connors RSI"
 msgstr "RSI de Connors"
 
@@ -2290,9 +2293,6 @@ msgstr "Ciano"
 msgid "Cyan list"
 msgstr "Lista ciano"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "Base de ciclo dos EUA, Espanha e zona do euro, com procedência"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2331,9 +2331,6 @@ msgstr "Tracejada"
 
 msgid "Data"
 msgstr "Dados"
-
-msgid "Data calendar"
-msgstr "Calendário de dados"
 
 msgid "Data modification"
 msgstr "Modificação de dados"
@@ -3160,6 +3157,9 @@ msgstr "Executa as ordens em barras passadas seguindo as barras menores dentro d
 msgid "Filter"
 msgstr "Filtrar"
 
+msgid "Filters"
+msgstr "Filtros"
+
 msgid "Filters in symbol search"
 msgstr "Filtros na busca de símbolos"
 
@@ -3271,6 +3271,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "Fluxo de caixa livre"
 
+msgid "Free cash margin"
+msgstr "Margem de caixa livre"
+
 msgid "Free cash yield"
 msgstr "Rendimento do caixa livre"
 
@@ -3300,6 +3303,9 @@ msgstr "sex"
 
 msgid "Friday"
 msgstr "sexta-feira"
+
+msgid "From"
+msgstr "De"
 
 msgid "From @BotFather"
 msgstr "Do @BotFather"
@@ -4617,12 +4623,6 @@ msgstr "MVRV, detentores de curto prazo"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Macro e ciclo"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Macro e ciclo, calendário de dados e fundamentos de empresas"
-
 #, message
 msgid "Made {name}."
 msgstr "{name} criada."
@@ -4840,6 +4840,9 @@ msgstr "Variação mediana"
 msgid "Median max drawdown"
 msgstr "Drawdown máximo mediano"
 
+msgid "Median of {0}"
+msgstr "Mediana de {0}"
+
 msgid "Memes"
 msgstr "Memes"
 
@@ -4932,9 +4935,6 @@ msgstr "Índice de fluxo de dinheiro"
 
 msgid "Money and credit"
 msgstr "Moeda e crédito"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "Dinheiro captado por empresas e fundos privados nos EUA, conforme declarado à SEC"
 
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
@@ -5325,6 +5325,9 @@ msgstr "Nenhum preço de moedas chegou desta vez. Tente em um minuto."
 #, message
 msgid "No company fundamentals for this market."
 msgstr "Sem fundamentos para este mercado."
+
+msgid "No company matches"
+msgstr "Nenhuma empresa atende"
 
 msgid "No daily history for this symbol."
 msgstr "Sem histórico diário para este símbolo."
@@ -6257,9 +6260,6 @@ msgstr "Tendência preço-volume"
 msgid "Price alerts on the price scale"
 msgstr "Alertas de preço na régua de preço"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Alertas de preço e de dados, também no seu celular"
-
 msgid "Price cache"
 msgstr "Cache de preços"
 
@@ -6987,9 +6987,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ESCALA"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "Relatórios SEC de empresas dos EUA: resultados, balanço e índices"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: preços de todas as bolsas dos EUA, não só IEX"
 
@@ -7250,9 +7247,6 @@ msgstr "Segundos"
 msgid "Secret key"
 msgstr "Chave secreta"
 
-msgid "Sections"
-msgstr "Seções"
-
 msgid "Sectors"
 msgstr "Setores"
 
@@ -7441,9 +7435,6 @@ msgstr "Posição vendida"
 
 msgid "Short {0}"
 msgstr "Vendido {0}"
-
-msgid "Shortcuts"
-msgstr "Atalhos"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Atalhos desenham no ponteiro"
@@ -8188,6 +8179,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "As taxas do Fed de Nova York não carregaram."
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "A SEC respondeu sem nenhuma conta."
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "A SEC pede um e-mail de contato antes de responder."
 
@@ -8426,6 +8421,9 @@ msgstr ""
 msgid "Title"
 msgstr "Título"
 
+msgid "To"
+msgstr "Até"
+
 msgid "Today"
 msgstr "Hoje"
 
@@ -8449,6 +8447,9 @@ msgstr "Amanhã"
 
 msgid "Tone"
 msgstr "Toque"
+
+msgid "Tools"
+msgstr "Ferramentas"
 
 msgid "Top"
 msgstr "Superior"
@@ -8879,9 +8880,6 @@ msgstr "Período UpDown"
 msgid "Upcoming"
 msgstr "Próximos"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Próximas divulgações de dados dos EUA do FRED, ao lado da faixa macro"
-
 msgid "Update available"
 msgstr "Atualização disponível"
 
@@ -9245,9 +9243,6 @@ msgstr "O que você negocia?"
 msgid "What fired opens its chart"
 msgstr "O alerta disparado abre seu gráfico"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "O que está conectado, quando sincronizou por último, e suas chaves só neste PC"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "O que sai deste computador: apenas a regra mínima de cada alerta móvel coberto (ativo ou série, condição, nível e horários), o canal ntfy, a última leitura pública de uma série e, para um evento programado, seu título público, sua fonte, seu fuso horário e as próximas datas. A Cloudflare saberá quais ativos e níveis você acompanha. Ela nunca recebe sua carteira, saldos, endereços, chaves de provedores (a chave do FRED nunca sai), tamanho de posição, nomes de alertas ou mensagens. O segredo é criado neste computador e guardado no seu chaveiro; nunca o cole em um chat."
 
@@ -9460,6 +9455,9 @@ msgstr "Yangon"
 msgid "Year"
 msgstr "Ano"
 
+msgid "Year to {0}"
+msgstr "Ano até {0}"
+
 msgid "Yearly"
 msgstr "Anual"
 
@@ -9504,9 +9502,6 @@ msgstr "Seu e-mail"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Seu estilo de gráfico padrão. Vale para todos os gráficos do app"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Seu layout e símbolo ativo, como você os deixou"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10056,9 +10051,6 @@ msgstr "{n}{plus} anos"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} testes de {combos} combinações nas {n} barras do gráfico."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} de {total} portas abertas"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} linhas prontas, {bad} linhas ruins"

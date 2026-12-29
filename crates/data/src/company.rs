@@ -129,7 +129,7 @@ impl Item {
     }
 
     /// The tags that carry the line, best first.
-    fn tags(self, ifrs: bool) -> &'static [&'static str] {
+    pub(crate) fn tags(self, ifrs: bool) -> &'static [&'static str] {
         match (self, ifrs) {
             (Item::Revenue, false) => &[
                 "RevenueFromContractWithCustomerExcludingAssessedTax",
