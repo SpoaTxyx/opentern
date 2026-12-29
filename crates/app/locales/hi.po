@@ -876,6 +876,9 @@ msgstr "एशिया-प्रशांत"
 msgid "Asked at most twice a day."
 msgstr ""
 
+msgid "Asked at most twice a day; countries, every three days."
+msgstr ""
+
 msgid "Asks"
 msgstr "आस्क"
 
@@ -3340,6 +3343,9 @@ msgstr "वित्तीय स्थिति, समायोजित"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "वित्तीय दबाव (कैनसस सिटी फ़ेड)"
 
+msgid "Financial stress (OFR)"
+msgstr "वित्तीय तनाव (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "वित्तीय दबाव (सेंट लुइस फ़ेड)"
 
@@ -3553,6 +3559,9 @@ msgstr ""
 msgid "Free to use and keep, citing the INE."
 msgstr ""
 
+msgid "Free to use and keep, citing the Office of Financial Research."
+msgstr ""
+
 msgid "Free to use and keep, citing the U.S. Department of the Treasury, Bureau of the Fiscal Service."
 msgstr ""
 
@@ -3572,6 +3581,12 @@ msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Ter
 msgstr ""
 
 msgid "Free to use citing the OECD, except figures from third parties."
+msgstr ""
+
+msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
+msgstr ""
+
+msgid "Free to use, citing PolicyUncertainty.com (CC BY 4.0)."
 msgstr ""
 
 msgid "Free to use, citing the ECB. Only headline, time and link are kept."
@@ -3710,6 +3725,18 @@ msgstr "सामान्य"
 
 msgid "Geometric shapes"
 msgstr "ज्यामितीय आकृतियाँ"
+
+msgid "Geopolitical acts"
+msgstr "भू-राजनीतिक घटनाएँ"
+
+msgid "Geopolitical risk"
+msgstr "भू-राजनीतिक जोखिम"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "भू-राजनीतिक जोखिम, 30 दिन"
+
+msgid "Geopolitical threats"
+msgstr "भू-राजनीतिक धमकियाँ"
 
 msgid "Germany 10 years"
 msgstr "जर्मनी 10 वर्ष"
@@ -4080,8 +4107,14 @@ msgstr ""
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
+msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
 msgid "How often"
 msgstr "कितनी बार"
+
+msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
+msgstr ""
 
 msgid "Hull Moving Average"
 msgstr "हल मूविंग एवरेज"
@@ -6713,6 +6746,12 @@ msgstr "प्लॉट पृष्ठभूमि"
 msgid "Point & figure"
 msgstr "पॉइंट और फ़िगर"
 
+msgid "Policy uncertainty"
+msgstr "नीतिगत अनिश्चितता"
+
+msgid "Policy uncertainty, daily"
+msgstr "नीतिगत अनिश्चितता, दैनिक"
+
 msgid "Port"
 msgstr "पोर्ट"
 
@@ -7502,6 +7541,12 @@ msgstr "बढ़त में"
 
 msgid "Risk"
 msgstr "जोखिम"
+
+msgid "Risk and uncertainty"
+msgstr "जोखिम और अनिश्चितता"
+
+msgid "Risk of wars and tension between countries, measured from newspapers since 1985, worldwide and in 21 countries"
+msgstr ""
 
 msgid "Risk premium over Germany, points"
 msgstr "जर्मनी पर जोखिम प्रीमियम, अंक"
@@ -8494,6 +8539,21 @@ msgstr "स्ट्रैटेजी सेटिंग्स → शैली
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी, ऑर्डर आकार, कमीशन, स्लिपेज और मार्जिन"
 
+msgid "Stress from credit"
+msgstr "ऋण से तनाव"
+
+msgid "Stress from emerging markets"
+msgstr "उभरते बाज़ारों से तनाव"
+
+msgid "Stress from funding"
+msgstr "फंडिंग से तनाव"
+
+msgid "Stress from the US (OFR)"
+msgstr "अमेरिका से तनाव (OFR)"
+
+msgid "Stress from volatility"
+msgstr "अस्थिरता से तनाव"
+
 msgid "Strongest, 1 year"
 msgstr "सबसे मज़बूत, 1 वर्ष"
 
@@ -9416,6 +9476,18 @@ msgstr "स्टेबलकॉइन में USDT का हिस्सा"
 
 msgid "Ultimate Oscillator"
 msgstr "अल्टीमेट ऑसिलेटर"
+
+msgid "Uncertainty, China"
+msgstr "अनिश्चितता, चीन"
+
+msgid "Uncertainty, Germany"
+msgstr "अनिश्चितता, जर्मनी"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "अनिश्चितता, यूनाइटेड किंगडम"
+
+msgid "Uncertainty, global"
+msgstr "अनिश्चितता, वैश्विक"
 
 msgid "Under each exchange's licence, through your subscriptions. Its data can't be shared."
 msgstr ""
@@ -10717,7 +10789,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

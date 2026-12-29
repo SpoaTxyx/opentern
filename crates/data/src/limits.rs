@@ -269,6 +269,11 @@ static BIS: Service = Service::new("BIS", 1_000);
 /// Public DVOL endpoint, no key; two calls at most twice
 /// a day, spaced 500ms.
 static DERIBIT: Service = Service::new("Deribit", 500);
+/// Stress and risk gauges: no key and no published limits; five files
+/// between them, a few times a day at most, spaced a second.
+static OFR: Service = Service::new("Office of Financial Research", 1_000);
+static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
+static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
 /// Spain's statistics office: no key and no published limit.
 static INE: Service = Service::new("INE", 500);
 /// House price files, a couple at most every three days.
@@ -333,6 +338,9 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "publicreporting.cftc.gov" => &CFTC,
         "stats.bis.org" | "data.bis.org" => &BIS,
         "www.deribit.com" => &DERIBIT,
+        "www.financialresearch.gov" => &OFR,
+        "www.matteoiacoviello.com" => &GPR,
+        "www.policyuncertainty.com" => &EPU,
         "servicios.ine.es" => &INE,
         "www.fhfa.gov" => &FHFA,
         "cdn.mivau.gob.es" => &MIVAU,

@@ -876,6 +876,9 @@ msgstr "Asie-Pacifique"
 msgid "Asked at most twice a day."
 msgstr ""
 
+msgid "Asked at most twice a day; countries, every three days."
+msgstr ""
+
 msgid "Asks"
 msgstr "Offres"
 
@@ -3340,6 +3343,9 @@ msgstr "Conditions financières, ajustées"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "Tensions financières (Fed de Kansas City)"
 
+msgid "Financial stress (OFR)"
+msgstr "Stress financier (OFR)"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Tensions financières (Fed de Saint-Louis)"
 
@@ -3553,6 +3559,9 @@ msgstr ""
 msgid "Free to use and keep, citing the INE."
 msgstr ""
 
+msgid "Free to use and keep, citing the Office of Financial Research."
+msgstr ""
+
 msgid "Free to use and keep, citing the U.S. Department of the Treasury, Bureau of the Fiscal Service."
 msgstr ""
 
@@ -3572,6 +3581,12 @@ msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Ter
 msgstr ""
 
 msgid "Free to use citing the OECD, except figures from third parties."
+msgstr ""
+
+msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
+msgstr ""
+
+msgid "Free to use, citing PolicyUncertainty.com (CC BY 4.0)."
 msgstr ""
 
 msgid "Free to use, citing the ECB. Only headline, time and link are kept."
@@ -3710,6 +3725,18 @@ msgstr "Général"
 
 msgid "Geometric shapes"
 msgstr "Formes géométriques"
+
+msgid "Geopolitical acts"
+msgstr "Actes géopolitiques"
+
+msgid "Geopolitical risk"
+msgstr "Risque géopolitique"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "Risque géopolitique, 30 jours"
+
+msgid "Geopolitical threats"
+msgstr "Menaces géopolitiques"
 
 msgid "Germany 10 years"
 msgstr "Allemagne 10 ans"
@@ -4080,8 +4107,14 @@ msgstr ""
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
+msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
 msgid "How often"
 msgstr "Fréquence"
+
+msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
+msgstr ""
 
 msgid "Hull Moving Average"
 msgstr "Moyenne mobile de Hull"
@@ -6713,6 +6746,12 @@ msgstr "Fond des tracés"
 msgid "Point & figure"
 msgstr "Points et figures"
 
+msgid "Policy uncertainty"
+msgstr "Incertitude politique"
+
+msgid "Policy uncertainty, daily"
+msgstr "Incertitude politique, quotidienne"
+
 msgid "Port"
 msgstr "Port"
 
@@ -7502,6 +7541,12 @@ msgstr "En hausse"
 
 msgid "Risk"
 msgstr "Risque"
+
+msgid "Risk and uncertainty"
+msgstr "Risque et incertitude"
+
+msgid "Risk of wars and tension between countries, measured from newspapers since 1985, worldwide and in 21 countries"
+msgstr ""
 
 msgid "Risk premium over Germany, points"
 msgstr "Prime de risque sur l'Allemagne, points"
@@ -8494,6 +8539,21 @@ msgstr "Paramètres de la stratégie → Style peut masquer les liens des transa
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Paramètres de la stratégie : capital, taille d'ordre, commission, glissement et marge"
 
+msgid "Stress from credit"
+msgstr "Stress lié au crédit"
+
+msgid "Stress from emerging markets"
+msgstr "Stress lié aux marchés émergents"
+
+msgid "Stress from funding"
+msgstr "Stress lié au financement"
+
+msgid "Stress from the US (OFR)"
+msgstr "Stress lié aux États-Unis (OFR)"
+
+msgid "Stress from volatility"
+msgstr "Stress lié à la volatilité"
+
 msgid "Strongest, 1 year"
 msgstr "Le plus fort, 1 an"
 
@@ -9416,6 +9476,18 @@ msgstr "Part de l'USDT dans les stablecoins"
 
 msgid "Ultimate Oscillator"
 msgstr "Ultimate Oscillator"
+
+msgid "Uncertainty, China"
+msgstr "Incertitude, Chine"
+
+msgid "Uncertainty, Germany"
+msgstr "Incertitude, Allemagne"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "Incertitude, Royaume-Uni"
+
+msgid "Uncertainty, global"
+msgstr "Incertitude, mondiale"
 
 msgid "Under each exchange's licence, through your subscriptions. Its data can't be shared."
 msgstr ""
@@ -10717,7 +10789,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -891,6 +891,51 @@ pub const CATALOG: &[Source] = &[
         false,
     ),
     src(
+        "ofr",
+        "OFR Financial Stress Index",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "How much stress there is in the financial markets, day by day since 2000, and which markets cause it",
+        "Global markets",
+        Timing::Scheduled,
+        "Free, no key",
+        "Asked at most twice a day.",
+        "Free to use and keep, citing the Office of Financial Research.",
+        false,
+        true,
+    ),
+    src(
+        "gpr",
+        "Geopolitical Risk Index",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Risk of wars and tension between countries, measured from newspapers since 1985, worldwide and in 21 countries",
+        "World and 21 countries",
+        Timing::Scheduled,
+        "Free, no key",
+        "Asked at most twice a day; countries, every three days.",
+        "Free to use, citing Caldara and Iacoviello (CC BY).",
+        false,
+        true,
+    ),
+    src(
+        "epu",
+        "Economic Policy Uncertainty",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries",
+        "World and 20 countries",
+        Timing::Scheduled,
+        "Free, no key",
+        "Asked at most twice a day; countries, every three days.",
+        "Free to use, citing PolicyUncertainty.com (CC BY 4.0).",
+        false,
+        true,
+    ),
+    src(
         "bis",
         "BIS statistics",
         Block::MacroUs,
@@ -1545,7 +1590,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 74);
+        assert_eq!(CATALOG.len(), 77);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1853,7 +1898,17 @@ mod tests {
         assert!(source("coinmarketcap").unwrap().licence.contains("nothing is kept"));
         // COT, BIS and Deribit: implemented, no key, sync
         // state real; DVOL is personal-only with no export.
-        for id in ["cftc-cot", "bis", "deribit", "fhfa", "mivau", "sec-form-d"] {
+        for id in [
+            "cftc-cot",
+            "bis",
+            "deribit",
+            "fhfa",
+            "mivau",
+            "sec-form-d",
+            "ofr",
+            "gpr",
+            "epu",
+        ] {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");

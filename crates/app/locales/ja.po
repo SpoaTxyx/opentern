@@ -876,6 +876,9 @@ msgstr "アジア太平洋"
 msgid "Asked at most twice a day."
 msgstr ""
 
+msgid "Asked at most twice a day; countries, every three days."
+msgstr ""
+
 msgid "Asks"
 msgstr "売り板"
 
@@ -3340,6 +3343,9 @@ msgstr "金融環境、調整後"
 msgid "Financial stress (Kansas City Fed)"
 msgstr "金融ストレス (カンザスシティ連銀)"
 
+msgid "Financial stress (OFR)"
+msgstr "金融ストレス（OFR）"
+
 msgid "Financial stress (St. Louis Fed)"
 msgstr "金融ストレス (セントルイス連銀)"
 
@@ -3553,6 +3559,9 @@ msgstr ""
 msgid "Free to use and keep, citing the INE."
 msgstr ""
 
+msgid "Free to use and keep, citing the Office of Financial Research."
+msgstr ""
+
 msgid "Free to use and keep, citing the U.S. Department of the Treasury, Bureau of the Fiscal Service."
 msgstr ""
 
@@ -3572,6 +3581,12 @@ msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Ter
 msgstr ""
 
 msgid "Free to use citing the OECD, except figures from third parties."
+msgstr ""
+
+msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
+msgstr ""
+
+msgid "Free to use, citing PolicyUncertainty.com (CC BY 4.0)."
 msgstr ""
 
 msgid "Free to use, citing the ECB. Only headline, time and link are kept."
@@ -3710,6 +3725,18 @@ msgstr "一般"
 
 msgid "Geometric shapes"
 msgstr "図形"
+
+msgid "Geopolitical acts"
+msgstr "地政学的な出来事"
+
+msgid "Geopolitical risk"
+msgstr "地政学リスク"
+
+msgid "Geopolitical risk, 30 days"
+msgstr "地政学リスク、30日"
+
+msgid "Geopolitical threats"
+msgstr "地政学的な脅威"
 
 msgid "Germany 10 years"
 msgstr "ドイツ10年"
@@ -4080,8 +4107,14 @@ msgstr ""
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
+msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
 msgid "How often"
 msgstr "頻度"
+
+msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
+msgstr ""
 
 msgid "Hull Moving Average"
 msgstr "ハル移動平均"
@@ -6713,6 +6746,12 @@ msgstr "プロットの背景"
 msgid "Point & figure"
 msgstr "ポイント&フィギュア"
 
+msgid "Policy uncertainty"
+msgstr "政策の不確実性"
+
+msgid "Policy uncertainty, daily"
+msgstr "政策の不確実性、日次"
+
 msgid "Port"
 msgstr "ポート"
 
@@ -7502,6 +7541,12 @@ msgstr "上昇"
 
 msgid "Risk"
 msgstr "リスク"
+
+msgid "Risk and uncertainty"
+msgstr "リスクと不確実性"
+
+msgid "Risk of wars and tension between countries, measured from newspapers since 1985, worldwide and in 21 countries"
+msgstr ""
 
 msgid "Risk premium over Germany, points"
 msgstr "ドイツに対する上乗せ、ポイント"
@@ -8494,6 +8539,21 @@ msgstr "ストラテジー設定 → スタイルで、取引の連結線とポ�
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリッページ、証拠金"
 
+msgid "Stress from credit"
+msgstr "信用によるストレス"
+
+msgid "Stress from emerging markets"
+msgstr "新興国市場によるストレス"
+
+msgid "Stress from funding"
+msgstr "資金調達によるストレス"
+
+msgid "Stress from the US (OFR)"
+msgstr "米国によるストレス（OFR）"
+
+msgid "Stress from volatility"
+msgstr "ボラティリティによるストレス"
+
 msgid "Strongest, 1 year"
 msgstr "最も強い、1年"
 
@@ -9416,6 +9476,18 @@ msgstr "ステーブルコインのUSDT比率"
 
 msgid "Ultimate Oscillator"
 msgstr "アルティメットオシレーター"
+
+msgid "Uncertainty, China"
+msgstr "不確実性、中国"
+
+msgid "Uncertainty, Germany"
+msgstr "不確実性、ドイツ"
+
+msgid "Uncertainty, United Kingdom"
+msgstr "不確実性、英国"
+
+msgid "Uncertainty, global"
+msgstr "不確実性、世界"
 
 msgid "Under each exchange's licence, through your subscriptions. Its data can't be shared."
 msgstr ""
@@ -10717,7 +10789,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR and EPU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
