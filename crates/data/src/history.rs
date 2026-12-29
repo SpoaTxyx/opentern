@@ -782,6 +782,16 @@ impl History {
         rows.map(|rows| rows.flatten().collect()).unwrap_or_default()
     }
 
+    /// Every series in the catalogue table and its units.
+    pub fn series_ids(&self) -> Vec<(String, String)> {
+        let Ok(mut stmt) = self.conn.prepare("SELECT id, units FROM series ORDER BY id") else {
+            return Vec::new();
+        };
+        stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+            .map(|rows| rows.flatten().collect())
+            .unwrap_or_default()
+    }
+
     /// How many series the catalogue table holds (the current
     /// catalogue plus any retired series kept from before).
     pub fn series_count(&self) -> usize {
@@ -952,13 +962,19 @@ impl History {
     /// Every period of a series, oldest first, each at its latest
     /// vintage (the value as last published).
     pub fn observations(&self, series_id: &str) -> Vec<Observation> {
-        let Ok(mut stmt) = self.conn.prepare(
+        self.observations_since(series_id, "")
+    }
+
+    /// `observations` from a date (`YYYY-MM-DD`) on, for screens that
+    /// read many series at once and only show their recent years.
+    pub fn observations_since(&self, series_id: &str, from: &str) -> Vec<Observation> {
+        let Ok(mut stmt) = self.conn.prepare_cached(
             "SELECT date, value, published FROM observations
-             WHERE series_id = ?1 ORDER BY date, published, fetched_at",
+             WHERE series_id = ?1 AND date >= ?2 ORDER BY date, published, fetched_at",
         ) else {
             return Vec::new();
         };
-        let rows = stmt.query_map(params![series_id], |r| {
+        let rows = stmt.query_map(params![series_id, from], |r| {
             Ok(Observation {
                 date: r.get(0)?,
                 value: r.get(1)?,
@@ -997,6 +1013,18 @@ impl History {
     /// `personal_only` series cannot leak into it.
     pub fn transformed(&self, series_id: &str, t: crate::transform::Transform) -> Vec<Observation> {
         crate::transform::apply(&self.observations(series_id), &self.frequency(series_id), t)
+    }
+
+    /// Changes whenever a sync touches any series: cheap to ask, so an
+    /// open screen only reads again when there is something new.
+    pub fn stamp(&self) -> (i64, i64) {
+        self.conn
+            .query_row(
+                "SELECT COALESCE(MAX(updated_at), 0), COUNT(*) FROM series WHERE updated_at > 0",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap_or_default()
     }
 
     /// When a series was last updated (ms), 0 if never.
@@ -1155,7 +1183,14 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
     }
     // Legacy rows mapped to od_* semantics, as in the bridge view
     // od_v_legacy_observations_mapped, plus what the copy needs.
-    const MAPPED: &str = "SELECT os.id AS od_series_id, o.series_id AS legacy_id,
+    // One series is asked for by name, so its index finds its rows: with
+    // `?1 IS NULL OR …` every store would read the whole database.
+    let (of_legacy, of_od) = match only_series {
+        Some(_) => ("o.series_id = ?1", "legacy_series_id = ?1"),
+        None => ("?1 IS NULL", "?1 IS NULL"),
+    };
+    let mapped = format!(
+        "SELECT os.id AS od_series_id, o.series_id AS legacy_id,
             o.date AS period_date, o.rowid AS legacy_rowid,
             o.date || 'T00:00:00Z' AS period_start,
             CASE ls.frequency
@@ -1174,7 +1209,8 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
          FROM observations o
          JOIN series ls ON ls.id = o.series_id
          JOIN od_series os ON os.legacy_series_id = o.series_id
-         WHERE (?1 IS NULL OR o.series_id = ?1)";
+         WHERE {of_legacy}"
+    );
     const COLUMNS: &str = "(series_id, period_start, period_end, published_at,
             vintage_at, retrieved_at, value, unit, currency, adjustment_code,
             quality, is_final, legacy_ref, legacy_fetched_at_ms)";
@@ -1190,7 +1226,7 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
         .execute(
             &format!(
                 "INSERT INTO od_observation {COLUMNS}
-                 SELECT {VALUES} FROM ({MAPPED}) m
+                 SELECT {VALUES} FROM ({mapped}) m
                  WHERE m.published IS NOT NULL
                    AND NOT EXISTS (SELECT 1 FROM od_observation x
                                    WHERE x.legacy_ref =
@@ -1208,10 +1244,11 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
     // legacy duplicates stay exactly as they are).
     changed += tx
         .execute(
-            "DELETE FROM od_observation
+            &format!(
+                "DELETE FROM od_observation
              WHERE published_at IS NULL AND legacy_ref LIKE 'legacy-obs:%'
                AND series_id IN (SELECT id FROM od_series
-                                 WHERE ?1 IS NULL OR legacy_series_id = ?1)
+                                 WHERE {of_od})
                AND EXISTS (SELECT 1 FROM od_observation x
                            WHERE x.series_id = od_observation.series_id
                              AND x.period_start = od_observation.period_start
@@ -1221,14 +1258,15 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
                                       COALESCE(od_observation.legacy_fetched_at_ms, -1)
                                   OR (COALESCE(x.legacy_fetched_at_ms, -1) =
                                           COALESCE(od_observation.legacy_fetched_at_ms, -1)
-                                      AND x.id > od_observation.id)))",
+                                      AND x.id > od_observation.id)))"
+            ),
             params![only_series],
         )
         .map_err(db_err)?;
     // The deduplicated Europe source: per period, the newest fetch
     // (rowid breaks a same-millisecond tie deterministically).
     let deduped = format!(
-        "SELECT * FROM ({MAPPED}) m
+        "SELECT * FROM ({mapped}) m
          WHERE m.published IS NULL
            AND NOT EXISTS (SELECT 1 FROM observations o2
                            WHERE o2.series_id = m.legacy_id
@@ -1239,6 +1277,10 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
                                       AND o2.rowid > m.legacy_rowid)))"
     );
     // A newer fetch revises the period's one od_observation in place.
+    // The date test repeats what period_start already says, in a form
+    // both tables' indexes can use, and the `+` keeps the planner off the
+    // legacy_ref index: without them SQLite paired every stored row of
+    // every series with every row of this one, minutes per daily series.
     changed += tx
         .execute(
             &format!(
@@ -1252,9 +1294,11 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
                     legacy_fetched_at_ms = d.fetched_at
                  FROM ({deduped}) d
                  WHERE od_observation.series_id = d.od_series_id
+                   AND od_observation.series_id IN (SELECT id FROM od_series WHERE {of_od})
                    AND od_observation.period_start = d.period_start
+                   AND d.period_date = substr(od_observation.period_start, 1, 10)
                    AND od_observation.published_at IS NULL
-                   AND od_observation.legacy_ref LIKE 'legacy-obs:%'
+                   AND +od_observation.legacy_ref LIKE 'legacy-obs:%'
                    AND COALESCE(od_observation.legacy_fetched_at_ms, -1) < d.fetched_at"
             ),
             params![only_series],
@@ -3221,6 +3265,42 @@ mod tests {
         h.register_catalog().unwrap();
         h.register_europe_catalog().unwrap();
         assert_eq!(h.series_count(), fred::CATALOG.len() + europe::CATALOG.len());
+    }
+
+    #[test]
+    fn storing_a_long_daily_series_again_stays_quick() {
+        // Each store copies the series into od_observation. A query that
+        // pairs every stored row with every new one took half a minute
+        // for one daily series; this is a fraction of a second.
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_europe_catalog().unwrap();
+        let day0 = jiff::civil::date(2000, 1, 3);
+        let obs: Vec<Observation> = (0..9000)
+            .map(|i| Observation {
+                date: day0.checked_add(jiff::Span::new().days(i)).unwrap().to_string(),
+                value: i as f64,
+                published: None,
+            })
+            .collect();
+        let t = std::time::Instant::now();
+        assert_eq!(h.store("ECB:DFR", &obs, 1_000).unwrap(), 9000);
+        assert_eq!(h.store("ECB:MRO", &obs, 1_000).unwrap(), 9000);
+        let mut revised = obs.clone();
+        revised[8999].value = -1.0;
+        assert_eq!(h.store("ECB:DFR", &revised, 2_000).unwrap(), 0);
+        assert!(t.elapsed().as_secs() < 20, "{:?}", t.elapsed());
+        // The copy still follows: same rows, the newest value.
+        let (n, last): (i64, f64) = h
+            .conn
+            .query_row(
+                "SELECT COUNT(*), MIN(o.value) FROM od_observation o
+                 JOIN od_series s ON s.id = o.series_id WHERE s.legacy_series_id = 'ECB:DFR'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!((n, last), (9000, -1.0));
     }
 
     #[test]

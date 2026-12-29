@@ -18,7 +18,11 @@ use egui::{Align, Align2, CornerRadius, Id, Layout, Margin, Rect, Sense, Stroke,
 use opentern_core::{Timeframe, Unit};
 use serde::{Deserialize, Serialize};
 
+/// The chart's own bar (symbol, intervals, indicators), only in Charts.
 pub const TOP_H: f32 = 32.0;
+/// The first row (Home, Research, Charts) and the section's windows under it.
+pub const SECTIONS_H: f32 = 34.0;
+pub const HEAD_H: f32 = SECTIONS_H + crate::workspaces::BAR_H;
 pub const TOOLBAR_W: f32 = 48.0;
 pub const RAIL_W: f32 = 46.0;
 pub const RANGE_H: f32 = 32.0;
@@ -31,7 +35,7 @@ const CHART_MIN: f32 = 180.0;
 
 /// The bottom panel's tallest content height for a window this tall.
 fn panel_max_h(window_h: f32) -> f32 {
-    (window_h - crate::workspaces::BAR_H - TOP_H - RANGE_H - TABS_H - GAP - CHART_MIN).max(140.0)
+    (window_h - HEAD_H - TOP_H - RANGE_H - TABS_H - GAP - CHART_MIN).max(140.0)
 }
 pub(crate) const CARD_R: f32 = 9.0;
 
@@ -136,6 +140,7 @@ pub enum Mode {
 }
 
 impl Mode {
+    #[cfg(test)]
     pub const ALL: [Mode; 2] = [Mode::Research, Mode::Charts];
 
     pub fn title(self) -> &'static str {
@@ -158,6 +163,105 @@ impl Mode {
             Mode::Charts => tr("Layouts, drawings and indicators"),
         }
     }
+}
+
+/// The three sections of the window's first row. Each has its own windows
+/// in the row under it: Home its pages, Research its views and Charts
+/// the workspaces.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Section {
+    Home,
+    Research,
+    Charts,
+}
+
+impl Section {
+    pub const ALL: [Section; 3] = [Section::Home, Section::Research, Section::Charts];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Section::Home => nt!("Home"),
+            Section::Research => Mode::Research.title(),
+            Section::Charts => Mode::Charts.title(),
+        }
+    }
+
+    fn icon(self) -> &'static str {
+        match self {
+            Section::Home => ph::SQUARES_FOUR,
+            Section::Research => Mode::Research.icon(),
+            Section::Charts => Mode::Charts.icon(),
+        }
+    }
+
+    fn tip(self) -> &'static str {
+        match self {
+            Section::Home => tr("Home directory"),
+            Section::Research => Mode::Research.tip(),
+            Section::Charts => Mode::Charts.tip(),
+        }
+    }
+}
+
+/// A window of Home's or Research's row (Charts has the workspaces).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Page {
+    Home,
+    Data,
+    Lab,
+    Presets,
+    /// The directory of markets.
+    Markets,
+    /// One of Research's own pages (`research::Page`).
+    View(crate::research::Page),
+}
+
+impl Page {
+    fn of(section: Section) -> Vec<Page> {
+        match section {
+            Section::Home => vec![Page::Home, Page::Data, Page::Lab, Page::Presets],
+            Section::Research => {
+                let views = crate::research::Page::ALL.into_iter().map(Page::View);
+                views.chain([Page::Markets]).collect()
+            }
+            Section::Charts => Vec::new(),
+        }
+    }
+
+    fn title(self) -> &'static str {
+        match self {
+            Page::Home => nt!("Overview"),
+            Page::Data => nt!("Data"),
+            Page::Lab => nt!("Lab"),
+            Page::Presets => nt!("Screen presets"),
+            Page::Markets => nt!("Markets"),
+            Page::View(v) => v.title(),
+        }
+    }
+}
+
+/// A window's name in the second row, looking like a workspace's pill.
+fn window_tab(ui: &mut Ui, t: &Theme, title: &str, on: bool) -> egui::Response {
+    let font = if on { theme::medium(12.5) } else { theme::regular(12.5) };
+    let text_w = ui
+        .painter()
+        .layout_no_wrap(title.to_string(), font.clone(), t.text)
+        .size()
+        .x;
+    let (r, resp) = ui.allocate_exact_size(vec2(text_w + 20.0, 24.0), Sense::click());
+    let hover = motion::hover(&resp);
+    let (fill, ink) = if on {
+        (t.accent_soft(), t.accent)
+    } else {
+        (
+            motion::with_alpha(t.hover_wash(), hover),
+            motion::lerp_color(t.text3, t.text2, hover),
+        )
+    };
+    let p = ui.painter();
+    p.rect_filled(r, CornerRadius::same(7), fill);
+    p.text(r.center(), Align2::CENTER_CENTER, title, font, ink);
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
 /// Everything about the arrangement that's remembered between launches.
@@ -272,31 +376,41 @@ impl App {
     /// take the full width or height.
     pub(crate) fn shell(&mut self, ui: &mut Ui) {
         let t = self.t();
-        // The workspaces, above everything (they hold the rest).
-        egui::Panel::top("workspaces")
+        // The sections, above everything; under them, the windows of the
+        // one shown. One colour, so the rows read as one band.
+        let section = self.section();
+        let charts = section == Section::Charts;
+        let frame = |left| {
+            egui::Frame::new().fill(t.sidebar).inner_margin(Margin {
+                left,
+                right: 8,
+                top: 0,
+                bottom: 0,
+            })
+        };
+        egui::Panel::top("sections")
+            .exact_size(SECTIONS_H)
+            .resizable(false)
+            .show_separator_line(false)
+            .frame(frame(8))
+            .show(ui, |ui| self.section_bar(ui, &t));
+        egui::Panel::top("section-windows")
             .exact_size(crate::workspaces::BAR_H)
             .resizable(false)
             .show_separator_line(false)
-            // The top bar's colour, so the two read as one band.
-            .frame(
-                egui::Frame::new()
-                    .fill(t.sidebar)
-                    // 8 at the right, as the top bar: the window buttons
-                    // sit over its right end.
-                    .inner_margin(Margin {
-                        left: 10,
-                        right: 8,
-                        top: 0,
-                        bottom: 0,
-                    }),
-            )
-            .show(ui, |ui| self.workspace_bar(ui, &t));
-        egui::Panel::top("top-bar")
-            .exact_size(TOP_H)
-            .resizable(false)
-            .show_separator_line(false)
-            .frame(egui::Frame::new().fill(t.sidebar).inner_margin(Margin::symmetric(8, 0)))
-            .show(ui, |ui| self.top_bar(ui, &t));
+            .frame(frame(10))
+            .show(ui, |ui| match section {
+                Section::Charts => self.workspace_bar(ui, &t),
+                _ => self.section_windows(ui, &t, section),
+            });
+        if charts {
+            egui::Panel::top("top-bar")
+                .exact_size(TOP_H)
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(egui::Frame::new().fill(t.sidebar).inner_margin(Margin::symmetric(8, 0)))
+                .show(ui, |ui| self.top_bar(ui, &t));
+        }
 
         egui::Panel::right("rail")
             .exact_size(RAIL_W)
@@ -324,7 +438,7 @@ impl App {
         // the layout as it is: the overview, or Settings over a maximized
         // panel (else Settings would have no room; closing it brings the
         // panel back as it was).
-        let covered = ov || menu || (full && self.settings.is_some());
+        let covered = !charts || menu || (full && self.settings.is_some());
         let open = self.layout.widget.is_some() && !menu;
         let k = motion::toggle(ui.ctx(), Id::new("widget-open"), open, motion::STANDARD);
         if k > 0.001 {
@@ -358,7 +472,7 @@ impl App {
         );
         let most = panel_max_h(ui.ctx().content_rect().height());
         let panel_h = if full {
-            (ui.ctx().content_rect().height() - crate::workspaces::BAR_H - TOP_H - TABS_H - GAP).max(140.0)
+            (ui.ctx().content_rect().height() - HEAD_H - TOP_H - TABS_H - GAP).max(140.0)
         } else if self.layout.panel_max {
             most
         } else {
@@ -390,7 +504,7 @@ impl App {
         let tk = motion::toggle(
             ui.ctx(),
             Id::new("toolbar-open"),
-            self.layout.toolbar && !ov && !menu,
+            self.layout.toolbar && charts && !menu,
             motion::STANDARD,
         );
         if tk > 0.001 {
@@ -412,7 +526,9 @@ impl App {
 
         // While working inside a block, its doors stay beside the
         // screen in a collapsible side menu.
-        if let Some(block) = self.home.working_block() {
+        // Only in the block's own section: over a chart it would take
+        // room for doors that lead elsewhere.
+        if let Some(block) = self.home.working_block().filter(|b| b.section() == section) {
             egui::Panel::left("home-side-menu")
                 .exact_size(crate::home::side_width(self.home.side_open))
                 .resizable(false)
@@ -445,7 +561,7 @@ impl App {
                 } else if self.settings.is_some() {
                     self.settings_page(ui, &t);
                 } else if ov {
-                    self.research_page(ui, &t);
+                    self.research_area(ui, &t);
                 } else {
                     self.chart_grid(ui, &t)
                 }
@@ -471,12 +587,10 @@ impl App {
 
     // ------------------------------------------------------------ top bar
 
-    /// The app's own buttons, at the right of the top bar: the market
-    /// overview, the multi-chart view, the layout menu, full screen,
-    /// snapshot and Settings. Laid out right to left.
-    pub(crate) fn app_buttons(&mut self, ui: &mut Ui, t: &Theme, compact: bool) {
-        // Settings, snapshot and full screen in columns: Settings over the
-        // right rail, the window buttons above all three (`titlebar.rs`).
+    /// The app's own buttons, at the right of the sections' row: screen
+    /// presets, local preferences, the language, full screen, snapshot and
+    /// Settings. Laid out right to left.
+    fn app_buttons(&mut self, ui: &mut Ui, t: &Theme) {
         ui.spacing_mut().item_spacing.x = w::SQUARE_GAP;
         let open = self.settings.is_some();
         if w::bar_square(ui, t, ph::GEAR_SIX, "", open).clicked() {
@@ -535,6 +649,202 @@ impl App {
                 self.set_language(lang, ui.ctx());
             }
         }
+        // The user corner: local preferences, no account.
+        if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
+            self.open_local_preferences();
+        }
+        self.presets_button(ui, t);
+    }
+
+    /// The section on screen. Settings and other pages that cover it leave
+    /// it as it is; Home's own pages, Data's among them, are Home's.
+    pub(crate) fn section(&self) -> Section {
+        use crate::home::View;
+        if self.presets_open() {
+            return Section::Home;
+        }
+        match self.home.view {
+            View::Home => Section::Home,
+            View::Section(b) => b.section(),
+            View::Working { block: Some(b), .. }
+                if self.home.is_planned() || (b.section() == Section::Home && self.settings.is_some()) =>
+            {
+                b.section()
+            }
+            View::Working { .. } => match self.mode() {
+                Mode::Research => Section::Research,
+                Mode::Charts => Section::Charts,
+            },
+        }
+    }
+
+    /// Shows a section from the first row. Home opens on its first page;
+    /// Research and Charts come back as they were left.
+    pub(crate) fn go_section(&mut self, to: Section) {
+        self.settings = None;
+        match to {
+            Section::Home => self.home.go_home(),
+            Section::Research => {
+                // A market's door left open keeps its side menu.
+                if self.section() != to && self.home.working_block().map(|b| b.section()) != Some(to) {
+                    self.home.show("research");
+                }
+                if !self.home.is_menu() && !self.home.is_planned() {
+                    self.set_mode(Mode::Research);
+                }
+            }
+            Section::Charts => {
+                if self.home.is_menu() || self.home.is_planned() || self.presets_open() {
+                    self.home.show("charts");
+                }
+                self.set_mode(Mode::Charts);
+            }
+        }
+    }
+
+    /// The window's first row: Home, Research and Charts, and the app's own
+    /// buttons. On Windows and Linux it's the title bar too (`titlebar.rs`),
+    /// on macOS the system's buttons sit at its left.
+    fn section_bar(&mut self, ui: &mut Ui, t: &Theme) {
+        // Its empty part moves the window: laid down first, under the rest.
+        let own = self.own_titlebar && crate::titlebar::shown(ui.ctx());
+        if own {
+            crate::titlebar::drag_area(ui, ui.max_rect(), self.titlebar_drag);
+        }
+        // What a press must reach rather than move the window.
+        let mut solid: Vec<Rect> = Vec::new();
+        let now = self.section();
+        let mut go = None;
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            if own {
+                crate::titlebar::buttons(ui, t);
+                w::vdivider(ui, t);
+            }
+            self.app_buttons(ui, t);
+            solid.push(ui.min_rect());
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
+                ui.add_space(crate::workspaces::traffic_lights_room(ui.ctx()));
+                ui.spacing_mut().item_spacing.x = 2.0;
+                let mut drawn = Vec::new();
+                // A watchlist symbol dragged up from Home or Research opens
+                // in Charts: its section stands in for the workspace row.
+                let held = now != Section::Charts && self.ws.held(ui.ctx()).is_some();
+                for s in Section::ALL {
+                    let on = now == s || (held && s == Section::Charts);
+                    let resp = w::bar_toggle(ui, t, Some(s.icon()), tr(s.title()), s.tip(), on);
+                    solid.push(resp.rect);
+                    if s == Section::Charts && now != Section::Charts {
+                        self.ws.bar = resp.rect;
+                    }
+                    if resp.clicked() {
+                        go = Some(s);
+                    }
+                    drawn.push((s, resp.rect));
+                }
+                self.overview.drawn.borrow_mut().sections = drawn;
+            });
+        });
+        // Chosen before a press and kept until release, so a window drag
+        // over a button still moves the window. A menu or dialog over the
+        // row takes its presses.
+        if !ui.input(|i| i.pointer.any_down()) {
+            let ctx = ui.ctx();
+            self.titlebar_drag = !ctx.pointer_hover_pos().is_some_and(|p| {
+                solid.iter().any(|r| r.contains(p)) || ctx.layer_id_at(p).is_some_and(|l| l != ui.layer_id())
+            });
+        }
+        if let Some(s) = go {
+            self.go_section(s);
+        }
+    }
+
+    /// The second row in Home and Research: the section's windows, and
+    /// symbol search at the right (a symbol opens in Charts, whose own
+    /// bar has it there).
+    fn section_windows(&mut self, ui: &mut Ui, t: &Theme, section: Section) {
+        let now = self.page();
+        let mut go = None;
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            if w::bar_button(
+                ui,
+                t,
+                Some(ph::MAGNIFYING_GLASS),
+                tr("Symbol search"),
+                tr("Symbol search (start typing anywhere)"),
+                false,
+            )
+            .clicked()
+            {
+                self.modal = Some(Modal::Symbol(crate::dialogs::SymbolSearch::new("")));
+            }
+            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
+                egui::ScrollArea::horizontal()
+                    .id_salt(("section-windows", section.title()))
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                    .show(ui, |ui| {
+                        ui.horizontal_centered(|ui| {
+                            ui.spacing_mut().item_spacing.x = 4.0;
+                            for p in Page::of(section) {
+                                if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
+                                    go = Some(p);
+                                }
+                            }
+                        });
+                    });
+            });
+        });
+        if let Some(p) = go {
+            self.open_page(p);
+        }
+    }
+
+    /// The window of the second row that's showing, in Home or Research.
+    fn page(&self) -> Option<Page> {
+        use crate::home::{Block, View};
+        if self.presets_open() {
+            return Some(Page::Presets);
+        }
+        let view = Page::View(self.research.page);
+        let of = |b| match b {
+            Block::Markets => Page::Markets,
+            Block::Research => view,
+            Block::Data => Page::Data,
+            Block::Lab => Page::Lab,
+        };
+        match self.home.view {
+            View::Home => Some(Page::Home),
+            View::Section(b) => Some(of(b)),
+            View::Working { block: Some(b), .. } if self.home.is_planned() || self.section() == Section::Home => {
+                Some(of(b))
+            }
+            View::Working { .. } => (self.section() == Section::Research).then_some(view),
+        }
+    }
+
+    fn open_page(&mut self, p: Page) {
+        use crate::home::Block;
+        self.settings = None;
+        match p {
+            Page::Home => self.home.go_home(),
+            Page::Data => self.home.open_section(Block::Data),
+            Page::Lab => self.home.open_section(Block::Lab),
+            Page::Presets => self.open_presets(),
+            Page::Markets => self.home.open_section(Block::Markets),
+            Page::View(v) => {
+                // Picked by name, not through a market's door.
+                self.home.show("research");
+                self.open_research(v);
+            }
+        }
+    }
+
+    /// The shown workspace's layout and its grid, at the right of the
+    /// workspaces. Laid out right to left.
+    pub(crate) fn layout_buttons(&mut self, ui: &mut Ui, t: &Theme) {
+        let compact = ui.available_width() < 900.0;
+        ui.spacing_mut().item_spacing.x = 2.0;
         // The layout's name with a caret, as on TradingView; a folder
         // icon when the bar is short of room.
         let name = elide(&self.layout_name, 18);
@@ -565,15 +875,6 @@ impl App {
         egui::Popup::menu(&resp)
             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
             .show(|ui| self.grid_menu(ui, t));
-        // The user corner: local preferences, no account. Last in the
-        // right-to-left row, so it never shifts the Settings / snapshot /
-        // full-screen columns the window buttons stand over.
-        if w::bar_square(ui, t, ph::USER, tr("Local preferences"), false).clicked() {
-            self.open_local_preferences();
-        }
-        // Screen presets, last in the right-to-left row for the same
-        // reason: the window buttons' columns never move.
-        self.presets_button(ui, t);
     }
 
     fn top_bar(&mut self, ui: &mut Ui, t: &Theme) {
@@ -584,8 +885,6 @@ impl App {
         // take the space that's left and never runs underneath it.
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
-            self.app_buttons(ui, t, compact);
-
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
                 ui.spacing_mut().item_spacing.x = 2.0;
@@ -698,43 +997,6 @@ impl App {
                     }};
                 }
 
-                // Home: the directory of blocks, always one click away
-                // and never at the cost of the layout underneath.
-                if w::bar_toggle(
-                    ui,
-                    t,
-                    Some(ph::SQUARES_FOUR),
-                    if compact { "" } else { tr("Home") },
-                    tr("Home directory"),
-                    self.home.is_menu(),
-                )
-                .clicked()
-                {
-                    self.home.go_home();
-                }
-                w::vdivider(ui, t);
-
-                // The mode selector: Research / Charts, sharing the
-                // symbol, watchlists and layout underneath.
-                let mode = self.mode();
-                let mut drawn_modes = Vec::new();
-                for m in Mode::ALL {
-                    let resp = w::bar_toggle(
-                        ui,
-                        t,
-                        Some(m.icon()),
-                        if compact { "" } else { tr(m.title()) },
-                        m.tip(),
-                        mode == m && !self.home.is_menu() && !self.home.is_planned(),
-                    );
-                    drawn_modes.push((m, resp.rect));
-                    if resp.clicked() {
-                        self.set_mode(m);
-                    }
-                }
-                self.overview.drawn.borrow_mut().mode = drawn_modes;
-                w::vdivider(ui, t);
-
                 // Symbol search: TradingView opens it when you start typing.
                 let ticker = self.chart.symbol.ticker().to_string();
                 measured!("ticker", {
@@ -751,11 +1013,6 @@ impl App {
                         self.modal = Some(Modal::Symbol(crate::dialogs::SymbolSearch::new("")));
                     }
                 });
-                // The chart's own controls stand down in Research
-                // (search stays: picking a symbol opens its chart).
-                if self.overview_open() || self.home.is_menu() || self.home.is_planned() || self.presets_open() {
-                    ui.disable();
-                }
                 if show("compare") {
                     measured!("compare", {
                         if w::bar_button(ui, t, Some(ph::PLUS_CIRCLE), "", tr("Compare or add symbol"), false).clicked()

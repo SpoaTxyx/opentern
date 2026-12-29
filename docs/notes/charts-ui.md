@@ -938,3 +938,15 @@ agent's Chats (Enter opens), the Object tree (arrows select), and the
 editor's explorer (all of it; its old `tree_focus` is gone). Menus need
 nothing: every `widgets::menu_*` row goes through `listnav::menu_row`, one
 highlight for pointer and keys, Enter clicks it.
+
+## Sections and their windows (Dec 2026)
+Two rows at the top, for every section (`shell.rs`): `section_bar` (Home,
+Research, Charts; the app's buttons and, with our own title bar, the window's)
+and under it the section's windows: `section_windows` (Home's and Research's
+`Page`s) or `workspace_bar` (Charts). The chart's bar (`top_bar`) is a third row,
+only in Charts. `App::section()` derives the section from `HomeNav::view`, the
+mode and Settings; nothing new is saved, so old workspaces, presets and layouts
+open as they were. `Block::section` says where a block's doors belong, and its
+side menu shows only there. The sections' row, not the workspaces', moves the
+window. A watchlist row dropped on the Charts button (from Home or Research)
+opens in a new workspace, as on the workspaces' row.

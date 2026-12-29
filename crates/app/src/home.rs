@@ -14,7 +14,7 @@ use crate::app::App;
 use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
-use crate::shell::{Mode, Tab, Widget};
+use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, CornerRadius, Layout, Margin, Sense, Stroke, Ui, pos2, vec2};
@@ -55,6 +55,14 @@ impl Block {
             Block::Research => ph::GLOBE,
             Block::Data => ph::DATABASE,
             Block::Lab => ph::FLASK,
+        }
+    }
+
+    /// The section of the window's first row its doors belong to.
+    pub fn section(self) -> Section {
+        match self {
+            Block::Markets | Block::Research => Section::Research,
+            Block::Data | Block::Lab => Section::Home,
         }
     }
 
@@ -100,6 +108,8 @@ enum Dest {
     ResearchUs,
     ResearchCrypto,
     Research,
+    /// Research, on its macro page.
+    Macro,
     Providers,
     Indicators,
     Formula,
@@ -145,7 +155,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::BANK,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fx",
@@ -153,7 +163,7 @@ const MARKETS: &[OptionDef] = &[
         desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
         icon: ph::CURRENCY_DOLLAR,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "commodities",
@@ -163,7 +173,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::DIAMOND,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "options",
@@ -181,7 +191,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::ARROWS_LEFT_RIGHT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "real-estate",
@@ -208,7 +218,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Cycle database for the US, Spain and the euro area, with provenance"),
         icon: ph::PULSE,
         status: Status::Available,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "calendar",
@@ -216,7 +226,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Upcoming US data releases from FRED, beside the macro strip"),
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fundamentals",
@@ -354,6 +364,11 @@ impl HomeNav {
         self.view = View::Home;
     }
 
+    /// A screen of its own, with no block's side menu.
+    pub fn show(&mut self, id: &'static str) {
+        self.view = View::Working { block: None, id };
+    }
+
     pub fn open_section(&mut self, block: Block) {
         self.view = View::Section(block);
     }
@@ -364,9 +379,14 @@ impl HomeNav {
 
     /// Leaving the directory for a screen reached some other way (the
     /// mode selector, a symbol pick, Settings): only the directory
-    /// itself is left behind, a working door keeps its side menu.
+    /// itself (or a page that covers the screen: a planned door's notice,
+    /// the presets) is left behind, a working door keeps its side menu.
     pub fn leave_menu(&mut self, id: &'static str) {
-        if self.is_menu() {
+        let presets = View::Working {
+            block: None,
+            id: "presets",
+        };
+        if self.is_menu() || self.is_planned() || self.view == presets {
             self.view = View::Working { block: None, id };
         }
     }
@@ -442,14 +462,15 @@ impl App {
             Dest::ResearchUs => {
                 self.overview.market = opentern_data::overview::Market::Us;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(crate::research::Page::Map);
             }
             Dest::ResearchCrypto => {
                 self.overview.market = opentern_data::overview::Market::Crypto;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(crate::research::Page::Map);
             }
-            Dest::Research => self.set_mode(Mode::Research),
+            Dest::Research => self.open_research(crate::research::Page::Map),
+            Dest::Macro => self.open_research(crate::research::Page::Macro),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -468,6 +489,17 @@ impl App {
                 self.layout.tab = Some(Tab::Indices);
             }
             Dest::Planned => {}
+        }
+    }
+
+    /// A block's directory; Research's doors are windows of its section,
+    /// so it opens there.
+    fn open_block(&mut self, block: Block) {
+        if block == Block::Research {
+            self.home.show("research");
+            self.go_section(Section::Research);
+        } else {
+            self.home.open_section(block);
         }
     }
 
@@ -558,7 +590,7 @@ impl App {
             .collect();
         card_grid(ui, t, &blocks, 150.0, |i| picked = Some(blocks[i].0));
         if let Some(block) = picked {
-            self.home.open_section(block);
+            self.open_block(block);
         }
         ui.add_space(22.0);
 
@@ -654,11 +686,6 @@ impl App {
     }
 
     fn section_directory(&mut self, ui: &mut Ui, t: &Theme, block: Block) {
-        if w::secondary(ui, tr("← Home")).clicked() {
-            self.home.go_home();
-            return;
-        }
-        ui.add_space(12.0);
         ui.label(
             egui::RichText::new(tr(block.title()))
                 .font(theme::semibold(24.0))
@@ -790,7 +817,7 @@ impl App {
             }
         }
         if let Some(b) = section {
-            self.home.open_section(b);
+            self.open_block(b);
         }
     }
 }
@@ -954,13 +981,13 @@ mod tests {
         // screen behind it, not the planned placeholder.
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
-        assert_eq!(commodities.dest, Dest::Research);
+        assert_eq!(commodities.dest, Dest::Macro);
         // Options/derivatives are partial now (DVOL,
         // CryptoQuant Basic, COT): a real screen behind them.
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
-        assert_eq!(derivatives.dest, Dest::Research);
+        assert_eq!(derivatives.dest, Dest::Macro);
         nav.open_option(Block::Markets, "vehicles");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());

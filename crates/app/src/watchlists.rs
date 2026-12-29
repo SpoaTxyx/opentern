@@ -2200,7 +2200,10 @@ mod flag_tests {
             .find(|s| s.id != before)
             .expect("another symbol");
         let row = d.text_rect(other.ticker()).expect("its row").center();
-        let bar = pos2(d.screen.x / 2.0, crate::workspaces::BAR_H / 2.0);
+        let bar = pos2(
+            d.screen.x / 2.0,
+            crate::shell::SECTIONS_H + crate::workspaces::BAR_H / 2.0,
+        );
         d.move_to(row);
         d.frame(vec![Driver::button(row, true)]);
         for k in 1..=8 {
@@ -2215,7 +2218,7 @@ mod flag_tests {
         assert!(
             d.text_rects(other.ticker())
                 .iter()
-                .any(|r| r.top() < crate::workspaces::BAR_H),
+                .any(|r| (crate::shell::SECTIONS_H..crate::shell::HEAD_H).contains(&r.center().y)),
             "its pill in the row"
         );
         d.frame(vec![Driver::button(bar, false)]);
@@ -2226,6 +2229,16 @@ mod flag_tests {
         assert!(d.app.ws.incoming.is_none());
         let after: Vec<String> = d.app.watchlist().iter().map(|s| s.id.clone()).collect();
         assert_eq!(after, order, "not moved in the list");
+        // From Research there's no such row: the Charts button takes it.
+        d.app.go_section(crate::shell::Section::Research);
+        d.frame(vec![]);
+        d.frame(vec![]);
+        let row = d.text_rect(other.ticker()).expect("its row").center();
+        let to = d.app.ws.bar.center();
+        d.drag(row, to);
+        d.frame(vec![]);
+        assert_eq!(d.app.ws.list.len(), 3);
+        assert_eq!(d.app.section(), crate::shell::Section::Charts);
         assert_eq!(d.app.panics, 0);
     }
 
