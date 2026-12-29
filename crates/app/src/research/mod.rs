@@ -15,6 +15,7 @@ pub(crate) mod news;
 mod options_page;
 pub(crate) mod portfolio;
 pub mod recession;
+pub(crate) mod relate_page;
 mod rounds;
 pub mod specs;
 
@@ -55,6 +56,8 @@ pub enum Page {
     Portfolio,
     /// Bitcoin's and Ether's options.
     Options,
+    /// Two series against each other.
+    Relate,
     /// Money raised privately, from Form D (`rounds.rs`).
     Rounds,
     /// Headlines from the Fed, the ECB and the CNMV.
@@ -62,7 +65,7 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 13] = [
+    pub const ALL: [Page; 14] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -74,6 +77,7 @@ impl Page {
         Page::Calendar,
         Page::Portfolio,
         Page::Options,
+        Page::Relate,
         Page::Rounds,
         Page::News,
     ];
@@ -91,6 +95,7 @@ impl Page {
             Page::Calendar => nt!("Calendar"),
             Page::Portfolio => nt!("Portfolio"),
             Page::Options => nt!("Crypto options"),
+            Page::Relate => nt!("Relate"),
             Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }
@@ -147,6 +152,7 @@ pub struct Research {
     pub rounds: rounds::Rounds,
     pub portfolio: portfolio::Portfolio,
     pub options: options_page::Options,
+    pub relate: relate_page::Relate,
     pub loaded: Option<Arc<Loaded>>,
     /// The newest reading seen of each series.
     pub seen: Seen,
@@ -306,6 +312,7 @@ impl App {
             }
             Page::Portfolio => self.portfolio_page(&mut c, t),
             Page::Options => self.options_page(&mut c, t),
+            Page::Relate => self.relate_page(&mut c, t),
             Page::Rounds => self.rounds_page(&mut c, t),
             Page::News => self.news_page(&mut c, t),
         }

@@ -122,6 +122,9 @@ msgstr "1小时后"
 msgid "1 hour before the event"
 msgstr "日程前1小时"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1 表示始终同向，−1 表示始终反向，0 表示无关。仅凭偶然也可能出现时显示为灰色"
+
 msgid "1 minute"
 msgstr "1 分钟"
 
@@ -416,6 +419,9 @@ msgstr "三个标签页中的实时订单簿：Book、Delta 和 DOM。打开 Tra
 #, message
 msgid "A market order has no price to move."
 msgstr "市价单没有可移动的价格。"
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "持久的关系在所比较年份的前后两半中都相近"
 
 msgid "A shared limit per internet connection."
 msgstr ""
@@ -966,6 +972,9 @@ msgstr "一览"
 msgid "At an extreme"
 msgstr "处于极值"
 
+msgid "At once"
+msgstr "同时"
+
 msgid "Athens"
 msgstr "雅典"
 
@@ -1515,6 +1524,9 @@ msgstr "股票回购"
 msgid "Buyers over sellers (taker)"
 msgstr "买方对卖方 (吃单)"
 
+msgid "By chance, up to {0}"
+msgstr "偶然可达 {0}"
+
 msgid "By change"
 msgstr "按涨跌"
 
@@ -1720,6 +1732,15 @@ msgstr "在 设置 → 键盘快捷键 中修改任意快捷键：先点铅笔�
 
 msgid "Change in %"
 msgstr "涨跌幅 (%)"
+
+msgid "Change in a month"
+msgstr "一个月的变化"
+
+msgid "Change in a week"
+msgstr "一周的变化"
+
+msgid "Change in a year"
+msgstr "一年的变化"
 
 msgid "Change interval"
 msgstr "更改周期"
@@ -2131,6 +2152,9 @@ msgstr "对比或添加品种"
 msgid "Compare symbol"
 msgstr "对比品种"
 
+msgid "Compared"
+msgstr "已比较"
+
 msgid "Completions in the Script Editor"
 msgstr "脚本编辑器中的自动补全"
 
@@ -2293,6 +2317,9 @@ msgstr "相关性"
 
 msgid "Correlation Coefficient"
 msgstr "相关系数"
+
+msgid "Correlation by how far apart"
+msgstr "按间隔的相关性"
 
 msgid "Cost in Spain"
 msgstr "在西班牙的成本"
@@ -3327,6 +3354,9 @@ msgstr "其余内容已导入，但这台电脑无法保存这些脚本：{0}。
 
 msgid "Exact prices and dates for drawings"
 msgstr "绘图的精确价格和日期"
+
+msgid "Examples"
+msgstr "示例"
 
 msgid "Exchange"
 msgstr "交易所"
@@ -4479,6 +4509,9 @@ msgstr "在下方独立窗格中"
 
 msgid "In euros"
 msgstr "折合欧元"
+
+msgid "In the first half and in the second"
+msgstr "前半段与后半段"
 
 msgid "In-sample P&L"
 msgstr "样本内盈亏"
@@ -5972,6 +6005,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr "都不是，同时变动"
+
 msgid "Net P&L"
 msgstr "净盈亏"
 
@@ -6162,6 +6198,9 @@ msgstr "暂无警报"
 msgid "No bars came back."
 msgstr "未返回 K 线。"
 
+msgid "No clear relation"
+msgstr "没有明显关系"
+
 msgid "No closed trades yet."
 msgstr "暂无已平仓交易。"
 
@@ -6181,6 +6220,9 @@ msgstr "此品种没有日线历史。"
 
 msgid "No daily prices for it"
 msgstr "没有日线价格"
+
+msgid "No data for it"
+msgstr "没有数据"
 
 msgid "No dividends, splits or earnings"
 msgstr "没有股息、拆股或财报"
@@ -6576,6 +6618,9 @@ msgstr "每根 K 线一次"
 
 msgid "Once per bar close"
 msgstr "每根 K 线收盘一次"
+
+msgid "One against the other"
+msgstr "一个对另一个"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "一个提醒，一个时刻：如需日程前和日程后各通知一次，请创建第二个提醒。"
@@ -7721,6 +7766,9 @@ msgstr "常规"
 
 msgid "Rel volume"
 msgstr "相对成交量"
+
+msgid "Relate"
+msgstr "关联"
 
 msgid "Relative Strength Index"
 msgstr "相对强弱指数 (RSI)"
@@ -9098,6 +9146,9 @@ msgstr "超级趋势"
 msgid "Supply in profit"
 msgstr "盈利中的币"
 
+msgid "Swap them"
+msgstr "互换"
+
 msgid "Swatches"
 msgstr "色板"
 
@@ -9415,6 +9466,9 @@ msgstr "资金曲线图从第一笔交易开始"
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "绘图工具栏上的眼睛让它只在部分周期显示，在 4h 上画的区域就不会出现在 15 分钟图上。"
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "两者最相似时的间隔。从每个数据所指的月份算起，而多数数据在数周后才公布。先行并不意味着是另一个的原因"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "网关 URL 应类似 https://localhost:5000"
 
@@ -9506,6 +9560,9 @@ msgstr "Webhook URL 应以 https:// 开头"
 
 msgid "The {n} largest"
 msgstr "规模最大的 {n} 个"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "两者日期重叠太少，无法比较"
 
 msgid "Theme"
 msgstr "主题"
@@ -10589,6 +10646,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr "哪个先行"
+
 msgid "Whit Monday"
 msgstr "圣灵降临节星期一"
 
@@ -11094,6 +11154,9 @@ msgstr "{0} 财报"
 msgid "{0} flat"
 msgstr "{0} 持平"
 
+msgid "{0} goes first"
+msgstr "{0} 先行"
+
 msgid "{0} h {1} min"
 msgstr "{0} 小时 {1} 分"
 
@@ -11113,6 +11176,9 @@ msgstr "剩余{0}"
 
 msgid "{0} min"
 msgstr "{0} 分钟"
+
+msgid "{0} months"
+msgstr "{0} 个月"
 
 msgid "{0} more"
 msgstr "另外 {0} 个"
@@ -11139,6 +11205,9 @@ msgstr "{took} 内运行 {0} 次。"
 msgid "{0} since a year earlier"
 msgstr "{0} 较上年"
 
+msgid "{0} since {1}"
+msgstr "{0}，自 {1} 年"
+
 msgid "{0} starts at {1}"
 msgstr "{0}从 {1} 起"
 
@@ -11158,6 +11227,9 @@ msgstr "为平常单日的{0}倍"
 
 msgid "{0} up"
 msgstr "{0} 上涨"
+
+msgid "{0} weeks"
+msgstr "{0} 周"
 
 #, message
 msgid "{0} windows in {took}."
@@ -11198,6 +11270,12 @@ msgstr "{0}% 不透明度"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}，基点 {1}。"
+
+msgid "{0}, by {1}"
+msgstr "{0}，早 {1}"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}，{1} 后移 {2}"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}：Yahoo 已没有此品种，可能已更名或退市。按最后价格计算。可通过“编辑”替换。"

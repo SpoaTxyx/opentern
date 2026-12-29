@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **Relacionar**: en Investigación, elige dos series cualesquiera
+  (acciones, monedas, materias primas o datos económicos) y verás si se
+  mueven juntas, cuál va delante y cuántos meses, y si eso es más que
+  casualidad. Con gráficos de las dos, de la correlación según la
+  distancia y de una frente a la otra, y varios ejemplos para empezar.
 - **Directivos y comunicados**: en *Empresa*, qué acciones han comprado
   y vendido en el mercado los directivos, consejeros y grandes dueños
   de una empresa de EE. UU. en el último año, por meses y uno a uno, y

@@ -122,6 +122,9 @@ msgstr "1 hora después"
 msgid "1 hour before the event"
 msgstr "1 hora antes del evento"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1 es siempre a la vez, −1 siempre al contrario y 0 sin relación. En gris cuando podría salir por pura casualidad"
+
 msgid "1 minute"
 msgstr "1 minuto"
 
@@ -416,6 +419,9 @@ msgstr "Un libro de órdenes en vivo en tres pestañas: Book, Delta y DOM. Activ
 #, message
 msgid "A market order has no price to move."
 msgstr "Una orden a mercado no tiene precio que mover."
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "Una relación que dura se parece en las dos mitades de los años comparados"
 
 msgid "A shared limit per internet connection."
 msgstr "Límite de consultas por conexión a internet."
@@ -966,6 +972,9 @@ msgstr "De un vistazo"
 msgid "At an extreme"
 msgstr "En un extremo"
 
+msgid "At once"
+msgstr "A la vez"
+
 msgid "Athens"
 msgstr "Atenas"
 
@@ -1515,6 +1524,9 @@ msgstr "Recompras"
 msgid "Buyers over sellers (taker)"
 msgstr "Compradores sobre vendedores (taker)"
 
+msgid "By chance, up to {0}"
+msgstr "Por casualidad, hasta {0}"
+
 msgid "By change"
 msgstr "Por variación"
 
@@ -1720,6 +1732,15 @@ msgstr "Cambia cualquier atajo en Ajustes → Atajos de teclado: pulsa el lápiz
 
 msgid "Change in %"
 msgstr "Cambio en %"
+
+msgid "Change in a month"
+msgstr "Cambio en un mes"
+
+msgid "Change in a week"
+msgstr "Cambio en una semana"
+
+msgid "Change in a year"
+msgstr "Cambio en un año"
 
 msgid "Change interval"
 msgstr "Cambiar intervalo"
@@ -2131,6 +2152,9 @@ msgstr "Comparar o añadir símbolo"
 msgid "Compare symbol"
 msgstr "Comparar símbolo"
 
+msgid "Compared"
+msgstr "Comparados"
+
 msgid "Completions in the Script Editor"
 msgstr "Autocompletado en el Editor de scripts"
 
@@ -2293,6 +2317,9 @@ msgstr "Correlación"
 
 msgid "Correlation Coefficient"
 msgstr "Coeficiente de correlación"
+
+msgid "Correlation by how far apart"
+msgstr "Correlación según la distancia"
 
 msgid "Cost in Spain"
 msgstr "Coste en España"
@@ -3327,6 +3354,9 @@ msgstr "Todo lo demás se importó, pero este equipo no puede guardar estos scri
 
 msgid "Exact prices and dates for drawings"
 msgstr "Precios y fechas exactos para los dibujos"
+
+msgid "Examples"
+msgstr "Ejemplos"
 
 msgid "Exchange"
 msgstr "Bolsa"
@@ -4479,6 +4509,9 @@ msgstr "En un panel propio, debajo"
 
 msgid "In euros"
 msgstr "En euros"
+
+msgid "In the first half and in the second"
+msgstr "En la primera mitad y en la segunda"
 
 msgid "In-sample P&L"
 msgstr "PyG dentro de muestra"
@@ -5972,6 +6005,9 @@ msgstr "Requiere cuenta en Upstox"
 msgid "Needs an account and its market-data subscriptions"
 msgstr "Requiere cuenta y sus suscripciones de datos de mercado"
 
+msgid "Neither, they move at once"
+msgstr "Ninguna, se mueven a la vez"
+
 msgid "Net P&L"
 msgstr "PyG neta"
 
@@ -6162,6 +6198,9 @@ msgstr "Aún no hay alertas"
 msgid "No bars came back."
 msgstr "No llegó ninguna barra."
 
+msgid "No clear relation"
+msgstr "Sin relación clara"
+
 msgid "No closed trades yet."
 msgstr "Aún no hay operaciones cerradas."
 
@@ -6181,6 +6220,9 @@ msgstr "No hay historial diario de este símbolo."
 
 msgid "No daily prices for it"
 msgstr "No hay precios diarios"
+
+msgid "No data for it"
+msgstr "No hay datos"
 
 msgid "No dividends, splits or earnings"
 msgstr "Sin dividendos, splits ni resultados"
@@ -6576,6 +6618,9 @@ msgstr "Una vez por barra"
 
 msgid "Once per bar close"
 msgstr "Una vez al cierre de barra"
+
+msgid "One against the other"
+msgstr "Una frente a la otra"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "Una alerta, un momento: para un aviso antes y otro después, crea una segunda alerta."
@@ -7721,6 +7766,9 @@ msgstr "Normal"
 
 msgid "Rel volume"
 msgstr "Volumen rel."
+
+msgid "Relate"
+msgstr "Relacionar"
 
 msgid "Relative Strength Index"
 msgstr "Índice de fuerza relativa (RSI)"
@@ -9098,6 +9146,9 @@ msgstr "Supertrend"
 msgid "Supply in profit"
 msgstr "Monedas en beneficio"
 
+msgid "Swap them"
+msgstr "Intercambiarlas"
+
 msgid "Swatches"
 msgstr "Muestras"
 
@@ -9415,6 +9466,9 @@ msgstr "El gráfico de capital empieza en la primera operación"
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "El ojo de la barra de un dibujo lo muestra solo en algunos intervalos, así una zona dibujada en 4h no aparece en el gráfico de 15 minutos."
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "La distancia a la que más se parecen. Cuenta desde el mes al que se refiere cada dato, y casi todos se publican semanas después. Que una vaya delante no significa que cause la otra"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "La URL de la pasarela debe ser como https://localhost:5000"
 
@@ -9506,6 +9560,9 @@ msgstr "La URL del webhook debe empezar por https://"
 
 msgid "The {n} largest"
 msgstr "Los {n} más grandes"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "Sus fechas coinciden demasiado poco para compararlas"
 
 msgid "Theme"
 msgstr "Tema"
@@ -10589,6 +10646,9 @@ msgstr "En qué punto del ciclo está Bitcoin: MVRV, NUPL, SOPR, oferta en benef
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr "De dónde salen los datos de la aplicación. En verde, las conectadas o listas para usar; la fecha es su última descarga."
 
+msgid "Which goes first"
+msgstr "Cuál va delante"
+
 msgid "Whit Monday"
 msgstr "Lunes de Pentecostés"
 
@@ -11094,6 +11154,9 @@ msgstr "Resultados de {0}"
 msgid "{0} flat"
 msgstr "{0} sin cambio"
 
+msgid "{0} goes first"
+msgstr "{0} va delante"
+
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
 
@@ -11113,6 +11176,9 @@ msgstr "quedan {0}"
 
 msgid "{0} min"
 msgstr "{0} min"
+
+msgid "{0} months"
+msgstr "{0} meses"
 
 msgid "{0} more"
 msgstr "{0} más"
@@ -11139,6 +11205,9 @@ msgstr "{0} pruebas en {took}."
 msgid "{0} since a year earlier"
 msgstr "{0} desde un año antes"
 
+msgid "{0} since {1}"
+msgstr "{0} desde {1}"
+
 msgid "{0} starts at {1}"
 msgstr "{0} empieza en {1}"
 
@@ -11158,6 +11227,9 @@ msgstr "{0} veces lo que se mueve un día normal"
 
 msgid "{0} up"
 msgstr "{0} suben"
+
+msgid "{0} weeks"
+msgstr "{0} semanas"
 
 #, message
 msgid "{0} windows in {took}."
@@ -11198,6 +11270,12 @@ msgstr "{0}% de opacidad"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, base {1}."
+
+msgid "{0}, by {1}"
+msgstr "{0}, por {1}"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}, con {1} movida {2} hacia delante"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahoo ya no tiene este símbolo; quizá cambió de nombre o dejó de cotizar. Cuenta con su último precio. Reemplázalo con Editar."

@@ -122,6 +122,9 @@ msgstr "1 timme efter"
 msgid "1 hour before the event"
 msgstr "1 timme före händelsen"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1 är alltid tillsammans, −1 alltid tvärtom och 0 utan samband. Grått när slumpen ensam kunde ge det"
+
 msgid "1 minute"
 msgstr "1 minut"
 
@@ -416,6 +419,9 @@ msgstr "En orderbok i realtid i tre flikar: Book, Delta och DOM. Slå på Trade 
 #, message
 msgid "A market order has no price to move."
 msgstr "En marknadsorder har inget pris att flytta."
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "Ett samband som håller i sig liknar sig i båda halvorna av åren"
 
 msgid "A shared limit per internet connection."
 msgstr ""
@@ -966,6 +972,9 @@ msgstr "I korthet"
 msgid "At an extreme"
 msgstr "Vid en ytterlighet"
 
+msgid "At once"
+msgstr "Samtidigt"
+
 msgid "Athens"
 msgstr "Aten"
 
@@ -1515,6 +1524,9 @@ msgstr "Aktieåterköp"
 msgid "Buyers over sellers (taker)"
 msgstr "Köpare mot säljare (taker)"
 
+msgid "By chance, up to {0}"
+msgstr "Av en slump, upp till {0}"
+
 msgid "By change"
 msgstr "Efter förändring"
 
@@ -1720,6 +1732,15 @@ msgstr "Ändra vilket kortkommando som helst i Inställningar → Kortkommandon:
 
 msgid "Change in %"
 msgstr "Förändring i %"
+
+msgid "Change in a month"
+msgstr "Förändring på en månad"
+
+msgid "Change in a week"
+msgstr "Förändring på en vecka"
+
+msgid "Change in a year"
+msgstr "Förändring på ett år"
 
 msgid "Change interval"
 msgstr "Ändra intervall"
@@ -2131,6 +2152,9 @@ msgstr "Jämför eller lägg till symbol"
 msgid "Compare symbol"
 msgstr "Jämför symbol"
 
+msgid "Compared"
+msgstr "Jämförda"
+
 msgid "Completions in the Script Editor"
 msgstr "Kodförslag i Skriptredigeraren"
 
@@ -2293,6 +2317,9 @@ msgstr "Korrelation"
 
 msgid "Correlation Coefficient"
 msgstr "Korrelationskoefficient"
+
+msgid "Correlation by how far apart"
+msgstr "Korrelation efter avstånd"
 
 msgid "Cost in Spain"
 msgstr "Kostnad i Spanien"
@@ -3327,6 +3354,9 @@ msgstr "Allt annat importerades, men den här datorn kan inte spara dessa skript
 
 msgid "Exact prices and dates for drawings"
 msgstr "Exakta priser och datum för ritningar"
+
+msgid "Examples"
+msgstr "Exempel"
 
 msgid "Exchange"
 msgstr "Börs"
@@ -4479,6 +4509,9 @@ msgstr "I en egen ruta under"
 
 msgid "In euros"
 msgstr "I euro"
+
+msgid "In the first half and in the second"
+msgstr "I första halvan och i andra"
 
 msgid "In-sample P&L"
 msgstr "Resultat inom urvalet"
@@ -5972,6 +6005,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr "Ingen, de rör sig samtidigt"
+
 msgid "Net P&L"
 msgstr "Nettoresultat"
 
@@ -6162,6 +6198,9 @@ msgstr "Inga larm än"
 msgid "No bars came back."
 msgstr "Inga staplar kom tillbaka."
 
+msgid "No clear relation"
+msgstr "Inget tydligt samband"
+
 msgid "No closed trades yet."
 msgstr "Inga stängda affärer än."
 
@@ -6181,6 +6220,9 @@ msgstr "Ingen daglig historik för symbolen."
 
 msgid "No daily prices for it"
 msgstr "Inga dagliga kurser"
+
+msgid "No data for it"
+msgstr "Inga data"
 
 msgid "No dividends, splits or earnings"
 msgstr "Inga utdelningar, splittar eller rapporter"
@@ -6576,6 +6618,9 @@ msgstr "En gång per stapel"
 
 msgid "Once per bar close"
 msgstr "En gång vid stapelns stängning"
+
+msgid "One against the other"
+msgstr "Den ena mot den andra"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "Ett larm, en tidpunkt: för en avisering före och en efter, skapa ett andra larm."
@@ -7721,6 +7766,9 @@ msgstr "Normal"
 
 msgid "Rel volume"
 msgstr "Rel. volym"
+
+msgid "Relate"
+msgstr "Relatera"
 
 msgid "Relative Strength Index"
 msgstr "Relativt styrkeindex (RSI)"
@@ -9098,6 +9146,9 @@ msgstr "Supertrend"
 msgid "Supply in profit"
 msgstr "Mynt i vinst"
 
+msgid "Swap them"
+msgstr "Byt plats på dem"
+
 msgid "Swatches"
 msgstr "Färgprover"
 
@@ -9415,6 +9466,9 @@ msgstr "Kapitaldiagrammet börjar vid första affären"
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "Ögat i en ritnings verktygsfält visar den bara på vissa intervall, så en zon ritad på 4h håller sig borta från 15-minutersdiagrammet."
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "Avståndet där de liknar varandra mest. Det räknas från månaden varje siffra gäller, och de flesta publiceras veckor senare. Att en går före betyder inte att den orsakar den andra"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "Gateway-URL:en ska se ut som https://localhost:5000"
 
@@ -9506,6 +9560,9 @@ msgstr "Webhook-URL:en ska börja med https://"
 
 msgid "The {n} largest"
 msgstr "De {n} största"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "Deras datum överlappar för lite för att jämföras"
 
 msgid "Theme"
 msgstr "Tema"
@@ -10589,6 +10646,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr "Vilken går före"
+
 msgid "Whit Monday"
 msgstr "Annandag pingst"
 
@@ -11094,6 +11154,9 @@ msgstr "{0}-rapport"
 msgid "{0} flat"
 msgstr "{0} oförändrade"
 
+msgid "{0} goes first"
+msgstr "{0} går före"
+
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
 
@@ -11113,6 +11176,9 @@ msgstr "{0} kvar"
 
 msgid "{0} min"
 msgstr "{0} min"
+
+msgid "{0} months"
+msgstr "{0} månader"
 
 msgid "{0} more"
 msgstr "{0} till"
@@ -11139,6 +11205,9 @@ msgstr "{0} körningar på {took}."
 msgid "{0} since a year earlier"
 msgstr "{0} på ett år"
 
+msgid "{0} since {1}"
+msgstr "{0} sedan {1}"
+
 msgid "{0} starts at {1}"
 msgstr "{0} börjar vid {1}"
 
@@ -11158,6 +11227,9 @@ msgstr "{0} gånger en vanlig dag"
 
 msgid "{0} up"
 msgstr "{0} upp"
+
+msgid "{0} weeks"
+msgstr "{0} veckor"
 
 #, message
 msgid "{0} windows in {took}."
@@ -11198,6 +11270,12 @@ msgstr "{0} % opacitet"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, bas {1}."
+
+msgid "{0}, by {1}"
+msgstr "{0}, med {1}"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}, med {1} flyttad {2} framåt"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahoo har inte längre symbolen; den kan ha bytt namn eller avnoterats. Den räknas med sitt senaste pris. Ersätt den med Redigera."
