@@ -109,6 +109,28 @@ pub struct Loaded {
     /// When each series on a board was last downloaded (ms).
     pub updated: HashMap<&'static str, i64>,
     pub curves: HashMap<curves::Kind, curves::Curve>,
+    /// The rows read from another source than their own, and which: a
+    /// FRED series without FRED's data (`board::stand_in`).
+    pub stand_ins: HashMap<&'static str, &'static str>,
+}
+
+impl Loaded {
+    /// The stored series a row's figures came from.
+    pub fn symbol(&self, row: &'static str) -> &'static str {
+        self.stand_ins.get(row).copied().unwrap_or(row)
+    }
+
+    /// A chart symbol moved to the source its row is read from
+    /// (`FRED:CPIAUCSL.YOY` to `BLS:CPI.YOY`), if it is another.
+    fn own_symbol(&self, symbol: &str) -> Option<String> {
+        let (base, rest) = symbol.split_once('.').unwrap_or((symbol, ""));
+        let own = self.stand_ins.get(base)?;
+        Some(if rest.is_empty() {
+            own.to_string()
+        } else {
+            format!("{own}.{rest}")
+        })
+    }
 }
 
 #[derive(Default)]
@@ -158,11 +180,30 @@ fn read(path: &std::path::Path, have: Option<(i64, i64)>) -> Option<Loaded> {
         return None;
     }
     let today = history::today_utc(opentern_data::provider_now_ms());
+    let mut stand_ins = HashMap::new();
     let readings = specs::Board::ALL
         .into_iter()
         .flat_map(|b| b.groups())
         .flat_map(|g| g.rows)
-        .filter_map(|r| Some((r.id, board::read(&h, r.id, r.view, &today)?)))
+        .filter_map(|r| {
+            let own = board::read(&h, r.id, r.view, &today);
+            let reading = own.or_else(|| {
+                let other = board::stand_in(r.id)?;
+                let reading = board::read(&h, other, r.view, &today)?;
+                stand_ins.insert(r.id, other);
+                Some(reading)
+            })?;
+            Some((r.id, reading))
+        })
+        .collect();
+    let updated = specs::Board::ALL
+        .into_iter()
+        .flat_map(|b| b.groups())
+        .flat_map(|g| g.rows)
+        .map(|r| {
+            let from = stand_ins.get(r.id).copied().unwrap_or(r.id);
+            (r.id, h.updated_at(board::key(from)))
+        })
         .collect();
     Some(Loaded {
         stamp,
@@ -172,17 +213,13 @@ fn read(path: &std::path::Path, have: Option<(i64, i64)>) -> Option<Loaded> {
             .into_iter()
             .filter(|r| calendar_page::followed(&r.name))
             .collect(),
-        updated: specs::Board::ALL
-            .into_iter()
-            .flat_map(|b| b.groups())
-            .flat_map(|g| g.rows)
-            .map(|r| (r.id, h.updated_at(board::key(r.id))))
-            .collect(),
+        updated,
         curves: curves::Kind::ALL
             .into_iter()
             .map(|k| (k, curves::read(&h, k)))
             .filter(|(_, c)| !c.tenors.is_empty())
             .collect(),
+        stand_ins,
     })
 }
 

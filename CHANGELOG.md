@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **EE. UU. sin clave de FRED**: el tablero de *Macro* se llena ya
+  solo con inflación, empleo, salarios y tipos del Tesoro, leídos de
+  las oficinas que los publican (BLS y Tesoro). Con la clave de FRED
+  se siguen viendo los de FRED. Hay además 25 series nuevas para los
+  gráficos, desde 1997 (`BLS:CPI`, `BLS:PAYROLLS`).
 - **Números con coma**: las alertas de precio leían «1,12» como 112.
   Ahora las alertas, las operaciones de la cartera y las órdenes de
   prueba entienden la coma y el punto, también «48.500,67».

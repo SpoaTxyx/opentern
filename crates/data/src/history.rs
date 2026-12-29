@@ -17,6 +17,7 @@
 //! redistributed; the CSV export is for the owner's own use.
 
 use crate::bis;
+use crate::bls;
 use crate::central_banks;
 use crate::cot;
 use crate::cryptoquant;
@@ -721,6 +722,28 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the US jobs and prices series.
+    pub fn register_bls_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_bls_source(&tx)?;
+        for s in bls::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                bls::SOURCE,
+                bls::LICENCE,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                bls::CATEGORY,
+                "",
+            )?;
+        }
+        sync_od_catalog(&tx, bls::CATALOG.iter().map(|s| s.id).collect(), &["bls"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2107,6 +2130,38 @@ fn seed_central_bank_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the BLS `od_source`/`od_source_terms` rows: public domain.
+fn seed_bls_source(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('bls', 'BLS', 'US Bureau of Labor Statistics', 'api_free_key',
+             'https://www.bls.gov/developers/termsOfService.htm', 'public_no_key', 0, 'free', 'active',
+             NULL, 'bls', 'bls',
+             'Series BLS: en history.db; empleo, precios, salarios y productividad de EE. UU.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico (comprobado 2026-12-29)',
+                'https://www.bls.gov/developers/termsOfService.htm', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: US Bureau of Labor Statistics. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.',
+                'almacenamiento_local_sin_plazo',
+                'API v1 sin clave: 25 peticiones al dia por conexion; aqui una por actualizacion y dos mas, una vez, para el historico.'
+         FROM od_source WHERE code = 'bls';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2183,7 +2238,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2206,13 +2261,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -2245,6 +2300,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'EPU:%' THEN 'epu'
                      WHEN ls.id LIKE 'BOE:%' THEN 'boe'
                      WHEN ls.id LIKE 'BOC:%' THEN 'boc'
+                     WHEN ls.id LIKE 'BLS:%' THEN 'bls'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2378,7 +2434,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
                 ),
             }));
         }
@@ -3213,6 +3269,53 @@ pub fn update_deribit() -> Result<usize> {
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
     Ok(done)
+}
+
+/// Updates the US jobs and prices series (no key) if stale: one
+/// request for the last ten years, which covers every revision, at
+/// most twice a day. While the decades before are missing, one more
+/// each until they're in. Runs on the caller's thread.
+pub fn update_bls() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_bls_catalog()?;
+    let now = crate::provider::now_ms();
+    let newest = bls::CATALOG.iter().map(|s| h.updated_at(s.id)).max();
+    if now - newest.unwrap_or(0) < STALE_MS {
+        return Ok(0);
+    }
+    let mut last: i16 = today_utc(now)[..4].parse().unwrap_or(bls::FIRST_YEAR);
+    let mut done = 0;
+    let mut error = None;
+    loop {
+        match bls::fetch(last) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => {
+                error = Some(e.to_string());
+                break;
+            }
+        }
+        last = bls_gap(&h, last - bls::YEARS);
+        if last < bls::FIRST_YEAR {
+            break;
+        }
+    }
+    h.record_sync("bls", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// The newest year at or before `last` without consumer prices, which
+/// have every year; below the first one when nothing is missing.
+fn bls_gap(h: &History, last: i16) -> i16 {
+    let have = h.observations_since("BLS:CPI", "");
+    let mut years = (bls::FIRST_YEAR..=last).rev();
+    years
+        .find(|y| !have.iter().any(|o| o.date.starts_with(&y.to_string())))
+        .unwrap_or(bls::FIRST_YEAR - 1)
 }
 
 /// Updates the two central banks' series (no key) if stale: one
@@ -4331,13 +4434,32 @@ mod tests {
         }
     }
 
+    #[test]
+    fn bls_exports_with_its_sentence_and_finds_the_years_it_lacks() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_bls_catalog().unwrap();
+        h.register_bls_catalog().unwrap();
+        assert_eq!(h.series_count(), bls::CATALOG.len());
+        assert_eq!(bls_gap(&h, 2016), 2016);
+        let years: Vec<_> = (2007..=2026).map(|y| obs(&format!("{y}-01-01"), 200.0, None)).collect();
+        h.store("BLS:CPI", &years, 100).unwrap();
+        assert_eq!(bls_gap(&h, 2016), 2006);
+        let rest: Vec<_> = (1997..2007).map(|y| obs(&format!("{y}-01-01"), 160.0, None)).collect();
+        h.store("BLS:CPI", &rest, 100).unwrap();
+        assert!(bls_gap(&h, 2016) < bls::FIRST_YEAR);
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("BLS:CPI,2026-01-01,200"), "{csv}");
+        assert!(csv.contains("BLS.gov cannot vouch"), "{csv}");
+    }
+
     /// The launch: every source registers on its own thread, on a
     /// database that doesn't exist yet. None may lose its turn.
     #[test]
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 8] = [
+        let registrations: [fn(&mut History) -> Result<()>; 9] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -4346,6 +4468,7 @@ mod tests {
             History::register_deribit_catalog,
             History::register_risk_catalog,
             History::register_central_banks_catalog,
+            History::register_bls_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -4367,6 +4490,7 @@ mod tests {
             "DERIBIT:BTC_DVOL",
             "GPR:ES",
             "BOC:RATE",
+            "BLS:CPI",
         ] {
             let n: i64 = h
                 .conn()

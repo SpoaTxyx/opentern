@@ -278,6 +278,9 @@ msgstr "24घं वॉल्यूम"
 msgid "25 requests a day."
 msgstr ""
 
+msgid "25 requests a day; one or two are used."
+msgstr ""
+
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
@@ -352,9 +355,6 @@ msgstr "5 वर्ष बाद के 5 वर्ष"
 
 msgid "50 SMA"
 msgstr "50 SMA"
-
-msgid "500 requests a day; without revisions."
-msgstr ""
 
 msgid "52 weeks"
 msgstr "52 सप्ताह"
@@ -9779,11 +9779,11 @@ msgstr "अमेरिकी नौकरियों की रिक्ति
 msgid "US jobless claims"
 msgstr "अमेरिकी बेरोज़गारी दावे"
 
-msgid "US jobs and inflation from the office that measures them"
-msgstr ""
-
 msgid "US jobs report (Employment Situation)"
 msgstr "अमेरिकी रोज़गार रिपोर्ट (Employment Situation)"
+
+msgid "US jobs, wages and inflation from the office that measures them"
+msgstr ""
 
 msgid "US large caps"
 msgstr "अमेरिकी लार्ज कैप"
@@ -11209,7 +11209,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
