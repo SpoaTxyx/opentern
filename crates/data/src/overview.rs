@@ -937,7 +937,18 @@ pub(crate) fn parse_spark(v: &serde_json::Value) -> HashMap<String, Spark> {
                 .collect();
             let last = closes.iter().rev().copied().find(|c| c.is_finite());
             let price = q["fulldayPrice"].as_f64().or(last)?;
-            let day = q["fulldayChangePercent"].as_f64().filter(|d| d.is_finite());
+            // Before a session Yahoo can take the price as 0: the change is
+            // then minus the last close (VIX at 15.43 "fell" 14.82, -49%,
+            // 29 Dec 2026). The closes give the day instead.
+            let zeroed = q["fulldayChange"].as_f64().is_some_and(|d| {
+                closes
+                    .iter()
+                    .rev()
+                    .filter(|c| c.is_finite())
+                    .take(3)
+                    .any(|c| (d + c).abs() < c * 1e-3)
+            });
+            let day = q["fulldayChangePercent"].as_f64().filter(|d| d.is_finite() && !zeroed);
             Some((
                 k.clone(),
                 Spark {
@@ -2198,6 +2209,15 @@ mod tests {
         let v: serde_json::Value =
             serde_json::from_str(r#"{"AAPL":{"timestamp":[1,2],"close":[3.0,null],"fulldayPrice":3.2}}"#).unwrap();
         assert_eq!(parse_spark(&v)["AAPL"].regular, 3.2);
+        // A change that only says the price was 0 is dropped.
+        let v: serde_json::Value = serde_json::from_str(
+            r#"{"^VIX":{"timestamp":[1,86401,172801],"close":[15.68,14.82,15.43],"fulldayPrice":15.43,"fulldayChange":-14.82,"fulldayChangePercent":-48.992}}"#,
+        )
+        .unwrap();
+        let s = &parse_spark(&v)["^VIX"];
+        assert_eq!(s.day, None);
+        let day = changes(&s.times, &s.closes, s.regular, s.day, 172_900)[Period::Day.index()];
+        assert!((day - 4.116).abs() < 0.01, "{day}");
         let v: serde_json::Value = serde_json::from_str(
             r#"{"finance":{"result":[{"quotes":[{"symbol":"NVDA","marketCap":4.5e12,"regularMarketPrice":186.6,"exchange":"NMS"},{"symbol":"GS-PD","regularMarketPrice":20}]}]}}"#,
         )
