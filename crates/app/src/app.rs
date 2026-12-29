@@ -901,6 +901,10 @@ impl App {
                     crate::research::portfolio::sample(self);
                 }
                 self.open_research(crate::research::Page::Portfolio);
+            } else if let Some(pair) = part.strip_prefix("relate") {
+                // `relate`, `relate:OECD:US_CLI+AMEX:SPY`.
+                self.research.relate.still(pair.trim_start_matches(':'));
+                self.open_research(crate::research::Page::Relate);
             } else if part == "crypto-options" {
                 self.open_research(crate::research::Page::Options);
             } else if let Some(tab) = part.strip_prefix("vehicles") {
@@ -2954,6 +2958,8 @@ impl App {
             self.seasonal_fetched(seq, symbol, result);
         } else if seq >= crate::onboarding::SEQ_BASE {
             self.onboarding_fetched(symbol, result);
+        } else if seq >= crate::research::relate_page::SEQ_BASE {
+            self.relate_fetched(symbol, result);
         } else if seq >= crate::research::portfolio::SEQ_BASE {
             self.portfolio_fetched(symbol, result);
         } else if seq >= crate::feeds::SEQ_BASE {
