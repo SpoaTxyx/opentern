@@ -898,6 +898,8 @@ impl App {
                     crate::research::portfolio::sample(self);
                 }
                 self.open_research(crate::research::Page::Portfolio);
+            } else if part == "crypto-options" {
+                self.open_research(crate::research::Page::Options);
             } else if part == "research-calendar" {
                 self.open_research(crate::research::Page::Calendar);
             } else if let Some(tab) = part.strip_prefix("rounds") {

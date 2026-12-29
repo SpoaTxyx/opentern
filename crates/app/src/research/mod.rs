@@ -11,6 +11,7 @@ mod curve_page;
 mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
+mod options_page;
 pub(crate) mod portfolio;
 pub mod recession;
 mod rounds;
@@ -51,6 +52,8 @@ pub enum Page {
     Calendar,
     /// The person's own holdings.
     Portfolio,
+    /// Bitcoin's and Ether's options.
+    Options,
     /// Money raised privately, from Form D (`rounds.rs`).
     Rounds,
     /// Headlines from the Fed, the ECB and the CNMV.
@@ -58,7 +61,7 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 12] = [
+    pub const ALL: [Page; 13] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -69,6 +72,7 @@ impl Page {
         Page::Company,
         Page::Calendar,
         Page::Portfolio,
+        Page::Options,
         Page::Rounds,
         Page::News,
     ];
@@ -85,6 +89,7 @@ impl Page {
             Page::Company => nt!("Company"),
             Page::Calendar => nt!("Calendar"),
             Page::Portfolio => nt!("Portfolio"),
+            Page::Options => nt!("Crypto options"),
             Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }
@@ -118,6 +123,7 @@ pub struct Research {
     pub news: news::News,
     pub rounds: rounds::Rounds,
     pub portfolio: portfolio::Portfolio,
+    pub options: options_page::Options,
     pub loaded: Option<Arc<Loaded>>,
     /// The newest reading seen of each series.
     pub seen: Seen,
@@ -261,6 +267,7 @@ impl App {
                 self.calendar_page(&mut c, t);
             }
             Page::Portfolio => self.portfolio_page(&mut c, t),
+            Page::Options => self.options_page(&mut c, t),
             Page::Rounds => self.rounds_page(&mut c, t),
             Page::News => self.news_page(&mut c, t),
         }
@@ -304,6 +311,44 @@ pub(super) fn card(ui: &Ui, t: &Theme, r: Rect) {
         Stroke::new(1.0, t.border),
         egui::StrokeKind::Inside,
     );
+}
+
+/// A figure: its name, its value and colour, and what it means ("" for
+/// none).
+pub(super) type Figure = (&'static str, String, Color32, &'static str);
+
+/// Eight figures in a card, in one row or two; returns where it ends.
+pub(super) fn figures(ui: &mut Ui, t: &Theme, at: Pos2, width: f32, figures: &[Figure; 8]) -> f32 {
+    use crate::i18n::tr;
+    use egui::{Align2, Sense, pos2, vec2};
+    let cols = if width > 1200.0 { 8 } else { 4 };
+    let r = Rect::from_min_size(at, vec2(width, 58.0 * (8 / cols) as f32));
+    card(ui, t, r);
+    let w1 = r.width() / cols as f32;
+    for (i, (label, value, col, tip)) in figures.iter().enumerate() {
+        let at = Rect::from_min_size(
+            pos2(r.left() + (i % cols) as f32 * w1, r.top() + (i / cols) as f32 * 56.0),
+            vec2(w1, 58.0),
+        );
+        let resp = ui.interact(at, ui.id().with(("figure", i)), Sense::hover());
+        let line = |ui: &Ui, dy: f32, s: &str, font, col| {
+            let at = pos2(at.left() + 14.0, at.top() + dy);
+            clipped(ui, at, Align2::LEFT_CENTER, s, font, col, w1 - 18.0)
+        };
+        let cut = line(ui, 18.0, label, theme::regular(11.5), t.text3);
+        let cut = line(ui, 39.0, value, theme::semibold(14.0), *col) || cut;
+        let mut tips = Vec::new();
+        if cut {
+            tips.push(format!("{label}: {value}"));
+        }
+        if !tip.is_empty() {
+            tips.push(tr(tip).to_string());
+        }
+        if !tips.is_empty() {
+            resp.on_hover_text(tips.join("\n"));
+        }
+    }
+    r.bottom()
 }
 
 /// Text cut to `max_w`, painted; true when it had to be cut.

@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Opciones de Bitcoin y Ether**: en Investigación, cuánto movimiento
+  esperan las opciones, por vencimiento y por precio; qué parte apuesta
+  a subidas y cuál a caídas; dónde se concentran los contratos, y el
+  precio de máximo dolor de cada vencimiento. Son datos de Deribit, sin
+  clave, que se renuevan cada minuto mientras la página está abierta y
+  no se guardan.
 - **Mercados y proveedores, en lenguaje llano**: cada ficha dice
   en una línea qué da, y debajo cuánto cuesta, su límite y su
   licencia, todo en español y sin códigos internos. El buscador de

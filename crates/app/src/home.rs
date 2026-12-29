@@ -99,6 +99,8 @@ enum Dest {
     Macro(Board),
     /// Research, on the yield curves.
     Curve,
+    /// Research, on Bitcoin's and Ether's options.
+    Options,
     Providers,
     Indicators,
     Formula,
@@ -164,10 +166,10 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "options",
         title: nt!("Options"),
-        desc: nt!("How much movement options expect from Bitcoin and Ethereum. Option chains are planned"),
+        desc: nt!("Bitcoin and Ether options: how much movement they expect, by expiry and by price"),
         icon: ph::PERCENT,
         status: Status::Partial,
-        dest: Dest::Macro(Board::Crypto),
+        dest: Dest::Options,
     },
     OptionDef {
         id: "derivatives",
@@ -439,6 +441,7 @@ impl App {
                 self.open_research(Page::Macro);
             }
             Dest::Curve => self.open_research(Page::Curve),
+            Dest::Options => self.open_research(Page::Options),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -1117,16 +1120,13 @@ mod tests {
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
         assert_eq!(commodities.dest, Dest::World(Class::Commodities));
-        // Options/derivatives are partial now (DVOL,
-        // CryptoQuant Basic, COT): a real screen behind them.
+        // Options/derivatives are partial now (Deribit,
+        // COT): a real screen behind them.
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
         assert_eq!(derivatives.dest, Dest::Macro(Board::World));
-        assert_eq!(
-            find(Block::Markets, "options").unwrap().dest,
-            Dest::Macro(Board::Crypto)
-        );
+        assert_eq!(find(Block::Markets, "options").unwrap().dest, Dest::Options);
         nav.open_option(Block::Markets, "real-estate");
         assert!(nav.is_real_estate() && !nav.is_planned() && !nav.is_menu());
         nav.open_option(Block::Markets, "vehicles");
