@@ -33,6 +33,16 @@ pub(super) struct Got {
     pub(super) all: Option<Result<super::compare::Everyone, String>>,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum View {
+    #[default]
+    Accounts,
+    /// What it told the SEC, and what its executives bought and sold.
+    Filings,
+    /// The table of every company.
+    Compare,
+}
+
 #[derive(Default)]
 pub struct CompanyState {
     typed: String,
@@ -46,8 +56,8 @@ pub struct CompanyState {
     followed: Option<String>,
     contact: String,
     pub(super) slot: Arc<Mutex<Got>>,
-    /// The table of every company, in the place of one's accounts.
-    pub comparing: bool,
+    pub view: View,
+    pub(super) filings: super::filings_page::State,
     pub compare: super::compare::Compare,
 }
 
@@ -141,11 +151,11 @@ impl App {
         let body = Rect::from_min_max(pos2(area.left() + 10.0, bar.bottom()), area.max);
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body));
         c.set_clip_rect(body.intersect(ui.clip_rect()));
-        if self.research.company.comparing {
+        if self.research.company.view == View::Compare {
             self.compare_poll(ui.ctx());
         }
         let s = &self.research.company;
-        let (loading, error) = if s.comparing {
+        let (loading, error) = if s.view == View::Compare {
             (s.compare.loading, s.compare.error.clone())
         } else {
             (s.loading.is_some(), s.error.clone())
@@ -160,11 +170,12 @@ impl App {
         if let Some(e) = error {
             if self.company_error(&mut c, t, &e) {
                 // Either failed for the same reason: both start over.
-                let table = self.research.company.comparing || self.research.company.compare.error.is_some();
+                let table =
+                    (self.research.company.view == View::Compare) || self.research.company.compare.error.is_some();
                 if table {
                     self.compare_load(ui.ctx());
                 }
-                if !self.research.company.comparing || self.research.company.error.is_some() {
+                if self.research.company.view != View::Compare || self.research.company.error.is_some() {
                     let ticker = self.research.company.followed.clone();
                     self.load_company(ui.ctx(), ticker.as_deref().unwrap_or("AAPL"));
                 }
@@ -172,7 +183,7 @@ impl App {
             return;
         }
         let s = &self.research.company;
-        if s.comparing {
+        if s.view == View::Compare {
             self.compare_page(&mut c, t);
             return;
         }
@@ -186,12 +197,19 @@ impl App {
             );
             return;
         };
+        let filings = s.view == View::Filings;
+        if filings && !self.filings_ready(&mut c, t, &company) {
+            return;
+        }
         c.style_mut().spacing.scroll = egui::style::ScrollStyle::floating();
         theme::quieten(&mut c.style_mut().spacing.scroll, theme::scroll_shown(ui.ctx()));
         egui::ScrollArea::vertical()
-            .id_salt(("company", company.cik))
+            .id_salt(("company", company.cik, filings))
             .auto_shrink([false; 2])
-            .show(&mut c, |ui| self.company_body(ui, t, &company));
+            .show(&mut c, |ui| match filings {
+                true => self.filings_body(ui, t, &company),
+                false => self.company_body(ui, t, &company),
+            });
     }
 
     fn company_body(&mut self, ui: &mut Ui, t: &Theme, c: &Company) {
@@ -201,22 +219,8 @@ impl App {
         let top = ui.cursor().min;
         let mut y = top.y;
 
-        // Who it is.
         let p = ui.painter().clone();
-        let name = p.text(
-            pos2(top.x + 4.0, y + 16.0),
-            Align2::LEFT_CENTER,
-            &c.name,
-            theme::semibold(18.0),
-            t.text,
-        );
-        p.text(
-            pos2(name.right() + 10.0, y + 17.0),
-            Align2::LEFT_CENTER,
-            format!("{} · {}", c.ticker, c.currency),
-            theme::regular(13.0),
-            t.text3,
-        );
+        name_line(ui, t, top, c);
         y += 38.0;
 
         let valuation = self.valuation(c);
@@ -391,20 +395,27 @@ impl App {
                 }
             });
         ui.add_space(8.0);
-        let views = [(false, tr("Accounts")), (true, tr("Compare"))];
-        w::segmented(ui, t, &mut s.comparing, &views);
+        let mut views = vec![(View::Accounts, tr("Accounts"))];
+        // Spanish companies don't file with the SEC.
+        if s.company.as_ref().is_none_or(|c| !c.halves) {
+            views.push((View::Filings, tr("Executives")));
+        } else if s.view == View::Filings {
+            s.view = View::Accounts;
+        }
+        views.push((View::Compare, tr("Compare")));
+        w::segmented(ui, t, &mut s.view, &views);
         ui.add_space(4.0);
-        if s.comparing {
+        if s.view == View::Compare {
             self.compare_bar(ui, t);
             if let Some(ticker) = pick {
                 let s = &mut self.research.company;
                 s.typed.clear();
-                s.comparing = false;
+                s.view = View::Accounts;
                 self.load_company(ui.ctx(), &ticker);
             }
             return;
         }
-        if s.company.as_ref().is_some_and(|c| !c.quarters.is_empty()) {
+        if s.view == View::Accounts && s.company.as_ref().is_some_and(|c| !c.quarters.is_empty()) {
             let short = match s.company.as_ref().is_some_and(|c| c.halves) {
                 true => tr("Half-years"),
                 false => tr("Quarters"),
@@ -418,7 +429,14 @@ impl App {
         });
         if let Some(symbol) = symbol {
             ui.add_space(4.0);
-            if w::bar_button(ui, t, Some(ph::CHART_LINE), tr("Open chart"), "", false).clicked() {
+            // Only its icon where the words wouldn't fit.
+            let words = w::widest(ui, theme::medium(13.0), [tr("Open chart")]) + 50.0;
+            let clicked = if ui.available_width() > words {
+                w::bar_button(ui, t, Some(ph::CHART_LINE), tr("Open chart"), "", false).clicked()
+            } else {
+                w::tool_button(ui, t, ph::CHART_LINE, tr("Open chart"), false, 28.0).clicked()
+            };
+            if clicked {
                 self.open_symbol_synced(opentern_core::Symbol::bare(&symbol));
             }
         }
@@ -462,7 +480,7 @@ impl App {
     }
 
     /// Why there's nothing, and whether they asked to try again.
-    fn company_error(&mut self, ui: &mut Ui, t: &Theme, e: &str) -> bool {
+    pub(super) fn company_error(&mut self, ui: &mut Ui, t: &Theme, e: &str) -> bool {
         ui.add_space(ui.max_rect().height() * 0.25);
         w::empty_state(ui, t, ph::CLOUD_SLASH, &trm(e));
         let refused = e == opentern_data::sec::REFUSED;
@@ -583,6 +601,25 @@ impl App {
             put(None, Some(run().map_err(|e| e.to_string())));
         });
     }
+}
+
+/// Who it is.
+pub(super) fn name_line(ui: &Ui, t: &Theme, at: egui::Pos2, c: &Company) {
+    let p = ui.painter();
+    let name = p.text(
+        at + vec2(4.0, 16.0),
+        Align2::LEFT_CENTER,
+        &c.name,
+        theme::semibold(18.0),
+        t.text,
+    );
+    p.text(
+        pos2(name.right() + 10.0, at.y + 17.0),
+        Align2::LEFT_CENTER,
+        format!("{} · {}", c.ticker, c.currency),
+        theme::regular(13.0),
+        t.text3,
+    );
 }
 
 /// The ticker of a chart's stock when there are accounts for it: US ones,
@@ -789,13 +826,13 @@ fn table(ui: &mut Ui, t: &Theme, r: Rect, title: &str, rows: &[&RowDef], all: &[
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use crate::drive::Driver;
     use crate::research::Page;
 
     /// A made-up company, kept as if downloaded before.
-    fn keep(dir: &std::path::Path) {
+    pub(in crate::research) fn keep(dir: &std::path::Path) {
         let folder = company::folder(dir);
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(

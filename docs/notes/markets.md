@@ -351,6 +351,13 @@ brings), `specs.rs` (which series each macro board shows, and how),
   Coin-settled contracts alone (`currency=BTC|ETH`); the USDC ones aren't
   in. Skew is the 25-delta put less the call, on the future's price with no
   interest. Volatility at a term is interpolated by variance.
+- **Executives and filings** (`filings_page.rs`, still `filings`; reading in
+  `data/src/filings.rs`): the company page's second view, US companies
+  only. One request lists the filings, each Form 4 is one more, at most 80
+  and a year back; read ones are kept in `<data dir>/sec/filings/`. Only
+  codes P and S; 4/A left out. When 80 or the list itself cuts it short,
+  `since` says from when it counts, and `unread` how many failed. Never run
+  against the SEC (it refuses the build machine).
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

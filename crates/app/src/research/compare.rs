@@ -549,7 +549,7 @@ impl App {
             c.sort = if c.sort.0 == i { (i, !c.sort.1) } else { (i, i != COLS) };
         }
         if let Some(ticker) = open {
-            self.research.company.comparing = false;
+            self.research.company.view = super::company_page::View::Accounts;
             self.load_company(ui.ctx(), &ticker);
         }
     }
@@ -676,7 +676,7 @@ mod tests {
             r#"{"at":1,"years":[[1,"2025-12-31",{"revenue":2e9,"net_income":6e8},1e9],[2,"2025-12-31",{"revenue":4e9,"net_income":4e7},4e9]]}"#,
         )
         .unwrap();
-        d.app.research.company.comparing = true;
+        d.app.research.company.view = crate::research::company_page::View::Compare;
         d.app.research.company.compare.everyone = true;
         d.app.research.company.compare.sort = (PRICED, true);
         d.app.open_research(crate::research::Page::Company);
@@ -693,6 +693,6 @@ mod tests {
         assert!(texts.iter().any(|x| x == "Median of 1") && !texts.iter().any(|x| x == "THIN"));
         let at = d.text_rect("WIDE").unwrap();
         d.click(at.center());
-        assert!(!d.app.research.company.comparing);
+        assert!(d.app.research.company.view != crate::research::company_page::View::Compare);
     }
 }

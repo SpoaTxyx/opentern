@@ -74,6 +74,9 @@ msgstr "%y年%-m月%-d日 %a %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日 %a %H:%M:%S"
 
+msgid "%b"
+msgstr "%-m月"
+
 msgid "%b %y"
 msgstr "%y年%-m月"
 
@@ -813,6 +816,12 @@ msgstr "锚定成交量分布"
 msgid "Annotation tools"
 msgstr "注释工具"
 
+msgid "Announcement"
+msgstr "公告"
+
+msgid "Annual report"
+msgstr "年度报告"
+
 msgid "Answers"
 msgstr "有响应"
 
@@ -888,6 +897,9 @@ msgstr "阿隆下降"
 msgid "Aroon Up"
 msgstr "阿隆上升"
 
+msgid "Arranged in advance"
+msgstr "事先约定"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -941,6 +953,9 @@ msgstr "各类资产"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "资产减值"
 
 msgid "At a 52-week high / low"
 msgstr "处于52周高点 / 低点"
@@ -1154,6 +1169,9 @@ msgstr "曼谷"
 
 msgid "Bank reserves"
 msgstr "银行准备金"
+
+msgid "Bankruptcy"
+msgstr "破产"
 
 msgid "Banks tightening loans, net"
 msgstr "收紧贷款的银行，净比例"
@@ -1376,11 +1394,17 @@ msgstr "买方主动吃卖单在此成交，自{since}起"
 msgid "Bought in"
 msgstr "购买地"
 
+msgid "Bought in the market"
+msgstr "在市场买入"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "最近{win}内此价位买入减卖出"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "此价位买入减卖出，自{since}起"
+
+msgid "Bought or sold a business"
+msgstr "收购或出售业务"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1700,6 +1724,12 @@ msgstr "涨跌幅 (%)"
 msgid "Change interval"
 msgstr "更改周期"
 
+msgid "Change of auditor"
+msgstr "更换审计师"
+
+msgid "Change of control"
+msgstr "控制权变更"
+
 msgid "Change over the last 24 hours"
 msgstr "过去 24 小时涨跌"
 
@@ -1726,6 +1756,12 @@ msgstr "更改周期"
 
 msgid "Change {0}"
 msgstr "更改 {0}"
+
+msgid "Changes in executives or directors"
+msgstr "高管或董事变动"
+
+msgid "Changes in its bylaws"
+msgstr "修改章程"
 
 msgid "Change|button"
 msgstr "更改"
@@ -1982,6 +2018,9 @@ msgstr "平仓"
 
 msgid "Close|price"
 msgstr "收盘"
+
+msgid "Closures or layoffs"
+msgstr "关闭或裁员"
 
 msgid "Cocoa, $ a tonne"
 msgstr "可可，$/吨"
@@ -2593,6 +2632,9 @@ msgstr "青色"
 msgid "Cyan list"
 msgstr "青色列表"
 
+msgid "Cyberattack"
+msgstr "网络攻击"
+
 msgid "C|ohlc"
 msgstr "收="
 
@@ -2667,6 +2709,9 @@ msgstr "天"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFi与稳定币"
+
+msgid "Debt called in early"
+msgstr "债务被提前催还"
 
 msgid "Debt held by the public"
 msgstr "公众持有的债务"
@@ -2756,6 +2801,9 @@ msgstr "已删除 {0}。"
 msgid "Deleted {f}."
 msgstr "已删除 {f}。"
 
+msgid "Delisting notice"
+msgstr "退市通知"
+
 msgid "Delta"
 msgstr "差值"
 
@@ -2801,6 +2849,9 @@ msgstr "差值"
 
 msgid "Directional Movement Index"
 msgstr "趋向指标 (DMI)"
+
+msgid "Director"
+msgstr "董事"
 
 msgid "Display cumulative volume"
 msgstr "显示累计成交量"
@@ -3291,6 +3342,12 @@ msgstr "交易所"
 
 msgid "Exchange tokens"
 msgstr "交易所代币"
+
+msgid "Executive"
+msgstr "高管"
+
+msgid "Executives"
+msgstr "高管"
 
 msgid "Existing home sales"
 msgstr "二手房销售"
@@ -4417,6 +4474,9 @@ msgstr ""
 msgid "Import prices, yearly"
 msgstr "进口价格，同比"
 
+msgid "Important contract ended"
+msgstr "重要合同终止"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr ""
 
@@ -4633,6 +4693,9 @@ msgstr "斜体"
 
 msgid "Italy"
 msgstr "意大利"
+
+msgid "Its accounts will be late"
+msgstr "财报将延迟"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4915,6 +4978,9 @@ msgstr "之后"
 
 msgid "Latest US Treasury auctions"
 msgstr "最近的美国国债拍卖"
+
+msgid "Latest filings"
+msgstr "最新申报"
 
 msgid "Layer 1"
 msgstr "Layer 1"
@@ -5582,6 +5648,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "合并"
 
+msgid "Merger or exchange of shares"
+msgstr "合并或换股"
+
 msgid "Metals (monthly average)"
 msgstr "金属 (月均)"
 
@@ -5987,6 +6056,9 @@ msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止
 msgid "New data"
 msgstr "新数据"
 
+msgid "New debt"
+msgstr "新增债务"
+
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -5995,6 +6067,9 @@ msgstr "按增值税视为新车：不足 6 个月或不超过 6,000 公里。�
 
 msgid "New home sales"
 msgstr "新房销售"
+
+msgid "New important contract"
+msgstr "新的重要合同"
 
 msgid "New index"
 msgstr "新建指数"
@@ -6034,6 +6109,12 @@ msgstr "已创建新密钥。将其放入 Cloudflare 作为 WATCHER_SECRET 密�
 
 msgid "New section"
 msgstr "新建分组"
+
+msgid "New shares registered"
+msgstr "登记新股"
+
+msgid "New shares sold"
+msgstr "出售新股"
 
 msgid "New value"
 msgstr "新值"
@@ -6284,6 +6365,9 @@ msgstr "暂无 {0}/{1} 汇率。"
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "暂无 {0}/{1} 汇率，请稍后重试。"
 
+msgid "Nobody has bought or sold"
+msgstr "没有人买入或卖出"
+
 msgid "None"
 msgstr "无"
 
@@ -6363,6 +6447,9 @@ msgstr "暂无可显示的内容"
 
 msgid "Nothing traded yet."
 msgstr "暂无交易。"
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "无法读取的通知：{0}。"
 
 msgid "Notification"
 msgstr "通知"
@@ -6778,6 +6865,9 @@ msgstr "超卖"
 msgid "Overview"
 msgstr "概览"
 
+msgid "Owns over 10%"
+msgstr "持股超过 10%"
+
 msgid "O|ohlc"
 msgstr "开="
 
@@ -6889,6 +6979,9 @@ msgstr "密码"
 msgid "Password saved in your keychain"
 msgstr "密码已保存在钥匙串中"
 
+msgid "Past accounts can't be relied on"
+msgstr "以往财报不可信赖"
+
 msgid "Past winners, Europe"
 msgstr "过去赢家，欧洲"
 
@@ -6931,6 +7024,9 @@ msgstr "和平纪念日"
 
 msgid "Pearson's R"
 msgstr "皮尔逊 R"
+
+msgid "People buying and selling"
+msgstr "买入与卖出人数"
 
 msgid "People employed (EPA)"
 msgstr "就业人数 (EPA)"
@@ -7094,6 +7190,9 @@ msgstr "端口"
 
 msgid "Portfolio"
 msgstr "投资组合"
+
+msgid "Position"
+msgstr "职位"
 
 msgid "Position average price"
 msgstr "持仓均价"
@@ -7344,6 +7443,15 @@ msgstr "由纽约联储于纽约时间上午 9:00 左右公布，对应上一个
 msgid "Puell multiple"
 msgstr "Puell倍数"
 
+msgid "Purchase"
+msgstr "买入"
+
+msgid "Purchases"
+msgstr "买入"
+
+msgid "Purchases and sales by month"
+msgstr "每月买卖"
+
 msgid "Purple"
 msgstr "紫色"
 
@@ -7388,6 +7496,9 @@ msgstr "每季"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "季度报告"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7828,6 +7939,9 @@ msgstr "还原面板"
 msgid "Restore|window"
 msgstr "还原"
 
+msgid "Results"
+msgstr "业绩"
+
 msgid "Resyncing"
 msgstr "重新同步中"
 
@@ -8032,14 +8146,26 @@ msgstr "SOPR，短期持有者"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "萨姆规则 (0.50为警报)"
 
+msgid "Sale"
+msgstr "卖出"
+
 msgid "Sale price index, quarterly"
 msgstr "售价指数，季度"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "售价指数，季节性调整，季度"
 
+msgid "Sales"
+msgstr "卖出"
+
+msgid "Sales arranged in advance"
+msgstr "事先约定的卖出"
+
 msgid "Sales log"
 msgstr "成交记录"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "为作为薪酬所得股票缴税而卖出的不计入"
 
 msgid "Same % scale"
 msgstr "同一百分比刻度"
@@ -8364,6 +8490,9 @@ msgstr "请先在设置 → 通知中设置移动通知。"
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "请在设置 → 通知中设置移动通知。"
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "数月前按固定计划定好，因此较少反映卖方现在的想法"
+
 msgid "Settings"
 msgstr "设置"
 
@@ -8402,6 +8531,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "风险占比"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "股东大会与高管薪酬"
+
+msgid "Shareholders' vote"
+msgstr "股东投票"
+
+msgid "Shares"
+msgstr "股数"
 
 msgid "Shares, average"
 msgstr "股数，平均"
@@ -8653,6 +8791,9 @@ msgstr "卖方主动砸买单在此成交，自{since}起"
 msgid "Sold in"
 msgstr "成交地"
 
+msgid "Sold in the market"
+msgstr "在市场卖出"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "以 {price} 卖出 {qty} {sym}"
@@ -8662,6 +8803,9 @@ msgstr "实线"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "部分股票在 1 月 1 日出现突然的下跌或跳涨，原因是 Yahoo 只对拆股或送股做了部分调整。这些图表现已恢复连贯。"
+
+msgid "Someone holds over 5%"
+msgstr "有人持股超过 5%"
 
 msgid "Something to remember"
 msgstr "要记住的内容"
@@ -8695,6 +8839,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "来源：SEC EDGAR，自 {0} 起。"
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "来源：SEC EDGAR，公司自己提交的文件。"
@@ -9082,6 +9229,9 @@ msgstr "止盈"
 
 msgid "Taken from exchanges"
 msgstr "从交易所提出"
+
+msgid "Takeover bid"
+msgstr "收购要约"
 
 msgid "Tallinn"
 msgstr "塔林"
@@ -10531,6 +10681,9 @@ msgstr "带显示器"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "当新图表设为复制时，扩大布局会复制当前图表，而不是找回旧的空单元格。"
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "高管、董事和持股超过 10% 的股东用自己的钱买入。作为薪酬所得的股票不计入"
 
 msgid "Women and Children's Day"
 msgstr "妇幼节"

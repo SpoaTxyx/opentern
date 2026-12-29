@@ -11,6 +11,12 @@
   crecimiento, crédito, reservas, exportaciones y balanza por cuenta
   corriente (`WB:ES_MARKET_CAP`, `WB:US_GDP`). La bolsa sobre el PIB
   tiene su tablero en *Macro* → Mundo.
+- **Directivos y comunicados**: en *Empresa*, qué acciones han comprado
+  y vendido en el mercado los directivos, consejeros y grandes dueños
+  de una empresa de EE. UU. en el último año, por meses y uno a uno, y
+  si la venta estaba pactada de antemano. Al lado, los últimos
+  comunicados de la empresa a la SEC, dichos con palabras corrientes;
+  un clic abre el original.
 - **Miedo y codicia de cripto**: el índice diario de Alternative.me,
   de 0 (miedo extremo) a 100 (codicia extrema), desde 2018 y sin clave.
   Está en *Macro* → Cripto y en los gráficos (`FNG:CRYPTO`).
