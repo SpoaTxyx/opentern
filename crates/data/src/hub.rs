@@ -2504,6 +2504,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             timezone: "UTC".into(),
             ..Symbol::bare(&i.id)
         }));
+        known.extend(crate::registry::bls_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         known.extend(crate::registry::housing_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,

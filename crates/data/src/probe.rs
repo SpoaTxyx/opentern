@@ -148,6 +148,13 @@ fn how(id: &str) -> Option<How> {
             },
             Some(DAILY),
         ),
+        "bls" => How::Ask(
+            |_, today| {
+                let year = today[..4].parse().unwrap_or(crate::bls::FIRST_YEAR);
+                crate::bls::fetch(year).map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
+            },
+            Some(MONTHLY),
+        ),
         "boe" => How::Ask(|_, today| central_bank(Bank::England, today), Some(DAILY)),
         "boc" => How::Ask(|_, today| central_bank(Bank::Canada, today), Some(DAILY)),
         "ofr" => How::Ask(|_, _| gauges(crate::risk::File::Stress), Some(DAILY)),

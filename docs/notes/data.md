@@ -1036,6 +1036,20 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## US jobs and prices (`data/src/bls.rs`)
+
+`BLS:`, keyless, through the first version of the BLS's API
+(`history::update_bls`, thread `bls-update`).
+
+- 25 requests a day **per connection**, 25 series and ten years each. The
+  catalogue is exactly 25 series, so one more means a second request. In a
+  cloud container the address is shared and the day's requests can be used
+  up by others: it answers `REQUEST_NOT_PROCESSED`.
+- October 2025 has no figure in some series (the office was shut); it's a gap.
+- `board::stand_in` pairs a FRED series with the same one from the BLS or the
+  Treasury. A board's row shows the pair while FRED's isn't stored, and a
+  click or an alert goes to the one shown (`Loaded::symbol`).
+
 ## Bank of England and Bank of Canada (`data/src/central_banks.rs`)
 
 `BOE:` and `BOC:`, keyless, one request per bank and frequency
