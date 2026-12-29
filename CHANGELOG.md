@@ -95,8 +95,9 @@
   divisas, materias primas y bitcoin arriba; debajo, lo que
   importa de un vistazo (cuántos valores suben, mejor y peor
   sector, qué empuja y qué frena), las bolsas comparadas, los
-  sectores, los que más se mueven y cuántos acompañan el
-  movimiento. Cada dato lleva a su página o a su gráfico.
+  sectores, los que más se mueven, cuántos acompañan el
+  movimiento y los últimos titulares oficiales. Cada dato
+  lleva a su página o a su gráfico.
 - **Más formas de ver los mercados**: «Mundo» compara 49
   índices, tipos, divisas, materias primas y criptomonedas en
   todos los periodos, en tabla o en gráficos; «Sectores» hace
