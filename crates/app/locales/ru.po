@@ -1427,6 +1427,12 @@ msgstr "Стакан"
 msgid "Borders"
 msgstr "Границы"
 
+msgid "Borrowed from brokers"
+msgstr "Долг брокерам"
+
+msgid "Borrowed in repo"
+msgstr "Долг по репо"
+
 msgid "Bot token"
 msgstr "Токен бота"
 
@@ -4074,6 +4080,12 @@ msgstr "Фонды"
 msgid "Funds, daily change"
 msgstr "Фонды, изменение за день"
 
+msgid "Funds, in Treasuries"
+msgstr "Фонды, в трежерис"
+
+msgid "Funds, lent in repo"
+msgstr "Фонды, в репо"
+
 msgid "Futures"
 msgstr "Фьючерсы"
 
@@ -4195,6 +4207,9 @@ msgstr "Сетка (все комбинации)"
 msgid "Gross"
 msgstr "Валовая"
 
+msgid "Gross assets"
+msgstr "Валовые активы"
+
 msgid "Gross loss"
 msgstr "Валовой убыток"
 
@@ -4272,6 +4287,9 @@ msgstr "Тепловая карта"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "Тяжёлые скрипты больше не замораживают приложение"
+
+msgid "Hedge funds, by quarter"
+msgstr "Хедж-фонды, по кварталам"
 
 msgid "Heikin Ashi"
 msgstr "Хейкен-Аши"
@@ -5195,6 +5213,9 @@ msgstr "Формат уровней"
 msgid "Leverage"
 msgstr "Плечо"
 
+msgid "Leverage, ten largest"
+msgstr "Плечо, десять крупнейших"
+
 msgid "Liabilities"
 msgstr "Обязательства"
 
@@ -5882,6 +5903,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "Фонды денежного рынка"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6139,6 +6163,9 @@ msgstr "Чистая P&L (все прогоны)"
 
 msgid "Net Volume"
 msgstr "Чистый объём"
+
+msgid "Net assets"
+msgstr "Чистые активы"
 
 msgid "Net foreign position to GDP"
 msgstr "Чистая внешняя позиция к ВВП"
@@ -8041,6 +8068,30 @@ msgstr "Заменить и перезапустить"
 msgid "Replay"
 msgstr "Воспроизведение"
 
+msgid "Repo and money market funds"
+msgstr "Репо и фонды денежного рынка"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "Ставка репо, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "Ставка репо, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "Ставка репо, трёхстор."
+
+msgid "Repo volume, cleared"
+msgstr "Объём репо, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "Объём репо, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "Объём репо, трёхстор."
+
 msgid "Republic Day"
 msgstr "День Республики"
 
@@ -8139,6 +8190,18 @@ msgstr "Рентабельность капитала"
 
 msgid "Return on initial capital"
 msgstr "Доходность на начальный капитал"
+
+msgid "Return, credit"
+msgstr "Доходность, кредит"
+
+msgid "Return, equity"
+msgstr "Доходность, акции"
+
+msgid "Return, macro"
+msgstr "Доходность, макро"
+
+msgid "Return, multi-strategy"
+msgstr "Доходность, мульти"
 
 msgid "Returns"
 msgstr "Доходность"
@@ -10007,6 +10070,12 @@ msgstr "Транзакции"
 msgid "Transport and insurance"
 msgstr "Доставка и страховка"
 
+msgid "Treasuries not delivered"
+msgstr "Непоставленные трежерис"
+
+msgid "Treasuries sold short"
+msgstr "Трежерис в шорт"
+
 msgid "Treasury cash account"
 msgstr "Счёт Казначейства"
 
@@ -10786,6 +10855,9 @@ msgstr "Добро пожаловать"
 
 msgid "Went up"
 msgstr "Рост"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11748,6 +11820,10 @@ msgstr "{rows} строк готово, {bad} плохих строк"
 msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
+msgstr ""
+
 msgid "{shown} of {total} sources"
 msgstr ""
 
@@ -11820,79 +11896,3 @@ msgstr ""
 
 msgid "€STR overnight"
 msgstr "€STR овернайт"
-
-msgid "Borrowed from brokers"
-msgstr "Долг брокерам"
-
-msgid "Borrowed in repo"
-msgstr "Долг по репо"
-
-msgid "Funds, in Treasuries"
-msgstr "Фонды, в трежерис"
-
-msgid "Funds, lent in repo"
-msgstr "Фонды, в репо"
-
-msgid "Gross assets"
-msgstr "Валовые активы"
-
-msgid "Hedge funds, by quarter"
-msgstr "Хедж-фонды, по кварталам"
-
-msgid "Leverage, ten largest"
-msgstr "Плечо, десять крупнейших"
-
-msgid "Money market funds"
-msgstr "Фонды денежного рынка"
-
-msgid "Net assets"
-msgstr "Чистые активы"
-
-msgid "Repo and money market funds"
-msgstr "Репо и фонды денежного рынка"
-
-msgid "Repo daily; hedge funds each quarter, some three months late."
-msgstr ""
-
-msgid "Repo rate, cleared (DVP)"
-msgstr "Ставка репо, DVP"
-
-msgid "Repo rate, dealers (GCF)"
-msgstr "Ставка репо, GCF"
-
-msgid "Repo rate, tri-party"
-msgstr "Ставка репо, трёхстор."
-
-msgid "Repo volume, cleared"
-msgstr "Объём репо, DVP"
-
-msgid "Repo volume, dealers"
-msgstr "Объём репо, GCF"
-
-msgid "Repo volume, tri-party"
-msgstr "Объём репо, трёхстор."
-
-msgid "Return, credit"
-msgstr "Доходность, кредит"
-
-msgid "Return, equity"
-msgstr "Доходность, акции"
-
-msgid "Return, macro"
-msgstr "Доходность, макро"
-
-msgid "Return, multi-strategy"
-msgstr "Доходность, мульти"
-
-msgid "Treasuries not delivered"
-msgstr "Непоставленные трежерис"
-
-msgid "Treasuries sold short"
-msgstr "Трежерис в шорт"
-
-msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
-msgstr ""
-
-#, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
