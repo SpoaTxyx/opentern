@@ -381,7 +381,7 @@ const EXCHANGES: &[Exchange] = &[
         city: nt!("Tokyo"),
         zone: "Asia/Tokyo",
         open: (9, 0),
-        close: (15, 0),
+        close: (15, 30),
     },
     Exchange {
         city: nt!("Hong Kong"),
