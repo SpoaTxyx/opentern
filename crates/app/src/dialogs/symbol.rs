@@ -7,6 +7,7 @@ use super::{Done, frame};
 use crate::app::App;
 use crate::i18n::{nt, tr, trf};
 use crate::motion;
+use crate::places::{self, Place};
 use crate::theme::{self, Theme};
 use egui::{Align2, CornerRadius, Key, Sense, Ui, pos2, vec2};
 use opentern_core::{AssetKind, SearchFilter, Symbol};
@@ -68,6 +69,8 @@ pub struct SymbolSearch {
     peeked: std::collections::HashSet<String>,
     /// When (`ctx` time) prices were last asked for.
     peek_at: f64,
+    /// The screens and figures there are to find (None until listed).
+    places: Option<Vec<Place>>,
 }
 
 /// Rows from the top whose prices are fetched.
@@ -252,6 +255,40 @@ enum Row<'a> {
     Formula(Symbol),
     /// A symbol; `complete` means picking it finishes the formula's last term.
     Sym(&'a Symbol, bool),
+    /// A screen, a figure or a company's accounts.
+    Place(&'a Place),
+}
+
+/// How many symbols may come before the screens and figures.
+const LEAD: usize = 4;
+/// How many companies' accounts are offered.
+const COMPANIES: usize = 2;
+
+/// A place's row: its icon and name, and where it is at the right.
+fn place_row(ui: &Ui, t: &Theme, rect: egui::Rect, place: &Place, words: &str) {
+    let p = ui.painter();
+    let y = rect.center().y;
+    p.text(
+        pos2(rect.left() + 21.0, y),
+        Align2::CENTER_CENTER,
+        place.icon,
+        theme::regular(16.0),
+        t.text2,
+    );
+    let under_font = theme::regular(12.0);
+    let under = crate::format::elide_to(p, &place.under, &under_font, rect.width() * 0.42);
+    let under = p.text(
+        pos2(rect.right() - 10.0, y),
+        Align2::RIGHT_CENTER,
+        under,
+        under_font,
+        t.text3,
+    );
+    let font = theme::semibold(13.5);
+    let left = rect.left() + 40.0;
+    let name = crate::format::elide_to(p, &place.name, &font, under.left() - 14.0 - left);
+    let g = ui.fonts_mut(|f| f.layout_job(marked(&name, words, font, t.text, t.accent)));
+    p.galley(pos2(left, y - g.size().y / 2.0), g, t.text);
 }
 
 fn kind_name(s: &Symbol) -> &'static str {
@@ -271,14 +308,18 @@ fn kind_name(s: &Symbol) -> &'static str {
 
 impl SymbolSearch {
     pub fn new(query: &str) -> SymbolSearch {
+        // Each search numbers its queries apart from the last one's, whose
+        // late answers would otherwise pass for this one's.
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = NEXT.fetch_add(1 << 20, std::sync::atomic::Ordering::Relaxed);
         SymbolSearch {
             purpose: Pick::Chart,
             picked: None,
             query: query.to_string(),
             results: opentern_core::starter_watchlist(),
-            seq: 0,
-            got: 0,
-            quick: 0,
+            seq,
+            got: seq,
+            quick: seq,
             sent: None,
             enter_pending: false,
             enter_at: 0.0,
@@ -293,6 +334,7 @@ impl SymbolSearch {
             peek: Default::default(),
             peeked: Default::default(),
             peek_at: f64::NEG_INFINITY,
+            places: None,
         }
     }
 
@@ -333,8 +375,9 @@ impl SymbolSearch {
     pub fn show(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
         let mut done = Done::Keep;
         let mut pick: Option<Symbol> = None;
+        let mut go: Option<places::To> = None;
         let title = match self.purpose {
-            Pick::Chart => tr("Symbol search"),
+            Pick::Chart => tr("Search"),
             Pick::Watchlist | Pick::Section { .. } => tr("Add to watchlist"),
             Pick::Compare { .. } => tr("Compare symbol"),
             Pick::Input => tr("Symbol search"),
@@ -365,7 +408,11 @@ impl SymbolSearch {
             }
             let r = ui.add(
                 crate::widgets::field(&mut self.query)
-                    .hint_text(tr("Symbol or formula, e.g. BTCUSDT, AAPL, BTCUSDT/ETHUSDT"))
+                    .hint_text(if self.purpose == Pick::Chart {
+                        tr("Screen, figure, company or symbol")
+                    } else {
+                        tr("Symbol or formula, e.g. BTCUSDT, AAPL, BTCUSDT/ETHUSDT")
+                    })
                     .font(theme::regular(15.0))
                     .desired_width(f32::INFINITY)
                     .margin(vec2(10.0, 8.0)),
@@ -551,11 +598,68 @@ impl SymbolSearch {
             } else {
                 &recents
             };
+            let companies: Vec<Place>;
             for s in source.iter().filter(|s| self.filter.admits(s)) {
                 if completing.is_some() && opentern_data::expr::is_expr(&s.id) {
                     continue;
                 }
                 shown.push(Row::Sym(s, completing.is_some()));
+            }
+            // Screens, figures and the first match's accounts, on All.
+            let mut first_place = false;
+            if self.purpose == Pick::Chart
+                && completing.is_none()
+                && self.filter.is_empty()
+                && !self.query.trim().is_empty()
+                && !opentern_data::expr::is_expr(&self.query)
+            {
+                let all = self.places.get_or_insert_with(|| app.places());
+                let mut hits = places::find(all, &self.query);
+                // What's in the results as a symbol already.
+                hits.retain(|p| match p.to {
+                    places::To::Market(id) => !source.iter().any(|s| s.id == id),
+                    places::To::Link(crate::home::Link::Workspace(_)) => !source.iter().any(|s| s.ticker() == p.name),
+                    _ => true,
+                });
+                let what = self.query.trim().to_uppercase();
+                let mine = self.lift.as_ref().map(|l| &l.1);
+                let begins = |s: &Symbol| {
+                    s.ticker().to_uppercase().starts_with(&what) || s.description.to_uppercase().starts_with(&what)
+                };
+                // A name typed whole leads. Then the symbols it begins,
+                // unless it's a word of a screen or a figure and none of
+                // them is that ticker or one the person follows.
+                let named = hits.iter().filter(|p| places::named(p, &self.query)).count();
+                let known = source.iter().any(|s| {
+                    s.ticker().to_uppercase() == what || (begins(s) && mine.is_some_and(|m| m.contains(&s.id)))
+                });
+                let word = hits.iter().any(|p| places::says(p, &self.query));
+                let lead = if known || !word {
+                    let of = |r: &Row| matches!(r, Row::Sym(s, _) if begins(s));
+                    shown.iter().take(LEAD).take_while(|r| of(r)).count()
+                } else {
+                    0
+                };
+                first_place = named > 0 || (lead == 0 && !hits.is_empty());
+                let mut tickers: Vec<(String, &Symbol)> = source
+                    .iter()
+                    .filter(|s| s.kind == Stock && (begins(s) || places::begins_word(&s.description, &self.query)))
+                    .filter_map(|s| Some((crate::research::company_page::followed(s)?, s)))
+                    .collect();
+                // Madrid's own listing before the same company's in New York.
+                tickers.sort_by_key(|(tk, _)| !tk.ends_with(".MC"));
+                tickers.dedup_by(|a, b| a.0 == b.0);
+                companies = tickers
+                    .into_iter()
+                    .take(COMPANIES)
+                    .map(|(tk, s)| Place::company(&s.description, tk))
+                    .collect();
+                let rest = hits.split_off(named);
+                shown.splice(lead..lead, rest.into_iter().map(Row::Place).collect::<Vec<_>>());
+                // The accounts right under the symbol they're likely for.
+                let at = lead.min(1);
+                shown.splice(at..at, companies.iter().map(Row::Place).collect::<Vec<_>>());
+                shown.splice(0..0, hits.into_iter().map(Row::Place).collect::<Vec<_>>());
             }
             // The last term already names a symbol: Enter opens the formula.
             if let Some((_, term, _)) = &completing
@@ -589,7 +693,12 @@ impl SymbolSearch {
             // Enter picks from this query's results, so a quick Enter
             // never opens a symbol left over from the last query (the
             // formula row is worked out here, so it never waits).
-            let local = !awaiting_match && matches!(shown.get(self.selected), Some(Row::Formula(_)));
+            let local = !awaiting_match
+                && match shown.get(self.selected) {
+                    Some(Row::Formula(_)) => true,
+                    Some(Row::Place(_)) => self.moved || (first_place && self.quick == self.seq),
+                    _ => false,
+                };
             // A held Enter fires only once this query's results are in, never
             // on the next frame's leftovers from an older query.
             // The network gets `ENTER_WAIT` to add its matches; after that
@@ -620,7 +729,7 @@ impl SymbolSearch {
                     .iter()
                     .filter_map(|r| match r {
                         Row::Sym(s, _) => Some(*s),
-                        Row::Formula(_) => None,
+                        Row::Formula(_) | Row::Place(_) => None,
                     })
                     .take(PEEK_ROWS)
                     .filter(|s| !self.peeked.contains(&s.id) && !app.quotes.contains_key(&s.id))
@@ -652,7 +761,14 @@ impl SymbolSearch {
                 .show(ui, |ui| {
                     if shown.is_empty() {
                         ui.add_space(12.0);
-                        ui.label(egui::RichText::new(tr("No symbols match.")).color(t.text3));
+                        ui.label(
+                            egui::RichText::new(if self.purpose == Pick::Chart {
+                                tr("No matches")
+                            } else {
+                                tr("No symbols match.")
+                            })
+                            .color(t.text3),
+                        );
                         // A kept filter can hide what's typed.
                         if !self.filter.is_empty() {
                             ui.add_space(6.0);
@@ -670,7 +786,18 @@ impl SymbolSearch {
                             .rect_filled(rect, CornerRadius::same(8), motion::with_alpha(t.hover_wash(), lit));
                         let p = ui.painter().clone();
                         let y = rect.center().y;
+                        if let Row::Place(place) = row {
+                            place_row(ui, t, rect, place, &words);
+                            if i == self.selected && (up || down) {
+                                resp.scroll_to_me(None);
+                            }
+                            if resp.clicked() {
+                                chosen = Some(i);
+                            }
+                            continue;
+                        }
                         let (sym, ticker, desc, right) = match row {
+                            Row::Place(_) => unreachable!("drawn above"),
                             Row::Formula(f) => (
                                 f,
                                 f.description.clone(),
@@ -791,6 +918,7 @@ impl SymbolSearch {
                 });
             match chosen.and_then(|i| shown.get(i)) {
                 Some(Row::Formula(f)) => pick = Some(f.clone()),
+                Some(Row::Place(p)) => go = Some(p.to.clone()),
                 Some(Row::Sym(s, true)) => {
                     // Finish the formula's last term with this symbol.
                     if let Some((prefix, _, suffix)) = &completing {
@@ -809,10 +937,17 @@ impl SymbolSearch {
         }) {
             done = Done::Close;
         }
+        if let Some(to) = go {
+            app.open_place(ui.ctx(), to);
+            done = Done::Close;
+        }
         if let Some(s) = pick {
             app.remember_symbol(&s);
             match self.purpose {
-                Pick::Chart => app.open_symbol_synced(s),
+                Pick::Chart => {
+                    app.settings = None;
+                    app.open_symbol_synced(s);
+                }
                 Pick::Watchlist => app.add_to_watchlist(s),
                 Pick::Section { list, header } => app.add_to_section(list, header, s),
                 Pick::Compare { mode } => app.add_compare(s, mode),

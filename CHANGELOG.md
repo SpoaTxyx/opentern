@@ -4,6 +4,10 @@
 
 - **Horario de Tokio** en Inicio: la bolsa cierra a las 15:30, no a
   las 15:00.
+- **Un buscador para todo**: *Buscar* (Ctrl K, o empieza a escribir) lleva
+  a cualquier pantalla, dato económico, mercado, cuentas de una empresa o
+  página de Ajustes, además de los símbolos. Vale sin acentos y con otras
+  palabras: «inflación» encuentra el IPC, y «claves», los proveedores.
 - **Los precios de Inicio y Mundo ya no se quedan en blanco**: si Yahoo
   deja de contestar un momento, se quedan los últimos que llegaron, con su
   hora y un aviso, y se vuelve a pedir.

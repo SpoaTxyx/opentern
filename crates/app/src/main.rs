@@ -62,6 +62,7 @@ mod onboarding;
 mod overview;
 mod paper;
 mod pine_host;
+mod places;
 mod popups;
 mod presets;
 mod proxywatch;
