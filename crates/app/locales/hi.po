@@ -921,6 +921,9 @@ msgstr ""
 msgid "Asked at most twice a day; countries, every three days."
 msgstr ""
 
+msgid "Asked four times a day at most."
+msgstr ""
+
 msgid "Asking price"
 msgstr "माँगी गई कीमत"
 
@@ -3413,6 +3416,9 @@ msgstr "पसंदीदा"
 msgid "Favourite bars styles"
 msgstr "पसंदीदा बार स्टाइल"
 
+msgid "Fear and greed, 0 to 100"
+msgstr "डर और लालच, 0-100"
+
 msgid "Feb"
 msgstr "फ़र"
 
@@ -3765,6 +3771,9 @@ msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Ter
 msgstr ""
 
 msgid "Free to use citing the OECD, except figures from third parties."
+msgstr ""
+
+msgid "Free to use naming Alternative.me next to the figure. Kept on this computer and left out of exports."
 msgstr ""
 
 msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
@@ -8280,6 +8289,9 @@ msgstr "भेजा गया। अपना इनबॉक्स देख�
 msgid "Sent. Check your phone."
 msgstr "भेज दिया गया। अपना फ़ोन देखें।"
 
+msgid "Sentiment (Alternative.me)"
+msgstr "मूड (Alternative.me)"
+
 msgid "Seoul"
 msgstr "सोल"
 
@@ -9280,6 +9292,9 @@ msgstr ""
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "मार्केट ओवरव्यू और इंडेक्स टैब में चार्ट आए: प्रदर्शन, सबसे आगे और पीछे, रोटेशन, सहसंबंध, मूल्यांकन और भी। हीटमैप के पास से चुनें।"
+
+msgid "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018"
+msgstr ""
 
 msgid "The pencil is back"
 msgstr "पेंसिल वापस आ गई"
@@ -11236,7 +11251,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

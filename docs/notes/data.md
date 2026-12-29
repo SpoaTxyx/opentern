@@ -1036,6 +1036,13 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Crypto fear and greed (`data/src/fear_greed.rs`)
+
+`FNG:CRYPTO`, keyless (`history::update_fear_greed`, thread
+`fear-greed-update`). Alternative.me's terms want its name right next to
+the figure, so it's in the series' name and the board's row: keep it when
+shortening either. They say nothing about storing it, so exports leave it out.
+
 ## The OECD's cycle gauges (`data/src/oecd.rs`)
 
 `OECD:`, keyless, one request for all of them (`history::update_oecd`,
