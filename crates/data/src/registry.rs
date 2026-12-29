@@ -5,12 +5,18 @@
 //! Macro series from the FRED catalogue register alongside traded
 //! assets, so Research and the chart legend read one truth.
 
+use crate::bis;
+use crate::cot;
+use crate::cryptoquant;
 use crate::defi;
+use crate::deribit;
 use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
 use crate::fred;
 use crate::hub::delayed_minutes;
+use crate::imf;
+use crate::nyfed;
 use crate::onchain;
 use crate::treasury;
 use opentern_core::Symbol;
@@ -90,6 +96,29 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             "as each component",
             "Built on this computer from the components above; \
              each keeps its own source and terms.",
+        );
+    }
+    // A local transformation (`FRED:CPIAUCSL.YOY`) inherits its
+    // origin series' provenance and terms, with the formula and
+    // window stated: derived locally, never fetched or exported.
+    if let Some((base, t)) = crate::transform::parse_symbol(&sym.id) {
+        let origin = provenance_depth(&Symbol::bare(&base), depth + 1);
+        return provenance(
+            &format!("Derived locally · {}", origin.provider),
+            &format!("{base} · {}", t.label()),
+            origin.delay,
+            t.units(),
+            &origin.calendar,
+            &origin.adjustments,
+            &format!(
+                "Derived locally on this computer from {base} ({}): {}. \
+                 Nothing is fetched for the transformation and it is never \
+                 stored or exported, so the origin series' terms apply \
+                 unchanged. {}",
+                t.label(),
+                t.formula(),
+                origin.attribution
+            ),
         );
     }
     let ex = sym.exchange();
@@ -276,6 +305,121 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: U.S. Department of the Treasury, Bureau of the Fiscal Service (Fiscal Data).",
             ),
         },
+        "IMF" => match imf::series(&sym.id) {
+            Some(s) => provenance(
+                "IMF PCPS",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "IMF PCPS",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: International Monetary Fund, Primary Commodity Price System (PCPS).",
+            ),
+        },
+        "CQ" => match cryptoquant::series(&sym.id) {
+            Some(s) => provenance(
+                "CryptoQuant Basic",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!(
+                    "Source: {}. {} {} {}",
+                    s.source,
+                    s.licence,
+                    s.note,
+                    cryptoquant::lookback_note()
+                ),
+            ),
+            None => provenance(
+                "CryptoQuant Basic",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "CryptoQuant data, CC BY-NC 4.0, internal non-commercial use with attribution; no export or redistribution.",
+            ),
+        },
+        "COT" => match cot::series(&sym.id) {
+            Some(s) => provenance(
+                "CFTC COT",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "CFTC COT",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders.",
+            ),
+        },
+        "BIS" => match bis::series(&sym.id) {
+            Some(s) => provenance(
+                "BIS",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "BIS",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: Bank for International Settlements (BIS) statistics.",
+            ),
+        },
+        "DERIBIT" => match deribit::series(&sym.id) {
+            Some(s) => provenance(
+                "Deribit DVOL",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "Deribit DVOL",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Deribit market data, personal use only: stored locally, no export or redistribution.",
+            ),
+        },
+        "BW" => provenance(
+            "Manual record",
+            &sym.id,
+            Delay::Scheduled,
+            "value",
+            "daily (manual)",
+            "not seasonally adjusted",
+            "Values transcribed or imported by the owner from their own CSV, stored only on this computer, personal only, never exported. Blockworks values keep Source: Blockworks; nothing is downloaded from Blockworks.",
+        ),
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -340,6 +484,21 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
             "unadjusted",
             "Prices are OANDA's, from your own account.",
         ),
+        // The derived recession probability registers like the
+        // other stored macro series; EFFR (the only other NYFED:
+        // symbol) keeps its live provenance below.
+        "NYFED" if nyfed::series(&sym.id).is_some() => {
+            let s = nyfed::series(&sym.id).expect("checked");
+            provenance(
+                "NY Fed",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            )
+        }
         "NYFED" => provenance(
             "NY Fed",
             "SOFR publication",
@@ -382,6 +541,23 @@ fn yahoo(sym: &Symbol) -> Provenance {
     )
 }
 
+/// The prefixes of series kept in the local history database.
+/// The chart's provider (`hub::provider_for`) and the instrument's
+/// kind both read this one list: when each had its own, INE: and
+/// BDE: series fell through to Yahoo and never charted.
+const LOCAL_SERIES: &[&str] = &[
+    "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
+    "DERIBIT",
+];
+
+/// Whether a symbol's points come from the local history database.
+/// `NYFED:REC_PROB` is derived and stored there; `NYFED:EFFR` is
+/// live and is not.
+pub fn is_local_series(sym: &Symbol) -> bool {
+    let base = crate::transform::parse_symbol(&sym.id).map(|(base, _)| base);
+    base.as_deref().unwrap_or(&sym.id) == nyfed::REC_PROB_ID || LOCAL_SERIES.contains(&sym.exchange())
+}
+
 /// A traded symbol as a registered instrument.
 pub fn instrument_for(sym: &Symbol) -> Instrument {
     Instrument {
@@ -395,10 +571,7 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
             InstrumentKind::CustomIndex
         } else if crate::expr::is_expr(&sym.id) {
             InstrumentKind::Formula
-        } else if matches!(
-            sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST"
-        ) {
+        } else if is_local_series(sym) {
             InstrumentKind::MacroSeries
         } else {
             InstrumentKind::Asset
@@ -452,6 +625,26 @@ pub fn onchain_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The CryptoQuant Basic derivatives series as registered
+/// instruments (`CQ:BTC_FUNDING`, `CQ:ETH_OI`, …), for
+/// search, charts and ratio legs. Kept apart from
+/// `macro_catalog` like on-chain: derivatives belong in
+/// search and charts, not in the macro overview strip.
+pub fn derivatives_catalog() -> Vec<Instrument> {
+    cryptoquant::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
 /// The DeFiLlama daily series as registered instruments
 /// (`LLAMA:TVL`, `LLAMA:STABLE_MCAP`, …), for search, charts
 /// and ratio legs. DexScreener has no instruments: its pairs
@@ -465,6 +658,27 @@ pub fn defi_catalog() -> Vec<Instrument> {
             Instrument {
                 id: sym.id.clone(),
                 name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The manually recorded series (`BW:…`) already in the
+/// local database, as registered instruments for search,
+/// charts and ratio legs. Empty until the owner records one.
+pub fn manual_catalog() -> Vec<Instrument> {
+    let Ok(h) = crate::history::History::open() else {
+        return Vec::new();
+    };
+    h.manual_series()
+        .into_iter()
+        .map(|(id, name)| {
+            let sym = Symbol::bare(&id);
+            Instrument {
+                id: sym.id.clone(),
+                name,
                 kind: InstrumentKind::MacroSeries,
                 provenance: provenance_for(&sym),
             }
@@ -493,23 +707,33 @@ pub fn energy_catalog() -> Vec<Instrument> {
 }
 
 /// The Treasury bonds series as registered instruments
-/// (`UST:10Y`, `UST:TIPS10Y`, `UST:BE10Y`, …), for search,
+/// (`UST:10Y`, `UST:TIPS10Y`, `UST:BE10Y`, …) plus the
+/// locally derived New York Fed recession probability
+/// (`NYFED:REC_PROB`, from the Treasury spread), for search,
 /// charts and ratio legs. Kept apart from `macro_catalog`
 /// like energy: bonds belong in search and charts, not in
 /// the macro overview strip (which keeps its FRED curve).
+/// EFFR is not here: it is a live symbol, already searchable.
 pub fn bonds_catalog() -> Vec<Instrument> {
-    treasury::CATALOG
-        .iter()
-        .map(|s| {
-            let sym = Symbol::bare(s.id);
-            Instrument {
-                id: sym.id.clone(),
-                name: s.name.to_string(),
-                kind: InstrumentKind::MacroSeries,
-                provenance: provenance_for(&sym),
-            }
-        })
-        .collect()
+    let ust = treasury::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(s.id);
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    let rec = nyfed::CATALOG.iter().map(|s| {
+        let sym = Symbol::bare(s.id);
+        Instrument {
+            id: sym.id.clone(),
+            name: s.name.to_string(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&sym),
+        }
+    });
+    ust.chain(rec).collect()
 }
 
 /// The Fiscal Data series as registered instruments
@@ -530,6 +754,117 @@ pub fn fiscal_catalog() -> Vec<Instrument> {
             }
         })
         .collect()
+}
+
+/// The IMF PCPS metals/agriculture series as registered
+/// instruments (`IMF:PGOLD`, `IMF:PCOPP`, `IMF:PWHEAMT`,
+/// …), for search, charts and ratio legs. Monthly averages,
+/// kept apart from `macro_catalog` like bonds and energy.
+pub fn commodities_catalog() -> Vec<Instrument> {
+    imf::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The CFTC COT positioning series (`COT:ES_NETPCT`, …),
+/// for search, charts and ratio legs.
+pub fn cot_catalog() -> Vec<Instrument> {
+    cot::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The BIS global series (`BIS:TC_ES`, `BIS:GAP_US`, …),
+/// for search, charts and ratio legs.
+pub fn bis_catalog() -> Vec<Instrument> {
+    bis::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The Deribit DVOL series (`DERIBIT:BTC_DVOL`,
+/// `DERIBIT:ETH_DVOL`), for search, charts and ratio legs.
+pub fn deribit_catalog() -> Vec<Instrument> {
+    deribit::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The local-transformation variants of every stored catalogue
+/// series (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`, …), for search,
+/// charts and ratio legs. Which variants are listed follows the
+/// series' frequency (`Transform::for_frequency`); the name is
+/// deliberately short — ticker plus bilingual transform label —
+/// so a description search still finds the origin series first
+/// instead of four copies of it. The full origin name, formula
+/// and window travel in the provenance.
+pub fn transform_catalog() -> Vec<Instrument> {
+    // CryptoQuant is left out: its free plan starts with 30 days.
+    let bases = macro_catalog()
+        .into_iter()
+        .chain(onchain_catalog())
+        .chain(defi_catalog())
+        .chain(energy_catalog())
+        .chain(bonds_catalog())
+        .chain(fiscal_catalog())
+        .chain(commodities_catalog())
+        .chain(cot_catalog())
+        .chain(bis_catalog())
+        .chain(deribit_catalog());
+    let mut out = Vec::new();
+    for base in bases {
+        // A net position or a gap crosses zero: a percent change of
+        // it means nothing, so only the window statistics are offered.
+        let signed = base.id.starts_with("COT:") || base.id.starts_with("BIS:GAP_");
+        let offered =
+            crate::transform::Transform::for_frequency(if signed { "daily" } else { &base.provenance.calendar });
+        for t in offered {
+            let id = format!("{}.{}", base.id, t.suffix());
+            out.push(Instrument {
+                name: format!("{} · {}", base.id, t.label()),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&Symbol::bare(&id)),
+                id,
+            });
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -657,9 +992,31 @@ mod tests {
     }
 
     #[test]
+    fn derivatives_catalog_registers_with_provenance() {
+        let cat = derivatives_catalog();
+        assert_eq!(cat.len(), 15);
+        let funding = cat.iter().find(|i| i.id == "CQ:BTC_FUNDING").unwrap();
+        assert_eq!(funding.kind, InstrumentKind::MacroSeries);
+        assert_eq!(funding.provenance.provider, "CryptoQuant Basic");
+        assert_eq!(funding.provenance.units, "percent");
+        assert!(funding.provenance.detail().contains("CC BY-NC 4.0"));
+        assert!(funding.provenance.detail().contains("no export"));
+        assert!(funding.provenance.detail().contains("30 days"));
+        // The derived flow says it is derived, in provenance.
+        let flow = cat.iter().find(|i| i.id == "CQ:BTC_FUND_FLOW").unwrap();
+        assert!(flow.provenance.detail().contains("Derived on this computer"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("CQ:ETH_OI")).kind,
+            InstrumentKind::MacroSeries
+        );
+        // Derivatives are not macro: never in that catalogue.
+        assert!(!macro_catalog().iter().any(|i| i.id.starts_with("CQ:")));
+    }
+
+    #[test]
     fn defi_catalog_registers_with_provenance() {
         let cat = defi_catalog();
-        assert_eq!(cat.len(), 4);
+        assert_eq!(cat.len(), 75);
         let tvl = cat.iter().find(|i| i.id == "LLAMA:TVL").unwrap();
         assert_eq!(tvl.kind, InstrumentKind::MacroSeries);
         assert_eq!(tvl.provenance.provider, "DeFiLlama");
@@ -667,5 +1024,131 @@ mod tests {
         assert!(tvl.provenance.detail().contains("attribution"));
         assert!(tvl.provenance.detail().contains("no export"));
         assert!(cat.iter().all(|i| i.id.starts_with("LLAMA:")));
+    }
+
+    #[test]
+    fn bonds_catalog_carries_the_derived_recession_probability() {
+        let cat = bonds_catalog();
+        assert_eq!(cat.len(), treasury::CATALOG.len() + nyfed::CATALOG.len());
+        let rec = cat.iter().find(|i| i.id == "NYFED:REC_PROB").unwrap();
+        assert_eq!(rec.kind, InstrumentKind::MacroSeries);
+        assert_eq!(rec.provenance.provider, "NY Fed");
+        assert_eq!(rec.provenance.units, "percent");
+        assert_eq!(rec.provenance.calendar, "monthly");
+        assert!(
+            rec.provenance.detail().contains("derived locally"),
+            "{}",
+            rec.provenance.detail()
+        );
+        assert!(rec.provenance.detail().contains("not an official"));
+        assert!(rec.provenance.detail().contains("t+12"));
+        assert_eq!(
+            instrument_for(&Symbol::bare("NYFED:REC_PROB")).kind,
+            InstrumentKind::MacroSeries
+        );
+        // EFFR keeps its live provenance and is not a stored series.
+        assert!(!cat.iter().any(|i| i.id == "NYFED:EFFR"));
+        let effr = provenance_for(&Symbol::bare("NYFED:EFFR"));
+        assert_eq!(effr.provider, "NY Fed");
+        assert_eq!(effr.calendar, "daily");
+        // A ratio leg inherits the derived series' provenance.
+        let ratio = provenance_for(&Symbol::bare("NYFED:REC_PROB/UST:3M10Y"));
+        assert_eq!(ratio.provider, "Formula");
+        assert!(ratio.endpoint.contains("NYFED:REC_PROB (NY Fed)"));
+        assert!(ratio.endpoint.contains("UST:3M10Y (US Treasury)"));
+    }
+
+    #[test]
+    fn cot_bis_deribit_catalogs_register_with_provenance() {
+        let cat = cot_catalog();
+        assert_eq!(cat.len(), 12);
+        let es = cat.iter().find(|i| i.id == "COT:ES_NETPCT").unwrap();
+        assert_eq!(es.provenance.provider, "CFTC COT");
+        assert!(es.provenance.detail().contains("Public domain"));
+        assert!(es.provenance.detail().contains("Tuesday"));
+        let cat = bis_catalog();
+        assert_eq!(cat.len(), 19);
+        let tc = cat.iter().find(|i| i.id == "BIS:TC_ES").unwrap();
+        assert_eq!(tc.provenance.provider, "BIS");
+        assert!(tc.provenance.detail().contains("citing the BIS"));
+        let cat = deribit_catalog();
+        assert_eq!(cat.len(), 2);
+        let dvol = cat.iter().find(|i| i.id == "DERIBIT:BTC_DVOL").unwrap();
+        assert_eq!(dvol.provenance.provider, "Deribit DVOL");
+        assert_eq!(dvol.provenance.units, "percent");
+        assert!(dvol.provenance.detail().contains("no export"));
+        // Ratio legs keep their own provenance.
+        let p = provenance_for(&Symbol::bare("COT:ES_NETPCT/BIS:TC_US"));
+        assert_eq!(p.delay, Delay::Scheduled);
+        assert!(p.endpoint.contains("COT:ES_NETPCT (CFTC COT)"));
+        assert!(p.endpoint.contains("BIS:TC_US (BIS)"));
+    }
+
+    #[test]
+    fn every_catalogued_series_charts_from_the_local_database() {
+        let all = macro_catalog()
+            .into_iter()
+            .chain(onchain_catalog())
+            .chain(derivatives_catalog())
+            .chain(defi_catalog())
+            .chain(energy_catalog())
+            .chain(bonds_catalog())
+            .chain(fiscal_catalog())
+            .chain(commodities_catalog())
+            .chain(cot_catalog())
+            .chain(bis_catalog())
+            .chain(deribit_catalog())
+            .chain(transform_catalog());
+        for i in all {
+            let sym = Symbol::bare(&i.id);
+            assert!(is_local_series(&sym), "{} would go to a price provider", i.id);
+            assert_eq!(instrument_for(&sym).kind, InstrumentKind::MacroSeries, "{}", i.id);
+        }
+        assert!(is_local_series(&Symbol::bare("BW:ETF_FLOW")));
+        assert!(!is_local_series(&Symbol::bare(nyfed::ID)));
+        assert!(!is_local_series(&Symbol::bare("NASDAQ:AAPL")));
+    }
+
+    #[test]
+    fn transform_variants_register_as_derived_locally() {
+        let cat = transform_catalog();
+        // Monthly CPI gets all four; the daily 2s10s spread gets
+        // the window statistics, not a percent change.
+        for suffix in ["YOY", "3MANN", "Z10Y", "PCTL10Y"] {
+            assert!(
+                cat.iter().any(|i| i.id == format!("FRED:CPIAUCSL.{suffix}")),
+                "CPI {suffix} searchable"
+            );
+        }
+        assert!(cat.iter().any(|i| i.id == "UST:2S10S.Z10Y"));
+        assert!(!cat.iter().any(|i| i.id == "UST:2S10S.YOY"));
+        // The newer catalogues have them too; a net position gets
+        // no percent change.
+        for id in [
+            "IMF:PGOLD.YOY",
+            "BIS:HOUSE_ES.YOY",
+            "COT:ES_NETPCT.PCTL10Y",
+            "DERIBIT:BTC_DVOL.Z10Y",
+        ] {
+            assert!(cat.iter().any(|i| i.id == id), "{id}");
+        }
+        assert!(
+            !cat.iter()
+                .any(|i| i.id == "COT:ES_NETPCT.YOY" || i.id == "BIS:GAP_ES.YOY")
+        );
+        let yoy = cat.iter().find(|i| i.id == "FRED:CPIAUCSL.YOY").unwrap();
+        assert_eq!(yoy.kind, InstrumentKind::MacroSeries);
+        assert_eq!(yoy.provenance.provider, "Derived locally · FRED");
+        assert_eq!(yoy.provenance.units, "percent");
+        assert_eq!(yoy.provenance.calendar, "monthly");
+        assert!(yoy.provenance.detail().contains("Derived locally"));
+        assert!(yoy.provenance.detail().contains("12 months earlier"));
+        assert!(yoy.provenance.detail().contains("never"));
+        // The origin's licence travels with the transformation.
+        assert!(yoy.provenance.detail().contains("FRED"));
+        // A ratio leg keeps the transformation's provenance.
+        let p = provenance_for(&Symbol::bare("FRED:CPIAUCSL.YOY/FRED:PCEPILFE.YOY"));
+        assert_eq!(p.provider, "Formula");
+        assert!(p.endpoint.contains("Derived locally · FRED"));
     }
 }

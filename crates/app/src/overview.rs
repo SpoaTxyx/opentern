@@ -614,11 +614,32 @@ impl App {
         );
         child.set_clip_rect(head.intersect(ui.clip_rect()));
         self.overview_header(&mut child, t);
-        // The macro/SEC strip keeps the bottom of Research; the map
-        // takes the rest.
+        // Breadth over the board's universe, under the header, once
+        // a board has loaded; the macro/SEC strip keeps the bottom
+        // of Research and the map takes the rest.
+        let breadth_h = if self.overview.boards.contains_key(&self.overview.market) {
+            24.0
+        } else {
+            0.0
+        };
+        if breadth_h > 0.0 {
+            let row = Rect::from_min_max(
+                pos2(area.left() + 8.0, head.bottom()),
+                pos2(area.right() - 8.0, head.bottom() + breadth_h),
+            );
+            let mut c = ui.new_child(
+                egui::UiBuilder::new()
+                    .max_rect(row.shrink2(vec2(2.0, 0.0)))
+                    .layout(Layout::left_to_right(Align::Center)),
+            );
+            c.set_clip_rect(row.intersect(ui.clip_rect()));
+            if let Some(board) = self.overview.boards.get(&self.overview.market) {
+                breadth_strip(&mut c, t, board, self.overview.period);
+            }
+        }
         let strip_h = if area.height() > 520.0 { 140.0 } else { 0.0 };
         let map = Rect::from_min_max(
-            pos2(area.left() + 8.0, head.bottom()),
+            pos2(area.left() + 8.0, head.bottom() + breadth_h),
             pos2(area.right() - 8.0, area.bottom() - 8.0 - strip_h),
         );
         if strip_h > 0.0 {
@@ -1005,7 +1026,14 @@ impl App {
                 ui.add_space(6.0);
                 ui.label(
                     egui::RichText::new(tr(
-                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here.",
+                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here.",
+                    ))
+                    .color(t.text3)
+                    .size(11.0),
+                );
+                ui.label(
+                    egui::RichText::new(tr(
+                        "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes).",
                     ))
                     .color(t.text3)
                     .size(11.0),
@@ -1846,6 +1874,82 @@ fn extended_chip(ui: &mut Ui, t: &Theme, e: opentern_core::calendar::Extended) {
     .on_hover_text(tr(
         "Tiles show the regular session. Hover one for its extended-hours price.",
     ));
+}
+
+/// One line of breadth over the board's universe for the picked
+/// period, computed here from the board already loaded (nothing is
+/// fetched for it). It is an approximation over that universe, not
+/// the official exchange-wide advance/decline line; the tooltip
+/// says so and names where the board's prices came from.
+pub(crate) fn breadth_strip(ui: &mut Ui, t: &Theme, board: &Board, period: Period) {
+    let b = board.breadth(period);
+    if b.counted == 0 {
+        return;
+    }
+    ui.spacing_mut().item_spacing.x = 10.0;
+    let pct = |v: f64| format!("{v:+.2}%");
+    let share =
+        |(above, counted): (usize, usize)| (counted > 0).then_some(above as f64 * 100.0 / counted.max(1) as f64);
+    let head = ui.label(
+        egui::RichText::new(trf!(
+            "Breadth · {} · {} (local approximation)",
+            board.market.universe(),
+            period.label()
+        ))
+        .font(theme::medium(12.0))
+        .color(t.text2),
+    );
+    head.on_hover_text(trf!(
+        "Computed on this computer from the {} members already loaded for the map ({}). \
+         Advancers, decliners and the median use the picked period; the averages and \
+         52-week highs/lows use the daily closes held for each member. It covers this \
+         universe only, not every listed stock, so it is not the official \
+         advance/decline line.",
+        board.members.len(),
+        board.source
+    ));
+    ui.label(
+        egui::RichText::new(trf!("{} up", b.advancers))
+            .font(theme::regular(12.0))
+            .color(t.pos),
+    );
+    ui.label(
+        egui::RichText::new(trf!("{} down", b.decliners))
+            .font(theme::regular(12.0))
+            .color(t.neg),
+    );
+    if b.unchanged > 0 {
+        ui.label(
+            egui::RichText::new(trf!("{} flat", b.unchanged))
+                .font(theme::regular(12.0))
+                .color(t.text3),
+        );
+    }
+    let mut parts = vec![
+        trf!("{:.0}% advancing", b.pct_advancing()),
+        trf!("median {}", pct(b.median)),
+    ];
+    if b.size_weighted.is_finite() {
+        parts.push(trf!(
+            "equal-weighted {} vs size-weighted {}",
+            pct(b.equal_weight),
+            pct(b.size_weighted)
+        ));
+    }
+    if let Some(v) = share(b.above_sma50) {
+        parts.push(trf!("{:.0}% above SMA50", v));
+    }
+    if let Some(v) = share(b.above_sma200) {
+        parts.push(trf!("{:.0}% above SMA200", v));
+    }
+    if b.extremes_counted > 0 {
+        parts.push(trf!("52-week highs {} · lows {}", b.new_highs, b.new_lows));
+    }
+    ui.label(
+        egui::RichText::new(parts.join("  ·  "))
+            .font(theme::regular(12.0))
+            .color(t.text3),
+    );
 }
 
 /// −3% ▮▮▮▮▮▮▮ +3%, for the period's scale.

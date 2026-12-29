@@ -68,8 +68,15 @@ pub struct Providers {
     bgeometrics_key: String,
     eodhd_key: String,
     eia_key: String,
+    cryptoquant_key: String,
     /// Live DexScreener pair search (no key, nothing stored).
     dex_query: String,
+    /// Editable Blockworks dashboard links (`Label | URL`).
+    bw_links: String,
+    /// Manual `BW:` CSV being pasted for import.
+    bw_csv: String,
+    /// Result of the last manual import / link save.
+    bw_msg: String,
     dex: Arc<Mutex<DexSearch>>,
     td_query: String,
     td: Arc<Mutex<TdSearch>>,
@@ -88,7 +95,7 @@ pub struct Providers {
     ibkr_on: bool,
     ibkr_url: String,
     /// Which secrets are already saved (fields stay empty: paste to replace).
-    have: [bool; 10],
+    have: [bool; 11],
     error: String,
     /// Saved from the Settings page (shows "Saved.").
     saved: bool,
@@ -122,6 +129,7 @@ pub fn load_credentials(settings: &[(String, Option<String>)]) -> Credentials {
         bgeometrics: secrets::get(keys::BGEOMETRICS_KEY),
         eodhd: secrets::get(keys::EODHD_KEY),
         eia: secrets::get(keys::EIA_KEY),
+        cryptoquant: secrets::get(keys::CRYPTOQUANT_KEY),
     }
 }
 
@@ -179,6 +187,25 @@ impl App {
             let _ = std::thread::Builder::new().name("fiscaldata-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_fiscaldata();
             });
+            // IMF PCPS metals/agriculture (monthly averages)
+            // needs no key and updates itself the same way
+            // into history.db: one small request, at most
+            // twice a day.
+            let _ = std::thread::Builder::new().name("imf-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_imf();
+            });
+            // CFTC COT positioning, BIS global statistics and
+            // Deribit DVOL need no key either and update
+            // themselves the same way into history.db.
+            let _ = std::thread::Builder::new().name("cot-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_cot();
+            });
+            let _ = std::thread::Builder::new().name("bis-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_bis();
+            });
+            let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_deribit();
+            });
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -186,6 +213,17 @@ impl App {
                 let _ = std::thread::Builder::new().name("eia-update".into()).spawn(move || {
                     let _ = opentern_data::history::update_eia(&key);
                 });
+            }
+            // CryptoQuant Basic derivatives series run only
+            // with the user's free key (without one, nothing
+            // runs and the catalogue says NoKey, not an
+            // error). They land in history.db.
+            if let Some(key) = c.cryptoquant.clone() {
+                let _ = std::thread::Builder::new()
+                    .name("cryptoquant-update".into())
+                    .spawn(move || {
+                        let _ = opentern_data::history::update_cryptoquant(&key);
+                    });
             }
             if let Some(key) = c.bgeometrics.clone() {
                 let _ = std::thread::Builder::new()
@@ -233,6 +271,7 @@ impl App {
             secrets::get(keys::BGEOMETRICS_KEY).is_some(),
             secrets::get(keys::EODHD_KEY).is_some(),
             secrets::get(keys::EIA_KEY).is_some(),
+            secrets::get(keys::CRYPTOQUANT_KEY).is_some(),
         ];
         let sync = opentern_data::history::History::open()
             .map(|h| {
@@ -254,6 +293,11 @@ impl App {
                     "eia",
                     "us-treasury",
                     "fiscaldata",
+                    "imf",
+                    "cryptoquant",
+                    "cftc-cot",
+                    "bis",
+                    "deribit",
                 ]
                 .iter()
                 .map(|id| {
@@ -277,7 +321,22 @@ impl App {
             bgeometrics_key: String::new(),
             eodhd_key: String::new(),
             eia_key: String::new(),
+            cryptoquant_key: String::new(),
             dex_query: String::new(),
+            bw_links: {
+                let saved = v("blockworks_links");
+                if saved.trim().is_empty() {
+                    opentern_data::defi::BLOCKWORKS_LINKS
+                        .iter()
+                        .map(|(label, url)| format!("{label} | {url}"))
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                } else {
+                    saved
+                }
+            },
+            bw_csv: String::new(),
+            bw_msg: String::new(),
             dex: Default::default(),
             td_query: String::new(),
             td: Default::default(),
@@ -364,7 +423,7 @@ impl Providers {
             egui::ScrollArea::vertical()
                 .auto_shrink([false, true])
                 .max_height(max_h)
-                .show(ui, |ui| self.fields(ui, t));
+                .show(ui, |ui| self.fields(ui, t, app));
             if !self.error.is_empty() {
                 ui.add_space(4.0);
                 ui.label(egui::RichText::new(trm(&self.error)).color(t.neg));
@@ -440,7 +499,7 @@ impl Providers {
     }
 
     /// The form's sections (shared by the dialog and the Settings page).
-    fn fields(&mut self, ui: &mut Ui, t: &Theme) {
+    fn fields(&mut self, ui: &mut Ui, t: &Theme, app: &mut App) {
         self.start_check(ui.ctx());
         self.catalogue(ui, t);
         // Labels take less room when the form is narrow (Settings beside
@@ -575,7 +634,27 @@ impl Providers {
         form_row(ui, t, tr("API key"), &mut |ui| {
             secret_field(ui, &mut self.eia_key, self.have[9], "")
         });
+        super::section_beta(ui, t, tr("CryptoQuant Basic · crypto derivatives, daily (optional)"));
+        note(
+            ui,
+            t,
+            tr(
+                "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works.",
+            ),
+        );
+        note(
+            ui,
+            t,
+            &trf!(
+                "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account).",
+                calls = opentern_data::cryptoquant::calls_this_month()
+            ),
+        );
+        form_row(ui, t, tr("API key"), &mut |ui| {
+            secret_field(ui, &mut self.cryptoquant_key, self.have[10], "")
+        });
         self.dex_section(ui, t);
+        self.blockworks_section(ui, t, app);
         super::section_beta(ui, t, tr("Interactive Brokers"));
         note(
             ui,
@@ -619,8 +698,9 @@ impl Providers {
             self.bgeometrics_key.clone(),
             self.eodhd_key.clone(),
             self.eia_key.clone(),
+            self.cryptoquant_key.clone(),
         );
-        self.fields(ui, t);
+        self.fields(ui, t, app);
         if let Some(sym) = self.pending_open.take() {
             app.chart.tf = opentern_core::Timeframe::parse("1D").expect("valid");
             app.open_symbol(sym);
@@ -637,6 +717,7 @@ impl Providers {
                 self.bgeometrics_key.clone(),
                 self.eodhd_key.clone(),
                 self.eia_key.clone(),
+                self.cryptoquant_key.clone(),
             )
         {
             self.saved = false;
@@ -1042,6 +1123,79 @@ impl Providers {
         }
     }
 
+    /// Blockworks: links to its dashboards in the system
+    /// browser (the owner's free account, read on its own
+    /// site) and the manual `BW:` record. Nothing is scraped,
+    /// downloaded or stored from Blockworks: its terms licence
+    /// data for internal business use with deletion on
+    /// termination, and the free account has no CSV or data
+    /// API. Values the owner transcribes or imports from
+    /// their own CSV stay local, personal only, never exported.
+    fn blockworks_section(&mut self, ui: &mut Ui, t: &Theme, app: &mut App) {
+        super::section_beta(ui, t, tr("Blockworks · dashboards and manual record"));
+        note(
+            ui,
+            t,
+            tr(
+                "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks.",
+            ),
+        );
+        ui.horizontal_wrapped(|ui| {
+            for (label, url) in opentern_data::defi::parse_blockworks_links(&self.bw_links) {
+                if crate::widgets::secondary(ui, &label).clicked() {
+                    crate::app::open_url(&url);
+                }
+            }
+        });
+        note(
+            ui,
+            t,
+            tr("Dashboard links, one per line as Label | URL (Blockworks URLs only):"),
+        );
+        ui.add(
+            crate::widgets::area(&mut self.bw_links)
+                .desired_rows(4)
+                .desired_width(ui.available_width()),
+        );
+        if crate::widgets::secondary(ui, tr("Save links")).clicked() {
+            match app.store.set_value("blockworks_links", self.bw_links.trim()) {
+                Ok(()) => self.bw_msg = tr("Links saved.").to_string(),
+                Err(e) => self.bw_msg = format!("{}: {e}", tr("Couldn't save")),
+            }
+        }
+        note(
+            ui,
+            t,
+            tr(
+                "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line.",
+            ),
+        );
+        ui.add(
+            crate::widgets::area(&mut self.bw_csv)
+                .hint_text("BW:ETF_BTC_FLOW,2026-12-28,123456789,Source: Blockworks")
+                .desired_rows(4)
+                .desired_width(ui.available_width()),
+        );
+        let (rows, bad) = opentern_data::defi::parse_manual_csv(&self.bw_csv);
+        if !self.bw_csv.trim().is_empty() {
+            note(
+                ui,
+                t,
+                &trf!("{rows} rows ready, {bad} bad lines", rows = rows.len(), bad = bad.len()),
+            );
+        }
+        if crate::widgets::secondary(ui, tr("Import manual rows")).clicked() && !rows.is_empty() {
+            let result = opentern_data::history::History::open().and_then(|mut h| h.store_manual(&rows));
+            self.bw_msg = match result {
+                Ok(n) => trf!("Imported {n} manual rows. Search BW: to chart them.", n = n),
+                Err(e) => format!("{}: {e}", tr("Couldn't import")),
+            };
+        }
+        if !self.bw_msg.is_empty() {
+            note(ui, t, &self.bw_msg.clone());
+        }
+    }
+
     /// The source catalogue: every connectable source, grouped by
     /// block, with its state on this computer derived from saved
     /// keys, the last check and the last sync — never a manual mark.
@@ -1118,6 +1272,7 @@ impl Providers {
             "bgeometrics" => self.have[7],
             "eodhd" => self.have[8],
             "eia" => self.have[9],
+            "cryptoquant" => self.have[10],
             "ibkr" => self.ibkr_on,
             _ => false,
         };
@@ -1246,6 +1401,9 @@ impl Providers {
         }
         if !self.eia_key.trim().is_empty() {
             put(keys::EIA_KEY, &self.eia_key)?;
+        }
+        if !self.cryptoquant_key.trim().is_empty() {
+            put(keys::CRYPTOQUANT_KEY, &self.cryptoquant_key)?;
         }
         let url = if self.ibkr_on { self.ibkr_url.trim() } else { "" };
         if self.ibkr_on && !url.starts_with("http") {

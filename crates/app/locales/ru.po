@@ -173,6 +173,9 @@ msgstr "Доходность 3М"
 msgid "50 SMA"
 msgstr "SMA 50"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "максимумы 52 недель {0} · минимумы {1}"
+
 msgid "6M return"
 msgstr "Доходность 6М"
 
@@ -741,6 +744,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "Подразумеваемая волатильность DVOL BTC/ETH (DERIBIT:) в локальной базе; опционные цепочки пока в планах"
+
 msgid "Back to alerts"
 msgstr "Назад к оповещениям"
 
@@ -911,6 +917,12 @@ msgstr "День чёрного самосознания"
 msgid "Blank chart"
 msgstr "Пустой график"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr "Blockworks Intel читается на его собственном сайте с вашим бесплатным аккаунтом: эти ссылки открываются в вашем браузере, и ничего не загружается и не сохраняется из Blockworks (его условия разрешают только внутреннее деловое использование, без бесплатного API данных). Эквивалентные ряды здесь берутся из DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Значения, которые вы перепишете сами или импортируете из своего CSV, можно записать ниже как ряды BW:: только локально, никогда не экспортируются, а значения Blockworks сохраняют Source: Blockworks."
+
+msgid "Blockworks · dashboards and manual record"
+msgstr "Blockworks · панели и ручная запись"
+
 msgid "Blue"
 msgstr "Синий"
 
@@ -947,8 +959,8 @@ msgstr "Полосы Боллинджера %B"
 msgid "Bonds and rates"
 msgstr "Облигации и ставки"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "Облигации: UST:10Y, UST:TIPS10Y, UST:BE10Y и UST:2S10S берутся из фида Казначейства; FD:DEBT_TOTAL, FD:TGA и FD:DEFICIT показывают федеральный долг, кассу Казначейства и месячный бюджет из Fiscal Data. Вероятности CME FedWatch не автоматизируются (скрейпинг запрещён, а API платный), поэтому здесь они не показываются."
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "Облигации: UST:10Y, UST:TIPS10Y, UST:BE10Y и UST:2S10S берутся из фида Казначейства; FD:DEBT_TOTAL, FD:TGA и FD:DEFICIT показывают федеральный долг, кассу Казначейства и месячный бюджет из Fiscal Data. NYFED:REC_PROB — вероятность рецессии через 12 месяцев по модели кривой NY Fed, выведенная локально из среднемесячного спреда UST:3M10Y и датированная месяцем, к которому относится (не официальный прогноз). Вероятности CME FedWatch не автоматизируются (скрейпинг запрещён, а API платный), а ICE BofA MOVE и put/call Cboe — данные по лицензии или согласию, поэтому ни то ни другое здесь не хранится и не показывается."
 
 msgid "Book"
 msgstr "Стакан"
@@ -989,6 +1001,9 @@ msgstr "Рынки Бразилии"
 
 msgid "Brazilian stocks"
 msgstr "Бразильские акции"
+
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "Ширина рынка · {0} · {1} (локальное приближение)"
 
 msgid "Bring forward"
 msgstr "Переместить вперёд"
@@ -1095,6 +1110,9 @@ msgstr "Календарь"
 
 msgid "Callout"
 msgstr "Выноска"
+
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "Вызовов, посчитанных на этом компьютере в этом месяце: {calls} (кредиты за вызов не опубликованы; сверьте со своим аккаунтом CryptoQuant)."
 
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
@@ -1492,6 +1510,9 @@ msgstr "Уплаченная комиссия"
 msgid "Commodities"
 msgstr "Сырьё"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
 
@@ -1512,6 +1533,9 @@ msgstr "Сравнить символ"
 
 msgid "Completions in the Script Editor"
 msgstr "Автодополнение в редакторе скриптов"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "Вычислено на этом компьютере по {0} участникам, уже загруженным для карты ({1}). Рост, падение и медиана используют выбранный период; средние и максимумы/минимумы 52 недель — сохранённые дневные закрытия каждого участника. Охватывает только эту вселенную, а не все котирующиеся акции, поэтому это не официальная линия роста/падения."
 
 msgid "Confirm inputs"
 msgstr "Подтвердить параметры"
@@ -1700,6 +1724,9 @@ msgstr "Не удалось прочитать {file}: {e}"
 msgid "Couldn't rename it: {e}"
 msgstr "Не удалось переименовать: {e}"
 
+msgid "Couldn't save"
+msgstr "Не удалось сохранить"
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "Не удалось сохранить канал в связке ключей: {e}"
@@ -1817,6 +1844,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "Основные криптовалюты"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · крипто-деривативы, ежедневно (необязательно)"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant ответил 402: кредиты Basic на этот месяц, похоже, исчерпаны. Синхронизация останавливается здесь; сохранённые ряды остаются доступны."
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant отклонил ключ (или данные вне плана Basic; ончейн требует Professional). Проверьте ключ в Настройки → Поставщики данных."
+
 msgid "Cryptocurrencies"
 msgstr "Криптовалюты"
 
@@ -1880,11 +1918,17 @@ msgstr ""
 msgid "Daily"
 msgstr "Дневной"
 
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
+msgstr "Ежедневные фандинг, открытый интерес и ликвидации BTC/ETH от CryptoQuant Basic с вашим бесплатным ключом (CQ:) и еженедельные спекулятивные позиции CFTC COT (COT:) по индексам, ставкам, валютам, энергии, металлам и биткоину; цены бессрочных контрактов остаются на символах бирж"
+
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Ежедневные справочные фиксинги ЕЦБ по основным парам, кроссы рассчитываются локально; не торговые цены"
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "У дневных свечей валютных пар снова есть тела, а 4-часовые свечи начинаются в 17:00 по Нью-Йорку каждый день, в понедельник тоже."
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr "Ссылки на панели, по одной на строку как Метка | URL (только URL Blockworks):"
 
 msgid "Dashed"
 msgstr "Штриховая"
@@ -2315,7 +2359,7 @@ msgstr "День рождения императора Нарухито"
 msgid "End of Year Holiday"
 msgstr "Выходной в конце года"
 
-msgid "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
 msgstr ""
 
 msgid "Enter OpenDesk Terminal"
@@ -2681,6 +2725,9 @@ msgstr "Франкфурт"
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "Бесплатный ключ Basic: зарегистрируйтесь на cryptoquant.com и создайте ключ API. С ним приложение хранит ежедневные ряды деривативов BTC/ETH в локальной исторической базе как символы CQ: (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING и ещё одиннадцать: фандинг, открытый интерес, ликвидации лонг/шорт, соотношение тейкер-покупок/продаж, премия Coinbase и holdings BTC-фондов с их дневным изменением, выводимым здесь). Basic — только рынок/деривативы: ончейн-данные требуют платного плана Professional и не запрашиваются. Лимиты: 10 000 кредитов/месяц, 10 запросов/минуту, дневные данные и около 30 дней lookback, поэтому история начинается оттуда и растёт на этом компьютере; более длинный разрыв на Basic не восстановить. Синхронизация делает 10 сгруппированных вызовов не чаще раза в день, с интервалами; кредиты за вызов не опубликованы, поэтому после первой синхронизации сверьте баланс кредитов в аккаунте CryptoQuant (Настройки, API) с посчитанными ниже вызовами. Условия: внутреннее некоммерческое использование по CC BY-NC 4.0 с указанием источника; ряды остаются в локальной базе этого компьютера, никогда не экспортируются и не распространяются. CryptoQuant получает ваш ключ, IP, время и запрошенные эндпоинты; сам ключ остаётся в вашей связке ключей, и никакие балансы или адреса не покидают этот компьютер. Ключ сам по себе не проверяется: первая синхронизация его доказывает, а сохранённый ключ сам по себе не означает подключение. Без ключа всё остальное работает."
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2797,6 @@ msgstr "Фонды"
 
 msgid "Futures"
 msgstr "Фьючерсы"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "Фьючерсы и перпетуалы, когда подключится бесплатный источник"
 
 msgid "GDP"
 msgstr "ВВП"
@@ -3102,6 +3146,12 @@ msgstr "Импорт завершён"
 
 msgid "Import from {0}"
 msgstr "Импорт из {0}"
+
+msgid "Import manual rows"
+msgstr "Импортировать ручные строки"
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr "Импортировано ручных строк: {n}. Найдите BW:, чтобы построить график."
 
 msgid "Importing"
 msgstr "Импорт"
@@ -3546,6 +3596,9 @@ msgstr "Линия с маркерами"
 msgid "Linear Regression Channel"
 msgstr "Канал линейной регрессии"
 
+msgid "Links saved."
+msgstr "Ссылки сохранены."
+
 msgid "Lips"
 msgstr "Губы"
 
@@ -3824,6 +3877,9 @@ msgstr "Управление пресетами"
 
 msgid "Manila"
 msgstr "Манила"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr "Ручная запись: вставьте строки CSV как BW:РЯД,ГГГГ-ММ-ДД,значение,заметка и импортируйте. При повторе ряда и даты остаётся последняя строка."
 
 msgid "Map"
 msgstr "Карта"
@@ -4848,9 +4904,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "Оптимизация"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "Опционные цепочки и волатильность, когда подключится бесплатный источник"
 
 msgid "Options"
 msgstr "Опционы"
@@ -5918,6 +5971,9 @@ msgstr "Сохранить шаблон индикаторов"
 
 msgid "Save layout"
 msgstr "Сохранить макет"
+
+msgid "Save links"
+msgstr "Сохранить ссылки"
 
 msgid "Save template as"
 msgstr "Сохранить шаблон как"
@@ -7306,8 +7362,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "Рынки США"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
-msgstr "Кривая Казначейства США, векселя, breakevens и спреды (UST:), федеральный долг, касса TGA и бюджет (FD:) с недавними аукционами; вероятности CME FedWatch остаются ручным веб-инструментом"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+msgstr "Кривая Казначейства США, векселя, breakevens и спреды (UST:), федеральный долг, касса TGA и бюджет (FD:) с недавними аукционами, а также локально выведенная вероятность рецессии NY Fed (NYFED:REC_PROB); CME FedWatch, ICE MOVE и put/call Cboe остаются ручными или лицензионными"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
@@ -8028,6 +8084,9 @@ msgstr "напр. Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "напр. Свинг-набор"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "равновзвешенно {0} против взвешенно по размеру {1}"
+
 msgid "from"
 msgstr "от"
 
@@ -8075,6 +8134,9 @@ msgstr "лог"
 
 msgid "low"
 msgstr "минимум"
+
+msgid "median {0}"
+msgstr "медиана {0}"
 
 msgid "now"
 msgstr "сейчас"
@@ -8165,8 +8227,14 @@ msgstr "{0} дн."
 msgid "{0} dividend"
 msgstr "Дивиденд {0}"
 
+msgid "{0} down"
+msgstr "падают: {0}"
+
 msgid "{0} earnings"
 msgstr "Отчётность {0}"
+
+msgid "{0} flat"
+msgstr "без изменений: {0}"
 
 msgid "{0} h {1} min"
 msgstr "{0} ч {1} мин"
@@ -8218,6 +8286,9 @@ msgstr "Символов: {0}, за {took}."
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "Символов: {0}, за {took}; не удалось: {1}."
 
+msgid "{0} up"
+msgstr "растут: {0}"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "Окон: {0}, за {took}."
@@ -8238,6 +8309,15 @@ msgstr "{0} · символов: {1}"
 
 msgid "{0} — properties"
 msgstr "{0} — свойства"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% выше SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% выше SMA50"
+
+msgid "{0}% advancing"
+msgstr "растут {0}%"
 
 msgid "{0}% of equity"
 msgstr "{0}% капитала"
@@ -8430,9 +8510,16 @@ msgstr "Прогонов: {p} из {combos} комбинаций, баров н�
 msgid "{ready} of {total} doors open"
 msgstr "Открыто дверей: {ready} из {total}"
 
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr "{rows} строк готово, {bad} плохих строк"
+
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "Для {shown} пока нет сохранённых данных. Приложение скачает их само (FRED, BGeometrics и EIA нужен ваш бесплатный ключ в Настройки → Поставщики данных; ЕЦБ, Eurostat, Coin Metrics, DeFiLlama и Казначейству США ключ не нужен)."
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr ""
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "Для {shown} пока нет сохранённых данных. Приложение скачает их само (FRED, BGeometrics, EIA и CryptoQuant нужен ваш бесплатный ключ в Настройки → Поставщики данных; ЕЦБ, Eurostat, Coin Metrics, DeFiLlama, Казначейству США, CFTC COT, BIS и Deribit он не нужен)."
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -2,6 +2,220 @@
 
 ## Sin publicar
 
+- **Arreglos al unir las piezas de datos**: las series del
+  INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin
+  su gráfico: se buscaban en Yahoo en vez de en la base
+  local. En la amplitud local, los máximos y mínimos de 52
+  semanas miran justo 52 semanas (antes, unos 13 meses) y
+  solo cuentan valores con un año de histórico. Las
+  transformaciones `.YOY`, `.Z10Y` y compañía salen también
+  en la búsqueda para `IMF:`, `COT:`, `BIS:` y `DERIBIT:`, y
+  una serie que no se ha movido en toda la ventana ya no
+  muestra un z-score inventado por el redondeo.
+
+- **Metales y agricultura: medias mensuales del FMI**:
+  sin clave ni cuenta, los precios mundiales de referencia
+  del Primary Commodity Price System (PCPS) del FMI como
+  series `IMF:` en la base local: oro, plata, cobre,
+  aluminio, níquel, zinc, plomo, estaño y mineral de
+  hierro, y trigo, maíz, soja, cacao, aceite de palma,
+  café, azúcar y algodón (`IMF:PGOLD`, `IMF:PCOPP`,
+  `IMF:PWHEAMT`…), buscables, graficables y patas de
+  ratio, desde 1980. Son medias mensuales en dólares
+  corrientes, actualizadas en la primera semana completa
+  del mes: no son cotizaciones diarias ni negociables, y
+  los símbolos diarios siguen en Yahoo etiquetado; la
+  energía sigue en la EIA. Una sola petición pequeña como
+  mucho dos veces al día (el FMI prohíbe la descarga
+  masiva automatizada). Datos estadísticos reutilizables
+  citando «Source: International Monetary Fund, Primary
+  Commodity Price System (PCPS)»; el uso comercial exige
+  permiso del FMI, así que uso personal y local, sin
+  exportar ni redistribuir. LBMA, LME y CME quedan fuera:
+  licencias de pago y scraping prohibido. La puerta
+  Materias primas del menú sigue parcial y lleva a
+  Investigación.
+
+- **Derivados cripto diarios: CryptoQuant Basic**: con una
+  clave gratuita de CryptoQuant (registro en
+  cryptoquant.com) en Ajustes → Proveedores de datos,
+  series diarias BTC/ETH de derivados y mercado en la base
+  local como símbolos `CQ:` (`CQ:BTC_FUNDING`, `CQ:BTC_OI`,
+  `CQ:BTC_LIQ_LONG`, `CQ:ETH_FUNDING`…): funding, open
+  interest, liquidaciones long/short, ratio taker
+  compra/venta, prima de Coinbase y holdings de fondos BTC
+  con su cambio diario derivado en este ordenador y
+  etiquetado como cálculo propio. Buscables, graficables y
+  patas de ratio; la puerta Derivados del menú pasa a
+  parcial. Basic es solo market/derivados: **sin on-chain**
+  (eso es Professional, unos 99 $/mes, y no se pide).
+  Límites Basic: 10.000 créditos/mes, 10 peticiones/minuto,
+  diario y unos 30 días de lookback, así que el histórico
+  empieza ahí y crece en local; un hueco mayor no se
+  recupera en Basic. La sincronización pide 10 llamadas
+  agrupadas como mucho una vez al día, espaciadas, y cuenta
+  las llamadas en local porque los créditos por llamada no
+  están publicados: tras la primera sync toca comparar con
+  el saldo de créditos de la cuenta CryptoQuant. Términos:
+  uso interno no comercial CC BY-NC 4.0 con atribución;
+  datos solo en la base local, sin exportar ni
+  redistribuir. La clave no se comprueba por su cuenta y
+  una clave guardada no marca «conectado»: lo hace la
+  primera sincronización real. Catálogo de proveedores
+  actualizado con la comprobación del 2026-12-28:
+  Blockworks (Free sin Full API, licencia business), Dune
+  (Free solo ver, 0 créditos/API), CoinGlass (API desde
+  35 $/mes), Glassnode (sin API gratis; Advanced de pago
+  con API Light de 14 días) y Arkham (trial temporal con
+  aprobación, términos business) no son viables gratis y
+  quedan en cola sin implementar; CoinMarketCap Basic sí
+  es gratis (15.000 créditos/mes) pero su retención local
+  es ámbar («temporal/necesario») y duplica precio/market
+  cap, así que también queda en cola. DexTools sigue
+  fuera.
+
+- **Probabilidad de recesión NY Fed derivada en local; MOVE y
+  put/call honestos**: `NYFED:REC_PROB`, la probabilidad de
+  recesión en EE. UU. a 12 meses del modelo de curva de la
+  New York Fed (probit de Estrella–Trubin publicado:
+  Φ(−0,5333 − 0,6330 × spread)), derivada en este ordenador
+  durante la actualización del Tesoro desde la media mensual
+  del spread diario `UST:3M10Y` ya guardado (mínimo 10 días
+  por mes; el mes en curso entra al llegar al mínimo y se
+  revisa al completarse), en porcentaje mensual, buscable,
+  graficable y pata de ratio. Cada punto se fecha el primer
+  día del mes al que se refiere (t+12), como en el fichero
+  del Banco: esa fecha futura es el mes previsto, no un dato
+  conocido entonces. Es una aproximación etiquetada como
+  cálculo propio, no una previsión oficial: las entradas son
+  la curva par del Tesoro (desde 1990) frente a los H.15 con
+  la letra a 3 meses en equivalente a bono que usa la NY
+  Fed, y su fichero oficial mensual `allmonth.xls` (desde
+  1959) queda como enlace manual en la nota de la serie, sin
+  descargarlo ni parsearlo. Sin petición de red nueva: nada
+  sale del PC para esta serie. Términos NY Fed (2023-06-09):
+  uso personal o empresarial, almacenar, copiar, distribuir
+  y crear derivados con atribución («© Federal Reserve Bank
+  of New York. Content from the New York Fed subject to the
+  Terms of Use at newyorkfed.org»), sin implicar respaldo;
+  exportable con esa atribución. El índice ICE BofA MOVE
+  **no** se implementa: es un producto de datos ICE con
+  licencia/suscripción (ICE Data Indices, entrega ICE
+  Connect/API/Files, histórico desde 1996) sin vía gratuita
+  oficial para almacenarlo, y el put/call de Cboe tampoco:
+  sus términos web (2022-11-16) permiten una copia para uso
+  personal no comercial y prohíben almacenar en un sistema
+  de recuperación, copiar, derivar o redistribuir sin
+  consentimiento escrito previo (sus ficheros históricos
+  acaban el 2019-10-04 y el ratio diario actual es página
+  web). Ambos quedan como fichas no implementadas en el
+  catálogo de proveedores (49 fichas), con qué haría falta:
+  licencia ICE o consentimiento escrito/DataShop de pago de
+  Cboe. La puerta Bonos del menú sigue parcial y lleva a
+  Investigación.
+
+- **Posicionamiento, crédito global y volatilidad cripto:
+  CFTC COT, BIS y Deribit DVOL**: sin claves, el
+  posicionamiento neto especulativo semanal de 12 futuros
+  (S&P 500, Nasdaq-100, bono 10 años, euro, yen, dólar,
+  bitcoin, VIX, oro, plata, WTI y gas natural) como % del
+  open interest (`COT:ES_NETPCT`…), derivado en este
+  ordenador desde los conteos del informe Commitments of
+  Traders de la CFTC (posiciones del martes, publicación
+  el viernes; dominio público con atribución); 19 series
+  del BIS (`BIS:TC_ES`, `BIS:GAP_US`, `BIS:DSR_ES`,
+  `BIS:HOUSE_ES`, `BIS:REER_USD`, `BIS:POLICY_JP`…):
+  crédito privado sobre PIB, brecha crédito/PIB, servicio
+  de la deuda, vivienda real, tipo de cambio efectivo
+  real y tipos oficiales de Japón, Reino Unido y China,
+  trimestrales/mensuales por SDMX, reutilizables citando
+  al BIS; y el DVOL de Deribit (`DERIBIT:BTC_DVOL`,
+  `DERIBIT:ETH_DVOL`), volatilidad implícita a 30 días
+  diaria en % desde 2021, solo uso personal en la base
+  local, sin exportar. Todo buscable, graficable y pata
+  de ratio en `history.db`. El catálogo de proveedores
+  pasa a 61 fichas con la cola honesta siguiente (USDA
+  WASDE, Banco Mundial, OCDE CLI, BLS, BEA, OCC put/call,
+  flujos ICI, mempool.space, Coinalyze, Zerion,
+  Checkonchain y Chainalysis, ninguna conectada todavía)
+  y la ficha de Blockworks actualizada. Las puertas
+  Opciones y Derivados del menú pasan a parciales.
+
+- **Amplitud de mercado local en Investigación**: bajo la
+  cabecera del mapa, una línea con subidas/bajadas/sin cambio,
+  porcentaje que avanza, mediana, equiponderado frente a
+  ponderado por tamaño, porcentaje sobre la media de 50 y 200
+  sesiones y máximos/mínimos de 52 semanas, para el periodo
+  elegido (1D…1Y) y el universo del mapa (S&P 500, NIFTY 500 o
+  principales criptomonedas). Se calcula en el propio ordenador
+  desde los miembros y cierres diarios que el mapa ya ha
+  cargado: no se pide nada más a ninguna fuente y no cuesta
+  nada. Es una aproximación sobre ese universo, etiquetada como
+  tal en pantalla y en su tooltip con la procedencia de los
+  precios, no la línea oficial de avances/descensos de la bolsa.
+  La ficha «Local breadth» del catálogo de proveedores pasa de
+  prevista a implementada.
+
+- **Derivadas macro locales (`.YOY`, `.3MANN`, `.Z10Y`,
+  `.PCTL10Y`)**: cualquier serie guardada en la base local se
+  puede graficar transformada en el propio ordenador, sin
+  pedir nada a ninguna fuente: variación interanual % (p. ej.
+  `FRED:CPIAUCSL.YOY` es la inflación de EE. UU.), variación de
+  3 meses anualizada % (`FRED:PCEPILFE.3MANN`, PCE subyacente),
+  y z-score y percentil sobre la ventana móvil de hasta 10
+  años (`UST:2S10S.Z10Y`, `FRED:BAMLH0A0HYM2.PCTL10Y`).
+  Buscables por el ticker de la serie origen y usables como
+  pata de ratio/fórmula; la procedencia del gráfico dice
+  «Derived locally», la fórmula y la ventana, y hereda la
+  fuente y licencia de la serie origen. Sin interpolación
+  silenciosa: si falta el periodo de comparación (o hay menos
+  de 24 observaciones en la ventana) ese punto no se dibuja, y
+  una variación % de un spread que cruza cero no se inventa.
+  Las transformaciones se calculan al vuelo y no se guardan
+  ni se exportan: una serie `personal_only` transformada sigue
+  sin salir en el CSV. Detalle en
+  `docs/derivadas-macro-locales.md`.
+
+- **Mercados/global: ETF mundiales y regionales (`TD:`)**:
+  atajos buscables sin gastar crédito hasta abrirlos para
+  ver el mundo y las regiones con ETF cotizados en EE. UU.
+  vía Twelve Data diario: mundo (`TD:VT`, `TD:ACWI`), mundo
+  sin EE. UU. (`TD:VXUS`), desarrollados sin EE. UU.
+  (`TD:EFA`), emergentes (`TD:EEM`), Europa (`TD:VGK`),
+  Japón (`TD:EWJ`), Corea del Sur (`TD:EWY`), China
+  (`TD:MCHI`), India (`TD:INDA`), Brasil (`TD:EWZ`) y
+  Latinoamérica (`TD:ILF`). Siempre etiquetados ETF, nunca
+  el índice oficial MSCI/FTSE ni la cotización local en
+  moneda local: precio en USD de la cotización de EE. UU.,
+  uso interno/personal, sin exportar ni redistribuir, un
+  crédito al abrir cada uno como cualquier símbolo `TD:`.
+  Detalle en `docs/mercados-global.md`.
+
+- **Réplica gratuita de Blockworks: DeFiLlama fees/revenue,
+  enlaces y registro manual**: sin clave, fees y revenue
+  diarios de 6 cadenas (Ethereum, Solana, BSC, Arbitrum,
+  Base, Tron) y fees/revenue/holders revenue de 12
+  protocolos (Tether, Circle, Hyperliquid, Aave, Morpho,
+  Lido, Sky, Uniswap V3/V4, Ethena, Jupiter, pump.fun),
+  stablecoins USDT/USDC por cadena y total, como series
+  `LLAMA:` en la base local, buscables, graficables y patas
+  de ratio, como mucho una vez al día y parando si
+  DeFiLlama limita. Agregado de las 6 cadenas, medias
+  7/30 días, ratio revenue/fees y dominancia USDT/USDC
+  derivados en este ordenador y etiquetados. DeFiLlama:
+  uso personal no comercial con atribución, solo base
+  local, sin exportar ni redistribuir. Blockworks no se
+  descarga ni se guarda (sin API gratuita permanente;
+  términos de uso interno y borrado al terminar): en
+  Ajustes → Proveedores de datos quedan enlaces editables
+  a sus dashboards para abrirlos en el navegador con la
+  cuenta gratuita y un registro manual `BW:` para valores
+  transcritos o CSV propio, local y sin exportar.
+  SoSoValue queda en ficha honesta: su API gratuita de
+  flujos ETF prohíbe acumular en base propia sin permiso
+  escrito. Unlocks, fundraising y Farside, fichas sin
+  adaptador por no haber API gratuita limpia.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

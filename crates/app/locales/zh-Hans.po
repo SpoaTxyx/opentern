@@ -173,6 +173,9 @@ msgstr "3 个月收益"
 msgid "50 SMA"
 msgstr "50 SMA"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52周新高 {0} · 新低 {1}"
+
 msgid "6M return"
 msgstr "6 个月收益"
 
@@ -741,6 +744,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "本地数据库中的 BTC/ETH DVOL 隐含波动率（DERIBIT:）；期权功能待推出"
+
 msgid "Back to alerts"
 msgstr "返回警报"
 
@@ -911,6 +917,12 @@ msgstr "黑人觉醒日"
 msgid "Blank chart"
 msgstr "空白图表"
 
+msgid "Blockworks Intel is read on its own site with your free account: these links open in your browser, and nothing is downloaded or stored from Blockworks (its terms allow internal business use only, with no free data API). The equivalent series here come from DeFiLlama (LLAMA:FEE_…, LLAMA:REV_…, LLAMA:STABLE_…). Values you transcribe yourself, or import from your own CSV, can be recorded as BW: series below: local only, never exported, and Blockworks values keep Source: Blockworks."
+msgstr ""
+
+msgid "Blockworks · dashboards and manual record"
+msgstr ""
+
 msgid "Blue"
 msgstr "蓝色"
 
@@ -947,8 +959,8 @@ msgstr "布林带 %B"
 msgid "Bonds and rates"
 msgstr "利率"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), so no probabilities are shown here."
-msgstr "固定收益：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 来自财政部数据源；FD:DEBT_TOTAL、FD:TGA 和 FD:DEFICIT 显示 Fiscal Data 的联邦总账、财政部现金和月度预算。CME FedWatch 概率不做自动化（不做数据采集且其 API 收费），因此这里不显示概率。"
+msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
+msgstr "固定收益：UST:10Y、UST:TIPS10Y、UST:BE10Y 和 UST:2S10S 来自财政部数据源；FD:DEBT_TOTAL、FD:TGA 和 FD:DEFICIT 显示 Fiscal Data 的联邦总账、财政部现金和月度预算。NYFED:REC_PROB 是 NY Fed 收益率曲线模型的12个月后下行概率，由 UST:3M10Y 利差的月均值在本地推导，并标注为其所指月份（不是官方预测）。CME FedWatch 概率不做自动化（不做数据采集且其 API 收费），ICE BofA MOVE 和 Cboe put/call 是需许可或同意的数据，因此这里都不存储或显示。"
 
 msgid "Book"
 msgstr "盘口"
@@ -989,6 +1001,9 @@ msgstr "巴西市场"
 
 msgid "Brazilian stocks"
 msgstr "巴西股票"
+
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "市场广度 · {0} · {1}（本地近似）"
 
 msgid "Bring forward"
 msgstr "上移一层"
@@ -1095,6 +1110,9 @@ msgstr "日历"
 
 msgid "Callout"
 msgstr "标注气泡"
+
+msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
+msgstr "本月在此计算机上计数的调用：{calls}（每次调用的点数未公布；请与您的 CryptoQuant 账户比较）。"
 
 msgid "Calls used today: {used} of 20 (Free, resets at midnight GMT). IBEX 35 ETFs and Madrid names, daily:"
 msgstr ""
@@ -1492,6 +1510,9 @@ msgstr "已付手续费"
 msgid "Commodities"
 msgstr "大宗商品"
 
+msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
+msgstr ""
+
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
@@ -1512,6 +1533,9 @@ msgstr "对比品种"
 
 msgid "Completions in the Script Editor"
 msgstr "脚本编辑器中的自动补全"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "在本机根据已为地图加载的 {0} 个标的计算（{1}）。上涨、下跌和中位数使用所选周期；均线和52周新高/新低使用每个标的保存的日收盘价。它只包括这个范围，并非所有上市股票，因此不是官方的涨跌家数线。"
 
 msgid "Confirm inputs"
 msgstr "确认输入"
@@ -1700,6 +1724,9 @@ msgstr "无法读取 {file}：{e}"
 msgid "Couldn't rename it: {e}"
 msgstr "无法重命名：{e}"
 
+msgid "Couldn't save"
+msgstr ""
+
 #, message
 msgid "Couldn't save the channel in your keychain: {e}"
 msgstr "无法将频道保存到钥匙串：{e}"
@@ -1817,6 +1844,17 @@ msgstr ""
 msgid "Crypto majors"
 msgstr "主流加密货币"
 
+msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
+msgstr "CryptoQuant Basic · 加密 derivatives，每日（可选）"
+
+#, message
+msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
+msgstr "CryptoQuant 返回 402：本月的 Basic 点数好像已用完。同步在此停止；已存储的序列仍可使用。"
+
+#, message
+msgid "CryptoQuant refused the key (or the data is outside the Basic plan; on-chain needs Professional). Check the key in Settings → Data providers."
+msgstr "CryptoQuant 拒绝了密钥（或数据不在 Basic plan内；on-chain 数据需要 Professional）。请在设置 → 数据提供商中检查密钥。"
+
 msgid "Cryptocurrencies"
 msgstr "加密货币"
 
@@ -1880,11 +1918,17 @@ msgstr ""
 msgid "Daily"
 msgstr "每日"
 
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
+msgstr "使用您的免费密钥获取 CryptoQuant Basic 的 BTC/ETH 每日资金费率、未平仓量和清算（CQ:），以及指数、利率、外汇、能源、金属和比特币的每周 CFTC COT 投机持仓（COT:）；永续合约价格仍在交易所代码中"
+
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "主要货币对的欧洲央行每日参考汇率，交叉汇率本地推导；并非可交易价格"
 
 msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
 msgstr "货币对日K线重新有了实体，4小时K线每天（包括周一）都从纽约时间下午5点开始。"
+
+msgid "Dashboard links, one per line as Label | URL (Blockworks URLs only):"
+msgstr ""
 
 msgid "Dashed"
 msgstr "虚线"
@@ -2315,7 +2359,7 @@ msgstr "天皇诞辰"
 msgid "End of Year Holiday"
 msgstr "年末假日"
 
-msgid "Energy spot prices and weekly inventories from the EIA; metals and agriculture stay on labelled Yahoo symbols"
+msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
 msgstr ""
 
 msgid "Enter OpenDesk Terminal"
@@ -2681,6 +2725,9 @@ msgstr "法兰克福"
 msgid "Free"
 msgstr ""
 
+msgid "Free Basic key: register at cryptoquant.com and create an API key. With it, the app keeps daily BTC/ETH derivatives series in the local historical database as CQ: symbols (CQ:BTC_FUNDING, CQ:BTC_OI, CQ:BTC_LIQ_LONG, CQ:ETH_FUNDING and eleven more: funding, open interest, long/short liquidations, taker buy/sell ratio, Coinbase premium and BTC fund holdings with its daily change derived here). Basic is market/derivatives only: on-chain data needs the paid Professional plan and is not asked for. Limits: 10,000 credits/month, 10 requests/minute, daily data and about 30 days of lookback, so history starts there and grows on this computer; a longer gap cannot be recovered on Basic. The sync asks 10 grouped calls at most once a day, spaced out; credits charged per call are not published, so after the first sync check the credit balance in your CryptoQuant account (Settings, API) against the calls counted below. Terms: internal non-commercial use under CC BY-NC 4.0 with attribution; the series stay in this computer's local database, never exported or redistributed. CryptoQuant receives your key, IP, the time and the endpoints asked for; the key itself stays in your keychain and no balances or addresses ever leave this computer. The key is not checked on its own: the first sync proves it, and a saved key alone does not mark it connected. Without the key, everything else works."
+msgstr "免费 Basic 密钥：在 cryptoquant.com 登记并创建 API 密钥。有了它，应用会将 BTC/ETH 每日 derivatives 序列作为 CQ: 代码保存在本地历史数据库中（CQ:BTC_FUNDING、CQ:BTC_OI、CQ:BTC_LIQ_LONG、CQ:ETH_FUNDING 以及另外十一个：funding、open interest、多/空清算、taker 买卖比、Coinbase premium 和 BTC 基金持仓及其在此推导的日变化）。Basic 仅限市场/derivatives：on-chain 数据需要付费 Professional plan，不会请求。限制：每月 10,000 点、每分钟 10 次请求、每日数据和约 30 天回溯，因此历史从那里开始并在此计算机上增长；更长的缺口无法在 Basic 上恢复。同步每天最多请求 10 次分组调用，间隔进行；每次调用的点数未公布，因此首次同步后，请将 CryptoQuant 账户（设置、API）中的点数余额与下面计数的调用进行比较。条件：CC BY-NC 4.0 下带标注的内部非商业使用；序列保留在此计算机的本地数据库中，永不导出或再分发。CryptoQuant 接收您的密钥、IP、时间和请求的端点；密钥本身保留在您的钥匙串中，没有余额或地址离开此计算机。密钥不会单独验证：首次同步证明它，仅保存的密钥本身不会标记为已连接。没有密钥，其他一切都能工作。"
+
 msgid "Free Basic key: twelvedata.com. Daily bars for US stocks and ETFs as TD: symbols (for example TD:AAPL), split-adjusted, with weekly and monthly derived on this computer. SPY, QQQ, DIA and IWM are ETFs tracking the S&P 500, Nasdaq-100, Dow Jones and Russell 2000, not the official indices. Basic is internal/personal use: bars are stored only in this computer's local database, never exported or redistributed, and it is not a consolidated real-time feed. Limits: 8 credits/minute and 800/day (UTC); one search or one symbol costs 1 credit, and the app counts them. Twelve Data receives your key, IP and the symbols you ask for; the key itself stays in your keychain. A saved key is not a connection: the first search or chart is the real sync."
 msgstr ""
 
@@ -2750,9 +2797,6 @@ msgstr "基金"
 
 msgid "Futures"
 msgstr "期货"
-
-msgid "Futures and perpetuals, once a free source is wired in"
-msgstr "期货与永续合约，待免费数据源接入后"
 
 msgid "GDP"
 msgstr "GDP"
@@ -3102,6 +3146,12 @@ msgstr "导入完成"
 
 msgid "Import from {0}"
 msgstr "从 {0} 导入"
+
+msgid "Import manual rows"
+msgstr ""
+
+msgid "Imported {n} manual rows. Search BW: to chart them."
+msgstr ""
 
 msgid "Importing"
 msgstr "正在导入"
@@ -3546,6 +3596,9 @@ msgstr "带标记的线"
 msgid "Linear Regression Channel"
 msgstr "线性回归通道"
 
+msgid "Links saved."
+msgstr ""
+
 msgid "Lips"
 msgstr "唇线"
 
@@ -3824,6 +3877,9 @@ msgstr "管理预设"
 
 msgid "Manila"
 msgstr "马尼拉"
+
+msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
+msgstr ""
 
 msgid "Map"
 msgstr "地图"
@@ -4848,9 +4904,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "优化"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "期权与波动率，待免费数据源接入后"
 
 msgid "Options"
 msgstr "期权"
@@ -5918,6 +5971,9 @@ msgstr "保存指标模板"
 
 msgid "Save layout"
 msgstr "保存布局"
+
+msgid "Save links"
+msgstr ""
 
 msgid "Save template as"
 msgstr "将模板另存为"
@@ -7306,8 +7362,8 @@ msgstr ""
 msgid "US Markets"
 msgstr "美国市场"
 
-msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions; CME FedWatch probabilities stay a manual web tool"
-msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:），联邦总账、TGA 现金和预算（FD:）及近期投标；CME FedWatch 概率仍为手动网页工具"
+msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
+msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:），联邦总账、TGA 现金和预算（FD:）及近期投标，以及本地推导的 NY Fed 下行概率（NYFED:REC_PROB）；CME FedWatch、ICE MOVE 和 Cboe put/call 仍为手动或需许可"
 
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
@@ -8028,6 +8084,9 @@ msgstr "如 Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "如 波段配置"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "等权重 {0} 对 规模权重 {1}"
+
 msgid "from"
 msgstr "从"
 
@@ -8075,6 +8134,9 @@ msgstr "对数"
 
 msgid "low"
 msgstr "最低"
+
+msgid "median {0}"
+msgstr "中位数 {0}"
 
 msgid "now"
 msgstr "现在"
@@ -8165,8 +8227,14 @@ msgstr "{0} 天"
 msgid "{0} dividend"
 msgstr "{0} 股息"
 
+msgid "{0} down"
+msgstr "{0} 下跌"
+
 msgid "{0} earnings"
 msgstr "{0} 财报"
+
+msgid "{0} flat"
+msgstr "{0} 持平"
 
 msgid "{0} h {1} min"
 msgstr "{0} 小时 {1} 分"
@@ -8218,6 +8286,9 @@ msgstr "{took} 内 {0} 个品种。"
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} 内 {0} 个品种，{1} 个无法运行。"
 
+msgid "{0} up"
+msgstr "{0} 上涨"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{took} 内 {0} 个窗口。"
@@ -8238,6 +8309,15 @@ msgstr "{0} · {1} 个品种"
 
 msgid "{0} — properties"
 msgstr "{0} — 属性"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% 高于 SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% 高于 SMA50"
+
+msgid "{0}% advancing"
+msgstr "{0}% 上涨"
 
 msgid "{0}% of equity"
 msgstr "权益的 {0}%"
@@ -8430,9 +8510,16 @@ msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次�
 msgid "{ready} of {total} doors open"
 msgstr "{total} 个中已开 {ready} 个"
 
+msgid "{rows} rows ready, {bad} bad lines"
+msgstr ""
+
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics and EIA need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} 尚无已存储的数据。应用会自行下载（FRED、BGeometrics 和 EIA 需要你在设置 → 数据提供商中的免费密钥；ECB、Eurostat、Coin Metrics、DeFiLlama 和 US Treasury 不需要）。"
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr ""
+
+#, message
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} 尚无存储数据。应用会自行下载（FRED、BGeometrics、EIA 和 CryptoQuant 需要您在设置 → 数据提供商中的免费密钥；欧洲央行、Eurostat、Coin Metrics、DeFiLlama、美国财政部、CFTC COT、BIS 和 Deribit 不需要）。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -16,11 +16,17 @@
 //! computer, for their own analysis. It is not shared, published or
 //! redistributed; the CSV export is for the owner's own use.
 
+use crate::bis;
+use crate::cot;
+use crate::cryptoquant;
 use crate::defi;
+use crate::deribit;
 use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
 use crate::fred::{self, Observation};
+use crate::imf;
+use crate::nyfed;
 use crate::onchain;
 use crate::provider::{Error, Live, Provider, Result};
 use crate::treasury;
@@ -141,6 +147,14 @@ impl History {
                 last_try_ms INTEGER NOT NULL DEFAULT 0,
                 last_ok_ms INTEGER NOT NULL DEFAULT 0,
                 last_error TEXT
+            );
+            CREATE TABLE IF NOT EXISTS manual_observations (
+                series_id TEXT NOT NULL,
+                date TEXT NOT NULL,
+                value REAL NOT NULL,
+                note TEXT NOT NULL DEFAULT '',
+                entered_at INTEGER NOT NULL,
+                PRIMARY KEY (series_id, date)
             );
             CREATE TABLE IF NOT EXISTS releases (
                 date TEXT NOT NULL,
@@ -359,6 +373,84 @@ impl History {
         tx.commit().map_err(db_err)
     }
 
+    /// Stores manually recorded `BW:…` rows (transcribed by
+    /// the owner or imported from their own CSV): the series
+    /// row, the `manual_observations` audit row and the
+    /// observation itself, personal only and never exported.
+    /// Re-entering a (series, date) replaces it. Returns how
+    /// many rows were written.
+    pub fn store_manual(&mut self, rows: &[defi::ManualRow]) -> Result<usize> {
+        let now = crate::provider::now_ms();
+        {
+            let tx = self.conn.transaction().map_err(db_err)?;
+            seed_defi_sources(&tx)?;
+            for row in rows {
+                tx.execute(
+                    "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                     VALUES (?1, ?2, 'Manual record', ?3, 'daily', 'value', 0, 'Crypto DeFi', ?4)
+                     ON CONFLICT(id) DO UPDATE SET note = ?4",
+                    params![
+                        row.series_id,
+                        format!("{} (manual record)", row.series_id),
+                        "Manual record by the owner, personal use only; local storage only, no export or redistribution. Blockworks values keep Source: Blockworks.",
+                        row.note
+                    ],
+                )
+                .map_err(db_err)?;
+                tx.execute(
+                    "INSERT INTO manual_observations (series_id, date, value, note, entered_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5)
+                     ON CONFLICT(series_id, date) DO UPDATE SET
+                         value = ?3, note = ?4, entered_at = ?5",
+                    params![row.series_id, row.date, row.value, row.note, now],
+                )
+                .map_err(db_err)?;
+            }
+            // Keep every manual series already registered:
+            // sync_od_catalog retires what it is not given.
+            let mut stmt = tx
+                .prepare("SELECT id FROM series WHERE id LIKE 'BW:%'")
+                .map_err(db_err)?;
+            let mut owned: Vec<String> = stmt
+                .query_map([], |r| r.get::<_, String>(0))
+                .map_err(db_err)?
+                .flatten()
+                .collect();
+            drop(stmt);
+            owned.extend(rows.iter().map(|r| r.series_id.clone()));
+            owned.sort_unstable();
+            owned.dedup();
+            sync_od_catalog(&tx, owned.iter().map(String::as_str).collect(), &["manual"])?;
+            tx.commit().map_err(db_err)?;
+        }
+        for row in rows {
+            self.store(
+                &row.series_id,
+                &[Observation {
+                    date: row.date.clone(),
+                    value: row.value,
+                    published: None,
+                }],
+                now,
+            )?;
+        }
+        Ok(rows.len())
+    }
+
+    /// The manually recorded series (`BW:…`) with their names,
+    /// for search and charts.
+    pub fn manual_series(&self) -> Vec<(String, String)> {
+        let Ok(mut stmt) = self
+            .conn
+            .prepare("SELECT id, name FROM series WHERE id LIKE 'BW:%' ORDER BY id")
+        else {
+            return Vec::new();
+        };
+        stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+            .map(|rows| rows.flatten().collect())
+            .unwrap_or_default()
+    }
+
     /// Registers the EIA energy catalogue the same way,
     /// seeding its `od_source` and terms rows first.
     pub fn register_eia_catalog(&mut self) -> Result<()> {
@@ -443,6 +535,167 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, fiscaldata::CATALOG.iter().map(|s| s.id).collect(), &["fiscaldata"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the IMF PCPS metals/agriculture catalogue
+    /// the same way, seeding its `od_source` and terms rows
+    /// first.
+    pub fn register_imf_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_imf_sources(&tx)?;
+        for s in imf::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, imf::CATALOG.iter().map(|s| s.id).collect(), &["imf"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the CryptoQuant Basic catalogue the same
+    /// way, seeding its `od_source` and terms rows first.
+    pub fn register_cryptoquant_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_cq_sources(&tx)?;
+        for s in cryptoquant::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(
+            &tx,
+            cryptoquant::CATALOG.iter().map(|s| s.id).collect(),
+            &["cryptoquant"],
+        )?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the New York Fed catalogue the same way,
+    /// seeding its `od_source` and terms rows first. Only the
+    /// locally derived recession probability is stored; EFFR
+    /// stays live and stored nowhere.
+    pub fn register_nyfed_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_nyfed_sources(&tx)?;
+        for s in nyfed::CATALOG {
+            tx.execute(
+                "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+                     frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+                params![
+                    s.id,
+                    s.name,
+                    s.source,
+                    s.licence,
+                    s.frequency,
+                    s.units,
+                    s.adjusted as i64,
+                    s.category,
+                    s.note
+                ],
+            )
+            .map_err(db_err)?;
+        }
+        sync_od_catalog(&tx, nyfed::CATALOG.iter().map(|s| s.id).collect(), &["nyfed"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the CFTC COT catalogue the same way,
+    /// seeding its `od_source` and terms rows first.
+    pub fn register_cot_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_cot_sources(&tx)?;
+        for s in cot::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, cot::CATALOG.iter().map(|s| s.id).collect(), &["cftc-cot"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the BIS catalogue the same way.
+    pub fn register_bis_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_bis_sources(&tx)?;
+        for s in bis::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, bis::CATALOG.iter().map(|s| s.id).collect(), &["bis"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Deribit DVOL catalogue the same way.
+    pub fn register_deribit_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_deribit_sources(&tx)?;
+        for s in deribit::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -725,6 +978,25 @@ impl History {
             }
         }
         out
+    }
+
+    /// A stored series' catalogue frequency ("monthly", "daily",
+    /// …), empty when the series is not registered.
+    pub fn frequency(&self, series_id: &str) -> String {
+        self.conn
+            .query_row("SELECT frequency FROM series WHERE id = ?1", params![series_id], |r| {
+                r.get(0)
+            })
+            .unwrap_or_default()
+    }
+
+    /// A local transformation of a stored series (`.YOY`,
+    /// `.3MANN`, `.Z10Y`, `.PCTL10Y`; see `crate::transform`),
+    /// computed from the stored observations and never stored
+    /// back: the export only reads stored rows, so a transformed
+    /// `personal_only` series cannot leak into it.
+    pub fn transformed(&self, series_id: &str, t: crate::transform::Transform) -> Vec<Observation> {
+        crate::transform::apply(&self.observations(series_id), &self.frequency(series_id), t)
     }
 
     /// When a series was last updated (ms), 0 if never.
@@ -1131,13 +1403,18 @@ fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
             ('defillama', 'DeFiLlama', 'DeFiLlama', 'api_free_key',
              'https://defillama.com', 'public_no_key', 0, 'free', 'active',
              NULL, 'defillama', 'defillama',
-             '4 series diarias DeFi en history.db legacy; id legacy = simbolo (LLAMA:TVL); sin clave.',
+             'Series diarias DeFi (TVL, stablecoins, fees/revenue/holders) en history.db legacy; id legacy = simbolo (LLAMA:TVL); sin clave.',
              '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
             ('dexscreener', 'DexScreener', 'DexScreener', 'api_free_key',
              'https://dexscreener.com', 'public_no_key', 0, 'free', 'active',
              NULL, 'dexscreener', 'dexscreener',
              'Busqueda de pares DEX en vivo en Ajustes; sin series, nada se guarda.',
-             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z');
+             '2026-12-22T00:00:00Z', '2026-12-22T00:00:00Z'),
+            ('manual', 'Manual record (BW:)', 'Owner', 'manual',
+             'https://app.blockworks.com/', 'manual', 0, 'free', 'active',
+             NULL, 'blockworks', 'manual',
+             'Valores transcritos o CSV propio del dueno (BW:...); solo local, personal, sin exportar. Enlaces Blockworks sin descargar ni guardar datos suyos.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
          INSERT OR IGNORE INTO od_source_terms
             (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
              personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
@@ -1162,7 +1439,19 @@ fn seed_defi_sources(tx: &rusqlite::Transaction) -> Result<()> {
                 'DexScreener.',
                 'sin_almacenamiento_solo_en_vivo',
                 'Sin clave, busqueda de pares 300 peticiones/minuto. Uso personal permitido; no revender ni dar acceso a terceros ni producto competidor directo. Archivo no concedido expresamente: solo en vivo, nada se guarda.'
-         FROM od_source WHERE code = 'dexscreener';",
+         FROM od_source WHERE code = 'dexscreener';
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Registro manual del dueno (comprobado 2026-12-28)',
+                'https://blockworks.com/terms', '2026-12-02T00:00:00Z', '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'Manual record; Blockworks values transcribed by the owner keep Source: Blockworks.',
+                'solo_base_local_personal',
+                'Blockworks no concede API gratuita ni archivo: solo enlaces a su web con la cuenta gratuita y valores que el dueno transcriba o importe de su propio CSV. Personal, sin exportar ni redistribuir.'
+         FROM od_source WHERE code = 'manual';",
     )
     .map_err(db_err)
 }
@@ -1276,6 +1565,261 @@ fn seed_fiscaldata_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the IMF PCPS `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the Fiscal Data ones). The IMF's
+/// special terms for statistical data allow downloading and
+/// using PCPS with attribution, but commercial reuse needs
+/// permission and bulk automated downloading is prohibited:
+/// personal local storage only, no export or redistribution.
+fn seed_imf_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('imf', 'IMF PCPS', 'International Monetary Fund', 'api_free_key',
+             'https://www.imf.org/en/Research/commodity-prices', 'public_no_key', 0, 'free', 'active',
+             NULL, 'imf', 'imf',
+             '17 series IMF: en history.db legacy; metales y agricultura, medias mensuales mundiales en dolares corrientes desde 1980; energia sigue en EIA y el diario en Yahoo etiquetado.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'IMF datos estadisticos con atribucion, uso comercial con permiso (comprobado 2026-12-28)',
+                'https://www.imf.org/en/about/copyright-and-terms', NULL, '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, 0,
+                'Source: International Monetary Fund, Primary Commodity Price System (PCPS), https://data.imf.org/en/datasets/IMF.RES:PCPS.',
+                'almacenamiento_local_sin_plazo',
+                'SDMX 2.1 sin cuenta ni clave; descarga masiva automatizada prohibida, aqui una peticion pequena con 17 series como mucho dos veces al dia. Medias mensuales, actualizacion en la primera semana completa del mes. LBMA/LME/CME fuera por licencia de pago o scraping prohibido.'
+         FROM od_source WHERE code = 'imf';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the CryptoQuant `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the EIA ones). Basic is internal
+/// non-commercial use under CC BY-NC 4.0 with attribution:
+/// local personal storage and derived series allowed, no
+/// export or redistribution of the raw data. The key itself
+/// never lands here; it lives in the OS keychain.
+fn seed_cq_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('cryptoquant', 'CryptoQuant Basic', 'CryptoQuant', 'api_free_key',
+             'https://cryptoquant.com', 'api_key_personal', 1, 'free', 'active',
+             NULL, 'cryptoquant', 'cryptoquant',
+             '15 series diarias CQ: en history.db legacy; derivados BTC/ETH (funding, open interest, liquidaciones, ratio taker, prima Coinbase, holdings de fondos BTC y su cambio diario derivado en local); sin on-chain en Basic; clave gratuita solo en el llavero.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'CryptoQuant Basic CC BY-NC 4.0 uso interno no comercial (comprobado 2026-12-28)',
+                'https://docs.cryptoquant.com', NULL, '2026-12-28T00:00:00Z',
+                'personal_noncommercial', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'CryptoQuant (Basic, CC BY-NC 4.0).',
+                'solo_base_local_personal',
+                'Clave gratuita Basic: 10000 creditos/mes, 10 peticiones/minuto, diario, lookback API de unos 30 dias, solo market/derivados (on-chain es Professional, unos 99 USD/mes). API en aplicaciones propias internas no comerciales; no distribuir datos crudos ni revender. Creditos por llamada no publicados: 10 llamadas agrupadas como mucho una vez al dia, espaciadas 6 s, con contador local mensual; medir el consumo real en la cuenta CryptoQuant tras la primera sync. Historico inicial de unos 30 dias que crece en local; un hueco mayor no se recupera en Basic.'
+         FROM od_source WHERE code = 'cryptoquant';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the New York Fed `od_source`/`od_source_terms` rows
+/// (INSERT OR IGNORE, like the Fiscal Data ones). The Bank's
+/// terms (updated 2023-06-09, checked 2026-12-28) licence
+/// personal or business use, automated access that does not
+/// burden the site, downloading/storing, copying/distributing
+/// and creating derivatives, with attribution, no implied
+/// endorsement and derivatives labelled: so the locally
+/// derived recession probability (Treasury inputs, themselves
+/// open official) is exportable and redistributable with that
+/// attribution, not personal-only. EFFR is live only and gets
+/// no series row.
+fn seed_nyfed_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('nyfed', 'New York Fed', 'Federal Reserve Bank of New York', 'official',
+             'https://www.newyorkfed.org', 'public_no_key', 0, 'free', 'active',
+             NULL, 'nyfed', 'nyfed',
+             'EFFR en vivo sin guardar (NYFED:EFFR) y probabilidad de recesion a 12 meses derivada en local (NYFED:REC_PROB) desde UST:3M10Y con el modelo publicado; fichero oficial allmonth.xls solo manual, no se descarga ni se parsea.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Terminos NY Fed 2023-06-09 (comprobado 2026-12-28)',
+                'https://newyorkfed.org/privacy/termsofuse', '2023-06-09T00:00:00Z', '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                '© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.',
+                'almacenamiento_local_sin_plazo',
+                'Licencia no exclusiva para uso personal o empresarial; acceso automatizado si no dana el sitio; descargar, almacenar, copiar, distribuir y crear derivados permitidos con atribucion, sin implicar respaldo y con los derivados etiquetados. REC_PROB se deriva en local del spread del Tesoro (UST:3M10Y) sin peticion nueva; no es prevision oficial. ICE MOVE y Cboe put/call no se implementan: licencia ICE y consentimiento escrito Cboe respectivamente.'
+         FROM od_source WHERE code = 'nyfed';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the CFTC COT `od_source`/`od_source_terms` rows.
+/// Public-domain government data: storage, derivation
+/// and personal export allowed with attribution.
+fn seed_cot_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('cftc-cot', 'CFTC COT', 'U.S. Commodity Futures Trading Commission', 'api_free_key',
+             'https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm', 'public_no_key', 0, 'free', 'active',
+             NULL, 'cftc-cot', 'cftc-cot',
+             '12 series COT: en history.db legacy; posicionamiento neto especulativo semanal como % del open interest (leveraged funds TFF, managed money Disaggregated), derivado en local desde los conteos publicados.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico con atribucion CFTC (comprobado 2026-12-28)',
+                'https://www.cftc.gov/WebPolicy/index.htm', NULL, '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders.',
+                'almacenamiento_local_sin_plazo',
+                'Socrata publicreporting.cftc.gov sin clave ni token; dos datasets paginados y espaciados como mucho una vez al dia. Posiciones del martes, publicacion viernes 15:30 ET; fecha guardada = martes. Indices consolidados mini+micro con historico desde 2010.'
+         FROM od_source WHERE code = 'cftc-cot';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the BIS `od_source`/`od_source_terms` rows. BIS
+/// statistics are usable without restriction citing the
+/// BIS: storage and personal export allowed.
+fn seed_bis_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('bis', 'BIS statistics', 'Bank for International Settlements', 'api_free_key',
+             'https://data.bis.org/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'bis', 'bis',
+             '19 series BIS: en history.db legacy; credito privado/PIB, credit gap, DSR, vivienda real, REER y tipos oficiales JP/GB/CN, trimestral/mensual SDMX sin clave.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Uso sin restricciones citando al BIS (comprobado 2026-12-28)',
+                'https://data.bis.org/help/legal', NULL, '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Bank for International Settlements (BIS) statistics.',
+                'almacenamiento_local_sin_plazo',
+                'SDMX REST v2 sin clave, una peticion CSV pequena por serie como mucho una vez al dia, espaciadas; version de dataflow 1.0 y 2.0 si la primera responde vacia. Trimestral fechado al primer mes del trimestre.'
+         FROM od_source WHERE code = 'bis';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the Deribit `od_source`/`od_source_terms` rows.
+/// Market data for personal use only: local storage,
+/// never exported or redistributed.
+fn seed_deribit_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('deribit', 'Deribit DVOL', 'Deribit', 'api_free_key',
+             'https://docs.deribit.com/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'deribit', 'deribit',
+             '2 series DERIBIT: en history.db legacy; DVOL BTC/ETH diario en % desde 2021-03, uso personal, sin exportar.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Market data solo uso personal (comprobado 2026-12-28)',
+                'https://docs.deribit.com/', NULL, '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'Source: Deribit DVOL index.',
+                'almacenamiento_local_sin_plazo',
+                'API publica sin clave, dos llamadas como mucho dos veces al dia. Agregar/revender/publicar/reenviar exige aprobacion escrita: personal_only, sin exportar ni redistribuir.'
+         FROM od_source WHERE code = 'deribit';",
+    )
+    .map_err(db_err)
+}
+
+/// One catalogue row into the legacy `series` table
+/// (insert or refresh), shared by the COT/BIS/Deribit
+/// registrations.
+#[allow(clippy::too_many_arguments)]
+fn insert_series_row(
+    tx: &rusqlite::Transaction,
+    id: &str,
+    name: &str,
+    source: &str,
+    licence: &str,
+    frequency: &str,
+    units: &str,
+    adjusted: bool,
+    category: &str,
+    note: &str,
+) -> Result<()> {
+    tx.execute(
+        "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+         ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+             frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+        params![
+            id,
+            name,
+            source,
+            licence,
+            frequency,
+            units,
+            adjusted as i64,
+            category,
+            note
+        ],
+    )
+    .map_err(db_err)?;
+    Ok(())
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1315,7 +1859,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1332,15 +1876,19 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'coinmetrics' THEN 'personal_noncommercial'
                      WHEN src.code = 'bgeometrics' THEN 'personal_only'
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
+                     WHEN src.code = 'imf' THEN 'personal_only'
+                     WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
+                     WHEN src.code = 'deribit' THEN 'personal_only'
+                     WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1356,9 +1904,16 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'CM:%' THEN 'coinmetrics'
                      WHEN ls.id LIKE 'BGEO:%' THEN 'bgeometrics'
                      WHEN ls.id LIKE 'LLAMA:%' THEN 'defillama'
+                     WHEN ls.id LIKE 'BW:%' THEN 'manual'
                      WHEN ls.id LIKE 'EIA:%' THEN 'eia'
                      WHEN ls.id LIKE 'UST:%' THEN 'us-treasury'
                      WHEN ls.id LIKE 'FD:%' THEN 'fiscaldata'
+                     WHEN ls.id LIKE 'IMF:%' THEN 'imf'
+                     WHEN ls.id LIKE 'CQ:%' THEN 'cryptoquant'
+                     WHEN ls.id LIKE 'NYFED:%' THEN 'nyfed'
+                     WHEN ls.id LIKE 'COT:%' THEN 'cftc-cot'
+                     WHEN ls.id LIKE 'BIS:%' THEN 'bis'
+                     WHEN ls.id LIKE 'DERIBIT:%' THEN 'deribit'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1458,21 +2013,43 @@ fn obs_bars(obs: &[Observation]) -> Vec<Bar> {
 
 impl FredSeries {
     fn all(&self, sym: &Symbol) -> Result<Vec<Bar>> {
+        // A transformation suffix (`FRED:CPIAUCSL.YOY`) charts the
+        // origin series transformed locally; see `crate::transform`.
+        let (base_id, transform) = match crate::transform::parse_symbol(&sym.id) {
+            Some((base, t)) => (base, Some(t)),
+            None => (sym.id.clone(), None),
+        };
+        let base = Symbol::bare(&base_id);
         // FRED series store under their bare id; Europe series under
         // their full symbol (`ECB:DFR`, `ESTAT:HICP_EA`).
-        let (key, shown) = if sym.exchange() == "FRED" {
-            (sym.ticker().to_string(), sym.id.clone())
+        let (key, shown) = if base.exchange() == "FRED" {
+            (base.ticker().to_string(), sym.id.clone())
         } else {
-            (sym.id.clone(), sym.id.clone())
+            (base_id.clone(), sym.id.clone())
         };
         let h = History::open()?;
-        let bars = obs_bars(&h.observations(&key));
+        let obs = match transform {
+            Some(t) => h.transformed(&key, t),
+            None => h.observations(&key),
+        };
+        let bars = obs_bars(&obs);
         if bars.is_empty() {
-            return Err(Error::Bad(format!(
-                "{shown} has no stored data yet. The app downloads it by itself \
-                 (FRED, BGeometrics and EIA need your free key in Settings → \
-                 Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-            )));
+            return Err(Error::Bad(match transform {
+                Some(t) => format!(
+                    "{shown} has no points yet: the {} transformation is derived \
+                     locally from {base_id} and needs enough stored history \
+                     ({}). The app downloads the origin series by itself; if its \
+                     source uses a free key, add it in Settings → Data providers.",
+                    t.label(),
+                    t.formula()
+                ),
+                None => format!(
+                    "{shown} has no stored data yet. The app downloads it by itself \
+                     (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
+                     Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
+                     US Treasury, CFTC COT, BIS and Deribit need none)."
+                ),
+            }));
         }
         Ok(bars)
     }
@@ -1595,7 +2172,7 @@ pub fn today_utc(now_ms: i64) -> String {
     format!("{y:04}-{m:02}-{d:02}")
 }
 
-fn add_days(date: &str, days: i64) -> String {
+pub(crate) fn add_days(date: &str, days: i64) -> String {
     date_ms(date).map_or_else(|| date.to_string(), |ms| today_utc(ms + days * 86_400_000))
 }
 
@@ -1758,20 +2335,31 @@ pub fn update_bgeometrics(key: &str) -> Result<usize> {
 }
 
 /// Updates the DeFiLlama catalogue (no key) if stale: one
-/// spaced request per series, the whole daily history each
-/// time (a few thousand points; the upsert deduplicates by
-/// period, so revisions land and nothing duplicates). At most
-/// twice a day per series, the same gate as Europe. A failure
-/// on one series is recorded and does not stop the rest.
-/// Runs on the caller's thread.
+/// spaced request per fetched series, the whole daily history
+/// each time (the upsert deduplicates by period, so revisions
+/// land and nothing duplicates). The original four series run
+/// at most twice a day; fees/revenue/holders and
+/// stablecoin-by-chain series at most once a day, and derived
+/// series are computed locally from the stored legs after the
+/// fetch. A 429/limiting reply stops the run; another failure
+/// is recorded and does not stop the rest. Runs on the
+/// caller's thread.
 pub fn update_defillama() -> Result<usize> {
     let mut h = History::open()?;
     h.register_defi_catalog()?;
     let now = crate::provider::now_ms();
     let mut done = 0;
     let mut error: Option<String> = None;
-    for s in defi::LLAMA_CATALOG {
-        if now - h.updated_at(s.id) < STALE_MS {
+    for s in defi::LLAMA_CATALOG.iter().filter(|s| !defi::is_derived(s)) {
+        let gate = if matches!(
+            s.id,
+            "LLAMA:TVL" | "LLAMA:TVL_ETH" | "LLAMA:STABLE_MCAP" | "LLAMA:STABLE_ETH"
+        ) {
+            STALE_MS
+        } else {
+            24 * 3_600_000
+        };
+        if now - h.updated_at(s.id) < gate {
             continue;
         }
         match defi::fetch_defillama(s) {
@@ -1780,9 +2368,36 @@ pub fn update_defillama() -> Result<usize> {
                 done += 1;
             }
             Ok(_) => error = Some(format!("DeFiLlama returned no observations for {}", s.id)),
-            Err(e) => error = Some(e.to_string()),
+            Err(e) => {
+                let message = e.to_string();
+                let stop = message.contains("limiting requests");
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
         }
         std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    // Derived locally, in catalogue order (aggregates before
+    // their means and ratios): legs are read back from the
+    // database, so a partial fetch still derives what it can.
+    // Nothing fetched means nothing to recompute, unless a derived
+    // series has never been stored.
+    let fetched = done > 0;
+    for s in defi::LLAMA_CATALOG.iter().filter(|s| defi::is_derived(s)) {
+        if !fetched && h.latest(s.id).is_some() {
+            continue;
+        }
+        let legs: Vec<Vec<Observation>> = defi::derived_legs(s.metric)
+            .iter()
+            .map(|id| h.observations(id))
+            .collect();
+        let obs = defi::derive(s.metric, &legs);
+        if !obs.is_empty() {
+            h.store(s.id, &obs, now + 1)?;
+            done += 1;
+        }
     }
     h.record_sync("defillama", error.is_none(), error.as_deref());
     Ok(done)
@@ -1829,6 +2444,18 @@ pub fn update_eia(key: &str) -> Result<usize> {
     Ok(done)
 }
 
+/// Derives and stores `NYFED:REC_PROB` from the stored daily
+/// `UST:3M10Y` spread. Returns whether anything was stored;
+/// an empty spread stores nothing and is not an error.
+fn derive_recession(h: &mut History, now: i64) -> Result<bool> {
+    let derived = nyfed::recession_observations(&h.observations("UST:3M10Y"));
+    if derived.is_empty() {
+        return Ok(false);
+    }
+    h.store(nyfed::REC_PROB_ID, &derived, now)?;
+    Ok(true)
+}
+
 /// Updates the Treasury bonds catalogue (no key) if stale:
 /// one spaced request per dataset-year. The first run
 /// backfills every published year (nominal from 1990, real
@@ -1838,18 +2465,27 @@ pub fn update_eia(key: &str) -> Result<usize> {
 /// keeping a partial history. Once backfilled, only the
 /// current and previous year refresh (revisions), at most
 /// twice a day. Breakevens and spreads are then derived
-/// from the stored legs, costing no request. A failure on
+/// from the stored legs, costing no request, and so is the
+/// New York Fed recession probability (`NYFED:REC_PROB`)
+/// from the monthly average 3M10Y spread. A failure on
 /// one dataset-year is recorded and does not stop the rest.
 /// Runs on the caller's thread.
 pub fn update_treasury() -> Result<usize> {
     let mut h = History::open()?;
     h.register_treasury_catalog()?;
+    h.register_nyfed_catalog()?;
     let now = crate::provider::now_ms();
     let this_year: i64 = today_utc(now)[..4].parse().unwrap_or(2026);
     let backfilled = treasury::DATASETS
         .iter()
         .all(|(dataset, _)| h.meta_get(&format!("treasury_backfill_{dataset}")).as_deref() == Some("done"));
     if backfilled && now - h.updated_at("UST:10Y") < STALE_MS {
+        // Fresh Treasury data, but a database from before this
+        // series existed has no recession probability yet:
+        // derive it from the stored spread, still no request.
+        if h.latest(nyfed::REC_PROB_ID).is_none() && derive_recession(&mut h, now)? {
+            return Ok(1);
+        }
         return Ok(0);
     }
     let mut done = 0;
@@ -1895,6 +2531,12 @@ pub fn update_treasury() -> Result<usize> {
             }
         }
     }
+    // The recession probability from the spread just derived:
+    // local arithmetic on stored legs, no request, and nothing
+    // stored (nor an error) while the spread is still empty.
+    if derive_recession(&mut h, now)? {
+        done += 1;
+    }
     h.record_sync("us-treasury", error.is_none(), error.as_deref());
     Ok(done)
 }
@@ -1938,6 +2580,223 @@ pub fn update_fiscaldata() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(1_000));
     }
     h.record_sync("fiscaldata", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the IMF PCPS catalogue (no key) if stale: one
+/// small SDMX-CSV request with the 17 metals/agriculture
+/// series, the whole history from 1980 the first time and
+/// a two-year overlap after that, so revisions overwrite
+/// by period. At most twice a day; the IMF prohibits bulk
+/// automated downloading and this is nowhere near it.
+/// Runs on the caller's thread.
+pub fn update_imf() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_imf_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at(imf::GATE) < STALE_MS {
+        return Ok(0);
+    }
+    let from_year = h
+        .latest(imf::GATE)
+        .and_then(|o| o.date[..4].parse::<i64>().ok())
+        .map(|y| y - 2)
+        .unwrap_or(1980);
+    let mut error: Option<String> = None;
+    let mut done = 0;
+    match imf::fetch(from_year) {
+        Ok(grouped) if !grouped.is_empty() => {
+            for (id, obs) in &grouped {
+                if !obs.is_empty() {
+                    h.store(id, obs, now)?;
+                }
+            }
+            done = 1;
+        }
+        Ok(_) => error = Some("IMF PCPS returned no observations".to_string()),
+        Err(e) => error = Some(e.to_string()),
+    }
+    h.record_sync("imf", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the CryptoQuant Basic catalogue with the user's
+/// free key if stale: ten grouped endpoint calls (fields
+/// shared per reply) at most once a day, spaced 6 seconds
+/// (the Basic 10/minute bound), each attempted call counted
+/// in the local monthly ledger because credits per call are
+/// not published. The first sync asks the last 35 days (the
+/// API serves about 30 on Basic); later ones overlap the
+/// newest stored day by a week, clamped to the same window,
+/// so a gap longer than the lookback stays a gap and is
+/// never papered over. The fund flow is derived from the
+/// stored holdings afterwards, costing no call. A refused
+/// key, spent credits, data outside the plan or rate
+/// limiting stops the run; any other failure is recorded
+/// and the rest still syncs. Runs on the caller's thread.
+/// Without a key this is never called: the catalogue shows
+/// NoKey, not an error.
+pub fn update_cryptoquant(key: &str) -> Result<usize> {
+    const DAY_MS: i64 = 24 * 3_600_000;
+    let mut h = History::open()?;
+    h.register_cryptoquant_catalog()?;
+    let now = crate::provider::now_ms();
+    let today = today_utc(now);
+    let window_start = add_days(&today, -35);
+    let mut done = 0;
+    let mut attempted = 0;
+    let mut error: Option<String> = None;
+    for e in cryptoquant::endpoints() {
+        if now - h.updated_at(e.gate) < DAY_MS {
+            continue;
+        }
+        let from = match h.latest(e.gate) {
+            Some(o) => {
+                let overlap = add_days(&o.date, -7);
+                if overlap < window_start {
+                    window_start.clone()
+                } else {
+                    overlap
+                }
+            }
+            None => window_start.clone(),
+        };
+        cryptoquant::count_call(&mut h, now);
+        attempted += 1;
+        match cryptoquant::fetch(key, &e, &from.replace('-', ""), &today.replace('-', "")) {
+            Ok(grouped) if !grouped.is_empty() => {
+                for (id, obs) in &grouped {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                        done += 1;
+                    }
+                }
+            }
+            Ok(_) => {
+                error = Some(format!(
+                    "CryptoQuant returned no observations for {}/{}",
+                    e.asset, e.path
+                ));
+            }
+            Err(err) => {
+                let message = err.to_string();
+                let stop = cryptoquant::stops_run(&message);
+                error = Some(message);
+                if stop {
+                    break;
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(6_000));
+    }
+    // The fund flow derives from the stored holdings
+    // (consecutive days only), whether or not this run
+    // fetched: it costs no call and fills in after the
+    // first sync the same way.
+    let flow = cryptoquant::daily_change(&h.observations("CQ:BTC_FUND_HOLDINGS"));
+    if !flow.is_empty() {
+        h.store("CQ:BTC_FUND_FLOW", &flow, now)?;
+    }
+    if attempted > 0 {
+        h.record_sync("cryptoquant", error.is_none(), error.as_deref());
+    }
+    Ok(done)
+}
+
+/// Updates the CFTC COT catalogue (no key) if stale: two
+/// spaced, paged dataset requests (TFF + Disaggregated),
+/// the whole history the first time and a 90-day overlap
+/// after that. Weekly data, so at most once a day. A
+/// failure on one dataset is recorded and does not stop
+/// the other. Runs on the caller's thread.
+pub fn update_cot() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_cot_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("COT:ES_NETPCT") < 24 * 3_600_000 {
+        return Ok(0);
+    }
+    let from = h
+        .latest("COT:ES_NETPCT")
+        .map(|o| add_days(&o.date, -90))
+        .unwrap_or_default();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for dataset in cot::DATASETS {
+        match cot::fetch(dataset, &from) {
+            Ok(grouped) if !grouped.is_empty() => {
+                for (id, obs) in &grouped {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                    }
+                }
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("CFTC returned no observations for {dataset}")),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("cftc-cot", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the BIS catalogue (no key) if stale: one small
+/// spaced CSV request per series, whole history each
+/// time (quarterly/monthly, a few hundred rows), at most
+/// once a day. A failure on one series is recorded and
+/// does not stop the rest. Runs on the caller's thread.
+pub fn update_bis() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_bis_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("BIS:TC_ES") < 24 * 3_600_000 {
+        return Ok(0);
+    }
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in bis::CATALOG {
+        match bis::fetch(s) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("BIS returned no observations for {}", s.key)),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    h.record_sync("bis", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the Deribit DVOL catalogue (no key) if stale:
+/// two calls (BTC, ETH), the whole history since the
+/// 2021 launch the first time and a 30-day overlap after
+/// that, at most twice a day. Runs on the caller's
+/// thread.
+pub fn update_deribit() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_deribit_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("DERIBIT:BTC_DVOL") < STALE_MS {
+        return Ok(0);
+    }
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in deribit::CATALOG {
+        let from = h.latest(s.id).map(|o| add_days(&o.date, -30)).unwrap_or_default();
+        match deribit::fetch(s, &from) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("Deribit returned no observations for {}", s.currency)),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    h.record_sync("deribit", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -2293,6 +3152,36 @@ mod tests {
     }
 
     #[test]
+    fn local_transformations_compute_without_storing_or_exporting() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        // 13 months of CPI level, +12% over the year.
+        let rows: Vec<Observation> = (0..13)
+            .map(|i| {
+                obs(
+                    &format!("{:04}-{:02}-01", 2025 + i / 12, i % 12 + 1),
+                    100.0 + i as f64,
+                    Some("2026-02-01"),
+                )
+            })
+            .collect();
+        h.store("CPIAUCSL", &rows, 100).unwrap();
+        assert_eq!(h.frequency("CPIAUCSL"), "monthly");
+        let yoy = h.transformed("CPIAUCSL", crate::transform::Transform::Yoy);
+        assert_eq!(yoy.len(), 1);
+        assert_eq!(yoy[0].date, "2026-01-01");
+        assert!((yoy[0].value - 12.0).abs() < 1e-9);
+        // Computed on the fly: nothing new is stored, and the
+        // personal-only origin (and its transformation) never
+        // reaches the CSV export.
+        assert_eq!(h.observations("CPIAUCSL").len(), 13);
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("CPIAUCSL"), "FRED excluded: {csv}");
+        assert!(!csv.contains(".YOY"), "transforms never export: {csv}");
+    }
+
+    #[test]
     fn sync_log_and_releases_round_trip() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -2496,6 +3385,49 @@ mod tests {
     }
 
     #[test]
+    fn manual_bw_rows_store_dedupe_and_never_export() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        let rows = vec![
+            defi::ManualRow {
+                series_id: "BW:ETF_FLOW".into(),
+                date: "2026-12-27".into(),
+                value: 100.0,
+                note: "Source: Blockworks".into(),
+            },
+            defi::ManualRow {
+                series_id: "BW:ETF_FLOW".into(),
+                date: "2026-12-28".into(),
+                value: 200.0,
+                note: "Source: Blockworks".into(),
+            },
+        ];
+        assert_eq!(h.store_manual(&rows).unwrap(), 2);
+        // Re-entering a date replaces it, in both tables.
+        let again = vec![defi::ManualRow {
+            value: 150.0,
+            ..rows[0].clone()
+        }];
+        assert_eq!(h.store_manual(&again).unwrap(), 1);
+        let obs = h.observations("BW:ETF_FLOW");
+        assert_eq!(obs.len(), 2);
+        assert_eq!(obs[0].value, 150.0);
+        assert_eq!(h.manual_series().len(), 1);
+        let (class, personal, export): (String, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT s.licence_class, s.personal_only, s.export_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'BW:ETF_FLOW' AND src.code = 'manual'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!((class.as_str(), personal, export), ("personal_only", 1, 0));
+        assert!(!h.export_csv().unwrap().contains("BW:ETF_FLOW"));
+    }
+
+    #[test]
     fn eia_catalog_registers_deduplicates_and_exports_with_attribution() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -2590,5 +3522,221 @@ mod tests {
         let csv = h.export_csv().unwrap();
         assert!(csv.contains("FD:DEBT_TOTAL,2026-12-23,"), "{csv}");
         assert!(csv.contains("Fiscal Data"), "{csv}");
+    }
+
+    #[test]
+    fn imf_catalog_registers_deduplicates_and_stays_personal_only() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_imf_catalog().unwrap();
+        h.register_imf_catalog().unwrap();
+        assert_eq!(h.series_count(), imf::CATALOG.len());
+        let rows = [obs("2026-08-01", 3400.25, None), obs("2026-09-01", 3650.5, None)];
+        assert_eq!(h.store("IMF:PGOLD", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("IMF:PGOLD", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("IMF:PGOLD").len(), 2);
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'IMF:PGOLD'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("imf", "personal_only", 1, 0, 0)
+        );
+        // Personal only: the CSV export must not carry it.
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("IMF:PGOLD"), "{csv}");
+    }
+
+    #[test]
+    fn cryptoquant_catalog_registers_personal_only_and_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_cryptoquant_catalog().unwrap();
+        h.register_cryptoquant_catalog().unwrap();
+        assert_eq!(h.series_count(), cryptoquant::CATALOG.len());
+        let rows = [obs("2026-12-27", 0.01, None), obs("2026-12-28", -0.005, None)];
+        assert_eq!(h.store("CQ:BTC_FUNDING", &rows, 100).unwrap(), 2);
+        assert_eq!(h.store("CQ:BTC_FUNDING", &rows, 200).unwrap(), 0);
+        assert_eq!(h.observations("CQ:BTC_FUNDING").len(), 2);
+        // od_* mapping: the CQ: prefix must land on the
+        // cryptoquant source as personal_noncommercial,
+        // personal-only, no export/redistribution — never
+        // the fred/open_official fallback.
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'CQ:BTC_FUNDING'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("cryptoquant", "personal_noncommercial", 1, 0, 0)
+        );
+        let (terms_class, terms_personal, store, display, derived, terms_export, terms_redist): (
+            String,
+            i64,
+            i64,
+            i64,
+            i64,
+            i64,
+            i64,
+        ) = h
+            .conn()
+            .query_row(
+                "SELECT t.licence_class, t.personal_only, t.store_allowed,
+                        t.display_allowed, t.derived_allowed, t.export_allowed,
+                        t.redistribute_allowed
+                 FROM od_source_terms t JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code = 'cryptoquant'",
+                [],
+                |r| {
+                    Ok((
+                        r.get(0)?,
+                        r.get(1)?,
+                        r.get(2)?,
+                        r.get(3)?,
+                        r.get(4)?,
+                        r.get(5)?,
+                        r.get(6)?,
+                    ))
+                },
+            )
+            .unwrap();
+        assert_eq!(
+            (
+                terms_class.as_str(),
+                terms_personal,
+                store,
+                display,
+                derived,
+                terms_export,
+                terms_redist
+            ),
+            ("personal_noncommercial", 1, 1, 1, 1, 0, 0)
+        );
+        // Personal-only: the CSV export never carries CQ:.
+        let csv = h.export_csv().unwrap();
+        assert!(!csv.contains("CQ:"), "{csv}");
+        // The call ledger counts attempts within the month.
+        let now = crate::provider::now_ms();
+        assert_eq!(cryptoquant::calls_in(&h, now), 0);
+        assert_eq!(cryptoquant::count_call(&mut h, now), 1);
+        assert_eq!(cryptoquant::calls_in(&h, now), 1);
+    }
+
+    #[test]
+    fn nyfed_recession_registers_derives_and_exports_with_attribution() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_treasury_catalog().unwrap();
+        h.register_nyfed_catalog().unwrap();
+        h.register_nyfed_catalog().unwrap();
+        assert_eq!(h.series_count(), treasury::CATALOG.len() + nyfed::CATALOG.len());
+        // No spread stored yet: deriving stores nothing, no error.
+        assert!(!derive_recession(&mut h, 100).unwrap());
+        assert!(h.observations(nyfed::REC_PROB_ID).is_empty());
+        // A month of daily spread averaging 0.98128 derives the
+        // published 12.42%, dated t+12.
+        let spread: Vec<Observation> = (1..=20)
+            .map(|d| obs(&format!("2026-10-{d:02}"), 0.98128, None))
+            .collect();
+        h.store("UST:3M10Y", &spread, 100).unwrap();
+        assert!(derive_recession(&mut h, 200).unwrap());
+        let got = h.observations(nyfed::REC_PROB_ID);
+        assert_eq!(got.len(), 1);
+        assert_eq!(got[0].date, "2027-10-01");
+        assert!((got[0].value - 12.42).abs() < 0.01, "{}", got[0].value);
+        // od_* mapping: New York Fed source, open official, not
+        // personal only, export/redistribution with attribution;
+        // the terms row allows storing and deriving too.
+        let (code, class, personal, export, redist): (String, String, i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT src.code, s.licence_class, s.personal_only,
+                        s.export_allowed, s.redistribute_allowed
+                 FROM od_series s JOIN od_source src ON src.id = s.source_id
+                 WHERE s.legacy_series_id = 'NYFED:REC_PROB'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .unwrap();
+        assert_eq!(
+            (code.as_str(), class.as_str(), personal, export, redist),
+            ("nyfed", "open_official", 0, 1, 1)
+        );
+        let (store, display, derived): (i64, i64, i64) = h
+            .conn()
+            .query_row(
+                "SELECT t.store_allowed, t.display_allowed, t.derived_allowed
+                 FROM od_source_terms t JOIN od_source src ON src.id = t.source_id
+                 WHERE src.code = 'nyfed'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!((store, display, derived), (1, 1, 1));
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("NYFED:REC_PROB,2027-10-01,12.4"), "{csv}");
+        assert!(csv.contains("Federal Reserve Bank of New York"), "{csv}");
+        assert!(csv.contains("Terms of Use at newyorkfed.org"), "{csv}");
+    }
+
+    #[test]
+    fn cot_bis_export_with_attribution_and_dvol_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_cot_catalog().unwrap();
+        h.register_cot_catalog().unwrap();
+        h.register_bis_catalog().unwrap();
+        h.register_deribit_catalog().unwrap();
+        assert_eq!(
+            h.series_count(),
+            cot::CATALOG.len() + bis::CATALOG.len() + deribit::CATALOG.len()
+        );
+        h.store("COT:ES_NETPCT", &[obs("2026-12-15", -10.0, None)], 100)
+            .unwrap();
+        h.store("BIS:TC_ES", &[obs("2024-10-01", 124.0, None)], 100).unwrap();
+        h.store("DERIBIT:BTC_DVOL", &[obs("2026-12-17", 47.0, None)], 100)
+            .unwrap();
+        let row = |id: &str| -> (String, String, i64, i64, i64) {
+            h.conn()
+                .query_row(
+                    "SELECT src.code, s.licence_class, s.personal_only,
+                            s.export_allowed, s.redistribute_allowed
+                     FROM od_series s JOIN od_source src ON src.id = s.source_id
+                     WHERE s.legacy_series_id = ?1",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+                )
+                .unwrap()
+        };
+        assert_eq!(
+            row("COT:ES_NETPCT"),
+            ("cftc-cot".into(), "open_official".into(), 0, 1, 1)
+        );
+        assert_eq!(row("BIS:TC_ES"), ("bis".into(), "open_official".into(), 0, 1, 1));
+        assert_eq!(
+            row("DERIBIT:BTC_DVOL"),
+            ("deribit".into(), "personal_only".into(), 1, 0, 0)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("COT:ES_NETPCT,2026-12-15,-10,"), "{csv}");
+        assert!(csv.contains("Commodity Futures Trading Commission"), "{csv}");
+        assert!(csv.contains("BIS:TC_ES,2024-10-01,124,"), "{csv}");
+        assert!(csv.contains("Bank for International Settlements"), "{csv}");
+        assert!(!csv.contains("DERIBIT:"), "{csv}");
     }
 }

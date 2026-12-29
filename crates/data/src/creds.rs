@@ -27,6 +27,8 @@ pub struct Credentials {
     pub eodhd: Option<String>,
     /// EIA free key (energy spot prices and weekly inventories).
     pub eia: Option<String>,
+    /// CryptoQuant Basic free key (daily derivatives series).
+    pub cryptoquant: Option<String>,
 }
 
 impl std::fmt::Debug for Credentials {
@@ -43,6 +45,7 @@ impl std::fmt::Debug for Credentials {
             .field("bgeometrics", &set(self.bgeometrics.is_some()))
             .field("eodhd", &set(self.eodhd.is_some()))
             .field("eia", &set(self.eia.is_some()))
+            .field("cryptoquant", &set(self.cryptoquant.is_some()))
             .finish()
     }
 }
@@ -59,6 +62,7 @@ pub mod keys {
     pub const BGEOMETRICS_KEY: &str = "bgeometrics-api-key";
     pub const EODHD_KEY: &str = "eodhd-api-key";
     pub const EIA_KEY: &str = "eia-api-key";
+    pub const CRYPTOQUANT_KEY: &str = "cryptoquant-api-key";
     /// The proxy's password, when it has one (its address is a setting).
     pub const PROXY_PASSWORD: &str = "proxy-password";
 }

@@ -729,12 +729,11 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::ID {
         return Arc::new(crate::nyfed::NyFed::new(demo));
     }
-    if matches!(
-        sym.exchange(),
-        "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD"
-    ) {
+    if crate::registry::is_local_series(sym) {
         // A macro series charts from the local historical database
-        // (and can be a ratio's leg); no network on this path.
+        // (and can be a ratio's leg); no network on this path. The
+        // derived NYFED:REC_PROB charts the same way; NYFED:EFFR
+        // above stays the live New York Fed provider.
         return Arc::new(crate::history::FredSeries);
     }
     if demo {
@@ -2399,7 +2398,19 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             timezone: "UTC".into(),
             ..Symbol::bare(&i.id)
         }));
+        known.extend(crate::registry::derivatives_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         known.extend(crate::registry::defi_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::manual_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,
             timezone: "UTC".into(),
@@ -2423,7 +2434,40 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             timezone: "UTC".into(),
             ..Symbol::bare(&i.id)
         }));
+        known.extend(crate::registry::commodities_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::cot_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::bis_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::deribit_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         known.extend(crate::registry::macro_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        // Local transformations of the stored series
+        // (`FRED:CPIAUCSL.YOY`, `UST:2S10S.Z10Y`): searchable and
+        // chartable, computed on this computer from history.db.
+        known.extend(crate::registry::transform_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,
             timezone: "UTC".into(),

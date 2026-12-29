@@ -15,8 +15,14 @@
 //!
 //! Symbols live under a `TD:` prefix (`TD:SPY`) so provenance and
 //! licence never mix with Yahoo/Alpaca bars for the same ticker.
-//! SPY/QQQ/DIA/IWM are ETFs tracking indices, never the official
-//! indices themselves, and are labelled as such everywhere.
+//! SPY/QQQ/DIA/IWM and the global/regional shortcuts (VT, ACWI,
+//! VXUS, EFA, EEM, VGK, EWJ, EWY, MCHI, INDA, EWZ, ILF) are
+//! US-listed ETFs tracking indices, never the official indices
+//! themselves, and are labelled as such everywhere. The global
+//! shortcuts spend no credit until opened (search is local);
+//! opening one is one daily `time_series` credit, like any TD:
+//! symbol, in USD on the US listing — not a local-market price
+//! in local currency, and no MSCI/FTSE index licence is claimed.
 
 use std::time::Duration;
 
@@ -43,6 +49,26 @@ pub const INDEX_ETFS: &[(&str, &str, &str)] = &[
         "Dow Jones Industrial Average",
     ),
     ("IWM", "iShares Russell 2000 ETF", "Russell 2000"),
+    // Global / regional markets (piece 32): US-listed ETFs as the
+    // honest free proxy for world and regional equity markets.
+    // Same TD: daily bars, USD, personal_only; not official
+    // MSCI/FTSE indices and not local listings.
+    ("VT", "Vanguard Total World Stock ETF", "FTSE Global All Cap (world)"),
+    ("ACWI", "iShares MSCI ACWI ETF", "MSCI ACWI (world)"),
+    (
+        "VXUS",
+        "Vanguard Total International Stock ETF",
+        "FTSE Global All Cap ex US (world ex-US)",
+    ),
+    ("EFA", "iShares MSCI EAFE ETF", "MSCI EAFE (developed ex-US)"),
+    ("EEM", "iShares MSCI Emerging Markets ETF", "MSCI Emerging Markets"),
+    ("VGK", "Vanguard FTSE Europe ETF", "FTSE Developed Europe (Europe)"),
+    ("EWJ", "iShares MSCI Japan ETF", "MSCI Japan"),
+    ("EWY", "iShares MSCI South Korea ETF", "MSCI South Korea"),
+    ("MCHI", "iShares MSCI China ETF", "MSCI China"),
+    ("INDA", "iShares MSCI India ETF", "MSCI India"),
+    ("EWZ", "iShares MSCI Brazil ETF", "MSCI Brazil"),
+    ("ILF", "iShares Latin America 40 ETF", "S&P Latin America 40"),
 ];
 
 pub fn etf_symbol(ticker: &str) -> Symbol {
@@ -729,6 +755,15 @@ mod tests {
             assert!(d.contains("not the official index"), "{d}");
         }
         assert_eq!(etf_symbol("QQQ").id, "TD:QQQ");
+        // Global/regional shortcuts: unique tickers, all present.
+        let mut tickers: Vec<&str> = INDEX_ETFS.iter().map(|(t, _, _)| *t).collect();
+        tickers.sort_unstable();
+        tickers.dedup();
+        assert_eq!(tickers.len(), INDEX_ETFS.len());
+        for t in ["VT", "ACWI", "VXUS", "EFA", "EEM", "VGK", "EWJ", "MCHI"] {
+            assert!(etf_description(t).is_some(), "{t}");
+            assert_eq!(etf_symbol(t).id, format!("TD:{t}"));
+        }
     }
 
     #[test]

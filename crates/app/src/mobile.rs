@@ -162,7 +162,7 @@ pub fn category(a: &opentern_engine::alerts::Alert) -> &'static str {
     if let Some(series) = a.condition.series_id() {
         return match series.split(':').next().unwrap_or("") {
             "FRED" | "ECB" | "ESTAT" => "Macro",
-            "CM" | "BGEO" | "LLAMA" => "Crypto",
+            "CM" | "BGEO" | "LLAMA" | "BW" => "Crypto",
             _ => "Series",
         };
     }
