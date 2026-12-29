@@ -784,7 +784,7 @@ fn sales_table(ui: &mut Ui, t: &Theme, v: &mut Vehicles) -> bool {
         return false;
     }
     // On a small window the price in its own currency gives way.
-    let narrow = width < 700.0;
+    let narrow = width < 900.0;
     let cols = if small {
         [0.0, 0.27, 0.0, 0.46, 0.0, 0.99]
     } else if narrow {
