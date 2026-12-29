@@ -831,6 +831,9 @@
 - **Modo personal local documentado**: sin distribución ni releases
   públicas; datos y clave solo en tu PC, con atribución y aviso de la API
   de FRED en la app y el README.
+- Sin conexión, el aviso del gráfico sale entero en el idioma de la
+  aplicación, y los recuadros de precios de Inicio y del Resumen
+  dicen de quién son en vez de quedarse vacíos.
 
 ## 0.1.0 (2026-12-16)
 

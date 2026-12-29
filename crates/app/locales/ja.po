@@ -8244,6 +8244,10 @@ msgstr "前回のダウンロードに失敗しました"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+#, message
+msgid "The live connection closed."
+msgstr "ライブ接続が切れました。"
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "マーケット概要と指数タブにチャートが加わりました: パフォーマンス、上昇・下落ランキング、ローテーション、相関、バリュエーションなど。ヒートマップの横から選べます。"
 
@@ -9907,6 +9911,10 @@ msgstr "{d}日{h}時間"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} 指数から除外しました。"
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} 再接続しています…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

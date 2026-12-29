@@ -8244,6 +8244,10 @@ msgstr ""
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+#, message
+msgid "The live connection closed."
+msgstr ""
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr ""
 
@@ -9906,6 +9910,10 @@ msgstr ""
 
 #, message
 msgid "{e} Left out of the index."
+msgstr ""
+
+#, message
+msgid "{e} Reconnecting…"
 msgstr ""
 
 #, message

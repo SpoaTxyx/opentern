@@ -8244,6 +8244,10 @@ msgstr "Der letzte Download ist fehlgeschlagen"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+#, message
+msgid "The live connection closed."
+msgstr "Die Live-Verbindung wurde geschlossen."
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "Die Marktübersicht und der Tab Indizes bekommen Charts: Performance, Gewinner und Verlierer, Rotation, Korrelation, Bewertung und mehr. Wähle einen neben der Heatmap."
 
@@ -9907,6 +9911,10 @@ msgstr "{d} T. {h} Std."
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} Nicht im Index."
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Verbindung wird wiederhergestellt…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

@@ -363,6 +363,8 @@ fn texts() -> Texts {
     for m in [
         opentern_data::probe::BROKE,
         opentern_data::probe::TURNED_AWAY,
+        opentern_data::hub::LIVE_CLOSED,
+        opentern_data::hub::RECONNECTING,
         opentern_data::nyfed::DAILY_ONLY,
         opentern_data::nyfed::NO_RATES,
         opentern_data::nyfed::DIDNT_LOAD,
@@ -666,6 +668,12 @@ fn stored_messages_translate_by_their_template() {
     assert_eq!(
         trm("Couldn't update: Couldn't reach Yahoo."),
         "Aktualisierung nicht möglich: Yahoo ist nicht erreichbar."
+    );
+    // A chart that lost its connection.
+    let lost = opentern_data::hub::RECONNECTING.replace("{e}", opentern_data::provider::NO_INTERNET);
+    assert_eq!(
+        trm(&lost),
+        "Keine Verbindung. Prüfe deine Internetverbindung oder den Proxy (Einstellungen → Allgemein). Verbindung wird wiederhergestellt…"
     );
     // What isn't ours stays as it is.
     assert_eq!(trm("Read timed out"), "Read timed out");

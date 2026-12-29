@@ -8244,6 +8244,10 @@ msgstr "上次下载失败"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+#, message
+msgid "The live connection closed."
+msgstr "实时连接已断开。"
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "市场概览和指数页新增图表：表现、领涨领跌、轮动、相关性、估值等。在热力图旁选择。"
 
@@ -9907,6 +9911,10 @@ msgstr "{d}天{h}小时"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} 已移出指数。"
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} 正在重新连接…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

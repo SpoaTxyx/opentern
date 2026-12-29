@@ -1105,6 +1105,11 @@ fn exchange_rank(ex: &str) -> u32 {
     }
 }
 
+/// A live stream that ended without an error.
+pub const LIVE_CLOSED: &str = "The live connection closed.";
+/// What a chart says between tries: the reason, `{e}`, first.
+pub const RECONNECTING: &str = "{e} Reconnecting…";
+
 /// How long a stream has to have carried prices before its next reconnect
 /// starts again from the shortest wait.
 const STEADY: Duration = Duration::from_secs(10);
@@ -1560,9 +1565,9 @@ impl Session {
             }
             let msg = match result {
                 Err(e) => e.to_string(),
-                Ok(()) => "The live connection closed.".into(),
+                Ok(()) => LIVE_CLOSED.into(),
             };
-            self.status(Status::Offline(format!("{msg} Reconnecting…")));
+            self.status(Status::Offline(RECONNECTING.replace("{e}", &msg)));
             if !self.wait(backoff) {
                 return;
             }
