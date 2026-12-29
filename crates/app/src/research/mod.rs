@@ -9,7 +9,7 @@ mod calendar_page;
 pub(crate) mod company_page;
 mod compare;
 mod curve_page;
-mod filings_page;
+pub(crate) mod filings_page;
 mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;

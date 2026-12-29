@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+- **Avisos de empresas**: la campana de *Empresa* → Directivos te avisa
+  cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
+  sus directivos compran o venden acciones, dicho con palabras
+  corrientes. Solo con el ordenador encendido.
 - **Qué pasó después**: en *Relacionar*, elige algo que ocurra (la bolsa
   cae un 10 % en un mes, el VIX pasa de 30, la curva se invierte) y un
   mercado, y verás qué hizo después cada vez: la mediana frente a lo

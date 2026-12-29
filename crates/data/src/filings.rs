@@ -358,11 +358,16 @@ fn followed(form: &str) -> bool {
 /// A company's filings: the kept copy while it's fresh, else that copy
 /// brought up to date, else the kept one whatever its age.
 pub fn load(dir: &Path, cik: u64, contact: Option<&str>, offline: bool) -> Result<Filings> {
+    load_within(dir, cik, contact, offline, FRESH_MS)
+}
+
+/// `load`, with the kept copy good for only `fresh_ms`.
+pub fn load_within(dir: &Path, cik: u64, contact: Option<&str>, offline: bool, fresh_ms: i64) -> Result<Filings> {
     let path = dir.join("filings").join(format!("CIK{cik:010}.json"));
     let kept = std::fs::read_to_string(&path).ok().and_then(|s| from_json(&s));
     let now = crate::provider_now_ms();
     if let Some(f) = &kept
-        && (offline || (now - f.fetched_at < FRESH_MS && f.unread == 0))
+        && (offline || (now - f.fetched_at < fresh_ms && f.unread == 0))
     {
         return Ok(f.clone());
     }
