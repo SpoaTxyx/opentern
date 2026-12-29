@@ -707,6 +707,9 @@ msgstr ""
 msgid "All exchanges"
 msgstr ""
 
+msgid "All expiries"
+msgstr ""
+
 msgid "All of the US"
 msgstr ""
 
@@ -1267,6 +1270,9 @@ msgstr ""
 msgid "Bitcoin"
 msgstr ""
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr ""
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1553,6 +1559,9 @@ msgid "Calendar of upcoming US data: which day each figure comes out"
 msgstr ""
 
 msgid "Callout"
+msgstr ""
+
+msgid "Calls"
 msgstr ""
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
@@ -2237,6 +2246,9 @@ msgstr ""
 msgid "Cost in Spain"
 msgstr ""
 
+msgid "Cost of protection"
+msgstr ""
+
 msgid "Costs"
 msgstr ""
 
@@ -2469,6 +2481,9 @@ msgid "Crypto derivatives, day by day: funding, open interest, liquidations and 
 msgstr ""
 
 msgid "Crypto majors"
+msgstr ""
+
+msgid "Crypto options"
 msgstr ""
 
 msgid "Crypto perpetual prices, history and open interest"
@@ -2739,6 +2754,13 @@ msgid "Deploy the watcher in your own free Cloudflare account first (the step-by
 msgstr ""
 
 msgid "Depth"
+msgstr ""
+
+#, message
+msgid "Deribit answered with no options."
+msgstr ""
+
+msgid "Deribit, as of {0}"
 msgstr ""
 
 msgid "Derivatives"
@@ -3264,16 +3286,34 @@ msgstr ""
 msgid "Expected inflation"
 msgstr ""
 
+msgid "Expected move"
+msgstr ""
+
+msgid "Expected move in 30 days"
+msgstr ""
+
+msgid "Expected move until then"
+msgstr ""
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr ""
 
 msgid "Expected payoff"
 msgstr ""
 
+msgid "Expected volatility"
+msgstr ""
+
+msgid "Expected volatility by expiry"
+msgstr ""
+
 msgid "Expired"
 msgstr ""
 
 msgid "Expires"
+msgstr ""
+
+msgid "Expiry"
 msgstr ""
 
 msgid "Explorer"
@@ -4245,13 +4285,13 @@ msgstr ""
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
+msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
 msgstr ""
 
 msgid "How much the return swings in a year"
@@ -5413,6 +5453,9 @@ msgstr ""
 msgid "Max margin used"
 msgstr ""
 
+msgid "Max pain"
+msgstr ""
+
 msgid "Max value"
 msgstr ""
 
@@ -6468,6 +6511,15 @@ msgstr ""
 msgid "Open chart in new window"
 msgstr ""
 
+msgid "Open contracts"
+msgstr ""
+
+msgid "Open contracts by price"
+msgstr ""
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr ""
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7181,6 +7233,9 @@ msgstr ""
 msgid "Properties"
 msgstr ""
 
+msgid "Protection"
+msgstr ""
+
 msgid "Providers and APIs"
 msgstr ""
 
@@ -7236,6 +7291,12 @@ msgid "Put in"
 msgstr ""
 
 msgid "Put the best inputs on the chart's strategy"
+msgstr ""
+
+msgid "Puts"
+msgstr ""
+
+msgid "Puts per call"
 msgstr ""
 
 msgid "Pyramiding"
@@ -9199,6 +9260,12 @@ msgstr ""
 msgid "The port should be a number, usually 587 or 465."
 msgstr ""
 
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr ""
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr ""
+
 msgid "The proxy isn't answering"
 msgstr ""
 
@@ -9440,6 +9507,9 @@ msgid "Trade {0} · {1}"
 msgstr ""
 
 msgid "Traded"
+msgstr ""
+
+msgid "Traded in 24 hours"
 msgstr ""
 
 msgid "Trades"
@@ -9856,6 +9926,9 @@ msgstr ""
 msgid "Up Trend"
 msgstr ""
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr ""
+
 msgid "Up volume"
 msgstr ""
 
@@ -10102,6 +10175,15 @@ msgstr ""
 msgid "Volatility Stop"
 msgstr ""
 
+msgid "Volatility by price, {0}"
+msgstr ""
+
+msgid "Volatility expected in 30 days"
+msgstr ""
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr ""
+
 msgid "Volume"
 msgstr ""
 
@@ -10265,6 +10347,9 @@ msgid "What the US and the euro area pay to borrow at each term, how it changes,
 msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
+msgstr ""
+
+msgid "What the coins they cover are worth today"
 msgstr ""
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"

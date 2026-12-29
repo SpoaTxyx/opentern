@@ -707,6 +707,9 @@ msgstr "Всё прочитано"
 msgid "All exchanges"
 msgstr "Все биржи"
 
+msgid "All expiries"
+msgstr "Все даты экспирации"
+
 msgid "All of the US"
 msgstr "Все США"
 
@@ -1267,6 +1270,9 @@ msgstr "У Binance нет баров {0}"
 msgid "Bitcoin"
 msgstr "Биткоин"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "Опционы на биткоин и эфир: какого движения они ждут, по датам и по ценам"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1554,6 +1560,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "Выноска"
+
+msgid "Calls"
+msgstr "Коллы"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "Вызовов, посчитанных на этом компьютере в этом месяце: {calls} (кредиты за вызов не опубликованы; сверьте со своим аккаунтом CryptoQuant)."
@@ -2237,6 +2246,9 @@ msgstr "Коэффициент корреляции"
 msgid "Cost in Spain"
 msgstr "Стоимость в Испании"
 
+msgid "Cost of protection"
+msgstr "Цена защиты"
+
 msgid "Costs"
 msgstr "Издержки"
 
@@ -2470,6 +2482,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "Основные криптовалюты"
+
+msgid "Crypto options"
+msgstr "Криптоопционы"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2740,6 +2755,13 @@ msgstr "Сначала разверните сторожа в вашем соб�
 
 msgid "Depth"
 msgstr "Глубина"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit ответил без опционов."
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit, на {0}"
 
 msgid "Derivatives"
 msgstr "Деривативы"
@@ -3264,17 +3286,35 @@ msgstr "Ожидаемая через 1 год (Мичиган)"
 msgid "Expected inflation"
 msgstr "Ожидаемая инфляция"
 
+msgid "Expected move"
+msgstr "Ожидаемое движение"
+
+msgid "Expected move in 30 days"
+msgstr "Ожидаемое движение за 30 дней"
+
+msgid "Expected move until then"
+msgstr "Ожидаемое движение до этой даты"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Ожидаемая за 10 лет (ФРБ Кливленда)"
 
 msgid "Expected payoff"
 msgstr "Ожидаемый результат"
 
+msgid "Expected volatility"
+msgstr "Ожидаемая волатильность"
+
+msgid "Expected volatility by expiry"
+msgstr "Ожидаемая волатильность по датам"
+
 msgid "Expired"
 msgstr "Истекло"
 
 msgid "Expires"
 msgstr "Истекает"
+
+msgid "Expiry"
+msgstr "Экспирация"
 
 msgid "Explorer"
 msgstr "Проводник"
@@ -4245,14 +4285,14 @@ msgstr "Сколько каждый добавил к общему движен�
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "Насколько цена колебалась бы за год в темпе, которого ждут опционы"
 
 msgid "How much the return swings in a year"
 msgstr "Насколько колеблется доходность за год"
@@ -5413,6 +5453,9 @@ msgstr "Макс. рост капитала"
 msgid "Max margin used"
 msgstr "Макс. использованная маржа"
 
+msgid "Max pain"
+msgstr "Максимальная боль"
+
 msgid "Max value"
 msgstr "Макс. значение"
 
@@ -6468,6 +6511,15 @@ msgstr "Открыть график"
 msgid "Open chart in new window"
 msgstr "Открыть график в новом окне"
 
+msgid "Open contracts"
+msgstr "Открытые контракты"
+
+msgid "Open contracts by price"
+msgstr "Открытые контракты по ценам"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "Сколько открытых контрактов на продажу на один контракт на покупку. Ниже 1 — коллов больше"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7181,6 +7233,9 @@ msgstr "Прибыльные окна"
 msgid "Properties"
 msgstr "Свойства"
 
+msgid "Protection"
+msgstr "Защита"
+
 msgid "Providers and APIs"
 msgstr "Поставщики и API"
 
@@ -7237,6 +7292,12 @@ msgstr "Вложено"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Применить лучшие параметры к стратегии на графике"
+
+msgid "Puts"
+msgstr "Путы"
+
+msgid "Puts per call"
+msgstr "Путов на один колл"
 
 msgid "Pyramiding"
 msgstr "Пирамидинг"
@@ -9199,6 +9260,12 @@ msgstr "Карандаш вернулся"
 msgid "The port should be a number, usually 587 or 465."
 msgstr "Порт должен быть числом, обычно 587 или 465."
 
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "Цена, при которой контракты крупнейшей экспирации выплатили бы владельцам меньше всего"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "Цена, при которой эти контракты выплатили бы владельцам меньше всего"
+
 msgid "The proxy isn't answering"
 msgstr "Прокси не отвечает"
 
@@ -9441,6 +9508,9 @@ msgstr "Сделка {0} · {1}"
 
 msgid "Traded"
 msgstr "Сделки"
+
+msgid "Traded in 24 hours"
+msgstr "Торги за 24 часа"
 
 msgid "Trades"
 msgstr "Сделки"
@@ -9856,6 +9926,9 @@ msgstr "Вверх / вниз"
 msgid "Up Trend"
 msgstr "Восходящий тренд"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "Вверх или вниз. Судя по этим ценам, она остаётся в этих пределах примерно в двух случаях из трёх"
+
 msgid "Up volume"
 msgstr "Объём роста"
 
@@ -10102,6 +10175,15 @@ msgstr "Волатильность"
 msgid "Volatility Stop"
 msgstr "Стоп по волатильности"
 
+msgid "Volatility by price, {0}"
+msgstr "Волатильность по ценам, {0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "Ожидаемая волатильность на 30 дней"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "Волатильность путов минус волатильность коллов на том же расстоянии от цены. Выше 0 защита от падения стоит дороже ставки на рост"
+
 msgid "Volume"
 msgstr "Объём"
 
@@ -10266,6 +10348,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "Сколько сегодня стоят монеты, на которые они выписаны"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""

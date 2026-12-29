@@ -707,6 +707,9 @@ msgstr "Alles erledigt"
 msgid "All exchanges"
 msgstr "Alle Börsen"
 
+msgid "All expiries"
+msgstr "Alle Verfallstermine"
+
 msgid "All of the US"
 msgstr "Alle US-Firmen"
 
@@ -1267,6 +1270,9 @@ msgstr "Binance hat keine {0}-Balken"
 msgid "Bitcoin"
 msgstr "Bitcoin"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "Optionen auf Bitcoin und Ether: welche Bewegung sie erwarten, nach Verfall und nach Preis"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1554,6 +1560,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "Sprechblase"
+
+msgid "Calls"
+msgstr "Calls"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "Auf diesem Computer in diesem Monat gezählte Aufrufe: {calls} (Credits pro Aufruf sind nicht veröffentlicht; vergleiche mit deinem CryptoQuant-Konto)."
@@ -2237,6 +2246,9 @@ msgstr "Korrelationskoeffizient"
 msgid "Cost in Spain"
 msgstr "Kosten in Spanien"
 
+msgid "Cost of protection"
+msgstr "Kosten der Absicherung"
+
 msgid "Costs"
 msgstr "Kosten"
 
@@ -2470,6 +2482,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "Krypto-Majors"
+
+msgid "Crypto options"
+msgstr "Krypto-Optionen"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2740,6 +2755,13 @@ msgstr "Stellen Sie den Wächter zuerst in Ihrem eigenen kostenlosen Cloudflare-
 
 msgid "Depth"
 msgstr "Tiefe"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit hat ohne Optionen geantwortet."
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit, Stand {0}"
 
 msgid "Derivatives"
 msgstr "Derivate"
@@ -3264,17 +3286,35 @@ msgstr "In 1 Jahr erwartet (Michigan)"
 msgid "Expected inflation"
 msgstr "Erwartete Inflation"
 
+msgid "Expected move"
+msgstr "Erwartete Bewegung"
+
+msgid "Expected move in 30 days"
+msgstr "Erwartete Bewegung in 30 Tagen"
+
+msgid "Expected move until then"
+msgstr "Erwartete Bewegung bis dahin"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Über 10 Jahre erwartet (Cleveland Fed)"
 
 msgid "Expected payoff"
 msgstr "Erwarteter Ertrag"
 
+msgid "Expected volatility"
+msgstr "Erwartete Volatilität"
+
+msgid "Expected volatility by expiry"
+msgstr "Erwartete Volatilität nach Verfall"
+
 msgid "Expired"
 msgstr "Abgelaufen"
 
 msgid "Expires"
 msgstr "Läuft ab"
+
+msgid "Expiry"
+msgstr "Verfall"
 
 msgid "Explorer"
 msgstr "Explorer"
@@ -4245,14 +4285,14 @@ msgstr "Wie viel jedes Einzelne zur Gesamtbewegung beitrug oder davon abzog"
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "Wie stark der Preis in einem Jahr schwanken würde, wenn es so weitergeht, wie die Optionen erwarten"
 
 msgid "How much the return swings in a year"
 msgstr "Wie stark die Rendite in einem Jahr schwankt"
@@ -5413,6 +5453,9 @@ msgstr "Max. Kapital-Run-up"
 msgid "Max margin used"
 msgstr "Max. genutzte Margin"
 
+msgid "Max pain"
+msgstr "Max Pain"
+
 msgid "Max value"
 msgstr "Höchstwert"
 
@@ -6468,6 +6511,15 @@ msgstr "Chart öffnen"
 msgid "Open chart in new window"
 msgstr "Chart in neuem Fenster öffnen"
 
+msgid "Open contracts"
+msgstr "Offene Kontrakte"
+
+msgid "Open contracts by price"
+msgstr "Offene Kontrakte nach Preis"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "Offene Verkaufskontrakte je Kaufkontrakt. Unter 1 gibt es mehr Calls"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7181,6 +7233,9 @@ msgstr "Profitable Fenster"
 msgid "Properties"
 msgstr "Eigenschaften"
 
+msgid "Protection"
+msgstr "Absicherung"
+
 msgid "Providers and APIs"
 msgstr "Anbieter und APIs"
 
@@ -7237,6 +7292,12 @@ msgstr "Eingezahlt"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Die besten Eingaben auf die Strategie im Chart übernehmen"
+
+msgid "Puts"
+msgstr "Puts"
+
+msgid "Puts per call"
+msgstr "Puts je Call"
 
 msgid "Pyramiding"
 msgstr "Pyramiding"
@@ -9199,6 +9260,12 @@ msgstr "Der Stift ist zurück"
 msgid "The port should be a number, usually 587 or 465."
 msgstr "Der Port sollte eine Zahl sein, meist 587 oder 465."
 
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "Der Preis, bei dem die Kontrakte des größten Verfalls ihren Inhabern am wenigsten zahlen würden"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "Der Preis, bei dem diese Kontrakte ihren Inhabern am wenigsten zahlen würden"
+
 msgid "The proxy isn't answering"
 msgstr "Der Proxy antwortet nicht"
 
@@ -9441,6 +9508,9 @@ msgstr "Trade {0} · {1}"
 
 msgid "Traded"
 msgstr "Gehandelt"
+
+msgid "Traded in 24 hours"
+msgstr "In 24 Stunden gehandelt"
 
 msgid "Trades"
 msgstr "Trades"
@@ -9856,6 +9926,9 @@ msgstr "Auf / ab"
 msgid "Up Trend"
 msgstr "Aufwärtstrend"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "Nach oben oder unten. Nach diesen Preisen bleibt er in etwa zwei von drei Fällen darin"
+
 msgid "Up volume"
 msgstr "Aufwärtsvolumen"
 
@@ -10102,6 +10175,15 @@ msgstr "Volatilität"
 msgid "Volatility Stop"
 msgstr "Volatilitätsstop"
 
+msgid "Volatility by price, {0}"
+msgstr "Volatilität nach Preis, {0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "Erwartete Volatilität in 30 Tagen"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "Volatilität der Puts minus die gleich weit entfernter Calls. Über 0 kostet der Schutz vor einem Rückgang mehr als eine Wette auf einen Anstieg"
+
 msgid "Volume"
 msgstr "Volumen"
 
@@ -10266,6 +10348,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "Was die abgedeckten Coins heute wert sind"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""

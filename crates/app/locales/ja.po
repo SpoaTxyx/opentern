@@ -707,6 +707,9 @@ msgstr "すべて確認済み"
 msgid "All exchanges"
 msgstr "すべての取引所"
 
+msgid "All expiries"
+msgstr "すべての満期"
+
 msgid "All of the US"
 msgstr "米国すべて"
 
@@ -1267,6 +1270,9 @@ msgstr "Binanceに{0}足はありません"
 msgid "Bitcoin"
 msgstr "ビットコイン"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "ビットコインとイーサのオプション：満期別・価格別に見込まれる値動き"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1554,6 +1560,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "吹き出し"
+
+msgid "Calls"
+msgstr "コール"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "今月このコンピューターで数えた呼び出し: {calls}（呼び出しごとのクレジットは公開されていません。CryptoQuantアカウントと比較してください）。"
@@ -2237,6 +2246,9 @@ msgstr "相関係数"
 msgid "Cost in Spain"
 msgstr "スペインでの費用"
 
+msgid "Cost of protection"
+msgstr "下落に備えるコスト"
+
 msgid "Costs"
 msgstr "コスト"
 
@@ -2470,6 +2482,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "主要な暗号資産"
+
+msgid "Crypto options"
+msgstr "暗号資産オプション"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2740,6 +2755,13 @@ msgstr "まず自分の無料Cloudflareアカウントにウォッチャーを�
 
 msgid "Depth"
 msgstr "板"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribitの応答にオプションがありませんでした。"
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit、{0}時点"
 
 msgid "Derivatives"
 msgstr "デリバティブ"
@@ -3264,17 +3286,35 @@ msgstr "1年先の予想 (ミシガン)"
 msgid "Expected inflation"
 msgstr "予想インフレ率"
 
+msgid "Expected move"
+msgstr "予想変動幅"
+
+msgid "Expected move in 30 days"
+msgstr "30日間の予想変動幅"
+
+msgid "Expected move until then"
+msgstr "満期までの予想変動幅"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年間の予想 (クリーブランド連銀)"
 
 msgid "Expected payoff"
 msgstr "期待損益"
 
+msgid "Expected volatility"
+msgstr "予想ボラティリティ"
+
+msgid "Expected volatility by expiry"
+msgstr "満期別の予想ボラティリティ"
+
 msgid "Expired"
 msgstr "期限切れ"
 
 msgid "Expires"
 msgstr "有効期限"
+
+msgid "Expiry"
+msgstr "満期"
 
 msgid "Explorer"
 msgstr "エクスプローラー"
@@ -4245,14 +4285,14 @@ msgstr "全体の動きにそれぞれがどれだけ寄与したか"
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "オプションが見込むペースで1年間に価格がどれだけ動くか"
 
 msgid "How much the return swings in a year"
 msgstr "1年でリターンがどれだけ振れるか"
@@ -5413,6 +5453,9 @@ msgstr "最大資産ランアップ"
 msgid "Max margin used"
 msgstr "最大使用証拠金"
 
+msgid "Max pain"
+msgstr "マックスペイン"
+
 msgid "Max value"
 msgstr "最大値"
 
@@ -6468,6 +6511,15 @@ msgstr "チャートを開く"
 msgid "Open chart in new window"
 msgstr "チャートを新しいウィンドウで開く"
 
+msgid "Open contracts"
+msgstr "建玉"
+
+msgid "Open contracts by price"
+msgstr "価格別の建玉"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "コール1枚に対するプットの建玉。1未満ならコールのほうが多い"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7181,6 +7233,9 @@ msgstr "利益が出た期間"
 msgid "Properties"
 msgstr "プロパティ"
 
+msgid "Protection"
+msgstr "下落への備え"
+
 msgid "Providers and APIs"
 msgstr "プロバイダーとAPI"
 
@@ -7237,6 +7292,12 @@ msgstr "投入額"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "最良の入力をチャートのストラテジーに適用"
+
+msgid "Puts"
+msgstr "プット"
+
+msgid "Puts per call"
+msgstr "プット／コール比率"
 
 msgid "Pyramiding"
 msgstr "ピラミッディング"
@@ -9199,6 +9260,12 @@ msgstr "鉛筆が戻りました"
 msgid "The port should be a number, usually 587 or 465."
 msgstr "ポートは数字です。通常は587か465です。"
 
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "最大の満期の建玉について、保有者への支払いが最も少なくなる価格"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "これらの建玉について、保有者への支払いが最も少なくなる価格"
+
 msgid "The proxy isn't answering"
 msgstr "プロキシが応答しません"
 
@@ -9441,6 +9508,9 @@ msgstr "トレード {0} · {1}"
 
 msgid "Traded"
 msgstr "約定"
+
+msgid "Traded in 24 hours"
+msgstr "24時間の出来高"
 
 msgid "Trades"
 msgstr "トレード"
@@ -9856,6 +9926,9 @@ msgstr "上 / 下"
 msgid "Up Trend"
 msgstr "上昇トレンド"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "上下どちらにも。この価格からは、およそ3回に2回はこの範囲に収まる"
+
 msgid "Up volume"
 msgstr "上昇出来高"
 
@@ -10102,6 +10175,15 @@ msgstr "ボラティリティ"
 msgid "Volatility Stop"
 msgstr "ボラティリティストップ"
 
+msgid "Volatility by price, {0}"
+msgstr "価格別のボラティリティ、{0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "今後30日の予想ボラティリティ"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "価格から同じ距離にあるプットとコールのボラティリティの差。0より上なら、下落への備えが上昇への賭けより高い"
+
 msgid "Volume"
 msgstr "出来高"
 
@@ -10266,6 +10348,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "対象となるコインの現在の価値"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""

@@ -345,6 +345,12 @@ brings), `specs.rs` (which series each macro board shows, and how),
   split-adjusted and trades aren't: a price far from that day's close gets a
   warning. London's `GBp` is a hundredth of a pound (`money`). A symbol
   without prices is left out and named. Never send amounts anywhere.
+- **Crypto options** (`options_page.rs`, still `crypto-options`; figures in
+  `data/src/options.rs`): one Deribit request per coin, asked again each
+  minute only while the page is open, never stored (personal use only).
+  Coin-settled contracts alone (`currency=BTC|ETH`); the USDC ones aren't
+  in. Skew is the 25-delta put less the call, on the future's price with no
+  interest. Volatility at a term is interpolated by variance.
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

@@ -5,6 +5,12 @@
 - **Números con coma**: las alertas de precio leían «1,12» como 112.
   Ahora las alertas, las operaciones de la cartera y las órdenes de
   prueba entienden la coma y el punto, también «48.500,67».
+- **Opciones de Bitcoin y Ether**: en Investigación, cuánto movimiento
+  esperan las opciones, por vencimiento y por precio; qué parte apuesta
+  a subidas y cuál a caídas; dónde se concentran los contratos, y el
+  precio de máximo dolor de cada vencimiento. Son datos de Deribit, sin
+  clave, que se renuevan cada minuto mientras la página está abierta y
+  no se guardan.
 - **Bancos de Inglaterra y Canadá**: 28 series nuevas sin clave. Del
   Reino Unido, el tipo oficial, el SONIA, la deuda a 5, 10 y 20 años,
   la inflación esperada, las hipotecas, el dinero y las reservas

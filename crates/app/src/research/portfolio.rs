@@ -541,7 +541,7 @@ impl App {
         let whole = work.curve.last().map(|p| p.index - 1.0);
         let dash = || "—".to_string();
         let up = crate::strategy::tone;
-        let figures: [(&str, String, Color32, &str); 8] = [
+        let figures: [super::Figure; 8] = [
             (tr("Value"), cash(work.value, &base), t.text, ""),
             (tr("Today"), signed(work.today, &base), up(t, work.today), ""),
             (
@@ -587,41 +587,7 @@ impl App {
                 nt!("From a high to the low after it"),
             ),
         ];
-        let cols = if width > 1200.0 { 8 } else { 4 };
-        let r = Rect::from_min_size(pos2(top.x, y), vec2(width, 58.0 * (8 / cols) as f32));
-        card(ui, t, r);
-        let w1 = r.width() / cols as f32;
-        for (i, (label, value, col, tip)) in figures.iter().enumerate() {
-            let at = Rect::from_min_size(
-                pos2(r.left() + (i % cols) as f32 * w1, r.top() + (i / cols) as f32 * 56.0),
-                vec2(w1, 58.0),
-            );
-            let resp = ui.interact(at, ui.id().with(("figure", i)), Sense::hover());
-            let line = |ui: &Ui, dy: f32, s: &str, font, col| {
-                super::clipped(
-                    ui,
-                    pos2(at.left() + 14.0, at.top() + dy),
-                    Align2::LEFT_CENTER,
-                    s,
-                    font,
-                    col,
-                    w1 - 18.0,
-                )
-            };
-            let cut = line(ui, 18.0, label, theme::regular(11.5), t.text3);
-            let cut = line(ui, 39.0, value, theme::semibold(14.0), *col) || cut;
-            let mut tips = Vec::new();
-            if cut {
-                tips.push(format!("{label}: {value}"));
-            }
-            if !tip.is_empty() {
-                tips.push(tr(tip).to_string());
-            }
-            if !tips.is_empty() {
-                resp.on_hover_text(tips.join("\n"));
-            }
-        }
-        y = r.bottom() + GAP;
+        y = super::figures(ui, t, pos2(top.x, y), width, &figures) + GAP;
 
         // How it went, and what it's made of.
         let side = width > 900.0;

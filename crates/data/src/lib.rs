@@ -55,6 +55,7 @@ pub mod official_news;
 pub mod oi;
 pub mod okx;
 pub mod onchain;
+pub mod options;
 pub mod overview;
 mod pricefeed;
 pub mod probe;
