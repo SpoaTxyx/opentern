@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Directivos y comunicados**: en *Empresa*, qué acciones han comprado
+  y vendido en el mercado los directivos, consejeros y grandes dueños
+  de una empresa de EE. UU. en el último año, por meses y uno a uno, y
+  si la venta estaba pactada de antemano. Al lado, los últimos
+  comunicados de la empresa a la SEC, dichos con palabras corrientes;
+  un clic abre el original.
 - **Opciones de Bitcoin y Ether**: en Investigación, cuánto movimiento
   esperan las opciones, por vencimiento y por precio; qué parte apuesta
   a subidas y cuál a caídas; dónde se concentran los contratos, y el

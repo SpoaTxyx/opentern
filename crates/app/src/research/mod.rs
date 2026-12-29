@@ -8,6 +8,7 @@ mod calendar_page;
 pub(crate) mod company_page;
 mod compare;
 mod curve_page;
+mod filings_page;
 mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
@@ -317,12 +318,13 @@ pub(super) fn card(ui: &Ui, t: &Theme, r: Rect) {
 /// none).
 pub(super) type Figure = (&'static str, String, Color32, &'static str);
 
-/// Eight figures in a card, in one row or two; returns where it ends.
-pub(super) fn figures(ui: &mut Ui, t: &Theme, at: Pos2, width: f32, figures: &[Figure; 8]) -> f32 {
+/// Four or eight figures in a card, in one row or two; returns where it
+/// ends.
+pub(super) fn figures(ui: &mut Ui, t: &Theme, at: Pos2, width: f32, figures: &[Figure]) -> f32 {
     use crate::i18n::tr;
     use egui::{Align2, Sense, pos2, vec2};
-    let cols = if width > 1200.0 { 8 } else { 4 };
-    let r = Rect::from_min_size(at, vec2(width, 58.0 * (8 / cols) as f32));
+    let cols = if width > 1200.0 { figures.len() } else { 4 };
+    let r = Rect::from_min_size(at, vec2(width, 58.0 * figures.len().div_ceil(cols) as f32));
     card(ui, t, r);
     let w1 = r.width() / cols as f32;
     for (i, (label, value, col, tip)) in figures.iter().enumerate() {

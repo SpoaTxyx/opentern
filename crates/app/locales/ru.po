@@ -74,6 +74,9 @@ msgstr "%a %d %b '%y %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %d %b '%y %H:%M:%S"
 
+msgid "%b"
+msgstr "%b"
+
 msgid "%b %y"
 msgstr "%b %y"
 
@@ -813,6 +816,12 @@ msgstr "Профиль объёма с привязкой"
 msgid "Annotation tools"
 msgstr "Инструменты аннотаций"
 
+msgid "Announcement"
+msgstr "Объявление"
+
+msgid "Annual report"
+msgstr "Годовой отчёт"
+
 msgid "Answers"
 msgstr "Отвечает"
 
@@ -888,6 +897,9 @@ msgstr "Aroon вниз"
 msgid "Aroon Up"
 msgstr "Aroon вверх"
 
+msgid "Arranged in advance"
+msgstr "Согласовано заранее"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -938,6 +950,9 @@ msgstr "По активам"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "Активы обесценены"
 
 msgid "At a 52-week high / low"
 msgstr "На максимуме / минимуме за 52 недели"
@@ -1151,6 +1166,9 @@ msgstr "Бангкок"
 
 msgid "Bank reserves"
 msgstr "Резервы банков"
+
+msgid "Bankruptcy"
+msgstr "Банкротство"
 
 msgid "Banks tightening loans, net"
 msgstr "Банки, ужесточающие кредит, нетто"
@@ -1373,11 +1391,17 @@ msgstr "Куплено здесь покупателями по аскам, с {
 msgid "Bought in"
 msgstr "Где куплена"
 
+msgid "Bought in the market"
+msgstr "Куплено на рынке"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "Куплено минус продано здесь за последние {win}"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "Куплено минус продано здесь, с {since}"
+
+msgid "Bought or sold a business"
+msgstr "Покупка или продажа бизнеса"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1691,6 +1715,12 @@ msgstr "Изменение в %"
 msgid "Change interval"
 msgstr "Сменить интервал"
 
+msgid "Change of auditor"
+msgstr "Смена аудитора"
+
+msgid "Change of control"
+msgstr "Смена контроля"
+
 msgid "Change over the last 24 hours"
 msgstr "Изменение за последние 24 часа"
 
@@ -1717,6 +1747,12 @@ msgstr "Сменить интервал"
 
 msgid "Change {0}"
 msgstr "Изменить {0}"
+
+msgid "Changes in executives or directors"
+msgstr "Смены в руководстве или совете директоров"
+
+msgid "Changes in its bylaws"
+msgstr "Изменения устава"
 
 msgid "Change|button"
 msgstr "Изменить"
@@ -1964,6 +2000,9 @@ msgstr "Закрыть"
 
 msgid "Close|price"
 msgstr "Закрытие"
+
+msgid "Closures or layoffs"
+msgstr "Закрытия или увольнения"
 
 msgid "Cocoa, $ a tonne"
 msgstr "Какао, $ за тонну"
@@ -2575,6 +2614,9 @@ msgstr "Голубой"
 msgid "Cyan list"
 msgstr "Голубой список"
 
+msgid "Cyberattack"
+msgstr "Кибератака"
+
 msgid "C|ohlc"
 msgstr ""
 
@@ -2649,6 +2691,9 @@ msgstr "Дни"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFi и стейблкоины"
+
+msgid "Debt called in early"
+msgstr "Досрочное требование долга"
 
 msgid "Debt held by the public"
 msgstr "Долг у населения и рынка"
@@ -2738,6 +2783,9 @@ msgstr "{0}: удалено."
 msgid "Deleted {f}."
 msgstr "{f}: удалено."
 
+msgid "Delisting notice"
+msgstr "Уведомление о делистинге"
+
 msgid "Delta"
 msgstr "Дельта"
 
@@ -2783,6 +2831,9 @@ msgstr "Разница"
 
 msgid "Directional Movement Index"
 msgstr "Индекс направленного движения"
+
+msgid "Director"
+msgstr "Член совета директоров"
 
 msgid "Display cumulative volume"
 msgstr "Показывать накопленный объём"
@@ -3270,6 +3321,12 @@ msgstr "Биржа"
 
 msgid "Exchange tokens"
 msgstr "Токены бирж"
+
+msgid "Executive"
+msgstr "Руководитель"
+
+msgid "Executives and filings"
+msgstr "Руководство и отчёты"
 
 msgid "Existing home sales"
 msgstr "Продажи вторичного жилья"
@@ -4375,6 +4432,9 @@ msgstr "Импортировать ручные строки"
 msgid "Import prices, yearly"
 msgstr "Цены импорта, за год"
 
+msgid "Important contract ended"
+msgstr "Важный договор прекращён"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "Импортировано ручных строк: {n}. Найдите BW:, чтобы построить график."
 
@@ -4588,6 +4648,9 @@ msgstr "Запрос отклонён (ошибка 403)."
 
 msgid "Italic"
 msgstr "Курсив"
+
+msgid "Its accounts will be late"
+msgstr "Отчётность задержится"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4870,6 +4933,9 @@ msgstr "Позже"
 
 msgid "Latest US Treasury auctions"
 msgstr "Последние аукционы Казначейства США"
+
+msgid "Latest filings"
+msgstr "Последние документы"
 
 msgid "Layer 1"
 msgstr "Layer 1"
@@ -5534,6 +5600,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "Объединить"
 
+msgid "Merger or exchange of shares"
+msgstr "Слияние или обмен акций"
+
 msgid "Metals (monthly average)"
 msgstr "Металлы (среднее за месяц)"
 
@@ -5933,6 +6002,9 @@ msgstr "Создан новый канал. Подпишитесь на него
 msgid "New data"
 msgstr "Новые данные"
 
+msgid "New debt"
+msgstr "Новый долг"
+
 msgid "New folder"
 msgstr "Новая папка"
 
@@ -5941,6 +6013,9 @@ msgstr "Новая для НДС: младше 6 месяцев или до 6 00
 
 msgid "New home sales"
 msgstr "Продажи новостроек"
+
+msgid "New important contract"
+msgstr "Новый важный договор"
 
 msgid "New index"
 msgstr "Новый индекс"
@@ -5980,6 +6055,12 @@ msgstr "Новый секрет создан. Поместите его в Cloud
 
 msgid "New section"
 msgstr "Новый раздел"
+
+msgid "New shares registered"
+msgstr "Регистрация новых акций"
+
+msgid "New shares sold"
+msgstr "Продажа новых акций"
 
 msgid "New value"
 msgstr "Новое значение"
@@ -6230,6 +6311,9 @@ msgstr "Курса {0}/{1} пока нет."
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "Курса {0}/{1} пока нет; попробуйте чуть позже."
 
+msgid "Nobody has bought or sold"
+msgstr "Никто не покупал и не продавал"
+
 msgid "None"
 msgstr "Нет"
 
@@ -6309,6 +6393,9 @@ msgstr "Пока нечего показать"
 
 msgid "Nothing traded yet."
 msgstr "Сделок пока не было."
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "Уведомления, которые не удалось прочитать: {0}."
 
 msgid "Notification"
 msgstr "Уведомление"
@@ -6724,6 +6811,9 @@ msgstr "Перепроданность"
 msgid "Overview"
 msgstr "Обзор"
 
+msgid "Owns over 10%"
+msgstr "Владеет более чем 10 %"
+
 msgid "O|ohlc"
 msgstr ""
 
@@ -6835,6 +6925,9 @@ msgstr "Пароль"
 msgid "Password saved in your keychain"
 msgstr "Пароль сохранён в связке ключей"
 
+msgid "Past accounts can't be relied on"
+msgstr "Прежней отчётности нельзя доверять"
+
 msgid "Paste it anywhere."
 msgstr "Вставьте его куда угодно."
 
@@ -6871,6 +6964,9 @@ msgstr "День мира"
 
 msgid "Pearson's R"
 msgstr "R Пирсона"
+
+msgid "People buying and selling"
+msgstr "Сколько людей покупает и продаёт"
 
 msgid "People employed (EPA)"
 msgstr "Занятые (EPA)"
@@ -7034,6 +7130,9 @@ msgstr "Порт"
 
 msgid "Portfolio"
 msgstr "Портфель"
+
+msgid "Position"
+msgstr "Должность"
 
 msgid "Position average price"
 msgstr "Средняя цена позиции"
@@ -7278,6 +7377,15 @@ msgstr "Публикуется ФРБ Нью-Йорка около 9:00 по н�
 msgid "Puell multiple"
 msgstr "Множитель Пуэлла"
 
+msgid "Purchase"
+msgstr "Покупка"
+
+msgid "Purchases"
+msgstr "Покупки"
+
+msgid "Purchases and sales by month"
+msgstr "Покупки и продажи по месяцам"
+
 msgid "Purple"
 msgstr "Фиолетовый"
 
@@ -7322,6 +7430,9 @@ msgstr "Квартальный"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "Квартальный отчёт"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7762,6 +7873,9 @@ msgstr "Восстановить панель"
 msgid "Restore|window"
 msgstr "Восстановить"
 
+msgid "Results"
+msgstr "Результаты"
+
 msgid "Resyncing"
 msgstr "Пересинхронизация"
 
@@ -7966,14 +8080,26 @@ msgstr "SOPR, краткосрочные держатели"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "Правило Сахм (0,50 — тревога)"
 
+msgid "Sale"
+msgstr "Продажа"
+
 msgid "Sale price index, quarterly"
 msgstr "Индекс цен продажи, квартальный"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Индекс цен продажи, с сезонной корректировкой, квартальный"
 
+msgid "Sales"
+msgstr "Продажи"
+
+msgid "Sales arranged in advance"
+msgstr "Продажи, согласованные заранее"
+
 msgid "Sales log"
 msgstr "Журнал продаж"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "Продажи для уплаты налога на акции, полученные как зарплата, не учитываются"
 
 msgid "Same % scale"
 msgstr "Та же шкала %"
@@ -8295,6 +8421,9 @@ msgstr "Сначала настройте мобильные уведомлен�
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "Настройте мобильные уведомления в Настройки → Уведомления."
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "Назначены за месяцы по плану, поэтому меньше говорят о том, что продавец думает сейчас"
+
 msgid "Settings"
 msgstr "Настройки"
 
@@ -8333,6 +8462,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "Доля риска"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "Собрание акционеров и оплата руководства"
+
+msgid "Shareholders' vote"
+msgstr "Голосование акционеров"
+
+msgid "Shares"
+msgstr "Акции"
 
 msgid "Shares, average"
 msgstr "Акции, среднее"
@@ -8578,6 +8716,9 @@ msgstr "Продано здесь продавцами по бидам, с {sinc
 msgid "Sold in"
 msgstr "Где продана"
 
+msgid "Sold in the market"
+msgstr "Продано на рынке"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "Продано {qty} {sym} по {price}"
@@ -8587,6 +8728,9 @@ msgstr "Сплошная"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "У некоторых акций 1 января был внезапный обвал или скачок там, где Yahoo лишь частично учёл сплит или бонусные акции. Теперь эти графики снова ровные."
+
+msgid "Someone holds over 5%"
+msgstr "Кто-то владеет более чем 5 %"
 
 msgid "Something to remember"
 msgstr "Что нужно запомнить"
@@ -8620,6 +8764,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "Источник: SEC EDGAR, с {0}."
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "Источник: SEC EDGAR, отчёты самой компании."
@@ -9001,6 +9148,9 @@ msgstr "Тейк-профит"
 
 msgid "Taken from exchanges"
 msgstr "Выведено с бирж"
+
+msgid "Takeover bid"
+msgstr "Предложение о поглощении"
 
 msgid "Tallinn"
 msgstr "Таллин"
@@ -10440,6 +10590,9 @@ msgstr "С монитором"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "Если новые графики создаются копией, большая раскладка копирует активный график, а не возвращает старые пустые ячейки."
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "На свои деньги, руководителями, членами совета и владельцами более 10 %. Акции, полученные как зарплата, не учитываются"
 
 msgid "Women and Children's Day"
 msgstr "День женщин и детей"

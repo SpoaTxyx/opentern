@@ -74,6 +74,9 @@ msgstr "%y年%-m月%-d日(%a) %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%y年%-m月%-d日(%a) %H:%M:%S"
 
+msgid "%b"
+msgstr "%-m月"
+
 msgid "%b %y"
 msgstr "%y年%-m月"
 
@@ -813,6 +816,12 @@ msgstr "アンカー出来高プロファイル"
 msgid "Annotation tools"
 msgstr "注釈ツール"
 
+msgid "Announcement"
+msgstr "発表"
+
+msgid "Annual report"
+msgstr "年次報告書"
+
 msgid "Answers"
 msgstr "応答あり"
 
@@ -888,6 +897,9 @@ msgstr "アルーンダウン"
 msgid "Aroon Up"
 msgstr "アルーンアップ"
 
+msgid "Arranged in advance"
+msgstr "事前に取り決め済み"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -938,6 +950,9 @@ msgstr "資産別"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "資産の減損"
 
 msgid "At a 52-week high / low"
 msgstr "52週高値 / 安値"
@@ -1151,6 +1166,9 @@ msgstr "バンコク"
 
 msgid "Bank reserves"
 msgstr "銀行準備金"
+
+msgid "Bankruptcy"
+msgstr "破産"
 
 msgid "Banks tightening loans, net"
 msgstr "融資を厳格化した銀行、差引"
@@ -1373,11 +1391,17 @@ msgstr "売り板を買い上がった買い手の約定、{since}から"
 msgid "Bought in"
 msgstr "購入地"
 
+msgid "Bought in the market"
+msgstr "市場での買い"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "直近{win}のこの価格の買い − 売り"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "この価格の買い − 売り、{since}から"
+
+msgid "Bought or sold a business"
+msgstr "事業の買収または売却"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1691,6 +1715,12 @@ msgstr "変化率 (%)"
 msgid "Change interval"
 msgstr "時間足を変更"
 
+msgid "Change of auditor"
+msgstr "監査人の交代"
+
+msgid "Change of control"
+msgstr "支配権の変更"
+
 msgid "Change over the last 24 hours"
 msgstr "過去24時間の変化"
 
@@ -1717,6 +1747,12 @@ msgstr "時間足を変更"
 
 msgid "Change {0}"
 msgstr "{0}を変更"
+
+msgid "Changes in executives or directors"
+msgstr "役員または取締役の異動"
+
+msgid "Changes in its bylaws"
+msgstr "定款の変更"
 
 msgid "Change|button"
 msgstr "変更"
@@ -1964,6 +2000,9 @@ msgstr "決済"
 
 msgid "Close|price"
 msgstr "終値"
+
+msgid "Closures or layoffs"
+msgstr "閉鎖または人員削減"
 
 msgid "Cocoa, $ a tonne"
 msgstr "カカオ、$/トン"
@@ -2575,6 +2614,9 @@ msgstr "シアン"
 msgid "Cyan list"
 msgstr "シアンのリスト"
 
+msgid "Cyberattack"
+msgstr "サイバー攻撃"
+
 msgid "C|ohlc"
 msgstr ""
 
@@ -2649,6 +2691,9 @@ msgstr "日"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFiとステーブルコイン"
+
+msgid "Debt called in early"
+msgstr "債務の期限前返済請求"
 
 msgid "Debt held by the public"
 msgstr "民間保有の国債"
@@ -2738,6 +2783,9 @@ msgstr "{0}を削除しました。"
 msgid "Deleted {f}."
 msgstr "{f}を削除しました。"
 
+msgid "Delisting notice"
+msgstr "上場廃止の通知"
+
 msgid "Delta"
 msgstr "デルタ"
 
@@ -2783,6 +2831,9 @@ msgstr "差"
 
 msgid "Directional Movement Index"
 msgstr "方向性指数 (DMI)"
+
+msgid "Director"
+msgstr "取締役"
 
 msgid "Display cumulative volume"
 msgstr "累積出来高を表示"
@@ -3270,6 +3321,12 @@ msgstr "取引所"
 
 msgid "Exchange tokens"
 msgstr "取引所トークン"
+
+msgid "Executive"
+msgstr "役員"
+
+msgid "Executives and filings"
+msgstr "役員と提出書類"
 
 msgid "Existing home sales"
 msgstr "中古住宅販売"
@@ -4375,6 +4432,9 @@ msgstr "手動行をインポート"
 msgid "Import prices, yearly"
 msgstr "輸入物価、前年比"
 
+msgid "Important contract ended"
+msgstr "重要な契約の終了"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "手動行を {n} 件インポートしました。BW: を検索してグラフ化してください。"
 
@@ -4588,6 +4648,9 @@ msgstr "リクエストが拒否されました（エラー 403）。"
 
 msgid "Italic"
 msgstr "斜体"
+
+msgid "Its accounts will be late"
+msgstr "決算の提出が遅れる"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4870,6 +4933,9 @@ msgstr "それ以降"
 
 msgid "Latest US Treasury auctions"
 msgstr "米国債の最近の入札"
+
+msgid "Latest filings"
+msgstr "最新の提出書類"
 
 msgid "Layer 1"
 msgstr "レイヤー1"
@@ -5534,6 +5600,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "統合"
 
+msgid "Merger or exchange of shares"
+msgstr "合併または株式交換"
+
 msgid "Metals (monthly average)"
 msgstr "金属 (月平均)"
 
@@ -5933,6 +6002,9 @@ msgstr "新しいチャンネルを作成しました。ntfyアプリでこう�
 msgid "New data"
 msgstr "新しいデータ"
 
+msgid "New debt"
+msgstr "新たな借り入れ"
+
 msgid "New folder"
 msgstr "新しいフォルダー"
 
@@ -5941,6 +6013,9 @@ msgstr "VAT上は新車：6か月未満または6,000 km以下。VATはスペイ
 
 msgid "New home sales"
 msgstr "新築住宅販売"
+
+msgid "New important contract"
+msgstr "新しい重要な契約"
 
 msgid "New index"
 msgstr "新しい指数"
@@ -5980,6 +6055,12 @@ msgstr "新しいシークレットを作成しました。CloudflareにWATCHER_
 
 msgid "New section"
 msgstr "新しいセクション"
+
+msgid "New shares registered"
+msgstr "新株の登録"
+
+msgid "New shares sold"
+msgstr "新株の売却"
 
 msgid "New value"
 msgstr "新しい値"
@@ -6230,6 +6311,9 @@ msgstr "{0}/{1}の為替レートはまだありません。"
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "{0}/{1}の為替レートはまだありません。少し待ってお試しください。"
 
+msgid "Nobody has bought or sold"
+msgstr "売買した人はいません"
+
 msgid "None"
 msgstr "なし"
 
@@ -6309,6 +6393,9 @@ msgstr "まだ表示するものがありません"
 
 msgid "Nothing traded yet."
 msgstr "まだ取引がありません。"
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "読み取れなかった届出：{0}。"
 
 msgid "Notification"
 msgstr "通知"
@@ -6724,6 +6811,9 @@ msgstr "売られすぎ"
 msgid "Overview"
 msgstr "概要"
 
+msgid "Owns over 10%"
+msgstr "10%超を保有"
+
 msgid "O|ohlc"
 msgstr ""
 
@@ -6835,6 +6925,9 @@ msgstr "パスワード"
 msgid "Password saved in your keychain"
 msgstr "パスワードはキーチェーンに保存済み"
 
+msgid "Past accounts can't be relied on"
+msgstr "過去の決算は信頼できない"
+
 msgid "Paste it anywhere."
 msgstr "どこにでも貼り付けられます。"
 
@@ -6871,6 +6964,9 @@ msgstr "平和記念日"
 
 msgid "Pearson's R"
 msgstr "ピアソンのR"
+
+msgid "People buying and selling"
+msgstr "買った人と売った人の数"
 
 msgid "People employed (EPA)"
 msgstr "就業者 (EPA)"
@@ -7034,6 +7130,9 @@ msgstr "ポート"
 
 msgid "Portfolio"
 msgstr "ポートフォリオ"
+
+msgid "Position"
+msgstr "役職"
 
 msgid "Position average price"
 msgstr "ポジションの平均価格"
@@ -7278,6 +7377,15 @@ msgstr "ニューヨーク連銀がニューヨーク時間の午前9時ごろ�
 msgid "Puell multiple"
 msgstr "Puell倍率"
 
+msgid "Purchase"
+msgstr "買い"
+
+msgid "Purchases"
+msgstr "買い"
+
+msgid "Purchases and sales by month"
+msgstr "月別の売買"
+
 msgid "Purple"
 msgstr "紫"
 
@@ -7322,6 +7430,9 @@ msgstr "四半期"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "四半期報告書"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7762,6 +7873,9 @@ msgstr "パネルを元に戻す"
 msgid "Restore|window"
 msgstr "元のサイズに戻す"
 
+msgid "Results"
+msgstr "決算"
+
 msgid "Resyncing"
 msgstr "再同期中"
 
@@ -7966,14 +8080,26 @@ msgstr "SOPR、短期保有者"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "サーム・ルール (0.50が警報)"
 
+msgid "Sale"
+msgstr "売り"
+
 msgid "Sale price index, quarterly"
 msgstr "売買価格指数、四半期"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "売買価格指数、季節調整済み、四半期"
 
+msgid "Sales"
+msgstr "売り"
+
+msgid "Sales arranged in advance"
+msgstr "事前に取り決めた売り"
+
 msgid "Sales log"
 msgstr "売買の記録"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "報酬として受け取った株式の税金を払うための売りは含みません"
 
 msgid "Same % scale"
 msgstr "同じ%スケール"
@@ -8295,6 +8421,9 @@ msgstr "まず設定 → 通知でモバイル通知を設定してください�
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "設定 → 通知でモバイル通知を設定してください。"
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "数か月前に計画で決めたものなので、売り手の今の考えはあまり表しません"
+
 msgid "Settings"
 msgstr "設定"
 
@@ -8333,6 +8462,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "リスクの割合"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "株主総会と役員報酬"
+
+msgid "Shareholders' vote"
+msgstr "株主の投票"
+
+msgid "Shares"
+msgstr "株数"
 
 msgid "Shares, average"
 msgstr "株式数、平均"
@@ -8578,6 +8716,9 @@ msgstr "買い板に売り叩いた売り手の約定、{since}から"
 msgid "Sold in"
 msgstr "販売地"
 
+msgid "Sold in the market"
+msgstr "市場での売り"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{sym}を{qty}、{price}で売りました"
@@ -8587,6 +8728,9 @@ msgstr "実線"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Yahoo が株式分割や無償交付を一部しか調整していなかった銘柄で、1月1日に急落や急騰が表示されていました。これらのチャートは正しくつながります。"
+
+msgid "Someone holds over 5%"
+msgstr "5%超を保有する人がいる"
 
 msgid "Something to remember"
 msgstr "メモしておきたいこと"
@@ -8620,6 +8764,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "出典：SEC EDGAR、{0}以降。"
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "出典: SEC EDGAR、企業自身の提出書類。"
@@ -9001,6 +9148,9 @@ msgstr "テイクプロフィット"
 
 msgid "Taken from exchanges"
 msgstr "取引所からの出金"
+
+msgid "Takeover bid"
+msgstr "買収提案"
 
 msgid "Tallinn"
 msgstr "タリン"
@@ -10440,6 +10590,9 @@ msgstr "モニター付き"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "新しいチャートをコピーにしている場合、レイアウトを広げると古い空のセルではなくアクティブなチャートがコピーされます。"
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "役員、取締役、10%超の株主が自分のお金で買った分。報酬として受け取った株式は含みません"
 
 msgid "Women and Children's Day"
 msgstr "女性と子供の日"

@@ -74,6 +74,9 @@ msgstr "%a %-d %b '%y %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %-d %b '%y %H:%M:%S"
 
+msgid "%b"
+msgstr "%b"
+
 msgid "%b %y"
 msgstr ""
 
@@ -813,6 +816,12 @@ msgstr "एंकर्ड वॉल्यूम प्रोफ़ाइल"
 msgid "Annotation tools"
 msgstr "टिप्पणी टूल"
 
+msgid "Announcement"
+msgstr "घोषणा"
+
+msgid "Annual report"
+msgstr "वार्षिक रिपोर्ट"
+
 msgid "Answers"
 msgstr "जवाब देता है"
 
@@ -888,6 +897,9 @@ msgstr "अरून डाउन"
 msgid "Aroon Up"
 msgstr "अरून अप"
 
+msgid "Arranged in advance"
+msgstr "पहले से तय"
+
 msgid "Arrives 2 to 4 weeks late."
 msgstr ""
 
@@ -938,6 +950,9 @@ msgstr "हर एसेट अलग-अलग"
 
 msgid "Assets"
 msgstr ""
+
+msgid "Assets written down"
+msgstr "संपत्ति का मूल्य घटाया गया"
 
 msgid "At a 52-week high / low"
 msgstr "52 सप्ताह के उच्च / निम्न पर"
@@ -1151,6 +1166,9 @@ msgstr "बैंकॉक"
 
 msgid "Bank reserves"
 msgstr "बैंक रिज़र्व"
+
+msgid "Bankruptcy"
+msgstr "दिवालियापन"
 
 msgid "Banks tightening loans, net"
 msgstr "लोन सख्त करने वाले बैंक, शुद्ध"
@@ -1373,11 +1391,17 @@ msgstr "आस्क लेने वाले खरीदारों ने �
 msgid "Bought in"
 msgstr "कहाँ खरीदी"
 
+msgid "Bought in the market"
+msgstr "बाज़ार में खरीदा"
+
 msgid "Bought minus sold here in the last {win}"
 msgstr "पिछले {win} में यहाँ खरीदा घटा बेचा"
 
 msgid "Bought minus sold here, since {since}"
 msgstr "यहाँ खरीदा घटा बेचा, {since} से"
+
+msgid "Bought or sold a business"
+msgstr "कारोबार की खरीद या बिक्री"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -1691,6 +1715,12 @@ msgstr "% में बदलाव"
 msgid "Change interval"
 msgstr "अंतराल बदलें"
 
+msgid "Change of auditor"
+msgstr "ऑडिटर में बदलाव"
+
+msgid "Change of control"
+msgstr "नियंत्रण में बदलाव"
+
 msgid "Change over the last 24 hours"
 msgstr "पिछले 24 घंटों में बदलाव"
 
@@ -1717,6 +1747,12 @@ msgstr "अंतराल बदलें"
 
 msgid "Change {0}"
 msgstr "{0} बदलें"
+
+msgid "Changes in executives or directors"
+msgstr "अधिकारियों या निदेशकों में बदलाव"
+
+msgid "Changes in its bylaws"
+msgstr "नियमों में बदलाव"
 
 msgid "Change|button"
 msgstr "बदलें"
@@ -1964,6 +2000,9 @@ msgstr "स्क्वेयर ऑफ़"
 
 msgid "Close|price"
 msgstr "बंद"
+
+msgid "Closures or layoffs"
+msgstr "बंदी या छँटनी"
 
 msgid "Cocoa, $ a tonne"
 msgstr "कोको, $ प्रति टन"
@@ -2575,6 +2614,9 @@ msgstr "आसमानी"
 msgid "Cyan list"
 msgstr "आसमानी सूची"
 
+msgid "Cyberattack"
+msgstr "साइबर हमला"
+
 msgid "C|ohlc"
 msgstr ""
 
@@ -2649,6 +2691,9 @@ msgstr "दिन"
 
 msgid "DeFi and stablecoins"
 msgstr "DeFi और स्टेबलकॉइन"
+
+msgid "Debt called in early"
+msgstr "कर्ज़ समय से पहले माँगा गया"
 
 msgid "Debt held by the public"
 msgstr "जनता के पास कर्ज़"
@@ -2738,6 +2783,9 @@ msgstr "{0} हटाया गया।"
 msgid "Deleted {f}."
 msgstr "{f} हटाई गई।"
 
+msgid "Delisting notice"
+msgstr "डीलिस्टिंग की सूचना"
+
 msgid "Delta"
 msgstr "डेल्टा"
 
@@ -2783,6 +2831,9 @@ msgstr "अंतर"
 
 msgid "Directional Movement Index"
 msgstr "दिशात्मक गति सूचकांक"
+
+msgid "Director"
+msgstr "निदेशक"
 
 msgid "Display cumulative volume"
 msgstr "संचयी वॉल्यूम दिखाएँ"
@@ -3270,6 +3321,12 @@ msgstr "एक्सचेंज"
 
 msgid "Exchange tokens"
 msgstr "एक्सचेंज टोकन"
+
+msgid "Executive"
+msgstr "अधिकारी"
+
+msgid "Executives and filings"
+msgstr "अधिकारी और दस्तावेज़"
 
 msgid "Existing home sales"
 msgstr "पुराने घरों की बिक्री"
@@ -4375,6 +4432,9 @@ msgstr "मैनुअल पंक्तियाँ आयात करें
 msgid "Import prices, yearly"
 msgstr "आयात कीमतें, वार्षिक"
 
+msgid "Important contract ended"
+msgstr "अहम करार खत्म"
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "{n} मैनुअल पंक्तियाँ आयात हुईं। उन्हें चार्ट करने के लिए BW: खोजें।"
 
@@ -4588,6 +4648,9 @@ msgstr "अनुरोध अस्वीकार हुआ (त्रुट�
 
 msgid "Italic"
 msgstr "इटैलिक"
+
+msgid "Its accounts will be late"
+msgstr "खातों में देरी होगी"
 
 #, message
 msgid "Its answer couldn't be read."
@@ -4870,6 +4933,9 @@ msgstr "बाद में"
 
 msgid "Latest US Treasury auctions"
 msgstr "अमेरिकी ट्रेज़री की ताज़ा नीलामी"
+
+msgid "Latest filings"
+msgstr "ताज़ा दस्तावेज़"
 
 msgid "Layer 1"
 msgstr "लेयर 1"
@@ -5534,6 +5600,9 @@ msgstr "Mercado Continuo"
 msgid "Merge"
 msgstr "मिलाएँ"
 
+msgid "Merger or exchange of shares"
+msgstr "विलय या शेयरों की अदला-बदली"
+
 msgid "Metals (monthly average)"
 msgstr "धातु (मासिक औसत)"
 
@@ -5933,6 +6002,9 @@ msgstr "नया चैनल बन गया। ntfy ऐप में इस�
 msgid "New data"
 msgstr "नया डेटा"
 
+msgid "New debt"
+msgstr "नया कर्ज़"
+
 msgid "New folder"
 msgstr "नया फ़ोल्डर"
 
@@ -5941,6 +6013,9 @@ msgstr "VAT के लिए नई: 6 महीने से कम या 6,00
 
 msgid "New home sales"
 msgstr "नए घरों की बिक्री"
+
+msgid "New important contract"
+msgstr "नया अहम करार"
 
 msgid "New index"
 msgstr "नया सूचकांक"
@@ -5980,6 +6055,12 @@ msgstr "नया रहस्य बनाया गया। उसे Cloudfl
 
 msgid "New section"
 msgstr "नया सेक्शन"
+
+msgid "New shares registered"
+msgstr "नए शेयर पंजीकृत"
+
+msgid "New shares sold"
+msgstr "नए शेयर बेचे गए"
 
 msgid "New value"
 msgstr "नया मान"
@@ -6230,6 +6311,9 @@ msgstr "{0}/{1} विनिमय दर अभी नहीं है।"
 msgid "No {0}/{1} exchange rate yet; try again in a moment."
 msgstr "{0}/{1} विनिमय दर अभी नहीं है; थोड़ी देर में कोशिश करें।"
 
+msgid "Nobody has bought or sold"
+msgstr "किसी ने न खरीदा, न बेचा"
+
 msgid "None"
 msgstr "कोई नहीं"
 
@@ -6309,6 +6393,9 @@ msgstr "अभी दिखाने को कुछ नहीं"
 
 msgid "Nothing traded yet."
 msgstr "अभी कोई ट्रेड नहीं।"
+
+msgid "Notices that couldn't be read: {0}."
+msgstr "जो सूचनाएँ पढ़ी नहीं जा सकीं: {0}।"
 
 msgid "Notification"
 msgstr "सूचना"
@@ -6724,6 +6811,9 @@ msgstr "ओवरसोल्ड"
 msgid "Overview"
 msgstr "अवलोकन"
 
+msgid "Owns over 10%"
+msgstr "10% से ज़्यादा का मालिक"
+
 msgid "O|ohlc"
 msgstr ""
 
@@ -6835,6 +6925,9 @@ msgstr "पासवर्ड"
 msgid "Password saved in your keychain"
 msgstr "पासवर्ड आपकी कीचेन में सहेजा गया"
 
+msgid "Past accounts can't be relied on"
+msgstr "पिछले खाते भरोसेमंद नहीं"
+
 msgid "Paste it anywhere."
 msgstr "कहीं भी पेस्ट करें।"
 
@@ -6871,6 +6964,9 @@ msgstr "शांति स्मृति दिवस"
 
 msgid "Pearson's R"
 msgstr "पियर्सन R"
+
+msgid "People buying and selling"
+msgstr "खरीदने और बेचने वाले लोग"
 
 msgid "People employed (EPA)"
 msgstr "कार्यरत लोग (EPA)"
@@ -7034,6 +7130,9 @@ msgstr "पोर्ट"
 
 msgid "Portfolio"
 msgstr "पोर्टफ़ोलियो"
+
+msgid "Position"
+msgstr "पद"
 
 msgid "Position average price"
 msgstr "पोज़िशन का औसत भाव"
@@ -7278,6 +7377,15 @@ msgstr "न्यूयॉर्क फ़ेड द्वारा न्यू
 msgid "Puell multiple"
 msgstr "Puell गुणक"
 
+msgid "Purchase"
+msgstr "खरीद"
+
+msgid "Purchases"
+msgstr "खरीद"
+
+msgid "Purchases and sales by month"
+msgstr "महीने के हिसाब से खरीद और बिक्री"
+
 msgid "Purple"
 msgstr "बैंगनी"
 
@@ -7322,6 +7430,9 @@ msgstr "त्रैमासिक"
 
 msgid "Quarterly and monthly, published with a delay."
 msgstr ""
+
+msgid "Quarterly report"
+msgstr "तिमाही रिपोर्ट"
 
 msgid "Quarterly. Appraisals, not sale prices."
 msgstr ""
@@ -7762,6 +7873,9 @@ msgstr "पैनल पहले जैसा करें"
 msgid "Restore|window"
 msgstr "पहले के आकार में लाएँ"
 
+msgid "Results"
+msgstr "नतीजे"
+
 msgid "Resyncing"
 msgstr "फिर से सिंक हो रहा है"
 
@@ -7966,14 +8080,26 @@ msgstr "SOPR, अल्पकालिक धारक"
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "Sahm नियम (0.50 अलार्म है)"
 
+msgid "Sale"
+msgstr "बिक्री"
+
 msgid "Sale price index, quarterly"
 msgstr "बिक्री मूल्य सूचकांक, तिमाही"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "बिक्री मूल्य सूचकांक, मौसमी समायोजित, तिमाही"
 
+msgid "Sales"
+msgstr "बिक्री"
+
+msgid "Sales arranged in advance"
+msgstr "पहले से तय बिक्री"
+
 msgid "Sales log"
 msgstr "बिक्री सूची"
+
+msgid "Sales to pay taxes on shares given as pay don't count"
+msgstr "वेतन में मिले शेयरों पर टैक्स चुकाने के लिए की गई बिक्री नहीं गिनी जाती"
 
 msgid "Same % scale"
 msgstr "समान % स्केल"
@@ -8295,6 +8421,9 @@ msgstr "पहले सेटिंग्स → सूचनाएँ मे�
 msgid "Set up mobile notifications in Settings → Notifications."
 msgstr "सेटिंग्स → सूचनाएँ में मोबाइल सूचनाएँ सेट करें।"
 
+msgid "Set up months before by a fixed plan, so they say less about what the seller thinks now"
+msgstr "महीनों पहले तय योजना से, इसलिए ये बेचने वाले की अभी की सोच कम बताती हैं"
+
 msgid "Settings"
 msgstr "सेटिंग्स"
 
@@ -8333,6 +8462,15 @@ msgstr ""
 
 msgid "Share of the risk"
 msgstr "जोखिम में हिस्सा"
+
+msgid "Shareholders' meeting and executives' pay"
+msgstr "शेयरधारकों की बैठक और अधिकारियों का वेतन"
+
+msgid "Shareholders' vote"
+msgstr "शेयरधारकों का मतदान"
+
+msgid "Shares"
+msgstr "शेयर"
 
 msgid "Shares, average"
 msgstr "शेयर, औसत"
@@ -8578,6 +8716,9 @@ msgstr "बिड लेने वाले विक्रेताओं न�
 msgid "Sold in"
 msgstr "कहाँ बिकी"
 
+msgid "Sold in the market"
+msgstr "बाज़ार में बेचा"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "{qty} {sym} {price} पर बेचा"
@@ -8587,6 +8728,9 @@ msgstr "ठोस"
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "कुछ शेयरों में 1 जनवरी को अचानक गिरावट या उछाल दिखता था, जहाँ Yahoo ने स्प्लिट या बोनस को केवल आंशिक रूप से समायोजित किया था। वे चार्ट अब फिर से सही हैं।"
+
+msgid "Someone holds over 5%"
+msgstr "किसी के पास 5% से ज़्यादा है"
 
 msgid "Something to remember"
 msgstr "कुछ याद रखने के लिए"
@@ -8620,6 +8764,9 @@ msgstr ""
 
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
+
+msgid "Source: SEC EDGAR, since {0}."
+msgstr "स्रोत: SEC EDGAR, {0} से।"
 
 msgid "Source: SEC EDGAR, the company's own filings."
 msgstr "स्रोत: SEC EDGAR, कंपनी की अपनी फ़ाइलिंग।"
@@ -9001,6 +9148,9 @@ msgstr "टेक प्रॉफ़िट"
 
 msgid "Taken from exchanges"
 msgstr "एक्सचेंज से निकाला"
+
+msgid "Takeover bid"
+msgstr "अधिग्रहण प्रस्ताव"
 
 msgid "Tallinn"
 msgstr "तालिन"
@@ -10440,6 +10590,9 @@ msgstr "मॉनिटर के साथ"
 
 msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
 msgstr "जब नए चार्ट कॉपी के रूप में शुरू होते हैं, तो बड़ा लेआउट पुरानी खाली सेल वापस लाने के बजाय सक्रिय चार्ट कॉपी करता है।"
+
+msgid "With their own money, by executives, directors and owners of over 10%. Shares given as pay don't count"
+msgstr "अपने पैसे से, अधिकारियों, निदेशकों और 10% से ज़्यादा के मालिकों द्वारा। वेतन में मिले शेयर नहीं गिने जाते"
 
 msgid "Women and Children's Day"
 msgstr "महिला एवं बाल दिवस"
