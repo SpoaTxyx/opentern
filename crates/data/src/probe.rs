@@ -156,6 +156,16 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "boj" => How::Ask(
+            |_, _| {
+                crate::japan::fetch(crate::japan::TABLES[0]).map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
+            },
+            Some(DAILY),
+        ),
+        "mof-japan" => How::Ask(
+            |_, _| crate::japan::fetch_bonds_month().map(|all| groups(all.into_iter().map(|(b, o)| (b.id, o)))),
+            Some(DAILY),
+        ),
         "growthepie" => How::Ask(
             |_, _| {
                 crate::growthepie::fetch_recent().map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))

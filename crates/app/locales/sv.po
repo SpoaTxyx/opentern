@@ -257,6 +257,9 @@ msgstr ""
 msgid "2-year Treasury"
 msgstr "USA:s 2-åriga statsobligation"
 
+msgid "2-year bond"
+msgstr "2-årig obligation"
+
 msgid "2-year fixed mortgage"
 msgstr "2-årigt bundet bolån"
 
@@ -322,6 +325,9 @@ msgstr "30 år, AAA-emittenter"
 
 msgid "30-year Treasury"
 msgstr "USA:s 30-åriga statsobligation"
+
+msgid "30-year bond"
+msgstr "30-årig obligation"
 
 msgid "30-year mortgage rate"
 msgstr "30-årig bolåneränta"
@@ -1196,6 +1202,12 @@ msgstr "Band och kanaler"
 
 msgid "Bangkok"
 msgstr "Bangkok"
+
+msgid "Bank lending, yearly"
+msgstr "Bankutlåning, årlig"
+
+msgid "Bank of Japan assets"
+msgstr "BoJ:s tillgångar"
 
 msgid "Bank reserves"
 msgstr "Bankreserver"
@@ -3725,6 +3737,9 @@ msgstr ""
 msgid "For non-commercial use, kept on this computer. Its data can't be shared or exported."
 msgstr ""
 
+msgid "For non-commercial use, naming the Bank of Japan. Kept on this computer and left out of exports."
+msgstr ""
+
 msgid "For personal use and research. Its data can't be shared or used to build indices."
 msgstr ""
 
@@ -3888,6 +3903,9 @@ msgid "Free to use and keep, citing the FHFA."
 msgstr ""
 
 msgid "Free to use and keep, citing the INE."
+msgstr ""
+
+msgid "Free to use and keep, citing the Ministry of Finance."
 msgstr ""
 
 msgid "Free to use and keep, citing the Office of Financial Research."
@@ -4840,6 +4858,9 @@ msgid "Japan"
 msgstr "Japan"
 
 msgid "Japan Exchange Group"
+msgstr ""
+
+msgid "Japan's interest rates, money, producer prices, central bank balance sheet and the Tankan business survey"
 msgstr ""
 
 msgid "Japan, policy rate"
@@ -6973,6 +6994,9 @@ msgstr "Över diagrammet, med egen skala"
 msgid "Overbought"
 msgstr "Överköpt"
 
+msgid "Overnight rate"
+msgstr "Dagslåneränta"
+
 msgid "Overnight rate (CORRA)"
 msgstr "Dagslåneränta (CORRA)"
 
@@ -7011,6 +7035,9 @@ msgstr "PCE, årligen"
 
 msgid "POC"
 msgstr ""
+
+msgid "PPI, yearly"
+msgstr "PPI, årlig"
 
 msgid "PROBLEMS"
 msgstr "PROBLEM"
@@ -7769,6 +7796,9 @@ msgstr "Real effektiv dollar"
 
 msgid "Real effective euro"
 msgstr "Real effektiv euro"
+
+msgid "Real effective yen"
+msgstr "Reell effektiv yen"
 
 msgid "Real effective yuan"
 msgstr "Real effektiv yuan"
@@ -8583,6 +8613,9 @@ msgstr "september"
 msgid "Services"
 msgstr "Tjänster"
 
+msgid "Services PPI, yearly"
+msgstr "Tjänste-PPI, årlig"
+
 msgid "Services output, yearly"
 msgstr "Tjänsteproduktion, årligen"
 
@@ -9362,6 +9395,12 @@ msgstr "Uppköpserbjudande"
 msgid "Tallinn"
 msgstr "Tallinn"
 
+msgid "Tankan, manufacturers"
+msgstr "Tankan, industri"
+
+msgid "Tankan, services"
+msgstr "Tankan, tjänster"
+
 msgid "Target {0}"
 msgstr "Mål {0}"
 
@@ -9621,6 +9660,9 @@ msgid "The market overview and the Indices tab get charts: performance, leaders 
 msgstr "Marknadsöversikten och fliken Index får diagram: utveckling, vinnare och förlorare, rotation, korrelation, värdering med mera. Välj ett bredvid värmekartan."
 
 msgid "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018"
+msgstr ""
+
+msgid "The overnight rate twice a day at most, the rest every three days."
 msgstr ""
 
 msgid "The pencil is back"
@@ -11011,6 +11053,9 @@ msgstr "Ränta"
 msgid "Yield curves"
 msgstr "Räntekurvor"
 
+msgid "Yields of Japan's government bonds from 1 to 40 years, daily since 1974"
+msgstr ""
+
 msgid "You sign in again each morning."
 msgstr ""
 
@@ -11665,7 +11710,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

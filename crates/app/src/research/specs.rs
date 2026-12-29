@@ -594,6 +594,23 @@ const WORLD: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Japan"),
+        rows: &[
+            pct("BOJ:CALL", nt!("Overnight rate")),
+            pct("JGB:2Y", nt!("2-year bond")),
+            pct("JGB:10Y", nt!("10-year bond")),
+            pct("JGB:30Y", nt!("30-year bond")),
+            num("BOJ:YEN_REAL", nt!("Real effective yen"), 1),
+            yoy("BOJ:PPI", nt!("PPI, yearly")),
+            yoy("BOJ:SERVICES_PPI", nt!("Services PPI, yearly")),
+            pct("BOJ:EXPECTED_CPI_1Y", nt!("Expected inflation")),
+            num("BOJ:TANKAN_LARGE_MFG", nt!("Tankan, manufacturers"), 0),
+            num("BOJ:TANKAN_LARGE_SVC", nt!("Tankan, services"), 0),
+            big("BOJ:ASSETS", nt!("Bank of Japan assets"), "¥", 100_000_000.0),
+            pct("BOJ:LENDING_YOY", nt!("Bank lending, yearly")),
+        ],
+    },
+    Group {
         name: nt!("Rates and credit by country"),
         rows: &[
             pct("BIS:POLICY_JP", nt!("Japan, policy rate")),

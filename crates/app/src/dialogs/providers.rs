@@ -218,6 +218,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Japan (its central bank and bonds): no key, small files.
+            let _ = std::thread::Builder::new().name("japan-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_japan();
+            });
             // Ethereum and its layer 2s (growthepie): no key, one file at
             // most twice a day; four the first time.
             let _ = std::thread::Builder::new().name("growthepie-update".into()).spawn(|| {
@@ -360,6 +364,8 @@ impl App {
                     "bls",
                     "boe",
                     "boc",
+                    "boj",
+                    "mof-japan",
                     "ofr",
                     "gpr",
                     "epu",

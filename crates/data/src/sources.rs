@@ -966,6 +966,36 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "boj",
+        "Bank of Japan",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Japan's interest rates, money, producer prices, central bank balance sheet and the Tankan business survey",
+        "Japan",
+        Timing::Scheduled,
+        "Free, no key",
+        "The overnight rate twice a day at most, the rest every three days.",
+        "For non-commercial use, naming the Bank of Japan. Kept on this computer and left out of exports.",
+        false,
+        true,
+    ),
+    src(
+        "mof-japan",
+        "Japan's Ministry of Finance",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Yields of Japan's government bonds from 1 to 40 years, daily since 1974",
+        "Japan",
+        Timing::Scheduled,
+        "Free, no key",
+        "Asked at most twice a day.",
+        "Free to use and keep, citing the Ministry of Finance.",
+        false,
+        true,
+    ),
+    src(
         "ofr",
         "OFR Financial Stress Index",
         Block::MacroUs,
@@ -1665,7 +1695,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 82);
+        assert_eq!(CATALOG.len(), 84);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1981,6 +2011,8 @@ mod tests {
             "world-bank",
             "fama-french",
             "growthepie",
+            "boj",
+            "mof-japan",
             "fhfa",
             "mivau",
             "sec-form-d",
