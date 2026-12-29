@@ -24,7 +24,7 @@ from fontTools.varLib import instancer
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOCALES = ROOT / "crates/app/locales"
 OUT = ROOT / "crates/app/assets/fonts/i18n"
-BASE = "https://github.com/google/fonts/raw/main/ofl/"
+BASE = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 SOURCES = {
     "cyrillic": ("inter/Inter%5Bopsz,wght%5D.ttf", "Inter"),
     "devanagari": ("notosansdevanagari/NotoSansDevanagari%5Bwdth,wght%5D.ttf", "Noto Sans Devanagari"),

@@ -903,7 +903,7 @@ duplicate), chartable and searchable as `CM:BTC_MVRV`,
 `BGEO:BTC_SOPR`, … through `history::FredSeries`, and usable
 as ratio legs. They are registered by
 `registry::onchain_catalog()`, deliberately not
-`macro_catalog`, so Research's macro strip stays macro.
+`macro_catalog`, so the macro catalogue stays macro.
 Terms checked 2026-12-22. Coin Metrics Community
 (`community-api.coinmetrics.io/v4`, no key, CC BY-NC 4.0 with
 attribution, local personal storage, 10 requests/6 s per IP):
