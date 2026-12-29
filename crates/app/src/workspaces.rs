@@ -111,6 +111,49 @@ pub fn migrate(store: &mut opentern_core::Store, open: i64) -> Option<Rows> {
     rows
 }
 
+/// Settings key: `clear_starter_chart` has run.
+const STARTER_CLEARED: &str = "starter_chart_cleared";
+
+/// Workspaces used to start on a Bitcoin chart nobody had picked. Run once:
+/// the first layout, if it's still that chart with nothing added to it,
+/// becomes blank like a new workspace's. Any other layout stays as it is.
+pub fn clear_starter_chart(store: &mut opentern_core::Store) {
+    if store.value(STARTER_CLEARED).is_some() {
+        return;
+    }
+    let _ = store.set_value(STARTER_CLEARED, "1");
+    let Some((id, name)) = store
+        .layouts()
+        .iter()
+        .min_by_key(|l| l.id)
+        .map(|l| (l.id, l.name.clone()))
+    else {
+        return;
+    };
+    let Some(mut l) = store.layout_json(id).ok().flatten().and_then(|j| parse_layout(&j)) else {
+        return;
+    };
+    let starter = opentern_core::starter_watchlist().remove(0).id;
+    let drawn = match &l.drawings {
+        Some(d) => d.get(&starter).is_some_and(|v| !v.is_empty()),
+        None => store.all_drawings().any(|(s, _)| s == starter),
+    };
+    let untouched = !drawn
+        && l.windows.is_empty()
+        && l.charts.len() == 1
+        && l.charts[0].symbol.id == starter
+        && l.charts[0].compares.is_empty()
+        && l.charts[0].studies.iter().all(|s| s.id == "volume");
+    if !untouched {
+        return;
+    }
+    l.charts[0].symbol = opentern_core::Symbol::bare("");
+    l.charts[0].view = None;
+    if let Ok(j) = serde_json::to_string(&l) {
+        let _ = store.save_layout(id, &name, &j);
+    }
+}
+
 pub struct Workspaces {
     pub list: Vec<Ws>,
     pub current: usize,

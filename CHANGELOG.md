@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+- **Gráficos empieza en blanco**: ya no se abre con BTCUSDT puesto, sino con
+  *Elige un símbolo*. Si tu primer gráfico seguía siendo ese, sin nada
+  añadido, también se queda en blanco; los demás no cambian.
 - **Horario de Tokio** en Inicio: la bolsa cierra a las 15:30, no a
   las 15:00.
 - **Un buscador para todo**: *Buscar* (Ctrl K, o empieza a escribir) lleva

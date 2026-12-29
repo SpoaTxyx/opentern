@@ -39,6 +39,13 @@ impl Driver {
     }
 
     fn open_as(dir: std::path::PathBuf, demo: bool) -> Driver {
+        let mut d = Driver::launch(dir, demo);
+        d.wait(|a| !a.chart.bars.is_empty());
+        d
+    }
+
+    /// Opens the app without waiting for bars (its chart may be blank).
+    fn launch(dir: std::path::PathBuf, demo: bool) -> Driver {
         // SAFETY: tests in this binary share these values and never remove them.
         unsafe {
             std::env::set_var("OPENTERN_HEADLESS", "1");
@@ -46,7 +53,7 @@ impl Driver {
         let store = opentern_core::Store::open(&dir).expect("open store");
         let ctx = egui::Context::default();
         let app = App::with_context(&ctx, Default::default(), store, demo);
-        let mut d = Driver {
+        Driver {
             ctx,
             app,
             time: 0.0,
@@ -58,9 +65,7 @@ impl Driver {
             cursor: egui::CursorIcon::Default,
             copied: None,
             window_cmds: Vec::new(),
-        };
-        d.wait(|a| !a.chart.bars.is_empty());
-        d
+        }
     }
 
     pub fn frame(&mut self, events: Vec<Event>) {
@@ -4703,6 +4708,50 @@ mod formula_tests {
         let now = &d.app.chart.drawings[0].pts;
         assert!(now[0].p > before[0].p, "the top went up");
         assert_eq!(now[0].t, before[0].t);
+    }
+
+    /// The Bitcoin chart nobody picked goes blank once; one worked on, or
+    /// picked afterwards, stays.
+    #[test]
+    fn an_untouched_starter_chart_goes_blank_once() {
+        use crate::i18n::tr;
+        use crate::workspaces::clear_starter_chart;
+        let restart = |mut d: Driver| {
+            let dir = d.dir.clone();
+            d.app.on_exit_for_tests();
+            clear_starter_chart(&mut d.app.store);
+            std::mem::forget(d);
+            Driver::launch(dir, true)
+        };
+        let btc = opentern_core::starter_watchlist().remove(0);
+
+        let mut d = restart(Driver::new("starter-blank"));
+        d.app.go_section(crate::shell::Section::Charts);
+        assert!(d.app.chart.symbol.id.is_empty());
+        assert_eq!(d.app.ws_title(0), tr("New"));
+        d.frame(vec![]);
+        let texts = d.texts();
+        let pick = tr("Pick a symbol");
+        // In the bar and in the middle of the chart.
+        assert_eq!(texts.iter().filter(|s| s.ends_with(pick)).count(), 2, "{texts:?}");
+        // Every panel copes without a symbol.
+        for tab in crate::shell::Tab::ALL {
+            d.app.layout.tab = Some(tab);
+            d.frame(vec![]);
+            d.frame(vec![]);
+        }
+        assert_eq!(d.app.panics, 0);
+        // Bitcoin picked by the person is kept.
+        d.app.open_symbol(btc.clone());
+        d.wait(|a| !a.chart.bars.is_empty());
+        let d = restart(d);
+        assert_eq!(d.app.chart.symbol.id, btc.id);
+
+        // One with an indicator added was never touched either.
+        let mut d = Driver::new("starter-worked-on");
+        d.app.add_study(opentern_series::builtins::by_id("rsi").unwrap());
+        let d = restart(d);
+        assert_eq!(d.app.chart.symbol.id, btc.id);
     }
 
     #[test]
