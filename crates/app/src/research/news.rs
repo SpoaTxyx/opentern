@@ -69,6 +69,8 @@ impl News {
     }
 
     /// The newest `n` worth a place on a summary: no buyback notices.
+    /// For Research's summary page, which is being built apart.
+    #[allow(dead_code)]
     pub fn headlines(&self, n: usize) -> Vec<Item> {
         let all = self.items.as_deref().map(Vec::as_slice).unwrap_or_default();
         all.iter().filter(|i| !i.routine()).take(n).cloned().collect()
