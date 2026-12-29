@@ -25,9 +25,10 @@
 - **Dos niveles de pestañas arriba**: la primera fila tiene
   Inicio, Investigación y Gráficos; la segunda, las ventanas
   de la sección en la que estás. En Inicio: Resumen, Datos,
-  Laboratorio y Presets de pantalla. En
-  Investigación, sus páginas y Mercados. En Gráficos, tus
-  espacios de trabajo, como los dejaste. La barra del gráfico (símbolo, intervalos, indicadores) sale solo en
+  Laboratorio y Presets de pantalla. En Investigación, sus
+  páginas y Mercados. En Gráficos, tus espacios de trabajo,
+  como los dejaste. La barra del gráfico (símbolo,
+  intervalos, indicadores) sale solo en
   Gráficos, y los botones de la aplicación pasan a la primera
   fila. El menú lateral de un bloque sale solo en su sección.
 
