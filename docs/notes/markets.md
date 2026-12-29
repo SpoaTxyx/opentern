@@ -224,3 +224,31 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Custom indices, still open:** colour against the index's value
   instead of by rank (kept rank for now); caps if ever wanted.
 - Formula lexer accepts `&` in tickers (`NSE:M&M`).
+
+## Research pages (Dec 2026)
+
+`crates/app/src/research/`: `mod.rs` (the pages, what the background read
+brings), `specs.rs` (which series each macro board shows, and how),
+`macro_page.rs`, `curve_page.rs`, `company_page.rs`, `recession.rs`. Stills:
+`macro[:us|euro|spain|world|crypto]`, `curve`, `company[:quarters]`.
+
+- **Pages never query while drawing.** `research_poll` reads `history.db` on
+  its own thread every few seconds, and only when `History::stamp` moved.
+- A row is a `board::Reading` (`data/src/board.rs`): value, change, the
+  year's change, percentile over ten years (half of the ties count below, so
+  a flag that's nearly always 0 isn't a record) and `late` when the source
+  has gone quiet for its frequency. `View::Yoy` rows open the `.YOY` chart.
+- Curves come from `data/src/curves.rs`: a past curve is each tenor's last
+  value on or before that day, within a few days, or nothing.
+- **Company accounts** (`data/src/company.rs`, download in `sec.rs`): SEC
+  `companyfacts`, kept a day in `<data dir>/sec/`. Periods go by their start
+  and end dates, never by `fy`/`fp` (those are the filing's, not the
+  figure's); the latest filing wins; the fourth quarter is the year less the
+  other three, and the page says so. US GAAP first, then IFRS.
+- **The SEC answers 403 without a contact email in the User-Agent.** The
+  company page asks for one (`sec-contact`); never put one in the code.
+- Recessions: `FRED:USREC` months joined into spans, passed to every chart
+  through egui's temp data; `ChartStyle::recessions` turns them off.
+- For screenshots without network: `cargo run -p opentern-data --example
+  seed_history -- <new file>` fills a database with invented numbers, and
+  `OPENTERN_DATA_DIR` points the app at its folder.
