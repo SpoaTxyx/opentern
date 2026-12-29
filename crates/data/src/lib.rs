@@ -7,6 +7,7 @@ pub mod binance;
 pub mod binance_vision;
 pub mod bis;
 pub mod bitfinex;
+pub mod board;
 pub mod book;
 pub mod builder;
 pub mod bybit;
