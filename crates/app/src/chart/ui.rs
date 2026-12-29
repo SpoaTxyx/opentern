@@ -1450,6 +1450,7 @@ pub fn show(
         if chart.ext {
             draw_ext_hours(&p, chart, &x, first, last, g.rect);
         }
+        draw_recessions(&p, chart, &x, first, last, g.rect);
         draw_target_band(&p, chart, &g.y, &x, first, last, g.rect);
         // Indicators on the price pane go behind the bars, as on
         // TradingView, unless a script sets `behind_chart = false`.
@@ -3851,6 +3852,49 @@ fn draw_corporate(
             ui.label(text);
         });
     }
+}
+
+/// US recessions as soft grey bands behind daily and longer bars, once
+/// `FRED:USREC` has been synced.
+fn draw_recessions(p: &Painter, chart: &Chart, x: &XMap, first: usize, last: usize, rect: Rect) {
+    let n = chart.bars.len();
+    if !chart.style.recessions || chart.tf.is_intraday() || n == 0 || first >= n {
+        return;
+    }
+    let spans = crate::research::recession::spans(p.ctx());
+    for (i, j) in recession_bars(&chart.bars, &spans) {
+        if j < first || i > last {
+            continue;
+        }
+        let half = x.bar_w / 2.0;
+        let r = Rect::from_x_y_ranges(x.x(i as f64) - half..=x.x(j as f64) + half, rect.y_range());
+        p.rect_filled(
+            r.intersect(rect),
+            0.0,
+            Color32::from_rgba_unmultiplied(128, 136, 148, 34),
+        );
+    }
+}
+
+/// The first and last bar inside each span. The bar a span begins in
+/// counts when most of a week or more of the span falls in it, so yearly
+/// and quarterly bars show a short recession, and a month whose first
+/// trading day is the 3rd doesn't shade the month before.
+fn recession_bars(bars: &[opentern_core::Bar], spans: &[(i64, i64)]) -> Vec<(usize, usize)> {
+    const NEAR: i64 = 6 * 86_400_000;
+    spans
+        .iter()
+        .filter_map(|&(a, b)| {
+            let next = bars.partition_point(|x| x.time < a);
+            let i = match bars.get(next) {
+                Some(n) if n.time - a > NEAR => next.saturating_sub(1),
+                Some(_) => next,
+                None => return None,
+            };
+            let j = bars.partition_point(|x| x.time < b).checked_sub(1)?;
+            (i <= j).then_some((i, j))
+        })
+        .collect()
 }
 
 /// Pre-market (04:00–09:30 New York) and after-hours (16:00–20:00)
@@ -6387,5 +6431,34 @@ plot(bar_index == 2 ? na : close, linewidth=changed ? 4 : 1,
             assert!(ok, "{label} at {date}");
         }
         assert_eq!(scale(&mut d), prices, "the price scale holds still");
+    }
+
+    #[test]
+    fn recessions_shade_the_bars_they_fall_in() {
+        use opentern_data::transform::days;
+        let day = |y: i64, m: i64, d: i64| days((y, m, d)) * 86_400_000;
+        let bars = |t: &[i64]| -> Vec<opentern_core::Bar> {
+            t.iter()
+                .map(|&time| opentern_core::Bar {
+                    time,
+                    ..Default::default()
+                })
+                .collect()
+        };
+        let covid = [(day(2020, 2, 1), day(2020, 5, 1))];
+        // Months whose first session isn't the 1st.
+        let months = bars(&[
+            day(2020, 1, 2),
+            day(2020, 2, 3),
+            day(2020, 3, 2),
+            day(2020, 4, 1),
+            day(2020, 5, 1),
+        ]);
+        assert_eq!(recession_bars(&months, &covid), [(1, 3)]);
+        let years = bars(&[day(2019, 1, 1), day(2020, 1, 1), day(2021, 1, 1)]);
+        assert_eq!(recession_bars(&years, &covid), [(1, 1)]);
+        // Nothing of it on the chart.
+        assert!(recession_bars(&bars(&[day(2021, 1, 4), day(2021, 1, 5)]), &covid).is_empty());
+        assert!(recession_bars(&bars(&[day(2019, 1, 4)]), &covid).is_empty());
     }
 }

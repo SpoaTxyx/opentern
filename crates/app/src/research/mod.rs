@@ -3,7 +3,10 @@
 //! yield curves and a company's accounts. Reading the database happens on
 //! a background thread; the page draws the last thing read.
 
+mod company_page;
+mod curve_page;
 mod macro_page;
+pub mod recession;
 pub mod specs;
 
 use crate::app::App;
@@ -12,6 +15,7 @@ use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Color32, Layout, Pos2, Rect, Stroke, Ui, pos2, vec2};
 use opentern_data::board::{self, Reading};
+use opentern_data::curves;
 use opentern_data::history::{self, History};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -29,15 +33,19 @@ pub enum Page {
     #[default]
     Map,
     Macro,
+    Curve,
+    Company,
 }
 
 impl Page {
-    pub const ALL: [Page; 2] = [Page::Map, Page::Macro];
+    pub const ALL: [Page; 4] = [Page::Map, Page::Macro, Page::Curve, Page::Company];
 
     pub fn title(self) -> &'static str {
         match self {
             Page::Map => nt!("Market map"),
             Page::Macro => nt!("Macro"),
+            Page::Curve => nt!("Yield curves"),
+            Page::Company => nt!("Company"),
         }
     }
 
@@ -45,6 +53,8 @@ impl Page {
         match self {
             Page::Map => "map",
             Page::Macro => "macro",
+            Page::Curve => "curve",
+            Page::Company => "company",
         }
     }
 
@@ -61,6 +71,7 @@ pub struct Loaded {
     pub readings: HashMap<&'static str, Reading>,
     /// Upcoming US release dates (FRED's calendar).
     pub releases: Vec<opentern_data::fred::Release>,
+    pub curves: HashMap<curves::Kind, curves::Curve>,
 }
 
 #[derive(Default)]
@@ -69,6 +80,9 @@ pub struct Research {
     pub board: specs::Board,
     /// Typed in the macro page's search.
     pub filter: String,
+    pub curve: curve_page::CurveState,
+    pub company: company_page::CompanyState,
+    recessions: recession::Recessions,
     pub loaded: Option<Arc<Loaded>>,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
@@ -111,6 +125,11 @@ fn read(path: &std::path::Path, have: Option<(i64, i64)>) -> Option<Loaded> {
         stamp,
         readings,
         releases: h.upcoming_releases(&today, 8),
+        curves: curves::Kind::ALL
+            .into_iter()
+            .map(|k| (k, curves::read(&h, k)))
+            .filter(|(_, c)| !c.tenors.is_empty())
+            .collect(),
     })
 }
 
@@ -194,6 +213,11 @@ impl App {
                 self.research_poll(ui.ctx());
                 self.macro_page(&mut c, t);
             }
+            Page::Curve => {
+                self.research_poll(ui.ctx());
+                self.curve_page(&mut c, t);
+            }
+            Page::Company => self.company_page(&mut c, t),
         }
         // Esc: out of Research (the map has its own way back out).
         if self.research.page != Page::Map

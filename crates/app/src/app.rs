@@ -889,6 +889,11 @@ impl App {
                     self.research.board = b;
                 }
                 self.open_research(crate::research::Page::Macro);
+            } else if part == "company" || part == "company:quarters" {
+                self.research.company.quarterly = part.ends_with("quarters");
+                self.open_research(crate::research::Page::Company);
+            } else if part == "curve" {
+                self.open_research(crate::research::Page::Curve);
             } else if let Some(m) = part.strip_prefix("overview") {
                 // `overview`, `overview:india`, `overview:crypto:1M`,
                 // `overview:us:YTD:Finance` (a sector zoomed in).
@@ -3355,6 +3360,7 @@ impl App {
         self.poll_alerts();
         self.poll_backup(ctx);
         self.poll_overview(ctx);
+        self.poll_recessions(ctx);
         self.autosave(false);
         self.save_drawings(false);
     }

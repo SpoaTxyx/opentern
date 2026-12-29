@@ -99,9 +99,12 @@ impl Status {
 enum Dest {
     ResearchUs,
     ResearchCrypto,
-    Research,
     /// Research, on its macro page.
     Macro,
+    /// Research, on the yield curves.
+    Curve,
+    /// Research, on a company's accounts.
+    Company,
     Providers,
     Indicators,
     Formula,
@@ -147,7 +150,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::BANK,
         status: Status::Partial,
-        dest: Dest::Macro,
+        dest: Dest::Curve,
     },
     OptionDef {
         id: "fx",
@@ -226,7 +229,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("SEC filings for US companies: income, balance sheet and ratios"),
         icon: ph::RECEIPT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Company,
     },
 ];
 
@@ -451,8 +454,9 @@ impl App {
                 self.overview.sector = None;
                 self.open_research(crate::research::Page::Map);
             }
-            Dest::Research => self.open_research(crate::research::Page::Map),
             Dest::Macro => self.open_research(crate::research::Page::Macro),
+            Dest::Company => self.open_research(crate::research::Page::Company),
+            Dest::Curve => self.open_research(crate::research::Page::Curve),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
