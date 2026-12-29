@@ -1677,6 +1677,15 @@ mod tests {
             d.frame(vec![]);
         };
         assert!(d.app.front.drawn.iter().filter(|x| x.0.starts_with("tile:")).count() >= 10);
+        // Something far out of its usual day leads "What has changed".
+        let w = d.app.front.world.as_mut().unwrap();
+        w.at += 1;
+        let gold = w.rows.iter_mut().find(|r| r.symbol.id == "COMEX:GC1!").unwrap();
+        gold.change[0] = -60.0;
+        d.frame(vec![]);
+        d.frame(vec![]);
+        let r = at(&d, "change:").expect("a change");
+        assert_eq!(Some(r), at(&d, "change:Gold"));
         // The best sector's fact opens its stocks.
         let r = at(&d, "fact:Best sector").expect("the fact");
         d.click(r.center());

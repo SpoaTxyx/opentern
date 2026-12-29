@@ -9,12 +9,14 @@ pub(crate) mod company_page;
 mod compare;
 mod curve_page;
 mod macro_page;
+pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
 pub mod recession;
 mod rounds;
 pub mod specs;
 
 use crate::app::App;
+use crate::changes::Seen;
 use crate::i18n::nt;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
@@ -87,7 +89,7 @@ impl Page {
 /// Everything the pages show from the database, read in one go.
 #[derive(Default)]
 pub struct Loaded {
-    stamp: (i64, i64),
+    pub(crate) stamp: (i64, i64),
     /// By chart symbol (`FRED:UNRATE`).
     pub readings: HashMap<&'static str, Reading>,
     /// Upcoming US release dates (FRED's calendar).
@@ -111,6 +113,8 @@ pub struct Research {
     pub news: news::News,
     pub rounds: rounds::Rounds,
     pub loaded: Option<Arc<Loaded>>,
+    /// The newest reading seen of each series.
+    pub seen: Seen,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
     checked: Option<Instant>,
@@ -124,6 +128,7 @@ impl Research {
             .unwrap_or_default();
         Research {
             board: v["board"].as_str().and_then(specs::Board::from_key).unwrap_or_default(),
+            seen: Seen::from_json(store.value(Seen::KEY).as_deref()),
             ..Default::default()
         }
     }
@@ -192,9 +197,16 @@ impl App {
 
     /// Takes what the background read left, and asks for another when a
     /// sync has stored something since.
-    fn research_poll(&mut self, ctx: &egui::Context) {
+    pub(crate) fn research_poll(&mut self, ctx: &egui::Context) {
         use std::sync::atomic::Ordering;
         if let Some(l) = self.research.slot.lock().unwrap_or_else(|e| e.into_inner()).take() {
+            // Which series have a reading that wasn't there last time, for
+            // the summary's "What has changed".
+            let seen = &mut self.research.seen;
+            let read = l.readings.iter().map(|(id, r)| (*id, r.date.as_str()));
+            if seen.note(read, opentern_data::provider_now_ms()) {
+                let _ = self.store.set_value(Seen::KEY, &seen.json());
+            }
             self.research.loaded = Some(Arc::new(l));
         }
         let due = self.research.checked.is_none_or(|at| at.elapsed() >= CHECK);
