@@ -648,11 +648,6 @@ impl App {
             .id_salt("screen-presets")
             .auto_shrink([false; 2])
             .show(&mut child, |ui| {
-                if w::secondary(ui, tr("← Home")).clicked() {
-                    self.home.go_home();
-                    return;
-                }
-                ui.add_space(12.0);
                 ui.label(
                     egui::RichText::new(tr("Screen presets"))
                         .font(theme::semibold(24.0))

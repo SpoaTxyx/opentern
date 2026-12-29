@@ -14,7 +14,7 @@ use crate::app::App;
 use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
-use crate::shell::{Mode, Tab, Widget};
+use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, CornerRadius, Layout, Margin, Sense, Stroke, Ui, pos2, vec2};
@@ -55,6 +55,14 @@ impl Block {
             Block::Research => ph::GLOBE,
             Block::Data => ph::DATABASE,
             Block::Lab => ph::FLASK,
+        }
+    }
+
+    /// The section of the window's first row its doors belong to.
+    pub fn section(self) -> Section {
+        match self {
+            Block::Markets | Block::Research => Section::Research,
+            Block::Data | Block::Lab => Section::Home,
         }
     }
 
@@ -354,6 +362,11 @@ impl HomeNav {
         self.view = View::Home;
     }
 
+    /// A screen of its own, with no block's side menu.
+    pub fn show(&mut self, id: &'static str) {
+        self.view = View::Working { block: None, id };
+    }
+
     pub fn open_section(&mut self, block: Block) {
         self.view = View::Section(block);
     }
@@ -364,9 +377,14 @@ impl HomeNav {
 
     /// Leaving the directory for a screen reached some other way (the
     /// mode selector, a symbol pick, Settings): only the directory
-    /// itself is left behind, a working door keeps its side menu.
+    /// itself (or a page that covers the screen: a planned door's notice,
+    /// the presets) is left behind, a working door keeps its side menu.
     pub fn leave_menu(&mut self, id: &'static str) {
-        if self.is_menu() {
+        let presets = View::Working {
+            block: None,
+            id: "presets",
+        };
+        if self.is_menu() || self.is_planned() || self.view == presets {
             self.view = View::Working { block: None, id };
         }
     }
@@ -654,11 +672,6 @@ impl App {
     }
 
     fn section_directory(&mut self, ui: &mut Ui, t: &Theme, block: Block) {
-        if w::secondary(ui, tr("← Home")).clicked() {
-            self.home.go_home();
-            return;
-        }
-        ui.add_space(12.0);
         ui.label(
             egui::RichText::new(tr(block.title()))
                 .font(theme::semibold(24.0))

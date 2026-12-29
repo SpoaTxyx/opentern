@@ -1,5 +1,5 @@
 //! Our own title bar on Windows and Linux (issue #63): the window drops the
-//! system's, and the workspace row takes its place, as it does on macOS
+//! system's, and the sections' row takes its place, as it does on macOS
 //! (where the system's own buttons sit in the row instead). The row's empty
 //! part moves the window (a double-click maximizes it), its right end has
 //! minimize, maximize and close, and the window's edges resize it.
@@ -70,8 +70,8 @@ fn maximized(ctx: &egui::Context) -> bool {
 
 /// Minimize, maximize (or restore) and close, right to left (the row lays
 /// out its right-hand group first, and counts them as its buttons). Each
-/// sits over the top bar's full screen, snapshot and Settings, the same
-/// size (`w::bar_square`; the row's right margin matches the bar's).
+/// is the size of the app's own buttons beside them
+/// (`w::bar_square`).
 pub fn buttons(ui: &mut Ui, t: &Theme) {
     let ctx = ui.ctx().clone();
     ui.spacing_mut().item_spacing.x = w::SQUARE_GAP;
@@ -162,7 +162,7 @@ fn corner(pts: &mut Vec<Pos2>, centre: Pos2, rad: f32, from: f32) {
     }
 }
 
-/// The empty part of the workspace row moves the window; a double-click
+/// The empty part of the sections' row moves the window; a double-click
 /// maximizes or restores it. Read from the pointer rather than a widget
 /// (the pills' scroll area takes drags itself): `movable` is the row's own
 /// say (`App::titlebar_drag`: not over a pill, button or menu, decided
