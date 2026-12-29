@@ -3107,6 +3107,9 @@ msgstr ""
 msgid "Each symbol's own"
 msgstr "Varje symbols egen"
 
+msgid "Each year's figure comes out the summer after."
+msgstr ""
+
 msgid "Early May Bank Holiday"
 msgstr "Brittisk helgdag i maj"
 
@@ -3848,10 +3851,10 @@ msgstr ""
 msgid "Free to use and keep, citing the USDA."
 msgstr ""
 
-msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
+msgid "Free to use and keep, citing the World Bank."
 msgstr ""
 
-msgid "Free to use and keep, citing the source (CC BY 4.0), except figures from third parties."
+msgid "Free to use and keep, citing the ministry (CC BY 4.0)."
 msgstr ""
 
 msgid "Free to use citing it: © Federal Reserve Bank of New York, under the Terms of Use at newyorkfed.org, which doesn't endorse this app."
@@ -5274,9 +5277,6 @@ msgstr ""
 
 msgid "Long-term debt to equity"
 msgstr "Långfristig skuld mot eget kapital"
-
-msgid "Long-term figures by country: size of the stock market, credit, reserves and public debt"
-msgstr ""
 
 msgid "Longs liquidated"
 msgstr "Likviderade långa positioner"
@@ -9014,6 +9014,9 @@ msgstr "Stokastiskt momentumindex"
 msgid "Stochastic RSI"
 msgstr "Stokastisk RSI"
 
+msgid "Stock market to GDP"
+msgstr "Börsvärde mot BNP"
+
 msgid "Stock markets"
 msgstr "Börser"
 
@@ -10840,11 +10843,11 @@ msgstr "År till {0}"
 msgid "Yearly"
 msgstr "Årsvis"
 
+msgid "Yearly figures by country, some since 1960: size of the stock market, growth, credit, reserves and trade"
+msgstr ""
+
 msgid "Yearly return on your money"
 msgstr "Årlig avkastning på dina pengar"
-
-msgid "Yearly, 1 or 2 years late."
-msgstr ""
 
 msgid "Years"
 msgstr "År"
@@ -11482,7 +11485,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

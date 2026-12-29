@@ -2516,6 +2516,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             timezone: "UTC".into(),
             ..Symbol::bare(&i.id)
         }));
+        known.extend(crate::registry::world_bank_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
         known.extend(crate::registry::fear_greed_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,

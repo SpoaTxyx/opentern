@@ -1036,6 +1036,20 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## The World Bank's yearly figures (`data/src/world_bank.rs`)
+
+`WB:`, keyless, one request per indicator at most once a month
+(`history::update_world_bank`, thread `world-bank-update`).
+
+- A year's figure is dated on its first day and comes out the summer
+  after, so it's up to two and a half years old before it's late
+  (`board.rs`, "annual").
+- The market size of France, Italy, Portugal, the UK and the euro area
+  stopped between 2014 and 2022: `without` leaves them out. Central
+  government debt has too many gaps to be worth having.
+- The licence is per indicator, in
+  `/v2/sources/2/series/<code>/metadata`: check it before adding one.
+
 ## Crypto fear and greed (`data/src/fear_greed.rs`)
 
 `FNG:CRYPTO`, keyless (`history::update_fear_greed`, thread

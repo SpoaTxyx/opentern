@@ -222,6 +222,10 @@ impl App {
             let _ = std::thread::Builder::new().name("fear-greed-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_fear_greed();
             });
+            // The World Bank's yearly figures: no key, eight requests a month.
+            let _ = std::thread::Builder::new().name("world-bank-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_world_bank();
+            });
             // The OECD's cycle gauges: no key, one request every three days.
             let _ = std::thread::Builder::new().name("oecd-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_oecd();
@@ -340,6 +344,7 @@ impl App {
                     "bis",
                     "deribit",
                     "fear-greed",
+                    "world-bank",
                     "oecd-cli",
                     "bls",
                     "boe",
