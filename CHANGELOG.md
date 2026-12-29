@@ -840,7 +840,9 @@
   de FRED en la app y el README.
 - Sin conexión, el aviso del gráfico sale entero en el idioma de la
   aplicación, y los recuadros de precios de Inicio y del Resumen
-  dicen de quién son en vez de quedarse vacíos.
+  dicen de quién son en vez de quedarse vacíos. Al volver la
+  conexión, los precios de la lista con el mercado cerrado llegan
+  en medio minuto; antes podían tardar cinco.
 
 ## 0.1.0 (2026-12-16)
 

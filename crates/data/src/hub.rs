@@ -1730,6 +1730,14 @@ impl YahooQuotes {
                     || opentern_core::calendar::closed_between(m, at, now)))
     }
 
+    /// When an ask at `now` counts as made: one the network lost is
+    /// repeated in `QUOTE_EVERY`, also while the market's shut, or a
+    /// watchlist opened without a connection stayed empty for 5 minutes
+    /// after it came back.
+    fn asked_at(now: i64, lost: bool) -> i64 {
+        if lost { now - (QUOTE_SHUT - QUOTE_EVERY) } else { now }
+    }
+
     fn poll(&mut self, yahoo: &Yahoo, q: &Mutex<Quoter>) {
         if self.round.is_some_and(|t| t.elapsed() < Duration::from_secs(1)) {
             return;
@@ -1787,7 +1795,6 @@ impl YahooQuotes {
             self.seen.insert(t.clone(), got);
         }
         for (s, t) in due.iter().zip(&tickers) {
-            self.tried.insert(s.id.clone(), now);
             let spark = sparks.get(t);
             let quote = match spark {
                 Some(sp) => sp.quote(own_day(s, t)),
@@ -1795,6 +1802,8 @@ impl YahooQuotes {
                 None if sparks.is_empty() && !batched.is_empty() => None,
                 None => yahoo.quote(s).ok(),
             };
+            let lost = quote.is_none() && sparks.is_empty();
+            self.tried.insert(s.id.clone(), Self::asked_at(now, lost));
             if let Some((last, prev)) = quote {
                 lock(q).set(s.id.clone(), last, prev);
                 sent.push(s.id.clone());
@@ -2877,6 +2886,24 @@ mod tests {
     /// both, the worker stops at once when told to, and a source still
     /// busy then sends nothing after (issue #52). Waits on events, not on
     /// timings, so a slow machine can't fail it.
+    #[test]
+    fn a_quote_the_network_lost_is_asked_for_again_soon() {
+        // Sunday 27 Dec 2026, 12:00 UTC: New York is shut.
+        let now = 1_798_372_800_000;
+        let aapl = Symbol::bare("NASDAQ:AAPL");
+        let due = |lost: bool, after: i64| {
+            YahooQuotes {
+                syms: Arc::default(),
+                tried: HashMap::from([(aapl.id.clone(), YahooQuotes::asked_at(now, lost))]),
+                seen: HashMap::new(),
+                round: None,
+            }
+            .due(&aapl, now + after)
+        };
+        assert!(!due(true, QUOTE_EVERY - 1) && due(true, QUOTE_EVERY));
+        assert!(!due(false, QUOTE_EVERY) && due(false, QUOTE_SHUT));
+    }
+
     #[test]
     fn a_slow_source_holds_up_no_streamed_price() {
         let (etx, erx) = unbounded();
