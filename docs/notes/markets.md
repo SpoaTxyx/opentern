@@ -358,6 +358,13 @@ brings), `specs.rs` (which series each macro board shows, and how),
   codes P and S; 4/A left out. When 80 or the list itself cuts it short,
   `since` says from when it counts, and `unread` how many failed. Never run
   against the SEC (it refuses the build machine).
+- **My panels** (`panel_page.rs`, the last tab of Macro, still
+  `panel[:<template>]`): named lists of up to 24 symbols as cards over one
+  period, kept in the store (`panels`). Series come through `relate_want`.
+  Card names are `relate_page::name`: a board row shown by its change has
+  the plain name for the series itself (`BLS:CPI` is "CPI", `BLS:CPI.YOY`
+  "CPI, yearly"). A series with a point only when it changes (`ECB:DFR`) is
+  drawn as steps up to today.
 - **What came next** (`after_page.rs`, the Relate page's second way, still
   `after[:<example>]`; sums in `engine/src/after.rs`): the days a series
   falls or rises so much within a time, or crosses a level, and what a
