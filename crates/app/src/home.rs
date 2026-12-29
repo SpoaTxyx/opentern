@@ -4,7 +4,7 @@
 //! directory of large cards; picking a card goes to the existing screen
 //! for it (nothing is duplicated), with a collapsible side menu of the
 //! block's options while working. Categories with no source yet are
-//! marked as planned, never as buttons that look alive.
+//! marked as partial, never as finished.
 //!
 //! The navigation state is transient on purpose: every launch starts
 //! at Home, while the layout, symbol, language and saved state stay
@@ -67,12 +67,6 @@ impl Block {
             Block::Data | Block::Lab => Section::Home,
         }
     }
-
-    /// How many of the block's doors already lead somewhere real.
-    fn ready(self) -> (usize, usize) {
-        let opts = options(self);
-        (opts.iter().filter(|o| o.status != Status::Planned).count(), opts.len())
-    }
 }
 
 /// Whether a door already leads to a working screen.
@@ -82,8 +76,6 @@ pub enum Status {
     Available,
     /// Something real exists, but the family is far from complete.
     Partial,
-    /// No source yet: shown as planned, with nothing invented.
-    Planned,
 }
 
 impl Status {
@@ -91,7 +83,6 @@ impl Status {
         match self {
             Status::Available => nt!("Available"),
             Status::Partial => nt!("Partial"),
-            Status::Planned => nt!("Planned"),
         }
     }
 
@@ -99,12 +90,11 @@ impl Status {
         match self {
             Status::Available => t.pos,
             Status::Partial => t.warn,
-            Status::Planned => t.text3,
         }
     }
 }
 
-/// Where a card leads: an existing screen, or the planned notice.
+/// Where a card leads: an existing screen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Dest {
     ResearchUs,
@@ -123,7 +113,7 @@ enum Dest {
     Indices,
     RealEstate,
     Rounds,
-    Planned,
+    Vehicles,
 }
 
 /// One door inside a block. The catalog is data, so adding a source
@@ -213,10 +203,10 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "vehicles",
         title: nt!("Vehicles"),
-        desc: nt!("Special cars only: local market against origin, planned"),
-        icon: ph::TREND_UP,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        desc: nt!("Special cars: what bringing one to Spain costs, and a log of sales here and abroad"),
+        icon: ph::CAR_PROFILE,
+        status: Status::Partial,
+        dest: Dest::Vehicles,
     },
 ];
 
@@ -316,7 +306,7 @@ fn find(block: Block, id: &str) -> Option<&'static OptionDef> {
 }
 
 /// Where the user is in the directory. `Working` means an existing
-/// screen (or a planned notice) is showing, with the block's side
+/// screen is showing, with the block's side
 /// menu beside it when the door belongs to a block.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum View {
@@ -368,13 +358,10 @@ impl HomeNav {
         matches!(self.view, View::Home | View::Section(_))
     }
 
-    /// A planned door's notice has the screen (no data behind it yet).
-    pub fn is_planned(&self) -> bool {
-        match self.view {
-            View::Working { block: Some(b), id } => find(b, id).is_some_and(|o| o.dest == Dest::Planned),
-            View::Working { block: None, .. } => false,
-            _ => false,
-        }
+    /// The Vehicles door is the one in use.
+    pub fn is_vehicles(&self) -> bool {
+        matches!(self.view, View::Working { block: Some(b), id }
+            if find(b, id).is_some_and(|o| o.dest == Dest::Vehicles))
     }
 
     /// The Real estate door is the one in use.
@@ -410,14 +397,14 @@ impl HomeNav {
 
     /// Leaving the directory for a screen reached some other way (the
     /// mode selector, a symbol pick, Settings): only the directory
-    /// itself (or a page that covers the screen: a planned door's notice,
-    /// the presets) is left behind, a working door keeps its side menu.
+    /// itself (or a page that covers the screen: the
+    /// presets) is left behind, a working door keeps its side menu.
     pub fn leave_menu(&mut self, id: &'static str) {
         let presets = View::Working {
             block: None,
             id: "presets",
         };
-        if self.is_menu() || self.is_planned() || self.view == presets {
+        if self.is_menu() || self.view == presets {
             self.view = View::Working { block: None, id };
         }
     }
@@ -526,21 +513,25 @@ impl App {
                 self.set_mode(Mode::Charts);
                 self.layout.tab = Some(Tab::Indices);
             }
-            Dest::RealEstate => {
+            Dest::RealEstate | Dest::Vehicles => {
                 self.settings = None;
                 // Research, without asking for a market board this
                 // page doesn't show.
                 self.layout.mode = Mode::Research;
                 self.layout.overview = true;
             }
-            Dest::Planned => {}
         }
     }
 
     /// A page of the directory has the screen instead of a chart or
-    /// Research: Home, a block, a planned notice or Real estate.
+    /// Research: Home, a block, Real estate or Vehicles.
     pub(crate) fn directory_open(&self) -> bool {
-        self.home.is_menu() || self.home.is_planned() || self.housing_open()
+        self.home.is_menu() || self.own_page_open()
+    }
+
+    /// A door that is a page by itself has the screen.
+    pub(crate) fn own_page_open(&self) -> bool {
+        self.housing_open() || self.vehicles_open()
     }
 
     /// A block's directory; Research's doors are windows of its section,
@@ -584,14 +575,18 @@ impl App {
         }
     }
 
-    /// The full-page directory: Home, a block's doors, or a planned
-    /// door's notice. Takes the chart area; everything underneath
+    /// The full-page directory: Home, a block's doors, or a
+    /// door's own page. Takes the chart area; everything underneath
     /// (layout, symbol, language) is untouched.
     pub(crate) fn home_page(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
         if self.housing_open() {
             self.housing_page(ui, t);
+            return;
+        }
+        if self.vehicles_open() {
+            self.vehicles_page(ui, t);
             return;
         }
         // The clocks tick by the minute.
@@ -605,7 +600,7 @@ impl App {
             .show(&mut child, |ui| match self.home.view {
                 View::Home => self.home_directory(ui, t),
                 View::Section(block) => self.section_directory(ui, t, block),
-                View::Working { .. } => self.planned_notice(ui, t),
+                View::Working { .. } => {}
             });
     }
 
@@ -629,19 +624,7 @@ impl App {
         let mut picked = None;
         let blocks: Vec<(Block, String, String, Option<Status>)> = Block::ALL
             .iter()
-            .map(|b| {
-                let (ready, total) = b.ready();
-                (
-                    *b,
-                    tr(b.title()).to_string(),
-                    format!(
-                        "{}\n{}",
-                        tr(b.desc()),
-                        crate::i18n::trf!("{ready} of {total} doors open", ready = ready, total = total)
-                    ),
-                    None,
-                )
-            })
+            .map(|b| (*b, tr(b.title()).to_string(), tr(b.desc()).to_string(), None))
             .collect();
         card_grid(ui, t, &blocks, 150.0, |i| picked = Some(blocks[i].0));
         if let Some(block) = picked {
@@ -761,47 +744,6 @@ impl App {
         ui.add_space(16.0);
     }
 
-    fn planned_notice(&mut self, ui: &mut Ui, t: &Theme) {
-        let (title, desc) = match self.home.view {
-            View::Working { block: Some(b), id } => match find(b, id) {
-                Some(o) => (tr(o.title).to_string(), tr(o.desc).to_string()),
-                None => (String::new(), String::new()),
-            },
-            _ => (
-                tr("Screen presets").to_string(),
-                tr("Saved screen arrangements, like laptop-only and with-monitor").to_string(),
-            ),
-        };
-        ui.add_space(40.0);
-        ui.vertical_centered(|ui| {
-            ui.label(
-                egui::RichText::new(ph::CLOCK)
-                    .font(theme::regular(34.0))
-                    .color(t.text3),
-            );
-            ui.add_space(10.0);
-            ui.label(
-                egui::RichText::new(title)
-                    .font(theme::semibold(22.0))
-                    .color(t.text),
-            );
-            ui.add_space(6.0);
-            ui.label(
-                egui::RichText::new(desc)
-                    .color(t.text2)
-                    .size(13.0),
-            );
-            ui.add_space(8.0);
-            ui.label(
-                egui::RichText::new(tr(
-                    "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands.",
-                ))
-                .color(t.text3)
-                .size(12.5),
-            );
-        });
-    }
-
     pub(crate) fn set_side_menu(&mut self, open: bool) {
         self.home.side_open = open;
         let _ = self.store.set_value(SIDE_KEY, if open { "1" } else { "0" });
@@ -864,7 +806,8 @@ impl App {
             let label = Some(tr(opt.title));
             let resp = side_button(ui, t, opt.icon, label, opt.id == current);
             if resp.on_hover_text(tr(opt.title)).clicked()
-                && (opt.id != current || (opt.dest == Dest::RealEstate && !self.housing_open()))
+                && (opt.id != current
+                    || (matches!(opt.dest, Dest::RealEstate | Dest::Vehicles) && !self.own_page_open()))
             {
                 picked = Some(opt);
             }
@@ -1023,17 +966,7 @@ mod tests {
     }
 
     #[test]
-    fn planned_doors_have_no_destination_yet() {
-        for block in Block::ALL {
-            for opt in options(block) {
-                assert_eq!(
-                    opt.status == Status::Planned,
-                    opt.dest == Dest::Planned,
-                    "{}: planned means no screen behind it",
-                    opt.id
-                );
-            }
-        }
+    fn the_lab_has_no_backtesting() {
         // The Lab is indicators, formulas and indices: no backtesting.
         assert!(find(Block::Lab, "backtesting").is_none());
         assert_eq!(options(Block::Lab).len(), 3);
@@ -1048,7 +981,7 @@ mod tests {
         nav.open_section(Block::Markets);
         assert_eq!(nav.view, View::Section(Block::Markets));
         // Commodities is partial now (EIA energy): a real
-        // screen behind it, not the planned placeholder.
+        // screen behind it.
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
         assert_eq!(commodities.dest, Dest::World(Class::Commodities));
@@ -1059,10 +992,9 @@ mod tests {
         assert_eq!(derivatives.status, Status::Partial);
         assert_eq!(derivatives.dest, Dest::Macro);
         nav.open_option(Block::Markets, "real-estate");
-        assert!(nav.is_real_estate() && !nav.is_planned() && !nav.is_menu());
+        assert!(nav.is_real_estate() && !nav.is_menu());
         nav.open_option(Block::Markets, "vehicles");
-        assert!(!nav.is_menu());
-        assert!(nav.is_planned());
+        assert!(nav.is_vehicles() && !nav.is_real_estate() && !nav.is_menu());
         assert_eq!(nav.working_block(), Some(Block::Markets));
         nav.go_home();
         assert_eq!(nav.view, View::Home);
@@ -1119,11 +1051,12 @@ mod tests {
         for want in ["Stocks and indices", "Bonds and rates", "Vehicles", "Partial"] {
             assert!(texts.iter().any(|x| x.contains(want)), "Markets shows {want}");
         }
-        // Into a planned door and back Home: the layout is untouched.
+        // Into a door and back Home: the layout is untouched.
         let symbol = d.app.chart.symbol.ticker().to_string();
-        d.app.home.open_option(Block::Markets, "vehicles");
+        let door = find(Block::Markets, "vehicles").unwrap();
+        d.app.open_home_option(Block::Markets, door);
         let texts = d.texts();
-        assert!(texts.iter().any(|x| x.contains("Planned:")));
+        assert!(texts.iter().any(|x| x.contains("Cost in Spain")));
         d.app.home.go_home();
         let _ = d.texts();
         assert_eq!(d.app.chart.symbol.ticker(), symbol);

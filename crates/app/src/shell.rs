@@ -461,7 +461,7 @@ impl App {
         // Research takes the charts' place and the bottom panel's;
         // the side panel (watchlists and friends) stays, shared.
         let ov = self.overview_open();
-        // The home directory (and a planned door's notice) takes nearly
+        // The home directory (and a door's own page) takes nearly
         // the whole window: no widget panel, bottom panel or toolbar.
         let menu = self.directory_open() || self.presets_open();
         // Maximized, the bottom panel takes the chart's place too (and the
@@ -715,9 +715,7 @@ impl App {
         match self.home.view {
             View::Home => Section::Home,
             View::Section(b) => b.section(),
-            View::Working { block: Some(b), .. }
-                if self.home.is_planned() || (b.section() == Section::Home && self.settings.is_some()) =>
-            {
+            View::Working { block: Some(b), .. } if b.section() == Section::Home && self.settings.is_some() => {
                 b.section()
             }
             View::Working { .. } => match self.mode() {
@@ -738,12 +736,12 @@ impl App {
                 if self.section() != to && self.home.working_block().map(|b| b.section()) != Some(to) {
                     self.home.show("research");
                 }
-                if !self.home.is_menu() && !self.home.is_planned() {
+                if !self.home.is_menu() {
                     self.set_mode(Mode::Research);
                 }
             }
             Section::Charts => {
-                if self.home.is_menu() || self.home.is_planned() || self.presets_open() {
+                if self.home.is_menu() || self.presets_open() {
                     self.home.show("charts");
                 }
                 self.set_mode(Mode::Charts);
@@ -875,9 +873,7 @@ impl App {
         match self.home.view {
             View::Home => Some(Page::Home),
             View::Section(b) => Some(of(b)),
-            View::Working { block: Some(b), .. }
-                if self.home.is_planned() || self.housing_open() || self.section() == Section::Home =>
-            {
+            View::Working { block: Some(b), .. } if self.own_page_open() || self.section() == Section::Home => {
                 Some(of(b))
             }
             View::Working { .. } => (self.section() == Section::Research).then_some(view),

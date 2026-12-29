@@ -81,6 +81,7 @@ mod timezones;
 mod titlebar;
 mod transfer;
 mod updater;
+mod vehicles;
 mod watcher;
 mod watchlists;
 mod whatsnew;

@@ -95,6 +95,9 @@ msgstr ""
 msgid "-DI"
 msgstr ""
 
+msgid "1 EUR = {rate} · ECB, {day}"
+msgstr "1 EUR = {rate} · ECB, {day}"
+
 msgid "1 chart"
 msgstr "1 diagram"
 
@@ -214,6 +217,9 @@ msgstr "USA:s 2-åriga statsobligation"
 
 msgid "200 SMA"
 msgstr "SMA 200"
+
+msgid "2026 table"
+msgstr "Tabell 2026"
 
 msgid "24-hour Volume"
 msgstr "24-timmarsvolym"
@@ -450,6 +456,12 @@ msgstr "Aktivt"
 
 msgid "Active addresses"
 msgstr "Aktiva adresser"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add a sale"
+msgstr "Lägg till försäljning"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Lägg först till en strategi i diagrammet. En strategi är ett skript som börjar med strategy(…)."
@@ -717,6 +729,9 @@ msgstr "Använd på alla diagram i aktuell arbetsyta"
 msgid "Appraised value, not sale prices, quarterly"
 msgstr "Värderat pris, inte försäljningspris, kvartalsvis"
 
+msgid "Approval and plates"
+msgstr "Godkännande och skyltar"
+
 msgid "Apr"
 msgstr "apr"
 
@@ -762,6 +777,15 @@ msgstr "Kristi himmelsfärdsdag"
 msgid "Asia-Pacific"
 msgstr "Asien och Stillahavsområdet"
 
+msgid "Ask the tax agency whether its CO₂ had to be measured: if so and it can't be shown, the highest rate applies."
+msgstr "Fråga skattemyndigheten om CO₂ måste mätas: i så fall, och om det inte kan visas, gäller högsta satsen."
+
+msgid "Asking price"
+msgstr "Begärt pris"
+
+msgid "Asking prices left out"
+msgstr "Begärda priser ej med"
+
 msgid "Asks"
 msgstr "Säljbud"
 
@@ -782,6 +806,9 @@ msgstr "I korthet"
 
 msgid "Athens"
 msgstr "Aten"
+
+msgid "Auction"
+msgstr "Auktion"
 
 msgid "Aug"
 msgstr "aug"
@@ -1169,8 +1196,14 @@ msgstr "Nederkant"
 msgid "Bought"
 msgstr "Köpt"
 
+msgid "Bought from a private seller, your region may also ask for transfer tax. It isn't in this sum."
+msgstr "Vid köp av privatperson kan regionen även ta ut överlåtelseskatt. Den ingår inte här."
+
 msgid "Bought here by buyers lifting asks, since {since}"
 msgstr "Köpt här av köpare som tar säljbud, sedan {since}"
+
+msgid "Bought in"
+msgstr "Köpt i"
 
 msgid "Bought minus sold here in the last {win}"
 msgstr "Köpt minus sålt här de senaste {win}"
@@ -1351,6 +1384,9 @@ msgstr ""
 msgid "Camarilla"
 msgstr ""
 
+msgid "Can't be shown"
+msgstr "Kan inte visas"
+
 msgid "Can't reach the IBKR gateway. Start it and log in."
 msgstr "Kan inte nå IBKR-gatewayen. Starta den och logga in."
 
@@ -1360,6 +1396,9 @@ msgstr "Når inte IBKR-gatewayen. Starta Client Portal-gatewayen, logga in och f
 
 msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
 msgstr "Kan inte nå {name}. Kontrollera anslutningen eller proxyn (Inställningar → Allmänt)."
+
+msgid "Canada"
+msgstr "Kanada"
 
 msgid "Canada Day"
 msgstr "Kanadas nationaldag"
@@ -1393,6 +1432,9 @@ msgstr "Investeringsvaror"
 
 msgid "Capital spending"
 msgstr "Investeringar i anläggningar"
+
+msgid "Car"
+msgstr "Bil"
 
 msgid "Caracas"
 msgstr "Caracas"
@@ -1768,6 +1810,9 @@ msgstr "Fäll ihop förklaringen"
 msgid "Collapse toolbar"
 msgstr "Fäll ihop verktygsfältet"
 
+msgid "Collectors' piece for customs"
+msgstr "Samlarobjekt enligt tullen"
+
 msgid "Colombo"
 msgstr "Colombo"
 
@@ -1996,6 +2041,9 @@ msgstr "Korrelation"
 
 msgid "Correlation Coefficient"
 msgstr "Korrelationskoefficient"
+
+msgid "Cost in Spain"
+msgstr "Kostnad i Spanien"
 
 msgid "Costs"
 msgstr "Kostnader"
@@ -2283,6 +2331,12 @@ msgstr "Egna index"
 
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Eget: 7m, 3h, 2D"
+
+msgid "Customs decides whether it is a collectors' piece: at least 30 years old, in its original state, no longer made and of historical interest."
+msgstr "Tullen avgör om det är ett samlarobjekt: minst 30 år, i originalskick, inte längre tillverkad och av historiskt intresse."
+
+msgid "Customs duty"
+msgstr "Tull"
 
 msgid "Cyan"
 msgstr "Cyan"
@@ -2840,6 +2894,9 @@ msgstr "Ange det Telegram-chatt-id som larmen ska skickas till."
 msgid "Enter the change in %, more than 0."
 msgstr "Ange förändringen i %, större än 0."
 
+msgid "Enter the price to see the total"
+msgstr "Ange priset för att se summan"
+
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Företagsvärde genom EBITDA för tolv månader. För indexet: totalt EV genom totalt EBITDA"
 
@@ -2902,6 +2959,9 @@ msgstr ""
 
 msgid "European Markets"
 msgstr "Europeiska marknader"
+
+msgid "European Union"
+msgstr "Europeiska unionen"
 
 msgid "Eurosystem balance sheet"
 msgstr "Eurosystemets balansräkning"
@@ -3178,14 +3238,23 @@ msgstr "Finansiell stress (Kansas City Fed)"
 msgid "Financial stress (St. Louis Fed)"
 msgstr "Finansiell stress (St. Louis Fed)"
 
+msgid "Find a car"
+msgstr "Sök bil"
+
 msgid "Find a company, industry or place"
 msgstr "Sök bolag, bransch eller plats"
 
 msgid "Find a place"
 msgstr "Sök en plats"
 
+msgid "Find the car in the Finance Ministry's table; its age is taken off here."
+msgstr "Hitta bilen i finansministeriets tabell; åldern dras av här."
+
 msgid "First OpenDesk Terminal"
 msgstr ""
+
+msgid "First registered"
+msgstr "Första registrering"
 
 msgid "First trade"
 msgstr "Första affären"
@@ -3804,6 +3873,9 @@ msgstr "I ett smalt fönster försvinner först de stjärnmärkta knapparna, sed
 msgid "In a pane of its own, below"
 msgstr "I en egen ruta under"
 
+msgid "In euros"
+msgstr "I euro"
+
 msgid "In-sample P&L"
 msgstr "Resultat inom urvalet"
 
@@ -3989,6 +4061,9 @@ msgstr "jan"
 msgid "January"
 msgstr "januari"
 
+msgid "Japan"
+msgstr "Japan"
+
 msgid "Japan Exchange Group"
 msgstr ""
 
@@ -4088,6 +4163,9 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
+msgid "Kilometres"
+msgstr "Kilometer"
+
 msgid "King's Birthday"
 msgstr "Kungens födelsedag"
 
@@ -4096,6 +4174,9 @@ msgstr "Klinger-oscillator"
 
 msgid "Know Sure Thing"
 msgstr "Know Sure Thing"
+
+msgid "Known"
+msgstr "Känt"
 
 msgid "Kolkata"
 msgstr "Kolkata"
@@ -4332,6 +4413,9 @@ msgstr "Linje med markörer"
 
 msgid "Linear Regression Channel"
 msgstr "Linjär regressionskanal"
+
+msgid "Link"
+msgstr "Länk"
 
 msgid "Links saved."
 msgstr "Länkar sparade."
@@ -4605,6 +4689,9 @@ msgstr "Makro och cykel"
 msgid "Macro and cycle, the data calendar and company fundamentals"
 msgstr "Makro och cykel, datakalender och företagsfundamenta"
 
+msgid "Made there, with proof of origin"
+msgstr "Tillverkad där, med ursprungsbevis"
+
 #, message
 msgid "Made {name}."
 msgstr "Skapade {name}."
@@ -4816,11 +4903,20 @@ msgstr "Medianlängd"
 msgid "Median P&L"
 msgstr "Medianresultat"
 
+msgid "Median abroad"
+msgstr "Median utomlands"
+
 msgid "Median change"
 msgstr "Medianförändring"
 
+msgid "Median in Spain"
+msgstr "Median i Spanien"
+
 msgid "Median max drawdown"
 msgstr "Median av största nedgång"
+
+msgid "Median sold in Spain, {n} in your log"
+msgstr "Median sålt i Spanien, {n} i din logg"
 
 msgid "Memes"
 msgstr "Memer"
@@ -5173,6 +5269,9 @@ msgstr "Nettovinst ÷ största nedgång"
 msgid "Never"
 msgstr "Aldrig"
 
+msgid "Never had to be measured"
+msgstr "Inget mätkrav"
+
 msgid "New"
 msgstr "Ny"
 
@@ -5202,6 +5301,9 @@ msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fung
 
 msgid "New folder"
 msgstr "Ny mapp"
+
+msgid "New for VAT: under 6 months old or up to 6,000 km. VAT is paid in Spain, so enter the price without the other country's VAT."
+msgstr "Ny för momsen: under 6 månader eller högst 6 000 km. Momsen betalas i Spanien, så ange priset utan det andra landets moms."
 
 msgid "New home sales"
 msgstr "Sålda nya bostäder"
@@ -5282,6 +5384,9 @@ msgstr "Nio språk utöver engelska. Appen följer systemets språk; välj ett a
 msgid "Nine more drawing tools"
 msgstr "Nio nya ritverktyg"
 
+msgid "No ECB rate for this currency on that day"
+msgstr "Ingen ECB-kurs för valutan den dagen"
+
 msgid "No European stock or ETF found for that search."
 msgstr ""
 
@@ -5313,6 +5418,9 @@ msgstr "Ingen daglig historik för symbolen."
 
 msgid "No dividends, splits or earnings"
 msgstr "Inga utdelningar, splittar eller rapporter"
+
+msgid "No duty only with proof of origin. A European car bought there pays the 10 %."
+msgstr "Tullfritt endast med ursprungsbevis. En europeisk bil köpt där betalar 10 %."
 
 msgid "No false gaps after splits"
 msgstr "Inga falska luckor efter splittar"
@@ -5393,11 +5501,20 @@ msgstr "Inga problem. Körs i diagrammet."
 msgid "No quiet time"
 msgstr "Ingen tyst tid"
 
+msgid "No recent ECB rate for this currency"
+msgstr "Ingen aktuell ECB-kurs för valutan"
+
 msgid "No rounds match"
 msgstr "Inga rundor matchar"
 
 msgid "No run met the conditions (too few trades, or the script failed)."
 msgstr "Ingen körning uppfyllde villkoren (för få affärer, eller så misslyckades skriptet)."
+
+msgid "No sales match"
+msgstr "Inga försäljningar matchar"
+
+msgid "No sales written down yet"
+msgstr "Inga försäljningar antecknade än"
 
 msgid "No script"
 msgstr "Inget skript"
@@ -5595,8 +5712,17 @@ msgstr "Av: ändringar sparas bara när du sparar layouten"
 msgid "Offering"
 msgstr "Erbjudande"
 
+msgid "Official CO₂"
+msgstr "Officiell CO₂"
+
+msgid "Official price as new"
+msgstr "Officiellt nypris"
+
 msgid "Official schedule checked {0}; known until {1}."
 msgstr "Officiell kalender kontrollerad {0}; känd till {1}."
+
+msgid "Official value from the 2026 table, less today's VAT and registration rates; those of the year it was first registered may apply instead."
+msgstr "Officiellt värde ur 2026 års tabell, minus dagens moms och registreringsskatt; satserna från första registreringsåret kan gälla i stället."
 
 msgid "Offset"
 msgstr "Förskjutning"
@@ -5846,6 +5972,9 @@ msgstr "Oslo"
 
 msgid "Other"
 msgstr "Övrigt"
+
+msgid "Other country"
+msgstr "Annat land"
 
 msgid "Our Lady of Aparecida"
 msgstr "Vår Fru av Aparecida"
@@ -6137,12 +6266,6 @@ msgstr "Placering"
 msgid "Places rising, 1 year"
 msgstr "Platser som stiger, 1 år"
 
-msgid "Planned"
-msgstr "Planerat"
-
-msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
-msgstr "Planerat: ingen gratis källa är inkopplad ännu, så det finns inget att visa här. Det dyker upp i den här katalogen när det landar."
-
 msgid "Platinum"
 msgstr "Platina"
 
@@ -6257,6 +6380,9 @@ msgstr "Pris mot den kostnaden (MVRV)"
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "Pris genom tolv månaders vinst. För indexet: totalt börsvärde genom total vinst"
 
+msgid "Price paid"
+msgstr "Betalt pris"
+
 msgid "Price range"
 msgstr "Prisintervall"
 
@@ -6310,6 +6436,9 @@ msgstr "Privat skuldtjänst"
 
 msgid "Private rounds"
 msgstr "Privata rundor"
+
+msgid "Private sale"
+msgstr "Privat försäljning"
 
 msgid "Producer prices, yearly"
 msgstr "Producentpriser, årligen"
@@ -6616,6 +6745,15 @@ msgstr "Skapa kanalen på nytt"
 
 msgid "Regenerate secret"
 msgstr "Skapa ny hemlighet"
+
+msgid "Region"
+msgstr "Region"
+
+msgid "Registration tax"
+msgstr "Registreringsskatt"
+
+msgid "Registration tax worked out on the price paid. With the first registration date and the official table's price it is usually more exact."
+msgstr "Skatten räknad på betalt pris. Med första registreringsdatum och officiella tabellens pris blir den oftast mer exakt."
 
 msgid "Regression trend"
 msgstr "Regressionstrend"
@@ -6936,6 +7074,9 @@ msgstr "Regelbundna säkerhetskopior"
 msgid "Ruin at drawdown"
 msgstr "Ruin vid nedgång"
 
+msgid "Rules read on {date}. An estimate, not tax advice. Not covered: the Canary Islands, Ceuta and Melilla, motorcycles, motorhomes, exemptions and reductions."
+msgstr "Regler lästa {date}. En uppskattning, inte skatterådgivning. Omfattar inte Kanarieöarna, Ceuta och Melilla, motorcyklar, husbilar, undantag och nedsättningar."
+
 msgid "Run"
 msgstr "Kör"
 
@@ -7019,6 +7160,9 @@ msgstr "Försäljningsprisindex, kvartalsvis"
 
 msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr "Försäljningsprisindex, säsongsrensat, kvartalsvis"
+
+msgid "Sales log"
+msgstr "Försäljningslogg"
 
 msgid "Same % scale"
 msgstr "Samma %-skala"
@@ -7608,6 +7752,9 @@ msgstr "Sålt och köpt"
 msgid "Sold here by sellers hitting bids, since {since}"
 msgstr "Sålt här av säljare som tar köpbud, sedan {since}"
 
+msgid "Sold in"
+msgstr "Såld i"
+
 #, message
 msgid "Sold {qty} {sym} at {price}"
 msgstr "Sålde {qty} {sym} för {price}"
@@ -7657,11 +7804,17 @@ msgstr "Källa: SEC EDGAR, företagets egna rapporter. Fjärde kvartalet räknas
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "South Korea"
+msgstr "Sydkorea"
+
 msgid "Soybeans, $ a tonne"
 msgstr "Sojabönor, $ per ton"
 
 msgid "Spain"
 msgstr "Spanien"
+
+msgid "Spain against abroad"
+msgstr "Spanien mot utlandet"
 
 msgid "Spain · rents"
 msgstr "Spanien · hyror"
@@ -7678,8 +7831,8 @@ msgstr "Spanska marknader"
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
-msgid "Special cars only: local market against origin, planned"
-msgstr "Bara speciella bilar: lokal marknad mot ursprung, planerat"
+msgid "Special cars: what bringing one to Spain costs, and a log of sales here and abroad"
+msgstr "Speciella bilar: vad det kostar att ta hem en till Spanien och en logg över försäljningar här och utomlands"
 
 msgid "Special hours"
 msgstr "Särskilda tider"
@@ -7926,6 +8079,9 @@ msgstr "Byt till ljust tema"
 
 msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
 msgstr "Att byta symbol kopplar inte längre om hela bevakningslistan, så börserna spärrar dig inte och priserna fortsätter strömma."
+
+msgid "Switzerland"
+msgstr "Schweiz"
 
 msgid "Sydney"
 msgstr ""
@@ -8289,6 +8445,9 @@ msgstr "Det finns redan något som heter {name} där."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Det finns ingen gratis orderbok för den här marknaden. Kryptobörser har en."
 
+msgid "These are the 2026 rules: check what changed since."
+msgstr "Detta är 2026 års regler: kontrollera vad som ändrats sedan dess."
+
 msgid "They download by themselves, no key needed."
 msgstr "De hämtas av sig själva, ingen nyckel behövs."
 
@@ -8315,6 +8474,9 @@ msgstr "Det här är en utvecklingskopia: den uppdaterar sig inte själv."
 
 msgid "This is a library: import it from another script."
 msgstr "Det är ett bibliotek: importera det från ett annat skript."
+
+msgid "This region has its own tax office: the State's rate is used here, check it there."
+msgstr "Regionen har egen skattemyndighet: statens sats används här, kontrollera där."
 
 msgid "This strategy can't be compiled for other symbols."
 msgstr "Strategin kan inte kompileras för andra symboler."
@@ -8415,6 +8577,9 @@ msgstr "Totalt"
 msgid "Total P&L"
 msgstr "Totalt resultat"
 
+msgid "Total in Spain"
+msgstr "Totalt i Spanien"
+
 msgid "Total open trades"
 msgstr "Totalt öppna affärer"
 
@@ -8480,6 +8645,9 @@ msgstr "Senaste tolv månaderna. För indexet: viktat efter omsättning"
 
 msgid "Transactions"
 msgstr "Transaktioner"
+
+msgid "Transport and insurance"
+msgstr "Transport och försäkring"
 
 msgid "Treasury cash account"
 msgstr "Finansdepartementets kassa"
@@ -8760,6 +8928,9 @@ msgstr "Ultimate-oscillator"
 msgid "Undo"
 msgstr "Ångra"
 
+msgid "Undo delete"
+msgstr "Ångra borttagning"
+
 msgid "Unemployment rate"
 msgstr "Arbetslöshet"
 
@@ -8771,6 +8942,9 @@ msgstr "Dela upp grupp"
 
 msgid "Union Budget session"
 msgstr "Budgetsession"
+
+msgid "United Kingdom"
+msgstr "Storbritannien"
 
 msgid "United Kingdom, policy rate"
 msgstr "Storbritannien, styrränta"
@@ -8957,6 +9131,9 @@ msgstr "Oftast dagens mest aktiva timmar"
 
 msgid "Utilities"
 msgstr "Kraftförsörjning"
+
+msgid "VAT"
+msgstr "Moms"
 
 msgid "VI +"
 msgstr ""
@@ -9850,6 +10027,9 @@ msgstr "{combos} kombinationer: för många för att prova alla. Använd Slumpm�
 msgid "{count} others"
 msgstr "{count} till"
 
+msgid "{diff} against this total"
+msgstr "{diff} mot denna summa"
+
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} har redan {0}."
@@ -9968,6 +10148,9 @@ msgstr "{n} månader"
 msgid "{n} rounds"
 msgstr "{n} rundor"
 
+msgid "{n} sales"
+msgstr "Försäljningar: {n}"
+
 msgid "{n} seconds"
 msgstr "{n} sekunder"
 
@@ -9989,11 +10172,11 @@ msgstr "{n}{plus} år"
 msgid "{n}{plus} yrs"
 msgstr "{n}{plus} år"
 
+msgid "{pct} % of {base}"
+msgstr "{pct} % av {base}"
+
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} körningar av {combos} kombinationer på diagrammets {n} staplar."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} av {total} dörrar öppna"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} rader redo, {bad} felaktiga rader"

@@ -307,3 +307,22 @@ brings), `specs.rs` (which series each macro board shows, and how),
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.
+
+## Vehicles (29 Dec 2026)
+
+Markets → Vehicles (`crates/app/src/vehicles/`), a page of its own like Real
+estate (`App::own_page_open`). No free source of auction prices may be stored,
+so nothing is downloaded.
+
+- `cost.rs`: the sum for bringing a car to Spain, pure and tested. The rules
+  were read at their official texts on `cost::CHECKED`; the header lists them.
+  To review each January: the Finance Ministry's order of values (`VALUES`,
+  `LEFT`: the one in use is for 2026) and the regions' registration rates. The
+  0 % for US-made cars ends on 31 Dec 2029.
+- New for VAT is either under six months *or* up to 6,000 km: an old car with
+  few kilometres counts as new.
+- `sales.rs`: the user's own log, JSON in the workspace (`vehicle_sales`).
+  Asking prices never enter a median. Foreign prices are kept in euros at the
+  ECB's rate of that day (`ECB:EUR…` in `history.db`, at most ten days old);
+  without one the sale can't be added.
+- Stills: `vehicles`, `vehicles:1` (the log), `vehicles:2` (adding a sale).
