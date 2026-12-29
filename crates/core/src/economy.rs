@@ -60,13 +60,13 @@ impl Region {
     }
 
     /// The economy that moves a market most: the US for US stocks, the
-    /// euro area for Frankfurt and Paris. None where nothing is listed.
+    /// euro area for Frankfurt, Paris and Madrid. None where nothing is listed.
     pub fn of(m: Market) -> Option<Region> {
         Some(match m {
             Market::Us => Region::Us,
             Market::India => Region::India,
             Market::Exchange(Venue::London) => Region::Uk,
-            Market::Exchange(Venue::Frankfurt | Venue::Paris) => Region::Euro,
+            Market::Exchange(Venue::Frankfurt | Venue::Paris | Venue::Madrid) => Region::Euro,
             Market::Exchange(Venue::Tokyo) => Region::Japan,
             _ => return None,
         })

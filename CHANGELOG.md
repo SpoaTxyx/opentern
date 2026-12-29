@@ -13,6 +13,13 @@
   trimestres de cualquier empresa que presente cuentas a la SEC,
   con márgenes, ratios y, si hay precio, su valoración. La franja
   de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **España y Europa en Investigación**. El selector de mercado
+  ofrece ahora los mercados españoles (75 empresas del Mercado
+  Continuo) y los europeos (las 150 mayores empresas cotizadas en
+  bolsas europeas) en el resumen, los sectores, los gráficos y el
+  mapa de calor, con su sector, su capitalización en euros y las
+  variaciones de siete periodos. Madrid aparece también entre las
+  bolsas del calendario.
 - **La SEC pide un correo de contacto** a cada programa que la
   consulta y rechaza a quien no lo da. La página de empresa lo
   pide una vez; se guarda en este ordenador y solo va a sec.gov.

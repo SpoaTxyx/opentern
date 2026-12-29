@@ -9,6 +9,16 @@
 //! - **India**: the NIFTY 500, with NSE's industries, from NSE's own
 //!   constituent file (weekly; a copy ships too). Market caps from Yahoo's
 //!   batch quotes (which need Yahoo's session, like fundamentals).
+//! - **Spain**: the companies of the Madrid market worth about 400 million
+//!   euros or more, in a list kept by hand (`assets/overview/spain.csv`:
+//!   ticker, short name, sector, what it does). Foreign companies whose
+//!   main market is elsewhere (Airbus, Latibex) are left out.
+//! - **Europe**: the 150 largest companies with their main listing on a
+//!   European exchange, one line each (`assets/overview/europe.csv`, the
+//!   same way; both lists are of 29 Dec 2026). Each keeps the currency it
+//!   trades in; market caps are turned into euros. Caps come from Yahoo's
+//!   batch quotes, and from the shares in the last accounts where Yahoo
+//!   has no cap.
 //! - **Crypto**: the coins Binance trades most against USDT, sized by
 //!   24-hour volume (Binance's tickers, one request; no market-cap source
 //!   is used); categories from the table below, "Other" for the rest.
@@ -29,16 +39,20 @@ pub enum Market {
     #[default]
     Us,
     India,
+    Spain,
+    Europe,
     Crypto,
 }
 
 impl Market {
-    pub const ALL: [Market; 3] = [Market::Us, Market::India, Market::Crypto];
+    pub const ALL: [Market; 5] = [Market::Us, Market::Spain, Market::Europe, Market::India, Market::Crypto];
 
     pub fn label(self) -> &'static str {
         match self {
             Market::Us => "US Markets",
             Market::India => "Indian Markets",
+            Market::Spain => "Spanish Markets",
+            Market::Europe => "European Markets",
             Market::Crypto => "Crypto",
         }
     }
@@ -48,7 +62,17 @@ impl Market {
         match self {
             Market::Us => "S&P 500",
             Market::India => "NIFTY 500",
-            Market::Crypto => "Top 150",
+            Market::Spain => "Mercado Continuo",
+            Market::Europe | Market::Crypto => "Top 150",
+        }
+    }
+
+    /// What its market caps are in.
+    pub fn currency(self) -> &'static str {
+        match self {
+            Market::Us | Market::Crypto => "USD",
+            Market::India => "INR",
+            Market::Spain | Market::Europe => "EUR",
         }
     }
 
@@ -56,6 +80,8 @@ impl Market {
         match self {
             Market::Us => "us",
             Market::India => "india",
+            Market::Spain => "spain",
+            Market::Europe => "europe",
             Market::Crypto => "crypto",
         }
     }
@@ -383,6 +409,7 @@ pub fn board(market: Market, dir: &Path, demo: bool) -> Result<Board> {
     match market {
         Market::Us => us_board(dir),
         Market::India => india_board(dir),
+        Market::Spain | Market::Europe => stock_board(market, europe_list(market), dir),
         Market::Crypto => crypto_board(dir),
     }
 }
@@ -391,6 +418,8 @@ pub fn board(market: Market, dir: &Path, demo: bool) -> Result<Board> {
 
 const SP500: &str = include_str!("../assets/overview/sp500.csv");
 const NIFTY500: &str = include_str!("../assets/overview/nifty500.csv");
+const SPAIN: &str = include_str!("../assets/overview/spain.csv");
+const EUROPE: &str = include_str!("../assets/overview/europe.csv");
 const SP500_URL: &str = "https://cdn.jsdelivr.net/gh/datasets/s-and-p-500-companies@main/data/constituents.csv";
 const NIFTY500_URLS: [&str; 1] = ["https://niftyindices.com/IndexConstituent/ind_nifty500list.csv"];
 const WEEK_MS: i64 = 7 * 86_400_000;
@@ -448,6 +477,8 @@ pub(crate) struct Listed {
     pub industry: String,
     /// `NASDAQ`, `NYSE`, `AMEX`; empty when the list doesn't say.
     pub exchange: String,
+    /// What it trades in, where the list says (London's pence are `GBp`).
+    pub currency: String,
 }
 
 /// Rows by header name, so both the bundled copy and the live file read.
@@ -483,6 +514,7 @@ pub(crate) fn parse_sp500(text: &str) -> Vec<Listed> {
         sector: us_sector(&r[2]).to_string(),
         industry: r[3].clone(),
         exchange: r[4].clone(),
+        currency: String::new(),
     })
     .collect()
 }
@@ -497,8 +529,29 @@ pub(crate) fn parse_nifty500(text: &str) -> Vec<Listed> {
             sector: india_sector(&r[2]).to_string(),
             industry: r[2].clone(),
             exchange: "NSE".into(),
+            currency: String::new(),
         })
         .collect()
+}
+
+/// Spain's and Europe's lists: tickers as Yahoo writes them, GICS sectors.
+fn parse_europe(text: &str) -> Vec<Listed> {
+    by_header(text, &["Ticker", "Name", "Sector", "Industry", "Currency"])
+        .into_iter()
+        .filter(|r| !r[0].is_empty() && !r[2].is_empty())
+        .map(|r| Listed {
+            ticker: r[0].clone(),
+            name: r[1].clone(),
+            sector: us_sector(&r[2]).to_string(),
+            industry: r[3].clone(),
+            exchange: String::new(),
+            currency: r[4].clone(),
+        })
+        .collect()
+}
+
+fn europe_list(market: Market) -> Vec<Listed> {
+    parse_europe(if market == Market::Spain { SPAIN } else { EUROPE })
 }
 
 /// "Reliance Industries Ltd." → "Reliance Industries".
@@ -628,6 +681,33 @@ fn us_symbol(x: &Listed, exchange: &str) -> Symbol {
     }
 }
 
+fn europe_symbol(x: &Listed) -> Symbol {
+    let zone = match x.ticker.rsplit_once('.').map_or("", |t| t.1) {
+        "MC" => "Europe/Madrid",
+        "L" => "Europe/London",
+        "DE" => "Europe/Berlin",
+        "MI" => "Europe/Rome",
+        "AS" => "Europe/Amsterdam",
+        "BR" => "Europe/Brussels",
+        "SW" => "Europe/Zurich",
+        "VI" => "Europe/Vienna",
+        "HE" => "Europe/Helsinki",
+        "ST" => "Europe/Stockholm",
+        "CO" => "Europe/Copenhagen",
+        "OL" => "Europe/Oslo",
+        _ => "Europe/Paris",
+    };
+    Symbol {
+        id: format!("YAHOO:{}", x.ticker),
+        description: x.name.clone(),
+        kind: AssetKind::Stock,
+        currency: x.currency.clone(),
+        tick_size: 0.01,
+        min_qty: 0.0,
+        timezone: zone.into(),
+    }
+}
+
 fn india_symbol(x: &Listed) -> Symbol {
     Symbol {
         id: format!("NSE:{}", x.ticker),
@@ -739,6 +819,7 @@ fn tail(closes: &[f64]) -> Vec<f32> {
 fn stock_price(market: Market, s: &Spark, now_s: i64) -> (Price, [f64; PERIODS]) {
     let (price, day, ext) = match market {
         Market::India => (s.price, s.day, None),
+        Market::Spain | Market::Europe => (s.regular, None, None),
         _ => (s.regular, None, crate::yahoo::Ext::at(now_s * 1000, s.price, s.regular)),
     };
     let change = changes(&s.times, &s.closes, price, day, now_s);
@@ -991,8 +1072,20 @@ fn keep_shares(dir: &Path, market: Market, map: &HashMap<String, f64>) {
     }
 }
 
-/// From Yahoo's screener or quote replies: ticker → (cap, price, exchange).
-pub(crate) fn parse_quotes(v: &serde_json::Value) -> Vec<(String, f64, f64, String)> {
+/// One stock of Yahoo's screener or quote replies.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Quoted {
+    ticker: String,
+    cap: f64,
+    price: f64,
+    /// `NASDAQ`, `NYSE`, `AMEX` or empty.
+    exchange: String,
+    /// What it trades in; caps of London's pence (`GBp`) are in pounds.
+    currency: String,
+}
+
+/// From Yahoo's screener or quote replies.
+pub(crate) fn parse_quotes(v: &serde_json::Value) -> Vec<Quoted> {
     let list = v["finance"]["result"][0]["quotes"]
         .as_array()
         .or_else(|| v["quoteResponse"]["result"].as_array());
@@ -1008,14 +1101,20 @@ pub(crate) fn parse_quotes(v: &serde_json::Value) -> Vec<(String, f64, f64, Stri
                 "PCX" | "ASE" | "BTS" => "AMEX",
                 _ => "",
             };
-            Some((t, cap, price, ex.to_string()))
+            Some(Quoted {
+                ticker: t,
+                cap,
+                price,
+                exchange: ex.to_string(),
+                currency: q["currency"].as_str().unwrap_or("").to_string(),
+            })
         })
         .collect()
 }
 
 /// US caps from Yahoo's largest-companies screener (no session needed),
 /// page by page until every wanted ticker is found.
-fn screener_caps(wanted: &[String]) -> Vec<(String, f64, f64, String)> {
+fn screener_caps(wanted: &[String]) -> Vec<Quoted> {
     let agent = provider::agent();
     let mut left: std::collections::HashSet<&str> = wanted.iter().map(String::as_str).collect();
     let mut out = Vec::new();
@@ -1030,7 +1129,7 @@ fn screener_caps(wanted: &[String]) -> Vec<(String, f64, f64, String)> {
             .as_array()
             .is_none_or(|a| a.is_empty());
         for r in rows {
-            if left.remove(r.0.as_str()) {
+            if left.remove(r.ticker.as_str()) {
                 out.push(r);
             }
         }
@@ -1042,7 +1141,7 @@ fn screener_caps(wanted: &[String]) -> Vec<(String, f64, f64, String)> {
 }
 
 /// Caps from Yahoo's batch quotes (needs the session fundamentals use).
-fn quote_caps(tickers: &[String]) -> Result<Vec<(String, f64, f64, String)>> {
+fn quote_caps(tickers: &[String]) -> Result<Vec<Quoted>> {
     use crate::fundamentals::{new_session, session, text};
     let agent = provider::agent();
     let mut out = Vec::new();
@@ -1062,7 +1161,7 @@ fn quote_caps(tickers: &[String]) -> Result<Vec<(String, f64, f64, String)>> {
                 }
             };
             let url = format!(
-                "https://query2.finance.yahoo.com/v7/finance/quote?symbols={}&fields=marketCap,regularMarketPrice,exchange&crumb={}",
+                "https://query2.finance.yahoo.com/v7/finance/quote?symbols={}&fields=marketCap,regularMarketPrice,exchange,currency&crumb={}",
                 list.join(","),
                 crate::yahoo::urlencode(&crumb)
             );
@@ -1091,19 +1190,19 @@ fn shares(
     dir: &Path,
     market: Market,
     tickers: &[String],
-    fetch: impl Fn(&[String]) -> Vec<(String, f64, f64, String)>,
+    fetch: impl Fn(&[String]) -> Vec<Quoted>,
 ) -> (HashMap<String, f64>, HashMap<String, String>) {
     let (mut kept, age) = kept_shares(dir, market);
     let missing = tickers.iter().filter(|t| !kept.contains_key(*t)).count();
     let mut exchanges = HashMap::new();
     if age.is_none_or(|a| a > 86_400_000) || missing > tickers.len() / 10 {
         let got = fetch(tickers);
-        for (t, cap, price, ex) in got {
-            if cap > 0.0 && price > 0.0 {
-                kept.insert(t.clone(), cap / price);
+        for q in got {
+            if q.cap > 0.0 && q.price > 0.0 {
+                kept.insert(q.ticker.clone(), q.cap / q.price);
             }
-            if !ex.is_empty() {
-                exchanges.insert(t, ex);
+            if !q.exchange.is_empty() {
+                exchanges.insert(q.ticker, q.exchange);
             }
         }
         if !kept.is_empty() {
@@ -1111,6 +1210,76 @@ fn shares(
         }
     }
     (kept, exchanges)
+}
+
+/// Caps in euros: Yahoo's quotes, plus, for the few it gives no cap, the
+/// shares in the company's last accounts at the latest price. None at all
+/// when a rate is missing: a map without one country would mislead.
+fn europe_caps(listed: &[Listed], spark: &HashMap<String, Spark>) -> Vec<Quoted> {
+    let tickers: Vec<String> = listed.iter().map(|x| x.ticker.clone()).collect();
+    let mut got = quote_caps(&tickers).unwrap_or_default();
+    if got.is_empty() {
+        return got;
+    }
+    let agent = provider::agent();
+    for x in listed {
+        if got.iter().any(|g| g.ticker == x.ticker && g.cap > 0.0) {
+            continue;
+        }
+        let Some(price) = spark.get(&x.ticker).map(|s| s.regular) else {
+            continue;
+        };
+        let now = provider::now_ms() / 1000;
+        let url = format!(
+            "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{}?type=quarterlyOrdinarySharesNumber&period1={}&period2={now}",
+            crate::yahoo::urlencode(&x.ticker),
+            now - 2 * 366 * 86_400,
+        );
+        if let Ok(v) = provider::get_json(&agent, &url)
+            && let Some(n) = last_shares(&v)
+        {
+            let pence = if x.currency == "GBp" { 100.0 } else { 1.0 };
+            got.push(Quoted {
+                ticker: x.ticker.clone(),
+                cap: n * price / pence,
+                price,
+                exchange: String::new(),
+                currency: x.currency.clone(),
+            });
+        }
+    }
+    let pair = |c: &str| format!("EUR{}=X", c.to_uppercase());
+    let mut pairs: Vec<String> = got
+        .iter()
+        .filter(|q| q.currency != "EUR")
+        .map(|q| pair(&q.currency))
+        .collect();
+    pairs.sort();
+    pairs.dedup();
+    let rates = sparks(&pairs, "5d");
+    in_euros(got, |c| rates.get(&pair(c)).map(|s| s.price)).unwrap_or_default()
+}
+
+/// The newest share count of Yahoo's reported accounts.
+fn last_shares(v: &serde_json::Value) -> Option<f64> {
+    v["timeseries"]["result"]
+        .as_array()?
+        .iter()
+        .filter_map(|r| r["quarterlyOrdinarySharesNumber"].as_array())
+        .flatten()
+        .filter_map(|x| Some((x["asOfDate"].as_str()?, x["reportedValue"]["raw"].as_f64()?)))
+        .filter(|x| x.1 > 0.0)
+        .max_by(|a, b| a.0.cmp(b.0))
+        .map(|x| x.1)
+}
+
+/// Caps turned into euros, `rate` being a currency's units per euro; none
+/// when a rate is missing.
+fn in_euros(mut got: Vec<Quoted>, rate: impl Fn(&str) -> Option<f64>) -> Option<Vec<Quoted>> {
+    for q in got.iter_mut().filter(|q| q.currency != "EUR") {
+        q.cap /= rate(&q.currency).filter(|r| *r > 0.0)?;
+    }
+    Some(got)
 }
 
 // ------------------------------------------------------------ stocks
@@ -1131,10 +1300,12 @@ fn stock_board(market: Market, listed: Vec<Listed>, dir: &Path) -> Result<Board>
     }
     let (shares, exchanges) = match market {
         Market::India => shares(dir, market, &yahoo, |t| quote_caps(t).unwrap_or_default()),
+        // Kept as euros of cap per unit of price, so a rate is up to a day old.
+        Market::Spain | Market::Europe => shares(dir, market, &yahoo, |_| europe_caps(&listed, &spark)),
         _ => shares(dir, market, &yahoo, |t| {
             let mut got = screener_caps(t);
             // The few the screener's pages don't reach.
-            let seen: std::collections::HashSet<&str> = got.iter().map(|g| g.0.as_str()).collect();
+            let seen: std::collections::HashSet<&str> = got.iter().map(|g| g.ticker.as_str()).collect();
             let rest: Vec<String> = t.iter().filter(|x| !seen.contains(x.as_str())).cloned().collect();
             if !rest.is_empty() {
                 got.extend(quote_caps(&rest).unwrap_or_default());
@@ -1150,6 +1321,7 @@ fn stock_board(market: Market, listed: Vec<Listed>, dir: &Path) -> Result<Board>
             let s = spark.get(y)?;
             let symbol = match market {
                 Market::India => india_symbol(x),
+                Market::Spain | Market::Europe => europe_symbol(x),
                 _ => us_symbol(x, exchanges.get(y).map(String::as_str).unwrap_or(&x.exchange)),
             };
             let (q, change) = stock_price(market, s, now_s);
@@ -1191,7 +1363,7 @@ fn stock_board(market: Market, listed: Vec<Listed>, dir: &Path) -> Result<Board>
         members,
         sizing,
         source: "Yahoo".into(),
-        currency: if market == Market::India { "INR" } else { "USD" }.into(),
+        currency: market.currency().into(),
         at: provider::now_ms(),
     })
 }
@@ -1611,7 +1783,9 @@ fn crypto_board(dir: &Path) -> Result<Board> {
 
 /// Rough sizes for the names a demo map should lead with (made up, in
 /// billions; only the order matters).
-const DEMO_CAPS: [(&str, f64); 48] = [
+const DEMO_CAPS: [(&str, f64); 50] = [
+    ("ASML.AS", 500.0),
+    ("ITX.MC", 186.0),
     ("NVDA", 4500.0),
     ("AAPL", 3900.0),
     ("MSFT", 3800.0),
@@ -1689,6 +1863,10 @@ fn made_up(market: Market) -> Board {
             .into_iter()
             .map(|x| (india_symbol(&x), x))
             .collect(),
+        Market::Spain | Market::Europe => europe_list(market)
+            .into_iter()
+            .map(|x| (europe_symbol(&x), x))
+            .collect(),
         Market::Crypto => CATEGORIES
             .iter()
             .flat_map(|(cat, list)| list.iter().map(move |b| (*cat, *b)))
@@ -1702,6 +1880,7 @@ fn made_up(market: Market) -> Board {
                         sector: cat.to_string(),
                         industry: String::new(),
                         exchange: "BINANCE".into(),
+                        currency: "USDT".into(),
                     },
                 )
             })
@@ -1710,6 +1889,8 @@ fn made_up(market: Market) -> Board {
     let scale = match market {
         Market::Us => 30e9,
         Market::India => 3e9,
+        Market::Spain => 8e9,
+        Market::Europe => 60e9,
         Market::Crypto => 0.6e9,
     };
     // A mood per sector, so sectors read as groups.
@@ -1762,7 +1943,7 @@ fn made_up(market: Market) -> Board {
         members,
         sizing: Sizing::MarketCap,
         source: "Demo".into(),
-        currency: if market == Market::India { "INR" } else { "USD" }.into(),
+        currency: market.currency().into(),
         at: provider::now_ms(),
     }
 }
@@ -2021,7 +2202,16 @@ mod tests {
             r#"{"finance":{"result":[{"quotes":[{"symbol":"NVDA","marketCap":4.5e12,"regularMarketPrice":186.6,"exchange":"NMS"},{"symbol":"GS-PD","regularMarketPrice":20}]}]}}"#,
         )
         .unwrap();
-        assert_eq!(parse_quotes(&v), vec![("NVDA".into(), 4.5e12, 186.6, "NASDAQ".into())]);
+        assert_eq!(
+            parse_quotes(&v),
+            vec![Quoted {
+                ticker: "NVDA".into(),
+                cap: 4.5e12,
+                price: 186.6,
+                exchange: "NASDAQ".into(),
+                currency: String::new(),
+            }]
+        );
     }
 
     #[test]
@@ -2073,10 +2263,52 @@ mod tests {
     }
 
     #[test]
+    fn europes_lists_are_sound() {
+        let us: std::collections::HashSet<String> = parse_sp500(SP500).into_iter().map(|x| x.sector).collect();
+        for (m, n) in [(Market::Spain, 75), (Market::Europe, 150)] {
+            let l = europe_list(m);
+            assert_eq!(l.len(), n);
+            let one: std::collections::HashSet<&str> = l.iter().map(|x| x.ticker.as_str()).collect();
+            assert_eq!(one.len(), n, "a company twice");
+            for x in &l {
+                assert!(us.contains(&x.sector), "{}: {}", x.ticker, x.sector);
+                assert!(!x.name.is_empty() && !x.industry.is_empty(), "{}", x.ticker);
+                assert!(x.currency.len() == 3, "{}", x.ticker);
+                let s = europe_symbol(x);
+                assert_eq!(crate::yahoo::ticker(&s.id), x.ticker);
+                assert!(jiff::tz::TimeZone::get(&s.timezone).is_ok(), "{}", x.ticker);
+                assert!(m == Market::Europe || x.ticker.ends_with(".MC"));
+            }
+        }
+    }
+
+    #[test]
+    fn europes_caps_are_in_euros() {
+        let v = serde_json::json!({"quoteResponse": {"result": [
+            {"symbol": "VOD.L", "marketCap": 30.0e9, "regularMarketPrice": 127.0, "currency": "GBp", "exchange": "LSE"},
+            {"symbol": "SAN.MC", "marketCap": 154.0e9, "regularMarketPrice": 10.7, "currency": "EUR"},
+            {"symbol": "FCC.MC", "regularMarketPrice": 10.98, "currency": "EUR"},
+        ]}});
+        let got = parse_quotes(&v);
+        assert_eq!(got.len(), 2, "no cap, no row");
+        let eur = in_euros(got.clone(), |c| (c == "GBp").then_some(0.8)).unwrap();
+        assert_eq!(eur[0].cap, 37.5e9);
+        assert_eq!(eur[1].cap, 154.0e9);
+        assert!(in_euros(got, |_| None).is_none(), "a missing rate");
+        let v = serde_json::json!({"timeseries": {"result": [{"quarterlyOrdinarySharesNumber": [
+            null,
+            {"asOfDate": "2025-12-31", "reportedValue": {"raw": 472945248.0}},
+            {"asOfDate": "2025-06-30", "reportedValue": {"raw": 472947124.0}},
+        ]}]}});
+        assert_eq!(last_shares(&v), Some(472945248.0));
+        assert_eq!(last_shares(&serde_json::json!({})), None);
+    }
+
+    #[test]
     fn demo_boards_hold_together() {
         for m in Market::ALL {
             let b = made_up(m);
-            assert!(b.members.len() >= 100, "{m:?}");
+            assert!(b.members.len() >= 70, "{m:?}");
             assert!(b.members.iter().all(|x| x.cap > 0.0 && x.price > 0.0));
             assert!(
                 b.members.iter().all(|x| x.change.iter().all(|c| c.is_finite())),
@@ -2086,6 +2318,8 @@ mod tests {
             let want = match m {
                 Market::Us => "NASDAQ:NVDA",
                 Market::India => "NSE:RELIANCE",
+                Market::Spain => "YAHOO:ITX.MC",
+                Market::Europe => "YAHOO:ASML.AS",
                 Market::Crypto => "BINANCE:BTCUSDT",
             };
             assert_eq!(top.symbol.id, want);

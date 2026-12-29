@@ -768,7 +768,7 @@ fn overview_boards() {
                         x.closes.len()
                     );
                 }
-                assert!(b.members.len() >= 100);
+                assert!(b.members.len() >= 70);
                 if m != Market::India {
                     assert_ne!(b.sizing, Sizing::Equal);
                 }

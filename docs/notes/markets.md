@@ -100,6 +100,27 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
 - Stills: `research:front|world|table|stocks[:<market>][:<period>][:<kind>]`,
   `side-menu`.
 
+## Spain and Europe (29 Dec 2026)
+- `Market::Spain` and `Market::Europe` read lists kept by hand
+  (`crates/data/assets/overview/spain.csv`, `europe.csv`), as no free source
+  we may ship gives an index's members with sectors. Names, sectors (GICS'
+  eleven, ours to assign) and what each does are typed; **don't paste an
+  index provider's file there**. Spain: Madrid's companies from about
+  €400M; foreign ones with their main market elsewhere are out. Europe: the
+  150 largest by cap, one line per company (Roche's is `ROP.SW`). Review
+  them now and then: a ticker Yahoo drops just goes missing from the map.
+- Symbols are Yahoo's (`YAHOO:SAN.MC`), so a click opens the chart;
+  `overview::short` drops the ending on tiles (not `SAN.PA`, which would
+  read like Santander).
+- **Caps are in euros** (`europe_caps`): Yahoo's quotes ÷ its EUR rate, kept
+  as euros of cap per unit of price in `shares-*.json`, so a rate is up to a
+  day old. London's prices are pence (`GBp`) but its caps pounds, and a few
+  London stocks trade in dollars. Yahoo gives no cap for some (FCC, Assa
+  Abloy): theirs is the shares in the last accounts × the price.
+- 1D is from the bars, like the US. Yahoo's own change matched it for 224 of
+  225 (29 Dec 2026); it differs on ex-dividend days, which Yahoo adjusts for.
+- Hours: `Venue::Madrid`, and `Venue::Frankfurt` for Europe.
+
 ## Charts for markets and indices (Dec 2026)
 - `analysis.rs`: one module draws every chart from a `Set` (items biggest
   first, an optional `bench` the items belong to, `parts` when they add up
