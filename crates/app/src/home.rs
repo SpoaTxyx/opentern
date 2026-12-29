@@ -374,15 +374,6 @@ impl HomeNav {
             if find(b, id).is_some_and(|o| o.dest == Dest::RealEstate))
     }
 
-    /// Leaves a block's door for the plain screens, so the mode
-    /// selector goes where it says.
-    pub fn leave_door(&mut self) {
-        self.view = View::Working {
-            block: None,
-            id: "charts",
-        };
-    }
-
     /// The block whose side menu belongs beside the working screen.
     pub fn working_block(&self) -> Option<Block> {
         match self.view {

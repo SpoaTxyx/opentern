@@ -1018,3 +1018,17 @@ three days (`history::update_housing`, thread `housing-update`):
 - The housing series are not in `macro_catalog` (Research's strip
   would list all of them), and only `.YOY` is offered in search.
 - All four allow storing and exporting with attribution.
+
+
+## Official headlines (`data/src/official_news.rs`)
+
+Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read
+by `keep_updated` at launch and every 15 minutes (the CNMV's `ttl`). Only
+the headline, company, topic, time and link are stored, in `official_news`
+in `history.db`, for two years. The CNMV's two company feeds carry only
+the current session, so older days are whatever was stored while the app
+was open; an empty reply is normal, not an error. Its press notes all share
+one link: the `guid` is the key. The ECB's feed mixes press releases,
+speeches and interviews: the address tells them apart. Still:
+`OPENTERN_STILL=research-news`. `News::headlines(n)` gives another page the
+newest few, without the daily buyback notices.
