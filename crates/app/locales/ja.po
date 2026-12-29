@@ -523,6 +523,9 @@ msgstr "口座サイズ"
 msgid "Account size required"
 msgstr "必要口座資金"
 
+msgid "Accounts"
+msgstr "決算"
+
 msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -661,6 +664,9 @@ msgstr "すべて確認済み"
 
 msgid "All exchanges"
 msgstr "すべての取引所"
+
+msgid "All of the US"
+msgstr "米国すべて"
 
 msgid "All sectors (Esc)"
 msgstr "全セクター (Esc)"
@@ -3301,6 +3307,9 @@ msgstr "過去のバーの注文を、その中の小さなバーに従って約
 msgid "Filter"
 msgstr "フィルター"
 
+msgid "Filters"
+msgstr "フィルター"
+
 msgid "Filters in symbol search"
 msgstr "銘柄検索のフィルター"
 
@@ -3457,6 +3466,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "フリーキャッシュフロー"
 
+msgid "Free cash margin"
+msgstr "フリーCFマージン"
+
 msgid "Free cash yield"
 msgstr "フリーキャッシュ利回り"
 
@@ -3603,6 +3615,9 @@ msgstr "金"
 
 msgid "Friday"
 msgstr "金曜日"
+
+msgid "From"
+msgstr "下限"
 
 msgid "From @BotFather"
 msgstr "@BotFather から"
@@ -5230,6 +5245,9 @@ msgstr "変動の中央値"
 msgid "Median max drawdown"
 msgstr "最大ドローダウンの中央値"
 
+msgid "Median of {0}"
+msgstr "{0}社の中央値"
+
 msgid "Memes"
 msgstr "ミーム"
 
@@ -5751,6 +5769,9 @@ msgstr "今回はコインの価格が届きませんでした。1分後にお�
 #, message
 msgid "No company fundamentals for this market."
 msgstr "この市場の企業ファンダメンタルズはありません。"
+
+msgid "No company matches"
+msgstr "該当する企業なし"
 
 msgid "No daily history for this symbol."
 msgstr "この銘柄の日足履歴はありません。"
@@ -8713,6 +8734,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "SECの応答に決算がありません。"
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "SECは応答の前にメールアドレスを求めています。"
 
@@ -8962,6 +8987,9 @@ msgstr "チラデンテス"
 
 msgid "Title"
 msgstr "名称"
+
+msgid "To"
+msgstr "上限"
 
 msgid "Today"
 msgstr "今日"
@@ -10047,6 +10075,9 @@ msgstr "ヤンゴン"
 
 msgid "Year"
 msgstr "年"
+
+msgid "Year to {0}"
+msgstr "{0}までの年度"
 
 msgid "Yearly"
 msgstr "年次"

@@ -523,6 +523,9 @@ msgstr "Kontostorlek"
 msgid "Account size required"
 msgstr "Nödvändig kontostorlek"
 
+msgid "Accounts"
+msgstr "Räkenskaper"
+
 msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -661,6 +664,9 @@ msgstr "Allt är läst"
 
 msgid "All exchanges"
 msgstr "Alla börser"
+
+msgid "All of the US"
+msgstr "Hela USA"
 
 msgid "All sectors (Esc)"
 msgstr "Alla sektorer (Esc)"
@@ -3301,6 +3307,9 @@ msgstr "Fyller order på tidigare staplar längs de mindre staplarna inuti dem, 
 msgid "Filter"
 msgstr "Filter"
 
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Filters in symbol search"
 msgstr "Filter i symbolsökningen"
 
@@ -3457,6 +3466,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "Fritt kassaflöde"
 
+msgid "Free cash margin"
+msgstr "Marginal, fritt kassaflöde"
+
 msgid "Free cash yield"
 msgstr "Fri kassaflödesavkastning"
 
@@ -3603,6 +3615,9 @@ msgstr "fre"
 
 msgid "Friday"
 msgstr "fredag"
+
+msgid "From"
+msgstr "Från"
 
 msgid "From @BotFather"
 msgstr "Från @BotFather"
@@ -5230,6 +5245,9 @@ msgstr "Medianförändring"
 msgid "Median max drawdown"
 msgstr "Median av största nedgång"
 
+msgid "Median of {0}"
+msgstr "Median av {0}"
+
 msgid "Memes"
 msgstr "Memer"
 
@@ -5751,6 +5769,9 @@ msgstr "Inga myntpriser kom den här gången. Försök igen om en minut."
 #, message
 msgid "No company fundamentals for this market."
 msgstr "Inga bolagsfundamenta för den här marknaden."
+
+msgid "No company matches"
+msgstr "Inget bolag matchar"
 
 msgid "No daily history for this symbol."
 msgstr "Ingen daglig historik för symbolen."
@@ -8713,6 +8734,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "New York Feds räntor kunde inte laddas."
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "SEC svarade utan räkenskaper."
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "SEC vill ha en kontaktadress via e-post innan den svarar."
 
@@ -8962,6 +8987,9 @@ msgstr ""
 
 msgid "Title"
 msgstr "Titel"
+
+msgid "To"
+msgstr "Till"
 
 msgid "Today"
 msgstr "Idag"
@@ -10047,6 +10075,9 @@ msgstr "Yangon"
 
 msgid "Year"
 msgstr "År"
+
+msgid "Year to {0}"
+msgstr "År till {0}"
 
 msgid "Yearly"
 msgstr "Årsvis"

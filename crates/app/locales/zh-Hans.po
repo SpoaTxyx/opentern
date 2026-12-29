@@ -523,6 +523,9 @@ msgstr "账户规模"
 msgid "Account size required"
 msgstr "所需账户规模"
 
+msgid "Accounts"
+msgstr "财报"
+
 msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -661,6 +664,9 @@ msgstr "全部已读"
 
 msgid "All exchanges"
 msgstr "全部交易所"
+
+msgid "All of the US"
+msgstr "全美"
 
 msgid "All sectors (Esc)"
 msgstr "所有板块 (Esc)"
@@ -3301,6 +3307,9 @@ msgstr "在历史K线上按照其内部更小的K线成交订单，与 TradingVi
 msgid "Filter"
 msgstr "筛选"
 
+msgid "Filters"
+msgstr "筛选"
+
 msgid "Filters in symbol search"
 msgstr "品种搜索中的筛选"
 
@@ -3457,6 +3466,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "自由现金流"
 
+msgid "Free cash margin"
+msgstr "自由现金流利润率"
+
 msgid "Free cash yield"
 msgstr "自由现金流收益率"
 
@@ -3603,6 +3615,9 @@ msgstr "周五"
 
 msgid "Friday"
 msgstr "星期五"
+
+msgid "From"
+msgstr "从"
 
 msgid "From @BotFather"
 msgstr "来自 @BotFather"
@@ -5230,6 +5245,9 @@ msgstr "涨跌中位数"
 msgid "Median max drawdown"
 msgstr "最大回撤中位数"
 
+msgid "Median of {0}"
+msgstr "{0}家的中位数"
+
 msgid "Memes"
 msgstr "模因币"
 
@@ -5751,6 +5769,9 @@ msgstr "这次未收到币价，请一分钟后重试。"
 #, message
 msgid "No company fundamentals for this market."
 msgstr "此市场没有公司基本面数据。"
+
+msgid "No company matches"
+msgstr "没有符合的公司"
 
 msgid "No daily history for this symbol."
 msgstr "此品种没有日线历史。"
@@ -8713,6 +8734,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "未能加载纽约联储的利率。"
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "SEC的答复中没有财报。"
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "SEC 要求先提供联系邮箱才会响应。"
 
@@ -8962,6 +8987,9 @@ msgstr "蒂拉登特斯日"
 
 msgid "Title"
 msgstr "标题"
+
+msgid "To"
+msgstr "到"
 
 msgid "Today"
 msgstr "今天"
@@ -10047,6 +10075,9 @@ msgstr "仰光"
 
 msgid "Year"
 msgstr "年"
+
+msgid "Year to {0}"
+msgstr "截至{0}的年度"
 
 msgid "Yearly"
 msgstr "每年"

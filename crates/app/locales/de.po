@@ -523,6 +523,9 @@ msgstr "Kontogröße"
 msgid "Account size required"
 msgstr "Benötigte Kontogröße"
 
+msgid "Accounts"
+msgstr "Abschlüsse"
+
 msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -661,6 +664,9 @@ msgstr "Alles erledigt"
 
 msgid "All exchanges"
 msgstr "Alle Börsen"
+
+msgid "All of the US"
+msgstr "Alle US-Firmen"
 
 msgid "All sectors (Esc)"
 msgstr "Alle Sektoren (Esc)"
@@ -3301,6 +3307,9 @@ msgstr "Führt Orders auf vergangenen Kerzen entlang der kleineren Kerzen darin 
 msgid "Filter"
 msgstr "Filter"
 
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Filters in symbol search"
 msgstr "Filter in der Symbolsuche"
 
@@ -3457,6 +3466,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "Freier Cashflow"
 
+msgid "Free cash margin"
+msgstr "Free-Cashflow-Marge"
+
 msgid "Free cash yield"
 msgstr "Freie Cashflow-Rendite"
 
@@ -3603,6 +3615,9 @@ msgstr "Fr"
 
 msgid "Friday"
 msgstr "Freitag"
+
+msgid "From"
+msgstr "Von"
 
 msgid "From @BotFather"
 msgstr "Von @BotFather"
@@ -5230,6 +5245,9 @@ msgstr "Mediane Änderung"
 msgid "Median max drawdown"
 msgstr "Median des max. Drawdowns"
 
+msgid "Median of {0}"
+msgstr "Median von {0}"
+
 msgid "Memes"
 msgstr "Memes"
 
@@ -5751,6 +5769,9 @@ msgstr "Diesmal kamen keine Coin-Kurse. Versuche es in einer Minute erneut."
 #, message
 msgid "No company fundamentals for this market."
 msgstr "Keine Fundamentaldaten für diesen Markt."
+
+msgid "No company matches"
+msgstr "Keine Firma passt"
 
 msgid "No daily history for this symbol."
 msgstr "Keine Tageshistorie für dieses Symbol."
@@ -8713,6 +8734,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "Die Sätze der New York Fed wurden nicht geladen."
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "Die SEC antwortete ohne Abschlüsse."
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "Die SEC verlangt eine Kontakt-E-Mail, bevor sie antwortet."
 
@@ -8962,6 +8987,9 @@ msgstr ""
 
 msgid "Title"
 msgstr "Titel"
+
+msgid "To"
+msgstr "Bis"
 
 msgid "Today"
 msgstr "Heute"
@@ -10047,6 +10075,9 @@ msgstr "Rangun"
 
 msgid "Year"
 msgstr "Jahr"
+
+msgid "Year to {0}"
+msgstr "Jahr bis {0}"
 
 msgid "Yearly"
 msgstr "Jährlich"

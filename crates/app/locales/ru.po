@@ -523,6 +523,9 @@ msgstr "Размер счёта"
 msgid "Account size required"
 msgstr "Необходимый размер счёта"
 
+msgid "Accounts"
+msgstr "Отчётность"
+
 msgid "Accounts of US listed companies: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -661,6 +664,9 @@ msgstr "Всё прочитано"
 
 msgid "All exchanges"
 msgstr "Все биржи"
+
+msgid "All of the US"
+msgstr "Все США"
 
 msgid "All sectors (Esc)"
 msgstr "Все секторы (Esc)"
@@ -3301,6 +3307,9 @@ msgstr "Исполняет ордера на прошлых барах по ме
 msgid "Filter"
 msgstr "Фильтр"
 
+msgid "Filters"
+msgstr "Фильтры"
+
 msgid "Filters in symbol search"
 msgstr "Фильтры в поиске символа"
 
@@ -3457,6 +3466,9 @@ msgstr ""
 msgid "Free cash flow"
 msgstr "Свободный денежный поток"
 
+msgid "Free cash margin"
+msgstr "Маржа свободного потока"
+
 msgid "Free cash yield"
 msgstr "Доходность свободного потока"
 
@@ -3603,6 +3615,9 @@ msgstr "пт"
 
 msgid "Friday"
 msgstr "пятница"
+
+msgid "From"
+msgstr "От"
 
 msgid "From @BotFather"
 msgstr "От @BotFather"
@@ -5230,6 +5245,9 @@ msgstr "Медианное изменение"
 msgid "Median max drawdown"
 msgstr "Медианная макс. просадка"
 
+msgid "Median of {0}"
+msgstr "Медиана из {0}"
+
 msgid "Memes"
 msgstr "Мемы"
 
@@ -5751,6 +5769,9 @@ msgstr "Цены монет сейчас не пришли. Попробуйте
 #, message
 msgid "No company fundamentals for this market."
 msgstr "Для этого рынка нет фундаментальных данных."
+
+msgid "No company matches"
+msgstr "Нет подходящих компаний"
 
 msgid "No daily history for this symbol."
 msgstr "Нет дневной истории по этому символу."
@@ -8713,6 +8734,10 @@ msgid "The New York Fed's rates didn't load."
 msgstr "Не удалось загрузить ставки ФРБ Нью-Йорка."
 
 #, message
+msgid "The SEC answered with no accounts."
+msgstr "SEC ответила без отчётности."
+
+#, message
 msgid "The SEC asks for a contact email before it answers."
 msgstr "SEC просит контактный email, прежде чем ответить."
 
@@ -8962,6 +8987,9 @@ msgstr "Тирадентис"
 
 msgid "Title"
 msgstr "Заголовок"
+
+msgid "To"
+msgstr "До"
 
 msgid "Today"
 msgstr "Сегодня"
@@ -10047,6 +10075,9 @@ msgstr "Янгон"
 
 msgid "Year"
 msgstr "Год"
+
+msgid "Year to {0}"
+msgstr "Год по {0}"
 
 msgid "Yearly"
 msgstr "Годовой"
