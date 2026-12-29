@@ -173,6 +173,9 @@ msgstr "3か月リターン"
 msgid "50 SMA"
 msgstr "50 SMA"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52週高値 {0} · 安値 {1}"
+
 msgid "6M return"
 msgstr "6か月リターン"
 
@@ -993,6 +996,9 @@ msgstr "ブラジル市場"
 msgid "Brazilian stocks"
 msgstr "ブラジル株"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "市場の広がり · {0} · {1}（ローカル近似）"
+
 msgid "Bring forward"
 msgstr "前面へ移動"
 
@@ -1521,6 +1527,9 @@ msgstr "銘柄を比較"
 
 msgid "Completions in the Script Editor"
 msgstr "スクリプトエディターの入力補完"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "このコンピューターで、マップ用に読み込み済みの {0} 銘柄から計算しました（{1}）。上昇・下落・中央値は選択した期間を使い、移動平均と52週高値/安値は各銘柄の保存済み日足終値を使います。このユニバースのみが対象で全上場銘柄ではないため、公式の騰落レシオではありません。"
 
 msgid "Confirm inputs"
 msgstr "入力を確認"
@@ -8048,6 +8057,9 @@ msgstr "例: Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "例: スイング設定"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "等加重 {0} 対 サイズ加重 {1}"
+
 msgid "from"
 msgstr "開始"
 
@@ -8095,6 +8107,9 @@ msgstr "対数"
 
 msgid "low"
 msgstr "安値"
+
+msgid "median {0}"
+msgstr "中央値 {0}"
 
 msgid "now"
 msgstr "今"
@@ -8185,8 +8200,14 @@ msgstr "{0}日"
 msgid "{0} dividend"
 msgstr "{0} 配当"
 
+msgid "{0} down"
+msgstr "下落 {0}"
+
 msgid "{0} earnings"
 msgstr "{0} 決算"
+
+msgid "{0} flat"
+msgstr "横ばい {0}"
 
 msgid "{0} h {1} min"
 msgstr "{0}時間{1}分"
@@ -8238,6 +8259,9 @@ msgstr "{took}で{0}銘柄。"
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took}で{0}銘柄、{1}銘柄は実行できませんでした。"
 
+msgid "{0} up"
+msgstr "上昇 {0}"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{took}で{0}期間。"
@@ -8258,6 +8282,15 @@ msgstr "{0} · {1}銘柄"
 
 msgid "{0} — properties"
 msgstr "{0} — プロパティ"
+
+msgid "{0}% above SMA200"
+msgstr "SMA200超え {0}%"
+
+msgid "{0}% above SMA50"
+msgstr "SMA50超え {0}%"
+
+msgid "{0}% advancing"
+msgstr "上昇 {0}%"
 
 msgid "{0}% of equity"
 msgstr "資産の{0}%"

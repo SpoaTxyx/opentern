@@ -130,6 +130,21 @@
   y la ficha de Blockworks actualizada. Las puertas
   Opciones y Derivados del menú pasan a parciales.
 
+- **Amplitud de mercado local en Investigación**: bajo la
+  cabecera del mapa, una línea con subidas/bajadas/sin cambio,
+  porcentaje que avanza, mediana, equiponderado frente a
+  ponderado por tamaño, porcentaje sobre la media de 50 y 200
+  sesiones y máximos/mínimos de 52 semanas, para el periodo
+  elegido (1D…1Y) y el universo del mapa (S&P 500, NIFTY 500 o
+  principales criptomonedas). Se calcula en el propio ordenador
+  desde los miembros y cierres diarios que el mapa ya ha
+  cargado: no se pide nada más a ninguna fuente y no cuesta
+  nada. Es una aproximación sobre ese universo, etiquetada como
+  tal en pantalla y en su tooltip con la procedencia de los
+  precios, no la línea oficial de avances/descensos de la bolsa.
+  La ficha «Local breadth» del catálogo de proveedores pasa de
+  prevista a implementada.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

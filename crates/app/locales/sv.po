@@ -173,6 +173,9 @@ msgstr "Avkastning 3M"
 msgid "50 SMA"
 msgstr "SMA 50"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52-veckors högsta {0} · lägsta {1}"
+
 msgid "6M return"
 msgstr "Avkastning 6M"
 
@@ -993,6 +996,9 @@ msgstr "Brasilianska marknader"
 msgid "Brazilian stocks"
 msgstr "Brasilianska aktier"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "Marknadsbredd · {0} · {1} (lokal approximation)"
+
 msgid "Bring forward"
 msgstr "Flytta framåt"
 
@@ -1521,6 +1527,9 @@ msgstr "Jämför symbol"
 
 msgid "Completions in the Script Editor"
 msgstr "Kodförslag i Skriptredigeraren"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "Beräknat på den här datorn från de {0} medlemmar som redan laddats för kartan ({1}). Uppgångar, nedgångar och medianen använder den valda perioden; medelvärdena och 52-veckors högsta/lägsta använder de sparade dagliga stängningarna för varje medlem. Det täcker bara detta universum, inte alla noterade aktier, så det är inte den officiella advance/decline-linjen."
 
 msgid "Confirm inputs"
 msgstr "Bekräfta inmatningar"
@@ -8048,6 +8057,9 @@ msgstr "t.ex. Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "t.ex. Swingupplägg"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "likaviktat {0} mot storleksviktat {1}"
+
 msgid "from"
 msgstr "från"
 
@@ -8095,6 +8107,9 @@ msgstr "log"
 
 msgid "low"
 msgstr "lägsta"
+
+msgid "median {0}"
+msgstr "median {0}"
 
 msgid "now"
 msgstr "nu"
@@ -8185,8 +8200,14 @@ msgstr "{0} dagar"
 msgid "{0} dividend"
 msgstr "Utdelning {0}"
 
+msgid "{0} down"
+msgstr "{0} ned"
+
 msgid "{0} earnings"
 msgstr "{0}-rapport"
+
+msgid "{0} flat"
+msgstr "{0} oförändrade"
 
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
@@ -8238,6 +8259,9 @@ msgstr "{0} symboler på {took}."
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} symboler på {took}; {1} kunde inte köras."
 
+msgid "{0} up"
+msgstr "{0} upp"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{0} fönster på {took}."
@@ -8258,6 +8282,15 @@ msgstr "{0} · {1} symboler"
 
 msgid "{0} — properties"
 msgstr "{0} — egenskaper"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% över SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% över SMA50"
+
+msgid "{0}% advancing"
+msgstr "{0}% stiger"
 
 msgid "{0}% of equity"
 msgstr "{0} % av kapitalet"

@@ -173,6 +173,9 @@ msgstr "3M-Rendite"
 msgid "50 SMA"
 msgstr "SMA 50"
 
+msgid "52-week highs {0} · lows {1}"
+msgstr "52-Wochen-Hochs {0} · Tiefs {1}"
+
 msgid "6M return"
 msgstr "6M-Rendite"
 
@@ -993,6 +996,9 @@ msgstr "Brasilianische Märkte"
 msgid "Brazilian stocks"
 msgstr "Brasilianische Aktien"
 
+msgid "Breadth · {0} · {1} (local approximation)"
+msgstr "Marktbreite · {0} · {1} (lokale Näherung)"
+
 msgid "Bring forward"
 msgstr "Eine Ebene nach vorne"
 
@@ -1521,6 +1527,9 @@ msgstr "Symbol vergleichen"
 
 msgid "Completions in the Script Editor"
 msgstr "Vervollständigung im Skript-Editor"
+
+msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
+msgstr "Auf diesem Computer aus den {0} bereits für die Karte geladenen Mitgliedern berechnet ({1}). Steigende, fallende und der Median nutzen den gewählten Zeitraum; die Durchschnitte und 52-Wochen-Hochs/Tiefs nutzen die gespeicherten Tagesschlüsse jedes Mitglieds. Es deckt nur dieses Universum ab, nicht alle börsennotierten Aktien, also ist es nicht die offizielle Advance/Decline-Linie."
 
 msgid "Confirm inputs"
 msgstr "Eingaben bestätigen"
@@ -8048,6 +8057,9 @@ msgstr "z. B. Nifty Auto"
 msgid "e.g. Swing setup"
 msgstr "z. B. Swing-Setup"
 
+msgid "equal-weighted {0} vs size-weighted {1}"
+msgstr "gleichgewichtet {0} gegen größen gewichtet {1}"
+
 msgid "from"
 msgstr "von"
 
@@ -8095,6 +8107,9 @@ msgstr "log"
 
 msgid "low"
 msgstr "Tief"
+
+msgid "median {0}"
+msgstr "Median {0}"
 
 msgid "now"
 msgstr "jetzt"
@@ -8185,8 +8200,14 @@ msgstr "{0} Tage"
 msgid "{0} dividend"
 msgstr "{0}-Dividende"
 
+msgid "{0} down"
+msgstr "{0} fallen"
+
 msgid "{0} earnings"
 msgstr "{0}-Quartalszahlen"
+
+msgid "{0} flat"
+msgstr "{0} unverändert"
 
 msgid "{0} h {1} min"
 msgstr "{0} Std. {1} Min."
@@ -8238,6 +8259,9 @@ msgstr "{0} Symbole in {took}."
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} Symbole in {took}; {1} ließen sich nicht ausführen."
 
+msgid "{0} up"
+msgstr "{0} steigen"
+
 #, message
 msgid "{0} windows in {took}."
 msgstr "{0} Fenster in {took}."
@@ -8258,6 +8282,15 @@ msgstr "{0} · {1} Symbole"
 
 msgid "{0} — properties"
 msgstr "{0} — Eigenschaften"
+
+msgid "{0}% above SMA200"
+msgstr "{0}% über SMA200"
+
+msgid "{0}% above SMA50"
+msgstr "{0}% über SMA50"
+
+msgid "{0}% advancing"
+msgstr "{0}% steigen"
 
 msgid "{0}% of equity"
 msgstr "{0} % des Kapitals"
