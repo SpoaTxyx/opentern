@@ -11,6 +11,7 @@ use crate::app::App;
 use crate::i18n::{nt, tr, trf, trm};
 use crate::icons::ph;
 use crate::motion::{self, lerp_color, with_alpha};
+use crate::research::Page;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, Color32, CornerRadius, Id, Layout, Pos2, Rect, Sense, Stroke, Ui, pos2, vec2};
@@ -24,21 +25,10 @@ const REFRESH: Duration = Duration::from_secs(180);
 const RETRY: Duration = Duration::from_secs(30);
 /// Prices between boards, while the market trades (`Request::OverviewPrices`).
 const PRICES: Duration = Duration::from_secs(30);
-const HEADER_H: f32 = 44.0;
+pub(crate) const HEADER_H: f32 = 44.0;
 const SECTOR_H: f32 = 18.0;
 /// Space kept for the scrollbar when the map scrolls.
 const SCROLL_GAP: f32 = 14.0;
-
-/// Where the background SEC lookup leaves its result.
-/// One macro panel row: label, series identity and plain name (for its
-/// alert bell), and the latest reading (date, value, previous period's
-/// value) when the local database has it.
-type MacroRow = (String, String, String, Option<(String, f64, Option<f64>)>);
-
-type SecSlot = std::sync::Arc<std::sync::Mutex<Option<(String, Result<opentern_data::sec::CompanyFacts, String>)>>>;
-
-/// Where the background Fiscal Data auctions lookup leaves its result.
-type AuctionsSlot = std::sync::Arc<std::sync::Mutex<Option<Result<Vec<opentern_data::fiscaldata::Auction>, String>>>>;
 
 #[derive(Default)]
 pub struct Overview {
@@ -72,32 +62,13 @@ pub struct Overview {
     /// Where last frame drew each tile (symbol id) and sector title, and
     /// the top bar's mode selector (tests click them).
     pub(crate) drawn: std::cell::RefCell<Drawn>,
-    /// Latest macro readings from the local history database, and when
-    /// they were read (refreshed while Research shows).
-    macro_rows: Vec<MacroRow>,
-    /// Europe macro rows (ECB, Eurostat, INE, BdE), read with the US ones.
-    europe_rows: Vec<MacroRow>,
-    /// Upcoming US release dates from the local calendar.
-    releases: Vec<opentern_data::fred::Release>,
-    /// The Treasury curve's latest points, read with the macro rows.
-    curve: Vec<opentern_data::history::CurvePoint>,
-    macro_at: Option<Instant>,
-    /// SEC EDGAR facts for the chart's US symbol, fetched in the
-    /// background: (ticker, result) once it lands.
-    sec: SecSlot,
-    sec_asked: Option<String>,
-    /// Latest settled Treasury auctions from Fiscal Data,
-    /// fetched once per run in the background for the bonds
-    /// column. Display only; nothing is stored.
-    auctions: AuctionsSlot,
-    auctions_asked: bool,
 }
 
 #[derive(Default)]
 pub(crate) struct Drawn {
     pub tiles: Vec<(String, Rect)>,
     pub sectors: Vec<(String, Rect)>,
-    pub mode: Vec<(crate::shell::Mode, Rect)>,
+    pub sections: Vec<(crate::shell::Section, Rect)>,
 }
 
 impl Overview {
@@ -171,7 +142,7 @@ pub fn fill(t: &Theme, change: f64, period: Period) -> Color32 {
 }
 
 /// White on dark fills, the theme's text on light ones.
-fn ink(t: &Theme, fill: Color32) -> Color32 {
+pub(crate) fn ink(t: &Theme, fill: Color32) -> Color32 {
     let l = 0.2126 * fill.r() as f32 + 0.7152 * fill.g() as f32 + 0.0722 * fill.b() as f32;
     if l > 200.0 { t.text } else { Color32::WHITE }
 }
@@ -208,7 +179,7 @@ pub fn money(v: f64, currency: &str, market: Market) -> String {
     format!("{sign}{n}")
 }
 
-fn price(v: f64) -> String {
+pub(crate) fn price(v: f64) -> String {
     let d = if v >= 1.0 {
         2
     } else if v >= 0.01 {
@@ -614,8 +585,7 @@ impl App {
         child.set_clip_rect(head.intersect(ui.clip_rect()));
         self.overview_header(&mut child, t);
         // Breadth over the board's universe, under the header, once
-        // a board has loaded; the macro/SEC strip keeps the bottom
-        // of Research and the map takes the rest.
+        // a board has loaded; the map takes the rest.
         let breadth_h = if self.overview.boards.contains_key(&self.overview.market) {
             24.0
         } else {
@@ -636,18 +606,10 @@ impl App {
                 breadth_strip(&mut c, t, board, self.overview.period);
             }
         }
-        let strip_h = if area.height() > 520.0 { 140.0 } else { 0.0 };
         let map = Rect::from_min_max(
             pos2(area.left() + 8.0, head.bottom() + breadth_h),
-            pos2(area.right() - 8.0, area.bottom() - 8.0 - strip_h),
+            pos2(area.right() - 8.0, area.bottom() - 8.0),
         );
-        if strip_h > 0.0 {
-            let strip = Rect::from_min_max(
-                pos2(area.left() + 8.0, area.bottom() - strip_h),
-                area.max - vec2(8.0, 8.0),
-            );
-            self.macro_sec_strip(ui, t, strip);
-        }
         if map.width() < 40.0 || map.height() < 40.0 {
             return;
         }
@@ -660,9 +622,7 @@ impl App {
                     w::empty_state(&mut c, t, ph::CLOUD_SLASH, &trm(&e));
                     c.vertical_centered(|ui| {
                         if w::secondary(ui, tr("Try again")).clicked() {
-                            self.overview.errors.remove(&m);
-                            self.overview.failed.remove(&m);
-                            self.overview_fetch(m);
+                            self.overview_retry(m);
                         }
                     });
                 }
@@ -672,7 +632,8 @@ impl App {
             }
             return;
         };
-        if let Some(chart) = self.overview.chart {
+        if self.research.page == Page::Charts {
+            let chart = self.overview.chart.unwrap_or(Chart::All);
             let set = self.market_set(&board);
             let mut c = ui.new_child(egui::UiBuilder::new().max_rect(map.shrink2(vec2(4.0, 0.0))));
             c.set_clip_rect(map.intersect(ui.clip_rect()));
@@ -680,7 +641,7 @@ impl App {
             match analysis::show(&mut c, t, &set, chart, period, &mut self.overview.charts) {
                 Some(analysis::Out::Chart(c)) => {
                     self.overview.chart = Some(c);
-                    self.overview.from_all = true;
+                    self.overview.from_all = chart == Chart::All;
                     self.save_overview();
                 }
                 Some(analysis::Out::Open(key)) => match board.members.iter().find(|m| m.symbol.id == key) {
@@ -695,473 +656,43 @@ impl App {
                 Click::Sector(s) => self.overview.sector = Some(s),
             }
         }
-        // Esc: out of a sector, then out of the overview.
-        if self.modal.is_none()
-            && ui.input(|i| i.key_pressed(egui::Key::Escape))
-            && self.overview.sector.take().is_none()
+    }
+
+    /// Esc in Research: out of a sector, back to every chart, back to the
+    /// front page, then out to the charts.
+    pub(crate) fn research_escape(&mut self, ui: &Ui) {
+        if self.modal.is_some()
+            || ui.ctx().memory(|m| m.focused().is_some())
+            || !ui.input(|i| i.key_pressed(egui::Key::Escape))
         {
-            // A chart opened from All goes back to All; else out.
-            if self.overview.from_all && self.overview.chart.is_some_and(|c| c != Chart::All) {
-                self.overview.chart = Some(Chart::All);
-                self.overview.from_all = false;
-                self.save_overview();
-            } else {
-                self.set_overview(false);
-            }
+            return;
+        }
+        let page = self.research.page;
+        let zooms = matches!(page, Page::Table | Page::Charts | Page::Map);
+        if zooms && self.overview.sector.take().is_some() {
+            return;
+        }
+        if page == Page::Charts && self.overview.from_all && self.overview.chart.is_some_and(|c| c != Chart::All) {
+            self.overview.chart = Some(Chart::All);
+            self.overview.from_all = false;
+            self.save_overview();
+        } else if page == Page::World && self.front.chart.take().is_some() {
+        } else if page == Page::Front {
+            self.set_overview(false);
+        } else {
+            self.research.page = Page::Front;
         }
     }
 
-    /// US macro (the FRED catalogue's latest readings, from the local
-    /// history database) and SEC EDGAR facts for the chart's symbol.
-    /// Local reads only on this thread; SEC fetches in the background.
-    fn macro_sec_strip(&mut self, ui: &mut Ui, t: &Theme, area: Rect) {
-        if self
-            .overview
-            .macro_at
-            .is_none_or(|at| at.elapsed() > Duration::from_secs(60))
-        {
-            self.overview.macro_at = Some(Instant::now());
-            let history = opentern_data::history::History::open().ok();
-            self.overview.curve = history.as_ref().map(|h| h.yield_curve()).unwrap_or_default();
-            let row = |i: &opentern_core::instrument::Instrument| {
-                // FRED series store under their bare id; Europe under
-                // the full symbol.
-                let key = i.id.trim_start_matches("FRED:").to_string();
-                let latest = history.as_ref().and_then(|h| {
-                    h.latest(&key).map(|o| {
-                        let prev = h.previous(&key).map(|p| p.value);
-                        (o.date, o.value, prev)
-                    })
-                });
-                (format!("{} ({})", i.name, i.id), i.id.clone(), i.name.clone(), latest)
-            };
-            let catalog = opentern_data::registry::macro_catalog();
-            self.overview.macro_rows = catalog.iter().filter(|i| i.id.starts_with("FRED:")).map(&row).collect();
-            self.overview.europe_rows = catalog
-                .iter()
-                .filter(|i| !i.id.starts_with("FRED:"))
-                .map(&row)
-                .collect();
-            let today = opentern_data::history::today_utc(opentern_data::provider_now_ms());
-            self.overview.releases = history
-                .as_ref()
-                .map(|h| h.upcoming_releases(&today, 6))
-                .unwrap_or_default();
-        }
-        // SEC facts for a US symbol, once per ticker.
-        let sym = self.chart.symbol.clone();
-        let us = matches!(sym.exchange(), "NASDAQ" | "NYSE" | "AMEX");
-        if us && self.overview.sec_asked.as_deref() != Some(sym.ticker()) && !self.demo {
-            self.overview.sec_asked = Some(sym.ticker().to_string());
-            let (out, ticker) = (self.overview.sec.clone(), sym.ticker().to_string());
-            let _ = std::thread::Builder::new().name("sec-edgar".into()).spawn(move || {
-                let r = opentern_data::sec::lookup(&ticker).map_err(|e| e.to_string());
-                *out.lock().unwrap_or_else(|e| e.into_inner()) = Some((ticker, r));
-            });
-        }
-        // Recent Treasury auctions, once per run.
-        if !self.overview.auctions_asked && !self.demo {
-            self.overview.auctions_asked = true;
-            let out = self.overview.auctions.clone();
-            let _ = std::thread::Builder::new()
-                .name("fiscaldata-auctions".into())
-                .spawn(move || {
-                    let today = opentern_data::history::today_utc(opentern_data::provider_now_ms());
-                    let r = opentern_data::fiscaldata::fetch_recent_auctions(&today).map_err(|e| e.to_string());
-                    *out.lock().unwrap_or_else(|e| e.into_inner()) = Some(r);
-                });
-        }
-        // A macro row's bell, acted on after drawing (the rows borrow
-        // the overview while they draw).
-        let mut bell: Option<(String, String, Option<f64>)> = None;
-        // A scheduled event's bell: (event id, label, source).
-        let mut event_bell: Option<(String, String, String)> = None;
-        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
-        c.set_clip_rect(area.intersect(ui.clip_rect()));
-        c.horizontal_top(|ui| {
-            ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.30);
-                ui.label(
-                    egui::RichText::new(tr("US macro · FRED (official releases)"))
-                        .font(theme::medium(12.5))
-                        .color(t.text2),
-                );
-                let have = self.overview.macro_rows.iter().any(|(_, _, _, v)| v.is_some());
-                if !have {
-                    ui.label(
-                        egui::RichText::new(tr(
-                            "Add your free FRED key in Settings \u{2192} Data providers and the app will keep this database updated by itself.",
-                        ))
-                        .color(t.text3)
-                        .size(11.5),
-                    );
-                } else {
-                    egui::ScrollArea::vertical().max_height(area.height() - 24.0).show(ui, |ui| {
-                        for (name, id, label, latest) in &self.overview.macro_rows {
-                            if let Some((date, value, prev)) = latest {
-                                // Change vs the previous reading, in
-                                // the series' own units (points for
-                                // rates, jobs for payrolls…).
-                                let delta = prev
-                                    .map(|p| {
-                                        let d = value - p;
-                                        let arrow = if d > 0.0 { "\u{25b2}" } else if d < 0.0 { "\u{25bc}" } else { "=" };
-                                        format!("  {arrow} {d:+.2}")
-                                    })
-                                    .unwrap_or_default();
-                                ui.horizontal(|ui| {
-                                    ui.spacing_mut().item_spacing.x = 2.0;
-                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this data"), false, 18.0)
-                                        .clicked()
-                                    {
-                                        bell = Some((id.clone(), label.clone(), Some(*value)));
-                                    }
-                                    ui.label(
-                                        egui::RichText::new(format!("{name}: {value:.2}{delta} ({date})"))
-                                            .color(t.text3)
-                                            .size(11.5),
-                                    );
-                                });
-                            }
-                        }
-                    });
-                }
-            });
-            ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.30);
-                ui.label(
-                    egui::RichText::new(tr("Europe macro · ECB, Eurostat, INE and Banco de España (no key)"))
-                        .font(theme::medium(12.5))
-                        .color(t.text2),
-                );
-                let have_eu = self.overview.europe_rows.iter().any(|(_, _, _, v)| v.is_some());
-                egui::ScrollArea::vertical()
-                    .id_salt("europe-macro")
-                    .max_height(area.height() - 24.0)
-                    .show(ui, |ui| {
-                        if !have_eu {
-                            ui.label(
-                                egui::RichText::new(tr(
-                                    "Downloads by itself into the local database; no key needed.",
-                                ))
-                                .color(t.text3)
-                                .size(11.5),
-                            );
-                        }
-                        for (name, id, label, latest) in &self.overview.europe_rows {
-                            if let Some((date, value, prev)) = latest {
-                                let delta = prev
-                                    .map(|p| {
-                                        let d = value - p;
-                                        let arrow = if d > 0.0 {
-                                            "\u{25b2}"
-                                        } else if d < 0.0 {
-                                            "\u{25bc}"
-                                        } else {
-                                            "="
-                                        };
-                                        format!("  {arrow} {d:+.2}")
-                                    })
-                                    .unwrap_or_default();
-                                ui.horizontal(|ui| {
-                                    ui.spacing_mut().item_spacing.x = 2.0;
-                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this data"), false, 18.0)
-                                        .clicked()
-                                    {
-                                        bell = Some((id.clone(), label.clone(), Some(*value)));
-                                    }
-                                    ui.label(
-                                        egui::RichText::new(format!(
-                                            "{name}: {value:.2}{delta} ({date})"
-                                        ))
-                                        .color(t.text3)
-                                        .size(11.5),
-                                    );
-                                });
-                            }
-                        }
-                        // Scheduled macro events at their officially
-                        // published time, in the user's timezone, with
-                        // a bell for a notice before, at or after.
-                        ui.add_space(6.0);
-                        ui.label(
-                            egui::RichText::new(tr("Scheduled macro events"))
-                                .font(theme::medium(12.0))
-                                .color(t.text2),
-                        );
-                        for (kind, occurrence) in
-                            crate::macro_events::upcoming(crate::alerts::now_ms(), 4)
-                        {
-                            ui.horizontal(|ui| {
-                                ui.spacing_mut().item_spacing.x = 2.0;
-                                if w::tool_button(ui, t, ph::BELL, tr("Alert on this event"), false, 18.0)
-                                    .clicked()
-                                {
-                                    event_bell = Some((
-                                        kind.id.to_string(),
-                                        kind.label.to_string(),
-                                        kind.source.to_string(),
-                                    ));
-                                }
-                                ui.label(
-                                    egui::RichText::new(format!(
-                                        "{} · {}",
-                                        crate::macro_events::label_text(kind.id, kind.label),
-                                        crate::macro_events::when_text(&occurrence)
-                                    ))
-                                    .color(t.text3)
-                                    .size(11.5),
-                                )
-                                .on_hover_text(format!(
-                                    "{} · {}",
-                                    kind.source,
-                                    crate::macro_events::note_text(kind.id)
-                                ));
-                            });
-                        }
-                        if !self.overview.releases.is_empty() {
-                            ui.add_space(4.0);
-                            ui.label(
-                                egui::RichText::new(tr("Upcoming US releases · FRED calendar"))
-                                    .font(theme::medium(12.0))
-                                    .color(t.text2),
-                            );
-                            ui.label(
-                                egui::RichText::new(tr("FRED gives the date only, no hour."))
-                                    .color(t.text3)
-                                    .size(11.0),
-                            );
-                            for r in &self.overview.releases {
-                                ui.horizontal(|ui| {
-                                    ui.spacing_mut().item_spacing.x = 2.0;
-                                    if w::tool_button(ui, t, ph::BELL, tr("Alert on this event"), false, 18.0)
-                                        .clicked()
-                                    {
-                                        event_bell = Some((
-                                            format!("FRED:{}", r.name),
-                                            r.name.clone(),
-                                            "FRED calendar".to_string(),
-                                        ));
-                                    }
-                                    ui.label(
-                                        egui::RichText::new(format!("{} · {}", r.date, r.name))
-                                            .color(t.text3)
-                                            .size(11.5),
-                                    );
-                                });
-                            }
-                        }
-                    });
-            });
-            ui.vertical(|ui| {
-                ui.set_width(area.width() * 0.18);
-                ui.label(
-                    egui::RichText::new(tr("US Treasury yield curve · FRED (H.15)"))
-                        .font(theme::medium(12.5))
-                        .color(t.text2),
-                );
-                let curve = &self.overview.curve;
-                if curve.len() < 2 {
-                    ui.label(
-                        egui::RichText::new(tr("Fills in once the FRED database updates."))
-                            .color(t.text3)
-                            .size(11.5),
-                    );
-                } else {
-                    // Mini curve: tenor on x (log-ish spacing by years),
-                    // yield on y, each point labelled with its value.
-                    let (rect, _) = ui.allocate_exact_size(
-                        vec2(ui.available_width(), area.height() - 52.0),
-                        Sense::hover(),
-                    );
-                    let painter = ui.painter_at(rect);
-                    let (mut lo, mut hi) = (f64::MAX, f64::MIN);
-                    for p in curve {
-                        lo = lo.min(p.value);
-                        hi = hi.max(p.value);
-                    }
-                    if hi - lo < 0.2 {
-                        hi += 0.1;
-                        lo -= 0.1;
-                    }
-                    let x = |years: f32| {
-                        rect.left() + 14.0
-                            + (rect.width() - 28.0) * (years.ln() - 0.25f32.ln()) / (30.0f32.ln() - 0.25f32.ln())
-                    };
-                    let y = |v: f64| {
-                        rect.bottom() - 14.0 - (rect.height() - 28.0) * ((v - lo) / (hi - lo)) as f32
-                    };
-                    let pts: Vec<Pos2> = curve.iter().map(|p| pos2(x(p.years), y(p.value))).collect();
-                    painter.add(egui::Shape::line(pts.clone(), Stroke::new(1.6, t.accent)));
-                    for (p, at) in curve.iter().zip(&pts) {
-                        painter.circle_filled(*at, 2.6, t.accent);
-                        painter.text(
-                            pos2(at.x, rect.bottom() - 2.0),
-                            Align2::CENTER_BOTTOM,
-                            p.label,
-                            theme::medium(10.0),
-                            t.text3,
-                        );
-                        painter.text(
-                            pos2(at.x, at.y - 5.0),
-                            Align2::CENTER_BOTTOM,
-                            format!("{:.2}", p.value),
-                            theme::medium(10.0),
-                            t.text2,
-                        );
-                    }
-                    let date = curve.iter().map(|p| p.date.as_str()).max().unwrap_or_default();
-                    let inverted = opentern_data::history::curve_inverted(curve);
-                    ui.label(
-                        egui::RichText::new(if inverted {
-                            trf!("Inverted curve · {date}", date = date)
-                        } else {
-                            trf!("Latest release · {date}", date = date)
-                        })
-                        .color(if inverted { t.warn } else { t.text3 })
-                        .size(11.5),
-                    );
-                }
-                ui.add_space(6.0);
-                ui.label(
-                    egui::RichText::new(tr(
-                        "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here.",
-                    ))
-                    .color(t.text3)
-                    .size(11.0),
-                );
-                ui.label(
-                    egui::RichText::new(tr(
-                        "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes).",
-                    ))
-                    .color(t.text3)
-                    .size(11.0),
-                );
-                ui.hyperlink_to(
-                    tr("Open CME FedWatch by hand"),
-                    "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
-                );
-                ui.add_space(6.0);
-                ui.label(
-                    egui::RichText::new(tr("Recent Treasury auctions · Fiscal Data"))
-                        .font(theme::medium(12.5))
-                        .color(t.text2),
-                );
-                let auctions = self
-                    .overview
-                    .auctions
-                    .lock()
-                    .unwrap_or_else(|e| e.into_inner())
-                    .clone();
-                match auctions {
-                    None => {
-                        ui.label(
-                            egui::RichText::new(tr("Loading the latest settled auctions…"))
-                                .color(t.text3)
-                                .size(11.5),
-                        );
-                    }
-                    Some(Err(_)) => {
-                        ui.label(
-                            egui::RichText::new(tr(
-                                "Fiscal Data did not answer; no auction results are shown rather than invented ones.",
-                            ))
-                            .color(t.text3)
-                            .size(11.5),
-                        );
-                    }
-                    Some(Ok(list)) => {
-                        for a in list.iter().take(4) {
-                            let high_yield = a
-                                .high_yield
-                                .map(|y| format!("{y:.3}%"))
-                                .unwrap_or_else(|| "—".into());
-                            let bid_to_cover = a
-                                .bid_to_cover
-                                .map(|b| format!("{b:.2}"))
-                                .unwrap_or_else(|| "—".into());
-                            ui.label(
-                                egui::RichText::new(trf!(
-                                    "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}",
-                                    date = a.date,
-                                    desc = a.desc,
-                                    high_yield = high_yield,
-                                    bid_to_cover = bid_to_cover
-                                ))
-                                .color(t.text3)
-                                .size(11.0),
-                            );
-                        }
-                    }
-                }
-            });
-            ui.vertical(|ui| {
-                ui.label(
-                    egui::RichText::new(tr("Company facts · SEC EDGAR"))
-                        .font(theme::medium(12.5))
-                        .color(t.text2),
-                );
-                let sec = self.overview.sec.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                match (us, sec) {
-                    (false, _) => {
-                        ui.label(
-                            egui::RichText::new(tr("Open a US stock to see its filed annual figures."))
-                                .color(t.text3)
-                                .size(11.5),
-                        );
-                    }
-                    (true, None) => {
-                        ui.add(egui::Spinner::new().size(14.0).color(t.text3));
-                    }
-                    (true, Some((_, Err(e)))) => {
-                        ui.label(egui::RichText::new(trm(&e)).color(t.text3).size(11.5));
-                    }
-                    (true, Some((_, Ok(f)))) => {
-                        let money = |v: Option<(f64, i64)>| match v {
-                            Some((x, fy)) => format!("${:.1}B ({fy})", x / 1e9),
-                            None => "—".into(),
-                        };
-                        let pct = |v: Option<f64>| match v {
-                            Some(x) => format!("{:.1}%", x * 100.0),
-                            None => "—".into(),
-                        };
-                        let eps = match f.eps_diluted {
-                            Some((x, fy)) => format!("${x:.2} ({fy})"),
-                            None => "—".into(),
-                        };
-                        for line in [
-                            f.name.clone(),
-                            format!("{}: {}", tr("Revenue"), money(f.revenue)),
-                            format!("{}: {}", tr("Gross profit"), money(f.gross_profit)),
-                            format!("{}: {}", tr("Operating income"), money(f.operating_income)),
-                            format!("{}: {}", tr("Net income"), money(f.net_income)),
-                            format!("{}: {}", tr("Net margin"), pct(f.net_margin())),
-                            format!("{}: {}", tr("EPS (diluted)"), eps),
-                            format!("{}: {}", tr("Cash"), money(f.cash)),
-                            format!("{}: {}", tr("Long-term debt"), money(f.long_term_debt)),
-                            format!("{}: {}", tr("Assets"), money(f.assets)),
-                            format!("{}: {}", tr("Equity"), money(f.equity)),
-                            format!("ROE: {}", pct(f.roe())),
-                        ] {
-                            ui.label(egui::RichText::new(line).color(t.text3).size(11.5));
-                        }
-                    }
-                }
-            });
-        });
-        if let Some((event, label, source)) = event_bell {
-            self.open_event_alert_dialog(&event, &label, &source);
-        }
-        if let Some((series, label, value)) = bell {
-            // Honest coverage from the watcher's own source list:
-            // FRED/BGeometrics need the user's key and stay here;
-            // ECB, Eurostat and Coin Metrics are public.
-            let coverage = crate::external::series_coverage(&series);
-            self.open_series_alert_dialog(&series, &label, value, coverage);
-        }
+    /// Asks again for a market that didn't come.
+    pub(crate) fn overview_retry(&mut self, m: Market) {
+        self.overview.errors.remove(&m);
+        self.overview.failed.remove(&m);
+        self.overview_fetch(m);
     }
 
-    fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {
+    /// The market's dropdown and what it holds, on every page about one.
+    pub(crate) fn overview_market(&mut self, ui: &mut Ui, t: &Theme) {
         ui.spacing_mut().item_spacing.x = 4.0;
         let mut market = self.overview.market;
         let widest = w::widest(
@@ -1195,15 +726,12 @@ impl App {
             );
             ui.add_space(2.0);
         }
+    }
+
+    fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {
+        self.overview_market(ui, t);
         w::vdivider(ui, t);
-        // The heatmap, or a chart in its place.
-        if map_button(ui, t, self.overview.chart.is_none(), 30.0, tr("Heatmap")).clicked()
-            && self.overview.chart.is_some()
-        {
-            self.overview.chart = None;
-            self.overview.from_all = false;
-            self.save_overview();
-        }
+        let charts = self.research.page == Page::Charts;
         // Stocks here have no valuation numbers.
         let offered = [
             Chart::All,
@@ -1220,17 +748,21 @@ impl App {
             .map(|p| w::widest(ui, theme::medium(13.0), [tr(p.label())]).max(14.0) + 20.0)
             .sum();
         let room = ui.available_width() - chips - 64.0;
-        if analysis::picker(ui, t, "overview-chart", &mut self.overview.chart, &offered, room) {
-            self.overview.from_all = false;
-            self.save_overview();
+        let mut chart = charts.then(|| self.overview.chart.unwrap_or(Chart::All));
+        if charts {
+            if analysis::picker(ui, t, "overview-chart", &mut chart, &offered, room) {
+                self.overview.chart = chart;
+                self.overview.from_all = false;
+                self.save_overview();
+            }
+            w::vdivider(ui, t);
         }
-        w::vdivider(ui, t);
-        if analysis::periods(ui, t, &mut self.overview.period, self.overview.chart) {
+        if analysis::periods(ui, t, &mut self.overview.period, chart) {
             self.save_overview();
         }
         if let Some(s) = self.overview.sector.clone() {
             w::vdivider(ui, t);
-            let label = format!("{s}  {}", ph::X);
+            let label = format!("{}  {}", tr(&s), ph::X);
             if w::bar_button(ui, t, None, &label, tr("All sectors (Esc)"), false).clicked() {
                 self.overview.sector = None;
             }
@@ -1411,7 +943,7 @@ impl App {
                     Some(c) => c[period.index()],
                     None => weighted(members, period, board.sizing),
                 };
-                let title = format!("{name} ›");
+                let title = format!("{} ›", crate::i18n::tr(name));
                 let text = crate::format::elide_to(&p, &title, &font, r.width() - 8.0);
                 let color = if hovered { t.text } else { t.text2 };
                 p.text(
@@ -1609,9 +1141,9 @@ impl App {
         );
         // Coins have no name apart from their ticker (shown above).
         let sub = if m.name.is_empty() || m.name.eq_ignore_ascii_case(&short(m)) {
-            m.sector.clone()
+            tr(&m.sector).to_string()
         } else if m.industry.is_empty() || m.industry == m.name {
-            format!("{} · {}", m.name, m.sector)
+            format!("{} · {}", m.name, tr(&m.sector))
         } else {
             format!("{} · {}", m.name, m.industry)
         };

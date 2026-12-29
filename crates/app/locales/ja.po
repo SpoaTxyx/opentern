@@ -382,9 +382,6 @@ msgstr "ウォッチリストに追加"
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "ウォッチリストに追加 (Shift+Enter)"
 
-msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
-msgstr ""
-
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file}をチャートに追加しました。"
@@ -421,9 +418,6 @@ msgstr "アラートライン"
 
 msgid "Alert on this data"
 msgstr "このデータのアラート"
-
-msgid "Alert on this event"
-msgstr "このイベントのアラート"
 
 msgid "Alert or line from the price scale"
 msgstr "価格スケールからアラートや水平線"
@@ -980,9 +974,6 @@ msgstr "ボリンジャーバンド %B"
 msgid "Bonds and rates"
 msgstr "金利"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
-msgstr "ボンド：UST:10Y、UST:TIPS10Y、UST:BE10Y、UST:2S10S はトレジャリー・フィードから表示されます。FD:DEBT_TOTAL、FD:TGA、FD:DEFICIT は Fiscal Data から国のローン、トレジャリー現金、月次予算を表示します。NYFED:REC_PROB は NY Fed のイールドカーブ・モデルによる12か月先の景気後退確率で、UST:3M10Y スプレッドの月平均からローカルで算出し、対象の月に日付付けされます（公式予測ではありません）。CME FedWatch の確率は自動化されません（スクレイピングはできません、API は有料）。ICE BofA MOVE と Cboe put/call はライセンスまたは同意が必要なデータのため、ここでは保存も表示もされません。"
-
 msgid "Book"
 msgstr "板"
 
@@ -1537,14 +1528,8 @@ msgstr "支払手数料"
 msgid "Commodities"
 msgstr "商品"
 
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""
-
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
-
-msgid "Company facts · SEC EDGAR"
-msgstr ""
 
 msgid "Compare"
 msgstr "比較"
@@ -2193,9 +2178,6 @@ msgstr "{0} をダウンロードしています"
 msgid "Downloading {0} ({1}%)"
 msgstr "{0} をダウンロードしています（{1}%）"
 
-msgid "Downloads by itself into the local database; no key needed."
-msgstr ""
-
 msgid "Downtrend Highlighter"
 msgstr "下降トレンドの強調"
 
@@ -2303,9 +2285,6 @@ msgid "EODHD · Europe and IBEX, daily (optional)"
 msgstr ""
 
 msgid "EOM"
-msgstr ""
-
-msgid "EPS (diluted)"
 msgstr ""
 
 msgid "EPS estimate {0}"
@@ -2469,9 +2448,6 @@ msgid "Europe"
 msgstr "ヨーロッパ"
 
 msgid "Europe macro"
-msgstr ""
-
-msgid "Europe macro · ECB, Eurostat, INE and Banco de España (no key)"
 msgstr ""
 
 msgid "Even trades"
@@ -2677,9 +2653,6 @@ msgstr "足の終値で注文を約定"
 msgid "Fills"
 msgstr "塗り"
 
-msgid "Fills in once the FRED database updates."
-msgstr ""
-
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "過去のバーの注文を、その中の小さなバーに従って約定させます（TradingView のバーマグニファイアと同じ）"
 
@@ -2697,9 +2670,6 @@ msgstr ""
 
 msgid "First trade"
 msgstr "最初のトレード"
-
-msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
-msgstr "Fiscal Data が応答しませんでした。作り話より、オークション結果は表示されません。"
 
 msgid "Fisher"
 msgstr "フィッシャー"
@@ -3300,9 +3270,6 @@ msgstr "反転"
 msgid "Invert scale"
 msgstr "スケールを反転"
 
-msgid "Inverted curve · {date}"
-msgstr ""
-
 msgid "Istanbul"
 msgstr "イスタンブール"
 
@@ -3535,9 +3502,6 @@ msgstr "最後のウォッチャー同期 · {when} · {0}件のルールを外�
 msgid "Later"
 msgstr "それ以降"
 
-msgid "Latest release · {date}"
-msgstr ""
-
 msgid "Layout {n}"
 msgstr "レイアウト {n}"
 
@@ -3691,9 +3655,6 @@ msgstr "{line}行、{col}列      スペース: {0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{1}件中{0}件を読み込み済み…"
-
-msgid "Loading the latest settled auctions…"
-msgstr "直近の確定したオークションを読み込んでいます…"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -4830,9 +4791,6 @@ msgstr "{here} のみ"
 msgid "Opacity"
 msgstr "不透明度"
 
-msgid "Open CME FedWatch by hand"
-msgstr "CME FedWatch を手動で開く"
-
 msgid "Open Interest"
 msgstr "オープンインタレスト"
 
@@ -4841,9 +4799,6 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "評価損益"
-
-msgid "Open a US stock to see its filed annual figures."
-msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "銘柄を新しいワークスペースで開く"
@@ -5603,9 +5558,6 @@ msgstr "リバランス"
 msgid "Rebalancing…"
 msgstr "リバランス中…"
 
-msgid "Recent Treasury auctions · Fiscal Data"
-msgstr "直近の米国ボンド・オークション · Fiscal Data"
-
 msgid "Reconnecting"
 msgstr "再接続中"
 
@@ -5949,10 +5901,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "スケール"
 
-#, message
-msgid "SEC EDGAR has no company for {ticker}."
-msgstr ""
-
 msgid "SEC filings for US companies: income, balance sheet and ratios"
 msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
 
@@ -6113,9 +6061,6 @@ msgstr "スケールと線"
 
 msgid "Scales text"
 msgstr "スケールの文字"
-
-msgid "Scheduled macro events"
-msgstr "予定されたマクロイベント"
 
 msgid "Schiff"
 msgstr "シフ"
@@ -7466,9 +7411,6 @@ msgstr "米国市場"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "米国ボンド・カーブ、ビル、ブレークイーブン、スプレッド（UST:）、国のローン、TGA 現金、予算（FD:）と直近のオークション、ローカルで算出した NY Fed の景気後退確率（NYFED:REC_PROB）。CME FedWatch、ICE MOVE、Cboe put/call は手動またはライセンス制のままです"
 
-msgid "US Treasury yield curve · FRED (H.15)"
-msgstr ""
-
 msgid "US cities"
 msgstr "米国の都市"
 
@@ -7485,9 +7427,6 @@ msgid "US large caps"
 msgstr "米国大型株"
 
 msgid "US macro and cycle"
-msgstr ""
-
-msgid "US macro · FRED (official releases)"
 msgstr ""
 
 msgid "US states"
@@ -7549,9 +7488,6 @@ msgstr "今後の予定"
 
 msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
-
-msgid "Upcoming US releases · FRED calendar"
-msgstr ""
 
 msgid "Update available"
 msgstr "更新があります"
@@ -8496,9 +8432,6 @@ msgstr "{combos}通りは多すぎて総当たりできません。ランダム�
 msgid "{count} others"
 msgstr "その他{count}件"
 
-msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
-msgstr "{date} · {desc} · 最高利回り {high_yield} · bid-to-cover {bid_to_cover}"
-
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir}にはすでに{0}があります。"
@@ -8713,5 +8646,1239 @@ msgstr "チャートの{n}本で、{w}期間 × {p}回。"
 msgid "{w}px"
 msgstr ""
 
-msgid "← Home"
-msgstr "← ホーム"
+msgid "%b %y"
+msgstr "%y年%-m月"
+
+msgid "1 month ago"
+msgstr "1か月前"
+
+msgid "1 series without data yet"
+msgstr "1系列はまだデータなし"
+
+msgid "1 week ago"
+msgstr "1週間前"
+
+msgid "1 year ago"
+msgstr "1年前"
+
+msgid "10 years"
+msgstr "10年"
+
+msgid "10 years minus 2 years"
+msgstr "10年−2年"
+
+msgid "10 years minus 3 months"
+msgstr "10年−3か月"
+
+msgid "10 years, AAA issuers"
+msgstr "10年、AAA発行体"
+
+msgid "10 years, all issuers"
+msgstr "10年、全発行体"
+
+msgid "10-year Treasury"
+msgstr "米国債10年"
+
+msgid "10-year bond"
+msgstr "10年国債"
+
+msgid "10-year breakeven"
+msgstr "10年期待インフレ率"
+
+msgid "10-year minus 2-year"
+msgstr "10年−2年"
+
+msgid "10-year minus 3-month"
+msgstr "10年−3か月"
+
+msgid "10-year real yield"
+msgstr "10年実質金利"
+
+msgid "12-month Euribor"
+msgstr "12か月Euribor"
+
+msgid "2 years, AAA issuers"
+msgstr "2年、AAA発行体"
+
+msgid "2-year Treasury"
+msgstr "米国債2年"
+
+msgid "3-month Treasury"
+msgstr "米国債3か月"
+
+msgid "30 years minus 5 years"
+msgstr "30年−5年"
+
+msgid "30 years, AAA issuers"
+msgstr "30年、AAA発行体"
+
+msgid "30-year Treasury"
+msgstr "米国債30年"
+
+msgid "30-year mortgage rate"
+msgstr "30年住宅ローン金利"
+
+msgid "30-year real yield"
+msgstr "30年実質金利"
+
+msgid "5 years ago"
+msgstr "5年前"
+
+msgid "5-year Treasury"
+msgstr "米国債5年"
+
+msgid "5-year breakeven"
+msgstr "5年期待インフレ率"
+
+msgid "5-year real yield"
+msgstr "5年実質金利"
+
+msgid "5-year, 5 years ahead"
+msgstr "5年先5年"
+
+msgid "52 weeks"
+msgstr "52週"
+
+msgid "Aaa spread over 10 years"
+msgstr "Aaaの10年に対する上乗せ"
+
+msgid "Above their 200-day average"
+msgstr "200日平均より上"
+
+msgid "Above their 50-day average"
+msgstr "50日平均より上"
+
+msgid "Active addresses"
+msgstr "アクティブアドレス"
+
+msgid "Against the same period a year before"
+msgstr "前年同期との比較"
+
+msgid "Aluminium, $ a tonne"
+msgstr "アルミニウム、$/トン"
+
+msgid "Asset by asset"
+msgstr "資産別"
+
+msgid "At a 52-week high / low"
+msgstr "52週高値 / 安値"
+
+msgid "At a glance"
+msgstr "概要"
+
+msgid "Automobiles"
+msgstr "自動車"
+
+msgid "Average cost of holders, $"
+msgstr "保有者の平均取得価格、$"
+
+msgid "Baa spread over 10 years"
+msgstr "Baaの10年に対する上乗せ"
+
+msgid "Bad loans"
+msgstr "不良債権"
+
+msgid "Balance sheet"
+msgstr "貸借対照表"
+
+msgid "Bank reserves"
+msgstr "銀行準備金"
+
+msgid "Banks tightening loans, net"
+msgstr "融資を厳格化した銀行、差引"
+
+msgid "Best"
+msgstr "最高"
+
+msgid "Best sector"
+msgstr "最高のセクター"
+
+msgid "Best stock market"
+msgstr "最高の株式市場"
+
+msgid "Bid to cover"
+msgstr "応札倍率"
+
+msgid "Biggest move elsewhere"
+msgstr "株式以外で最大の動き"
+
+msgid "Bitcoin"
+msgstr "ビットコイン"
+
+msgid "Bitcoin and payments"
+msgstr "ビットコインと決済"
+
+msgid "Bitcoin cycle"
+msgstr "ビットコインのサイクル"
+
+msgid "Bitcoin derivatives"
+msgstr "ビットコインの派生商品"
+
+msgid "Bitcoin on-chain"
+msgstr "ビットコインのオンチェーン"
+
+msgid "Brent crude, $"
+msgstr "ブレント原油、$"
+
+msgid "Broad dollar index"
+msgstr "広義ドル指数"
+
+msgid "Broad unemployment (U-6)"
+msgstr "広義失業率 (U-6)"
+
+msgid "Budget balance to GDP"
+msgstr "財政収支の対GDP比"
+
+msgid "Building permits"
+msgstr "建設許可"
+
+msgid "Business borrowing cost"
+msgstr "企業の借入コスト"
+
+msgid "Business loans, yearly"
+msgstr "企業向け融資、前年比"
+
+msgid "Buyers over sellers (taker)"
+msgstr "買い手と売り手の比 (テイカー)"
+
+msgid "By change"
+msgstr "変動順"
+
+msgid "By weight"
+msgstr "ウェイト順"
+
+msgid "CPI, yearly"
+msgstr "CPI、前年比"
+
+msgid "Capacity utilisation"
+msgstr "設備稼働率"
+
+msgid "Capital goods"
+msgstr "資本財"
+
+msgid "Capital spending"
+msgstr "設備投資"
+
+msgid "Cash flow"
+msgstr "キャッシュフロー"
+
+msgid "Cash from operations"
+msgstr "営業キャッシュフロー"
+
+msgid "Chemicals"
+msgstr "化学"
+
+msgid "China, credit gap to its trend"
+msgstr "中国、信用のトレンドとの差"
+
+msgid "China, policy rate"
+msgstr "中国、政策金利"
+
+msgid "China, private credit to GDP"
+msgstr "中国、民間信用の対GDP比"
+
+msgid "China, private debt service"
+msgstr "中国、民間債務の返済負担"
+
+msgid "Click for an alert"
+msgstr "クリックでアラートを作成"
+
+msgid "Closed on {0}"
+msgstr "{0}締め"
+
+msgid "Cocoa, $ a tonne"
+msgstr "カカオ、$/トン"
+
+msgid "Coffee, cents a pound"
+msgstr "コーヒー、セント/ポンド"
+
+msgid "Coinbase premium"
+msgstr "Coinbaseプレミアム"
+
+msgid "Coinbase premium, $"
+msgstr "Coinbaseプレミアム、$"
+
+msgid "Coincident index, yearly"
+msgstr "一致指数、前年比"
+
+msgid "Coins"
+msgstr "コイン"
+
+msgid "Coming up"
+msgstr "今後の予定"
+
+msgid "Communication"
+msgstr "通信サービス"
+
+msgid "Company"
+msgstr "企業"
+
+msgid "Company or ticker"
+msgstr "企業名またはティッカー"
+
+msgid "Confidence"
+msgstr "信頼感"
+
+msgid "Construction"
+msgstr "建設"
+
+msgid "Construction materials"
+msgstr "建設資材"
+
+msgid "Construction spending, yearly"
+msgstr "建設支出、前年比"
+
+msgid "Construction, yearly"
+msgstr "建設、前年比"
+
+msgid "Consumer confidence"
+msgstr "消費者信頼感"
+
+msgid "Consumer credit, yearly"
+msgstr "消費者信用、前年比"
+
+msgid "Consumer cyclical"
+msgstr "一般消費財"
+
+msgid "Consumer durables"
+msgstr "耐久消費財"
+
+msgid "Consumer sentiment (Michigan)"
+msgstr "消費者マインド (ミシガン)"
+
+msgid "Consumer services"
+msgstr "消費者サービス"
+
+msgid "Consumer staples"
+msgstr "生活必需品"
+
+msgid "Continued jobless claims"
+msgstr "失業保険継続申請"
+
+msgid "Copper"
+msgstr "銅"
+
+msgid "Copper, $ a tonne"
+msgstr "銅、$/トン"
+
+msgid "Core CPI, yearly"
+msgstr "コアCPI、前年比"
+
+msgid "Core CPI, yearly (INE)"
+msgstr "コアCPI、前年比 (INE)"
+
+msgid "Core PCE, yearly"
+msgstr "コアPCE、前年比"
+
+msgid "Core capital goods orders, yearly"
+msgstr "コア資本財受注、前年比"
+
+msgid "Corn"
+msgstr "コーン"
+
+msgid "Cotton, cents a pound"
+msgstr "綿花、セント/ポンド"
+
+msgid "Credit and stress"
+msgstr "信用とストレス"
+
+msgid "Credit gap to its trend"
+msgstr "信用のトレンドとの差"
+
+msgid "CryptoQuant and BGeometrics need a free key of yours; the rest download by themselves."
+msgstr "CryptoQuantとBGeometricsには無料キーが必要です。残りは自動で取得します。"
+
+msgid "Currencies (ECB reference)"
+msgstr "通貨 (ECB参照レート)"
+
+msgid "Current account"
+msgstr "経常収支"
+
+msgid "Current account to GDP"
+msgstr "経常収支の対GDP比"
+
+msgid "Current assets"
+msgstr "流動資産"
+
+msgid "Current liabilities"
+msgstr "流動負債"
+
+msgid "Current ratio"
+msgstr "流動比率"
+
+msgid "DeFi and stablecoins"
+msgstr "DeFiとステーブルコイン"
+
+msgid "Debt held by the public"
+msgstr "民間保有の国債"
+
+msgid "Debt to GDP"
+msgstr "債務の対GDP比"
+
+msgid "Deficit of the month"
+msgstr "当月の赤字"
+
+msgid "Demo"
+msgstr "デモ"
+
+msgid "Dividend yield"
+msgstr "配当利回り"
+
+msgid "Dividends paid"
+msgstr "支払配当"
+
+msgid "Dollar index"
+msgstr "ドル指数"
+
+msgid "Dollar stablecoins"
+msgstr "ドル建てステーブルコイン"
+
+msgid "Durable goods orders, yearly"
+msgstr "耐久財受注、前年比"
+
+msgid "ECB deposit rate"
+msgstr "ECB預金金利"
+
+msgid "ECB main refinancing rate"
+msgstr "ECB主要政策金利"
+
+msgid "Earnings per share"
+msgstr "1株利益"
+
+msgid "Economic policy uncertainty"
+msgstr "経済政策の不確実性"
+
+msgid "Economic sentiment (100 is average)"
+msgstr "景況感 (100が平均)"
+
+msgid "Employment to population"
+msgstr "就業率 (人口比)"
+
+msgid "Energy"
+msgstr "エネルギー"
+
+msgid "Energy needs a free EIA key of yours; the rest download by themselves."
+msgstr "エネルギーにはEIAの無料キーが必要です。残りは自動で取得します。"
+
+msgid "Ethereum derivatives"
+msgstr "イーサリアムの派生商品"
+
+msgid "Ethereum on-chain"
+msgstr "イーサリアムのオンチェーン"
+
+msgid "Euro"
+msgstr "ユーロ"
+
+msgid "Euro area"
+msgstr "ユーロ圏"
+
+msgid "Euro area, AAA"
+msgstr "ユーロ圏、AAA"
+
+msgid "Eurosystem balance sheet"
+msgstr "ユーロシステムのバランスシート"
+
+msgid "Everything"
+msgstr "すべて"
+
+msgid "Exchange tokens"
+msgstr "取引所トークン"
+
+msgid "Existing home sales"
+msgstr "中古住宅販売"
+
+msgid "Expected in 1 year (Michigan)"
+msgstr "1年先の予想 (ミシガン)"
+
+msgid "Expected over 10 years (Cleveland Fed)"
+msgstr "10年間の予想 (クリーブランド連銀)"
+
+msgid "Exports, yearly"
+msgstr "輸出、前年比"
+
+msgid "Farming (monthly average)"
+msgstr "農産物 (月平均)"
+
+msgid "Fed balance sheet"
+msgstr "FRBのバランスシート"
+
+msgid "Fed funds rate"
+msgstr "FF金利"
+
+msgid "Fed reverse repo"
+msgstr "FRBのリバースレポ"
+
+msgid "Federal debt"
+msgstr "米連邦債務"
+
+msgid "Fees, six chains, 30-day mean"
+msgstr "手数料、6チェーン、30日平均"
+
+msgid "Finance"
+msgstr "金融"
+
+msgid "Financial conditions (Chicago Fed)"
+msgstr "金融環境 (シカゴ連銀)"
+
+msgid "Financial conditions, adjusted"
+msgstr "金融環境、調整後"
+
+msgid "Financial stress (Kansas City Fed)"
+msgstr "金融ストレス (カンザスシティ連銀)"
+
+msgid "Financial stress (St. Louis Fed)"
+msgstr "金融ストレス (セントルイス連銀)"
+
+msgid "Fiscal Data didn't answer"
+msgstr "Fiscal Dataの応答なし"
+
+msgid "Free cash flow"
+msgstr "フリーキャッシュフロー"
+
+msgid "Free cash yield"
+msgstr "フリーキャッシュ利回り"
+
+msgid "Funding rate"
+msgstr "資金調達率"
+
+msgid "Funds, daily change"
+msgstr "ファンド、日次変化"
+
+msgid "GDP, quarterly"
+msgstr "GDP、前期比"
+
+msgid "Gaming and metaverse"
+msgstr "ゲームとメタバース"
+
+msgid "Germany 10 years"
+msgstr "ドイツ10年"
+
+msgid "Germany, private credit to GDP"
+msgstr "ドイツ、民間信用の対GDP比"
+
+msgid "Gold"
+msgstr "金"
+
+msgid "Gold, $ an ounce"
+msgstr "金、$/オンス"
+
+msgid "Growth and activity"
+msgstr "成長と活動"
+
+msgid "Hash rate, EH/s"
+msgstr "ハッシュレート、EH/s"
+
+msgid "Health care"
+msgstr "ヘルスケア"
+
+msgid "Healthcare"
+msgstr "ヘルスケア"
+
+msgid "Held by funds"
+msgstr "ファンドの保有"
+
+msgid "Held it back most"
+msgstr "最も押し下げた銘柄"
+
+msgid "Held on exchanges"
+msgstr "取引所の保有"
+
+msgid "High-yield spread"
+msgstr "ハイイールド債の上乗せ"
+
+msgid "Hiring expectations (100 is average)"
+msgstr "採用見通し (100が平均)"
+
+msgid "Home loans, yearly"
+msgstr "住宅融資、前年比"
+
+msgid "Home prices (Case-Shiller), yearly"
+msgstr "住宅価格 (Case-Shiller)、前年比"
+
+msgid "Home prices (FHFA), yearly"
+msgstr "住宅価格 (FHFA)、前年比"
+
+msgid "Home prices, yearly"
+msgstr "住宅価格、前年比"
+
+msgid "Home sales"
+msgstr "住宅販売"
+
+msgid "Hourly earnings, yearly"
+msgstr "時給、前年比"
+
+msgid "Household consumption, quarterly"
+msgstr "家計消費、前期比"
+
+msgid "Household debt service"
+msgstr "家計の返済負担"
+
+msgid "Household deposits, yearly"
+msgstr "家計預金、前年比"
+
+msgid "Housing"
+msgstr "住宅"
+
+msgid "Housing and consumer"
+msgstr "住宅と消費者"
+
+msgid "Housing and public accounts"
+msgstr "住宅と財政"
+
+msgid "Housing starts"
+msgstr "住宅着工"
+
+msgid "How broad the move is"
+msgstr "値動きの広がり"
+
+msgid "Implied volatility (DVOL)"
+msgstr "予想変動率 (DVOL)"
+
+msgid "Import prices, yearly"
+msgstr "輸入物価、前年比"
+
+msgid "Imports, yearly"
+msgstr "輸入、前年比"
+
+msgid "Income statement"
+msgstr "損益計算書"
+
+msgid "Industrial confidence"
+msgstr "製造業の信頼感"
+
+msgid "Industrial production, yearly"
+msgstr "鉱工業生産、前年比"
+
+msgid "Industrials"
+msgstr "資本財"
+
+msgid "Inflation"
+msgstr "インフレ"
+
+msgid "Infrastructure"
+msgstr "インフラ"
+
+msgid "Initial jobless claims"
+msgstr "新規失業保険申請"
+
+msgid "Interest on reserves"
+msgstr "準備金の付利"
+
+msgid "Inventories to sales"
+msgstr "在庫の対売上比"
+
+msgid "Investment, yearly"
+msgstr "投資、前年比"
+
+msgid "Investment-grade spread"
+msgstr "投資適格債の上乗せ"
+
+msgid "Iron ore, $ a tonne"
+msgstr "鉄鉱石、$/トン"
+
+msgid "It stays on this computer and only goes to sec.gov, with each request."
+msgstr "このコンピューターに保存し、sec.govへのリクエスト時にのみ送ります。"
+
+msgid "Japan, policy rate"
+msgstr "日本、政策金利"
+
+msgid "Japan, private credit to GDP"
+msgstr "日本、民間信用の対GDP比"
+
+msgid "Job openings"
+msgstr "求人件数"
+
+msgid "Job vacancy rate"
+msgstr "欠員率"
+
+msgid "Jobs"
+msgstr "雇用"
+
+msgid "Labour cost, yearly"
+msgstr "労働コスト、前年比"
+
+msgid "Latest US Treasury auctions"
+msgstr "米国債の最近の入札"
+
+msgid "Layer 1"
+msgstr "レイヤー1"
+
+msgid "Layer 2"
+msgstr "レイヤー2"
+
+msgid "Layoffs rate"
+msgstr "解雇率"
+
+msgid "Lead, $ a tonne"
+msgstr "鉛、$/トン"
+
+msgid "Liabilities"
+msgstr "負債"
+
+msgid "Liquidity and dollar"
+msgstr "流動性とドル"
+
+msgid "Loading"
+msgstr "読み込み中"
+
+msgid "Loan delinquency rate"
+msgstr "融資の延滞率"
+
+msgid "Loans to households, yearly"
+msgstr "家計向け融資、前年比"
+
+msgid "Locked in DeFi"
+msgstr "DeFiの預かり資産"
+
+msgid "Locked on Ethereum"
+msgstr "イーサリアムの預かり資産"
+
+msgid "Long-term debt to equity"
+msgstr "長期負債の対自己資本比"
+
+msgid "Longs liquidated"
+msgstr "ロングの清算"
+
+msgid "M1 money, yearly"
+msgstr "M1、前年比"
+
+msgid "M2 money, yearly"
+msgstr "M2、前年比"
+
+msgid "M3 money, yearly"
+msgstr "M3、前年比"
+
+msgid "MVRV Z-score"
+msgstr ""
+
+msgid "MVRV, long-term holders"
+msgstr "MVRV、長期保有者"
+
+msgid "MVRV, short-term holders"
+msgstr "MVRV、短期保有者"
+
+msgid "Maize, $ a tonne"
+msgstr "トウモロコシ、$/トン"
+
+msgid "Manufacturing jobs, yearly"
+msgstr "製造業の雇用、前年比"
+
+msgid "Manufacturing output, yearly"
+msgstr "製造業の生産、前年比"
+
+msgid "Margins and ratios"
+msgstr "利益率と比率"
+
+msgid "Materials"
+msgstr "素材"
+
+msgid "Media"
+msgstr "メディア"
+
+msgid "Median change"
+msgstr "変動の中央値"
+
+msgid "Memes"
+msgstr "ミーム"
+
+msgid "Metals (monthly average)"
+msgstr "金属 (月平均)"
+
+msgid "Metals and mining"
+msgstr "金属・鉱業"
+
+msgid "Monetary base, yearly"
+msgstr "マネタリーベース、前年比"
+
+msgid "Money and credit"
+msgstr "通貨と信用"
+
+msgid "Mortgage rate, new loans"
+msgstr "住宅ローン金利、新規"
+
+msgid "Most come from FRED, with a free key of yours."
+msgstr "多くはFREDから、無料キーで取得します。"
+
+msgid "Movers"
+msgstr "値動き上位"
+
+msgid "Nasdaq-100"
+msgstr ""
+
+msgid "National activity (Chicago Fed)"
+msgstr "全米活動 (シカゴ連銀)"
+
+msgid "National activity, 3 months (Chicago Fed)"
+msgstr "全米活動、3か月 (シカゴ連銀)"
+
+msgid "Natural gas"
+msgstr "天然ガス"
+
+msgid "Natural gas (Henry Hub), $"
+msgstr "天然ガス (Henry Hub)、$"
+
+msgid "Net foreign position to GDP"
+msgstr "対外純資産の対GDP比"
+
+msgid "New home sales"
+msgstr "新築住宅販売"
+
+msgid "New mortgages"
+msgstr "新規の住宅ローン"
+
+msgid "Nickel, $ a tonne"
+msgstr "ニッケル、$/トン"
+
+msgid "No series found"
+msgstr "系列が見つかりません"
+
+msgid "Nothing newer has arrived for a while"
+msgstr "しばらく新しいデータがありません"
+
+msgid "OECD leading indicator"
+msgstr "OECD先行指数"
+
+msgid "Oil and gas"
+msgstr "石油・ガス"
+
+msgid "Open Data providers"
+msgstr "データ提供元を開く"
+
+msgid "Operating margin"
+msgstr "営業利益率"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "PCE, yearly"
+msgstr "PCE、前年比"
+
+msgid "Palm oil, $ a tonne"
+msgstr "パーム油、$/トン"
+
+msgid "Participation rate"
+msgstr "労働参加率"
+
+msgid "Payrolls, monthly change"
+msgstr "雇用者数、前月差"
+
+msgid "People employed (EPA)"
+msgstr "就業者 (EPA)"
+
+msgid "Platinum"
+msgstr "プラチナ"
+
+msgid "Power"
+msgstr "電力"
+
+msgid "Price over that cost (MVRV)"
+msgstr "取得価格に対する価格 (MVRV)"
+
+msgid "Price to book"
+msgstr "株価純資産倍率"
+
+msgid "Price to earnings"
+msgstr "株価収益率"
+
+msgid "Price to sales"
+msgstr "株価売上高倍率"
+
+msgid "Price, $"
+msgstr "価格、$"
+
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "価格の遅延は各データ元によります。変動は期間開始前の最後の終値から計算します。利回りはベーシスポイント（bp）で動きます：100 bp は 1%。"
+
+msgid "Private credit to GDP"
+msgstr "民間信用の対GDP比"
+
+msgid "Private debt service"
+msgstr "民間債務の返済負担"
+
+msgid "Producer prices, yearly"
+msgstr "生産者物価、前年比"
+
+msgid "Profit on coins spent (SOPR)"
+msgstr "移動コインの利益 (SOPR)"
+
+msgid "Public accounts and trade"
+msgstr "財政と貿易"
+
+msgid "Public revenue to GDP"
+msgstr "歳入の対GDP比"
+
+msgid "Public spending to GDP"
+msgstr "歳出の対GDP比"
+
+msgid "Puell multiple"
+msgstr "Puell倍率"
+
+msgid "Pushed it up most"
+msgstr "最も押し上げた銘柄"
+
+msgid "Quarters"
+msgstr "四半期"
+
+msgid "Quits rate"
+msgstr "自発的離職率"
+
+msgid "Rates and credit"
+msgstr "金利と信用"
+
+msgid "Rates and credit by country"
+msgstr "国別の金利と信用"
+
+msgid "Rates and curve"
+msgstr "金利と曲線"
+
+msgid "Rates and volatility"
+msgstr "金利とボラティリティ"
+
+msgid "Real GDP, yearly"
+msgstr "実質GDP、前年比"
+
+msgid "Real consumption, yearly"
+msgstr "実質消費、前年比"
+
+msgid "Real disposable income, yearly"
+msgstr "実質可処分所得、前年比"
+
+msgid "Real effective dollar"
+msgstr "実質実効ドル"
+
+msgid "Real effective euro"
+msgstr "実質実効ユーロ"
+
+msgid "Real effective yuan"
+msgstr "実質実効人民元"
+
+msgid "Real estate loans, yearly"
+msgstr "不動産融資、前年比"
+
+msgid "Real home prices, 2010 = 100"
+msgstr "実質住宅価格、2010 = 100"
+
+msgid "Real retail sales, yearly"
+msgstr "実質小売売上高、前年比"
+
+msgid "Realty"
+msgstr "不動産"
+
+msgid "Receipts of the month"
+msgstr "当月の歳入"
+
+msgid "Recession and cycle"
+msgstr "景気後退とサイクル"
+
+msgid "Recession in 12 months, from the curve"
+msgstr "12か月以内の景気後退、曲線から"
+
+msgid "Recession now (1 is yes)"
+msgstr "現在は景気後退か (1ならはい)"
+
+msgid "Recession probability (Chauvet-Piger)"
+msgstr "景気後退の確率 (Chauvet-Piger)"
+
+msgid "Remove the picked date"
+msgstr "選んだ日付を消す"
+
+msgid "Research and development"
+msgstr "研究開発"
+
+msgid "Retail sales, yearly"
+msgstr "小売売上高、前年比"
+
+msgid "Retail trade, yearly"
+msgstr "小売業、前年比"
+
+msgid "Return on equity"
+msgstr "自己資本利益率"
+
+msgid "Revenue, six chains, 30-day mean"
+msgstr "収益、6チェーン、30日平均"
+
+msgid "Rising"
+msgstr "上昇"
+
+msgid "Risk premium over Germany, points"
+msgstr "ドイツに対する上乗せ、ポイント"
+
+msgid "SOFR"
+msgstr ""
+
+msgid "SOPR, long-term holders"
+msgstr "SOPR、長期保有者"
+
+msgid "SOPR, short-term holders"
+msgstr "SOPR、短期保有者"
+
+msgid "Sahm rule (0.50 is the alarm)"
+msgstr "サーム・ルール (0.50が警報)"
+
+msgid "Save and try again"
+msgstr "保存して再試行"
+
+msgid "Saving rate"
+msgstr "貯蓄率"
+
+msgid "Search for a company listed in the US"
+msgstr "米国上場の企業を検索"
+
+msgid "Search series"
+msgstr "系列を検索"
+
+msgid "Sectors"
+msgstr "セクター"
+
+msgid "Sectors, every period"
+msgstr "セクター（全期間）"
+
+msgid "Sent to exchanges"
+msgstr "取引所への送金"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Services output, yearly"
+msgstr "サービス業の生産、前年比"
+
+msgid "Share buybacks"
+msgstr "自社株買い"
+
+msgid "Shares, average"
+msgstr "株式数、平均"
+
+msgid "Shelter, yearly"
+msgstr "住居費、前年比"
+
+msgid "Shorts liquidated"
+msgstr "ショートの清算"
+
+msgid "Silver"
+msgstr "銀"
+
+msgid "Silver, $ an ounce"
+msgstr "銀、$/オンス"
+
+msgid "Since {0}: from {1} to {2}; above {3}% of readings"
+msgstr "{0}から: {1}〜{2}。測定値の{3}%より上"
+
+msgid "Source: SEC EDGAR, the company's own filings."
+msgstr "出典: SEC EDGAR、企業自身の提出書類。"
+
+msgid "Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three."
+msgstr "出典: SEC EDGAR、企業自身の提出書類。第4四半期はここで計算: 通年から他の3四半期を引いた値。"
+
+msgid "Soybeans, $ a tonne"
+msgstr "大豆、$/トン"
+
+msgid "Speculators' net position, % of contracts"
+msgstr "投機筋の純ポジション、契約の%"
+
+msgid "Spending of the month"
+msgstr "当月の歳出"
+
+msgid "Stock markets"
+msgstr "株式市場"
+
+msgid "Sugar, cents a pound"
+msgstr "砂糖、セント/ポンド"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Supply in profit"
+msgstr "含み益のコイン"
+
+msgid "TARGET balance"
+msgstr "TARGET残高"
+
+msgid "Taiwan"
+msgstr "台湾"
+
+msgid "Taken from exchanges"
+msgstr "取引所からの出金"
+
+msgid "Technology"
+msgstr "テクノロジー"
+
+msgid "Telecommunication"
+msgstr "電気通信"
+
+msgid "Temporary help, yearly"
+msgstr "派遣雇用、前年比"
+
+msgid "Textiles"
+msgstr "繊維"
+
+#, message
+msgid "The SEC has no accounts for {0}."
+msgstr "SECに{0}の決算はありません。"
+
+msgid "The curve downloads by itself, no key needed"
+msgstr "曲線は自動で取得、キー不要"
+
+msgid "They download by themselves, no key needed."
+msgstr "自動で取得、キーは不要です。"
+
+msgid "Tin, $ a tonne"
+msgstr "スズ、$/トン"
+
+msgid "Trade balance"
+msgstr "貿易収支"
+
+msgid "Transactions"
+msgstr "取引数"
+
+msgid "Treasury cash account"
+msgstr "財務省の手元資金"
+
+msgid "US 10 years"
+msgstr "米国10年"
+
+msgid "US 3 months"
+msgstr "米国3か月"
+
+msgid "US 30 years"
+msgstr "米国30年"
+
+msgid "US 5 years"
+msgstr "米国5年"
+
+msgid "US Treasury"
+msgstr "米財務省"
+
+msgid "US crude stocks, barrels"
+msgstr "米国の原油在庫、バレル"
+
+msgid "US distillate stocks, barrels"
+msgstr "米国の留出油在庫、バレル"
+
+msgid "US gasoline stocks, barrels"
+msgstr "米国のガソリン在庫、バレル"
+
+msgid "US recessions"
+msgstr "米国の景気後退"
+
+msgid "US, after inflation"
+msgstr "米国、インフレ調整後"
+
+msgid "USDC"
+msgstr ""
+
+msgid "USDC share of stablecoins"
+msgstr "ステーブルコインのUSDC比率"
+
+msgid "USDT"
+msgstr ""
+
+msgid "USDT share of stablecoins"
+msgstr "ステーブルコインのUSDT比率"
+
+msgid "Unemployment rate"
+msgstr "失業率"
+
+msgid "United Kingdom, policy rate"
+msgstr "英国、政策金利"
+
+msgid "United States"
+msgstr "米国"
+
+msgid "Unrealized profit (NUPL)"
+msgstr "含み益 (NUPL)"
+
+msgid "Utilities"
+msgstr "公益事業"
+
+msgid "VIX"
+msgstr ""
+
+msgid "Vehicle sales"
+msgstr "自動車販売"
+
+msgid "WTI crude"
+msgstr "WTI原油"
+
+msgid "WTI crude, $"
+msgstr "WTI原油、$"
+
+msgid "Weekly economic index"
+msgstr "週次経済指数"
+
+msgid "Weekly hours"
+msgstr "週の労働時間"
+
+msgid "Weeks unemployed, average"
+msgstr "失業週数、平均"
+
+msgid "Wheat"
+msgstr "小麦"
+
+msgid "Wheat, $ a tonne"
+msgstr "小麦、$/トン"
+
+msgid "World"
+msgstr "世界"
+
+msgid "World and commodities"
+msgstr "世界と商品"
+
+msgid "Worst"
+msgstr "最低"
+
+msgid "Worst sector"
+msgstr "最低のセクター"
+
+msgid "Worst stock market"
+msgstr "最低の株式市場"
+
+msgid "Years"
+msgstr "年次"
+
+msgid "Yen"
+msgstr "円"
+
+msgid "Yield"
+msgstr "利回り"
+
+msgid "Yield curves"
+msgstr "利回り曲線"
+
+msgid "Your email"
+msgstr "メールアドレス"
+
+msgid "Youth unemployment"
+msgstr "若年失業率"
+
+msgid "Zinc, $ a tonne"
+msgstr "亜鉛、$/トン"
+
+msgid "bp"
+msgstr "bp"
+
+msgid "change calculated here"
+msgstr "変化はここで計算"
+
+msgid "yearly change calculated here"
+msgstr "前年比はここで計算"
+
+msgid "{0} of {1}"
+msgstr "{1}中{0}"
+
+msgid "{0} pts"
+msgstr "{0}ポイント"
+
+msgid "{0} since a year earlier"
+msgstr "{0} 前年から"
+
+msgid "{missing} series without data yet"
+msgstr "{missing}系列はまだデータなし"
+
+msgid "{s} bp"
+msgstr "{s} bp"
+
+msgid "{s} bp, inverted"
+msgstr "{s} bp、逆転"
+
+msgid "€STR overnight"
+msgstr "€STR翌日物"

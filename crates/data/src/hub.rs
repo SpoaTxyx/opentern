@@ -102,6 +102,10 @@ pub enum Request {
         market: crate::overview::Market,
         keys: Vec<String>,
     },
+    /// The world board: indices, rates, currencies, commodities, coins.
+    World {
+        seq: u64,
+    },
     /// A perpetual future's funding rate (`….P` symbols).
     Funding {
         symbol: Symbol,
@@ -195,6 +199,11 @@ pub enum Event {
         seq: u64,
         market: crate::overview::Market,
         result: Result<HashMap<String, crate::overview::Price>, String>,
+    },
+    /// The answer to a `Request::World`.
+    World {
+        seq: u64,
+        result: Result<crate::world::World, String>,
     },
     /// Part of the answer to a `Request::Peek`: (id, last, previous close).
     Peek {
@@ -385,6 +394,13 @@ fn manager(dir: PathBuf, demo: bool, rx: Receiver<Request>, out: Out) {
                 let _ = std::thread::Builder::new().name("data-overview".into()).spawn(move || {
                     let result = crate::overview::prices(market, &keys, demo).map_err(|e| e.to_string());
                     out.send(Event::OverviewPrices { seq, market, result });
+                });
+            }
+            Request::World { seq } => {
+                let out = out.clone();
+                let _ = std::thread::Builder::new().name("data-world".into()).spawn(move || {
+                    let result = crate::world::world(demo).map_err(|e| e.to_string());
+                    out.send(Event::World { seq, result });
                 });
             }
             Request::News { seq, symbol } => {
@@ -919,6 +935,11 @@ fn day_starts(sym: &Symbol) -> resample::Day {
     }
 }
 
+/// Whether a quote goes by Yahoo's own day change (`Spark::quote`).
+fn own_day(sym: &Symbol, ticker: &str) -> bool {
+    matches!(sym.exchange(), "NSE" | "BSE") || ticker.ends_with("=F")
+}
+
 fn yahoo_routed(sym: &Symbol) -> bool {
     let c = creds().read().unwrap_or_else(|e| e.into_inner());
     match sym.exchange() {
@@ -1049,8 +1070,7 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
                 .iter()
                 .zip(&tickers)
                 .filter_map(|(s, t)| {
-                    let indian = matches!(s.exchange(), "NSE" | "BSE");
-                    let (last, prev) = sparks.get(t)?.quote(indian)?;
+                    let (last, prev) = sparks.get(t)?.quote(own_day(s, t))?;
                     Some((s.id.clone(), last, prev))
                 })
                 .collect();
@@ -1731,7 +1751,7 @@ impl YahooQuotes {
             }
             self.seen.insert(t.clone(), *at);
             self.tried.insert(s.id.clone(), now - at.elapsed().as_millis() as i64);
-            if let Some((last, prev)) = sp.quote(matches!(s.exchange(), "NSE" | "BSE")) {
+            if let Some((last, prev)) = sp.quote(own_day(s, t)) {
                 lock(q).set(s.id.clone(), last, prev);
                 sent.push(s.id.clone());
             }
@@ -1765,7 +1785,7 @@ impl YahooQuotes {
             self.tried.insert(s.id.clone(), now);
             let spark = sparks.get(t);
             let quote = match spark {
-                Some(sp) => sp.quote(matches!(s.exchange(), "NSE" | "BSE")),
+                Some(sp) => sp.quote(own_day(s, t)),
                 // Nothing came back at all: the network, not the ticker.
                 None if sparks.is_empty() && !batched.is_empty() => None,
                 None => yahoo.quote(s).ok(),

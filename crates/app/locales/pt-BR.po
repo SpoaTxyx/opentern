@@ -382,9 +382,6 @@ msgstr "Adicionar à lista"
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Adicionar à lista (Shift+Enter)"
 
-msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
-msgstr ""
-
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file} adicionado ao gráfico."
@@ -421,9 +418,6 @@ msgstr "Linhas de alertas"
 
 msgid "Alert on this data"
 msgstr "Alerta sobre este dado"
-
-msgid "Alert on this event"
-msgstr "Alerta neste evento"
 
 msgid "Alert or line from the price scale"
 msgstr "Alerta ou linha a partir da escala de preços"
@@ -980,9 +974,6 @@ msgstr "Bandas de Bollinger %B"
 msgid "Bonds and rates"
 msgstr "Títulos e taxas"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
-msgstr "Títulos: UST:10Y, UST:TIPS10Y, UST:BE10Y e UST:2S10S vêm do feed do Tesouro; FD:DEBT_TOTAL, FD:TGA e FD:DEFICIT mostram a dívida federal, o caixa do Tesouro e o orçamento mensal do Fiscal Data. NYFED:REC_PROB é a probabilidade de recessão em 12 meses do modelo de curva do NY Fed, derivada localmente da média mensal do spread UST:3M10Y e datada no mês a que se refere (não é uma previsão oficial). As probabilidades do CME FedWatch não são automatizadas (o scraping é proibido e a API é paga), e ICE BofA MOVE e o put/call da Cboe são dados licenciados ou mediante consentimento, então nenhum deles é guardado ou mostrado aqui."
-
 msgid "Book"
 msgstr "Livro"
 
@@ -1537,14 +1528,8 @@ msgstr "Comissão paga"
 msgid "Commodities"
 msgstr "Commodities"
 
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""
-
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
-
-msgid "Company facts · SEC EDGAR"
-msgstr ""
 
 msgid "Compare"
 msgstr "Comparar"
@@ -2193,9 +2178,6 @@ msgstr "Baixando {0}"
 msgid "Downloading {0} ({1}%)"
 msgstr "Baixando {0} ({1}%)"
 
-msgid "Downloads by itself into the local database; no key needed."
-msgstr ""
-
 msgid "Downtrend Highlighter"
 msgstr "Destaque de tendência de baixa"
 
@@ -2303,9 +2285,6 @@ msgid "EODHD · Europe and IBEX, daily (optional)"
 msgstr ""
 
 msgid "EOM"
-msgstr ""
-
-msgid "EPS (diluted)"
 msgstr ""
 
 msgid "EPS estimate {0}"
@@ -2469,9 +2448,6 @@ msgid "Europe"
 msgstr "Europa"
 
 msgid "Europe macro"
-msgstr ""
-
-msgid "Europe macro · ECB, Eurostat, INE and Banco de España (no key)"
 msgstr ""
 
 msgid "Even trades"
@@ -2677,9 +2653,6 @@ msgstr "Executar ordens no fechamento da barra"
 msgid "Fills"
 msgstr "Preenchimentos"
 
-msgid "Fills in once the FRED database updates."
-msgstr ""
-
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "Executa as ordens em barras passadas seguindo as barras menores dentro delas, como a lupa de barras do TradingView"
 
@@ -2697,9 +2670,6 @@ msgstr ""
 
 msgid "First trade"
 msgstr "Primeira operação"
-
-msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
-msgstr "O Fiscal Data não respondeu; nenhum resultado de leilão é mostrado em vez de resultados inventados."
 
 msgid "Fisher"
 msgstr "Fisher"
@@ -3300,9 +3270,6 @@ msgstr "Inverter"
 msgid "Invert scale"
 msgstr "Inverter escala"
 
-msgid "Inverted curve · {date}"
-msgstr ""
-
 msgid "Istanbul"
 msgstr "Istambul"
 
@@ -3535,9 +3502,6 @@ msgstr "Última sincronização do vigia · {when} · {0} regras vigiadas fora"
 msgid "Later"
 msgstr "Depois"
 
-msgid "Latest release · {date}"
-msgstr ""
-
 msgid "Layout {n}"
 msgstr "Layout {n}"
 
@@ -3691,9 +3655,6 @@ msgstr "Lin. {line}, col. {col}      Espaços: {0}      UTF-8      {1}"
 #, message
 msgid "Loaded {0} of {1}…"
 msgstr "{0} de {1} carregados…"
-
-msgid "Loading the latest settled auctions…"
-msgstr "Carregando os leilões liquidados mais recentes…"
 
 #, message
 msgid "Loading {0} symbols…"
@@ -4830,9 +4791,6 @@ msgstr "Só {here}"
 msgid "Opacity"
 msgstr "Opacidade"
 
-msgid "Open CME FedWatch by hand"
-msgstr "Abrir CME FedWatch manualmente"
-
 msgid "Open Interest"
 msgstr "Contratos em aberto"
 
@@ -4841,9 +4799,6 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "L&P em aberto"
-
-msgid "Open a US stock to see its filed annual figures."
-msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "Abrir um símbolo em novo espaço"
@@ -5603,9 +5558,6 @@ msgstr "Rebalanceamentos"
 msgid "Rebalancing…"
 msgstr "Rebalanceando…"
 
-msgid "Recent Treasury auctions · Fiscal Data"
-msgstr "Leilões recentes do Tesouro · Fiscal Data"
-
 msgid "Reconnecting"
 msgstr "Reconectando"
 
@@ -5949,10 +5901,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ESCALA"
 
-#, message
-msgid "SEC EDGAR has no company for {ticker}."
-msgstr ""
-
 msgid "SEC filings for US companies: income, balance sheet and ratios"
 msgstr "Relatórios SEC de empresas dos EUA: resultados, balanço e índices"
 
@@ -6113,9 +6061,6 @@ msgstr "Escalas e linhas"
 
 msgid "Scales text"
 msgstr "Texto das escalas"
-
-msgid "Scheduled macro events"
-msgstr "Eventos macro programados"
 
 msgid "Schiff"
 msgstr "Schiff"
@@ -7466,9 +7411,6 @@ msgstr "Mercados dos EUA"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "Curva do Tesouro dos EUA, bills, breakevens e spreads (UST:), dívida federal, caixa TGA e orçamento (FD:) com leilões recentes, e a probabilidade de recessão do NY Fed derivada localmente (NYFED:REC_PROB); CME FedWatch, ICE MOVE e o put/call da Cboe continuam manuais ou licenciados"
 
-msgid "US Treasury yield curve · FRED (H.15)"
-msgstr ""
-
 msgid "US cities"
 msgstr "Cidades dos EUA"
 
@@ -7485,9 +7427,6 @@ msgid "US large caps"
 msgstr "Grandes empresas dos EUA"
 
 msgid "US macro and cycle"
-msgstr ""
-
-msgid "US macro · FRED (official releases)"
 msgstr ""
 
 msgid "US states"
@@ -7549,9 +7488,6 @@ msgstr "Próximos"
 
 msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr "Próximas divulgações de dados dos EUA do FRED, ao lado da faixa macro"
-
-msgid "Upcoming US releases · FRED calendar"
-msgstr ""
 
 msgid "Update available"
 msgstr "Atualização disponível"
@@ -8496,9 +8432,6 @@ msgstr "{combos} combinações: demais para testar todas. Use Aleatória ou Baye
 msgid "{count} others"
 msgstr "Outros {count}"
 
-msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
-msgstr "{date} · {desc} · rendimento máximo {high_yield} · bid-to-cover {bid_to_cover}"
-
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} já tem {0}."
@@ -8713,5 +8646,1239 @@ msgstr "{w} janelas × {p} testes nas {n} barras do gráfico."
 msgid "{w}px"
 msgstr ""
 
-msgid "← Home"
-msgstr "← Início"
+msgid "%b %y"
+msgstr "%b %y"
+
+msgid "1 month ago"
+msgstr "Há 1 mês"
+
+msgid "1 series without data yet"
+msgstr "1 série ainda sem dados"
+
+msgid "1 week ago"
+msgstr "Há 1 semana"
+
+msgid "1 year ago"
+msgstr "Há 1 ano"
+
+msgid "10 years"
+msgstr "10 anos"
+
+msgid "10 years minus 2 years"
+msgstr "10 anos menos 2 anos"
+
+msgid "10 years minus 3 months"
+msgstr "10 anos menos 3 meses"
+
+msgid "10 years, AAA issuers"
+msgstr "10 anos, emissores AAA"
+
+msgid "10 years, all issuers"
+msgstr "10 anos, todos os emissores"
+
+msgid "10-year Treasury"
+msgstr "Tesouro dos EUA de 10 anos"
+
+msgid "10-year bond"
+msgstr "Título de 10 anos"
+
+msgid "10-year breakeven"
+msgstr "Inflação esperada em 10 anos"
+
+msgid "10-year minus 2-year"
+msgstr "10 anos menos 2 anos"
+
+msgid "10-year minus 3-month"
+msgstr "10 anos menos 3 meses"
+
+msgid "10-year real yield"
+msgstr "Juro real de 10 anos"
+
+msgid "12-month Euribor"
+msgstr "Euribor de 12 meses"
+
+msgid "2 years, AAA issuers"
+msgstr "2 anos, emissores AAA"
+
+msgid "2-year Treasury"
+msgstr "Tesouro dos EUA de 2 anos"
+
+msgid "3-month Treasury"
+msgstr "Tesouro dos EUA de 3 meses"
+
+msgid "30 years minus 5 years"
+msgstr "30 anos menos 5 anos"
+
+msgid "30 years, AAA issuers"
+msgstr "30 anos, emissores AAA"
+
+msgid "30-year Treasury"
+msgstr "Tesouro dos EUA de 30 anos"
+
+msgid "30-year mortgage rate"
+msgstr "Hipoteca de 30 anos"
+
+msgid "30-year real yield"
+msgstr "Juro real de 30 anos"
+
+msgid "5 years ago"
+msgstr "Há 5 anos"
+
+msgid "5-year Treasury"
+msgstr "Tesouro dos EUA de 5 anos"
+
+msgid "5-year breakeven"
+msgstr "Inflação esperada em 5 anos"
+
+msgid "5-year real yield"
+msgstr "Juro real de 5 anos"
+
+msgid "5-year, 5 years ahead"
+msgstr "5 anos, daqui a 5 anos"
+
+msgid "52 weeks"
+msgstr "52 semanas"
+
+msgid "Aaa spread over 10 years"
+msgstr "Spread Aaa sobre 10 anos"
+
+msgid "Above their 200-day average"
+msgstr "Acima da média de 200 dias"
+
+msgid "Above their 50-day average"
+msgstr "Acima da média de 50 dias"
+
+msgid "Active addresses"
+msgstr "Endereços ativos"
+
+msgid "Against the same period a year before"
+msgstr "Em relação ao mesmo período do ano anterior"
+
+msgid "Aluminium, $ a tonne"
+msgstr "Alumínio, $ por tonelada"
+
+msgid "Asset by asset"
+msgstr "Ativo por ativo"
+
+msgid "At a 52-week high / low"
+msgstr "Na máxima / mínima de 52 semanas"
+
+msgid "At a glance"
+msgstr "Em resumo"
+
+msgid "Automobiles"
+msgstr "Automóveis"
+
+msgid "Average cost of holders, $"
+msgstr "Custo médio dos detentores, $"
+
+msgid "Baa spread over 10 years"
+msgstr "Spread Baa sobre 10 anos"
+
+msgid "Bad loans"
+msgstr "Empréstimos ruins"
+
+msgid "Balance sheet"
+msgstr "Balanço patrimonial"
+
+msgid "Bank reserves"
+msgstr "Reservas bancárias"
+
+msgid "Banks tightening loans, net"
+msgstr "Bancos restringindo crédito, líquido"
+
+msgid "Best"
+msgstr "Melhor"
+
+msgid "Best sector"
+msgstr "Melhor setor"
+
+msgid "Best stock market"
+msgstr "Melhor bolsa"
+
+msgid "Bid to cover"
+msgstr "Demanda sobre oferta"
+
+msgid "Biggest move elsewhere"
+msgstr "Maior movimento fora da bolsa"
+
+msgid "Bitcoin"
+msgstr "Bitcoin"
+
+msgid "Bitcoin and payments"
+msgstr "Bitcoin e pagamentos"
+
+msgid "Bitcoin cycle"
+msgstr "Ciclo do Bitcoin"
+
+msgid "Bitcoin derivatives"
+msgstr "Derivativos de Bitcoin"
+
+msgid "Bitcoin on-chain"
+msgstr "Bitcoin on-chain"
+
+msgid "Brent crude, $"
+msgstr "Petróleo Brent, $"
+
+msgid "Broad dollar index"
+msgstr "Índice amplo do dólar"
+
+msgid "Broad unemployment (U-6)"
+msgstr "Desemprego ampliado (U-6)"
+
+msgid "Budget balance to GDP"
+msgstr "Saldo fiscal sobre o PIB"
+
+msgid "Building permits"
+msgstr "Licenças de construção"
+
+msgid "Business borrowing cost"
+msgstr "Custo do crédito a empresas"
+
+msgid "Business loans, yearly"
+msgstr "Crédito a empresas, anual"
+
+msgid "Buyers over sellers (taker)"
+msgstr "Compradores sobre vendedores (taker)"
+
+msgid "By change"
+msgstr "Por variação"
+
+msgid "By weight"
+msgstr "Por peso"
+
+msgid "CPI, yearly"
+msgstr "Inflação ao consumidor, anual"
+
+msgid "Capacity utilisation"
+msgstr "Uso da capacidade instalada"
+
+msgid "Capital goods"
+msgstr "Bens de capital"
+
+msgid "Capital spending"
+msgstr "Investimento em capital"
+
+msgid "Cash flow"
+msgstr "Fluxo de caixa"
+
+msgid "Cash from operations"
+msgstr "Caixa das operações"
+
+msgid "Chemicals"
+msgstr "Química"
+
+msgid "China, credit gap to its trend"
+msgstr "China, desvio do crédito da tendência"
+
+msgid "China, policy rate"
+msgstr "China, juro básico"
+
+msgid "China, private credit to GDP"
+msgstr "China, crédito privado sobre o PIB"
+
+msgid "China, private debt service"
+msgstr "China, serviço da dívida privada"
+
+msgid "Click for an alert"
+msgstr "Clique para criar um alerta"
+
+msgid "Closed on {0}"
+msgstr "Encerrado em {0}"
+
+msgid "Cocoa, $ a tonne"
+msgstr "Cacau, $ por tonelada"
+
+msgid "Coffee, cents a pound"
+msgstr "Café, centavos por libra"
+
+msgid "Coinbase premium"
+msgstr "Prêmio da Coinbase"
+
+msgid "Coinbase premium, $"
+msgstr "Prêmio da Coinbase, $"
+
+msgid "Coincident index, yearly"
+msgstr "Índice coincidente, anual"
+
+msgid "Coins"
+msgstr "Moedas"
+
+msgid "Coming up"
+msgstr "Em breve"
+
+msgid "Communication"
+msgstr "Comunicação"
+
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Company or ticker"
+msgstr "Empresa ou código"
+
+msgid "Confidence"
+msgstr "Confiança"
+
+msgid "Construction"
+msgstr "Construção"
+
+msgid "Construction materials"
+msgstr "Materiais de construção"
+
+msgid "Construction spending, yearly"
+msgstr "Gasto em construção, anual"
+
+msgid "Construction, yearly"
+msgstr "Construção, anual"
+
+msgid "Consumer confidence"
+msgstr "Confiança do consumidor"
+
+msgid "Consumer credit, yearly"
+msgstr "Crédito ao consumidor, anual"
+
+msgid "Consumer cyclical"
+msgstr "Consumo cíclico"
+
+msgid "Consumer durables"
+msgstr "Bens duráveis"
+
+msgid "Consumer sentiment (Michigan)"
+msgstr "Sentimento do consumidor (Michigan)"
+
+msgid "Consumer services"
+msgstr "Serviços ao consumidor"
+
+msgid "Consumer staples"
+msgstr "Consumo básico"
+
+msgid "Continued jobless claims"
+msgstr "Pedidos contínuos de seguro-desemprego"
+
+msgid "Copper"
+msgstr "Cobre"
+
+msgid "Copper, $ a tonne"
+msgstr "Cobre, $ por tonelada"
+
+msgid "Core CPI, yearly"
+msgstr "Núcleo da inflação, anual"
+
+msgid "Core CPI, yearly (INE)"
+msgstr "Núcleo da inflação, anual (INE)"
+
+msgid "Core PCE, yearly"
+msgstr "Núcleo do PCE, anual"
+
+msgid "Core capital goods orders, yearly"
+msgstr "Pedidos de bens de capital, anual"
+
+msgid "Corn"
+msgstr "Milho"
+
+msgid "Cotton, cents a pound"
+msgstr "Algodão, centavos por libra"
+
+msgid "Credit and stress"
+msgstr "Crédito e estresse"
+
+msgid "Credit gap to its trend"
+msgstr "Desvio do crédito da tendência"
+
+msgid "CryptoQuant and BGeometrics need a free key of yours; the rest download by themselves."
+msgstr "CryptoQuant e BGeometrics precisam de uma chave gratuita sua; o resto é baixado sozinho."
+
+msgid "Currencies (ECB reference)"
+msgstr "Moedas (referência do BCE)"
+
+msgid "Current account"
+msgstr "Conta corrente"
+
+msgid "Current account to GDP"
+msgstr "Conta corrente sobre o PIB"
+
+msgid "Current assets"
+msgstr "Ativo circulante"
+
+msgid "Current liabilities"
+msgstr "Passivo circulante"
+
+msgid "Current ratio"
+msgstr "Liquidez corrente"
+
+msgid "DeFi and stablecoins"
+msgstr "DeFi e stablecoins"
+
+msgid "Debt held by the public"
+msgstr "Dívida em poder do público"
+
+msgid "Debt to GDP"
+msgstr "Dívida sobre o PIB"
+
+msgid "Deficit of the month"
+msgstr "Déficit do mês"
+
+msgid "Demo"
+msgstr "Demo"
+
+msgid "Dividend yield"
+msgstr "Rendimento de dividendos"
+
+msgid "Dividends paid"
+msgstr "Dividendos pagos"
+
+msgid "Dollar index"
+msgstr "Índice do dólar"
+
+msgid "Dollar stablecoins"
+msgstr "Stablecoins em dólar"
+
+msgid "Durable goods orders, yearly"
+msgstr "Pedidos de bens duráveis, anual"
+
+msgid "ECB deposit rate"
+msgstr "Taxa de depósito do BCE"
+
+msgid "ECB main refinancing rate"
+msgstr "Taxa principal do BCE"
+
+msgid "Earnings per share"
+msgstr "Lucro por ação"
+
+msgid "Economic policy uncertainty"
+msgstr "Incerteza da política econômica"
+
+msgid "Economic sentiment (100 is average)"
+msgstr "Sentimento econômico (100 é a média)"
+
+msgid "Employment to population"
+msgstr "Emprego sobre população"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Energy needs a free EIA key of yours; the rest download by themselves."
+msgstr "Energia precisa de uma chave gratuita sua da EIA; o resto é baixado sozinho."
+
+msgid "Ethereum derivatives"
+msgstr "Derivativos de Ethereum"
+
+msgid "Ethereum on-chain"
+msgstr "Ethereum on-chain"
+
+msgid "Euro"
+msgstr "Euro"
+
+msgid "Euro area"
+msgstr "Zona do euro"
+
+msgid "Euro area, AAA"
+msgstr "Zona do euro, AAA"
+
+msgid "Eurosystem balance sheet"
+msgstr "Balanço do Eurossistema"
+
+msgid "Everything"
+msgstr "Tudo"
+
+msgid "Exchange tokens"
+msgstr "Tokens de corretoras"
+
+msgid "Existing home sales"
+msgstr "Vendas de imóveis usados"
+
+msgid "Expected in 1 year (Michigan)"
+msgstr "Esperada em 1 ano (Michigan)"
+
+msgid "Expected over 10 years (Cleveland Fed)"
+msgstr "Esperada em 10 anos (Fed de Cleveland)"
+
+msgid "Exports, yearly"
+msgstr "Exportações, anual"
+
+msgid "Farming (monthly average)"
+msgstr "Agricultura (média mensal)"
+
+msgid "Fed balance sheet"
+msgstr "Balanço do Fed"
+
+msgid "Fed funds rate"
+msgstr "Juro básico dos EUA"
+
+msgid "Fed reverse repo"
+msgstr "Recompra reversa do Fed"
+
+msgid "Federal debt"
+msgstr "Dívida federal"
+
+msgid "Fees, six chains, 30-day mean"
+msgstr "Taxas, seis redes, média de 30 dias"
+
+msgid "Finance"
+msgstr "Finanças"
+
+msgid "Financial conditions (Chicago Fed)"
+msgstr "Condições financeiras (Fed de Chicago)"
+
+msgid "Financial conditions, adjusted"
+msgstr "Condições financeiras, ajustadas"
+
+msgid "Financial stress (Kansas City Fed)"
+msgstr "Estresse financeiro (Fed de Kansas City)"
+
+msgid "Financial stress (St. Louis Fed)"
+msgstr "Estresse financeiro (Fed de St. Louis)"
+
+msgid "Fiscal Data didn't answer"
+msgstr "O Fiscal Data não respondeu"
+
+msgid "Free cash flow"
+msgstr "Fluxo de caixa livre"
+
+msgid "Free cash yield"
+msgstr "Rendimento do caixa livre"
+
+msgid "Funding rate"
+msgstr "Taxa de financiamento"
+
+msgid "Funds, daily change"
+msgstr "Fundos, variação diária"
+
+msgid "GDP, quarterly"
+msgstr "PIB, trimestral"
+
+msgid "Gaming and metaverse"
+msgstr "Jogos e metaverso"
+
+msgid "Germany 10 years"
+msgstr "Alemanha 10 anos"
+
+msgid "Germany, private credit to GDP"
+msgstr "Alemanha, crédito privado sobre o PIB"
+
+msgid "Gold"
+msgstr "Ouro"
+
+msgid "Gold, $ an ounce"
+msgstr "Ouro, $ por onça"
+
+msgid "Growth and activity"
+msgstr "Crescimento e atividade"
+
+msgid "Hash rate, EH/s"
+msgstr "Taxa de hash, EH/s"
+
+msgid "Health care"
+msgstr "Saúde"
+
+msgid "Healthcare"
+msgstr "Saúde"
+
+msgid "Held by funds"
+msgstr "Em poder de fundos"
+
+msgid "Held it back most"
+msgstr "O que mais segurou"
+
+msgid "Held on exchanges"
+msgstr "Mantido em corretoras"
+
+msgid "High-yield spread"
+msgstr "Spread de alto rendimento"
+
+msgid "Hiring expectations (100 is average)"
+msgstr "Expectativa de contratação (100 é a média)"
+
+msgid "Home loans, yearly"
+msgstr "Crédito imobiliário, anual"
+
+msgid "Home prices (Case-Shiller), yearly"
+msgstr "Preço dos imóveis (Case-Shiller), anual"
+
+msgid "Home prices (FHFA), yearly"
+msgstr "Preço dos imóveis (FHFA), anual"
+
+msgid "Home prices, yearly"
+msgstr "Preço dos imóveis, anual"
+
+msgid "Home sales"
+msgstr "Vendas de imóveis"
+
+msgid "Hourly earnings, yearly"
+msgstr "Salário por hora, anual"
+
+msgid "Household consumption, quarterly"
+msgstr "Consumo das famílias, trimestral"
+
+msgid "Household debt service"
+msgstr "Serviço da dívida das famílias"
+
+msgid "Household deposits, yearly"
+msgstr "Depósitos das famílias, anual"
+
+msgid "Housing"
+msgstr "Moradia"
+
+msgid "Housing and consumer"
+msgstr "Moradia e consumo"
+
+msgid "Housing and public accounts"
+msgstr "Moradia e contas públicas"
+
+msgid "Housing starts"
+msgstr "Construções iniciadas"
+
+msgid "How broad the move is"
+msgstr "Quão amplo é o movimento"
+
+msgid "Implied volatility (DVOL)"
+msgstr "Volatilidade implícita (DVOL)"
+
+msgid "Import prices, yearly"
+msgstr "Preços de importação, anual"
+
+msgid "Imports, yearly"
+msgstr "Importações, anual"
+
+msgid "Income statement"
+msgstr "Demonstração de resultados"
+
+msgid "Industrial confidence"
+msgstr "Confiança da indústria"
+
+msgid "Industrial production, yearly"
+msgstr "Produção industrial, anual"
+
+msgid "Industrials"
+msgstr "Indústria"
+
+msgid "Inflation"
+msgstr "Inflação"
+
+msgid "Infrastructure"
+msgstr "Infraestrutura"
+
+msgid "Initial jobless claims"
+msgstr "Pedidos iniciais de seguro-desemprego"
+
+msgid "Interest on reserves"
+msgstr "Juros sobre reservas"
+
+msgid "Inventories to sales"
+msgstr "Estoques sobre vendas"
+
+msgid "Investment, yearly"
+msgstr "Investimento, anual"
+
+msgid "Investment-grade spread"
+msgstr "Spread de grau de investimento"
+
+msgid "Iron ore, $ a tonne"
+msgstr "Minério de ferro, $ por tonelada"
+
+msgid "It stays on this computer and only goes to sec.gov, with each request."
+msgstr "Ele fica neste computador e só vai para sec.gov, em cada pedido."
+
+msgid "Japan, policy rate"
+msgstr "Japão, juro básico"
+
+msgid "Japan, private credit to GDP"
+msgstr "Japão, crédito privado sobre o PIB"
+
+msgid "Job openings"
+msgstr "Vagas de emprego"
+
+msgid "Job vacancy rate"
+msgstr "Taxa de vagas abertas"
+
+msgid "Jobs"
+msgstr "Emprego"
+
+msgid "Labour cost, yearly"
+msgstr "Custo do trabalho, anual"
+
+msgid "Latest US Treasury auctions"
+msgstr "Últimos leilões do Tesouro dos EUA"
+
+msgid "Layer 1"
+msgstr "Camada 1"
+
+msgid "Layer 2"
+msgstr "Camada 2"
+
+msgid "Layoffs rate"
+msgstr "Taxa de demissões"
+
+msgid "Lead, $ a tonne"
+msgstr "Chumbo, $ por tonelada"
+
+msgid "Liabilities"
+msgstr "Passivo"
+
+msgid "Liquidity and dollar"
+msgstr "Liquidez e dólar"
+
+msgid "Loading"
+msgstr "Carregando"
+
+msgid "Loan delinquency rate"
+msgstr "Taxa de inadimplência"
+
+msgid "Loans to households, yearly"
+msgstr "Crédito às famílias, anual"
+
+msgid "Locked in DeFi"
+msgstr "Bloqueado em DeFi"
+
+msgid "Locked on Ethereum"
+msgstr "Bloqueado no Ethereum"
+
+msgid "Long-term debt to equity"
+msgstr "Dívida de longo prazo sobre patrimônio"
+
+msgid "Longs liquidated"
+msgstr "Comprados liquidados"
+
+msgid "M1 money, yearly"
+msgstr "Moeda M1, anual"
+
+msgid "M2 money, yearly"
+msgstr "Moeda M2, anual"
+
+msgid "M3 money, yearly"
+msgstr "Moeda M3, anual"
+
+msgid "MVRV Z-score"
+msgstr ""
+
+msgid "MVRV, long-term holders"
+msgstr "MVRV, detentores de longo prazo"
+
+msgid "MVRV, short-term holders"
+msgstr "MVRV, detentores de curto prazo"
+
+msgid "Maize, $ a tonne"
+msgstr "Milho, $ por tonelada"
+
+msgid "Manufacturing jobs, yearly"
+msgstr "Emprego industrial, anual"
+
+msgid "Manufacturing output, yearly"
+msgstr "Produção manufatureira, anual"
+
+msgid "Margins and ratios"
+msgstr "Margens e índices"
+
+msgid "Materials"
+msgstr "Materiais"
+
+msgid "Media"
+msgstr "Mídia"
+
+msgid "Median change"
+msgstr "Variação mediana"
+
+msgid "Memes"
+msgstr "Memes"
+
+msgid "Metals (monthly average)"
+msgstr "Metais (média mensal)"
+
+msgid "Metals and mining"
+msgstr "Metais e mineração"
+
+msgid "Monetary base, yearly"
+msgstr "Base monetária, anual"
+
+msgid "Money and credit"
+msgstr "Moeda e crédito"
+
+msgid "Mortgage rate, new loans"
+msgstr "Juro imobiliário, novos empréstimos"
+
+msgid "Most come from FRED, with a free key of yours."
+msgstr "A maioria vem do FRED, com uma chave gratuita sua."
+
+msgid "Movers"
+msgstr "Maiores movimentos"
+
+msgid "Nasdaq-100"
+msgstr ""
+
+msgid "National activity (Chicago Fed)"
+msgstr "Atividade nacional (Fed de Chicago)"
+
+msgid "National activity, 3 months (Chicago Fed)"
+msgstr "Atividade nacional, 3 meses (Fed de Chicago)"
+
+msgid "Natural gas"
+msgstr "Gás natural"
+
+msgid "Natural gas (Henry Hub), $"
+msgstr "Gás natural (Henry Hub), $"
+
+msgid "Net foreign position to GDP"
+msgstr "Posição externa líquida sobre o PIB"
+
+msgid "New home sales"
+msgstr "Vendas de imóveis novos"
+
+msgid "New mortgages"
+msgstr "Novas hipotecas"
+
+msgid "Nickel, $ a tonne"
+msgstr "Níquel, $ por tonelada"
+
+msgid "No series found"
+msgstr "Nenhuma série encontrada"
+
+msgid "Nothing newer has arrived for a while"
+msgstr "Nada mais recente chegou há algum tempo"
+
+msgid "OECD leading indicator"
+msgstr "Indicador antecedente da OCDE"
+
+msgid "Oil and gas"
+msgstr "Petróleo e gás"
+
+msgid "Open Data providers"
+msgstr "Abrir provedores de dados"
+
+msgid "Operating margin"
+msgstr "Margem operacional"
+
+msgid "Other"
+msgstr "Outros"
+
+msgid "PCE, yearly"
+msgstr "PCE, anual"
+
+msgid "Palm oil, $ a tonne"
+msgstr "Óleo de palma, $ por tonelada"
+
+msgid "Participation rate"
+msgstr "Taxa de participação"
+
+msgid "Payrolls, monthly change"
+msgstr "Folha de pagamento, variação mensal"
+
+msgid "People employed (EPA)"
+msgstr "Pessoas ocupadas (EPA)"
+
+msgid "Platinum"
+msgstr "Platina"
+
+msgid "Power"
+msgstr "Energia elétrica"
+
+msgid "Price over that cost (MVRV)"
+msgstr "Preço sobre esse custo (MVRV)"
+
+msgid "Price to book"
+msgstr "Preço sobre valor patrimonial"
+
+msgid "Price to earnings"
+msgstr "Preço sobre lucro"
+
+msgid "Price to sales"
+msgstr "Preço sobre vendas"
+
+msgid "Price, $"
+msgstr "Preço, $"
+
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "Os preços têm o atraso de cada fonte. As variações partem do último fechamento antes do período. Os juros se movem em pontos-base (pb): 100 pb são 1%."
+
+msgid "Private credit to GDP"
+msgstr "Crédito privado sobre o PIB"
+
+msgid "Private debt service"
+msgstr "Serviço da dívida privada"
+
+msgid "Producer prices, yearly"
+msgstr "Preços ao produtor, anual"
+
+msgid "Profit on coins spent (SOPR)"
+msgstr "Lucro nas moedas gastas (SOPR)"
+
+msgid "Public accounts and trade"
+msgstr "Contas públicas e comércio"
+
+msgid "Public revenue to GDP"
+msgstr "Receita pública sobre o PIB"
+
+msgid "Public spending to GDP"
+msgstr "Gasto público sobre o PIB"
+
+msgid "Puell multiple"
+msgstr "Múltiplo de Puell"
+
+msgid "Pushed it up most"
+msgstr "O que mais puxou"
+
+msgid "Quarters"
+msgstr "Trimestres"
+
+msgid "Quits rate"
+msgstr "Taxa de pedidos de demissão"
+
+msgid "Rates and credit"
+msgstr "Juros e crédito"
+
+msgid "Rates and credit by country"
+msgstr "Juros e crédito por país"
+
+msgid "Rates and curve"
+msgstr "Juros e curva"
+
+msgid "Rates and volatility"
+msgstr "Juros e volatilidade"
+
+msgid "Real GDP, yearly"
+msgstr "PIB real, anual"
+
+msgid "Real consumption, yearly"
+msgstr "Consumo real, anual"
+
+msgid "Real disposable income, yearly"
+msgstr "Renda disponível real, anual"
+
+msgid "Real effective dollar"
+msgstr "Dólar efetivo real"
+
+msgid "Real effective euro"
+msgstr "Euro efetivo real"
+
+msgid "Real effective yuan"
+msgstr "Yuan efetivo real"
+
+msgid "Real estate loans, yearly"
+msgstr "Empréstimos imobiliários, anual"
+
+msgid "Real home prices, 2010 = 100"
+msgstr "Preço real dos imóveis, 2010 = 100"
+
+msgid "Real retail sales, yearly"
+msgstr "Vendas reais no varejo, anual"
+
+msgid "Realty"
+msgstr "Imobiliário"
+
+msgid "Receipts of the month"
+msgstr "Receitas do mês"
+
+msgid "Recession and cycle"
+msgstr "Recessão e ciclo"
+
+msgid "Recession in 12 months, from the curve"
+msgstr "Recessão em 12 meses, pela curva"
+
+msgid "Recession now (1 is yes)"
+msgstr "Em recessão agora (1 é sim)"
+
+msgid "Recession probability (Chauvet-Piger)"
+msgstr "Probabilidade de recessão (Chauvet-Piger)"
+
+msgid "Remove the picked date"
+msgstr "Remover a data escolhida"
+
+msgid "Research and development"
+msgstr "Pesquisa e desenvolvimento"
+
+msgid "Retail sales, yearly"
+msgstr "Vendas no varejo, anual"
+
+msgid "Retail trade, yearly"
+msgstr "Comércio varejista, anual"
+
+msgid "Return on equity"
+msgstr "Retorno sobre o patrimônio"
+
+msgid "Revenue, six chains, 30-day mean"
+msgstr "Receita, seis redes, média de 30 dias"
+
+msgid "Rising"
+msgstr "Em alta"
+
+msgid "Risk premium over Germany, points"
+msgstr "Prêmio de risco sobre a Alemanha, pontos"
+
+msgid "SOFR"
+msgstr ""
+
+msgid "SOPR, long-term holders"
+msgstr "SOPR, detentores de longo prazo"
+
+msgid "SOPR, short-term holders"
+msgstr "SOPR, detentores de curto prazo"
+
+msgid "Sahm rule (0.50 is the alarm)"
+msgstr "Regra de Sahm (0,50 é o alarme)"
+
+msgid "Save and try again"
+msgstr "Salvar e tentar de novo"
+
+msgid "Saving rate"
+msgstr "Taxa de poupança"
+
+msgid "Search for a company listed in the US"
+msgstr "Busque uma empresa listada nos EUA"
+
+msgid "Search series"
+msgstr "Buscar séries"
+
+msgid "Sectors"
+msgstr "Setores"
+
+msgid "Sectors, every period"
+msgstr "Setores, todos os períodos"
+
+msgid "Sent to exchanges"
+msgstr "Enviado a corretoras"
+
+msgid "Services"
+msgstr "Serviços"
+
+msgid "Services output, yearly"
+msgstr "Produção de serviços, anual"
+
+msgid "Share buybacks"
+msgstr "Recompra de ações"
+
+msgid "Shares, average"
+msgstr "Ações, média"
+
+msgid "Shelter, yearly"
+msgstr "Moradia na inflação, anual"
+
+msgid "Shorts liquidated"
+msgstr "Vendidos liquidados"
+
+msgid "Silver"
+msgstr "Prata"
+
+msgid "Silver, $ an ounce"
+msgstr "Prata, $ por onça"
+
+msgid "Since {0}: from {1} to {2}; above {3}% of readings"
+msgstr "Desde {0}: de {1} a {2}; acima de {3}% das leituras"
+
+msgid "Source: SEC EDGAR, the company's own filings."
+msgstr "Fonte: SEC EDGAR, documentos da própria empresa."
+
+msgid "Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three."
+msgstr "Fonte: SEC EDGAR, documentos da própria empresa. O quarto trimestre é calculado aqui: o ano menos os outros três."
+
+msgid "Soybeans, $ a tonne"
+msgstr "Soja, $ por tonelada"
+
+msgid "Speculators' net position, % of contracts"
+msgstr "Posição líquida dos especuladores, % dos contratos"
+
+msgid "Spending of the month"
+msgstr "Gastos do mês"
+
+msgid "Stock markets"
+msgstr "Bolsas"
+
+msgid "Sugar, cents a pound"
+msgstr "Açúcar, centavos por libra"
+
+msgid "Summary"
+msgstr "Resumo"
+
+msgid "Supply in profit"
+msgstr "Moedas em lucro"
+
+msgid "TARGET balance"
+msgstr "Saldo TARGET"
+
+msgid "Taiwan"
+msgstr "Taiwan"
+
+msgid "Taken from exchanges"
+msgstr "Retirado de corretoras"
+
+msgid "Technology"
+msgstr "Tecnologia"
+
+msgid "Telecommunication"
+msgstr "Telecomunicações"
+
+msgid "Temporary help, yearly"
+msgstr "Trabalho temporário, anual"
+
+msgid "Textiles"
+msgstr "Têxteis"
+
+#, message
+msgid "The SEC has no accounts for {0}."
+msgstr "A SEC não tem contas de {0}."
+
+msgid "The curve downloads by itself, no key needed"
+msgstr "A curva é baixada sozinha, sem chave"
+
+msgid "They download by themselves, no key needed."
+msgstr "São baixadas sozinhas, sem chave."
+
+msgid "Tin, $ a tonne"
+msgstr "Estanho, $ por tonelada"
+
+msgid "Trade balance"
+msgstr "Balança comercial"
+
+msgid "Transactions"
+msgstr "Transações"
+
+msgid "Treasury cash account"
+msgstr "Caixa do Tesouro"
+
+msgid "US 10 years"
+msgstr "EUA 10 anos"
+
+msgid "US 3 months"
+msgstr "EUA 3 meses"
+
+msgid "US 30 years"
+msgstr "EUA 30 anos"
+
+msgid "US 5 years"
+msgstr "EUA 5 anos"
+
+msgid "US Treasury"
+msgstr "Tesouro dos EUA"
+
+msgid "US crude stocks, barrels"
+msgstr "Estoques de petróleo dos EUA, barris"
+
+msgid "US distillate stocks, barrels"
+msgstr "Estoques de destilados dos EUA, barris"
+
+msgid "US gasoline stocks, barrels"
+msgstr "Estoques de gasolina dos EUA, barris"
+
+msgid "US recessions"
+msgstr "Recessões dos EUA"
+
+msgid "US, after inflation"
+msgstr "EUA, descontada a inflação"
+
+msgid "USDC"
+msgstr ""
+
+msgid "USDC share of stablecoins"
+msgstr "Fatia do USDC nas stablecoins"
+
+msgid "USDT"
+msgstr ""
+
+msgid "USDT share of stablecoins"
+msgstr "Fatia do USDT nas stablecoins"
+
+msgid "Unemployment rate"
+msgstr "Taxa de desemprego"
+
+msgid "United Kingdom, policy rate"
+msgstr "Reino Unido, juro básico"
+
+msgid "United States"
+msgstr "Estados Unidos"
+
+msgid "Unrealized profit (NUPL)"
+msgstr "Lucro não realizado (NUPL)"
+
+msgid "Utilities"
+msgstr "Serviços públicos"
+
+msgid "VIX"
+msgstr ""
+
+msgid "Vehicle sales"
+msgstr "Vendas de veículos"
+
+msgid "WTI crude"
+msgstr "Petróleo WTI"
+
+msgid "WTI crude, $"
+msgstr "Petróleo WTI, $"
+
+msgid "Weekly economic index"
+msgstr "Índice econômico semanal"
+
+msgid "Weekly hours"
+msgstr "Horas semanais"
+
+msgid "Weeks unemployed, average"
+msgstr "Semanas desempregado, média"
+
+msgid "Wheat"
+msgstr "Trigo"
+
+msgid "Wheat, $ a tonne"
+msgstr "Trigo, $ por tonelada"
+
+msgid "World"
+msgstr "Mundo"
+
+msgid "World and commodities"
+msgstr "Mundo e commodities"
+
+msgid "Worst"
+msgstr "Pior"
+
+msgid "Worst sector"
+msgstr "Pior setor"
+
+msgid "Worst stock market"
+msgstr "Pior bolsa"
+
+msgid "Years"
+msgstr "Anos"
+
+msgid "Yen"
+msgstr "Iene"
+
+msgid "Yield"
+msgstr "Rendimento"
+
+msgid "Yield curves"
+msgstr "Curvas de juros"
+
+msgid "Your email"
+msgstr "Seu e-mail"
+
+msgid "Youth unemployment"
+msgstr "Desemprego entre jovens"
+
+msgid "Zinc, $ a tonne"
+msgstr "Zinco, $ por tonelada"
+
+msgid "bp"
+msgstr "pb"
+
+msgid "change calculated here"
+msgstr "variação calculada aqui"
+
+msgid "yearly change calculated here"
+msgstr "variação anual calculada aqui"
+
+msgid "{0} of {1}"
+msgstr "{0} de {1}"
+
+msgid "{0} pts"
+msgstr "{0} p.p."
+
+msgid "{0} since a year earlier"
+msgstr "{0} em um ano"
+
+msgid "{missing} series without data yet"
+msgstr "{missing} séries ainda sem dados"
+
+msgid "{s} bp"
+msgstr "{s} pb"
+
+msgid "{s} bp, inverted"
+msgstr "{s} pb, invertida"
+
+msgid "€STR overnight"
+msgstr "€STR de um dia"

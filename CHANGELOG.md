@@ -52,6 +52,55 @@
   prueba tardaba más de un minuto y bloqueaba al resto,
   tarda décimas de segundo.
 
+- **Investigación abre con un resumen**: índices, tipos,
+  divisas, materias primas y bitcoin arriba; debajo, lo que
+  importa de un vistazo (cuántos valores suben, mejor y peor
+  sector, qué empuja y qué frena), las bolsas comparadas, los
+  sectores, los que más se mueven y cuántos acompañan el
+  movimiento. Cada dato lleva a su página o a su gráfico.
+- **Más formas de ver los mercados**: «Mundo» compara 49
+  índices, tipos, divisas, materias primas y criptomonedas en
+  todos los periodos, en tabla o en gráficos; «Sectores» hace
+  lo mismo con los sectores o las acciones de un mercado;
+  «Gráficos» y «Mapa de calor» tienen su propia página.
+- **El menú lateral se esconde entero** con un botón y la
+  aplicación lo recuerda. Los nombres de los sectores salen
+  en tu idioma.
+- **La variación del día cuadra tras el cierre**: con la
+  bolsa recién cerrada, el mapa y las tablas medían dos
+  sesiones en vez de una. En los futuros, la lista usa la
+  variación del propio contrato (el gas marcaba −20 % al
+  cambiar de vencimiento).
+- **Dos niveles de pestañas arriba**: la primera fila tiene
+  Inicio, Investigación y Gráficos; la segunda, las ventanas
+  de la sección en la que estás. En Inicio: Resumen, Datos,
+  Laboratorio y Presets de pantalla. En Investigación, sus
+  páginas y Mercados. En Gráficos, tus espacios de trabajo,
+  como los dejaste. La barra del gráfico (símbolo,
+  intervalos, indicadores) sale solo en Gráficos, y los
+  botones de la aplicación pasan a la primera fila. El menú
+  lateral de un bloque sale solo en su sección.
+- **Investigación tiene páginas nuevas**. *Macro*: tableros de
+  EE. UU., zona euro, España, mundo y cripto con el último dato,
+  su cambio, el de un año, dónde queda entre las lecturas de los
+  últimos diez años y su línea; un clic abre el gráfico. *Curvas
+  de tipos*: la del Tesoro, la real y la de la zona euro contra
+  la de hace una semana, un mes, un año o cinco, la tabla en puntos
+  básicos, las pendientes con sus inversiones sombreadas y las
+  últimas subastas. *Empresa*: diez años de cuentas y los últimos
+  trimestres de cualquier empresa que presente cuentas a la SEC,
+  con márgenes, ratios y, si hay precio, su valoración. La franja
+  de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **La SEC pide un correo de contacto** a cada programa que la
+  consulta y rechaza a quien no lo da. La página de empresa lo
+  pide una vez; se guarda en este ordenador y solo va a sec.gov.
+- **Recesiones de EE. UU. sombreadas** en los gráficos de velas
+  diarias o mayores, con las fechas de la serie `FRED:USREC`
+  (necesita tu clave de FRED). Se quitan en Ajustes del gráfico.
+- **Sincronizar ya no bloquea la base local**: copiar una serie
+  diaria larga al esquema nuevo tardaba alrededor de medio minuto
+  cada vez, y ahora es inmediato.
+
 - **La línea de amplitud se adapta al ancho**: con la
   ventana estrecha o la lista lateral abierta muestra solo
   los datos que caben enteros, con lo importante primero

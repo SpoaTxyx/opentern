@@ -230,9 +230,9 @@ fn how(id: &str) -> Option<How> {
         "fhfa" => How::Ask(|_, _| housing(crate::housing::Feed::States), Some(QUARTERLY)),
         "sec" => How::Ask(
             |_, _| {
-                crate::sec::lookup("AAPL").map(|f| Got {
+                crate::sec::get("https://www.sec.gov/files/company_tickers_exchange.json", None).map(|v| Got {
                     latest: None,
-                    rows: [f.revenue, f.net_income, f.assets, f.equity].iter().flatten().count(),
+                    rows: crate::company::parse_list(&v).len(),
                 })
             },
             None,

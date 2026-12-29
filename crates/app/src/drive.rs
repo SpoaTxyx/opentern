@@ -1380,9 +1380,9 @@ mod tests {
             .overview
             .drawn
             .borrow()
-            .mode
+            .sections
             .iter()
-            .find(|(m, _)| *m == crate::shell::Mode::Research)
+            .find(|(m, _)| *m == crate::shell::Section::Research)
             .map(|(_, r)| *r)
             .expect("the Research selector");
         d.click(button.center());
@@ -1511,14 +1511,19 @@ mod tests {
             d.screen = vec2(1000.0, 640.0);
             d.app.layout.overview = true;
             d.app.overview.chart = chart;
+            d.app.research.page = if chart.is_some() {
+                crate::research::Page::Charts
+            } else {
+                crate::research::Page::Map
+            };
             for _ in 0..5 {
                 d.frame(vec![]);
             }
             let all = d.all_texts();
             let at = |name: &str| all.iter().filter(|(t, _)| t == name).map(|x| x.1).collect::<Vec<_>>();
-            let picker = if chart.is_some() { "Leaders" } else { "Charts" };
-            let heads: Vec<Rect> = ["US Markets", picker]
+            let heads: Vec<Rect> = ["US Markets"]
                 .iter()
+                .chain(chart.is_some().then_some(&"Leaders"))
                 .map(|n| *at(n).first().unwrap_or_else(|| panic!("{n} not drawn: {all:?}")))
                 .collect();
             // The period buttons on the same row.
@@ -1546,15 +1551,17 @@ mod tests {
             .overview
             .drawn
             .borrow()
-            .mode
+            .sections
             .iter()
-            .find(|(m, _)| *m == crate::shell::Mode::Research)
+            .find(|(m, _)| *m == crate::shell::Section::Research)
             .map(|(_, r)| *r)
             .expect("the Research selector");
         d.click(button.center());
         assert!(d.app.layout.overview);
         assert_eq!(d.app.mode(), crate::shell::Mode::Research);
         d.wait(|a| a.overview.boards.contains_key(&Market::Us));
+        d.app.research.page = crate::research::Page::Map;
+        d.frame(vec![]);
         d.frame(vec![]);
         let tiles = d.app.overview.drawn.borrow().tiles.clone();
         assert!(tiles.len() > 400, "{} tiles", tiles.len());
@@ -1640,8 +1647,148 @@ mod tests {
             }
         }
         d.frame(vec![]);
+        // Esc: back to the summary, then out.
+        d.key(Key::Escape, Modifiers::NONE);
+        assert!(d.app.layout.overview);
+        assert_eq!(d.app.research.page, crate::research::Page::Front);
         d.key(Key::Escape, Modifiers::NONE);
         assert!(!d.app.layout.overview);
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn research_opens_on_the_summary_and_leads_everywhere() {
+        use crate::research::Page;
+        use opentern_data::overview::Market;
+        let mut d = Driver::new("research-front");
+        d.app.set_overview(true);
+        assert_eq!(d.app.research.page, Page::Front);
+        d.wait(|a| a.overview.boards.contains_key(&Market::Us) && a.front.world.is_some());
+        for _ in 0..3 {
+            d.frame(vec![]);
+        }
+        let at = |d: &Driver, key: &str| {
+            let f = &d.app.front.drawn;
+            f.iter().find(|x| x.0.starts_with(key)).map(|x| x.1)
+        };
+        let tab = |d: &mut Driver, name: &str| {
+            let r = d.text_rect(name).unwrap_or_else(|| panic!("the {name} tab"));
+            d.click(r.center());
+            d.frame(vec![]);
+        };
+        assert!(d.app.front.drawn.iter().filter(|x| x.0.starts_with("tile:")).count() >= 10);
+        // The best sector's fact opens its stocks.
+        let r = at(&d, "fact:Best sector").expect("the fact");
+        d.click(r.center());
+        d.frame(vec![]);
+        assert_eq!(d.app.research.page, Page::Table);
+        let sector = d.app.overview.sector.clone().expect("zoomed");
+        let rows = d.app.front.drawn.iter().filter(|x| x.0.starts_with("row:")).count();
+        assert!(rows > 5, "{rows} rows");
+        // Esc: all sectors, then the summary.
+        d.key(Key::Escape, Modifiers::NONE);
+        assert!(d.app.overview.sector.is_none());
+        d.frame(vec![]);
+        // A heading sorts: the best sector of the day comes first.
+        let r = at(&d, "head:1D").expect("the heading");
+        d.click(r.center());
+        d.frame(vec![]);
+        assert_eq!(at(&d, "row:"), at(&d, &format!("row:{sector}")));
+        d.key(Key::Escape, Modifiers::NONE);
+        assert_eq!(d.app.research.page, Page::Front);
+        // The world: every kind, one kind, and a click opens the chart.
+        tab(&mut d, "World");
+        assert_eq!(d.app.research.page, Page::World);
+        d.app.front.class = Some(opentern_data::world::Class::Commodities);
+        d.frame(vec![]);
+        d.frame(vec![]);
+        assert!(at(&d, "row:SP:SPX").is_none());
+        for c in [crate::analysis::Chart::All, crate::analysis::Chart::Correlation] {
+            d.app.front.chart = Some(c);
+            d.frame(vec![]);
+            d.frame(vec![]);
+        }
+        d.app.front.chart = None;
+        d.frame(vec![]);
+        d.frame(vec![]);
+        let r = at(&d, "row:COMEX:GC1!").expect("gold's row");
+        d.click(r.center());
+        assert_eq!(d.app.mode(), crate::shell::Mode::Charts);
+        assert_eq!(d.app.chart.symbol.id, "COMEX:GC1!");
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn research_pages_fit_the_smallest_window() {
+        use crate::research::Page;
+        let mut d = Driver::new("research-small");
+        d.screen = vec2(1000.0, 640.0);
+        let doors = crate::home::options(crate::home::Block::Markets);
+        d.app.open_home_option(crate::home::Block::Markets, &doors[0]);
+        d.wait(|a| !a.overview.boards.is_empty() && a.front.world.is_some());
+        for page in Page::ALL {
+            d.app.research.page = page;
+            for _ in 0..4 {
+                d.frame(vec![]);
+            }
+            // The menu on the left, the lists on the right: every tab and
+            // whatever a click opens stays between them.
+            for p in Page::ALL {
+                assert!(d.text_rect(p.title()).is_some(), "{page:?}: no {} tab", p.title());
+            }
+            for (key, r) in &d.app.front.drawn {
+                assert!(r.left() >= 200.0 && r.right() <= 1000.0, "{page:?}: {key} at {r:?}");
+            }
+            // The periods are a menu rather than a row cut short.
+            if page == Page::Front {
+                assert!(d.text_rect("1D").is_some() && d.text_rect("6M").is_none());
+            }
+        }
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn the_side_menu_hides_whole_and_comes_back() {
+        let mut d = Driver::new("side-menu");
+        let doors = crate::home::options(crate::home::Block::Markets);
+        d.app.open_home_option(crate::home::Block::Markets, &doors[0]);
+        d.frame(vec![]);
+        d.frame(vec![]);
+        // The drawing toolbar slides away first.
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        let titles = d.text_rects("Markets");
+        let title = *titles
+            .iter()
+            .find(|r| r.left() < crate::home::SIDE_W)
+            .expect("the title");
+        // The button that hides it is inside the panel, beside the title.
+        let hide = d.text_rects(crate::icons::ph::CARET_DOUBLE_LEFT);
+        let hide = *hide
+            .iter()
+            .find(|r| (r.center().y - title.center().y).abs() < 6.0)
+            .expect("the button");
+        assert!(
+            hide.right() < crate::home::SIDE_W && hide.left() > title.right(),
+            "{hide:?} {title:?}"
+        );
+        d.click(hide.center());
+        assert!(!d.app.home.side_open);
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        assert!(d.text_rect("Currencies").is_none(), "gone whole");
+        // Remembered, and the button above brings it back.
+        let nav = crate::home::HomeNav::default().with_side(&d.app.store);
+        assert!(!nav.side_open);
+        let show = d.text_rect(crate::icons::ph::SIDEBAR_SIMPLE).expect("the way back");
+        d.click(show.center());
+        assert!(d.app.home.side_open);
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        assert!(d.text_rect("Currencies").is_some());
         assert_eq!(d.app.panics, 0);
     }
 
@@ -1650,23 +1797,23 @@ mod tests {
         let mut d = Driver::new("modes");
         let symbol = d.app.chart.symbol.id.clone();
         let widget = d.app.layout.widget;
-        let pick = |d: &Driver, want: crate::shell::Mode| {
+        let pick = |d: &Driver, want: crate::shell::Section| {
             d.app
                 .overview
                 .drawn
                 .borrow()
-                .mode
+                .sections
                 .iter()
                 .find(|(m, _)| *m == want)
                 .map(|(_, r)| *r)
                 .expect("the mode selector")
         };
         // Into Research and back: nothing underneath moves.
-        let r = pick(&d, crate::shell::Mode::Research);
+        let r = pick(&d, crate::shell::Section::Research);
         d.click(r.center());
         assert_eq!(d.app.mode(), crate::shell::Mode::Research);
         assert_eq!(d.app.chart.symbol.id, symbol);
-        let r = pick(&d, crate::shell::Mode::Charts);
+        let r = pick(&d, crate::shell::Section::Charts);
         d.click(r.center());
         assert_eq!(d.app.mode(), crate::shell::Mode::Charts);
         assert_eq!(d.app.chart.symbol.id, symbol);
@@ -4642,11 +4789,11 @@ mod formula_tests {
         d.app.rename_workspace(1, "Two");
         d.app.rename_workspace(2, "Three");
         d.frame(vec![]);
-        // A pill: the text in the row above the top bar.
+        // A pill: the text in the row under the sections.
         let pill = |d: &mut Driver, name: &str| {
             d.text_rects(name)
                 .into_iter()
-                .find(|r| r.top() < crate::workspaces::BAR_H)
+                .find(|r| (crate::shell::SECTIONS_H..crate::shell::HEAD_H).contains(&r.center().y))
                 .unwrap_or_else(|| panic!("no pill {name}"))
         };
         let one = d.app.ws_title(0);
@@ -4691,61 +4838,31 @@ mod formula_tests {
         assert_eq!(d.app.panics, 0);
     }
 
-    /// Windows and Linux: the workspace row is our title bar (issue #63).
+    /// Windows and Linux: the sections' row is our title bar (issue #63).
     /// Its buttons minimize, maximize and close; its empty part moves the
-    /// window and a double-click there maximizes; a pill keeps its clicks.
+    /// window and a double-click there maximizes; a section keeps its clicks.
     #[test]
     fn our_title_bar_moves_maximizes_and_closes_the_window() {
         use egui::ViewportCommand as V;
         let mut d = Driver::new("own-titlebar");
         d.app.modal = None;
         d.app.own_titlebar = true;
-        d.app.rename_workspace(0, "First");
         d.frame(vec![]);
-        let y = crate::workspaces::BAR_H / 2.0;
-        // The window buttons stand in columns over the top bar's full
-        // screen, snapshot and Settings, and Settings over the right rail.
-        use crate::icons::ph;
-        let below = |d: &mut Driver, glyph: &str| {
-            d.text_rects(glyph)
-                .into_iter()
-                .filter(|r| {
-                    r.center().y > crate::workspaces::BAR_H
-                        && r.center().y < crate::workspaces::BAR_H + crate::shell::TOP_H
-                })
-                .map(|r| r.center())
-                .max_by(|a, b| a.x.total_cmp(&b.x))
-                .unwrap_or_else(|| panic!("{glyph:?} isn't in the top bar"))
-        };
-        let gear = below(&mut d, ph::GEAR_SIX);
-        let camera = below(&mut d, ph::CAMERA);
-        let full = below(&mut d, ph::CORNERS_OUT);
-        let rail = d
-            .text_rects(crate::shell::Widget::ALL[0].icon())
-            .into_iter()
-            .map(|r| r.center())
-            .max_by(|a, b| a.x.total_cmp(&b.x))
-            .unwrap();
-        assert!(
-            (gear.x - rail.x).abs() < 1.0,
-            "Settings, the rail: {} against {}",
-            gear.x,
-            rail.x
-        );
-        assert!(gear.x > d.screen.x - 40.0);
-        // Their glyphs are drawn shapes: each button is found by its column.
-        let (min, max, close) = (pos2(full.x, y), pos2(camera.x, y), pos2(gear.x, y));
+        let y = crate::shell::SECTIONS_H / 2.0;
+        // The window buttons (drawn shapes) end the row, over the right
+        // rail; the app's own come before them.
+        let close = pos2(d.screen.x - 23.0, y);
+        let step = crate::widgets::SQUARE + crate::widgets::SQUARE_GAP;
+        let (max, min) = (close - vec2(step, 0.0), close - vec2(2.0 * step, 0.0));
+        let gear = d.text_rect(crate::icons::ph::GEAR_SIX).expect("Settings");
+        assert!(gear.right() < min.x - 15.0, "Settings beside them, not under");
         for (at, want) in [(min, V::Minimized(true)), (max, V::Maximized(true)), (close, V::Close)] {
             d.window_cmds.clear();
             d.click(at);
             assert_eq!(d.window_cmds, vec![want]);
         }
-        let pill = d
-            .text_rects("First")
-            .into_iter()
-            .find(|r| r.top() < crate::workspaces::BAR_H)
-            .unwrap();
-        let empty = pos2(pill.right() + 200.0, y);
+        let charts = section_rect(&d, crate::shell::Section::Charts);
+        let empty = pos2(charts.right() + 100.0, y);
         d.move_to(empty);
         d.window_cmds.clear();
         d.drag(empty, empty + vec2(60.0, 40.0));
@@ -4759,77 +4876,146 @@ mod formula_tests {
         d.click(empty);
         assert!(d.window_cmds.contains(&V::Maximized(true)), "{:?}", d.window_cmds);
         d.window_cmds.clear();
-        d.drag(pill.center(), pill.center() + vec2(5.0, 30.0));
-        assert!(!d.window_cmds.contains(&V::StartDrag), "a pill keeps its drags");
+        d.drag(charts.center(), charts.center() + vec2(5.0, 30.0));
+        assert!(!d.window_cmds.contains(&V::StartDrag), "a section keeps its presses");
         // Off: no buttons, and the row moves nothing.
         d.app.own_titlebar = false;
         d.frame(vec![]);
         d.window_cmds.clear();
-        for at in [min, max, close] {
-            d.click(at);
-        }
-        assert!(d.window_cmds.is_empty(), "{:?}", d.window_cmds);
         d.drag(empty, empty + vec2(60.0, 40.0));
         assert!(!d.window_cmds.contains(&V::StartDrag));
+        assert_eq!(d.app.panics, 0);
     }
 
-    /// The workspace row is the titlebar on macOS: a press on a pill or
-    /// button stays in the app, anywhere else moves the window, and the
-    /// choice holds until release. Decided on every platform (tested here),
-    /// used only on macOS.
+    /// The sections' row is the titlebar: a press on a section or button
+    /// stays in the app, anywhere else moves the window, and the choice
+    /// holds until release. Decided on every platform (tested here).
     #[test]
-    fn titlebar_moves_the_window_only_off_the_pills() {
+    fn titlebar_moves_the_window_only_off_the_buttons() {
         let mut d = Driver::new("titlebar-drag");
         d.app.modal = None;
-        d.app.rename_workspace(0, "First");
         d.frame(vec![]);
-        let pill = d
-            .text_rects("First")
-            .into_iter()
-            .find(|r| r.top() < crate::workspaces::BAR_H)
-            .unwrap();
-        let empty = pos2(pill.right() + 100.0, pill.center().y);
+        let charts = section_rect(&d, crate::shell::Section::Charts);
+        let empty = pos2(charts.right() + 100.0, charts.center().y);
         d.move_to(empty);
         assert!(d.app.titlebar_drag, "empty row moves the window");
-        d.move_to(pill.center());
-        assert!(!d.app.titlebar_drag, "a pill takes its own drags");
-        let right = pos2(d.screen.x - 20.0, pill.center().y);
-        d.move_to(right);
-        assert!(d.app.titlebar_drag, "the right end is empty on macOS");
-        d.app.own_titlebar = true;
-        d.move_to(right + vec2(1.0, 0.0));
-        assert!(!d.app.titlebar_drag, "our window buttons take their own presses");
-        d.app.own_titlebar = false;
-        d.move_to(pos2(2.0, pill.center().y));
+        d.move_to(charts.center());
+        assert!(!d.app.titlebar_drag, "a section takes its own presses");
+        d.move_to(pos2(d.screen.x - 23.0, charts.center().y));
+        assert!(!d.app.titlebar_drag, "so do the buttons at the right");
+        d.move_to(pos2(2.0, charts.center().y));
         assert!(d.app.titlebar_drag, "the margin moves the window");
-        // A pill dragged across a gap still reorders.
-        d.move_to(pill.center());
-        d.frame(vec![Driver::button(pill.center(), true)]);
-        d.frame(vec![Event::PointerMoved(empty)]);
-        assert!(!d.app.titlebar_drag);
-        d.frame(vec![Driver::button(empty, false)]);
-        d.frame(vec![]);
-        assert!(d.app.titlebar_drag);
-        // A window drag over a pill still moves the window.
+        // A window drag over a section still moves the window.
+        d.move_to(empty);
         d.frame(vec![Driver::button(empty, true)]);
-        d.frame(vec![Event::PointerMoved(pill.center())]);
+        d.frame(vec![Event::PointerMoved(charts.center())]);
         assert!(d.app.titlebar_drag);
-        d.frame(vec![Driver::button(pill.center(), false)]);
+        d.frame(vec![Driver::button(charts.center(), false)]);
         d.frame(vec![]);
         assert!(!d.app.titlebar_drag);
-        // With the row full of pills, the margin still moves the window.
-        for _ in 0..40 {
-            d.app.new_workspace();
-        }
-        // (Each opens symbol search: over the row, it takes the presses.)
+        // A dialog over the row takes its presses.
+        d.app.new_workspace();
         d.frame(vec![]);
-        d.move_to(pos2(2.0, pill.center().y));
+        d.move_to(pos2(2.0, charts.center().y));
         assert!(!d.app.titlebar_drag);
         d.app.modal = None;
         d.frame(vec![]);
-        d.move_to(pos2(2.0, pill.center().y));
+        d.move_to(pos2(3.0, charts.center().y));
         assert!(d.app.titlebar_drag);
+    }
+
+    /// Where a section's button is in the first row.
+    fn section_rect(d: &Driver, want: crate::shell::Section) -> Rect {
+        let drawn = d.app.overview.drawn.borrow();
+        drawn.sections.iter().find(|(s, _)| *s == want).expect("a section").1
+    }
+
+    /// Home, Research and Charts in the first row, each with its own
+    /// windows in the second; the chart's bar only in Charts, whose
+    /// workspaces are as they were left.
+    #[test]
+    fn each_section_shows_its_own_windows() {
+        use crate::shell::Section;
+        let mut d = Driver::new("sections");
+        // The smallest window holds both rows.
+        d.screen = vec2(1000.0, 640.0);
+        d.app.new_workspace();
+        d.app.modal = None;
+        d.app.rename_workspace(0, "First");
+        d.app.rename_workspace(1, "Second");
+        d.frame(vec![]);
+        fn row(d: &mut Driver) -> Vec<String> {
+            let rows = crate::shell::SECTIONS_H..crate::shell::HEAD_H;
+            let all = d.all_texts();
+            all.into_iter()
+                .filter(|(_, r)| rows.contains(&r.center().y))
+                .map(|(t, _)| t)
+                .collect()
+        }
+        let has = |row: &[String], t: &str| row.iter().any(|x| x == t);
+        let bar = |d: &mut Driver| d.all_texts().iter().any(|(t, _)| t.contains("Indicators"));
+        let r = row(&mut d);
+        assert!(has(&r, "First") && has(&r, "Second") && !has(&r, "Heatmap"), "{r:?}");
+        assert!(bar(&mut d));
+
+        let at = section_rect(&d, Section::Research).center();
+        d.click(at);
+        assert_eq!(d.app.section(), Section::Research);
+        let r = row(&mut d);
+        assert!(has(&r, "Heatmap") && has(&r, "Markets") && !has(&r, "First"), "{r:?}");
+        assert!(!bar(&mut d), "the chart's bar is only in Charts");
+        // Research's own pages are its windows too.
+        let at = second_row(&mut d, "Macro");
+        d.click(at);
+        assert_eq!(d.app.research.page, crate::research::Page::Macro);
+        // Its windows switch in place; a market's door is still Research.
+        let at = second_row(&mut d, "Markets");
+        d.click(at);
+        assert_eq!(d.app.home.view, crate::home::View::Section(crate::home::Block::Markets));
+        assert_eq!(d.app.section(), Section::Research);
+        d.app.home.open_option(crate::home::Block::Markets, "vehicles");
+        assert_eq!(d.app.section(), Section::Research, "a planned door too");
+
+        let at = section_rect(&d, Section::Home).center();
+        d.click(at);
+        for name in ["Data", "Lab", "Screen presets", "Overview"] {
+            let at = second_row(&mut d, name);
+            d.click(at);
+            assert_eq!(d.app.section(), Section::Home, "{name}");
+        }
+        assert_eq!(d.app.home.view, crate::home::View::Home);
+
+        // Back in Charts, from anywhere: the same workspaces and symbol.
+        for from in [Section::Home, Section::Research] {
+            d.app.go_section(from);
+            d.frame(vec![]);
+            let at = section_rect(&d, Section::Charts).center();
+            d.click(at);
+            assert_eq!(d.app.section(), Section::Charts);
+        }
+        let r = row(&mut d);
+        assert!(has(&r, "First") && has(&r, "Second"), "{r:?}");
+        assert_eq!((d.app.ws.list.len(), d.app.ws.current), (2, 1));
+        // Picking a symbol from a planned door or the presets shows it.
+        for door in [false, true] {
+            if door {
+                d.app.home.open_option(crate::home::Block::Markets, "vehicles");
+            } else {
+                d.app.open_presets();
+            }
+            d.app.set_mode(crate::shell::Mode::Charts);
+            assert_eq!(d.app.section(), Section::Charts);
+        }
         assert_eq!(d.app.panics, 0);
+    }
+
+    fn second_row(d: &mut Driver, name: &str) -> Pos2 {
+        let rows = crate::shell::SECTIONS_H..crate::shell::HEAD_H;
+        d.text_rects(name)
+            .into_iter()
+            .map(|r| r.center())
+            .find(|c| rows.contains(&c.y))
+            .unwrap_or_else(|| panic!("no window {name}"))
     }
 
     /// Ten or more workspaces must stay smooth: only the shown one draws or

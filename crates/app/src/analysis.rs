@@ -429,12 +429,30 @@ pub fn picker(ui: &mut Ui, t: &Theme, id: &str, chart: &mut Option<Chart>, offer
 }
 
 /// The period buttons, as the overview's; the ones a chart can't show
-/// are dimmed and do nothing.
+/// are dimmed and do nothing. A menu where the row wouldn't fit.
 pub fn periods(ui: &mut Ui, t: &Theme, period: &mut Period, chart: Option<Chart>) -> bool {
     let min = chart.map_or(Period::Day, Chart::min_period);
     let off = chart.is_some_and(|c| !c.uses_period());
     let shown = shown_period(*period, chart);
     let mut changed = false;
+    let row: f32 = Period::ALL
+        .iter()
+        .map(|p| (w::widest(ui, theme::medium(13.0), [tr(p.label())]) + 16.0).max(32.0))
+        .sum();
+    if row + ui.spacing().item_spacing.x * 6.0 > ui.available_width() {
+        let before = *period;
+        w::combo("period-menu")
+            .selected_text(tr(shown.label()))
+            .width(76.0)
+            .show_ui(ui, |ui| {
+                for p in Period::ALL {
+                    if !off && p.index() >= min.index() {
+                        w::option_value(ui, period, p, tr(p.label()));
+                    }
+                }
+            });
+        return *period != before;
+    }
     for p in Period::ALL {
         let usable = !off && p.index() >= min.index();
         let tip = match chart {
@@ -543,6 +561,23 @@ fn draw(
         Chart::Valuation => valuation(ui, t, set, period, st, rect),
         Chart::Contribution => contribution(ui, t, set, period, rect),
     }
+}
+
+/// One chart inside a card of another page, drawn as All draws its cards;
+/// a click on an item gives its key.
+pub(crate) fn on_card(
+    ui: &mut Ui,
+    t: &Theme,
+    set: &Set,
+    chart: Chart,
+    period: Period,
+    st: &mut ChartState,
+    rect: Rect,
+) -> Option<String> {
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("analysis-preview"), true));
+    let out = draw(ui, t, set, chart, period, st, rect);
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("analysis-preview"), false));
+    out
 }
 
 /// While All draws its cards: charts drop their legends and pickers, keep
@@ -657,7 +692,7 @@ fn all(ui: &mut Ui, t: &Theme, set: &Set, period: Period, st: &mut ChartState, r
 }
 
 /// The colour of the `k`th item (a line, a tail).
-fn color(t: &Theme, k: usize) -> Color32 {
+pub(crate) fn color(t: &Theme, k: usize) -> Color32 {
     let c = crate::chart::profile::SEASON_COLORS[k % crate::chart::profile::SEASON_COLORS.len()];
     let c = Color32::from_rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
     if t.dark { lerp_color(c, Color32::WHITE, 0.12) } else { c }
@@ -680,11 +715,11 @@ fn entrance(ui: &Ui, what: impl std::hash::Hash + std::fmt::Debug) -> f32 {
     ))
 }
 
-fn pct(v: f64) -> String {
+pub(crate) fn pct(v: f64) -> String {
     crate::format::signed_pct(v)
 }
 
-fn up_down(t: &Theme, v: f64) -> Color32 {
+pub(crate) fn up_down(t: &Theme, v: f64) -> Color32 {
     if !v.is_finite() {
         t.text2
     } else if v >= 0.0 {
@@ -1234,7 +1269,7 @@ fn ranking(ui: &mut Ui, t: &Theme, set: &Set, p: Period, rect: Rect) -> Option<S
                 .x
         })
         .fold(0.0_f32, f32::max)
-        .min(rect.width() * 0.3)
+        .min(rect.width() * 0.36)
         .min(170.0);
     let top_pad = if bench.is_some() { 22.0 } else { 4.0 };
     let area = Rect::from_min_max(rect.min + vec2(0.0, top_pad), rect.max);
