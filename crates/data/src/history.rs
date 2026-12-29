@@ -25,6 +25,7 @@ use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
 use crate::fred::{self, Observation};
+use crate::housing;
 use crate::imf;
 use crate::nyfed;
 use crate::onchain;
@@ -86,13 +87,21 @@ pub fn path() -> PathBuf {
 
 impl History {
     pub fn open_at(path: &Path) -> Result<History> {
+        // Every source updates on its own thread at launch: one at a
+        // time creates or migrates the file, the rest find it done.
+        static OPENING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir).map_err(|e| Error::Bad(e.to_string()))?;
         }
         let existed = std::fs::metadata(path).map(|m| m.len() > 0).unwrap_or(false);
         let mut conn = Connection::open(path).map_err(|e| Error::Bad(e.to_string()))?;
-        conn.busy_timeout(std::time::Duration::from_secs(5))
+        conn.busy_timeout(std::time::Duration::from_secs(30))
             .map_err(|e| Error::Bad(e.to_string()))?;
+        // A transaction that reads first and writes later fails at once,
+        // without waiting, if another thread wrote in between: take the
+        // write turn from the start, so sources queue instead.
+        conn.set_transaction_behavior(rusqlite::TransactionBehavior::Immediate);
         let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.pragma_update(None, "foreign_keys", "ON");
         // Additive od_* v1.1 migration, pending until od_schema_meta
@@ -274,6 +283,7 @@ impl History {
     pub fn register_europe_catalog(&mut self) -> Result<()> {
         let tx = self.conn.transaction().map_err(db_err)?;
         seed_spain_sources(&tx)?;
+        insert_housing_rows(&tx, |s| s.feed.source_id() == "ine")?;
         for s in europe::CATALOG {
             tx.execute(
                 "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
@@ -296,7 +306,7 @@ impl History {
         }
         sync_od_catalog(
             &tx,
-            europe::CATALOG.iter().map(|s| s.id).collect(),
+            europe::CATALOG.iter().map(|s| s.id).chain(housing_ids("ine")).collect(),
             &["ecb", "eurostat", "ine", "bde"],
         )?;
         tx.commit().map_err(db_err)
@@ -674,6 +684,19 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, bis::CATALOG.iter().map(|s| s.id).collect(), &["bis"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the housing series by place. The INE's belong
+    /// to the Europe catalogue's sources, so they go with it.
+    pub fn register_housing_catalog(&mut self) -> Result<()> {
+        self.register_europe_catalog()?;
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_housing_sources(&tx)?;
+        insert_housing_rows(&tx, |s| s.feed.source_id() != "ine")?;
+        for source in ["fhfa", "mivau"] {
+            sync_od_catalog(&tx, housing_ids(source).collect(), &[source])?;
+        }
         tx.commit().map_err(db_err)
     }
 
@@ -1198,6 +1221,7 @@ fn backfill_od_observations(tx: &rusqlite::Transaction, only_series: Option<&str
                 WHEN 'weekly' THEN date(o.date, '+7 days')
                 WHEN 'monthly' THEN date(o.date, '+1 month')
                 WHEN 'quarterly' THEN date(o.date, '+3 months')
+                WHEN 'annual' THEN date(o.date, '+1 year')
                 ELSE date(o.date, '+1 day') END || 'T00:00:00Z' AS period_end,
             o.value, o.published,
             COALESCE(o.published || 'T00:00:00Z',
@@ -1793,6 +1817,79 @@ fn seed_bis_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the housing `od_source`/`od_source_terms` rows that
+/// no other catalogue has: FHFA and MIVAU, both free to
+/// store and export citing them.
+fn seed_housing_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('fhfa', 'FHFA House Price Index', 'Federal Housing Finance Agency', 'api_free_key',
+             'https://www.fhfa.gov/data/hpi', 'public_no_key', 0, 'free', 'active',
+             NULL, 'fhfa', 'fhfa',
+             'Series FHFA: en history.db legacy; indice de compraventa por estado y area metropolitana de EE. UU., trimestral desestacionalizado.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z'),
+            ('mivau', 'Valor tasado de la vivienda', 'Ministerio de Vivienda y Agenda Urbana', 'api_free_key',
+             'https://www.mivau.gob.es/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'mivau', 'mivau',
+             'Series MIVAU: en history.db legacy; valor tasado medio en euros por metro cuadrado, por provincia, trimestral. Es tasacion, no precio de venta.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Obra del gobierno de EE. UU., citando a la FHFA (comprobado 2026-12-29)',
+                'https://www.fhfa.gov/data/hpi', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Federal Housing Finance Agency (FHFA), House Price Index.',
+                'almacenamiento_local_sin_plazo',
+                'Dos ficheros de texto sin clave, como mucho cada tres dias. Trimestral fechado al primer dia del trimestre.'
+         FROM od_source WHERE code = 'fhfa'
+         UNION ALL
+         SELECT id, 'CC BY 4.0 citando al ministerio (comprobado 2026-12-29)',
+                'https://creativecommons.org/licenses/by/4.0/', NULL, '2026-12-29T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Ministerio de Vivienda y Agenda Urbana (MIVAU).',
+                'almacenamiento_local_sin_plazo',
+                'Un CSV sin clave, como mucho cada tres dias. El fichero escribe 0 donde no hay dato y se omite. Trimestral fechado al primer dia del trimestre.'
+         FROM od_source WHERE code = 'mivau';",
+    )
+    .map_err(db_err)
+}
+
+/// The housing series that come from one source.
+fn housing_ids(source: &'static str) -> impl Iterator<Item = &'static str> {
+    housing::CATALOG
+        .iter()
+        .filter(move |s| s.feed.source_id() == source)
+        .map(|s| s.id.as_str())
+}
+
+fn insert_housing_rows(tx: &rusqlite::Transaction, wanted: impl Fn(&housing::Series) -> bool) -> Result<()> {
+    for s in housing::CATALOG.iter().filter(|s| wanted(s)) {
+        insert_series_row(
+            tx,
+            &s.id,
+            &s.name,
+            s.feed.source(),
+            s.feed.licence(),
+            s.feed.frequency(),
+            s.feed.units(),
+            s.feed.adjusted(),
+            s.feed.category(),
+            s.note,
+        )?;
+    }
+    Ok(())
+}
+
 /// Sows the Deribit `od_source`/`od_source_terms` rows.
 /// Market data for personal use only: local storage,
 /// never exported or redistributed.
@@ -1903,7 +2000,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1911,7 +2008,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                 (SELECT t.id FROM od_source_terms t WHERE t.source_id = src.id
                  ORDER BY t.checked_at DESC, t.id DESC LIMIT 1),
                 ls.id,
-                CASE WHEN ls.frequency IN ('daily','weekly','monthly','quarterly')
+                CASE WHEN ls.frequency IN ('daily','weekly','monthly','quarterly','annual')
                      THEN ls.frequency ELSE 'irregular' END,
                 'UTC', ls.units,
                 CASE WHEN ls.adjusted = 1 THEN 'seasonally_adjusted' ELSE 'none' END,
@@ -1926,13 +2023,13 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1957,6 +2054,8 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'NYFED:%' THEN 'nyfed'
                      WHEN ls.id LIKE 'COT:%' THEN 'cftc-cot'
                      WHEN ls.id LIKE 'BIS:%' THEN 'bis'
+                     WHEN ls.id LIKE 'FHFA:%' THEN 'fhfa'
+                     WHEN ls.id LIKE 'MIVAU:%' THEN 'mivau'
                      WHEN ls.id LIKE 'DERIBIT:%' THEN 'deribit'
                      ELSE 'fred' END
              WHERE ls.id = ?1
@@ -2091,7 +2190,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS and Deribit need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
                 ),
             }));
         }
@@ -2788,7 +2887,8 @@ pub fn update_cot() -> Result<usize> {
 /// Updates the BIS catalogue (no key) if stale: one small
 /// spaced CSV request per series, whole history each
 /// time (quarterly/monthly, a few hundred rows), at most
-/// once a day. A failure on one series is recorded and
+/// once a day. While the API is down, from the BIS's bulk
+/// files instead (six, 3 MB in all). A failure on one series is recorded and
 /// does not stop the rest. Runs on the caller's thread.
 pub fn update_bis() -> Result<usize> {
     let mut h = History::open()?;
@@ -2799,18 +2899,87 @@ pub fn update_bis() -> Result<usize> {
     }
     let mut done = 0;
     let mut error: Option<String> = None;
-    for s in bis::CATALOG {
-        match bis::fetch(s) {
+    let mut left: Vec<&'static bis::Series> = Vec::new();
+    for (i, s) in bis::CATALOG.iter().enumerate() {
+        match bis::fetch_api(s) {
             Ok(obs) if !obs.is_empty() => {
                 h.store(s.id, &obs, now)?;
                 done += 1;
             }
-            Ok(_) => error = Some(format!("BIS returned no observations for {}", s.key)),
+            Ok(_) => left.push(s),
+            // The API is down: the rest comes from the bulk files.
+            Err(_) => {
+                left.extend(&bis::CATALOG[i..]);
+                break;
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    let mut flows: Vec<&str> = left.iter().map(|s| s.flow).collect();
+    flows.sort_unstable();
+    flows.dedup();
+    for flow in flows {
+        let wanted: Vec<&'static bis::Series> = left.iter().copied().filter(|s| s.flow == flow).collect();
+        match bis::fetch_bulk(flow, &wanted) {
+            Ok(got) => {
+                for (id, obs) in &got {
+                    h.store(id, obs, now)?;
+                    done += 1;
+                }
+                if let Some(s) = wanted.iter().find(|s| !got.iter().any(|(id, _)| *id == s.id)) {
+                    error = Some(format!("BIS returned no observations for {}", s.key));
+                }
+            }
             Err(e) => error = Some(e.to_string()),
         }
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("bis", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates house prices and rents by place (no key) if stale:
+/// one file per feed, at most every three days, since the
+/// sources publish quarterly or yearly. A feed that fails is
+/// recorded under its source and does not stop the rest. Runs
+/// on the caller's thread.
+pub fn update_housing() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_housing_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut failed: Vec<(&str, String)> = Vec::new();
+    let mut asked: Vec<&str> = Vec::new();
+    for feed in housing::Feed::ALL {
+        let newest = housing::CATALOG
+            .iter()
+            .filter(|s| s.feed == feed)
+            .map(|s| h.updated_at(&s.id))
+            .max()
+            .unwrap_or(0);
+        if now - newest < 72 * 3_600_000 {
+            continue;
+        }
+        asked.push(feed.source_id());
+        match housing::fetch(feed) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(&s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => failed.push((feed.source_id(), e.to_string())),
+        }
+    }
+    asked.dedup();
+    for source in asked {
+        let error = failed.iter().find(|(s, _)| *s == source).map(|(_, e)| e.as_str());
+        // The Europe update reports on the INE; only a failure
+        // here is news.
+        if error.is_some() || source != "ine" {
+            h.record_sync(source, error.is_none(), error);
+        }
+    }
     Ok(done)
 }
 
@@ -3264,7 +3433,10 @@ mod tests {
         // Europe catalogue registers beside FRED's.
         h.register_catalog().unwrap();
         h.register_europe_catalog().unwrap();
-        assert_eq!(h.series_count(), fred::CATALOG.len() + europe::CATALOG.len());
+        assert_eq!(
+            h.series_count(),
+            fred::CATALOG.len() + europe::CATALOG.len() + housing_ids("ine").count()
+        );
     }
 
     #[test]
@@ -3818,5 +3990,93 @@ mod tests {
         assert!(csv.contains("BIS:TC_ES,2024-10-01,124,"), "{csv}");
         assert!(csv.contains("Bank for International Settlements"), "{csv}");
         assert!(!csv.contains("DERIBIT:"), "{csv}");
+    }
+
+    /// The launch: every source registers on its own thread, on a
+    /// database that doesn't exist yet. None may lose its turn.
+    #[test]
+    fn sources_updating_at_once_all_register() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.db");
+        let registrations: [fn(&mut History) -> Result<()>; 6] = [
+            History::register_catalog,
+            History::register_housing_catalog,
+            History::register_onchain_catalog,
+            History::register_cot_catalog,
+            History::register_bis_catalog,
+            History::register_deribit_catalog,
+        ];
+        std::thread::scope(|s| {
+            for register in registrations {
+                let path = &path;
+                s.spawn(move || {
+                    let mut h = History::open_at(path).unwrap();
+                    assert_eq!(h.migration_error(), None);
+                    register(&mut h).unwrap();
+                });
+            }
+        });
+        let h = History::open_at(&path).unwrap();
+        for id in [
+            "DGS10",
+            "INE:HPI",
+            "FHFA:CA",
+            "COT:ES_NETPCT",
+            "BIS:TC_ES",
+            "DERIBIT:BTC_DVOL",
+        ] {
+            let n: i64 = h
+                .conn()
+                .query_row("SELECT COUNT(*) FROM series WHERE id = ?1", [id], |r| r.get(0))
+                .unwrap();
+            assert_eq!(n, 1, "{id}");
+        }
+    }
+
+    #[test]
+    fn housing_exports_with_attribution_and_survives_the_europe_catalogue() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_housing_catalog().unwrap();
+        assert_eq!(h.series_count(), europe::CATALOG.len() + housing::CATALOG.len());
+        for (id, date, value) in [
+            ("INE:IPV_MADRID", "2026-07-01", 116.2),
+            ("INE:RENT_MADRID", "2024-01-01", 121.0),
+            ("MIVAU:VT_MADRID", "2026-04-01", 4089.6),
+            ("FHFA:CA", "2026-07-01", 500.0),
+        ] {
+            h.store(id, &[obs(date, value, None)], 100).unwrap();
+        }
+        // Europe's own registration retires what it is not given.
+        h.register_europe_catalog().unwrap();
+        let row = |id: &str| -> (String, String, String, i64) {
+            h.conn()
+                .query_row(
+                    "SELECT src.code, s.status, s.frequency_code, s.export_allowed
+                     FROM od_series s JOIN od_source src ON src.id = s.source_id
+                     WHERE s.legacy_series_id = ?1",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+                )
+                .unwrap()
+        };
+        let want = |src: &str, freq: &str| (src.to_string(), "active".to_string(), freq.to_string(), 1);
+        assert_eq!(row("INE:IPV_MADRID"), want("ine", "quarterly"));
+        assert_eq!(row("INE:RENT_MADRID"), want("ine", "annual"));
+        assert_eq!(row("MIVAU:VT_MADRID"), want("mivau", "quarterly"));
+        assert_eq!(row("FHFA:CA"), want("fhfa", "quarterly"));
+        let end: String = h
+            .conn()
+            .query_row(
+                "SELECT o.period_end FROM od_observation o JOIN od_series s ON s.id = o.series_id
+                 WHERE s.legacy_series_id = 'INE:RENT_MADRID'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(end, "2025-01-01T00:00:00Z");
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("FHFA:CA,2026-07-01,500,"), "{csv}");
+        assert!(csv.contains("Ministerio de Vivienda"), "{csv}");
     }
 }

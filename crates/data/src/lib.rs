@@ -37,6 +37,7 @@ pub mod fundamentals;
 mod fuzz;
 pub mod gemini;
 pub mod history;
+pub mod housing;
 pub mod hub;
 pub mod hyperliquid;
 pub mod ibkr;

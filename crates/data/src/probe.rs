@@ -97,6 +97,7 @@ enum How {
 const DAILY: i64 = 10;
 const WEEKLY: i64 = 25;
 const MONTHLY: i64 = 130;
+const QUARTERLY: i64 = 290;
 /// Press releases: August goes by with few.
 const QUIET: i64 = 45;
 
@@ -228,6 +229,8 @@ fn how(id: &str) -> Option<How> {
         "eurostat" => How::Ask(|_, _| europe("ESTAT:HICP_EA"), Some(MONTHLY)),
         "ine" => How::Ask(|_, _| europe("INE:CORE_CPI"), Some(MONTHLY)),
         "bde" => How::Ask(|_, _| europe("BDE:NPL"), Some(MONTHLY)),
+        "mivau" => How::Ask(|_, _| housing(crate::housing::Feed::Appraised), Some(QUARTERLY)),
+        "fhfa" => How::Ask(|_, _| housing(crate::housing::Feed::States), Some(QUARTERLY)),
         "fed-news" => How::Ask(|_, _| headlines(Outlet::Fed), Some(QUIET)),
         "ecb-news" => How::Ask(|_, _| headlines(Outlet::Ecb), Some(QUIET)),
         "cnmv" => How::Ask(|_, _| headlines(Outlet::Cnmv), Some(QUIET)),
@@ -249,6 +252,10 @@ fn europe(id: &str) -> Result<Got> {
     first(crate::europe::CATALOG.iter().find(|s| s.id == id), crate::europe::fetch)
 }
 
+fn housing(feed: crate::housing::Feed) -> Result<Got> {
+    crate::housing::fetch(feed).map(|all| groups(all.into_iter().map(|(s, o)| (s.id.as_str(), o))))
+}
+
 /// A publisher's press releases (the CNMV's company feeds are empty before
 /// the first notice of the day).
 fn headlines(outlet: Outlet) -> Result<Got> {
@@ -263,7 +270,7 @@ fn headlines(outlet: Outlet) -> Result<Got> {
     })
 }
 
-fn first<S>(s: Option<&S>, fetch: impl Fn(&S) -> Result<Vec<Observation>>) -> Result<Got> {
+fn first<S>(s: Option<&'static S>, fetch: impl Fn(&'static S) -> Result<Vec<Observation>>) -> Result<Got> {
     s.map_or(Ok(Got::default()), |s| fetch(s).map(|o| dated(&o)))
 }
 

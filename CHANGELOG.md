@@ -2,6 +2,65 @@
 
 ## Sin publicar
 
+- **BIS: datos aunque su API esté caída**: las series `BIS:`
+  (crédito, vivienda, tipos de cambio efectivos, tipos
+  oficiales) se toman de los ficheros completos que publica
+  el propio BIS cuando su API no responde. Y desaparecen dos
+  series de DeFiLlama que nunca tuvieron datos (reparto a
+  titulares de Tether y de Circle).
+
+- **Comprobar todas las fuentes**: en Ajustes → Proveedores de
+  datos, un botón pregunta una vez a cada fuente que usa la
+  aplicación y dice cuáles responden, de qué fecha es su último
+  dato y qué falla en las demás. El informe se copia o se guarda
+  en un archivo y no lleva claves, cuentas, direcciones, rutas ni
+  precios. A EODHD, BGeometrics y CryptoQuant no se les pregunta,
+  para no gastar su cuota gratuita: se muestra su última
+  sincronización.
+- **Noticias oficiales en Investigación**: una página nueva
+  reúne los titulares de la Reserva Federal, el BCE y la CNMV
+  por días: comunicados, discursos y lo que publican las
+  empresas españolas cotizadas, con la información
+  privilegiada destacada. Un clic abre la página oficial. Se
+  consultan cada 15 minutos con la aplicación abierta; la CNMV
+  solo sirve la sesión en curso, así que los días anteriores
+  son los que se hayan guardado. Los avisos diarios de
+  recompra de acciones están ocultos hasta marcar su casilla.
+
+- **Eurostat y Banco de España vuelven a descargar**: las
+  series `ESTAT:` y `BDE:` no bajaban nada, porque la
+  aplicación pedía los datos en un formato que esos servicios
+  rechazan. También carga el balance semanal del BCE
+  (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
+  cuando responde despacio.
+
+- **Inmobiliario: precios y alquileres por lugar**: la
+  puerta Inmobiliario del menú Mercados abre por fin una
+  pantalla propia, con cinco tablas ordenables: precio de
+  venta por comunidad (INE), valor tasado en €/m² y
+  alquiler por provincia (Ministerio de Vivienda e INE), y
+  precio de venta por estado y por las 100 mayores áreas
+  metropolitanas de EE. UU. (FHFA). Cada fila lleva el
+  último dato, la variación a uno y cinco años y la línea de
+  diez años; al pulsarla se abre su gráfico. Son 272 series
+  (`INE:IPV_…`, `INE:RENT_…`, `MIVAU:VT_…`, `FHFA:…`),
+  también en la búsqueda, con su `.YOY` y como patas de
+  ratio. Sin clave: cinco ficheros como mucho cada tres
+  días. El valor tasado es una tasación, no un precio de
+  venta; el alquiler es anual, llega con más de un año de
+  retraso y no cubre País Vasco ni Navarra; y un índice
+  compara un lugar consigo mismo, no con otros. Reutilizable
+  citando la fuente, así que se guarda y se exporta.
+
+- **Todas las fuentes se guardan desde el primer arranque**:
+  al abrir la aplicación, cada fuente se actualiza en
+  paralelo y competían por la base local; en una instalación
+  nueva solo una o dos llegaban a guardar sus series y las
+  demás se rendían sin avisar. Ahora esperan su turno. Y
+  guardar una serie diaria larga por segunda vez, que en la
+  prueba tardaba más de un minuto y bloqueaba al resto,
+  tarda décimas de segundo.
+
 - **Investigación abre con un resumen**: índices, tipos,
   divisas, materias primas y bitcoin arriba; debajo, lo que
   importa de un vistazo (cuántos valores suben, mejor y peor
@@ -22,15 +81,6 @@
   sesiones en vez de una. En los futuros, la lista usa la
   variación del propio contrato (el gas marcaba −20 % al
   cambiar de vencimiento).
-- **Noticias oficiales en Investigación**: una página nueva
-  reúne los titulares de la Reserva Federal, el BCE y la CNMV
-  por días: comunicados, discursos y lo que publican las
-  empresas españolas cotizadas, con la información
-  privilegiada destacada. Un clic abre la página oficial. Se
-  consultan cada 15 minutos con la aplicación abierta; la CNMV
-  solo sirve la sesión en curso, así que los días anteriores
-  son los que se hayan guardado. Los avisos diarios de
-  recompra de acciones están ocultos hasta marcar su casilla.
 - **Dos niveles de pestañas arriba**: la primera fila tiene
   Inicio, Investigación y Gráficos; la segunda, las ventanas
   de la sección en la que estás. En Inicio: Resumen, Datos,

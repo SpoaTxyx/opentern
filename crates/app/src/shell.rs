@@ -430,7 +430,7 @@ impl App {
         let ov = self.overview_open();
         // The home directory (and a planned door's notice) takes nearly
         // the whole window: no widget panel, bottom panel or toolbar.
-        let menu = self.home.is_menu() || self.home.is_planned() || self.presets_open();
+        let menu = self.directory_open() || self.presets_open();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
         let full = self.layout.panel_max && self.layout.tab.is_some();
@@ -833,7 +833,9 @@ impl App {
         match self.home.view {
             View::Home => Some(Page::Home),
             View::Section(b) => Some(of(b)),
-            View::Working { block: Some(b), .. } if self.home.is_planned() || self.section() == Section::Home => {
+            View::Working { block: Some(b), .. }
+                if self.home.is_planned() || self.housing_open() || self.section() == Section::Home =>
+            {
                 Some(of(b))
             }
             View::Working { .. } => (self.section() == Section::Research).then_some(view),

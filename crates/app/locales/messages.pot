@@ -251,6 +251,9 @@ msgstr ""
 msgid "3M return"
 msgstr ""
 
+msgid "5 years"
+msgstr ""
+
 msgid "5 years ago"
 msgstr ""
 
@@ -706,6 +709,9 @@ msgid "Apply to all charts"
 msgstr ""
 
 msgid "Apply to all charts in current workspace"
+msgstr ""
+
+msgid "Appraised value, not sale prices, quarterly"
 msgstr ""
 
 msgid "Apr"
@@ -3151,6 +3157,9 @@ msgstr ""
 msgid "Financial stress (St. Louis Fed)"
 msgstr ""
 
+msgid "Find a place"
+msgstr ""
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3636,7 +3645,7 @@ msgstr ""
 msgid "Hours"
 msgstr ""
 
-msgid "House-price indices and comparables for Spain and the US, planned"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
 msgstr ""
 
 msgid "Household consumption, quarterly"
@@ -4132,6 +4141,9 @@ msgid "Largest winning trade, % of gross profit"
 msgstr ""
 
 msgid "Last"
+msgstr ""
+
+msgid "Last 10 years"
 msgstr ""
 
 msgid "Last backup {when}"
@@ -5307,6 +5319,9 @@ msgstr ""
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr ""
+
 msgid "No presets yet"
 msgstr ""
 
@@ -6053,10 +6068,16 @@ msgstr ""
 msgid "Pivots timeframe"
 msgstr ""
 
+msgid "Place"
+msgstr ""
+
 msgid "Placed"
 msgstr ""
 
 msgid "Placement"
+msgstr ""
+
+msgid "Places rising, 1 year"
 msgstr ""
 
 msgid "Planned"
@@ -6627,6 +6648,9 @@ msgstr ""
 msgid "Renko"
 msgstr ""
 
+msgid "Rent index, yearly"
+msgstr ""
+
 msgid "Reopen closed workspace"
 msgstr ""
 
@@ -6910,6 +6934,12 @@ msgid "SOPR, short-term holders"
 msgstr ""
 
 msgid "Sahm rule (0.50 is the alarm)"
+msgstr ""
+
+msgid "Sale price index, quarterly"
+msgstr ""
+
+msgid "Sale price index, seasonally adjusted, quarterly"
 msgstr ""
 
 msgid "Same % scale"
@@ -7555,6 +7585,15 @@ msgstr ""
 msgid "Spain"
 msgstr ""
 
+msgid "Spain · rents"
+msgstr ""
+
+msgid "Spain · sale prices"
+msgstr ""
+
+msgid "Spain · €/m²"
+msgstr ""
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -7763,6 +7802,9 @@ msgid "Strategy settings → Style can turn off the trade links and the position
 msgstr ""
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
+msgstr ""
+
+msgid "Strongest, 1 year"
 msgstr ""
 
 msgid "Style"
@@ -8071,6 +8113,9 @@ msgid "The gateway URL should look like https://localhost:5000"
 msgstr ""
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
+msgstr ""
+
+msgid "The last download failed"
 msgstr ""
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
@@ -8502,6 +8547,9 @@ msgstr ""
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr ""
 
+msgid "US cities"
+msgstr ""
+
 msgid "US crude stocks, barrels"
 msgstr ""
 
@@ -8527,6 +8575,9 @@ msgid "US macro and cycle"
 msgstr ""
 
 msgid "US recessions"
+msgstr ""
+
+msgid "US states"
 msgstr ""
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
@@ -8871,6 +8922,9 @@ msgstr ""
 msgid "Waiting at this price"
 msgstr ""
 
+msgid "Waiting for the first download"
+msgstr ""
+
 msgid "Waiting to buy"
 msgstr ""
 
@@ -8917,6 +8971,9 @@ msgid "Watchlists"
 msgstr ""
 
 msgid "Weakening"
+msgstr ""
+
+msgid "Weakest, 1 year"
 msgstr ""
 
 msgid "Webhook"
@@ -9007,6 +9064,9 @@ msgid "When you save a drawing template, tick Keep text and applying it puts the
 msgstr ""
 
 msgid "Whit Monday"
+msgstr ""
+
+msgid "Whole country, 1 year"
 msgstr ""
 
 msgid "Why an alert didn't arrive"
@@ -9784,7 +9844,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
@@ -9839,6 +9899,9 @@ msgid "{title} {0} the price"
 msgstr ""
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
+msgstr ""
+
+msgid "{up} of {total}"
 msgstr ""
 
 #, message

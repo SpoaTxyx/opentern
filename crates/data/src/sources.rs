@@ -883,9 +883,9 @@ pub const CATALOG: &[Source] = &[
         "Short interest, ATS dark-pool volume (weeks delayed), TRACE bond aggregates",
         "US stocks and bonds",
         Timing::Historical,
-        "Free web data; full TRACE feeds are subscription",
-        "Published files/API with delays; no live dark-pool feed",
-        "Free non-commercial web data; data feeds need an agreement (verify)",
+        "Free API with a free FINRA account; full TRACE feeds are subscription",
+        "Query API with a free public credential, data 2 to 4 weeks late; no live dark-pool feed (not wired in yet)",
+        "Query API: personal use and derived data allowed. The website's downloadable files may not be used to build a database",
         false,
         false,
     ),
@@ -1060,12 +1060,42 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Spain: core CPI, EPA employment, house prices, mortgages, home sales",
+        "Spain: core CPI, EPA employment, mortgages, home sales, house prices by region and rents by province",
         "Spain",
         Timing::Scheduled,
         "Free, no key",
         "Tempus3 JSON API, no authentication",
         "Reuse with attribution (Spanish open-data law), local storage allowed",
+        false,
+        true,
+    ),
+    src(
+        "mivau",
+        "MIVAU (Spain)",
+        Block::Europe,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Appraised housing value in €/m² by province since 1995, as MIVAU: series in the local history database",
+        "Spain",
+        Timing::Scheduled,
+        "Free, no key",
+        "One CSV at most every three days; quarterly. Appraisals, not sale prices",
+        "Reuse with attribution (CC BY 4.0); local storage and export allowed",
+        false,
+        true,
+    ),
+    src(
+        "fhfa",
+        "FHFA House Price Index",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "US house price index by state and for the 100 largest metros since 1991, as FHFA: series in the local history database",
+        "United States",
+        Timing::Scheduled,
+        "Free, no key",
+        "Two text files at most every three days; quarterly, purchase-only, seasonally adjusted",
+        "US government work; local storage and export citing the FHFA",
         false,
         true,
     ),
@@ -1478,7 +1508,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 70);
+        assert_eq!(CATALOG.len(), 72);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1780,7 +1810,7 @@ mod tests {
         assert!(source("coinmarketcap").unwrap().licence.contains("amber"));
         // COT, BIS and Deribit: implemented, no key, sync
         // state real; DVOL is personal-only with no export.
-        for id in ["cftc-cot", "bis", "deribit"] {
+        for id in ["cftc-cot", "bis", "deribit", "fhfa", "mivau"] {
             let s = source(id).unwrap();
             assert!(s.implemented && !s.needs_key, "{id}");
             assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");

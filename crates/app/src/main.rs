@@ -38,6 +38,7 @@ mod feeds;
 mod format;
 mod front;
 mod home;
+mod housing;
 mod i18n;
 mod icons;
 mod indices;

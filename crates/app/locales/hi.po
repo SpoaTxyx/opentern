@@ -251,6 +251,9 @@ msgstr "30-वर्षीय वास्तविक दर"
 msgid "3M return"
 msgstr "3 माह रिटर्न"
 
+msgid "5 years"
+msgstr "5 वर्ष"
+
 msgid "5 years ago"
 msgstr "5 वर्ष पहले"
 
@@ -707,6 +710,9 @@ msgstr "सभी चार्ट पर लागू करें"
 
 msgid "Apply to all charts in current workspace"
 msgstr "मौजूदा वर्कस्पेस के सभी चार्ट पर लागू करें"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "मूल्यांकित मूल्य, बिक्री मूल्य नहीं, तिमाही"
 
 msgid "Apr"
 msgstr "अप्रैल"
@@ -3151,6 +3157,9 @@ msgstr "वित्तीय दबाव (कैनसस सिटी फ़�
 msgid "Financial stress (St. Louis Fed)"
 msgstr "वित्तीय दबाव (सेंट लुइस फ़ेड)"
 
+msgid "Find a place"
+msgstr "जगह खोजें"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3636,8 +3645,8 @@ msgstr "प्रति घंटा कमाई, वार्षिक"
 msgid "Hours"
 msgstr "घंटे"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "स्पेन और अमेरिका के लिए घर-मूल्य सूचकांक और तुलनीय, नियोजित"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "स्पेन में क्षेत्र और प्रांत के अनुसार, और अमेरिका में राज्य और महानगर के अनुसार घरों की कीमतें और किराये"
 
 msgid "Household consumption, quarterly"
 msgstr "घरेलू खपत, तिमाही"
@@ -4133,6 +4142,9 @@ msgstr "सबसे बड़ा लाभ ट्रेड, सकल लाभ
 
 msgid "Last"
 msgstr "अंतिम"
+
+msgid "Last 10 years"
+msgstr "पिछले 10 वर्ष"
 
 msgid "Last backup {when}"
 msgstr "पिछला बैकअप {when}"
@@ -5307,6 +5319,9 @@ msgstr "कोई खुली पोज़िशन नहीं।"
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "इस नाम की कोई जगह नहीं"
+
 msgid "No presets yet"
 msgstr "अभी कोई प्रीसेट नहीं"
 
@@ -6053,11 +6068,17 @@ msgstr "पिवट लेग"
 msgid "Pivots timeframe"
 msgstr "पिवट टाइमफ़्रेम"
 
+msgid "Place"
+msgstr "जगह"
+
 msgid "Placed"
 msgstr "लगाया गया"
 
 msgid "Placement"
 msgstr "स्थान"
+
+msgid "Places rising, 1 year"
+msgstr "बढ़ती जगहें, 1 वर्ष"
 
 msgid "Planned"
 msgstr "नियोजित"
@@ -6627,6 +6648,9 @@ msgstr "नाम बदलें"
 msgid "Renko"
 msgstr "रेन्को"
 
+msgid "Rent index, yearly"
+msgstr "किराया सूचकांक, वार्षिक"
+
 msgid "Reopen closed workspace"
 msgstr "बंद वर्कस्पेस फिर खोलें"
 
@@ -6911,6 +6935,12 @@ msgstr "SOPR, अल्पकालिक धारक"
 
 msgid "Sahm rule (0.50 is the alarm)"
 msgstr "Sahm नियम (0.50 अलार्म है)"
+
+msgid "Sale price index, quarterly"
+msgstr "बिक्री मूल्य सूचकांक, तिमाही"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "बिक्री मूल्य सूचकांक, मौसमी समायोजित, तिमाही"
 
 msgid "Same % scale"
 msgstr "समान % स्केल"
@@ -7555,6 +7585,15 @@ msgstr "सोयाबीन, $ प्रति टन"
 msgid "Spain"
 msgstr "स्पेन"
 
+msgid "Spain · rents"
+msgstr "स्पेन · किराये"
+
+msgid "Spain · sale prices"
+msgstr "स्पेन · बिक्री मूल्य"
+
+msgid "Spain · €/m²"
+msgstr "स्पेन · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -7764,6 +7803,9 @@ msgstr "स्ट्रैटेजी सेटिंग्स → शैली
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी, ऑर्डर आकार, कमीशन, स्लिपेज और मार्जिन"
+
+msgid "Strongest, 1 year"
+msgstr "सबसे मज़बूत, 1 वर्ष"
 
 msgid "Style"
 msgstr "शैली"
@@ -8072,6 +8114,9 @@ msgstr "गेटवे URL https://localhost:5000 जैसा होना च
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "कनेक्शन टूटने पर इंस्टॉल कमांड फिर से कोशिश करता है, और अस्थायी फ़ोल्डर भर जाने पर कहीं और डाउनलोड करता है।"
+
+msgid "The last download failed"
+msgstr "पिछला डाउनलोड विफल रहा"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -8502,6 +8547,9 @@ msgstr "अमेरिकी ट्रेज़री"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ, और स्थानीय रूप से निकाली गई NY Fed मंदी संभावना (NYFED:REC_PROB); CME FedWatch, ICE MOVE और Cboe put/call मैनुअल या लाइसेंस वाले ही रहते हैं"
 
+msgid "US cities"
+msgstr "अमेरिकी शहर"
+
 msgid "US crude stocks, barrels"
 msgstr "अमेरिकी कच्चे तेल का भंडार, बैरल"
 
@@ -8528,6 +8576,9 @@ msgstr ""
 
 msgid "US recessions"
 msgstr "अमेरिकी मंदी"
+
+msgid "US states"
+msgstr "अमेरिकी राज्य"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -8871,6 +8922,9 @@ msgstr "WTI कच्चा तेल, $"
 msgid "Waiting at this price"
 msgstr "इस भाव पर इंतज़ार"
 
+msgid "Waiting for the first download"
+msgstr "पहले डाउनलोड की प्रतीक्षा"
+
 msgid "Waiting to buy"
 msgstr "खरीदने का इंतज़ार"
 
@@ -8918,6 +8972,9 @@ msgstr "वॉचलिस्ट"
 
 msgid "Weakening"
 msgstr "कमज़ोर होते"
+
+msgid "Weakest, 1 year"
+msgstr "सबसे कमज़ोर, 1 वर्ष"
 
 msgid "Webhook"
 msgstr "वेबहुक"
@@ -9008,6 +9065,9 @@ msgstr "ड्रॉइंग टेम्पलेट सहेजते सम
 
 msgid "Whit Monday"
 msgstr "व्हिट सोमवार"
+
+msgid "Whole country, 1 year"
+msgstr "पूरा देश, 1 वर्ष"
 
 msgid "Why an alert didn't arrive"
 msgstr "अलर्ट क्यों नहीं पहुँचा"
@@ -9784,8 +9844,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown} के लिए अभी संग्रहीत डेटा नहीं है। ऐप इसे स्वयं डाउनलोड करता है (FRED, BGeometrics, EIA और CryptoQuant को सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी चाहिए; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS और Deribit को नहीं)।"
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -9840,6 +9900,9 @@ msgstr "{title} {0} भाव"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved} स्क्रिप्ट में बिना सहेजे बदलाव हैं। शामिल करने के लिए सहेजें।"
+
+msgid "{up} of {total}"
+msgstr "{total} में से {up}"
 
 #, message
 msgid "{what} placed."
