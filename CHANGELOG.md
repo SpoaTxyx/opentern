@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+- **Calendario económico en Investigación**: lo que se publica en
+  los próximos dos meses y lo que salió en el último, cada informe
+  con sus series, el dato, el anterior y cuánto suele moverse. Un
+  punto señala un cambio de más del doble del habitual. No hay
+  previsiones: ninguna fuente gratuita las da. Un clic en la serie
+  abre su gráfico y en el informe, una alerta.
+- **El calendario de FRED ya se descarga**: su dirección llevaba
+  espacios y la petición no llegaba a salir. Además se cortaba en
+  las primeras mil fechas.
 - **Investigación tiene páginas nuevas**. *Macro*: tableros de
   EE. UU., zona euro, España, mundo y cripto con el último dato,
   su cambio, el de un año, dónde queda entre las lecturas de los
@@ -66,6 +75,10 @@
   escribe ahí mismo o en Empresa. Son los avisos nuevos tal como se
   presentaron: no recogen ventas posteriores, ni quién
   invierte, ni la valoración.
+
+- **Pestañas de Investigación en ventanas estrechas**: las
+  que no caben ya no quedan cortadas; están en un menú al
+  final de la fila.
 
 - **Inmobiliario: precios y alquileres por lugar**: la
   puerta Inmobiliario del menú Mercados abre por fin una

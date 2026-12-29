@@ -3124,6 +3124,9 @@ msgstr "फ़िब टाइम ज़ोन"
 msgid "Fibonacci"
 msgstr "फ़िबोनाची"
 
+msgid "Figure"
+msgstr "आंकड़ा"
+
 msgid "Filed {date}: open it on the SEC's site"
 msgstr "{date} को दर्ज: SEC की साइट पर खोलें"
 
@@ -4937,6 +4940,9 @@ msgstr "और लोगो"
 msgid "More scripts run"
 msgstr "अब ज़्यादा स्क्रिप्ट चलती हैं"
 
+msgid "More than twice its usual change"
+msgstr "सामान्य बदलाव के दोगुने से ज़्यादा"
+
 msgid "Mortgage rate, new loans"
 msgstr "होम लोन दर, नए लोन"
 
@@ -5451,6 +5457,9 @@ msgstr "मुफ़्त कोटा बचाने के लिए नह�
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "मुफ़्त कोटा बचाने के लिए नहीं पूछा गया · यहाँ कभी सिंक नहीं हुआ"
+
+msgid "Not downloaded yet"
+msgstr "अभी डाउनलोड नहीं हुआ"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6191,6 +6200,9 @@ msgstr "कुंजियाँ दबाएँ"
 msgid "Press release"
 msgstr "प्रेस विज्ञप्ति"
 
+msgid "Previous"
+msgstr "पिछला"
+
 msgid "Previous bar"
 msgstr "पिछला बार"
 
@@ -6337,6 +6349,9 @@ msgstr "सरकारी आय, GDP का हिस्सा"
 
 msgid "Public spending to GDP"
 msgstr "सरकारी खर्च, GDP का हिस्सा"
+
+msgid "Published"
+msgstr "प्रकाशित"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "न्यूयॉर्क फ़ेड द्वारा न्यूयॉर्क समय के अनुसार लगभग सुबह 9:00 बजे, पिछले कारोबारी दिन के लिए प्रकाशित।"
@@ -8604,6 +8619,9 @@ msgstr "US 30 साल"
 msgid "US 5 years"
 msgstr "US 5 साल"
 
+msgid "US GDP"
+msgstr "अमेरिकी GDP"
+
 msgid "US Markets"
 msgstr "अमेरिकी बाज़ार"
 
@@ -8613,8 +8631,20 @@ msgstr "अमेरिकी ट्रेज़री"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "अमेरिकी ट्रेजरी वक्र, बिल, ब्रेकईवन और स्प्रेड (UST:), संघीय ऋण, TGA नकदी और बजट (FD:) हाल की नीलामियों के साथ, और स्थानीय रूप से निकाली गई NY Fed मंदी संभावना (NYFED:REC_PROB); CME FedWatch, ICE MOVE और Cboe put/call मैनुअल या लाइसेंस वाले ही रहते हैं"
 
+msgid "US bank lending survey"
+msgstr "अमेरिकी बैंक लोन सर्वे"
+
 msgid "US cities"
 msgstr "अमेरिकी शहर"
+
+msgid "US construction spending"
+msgstr "अमेरिकी निर्माण खर्च"
+
+msgid "US consumer credit"
+msgstr "अमेरिकी उपभोक्ता लोन"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "अमेरिकी उपभोक्ता भावना (मिशिगन)"
 
 msgid "US crude stocks, barrels"
 msgstr "अमेरिकी कच्चे तेल का भंडार, बैरल"
@@ -8622,14 +8652,47 @@ msgstr "अमेरिकी कच्चे तेल का भंडार, 
 msgid "US distillate stocks, barrels"
 msgstr "अमेरिकी डिस्टिलेट भंडार, बैरल"
 
+msgid "US durable goods and factory orders"
+msgstr "अमेरिकी टिकाऊ सामान और फ़ैक्टरी ऑर्डर"
+
+msgid "US existing home sales"
+msgstr "अमेरिकी पुराने घरों की बिक्री"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "अमेरिकी आंकड़े FRED से आते हैं, आपकी मुफ़्त कुंजी के साथ।"
+
+msgid "US foreign trade"
+msgstr "अमेरिकी विदेश व्यापार"
+
 msgid "US gasoline stocks, barrels"
 msgstr "अमेरिकी पेट्रोल भंडार, बैरल"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "अमेरिकी घर कीमतें (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "अमेरिकी नए घरों का निर्माण"
+
+msgid "US import prices"
+msgstr "अमेरिकी आयात कीमतें"
+
+msgid "US income and spending (PCE)"
+msgstr "अमेरिकी आय और खर्च (PCE)"
 
 msgid "US index futures"
 msgstr "अमेरिकी इंडेक्स फ़्यूचर्स"
 
+msgid "US industrial production"
+msgstr "अमेरिकी औद्योगिक उत्पादन"
+
 msgid "US inflation (CPI)"
 msgstr "अमेरिकी मुद्रास्फीति (CPI)"
+
+msgid "US job openings (JOLTS)"
+msgstr "अमेरिकी नौकरियों की रिक्तियां (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "अमेरिकी बेरोज़गारी दावे"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "अमेरिकी रोज़गार रिपोर्ट (Employment Situation)"
@@ -8640,8 +8703,20 @@ msgstr "अमेरिकी लार्ज कैप"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "अमेरिकी मुद्रा आपूर्ति"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "अमेरिकी राष्ट्रीय गतिविधि (शिकागो फ़ेड)"
+
+msgid "US new home sales"
+msgstr "अमेरिकी नए घरों की बिक्री"
+
 msgid "US recessions"
 msgstr "अमेरिकी मंदी"
+
+msgid "US retail sales"
+msgstr "अमेरिकी खुदरा बिक्री"
 
 msgid "US states"
 msgstr "अमेरिकी राज्य"
@@ -8843,6 +8918,9 @@ msgstr "आपके कंप्यूटर का प्रॉक्सी �
 #, message
 msgid "Using {0}."
 msgstr "{0} इस्तेमाल में।"
+
+msgid "Usual change"
+msgstr "सामान्य बदलाव"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "केवल सामान्य समय: छुट्टियाँ शामिल नहीं हैं"

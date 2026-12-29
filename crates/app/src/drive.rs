@@ -1731,11 +1731,20 @@ mod tests {
             for _ in 0..4 {
                 d.frame(vec![]);
             }
-            // The menu on the left, the lists on the right: every tab and
-            // whatever a click opens stays between them.
+            // The menu on the left, the lists on the right: the open
+            // page's tab and whatever a click opens stays between them.
+            assert!(d.text_rect(page.title()).is_some(), "{page:?}: no tab");
+            // The tabs that don't fit are in the menu at the end.
+            let more = d.text_rects(crate::icons::ph::CARET_DOWN);
+            let row = crate::shell::SECTIONS_H..crate::shell::HEAD_H;
+            let more = more.iter().find(|r| row.contains(&r.center().y)).expect("the menu");
+            d.click(more.center());
+            d.frame(vec![]);
             for p in Page::ALL {
-                assert!(d.text_rect(p.title()).is_some(), "{page:?}: no {} tab", p.title());
+                assert!(d.text_rect(p.title()).is_some(), "{page:?}: no {}", p.title());
             }
+            d.click(more.center());
+            d.frame(vec![]);
             for (key, r) in &d.app.front.drawn {
                 assert!(r.left() >= 200.0 && r.right() <= 1000.0, "{page:?}: {key} at {r:?}");
             }
@@ -4964,6 +4973,11 @@ mod formula_tests {
         let r = row(&mut d);
         assert!(has(&r, "Heatmap") && has(&r, "Markets") && !has(&r, "First"), "{r:?}");
         assert!(!bar(&mut d), "the chart's bar is only in Charts");
+        // One that doesn't fit takes its place in the row once open.
+        assert!(!has(&r, "Private rounds"), "{r:?}");
+        d.app.open_research(crate::research::Page::Rounds);
+        let r = row(&mut d);
+        assert!(has(&r, "Private rounds"), "{r:?}");
         // Research's own pages are its windows too.
         let at = second_row(&mut d, "Macro");
         d.click(at);

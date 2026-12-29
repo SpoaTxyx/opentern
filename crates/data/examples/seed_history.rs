@@ -85,5 +85,28 @@ fn main() {
             .collect();
         h.store(&id, &obs, now).expect("store");
     }
+    // Made-up dates for a few releases, before and after today.
+    let releases = [
+        ("Unemployment Insurance Weekly Claims Report", -5),
+        ("Personal Income and Outlays", -6),
+        ("Surveys of Consumers", -8),
+        ("Gross Domestic Product", -10),
+        ("New Residential Construction", -12),
+        ("Consumer Price Index", -18),
+        ("Employment Situation", -25),
+        ("Unemployment Insurance Weekly Claims Report", 2),
+        ("Job Openings and Labor Turnover Survey", 7),
+        ("Advance Monthly Sales for Retail and Food Services", 16),
+        ("G.17 Industrial Production and Capacity Utilization", 17),
+        ("Gross Domestic Product", 30),
+    ]
+    .map(|(name, days)| opentern_data::fred::Release {
+        name: name.into(),
+        date: today
+            .checked_add(jiff::Span::new().days(days))
+            .expect("date")
+            .to_string(),
+    });
+    h.store_releases("fred", &releases).expect("releases");
     println!("{} series in {}", h.series_count(), path.display());
 }

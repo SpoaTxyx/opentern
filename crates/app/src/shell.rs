@@ -221,8 +221,10 @@ impl Page {
         match section {
             Section::Home => vec![Page::Home, Page::Data, Page::Lab, Page::Presets],
             Section::Research => {
-                let views = crate::research::Page::ALL.into_iter().map(Page::View);
-                views.chain([Page::Markets]).collect()
+                // Markets before the niche ones, which give way first.
+                let mut pages: Vec<Page> = crate::research::Page::ALL.into_iter().map(Page::View).collect();
+                pages.insert(pages.len() - 1, Page::Markets);
+                pages
             }
             Section::Charts => Vec::new(),
         }
@@ -797,19 +799,47 @@ impl App {
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                 ui.set_clip_rect(ui.max_rect().intersect(ui.clip_rect()));
                 self.side_menu_toggle(ui, t);
-                egui::ScrollArea::horizontal()
-                    .id_salt(("section-windows", section.title()))
-                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
-                    .show(ui, |ui| {
-                        ui.horizontal_centered(|ui| {
-                            ui.spacing_mut().item_spacing.x = 4.0;
-                            for p in Page::of(section) {
-                                if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
-                                    go = Some(p);
-                                }
-                            }
-                        });
+                ui.spacing_mut().item_spacing.x = 4.0;
+                // What doesn't fit goes in a menu at the end; the open
+                // window always has its place in the row.
+                let mut shown = Page::of(section);
+                let width = |ui: &Ui, p: &Page| w::widest(ui, theme::medium(12.5), [tr(p.title())]) + 24.0;
+                let room = ui.available_width();
+                let mut hidden = Vec::new();
+                if shown.iter().map(|p| width(ui, p)).sum::<f32>() > room {
+                    let mut left = room - 34.0;
+                    if let Some(p) = &now {
+                        left -= width(ui, p);
+                    }
+                    let mut full = false;
+                    shown.retain(|p| {
+                        if now == Some(*p) {
+                            return true;
+                        }
+                        left -= width(ui, p);
+                        full |= left < 0.0;
+                        if full {
+                            hidden.push(*p);
+                        }
+                        !full
                     });
+                }
+                for p in shown {
+                    if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
+                        go = Some(p);
+                    }
+                }
+                if !hidden.is_empty() {
+                    let more = w::tool_button(ui, t, ph::CARET_DOWN, tr("More"), false, 28.0);
+                    egui::Popup::menu(&more).show(|ui| {
+                        ui.set_min_width(160.0);
+                        for p in hidden {
+                            if w::menu_item(ui, t, None, tr(p.title()), "", false).clicked() {
+                                go = Some(p);
+                            }
+                        }
+                    });
+                }
             });
         });
         if let Some(p) = go {
