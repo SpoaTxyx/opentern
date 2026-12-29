@@ -17,6 +17,18 @@ const APP: &str = concat!("OpenDesk Terminal/", env!("CARGO_PKG_VERSION"));
 /// What the app says when the SEC won't answer without a contact.
 pub const REFUSED: &str = "The SEC asks for a contact email before it answers.";
 
+static CONTACT: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// The contact the person saved, for the requests made away from the
+/// company page (the source check).
+pub fn set_contact(c: Option<String>) {
+    *CONTACT.lock().unwrap_or_else(|e| e.into_inner()) = c;
+}
+
+pub fn contact() -> Option<String> {
+    CONTACT.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
 /// How the app introduces itself.
 fn agent(contact: Option<&str>) -> String {
     match contact.map(str::trim).filter(|c| valid_contact(c)) {

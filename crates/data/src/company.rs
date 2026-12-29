@@ -631,6 +631,15 @@ fn write(path: &Path, text: &str) {
     }
 }
 
+fn fetch_list_raw(contact: Option<&str>) -> Result<Value> {
+    crate::sec::get("https://www.sec.gov/files/company_tickers_exchange.json", contact)
+}
+
+/// The SEC's list, asked for now and not kept.
+pub fn fetch_list(contact: Option<&str>) -> Result<Vec<Listed>> {
+    fetch_list_raw(contact).map(|v| parse_list(&v))
+}
+
 /// The companies the SEC lists, from the kept copy when it's under a
 /// month old (or when there's no connection).
 pub fn list(dir: &Path, contact: Option<&str>, offline: bool) -> Result<Vec<Listed>> {
@@ -651,7 +660,7 @@ pub fn list(dir: &Path, contact: Option<&str>, offline: bool) -> Result<Vec<List
     if offline {
         return Err(Error::Offline);
     }
-    match crate::sec::get("https://www.sec.gov/files/company_tickers_exchange.json", contact) {
+    match fetch_list_raw(contact) {
         Ok(v) => {
             write(&path, &v.to_string());
             Ok(parse_list(&v))

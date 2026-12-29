@@ -2,6 +2,27 @@
 
 ## Sin publicar
 
+- **Investigación tiene páginas nuevas**. *Macro*: tableros de
+  EE. UU., zona euro, España, mundo y cripto con el último dato,
+  su cambio, el de un año, dónde queda entre las lecturas de los
+  últimos diez años y su línea; un clic abre el gráfico. *Curvas
+  de tipos*: la del Tesoro, la real y la de la zona euro contra
+  la de hace una semana, un mes, un año o cinco, la tabla en puntos
+  básicos, las pendientes con sus inversiones sombreadas y las
+  últimas subastas. *Empresa*: diez años de cuentas y los últimos
+  trimestres de cualquier empresa que presente cuentas a la SEC,
+  con márgenes, ratios y, si hay precio, su valoración. La franja
+  de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **La SEC pide un correo de contacto** a cada programa que la
+  consulta y rechaza a quien no lo da. La página de empresa lo
+  pide una vez; se guarda en este ordenador y solo va a sec.gov.
+- **Recesiones de EE. UU. sombreadas** en los gráficos de velas
+  diarias o mayores, con las fechas de la serie `FRED:USREC`
+  (necesita tu clave de FRED). Se quitan en Ajustes del gráfico.
+- **La curva del Tesoro sale antes**: en una instalación nueva
+  se descargan primero los dos últimos años y después el resto
+  desde 1990. Las subastas de letras muestran su rentabilidad.
+
 - **BIS: datos aunque su API esté caída**: las series `BIS:`
   (crédito, vivienda, tipos de cambio efectivos, tipos
   oficiales) se toman de los ficheros completos que publica

@@ -237,9 +237,9 @@ fn how(id: &str) -> Option<How> {
         // Without the contact the company page asks for, the SEC may refuse.
         "sec" => How::Ask(
             |_, _| {
-                crate::sec::get("https://www.sec.gov/files/company_tickers_exchange.json", None).map(|v| Got {
+                crate::company::fetch_list(crate::sec::contact().as_deref()).map(|l| Got {
                     latest: None,
-                    rows: crate::company::parse_list(&v).len(),
+                    rows: l.len(),
                 })
             },
             None,
