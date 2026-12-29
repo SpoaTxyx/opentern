@@ -3,12 +3,11 @@
 //! for International Settlements' SDMX REST API v2
 //! (terms, flows and series keys checked 2026-12-28
 //! against data.bis.org and stats.bis.org/api-doc/v2;
-//! the keys below were confirmed to exist that day —
-//! the BIS host refused this build machine with a 503,
-//! as the ECB's did in December 2026, so the first sync
-//! on the user's computer is the live check and a
-//! failure shows in the catalogue, never as invented
-//! data):
+//! the keys below were confirmed to exist that day. The
+//! API itself was down (a 503 from the BIS's own router)
+//! on 28 and 29 December 2026, so while it doesn't answer
+//! the series come from the BIS's bulk files, checked with
+//! real data on the 29th):
 //!
 //! - No key and no registration. One small SDMX-CSV
 //!   request per series, spaced, at most once a day; no
@@ -31,8 +30,10 @@
 //! Privacy: the BIS receives the user's IP and the
 //! series asked for. Nothing else leaves the computer.
 
+use std::io::Read;
+
 use crate::fred::Observation;
-use crate::provider::{self, Result, Shared};
+use crate::provider::{self, Error, Result, Shared};
 
 /// One BIS catalogue series.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -376,12 +377,12 @@ pub fn parse_csv(text: &str) -> Vec<Observation> {
     out
 }
 
-/// Fetches one series' whole history (a few hundred
+/// One series' whole history from the API (a few hundred
 /// quarterly/monthly rows at most), trying the next
 /// dataflow version only when the first answers empty.
 /// An HTTP error is returned as it is: retrying another
 /// version against a refusing host helps nobody.
-pub fn fetch(s: &Series) -> Result<Vec<Observation>> {
+pub fn fetch_api(s: &Series) -> Result<Vec<Observation>> {
     for version in VERSIONS {
         let text = provider::get_text(&Shared, &url(s, version))?;
         let obs = parse_csv(&text);
@@ -392,9 +393,113 @@ pub fn fetch(s: &Series) -> Result<Vec<Observation>> {
     Ok(Vec::new())
 }
 
+/// One series from the API, or from its dataflow's bulk
+/// file while the API is down.
+pub fn fetch(s: &'static Series) -> Result<Vec<Observation>> {
+    fetch_api(s).or_else(|e| match fetch_bulk(s.flow, &[s]) {
+        Ok(mut got) if !got.is_empty() => Ok(got.remove(0).1),
+        _ => Err(e),
+    })
+}
+
+/// The BIS's own file with a whole dataflow, one line per
+/// series (data.bis.org/bulkdownload): 10 KB to 2 MB each.
+/// It comes from another server than the API, which was
+/// down for days in December 2026.
+pub fn bulk_url(flow: &str) -> String {
+    format!("https://data.bis.org/static/bulk/{flow}_csv_col.zip")
+}
+
+/// The `wanted` series of a dataflow, from its bulk file.
+/// One that isn't in it is left out.
+pub fn fetch_bulk(flow: &str, wanted: &[&'static Series]) -> Result<Vec<(&'static str, Vec<Observation>)>> {
+    let bad = |e: String| Error::Bad(format!("BIS bulk file {flow}: {e}"));
+    let bytes = provider::get_bytes(&Shared, &bulk_url(flow))?.ok_or_else(|| bad("not found".into()))?;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|e| bad(e.to_string()))?;
+    let file = zip.by_index(0).map_err(|e| bad(e.to_string()))?;
+    let mut text = String::new();
+    // The largest is 11 MB unpacked.
+    file.take(256 * 1024 * 1024)
+        .read_to_string(&mut text)
+        .map_err(|e| bad(e.to_string()))?;
+    Ok(parse_bulk(&text, wanted))
+}
+
+/// A bulk file's columns: descriptions, the key under
+/// `Series` (`Q:ES:P:A:M:770:A`), then one per period, of
+/// every frequency in the file.
+pub fn parse_bulk(text: &str, wanted: &[&'static Series]) -> Vec<(&'static str, Vec<Observation>)> {
+    let mut rows = records(text);
+    let Some(header) = rows.next() else { return Vec::new() };
+    let cols = csv_fields(header);
+    let Some(key_at) = cols.iter().position(|c| c.trim() == "Series") else {
+        return Vec::new();
+    };
+    let dates: Vec<Option<String>> = cols[key_at + 1..].iter().map(|c| period_date(c)).collect();
+    let mut out = Vec::new();
+    for row in rows {
+        let f = csv_fields(row);
+        let Some(key) = f.get(key_at).map(|k| k.trim().replace(':', ".")) else {
+            continue;
+        };
+        for s in wanted.iter().filter(|s| s.key == key) {
+            let mut obs: Vec<Observation> = f[key_at + 1..]
+                .iter()
+                .zip(&dates)
+                .filter_map(|(v, date)| {
+                    let value: f64 = v.trim().parse().ok()?;
+                    value.is_finite().then_some(Observation {
+                        date: date.clone()?,
+                        value,
+                        published: None,
+                    })
+                })
+                .collect();
+            obs.sort_by(|a, b| a.date.cmp(&b.date));
+            obs.dedup_by(|a, b| a.date == b.date);
+            if !obs.is_empty() {
+                out.push((s.id, obs));
+            }
+        }
+    }
+    out
+}
+
+/// A CSV's records: lines, except that a quoted field can
+/// hold line breaks (the BIS's notes do).
+fn records(text: &str) -> impl Iterator<Item = &str> {
+    let mut quoted = false;
+    text.split(move |c| {
+        if c == '"' {
+            quoted = !quoted;
+        }
+        c == '\n' && !quoted
+    })
+    .map(|l| l.trim_end_matches('\r'))
+    .filter(|l| !l.is_empty())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_the_bulk_files_layout() {
+        let tc = series("BIS:TC_ES").unwrap();
+        let text = "FREQ,Frequency,Notes,Series,2025-Q4,2026,2026-Q1,2026-Q2\r\n\
+                    Q,Quarterly,\"a \"\"note\"\",\nin two lines\",Q:FR:P:A:M:770:A,1,,2,3\r\n\
+                    Q,Quarterly,,Q:ES:P:A:M:770:A,120.5,,,119.8\r\n";
+        let got = parse_bulk(text, &[tc]);
+        assert_eq!(got.len(), 1);
+        assert_eq!(got[0].0, "BIS:TC_ES");
+        let rows: Vec<_> = got[0].1.iter().map(|o| (o.date.as_str(), o.value)).collect();
+        assert_eq!(
+            rows,
+            [("2025-10-01", 120.5), ("2026-04-01", 119.8)],
+            "empty cells are gaps"
+        );
+        assert!(parse_bulk("nothing here", &[tc]).is_empty());
+    }
 
     #[test]
     fn catalogue_is_complete_and_honest() {

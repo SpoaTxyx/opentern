@@ -117,6 +117,7 @@ enum Dest {
     Indicators,
     Formula,
     Indices,
+    RealEstate,
     Planned,
 }
 
@@ -199,10 +200,10 @@ const MARKETS: &[OptionDef] = &[
     OptionDef {
         id: "real-estate",
         title: nt!("Real estate"),
-        desc: nt!("House-price indices and comparables for Spain and the US, planned"),
+        desc: nt!("House prices and rents by region and province in Spain, and by state and metro area in the US"),
         icon: ph::BARN,
-        status: Status::Planned,
-        dest: Dest::Planned,
+        status: Status::Partial,
+        dest: Dest::RealEstate,
     },
     OptionDef {
         id: "vehicles",
@@ -355,6 +356,12 @@ impl HomeNav {
         }
     }
 
+    /// The Real estate door is the one in use.
+    pub fn is_real_estate(&self) -> bool {
+        matches!(self.view, View::Working { block: Some(b), id }
+            if find(b, id).is_some_and(|o| o.dest == Dest::RealEstate))
+    }
+
     /// The block whose side menu belongs beside the working screen.
     pub fn working_block(&self) -> Option<Block> {
         match self.view {
@@ -492,6 +499,13 @@ impl App {
                 self.set_mode(Mode::Charts);
                 self.layout.tab = Some(Tab::Indices);
             }
+            Dest::RealEstate => {
+                self.settings = None;
+                // Research, without asking for a market board this
+                // page doesn't show.
+                self.layout.mode = Mode::Research;
+                self.layout.overview = true;
+            }
             Dest::Planned => {}
         }
     }
@@ -505,6 +519,12 @@ impl App {
         } else {
             self.home.open_section(block);
         }
+    }
+
+    /// A page of the directory has the screen instead of a chart or
+    /// Research: Home, a block, a planned notice or Real estate.
+    pub(crate) fn directory_open(&self) -> bool {
+        self.home.is_menu() || self.home.is_planned() || self.housing_open()
     }
 
     /// Settings at `cat`, without the gear's toggle-off behaviour.
@@ -543,6 +563,10 @@ impl App {
     pub(crate) fn home_page(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
+        if self.housing_open() {
+            self.housing_page(ui, t);
+            return;
+        }
         // The clocks tick by the minute.
         ui.ctx().request_repaint_after(std::time::Duration::from_secs(20));
         let inner = area.shrink2(vec2(28.0, 20.0));
@@ -795,7 +819,9 @@ impl App {
         for opt in options(block) {
             let label = open.then_some(tr(opt.title));
             let resp = side_button(ui, t, opt.icon, label, opt.id == current);
-            if resp.on_hover_text(tr(opt.title)).clicked() && opt.id != current {
+            if resp.on_hover_text(tr(opt.title)).clicked()
+                && (opt.id != current || (opt.dest == Dest::RealEstate && !self.housing_open()))
+            {
                 picked = Some(opt);
             }
         }
@@ -992,6 +1018,8 @@ mod tests {
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
         assert_eq!(derivatives.dest, Dest::Macro);
+        nav.open_option(Block::Markets, "real-estate");
+        assert!(nav.is_real_estate() && !nav.is_planned() && !nav.is_menu());
         nav.open_option(Block::Markets, "vehicles");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());
@@ -1048,7 +1076,7 @@ mod tests {
         }
         d.app.home.open_section(Block::Markets);
         let texts = d.texts();
-        for want in ["Stocks and indices", "Bonds and rates", "Vehicles", "Planned"] {
+        for want in ["Stocks and indices", "Bonds and rates", "Vehicles", "Partial"] {
             assert!(texts.iter().any(|x| x.contains(want)), "Markets shows {want}");
         }
         // Into a planned door and back Home: the layout is untouched.

@@ -141,6 +141,8 @@ pub struct App {
     pub research: crate::research::Research,
     /// The home directory's navigation (starts at Home each launch).
     pub home: crate::home::HomeNav,
+    /// The Real estate page (`housing.rs`).
+    pub housing: crate::housing::Housing,
     /// The saved screen presets (`presets.rs`), seeded at launch.
     pub presets: crate::presets::Presets,
     /// The presets page's passing state (names being typed).
@@ -375,6 +377,7 @@ impl App {
         let indices = crate::indices::Indices::load(&store);
         let overview = crate::overview::Overview::load(&store);
         let research = crate::research::Research::load(&store);
+        opentern_data::sec::set_contact(store.value(crate::research::company_page::CONTACT));
         crate::format::load_numbers(store.value(crate::format::NUMBERS_KEY).as_deref());
         let mut app = App {
             store,
@@ -425,6 +428,7 @@ impl App {
             overview,
             research,
             home: crate::home::HomeNav::for_launch(headless()),
+            housing: Default::default(),
             presets: Default::default(),
             presets_ui: Default::default(),
             lab: Default::default(),
@@ -695,6 +699,8 @@ impl App {
                     crate::i18n::Lang::from_code(l).unwrap_or(crate::i18n::Lang::English),
                     &ctx,
                 );
+            } else if let Some(tab) = part.strip_prefix("housing") {
+                self.housing_still(tab.trim_start_matches(':'));
             } else if part == "screen" {
                 self.layout.tab = Some(crate::shell::Tab::Screener);
                 self.run_screener();
@@ -1195,6 +1201,11 @@ impl App {
 
     pub fn open_symbol(&mut self, symbol: Symbol) {
         crate::diag::crumb(format!("symbol {}", symbol.id));
+        // The Real estate page covers the chart: a symbol picked from it,
+        // or searched for over it, shows its chart.
+        if self.housing_open() {
+            self.set_mode(crate::shell::Mode::Charts);
+        }
         self.save_drawings(true);
         let tf = self.chart.tf;
         self.chart.reset_series(symbol, tf);

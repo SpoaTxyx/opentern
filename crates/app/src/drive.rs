@@ -4831,6 +4831,18 @@ mod formula_tests {
         assert_eq!(d.app.section(), Section::Research);
         d.app.home.open_option(crate::home::Block::Markets, "vehicles");
         assert_eq!(d.app.section(), Section::Research, "a planned door too");
+        // Real estate has a page of its own there; Charts leaves it, and
+        // Research comes back to it.
+        d.app.housing_still("0");
+        for _ in 0..2 {
+            assert!(d.app.housing_open());
+            assert_eq!(d.app.section(), Section::Research);
+            let at = section_rect(&d, Section::Charts).center();
+            d.click(at);
+            assert_eq!(d.app.section(), Section::Charts);
+            let at = section_rect(&d, Section::Research).center();
+            d.click(at);
+        }
 
         let at = section_rect(&d, Section::Home).center();
         d.click(at);
