@@ -110,6 +110,10 @@ artefacto `windows` está abajo en la página de la ejecución, listo para
 descargar. El job `publish` no corre en lanzamientos manuales, como debe
 ser.
 
+También se puede generar el instalador de Windows desde Linux, sin GitHub
+Actions, con `scripts/package-windows-cross.sh`: se instala encima del
+anterior y conserva tus datos.
+
 ### SmartScreen
 
 El instalador y el ejecutable **no están firmados** con un certificado de
