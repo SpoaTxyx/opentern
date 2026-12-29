@@ -457,6 +457,9 @@ msgstr "活跃地址"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "请先向图表添加策略。策略是以 strategy(…) 开头的脚本。"
 
+msgid "Add a trade"
+msgstr "添加交易"
+
 msgid "Add alert at {0}"
 msgstr "在 {0} 添加警报"
 
@@ -492,6 +495,9 @@ msgstr "加入自选"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "加入自选 (Shift+Enter)"
+
+msgid "Add what you own to see how it does"
+msgstr "添加你持有的资产，看看表现如何"
 
 #, message
 msgid "Added {file} to the chart."
@@ -840,6 +846,9 @@ msgstr "平均真实波幅 (ATR)"
 msgid "Average cost of holders, $"
 msgstr "持有者平均成本，$"
 
+msgid "Average paid"
+msgstr "平均买价"
+
 msgid "Average {0}"
 msgstr "均价 {0}"
 
@@ -1074,6 +1083,9 @@ msgstr "最佳：{0}  →  {1} ({2})，{3} 笔交易"
 msgid "Beta"
 msgstr "贝塔"
 
+msgid "Beta to the S&P 500"
+msgstr "对S&P 500的贝塔"
+
 msgid "Bid to cover"
 msgstr "投标倍数"
 
@@ -1287,8 +1299,14 @@ msgstr "买方对卖方 (吃单)"
 msgid "By change"
 msgstr "按涨跌"
 
+msgid "By currency"
+msgstr "按货币"
+
 msgid "By industry"
 msgstr "按行业"
+
+msgid "By type"
+msgstr "按类型"
 
 msgid "By weight"
 msgstr "按权重"
@@ -2171,6 +2189,9 @@ msgstr "计入公司全部股份。"
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "与 NSE 一样，只计入公众可交易的股份。"
 
+msgid "Counts when each amount went in and out"
+msgstr "计入每笔资金进出的时间"
+
 msgid "Create"
 msgstr "创建"
 
@@ -2391,6 +2412,9 @@ msgstr "决定于法兰克福时间14:15公布，新闻发布会于14:45举行�
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "更分明的层次、纤细的边框、更清新的绿色，对话框、菜单和控件也在深色与浅色下重新绘制。"
+
+msgid "Deepest fall"
+msgstr "最大跌幅"
 
 msgid "Default"
 msgstr "默认"
@@ -2760,6 +2784,9 @@ msgstr "编辑警报"
 
 msgid "Edit index"
 msgstr "编辑指数"
+
+msgid "Edit trade"
+msgstr "编辑交易"
 
 msgid "Efficiency"
 msgstr "效率"
@@ -3310,6 +3337,9 @@ msgstr "来自 @BotFather"
 msgid "From a file"
 msgstr "从文件"
 
+msgid "From a high to the low after it"
+msgstr "从高点到之后的低点"
+
 msgid "Full Moon"
 msgstr "满月"
 
@@ -3352,6 +3382,12 @@ msgstr "GDP"
 
 msgid "GDP, quarterly"
 msgstr "GDP，环比"
+
+msgid "Gain"
+msgstr "收益"
+
+msgid "Gain %"
+msgstr "收益 %"
 
 msgid "Gainers"
 msgstr "涨幅榜"
@@ -3717,8 +3753,14 @@ msgstr "价格高于或低于 200 日均线的幅度"
 msgid "How far the price is above or below its 50-day average"
 msgstr "价格高于或低于 50 日均线的幅度"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "过去一年，指数每变动1%，当前持仓变动多少"
+
 msgid "How much each one added to or took from the total move"
 msgstr "每一项对整体涨跌贡献或拖累了多少"
+
+msgid "How much the return swings in a year"
+msgstr "收益率一年内的波动"
 
 msgid "How often"
 msgstr "频率"
@@ -3965,6 +4007,9 @@ msgstr "伊斯坦布尔"
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "它可以监控Binance和Coinbase的现货价格与变动、欧洲央行和Eurostat的序列、Coin Metrics的BTC/ETH序列，以及预定的经济日程（央行决定、重要发布和FRED日历日期），并在日程之前、之时或之后通知。FRED序列、BGeometrics、DeFiLlama、股票、指数、永续合约、绘制线、指标和脚本仅在电脑开机时可用，每个提醒都会说明说明。"
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "当天收盘价为{0}。如果之后发生过拆股，请按拆股后的数量和价格输入。"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5317,6 +5362,9 @@ msgstr "没有符合的公司"
 msgid "No daily history for this symbol."
 msgstr "此品种没有日线历史。"
 
+msgid "No daily prices for it"
+msgstr "没有日线价格"
+
 msgid "No dividends, splits or earnings"
 msgstr "没有股息、拆股或财报"
 
@@ -5472,6 +5520,9 @@ msgstr "未请求，以保留免费额度 · 上次同步 {date}"
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "未请求，以保留免费额度 · 从未在此同步"
+
+msgid "Not counted: {0}"
+msgstr "未计入：{0}"
 
 msgid "Not downloaded yet"
 msgstr "尚未下载"
@@ -6176,6 +6227,9 @@ msgstr "持仓均价"
 msgid "Position size"
 msgstr "仓位大小"
 
+msgid "Positions"
+msgstr "持仓"
+
 msgid "Positions {0}"
 msgstr "持仓 {0}"
 
@@ -6380,6 +6434,9 @@ msgstr "紫色列表"
 msgid "Pushed it up most"
 msgstr "贡献最大"
 
+msgid "Put in"
+msgstr "投入"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "将最佳参数应用到图表策略"
 
@@ -6559,6 +6616,9 @@ msgstr "实际零售销售，同比"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "使用 Upstox 账户获取印度实时价格。在 upstox.com/developer 创建应用并粘贴访问令牌（有效期至次日早晨）。"
+
+msgid "Realised gain"
+msgstr "已实现收益"
 
 msgid "Realized"
 msgstr "已实现"
@@ -7370,6 +7430,9 @@ msgstr "形状"
 msgid "Share buybacks"
 msgstr "股票回购"
 
+msgid "Share of the risk"
+msgstr "风险占比"
+
 msgid "Shares, average"
 msgstr "股数，平均"
 
@@ -7532,6 +7595,9 @@ msgstr "白银"
 
 msgid "Silver, $ an ounce"
 msgstr "白银，$/盎司"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "自第一笔交易起，资金进出不算作收益。不含股息。"
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "自{0}起：{1}至{2}；高于{3}%的读数"
@@ -8099,6 +8165,9 @@ msgstr "价格无效。"
 msgid "That watchlist has no symbols."
 msgstr "该自选列表中没有品种。"
 
+msgid "That's more than you held on that day."
+msgstr "超过了你当天的持有量。"
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "每个窗口有 {0} 种组合，超过网格上限 {1}。请缩小范围，或使用随机或贝叶斯。"
@@ -8223,6 +8292,9 @@ msgstr "上次下载失败"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr "曲线从明天开始"
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "市场概览和指数页新增图表：表现、领涨领跌、轮动、相关性、估值等。在热力图旁选择。"
 
@@ -8241,6 +8313,9 @@ msgstr "数量向下取整到该值；0 表示不限。"
 #, message
 msgid "The reply isn't a news feed."
 msgstr "返回的内容不是新闻源。"
+
+msgid "The same money in the S&P 500"
+msgstr "同样的钱投入S&P 500"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "同上，并且在你登录电脑时也会启动，重启后警报仍会继续。"
@@ -8793,6 +8868,15 @@ msgstr "英国，政策利率"
 msgid "United States"
 msgstr "美国"
 
+msgid "Units"
+msgstr "数量"
+
+msgid "Units and prices in {0}"
+msgstr "数量和价格以{0}计"
+
+msgid "Unrealised gain"
+msgstr "未实现收益"
+
 msgid "Unrealized"
 msgstr "未实现"
 
@@ -9201,6 +9285,9 @@ msgstr "离开本机的内容：通知的标题、短文本、优先级和类别
 msgid "What was here is saved in the backups folder."
 msgstr "原有内容已保存在备份文件夹中。"
 
+msgid "What was sold, the oldest units first"
+msgstr "已卖出的部分，最早买入的优先"
+
 msgid "What's new"
 msgstr "新功能"
 
@@ -9409,6 +9496,9 @@ msgstr "截至{0}的年度"
 
 msgid "Yearly"
 msgstr "每年"
+
+msgid "Yearly return on your money"
+msgstr "你的资金年收益率"
 
 msgid "Years"
 msgstr "年度"

@@ -320,6 +320,14 @@ brings), `specs.rs` (which series each macro board shows, and how),
   gap); balances are the newest quarter's. Dollars and US GAAP only. Sector
   and market cap come from the S&P 500 board, so others have no price
   ratios. Its SEC list is its own (`Compare::list`), apart from the page's.
+- **Portfolio** (`portfolio.rs`, stills `portfolio[:trades]`; sums in
+  `engine/src/holdings.rs`): only trades are kept (settings key
+  `portfolio`; not in Export and import yet), everything else is worked out
+  from daily closes and `FX:` rates. FIFO; the return is time-weighted, with
+  a day's purchases at its start and its sales at its end. `Fetch` bars are
+  split-adjusted and trades aren't: a price far from that day's close gets a
+  warning. London's `GBp` is a hundredth of a pound (`money`). A symbol
+  without prices is left out and named. Never send amounts anywhere.
 - For screenshots without network: `cargo run -p opentern-data --example
   seed_history -- <new file>` fills a database with invented numbers, and
   `OPENTERN_DATA_DIR` points the app at its folder.

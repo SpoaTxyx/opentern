@@ -457,6 +457,9 @@ msgstr "Adresses actives"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Ajoutez d'abord une stratégie au graphique. Une stratégie est un script qui commence par strategy(…)."
 
+msgid "Add a trade"
+msgstr "Ajouter une opération"
+
 msgid "Add alert at {0}"
 msgstr "Ajouter une alerte à {0}"
 
@@ -492,6 +495,9 @@ msgstr "Ajouter à la liste"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Ajouter à la liste (Maj+Entrée)"
+
+msgid "Add what you own to see how it does"
+msgstr "Ajoutez ce que vous détenez pour suivre son évolution"
 
 #, message
 msgid "Added {file} to the chart."
@@ -840,6 +846,9 @@ msgstr "Amplitude vraie moyenne (ATR)"
 msgid "Average cost of holders, $"
 msgstr "Coût moyen des détenteurs, $"
 
+msgid "Average paid"
+msgstr "Prix moyen payé"
+
 msgid "Average {0}"
 msgstr "Moyenne {0}"
 
@@ -1074,6 +1083,9 @@ msgstr "Meilleur : {0}  →  {1} ({2}), {3} transactions"
 msgid "Beta"
 msgstr "Bêta"
 
+msgid "Beta to the S&P 500"
+msgstr "Bêta par rapport au S&P 500"
+
 msgid "Bid to cover"
 msgstr "Taux de couverture"
 
@@ -1287,8 +1299,14 @@ msgstr "Acheteurs sur vendeurs (taker)"
 msgid "By change"
 msgstr "Par variation"
 
+msgid "By currency"
+msgstr "Par devise"
+
 msgid "By industry"
 msgstr "Par secteur"
+
+msgid "By type"
+msgstr "Par type"
 
 msgid "By weight"
 msgstr "Par poids"
@@ -2171,6 +2189,9 @@ msgstr "Compte toutes les actions de la société."
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "Ne compte que les actions échangeables par le public, comme la NSE."
 
+msgid "Counts when each amount went in and out"
+msgstr "Tient compte du moment où chaque somme est entrée et sortie"
+
 msgid "Create"
 msgstr "Créer"
 
@@ -2391,6 +2412,9 @@ msgstr "Décision à 14 h 15, heure de Francfort, conférence de presse à 14 h 
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "Des couches plus profondes, des bordures fines, un vert plus frais, et des dialogues, menus et contrôles redessinés, en sombre comme en clair."
+
+msgid "Deepest fall"
+msgstr "Plus forte baisse"
 
 msgid "Default"
 msgstr "Par défaut"
@@ -2760,6 +2784,9 @@ msgstr "Modifier l'alerte"
 
 msgid "Edit index"
 msgstr "Modifier l'indice"
+
+msgid "Edit trade"
+msgstr "Modifier l'opération"
 
 msgid "Efficiency"
 msgstr "Efficacité"
@@ -3310,6 +3337,9 @@ msgstr "De @BotFather"
 msgid "From a file"
 msgstr "Depuis un fichier"
 
+msgid "From a high to the low after it"
+msgstr "D'un sommet au creux suivant"
+
 msgid "Full Moon"
 msgstr "Pleine lune"
 
@@ -3352,6 +3382,12 @@ msgstr "PIB"
 
 msgid "GDP, quarterly"
 msgstr "PIB, trimestriel"
+
+msgid "Gain"
+msgstr "Gain"
+
+msgid "Gain %"
+msgstr "Gain %"
 
 msgid "Gainers"
 msgstr "Hausses"
@@ -3717,8 +3753,14 @@ msgstr "Écart du prix par rapport à sa moyenne à 200 jours"
 msgid "How far the price is above or below its 50-day average"
 msgstr "Écart du prix par rapport à sa moyenne à 50 jours"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "De combien vos positions actuelles ont bougé pour chaque 1 % de l'indice, sur un an"
+
 msgid "How much each one added to or took from the total move"
 msgstr "Ce que chacun a ajouté ou retiré au mouvement total"
+
+msgid "How much the return swings in a year"
+msgstr "De combien le rendement varie en un an"
 
 msgid "How often"
 msgstr "Fréquence"
@@ -3965,6 +4007,9 @@ msgstr "Istanbul"
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "Il peut surveiller les prix et mouvements spot de Binance et Coinbase, les séries de la BCE et d'Eurostat, les séries BTC/ETH de Coin Metrics et les événements macro programmés (décisions de banques centrales, grandes publications et dates du calendrier FRED), avec l'avis avant, au moment ou après l'événement. Les séries FRED, BGeometrics, DeFiLlama, actions, indices, perpétuels, lignes tracées, indicateurs et scripts restent seulement ordinateur allumé, et chaque alerte dit ce qu'il en est."
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "Ce jour-là, la clôture était de {0}. S'il y a eu une division depuis, saisissez les unités et le prix tels qu'ils seraient après."
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5317,6 +5362,9 @@ msgstr "Aucune entreprise ne correspond"
 msgid "No daily history for this symbol."
 msgstr "Pas d'historique quotidien pour ce symbole."
 
+msgid "No daily prices for it"
+msgstr "Pas de cours quotidiens"
+
 msgid "No dividends, splits or earnings"
 msgstr "Aucun dividende, split ni résultat"
 
@@ -5472,6 +5520,9 @@ msgstr "Non interrogée, pour économiser son quota gratuit · dernière synchro
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "Non interrogée, pour économiser son quota gratuit · jamais synchronisée ici"
+
+msgid "Not counted: {0}"
+msgstr "Non compté : {0}"
 
 msgid "Not downloaded yet"
 msgstr "Pas encore téléchargé"
@@ -6176,6 +6227,9 @@ msgstr "Prix moyen de la position"
 msgid "Position size"
 msgstr "Taille de position"
 
+msgid "Positions"
+msgstr "Positions"
+
 msgid "Positions {0}"
 msgstr "Positions {0}"
 
@@ -6380,6 +6434,9 @@ msgstr "Liste violette"
 msgid "Pushed it up most"
 msgstr "L’a le plus porté"
 
+msgid "Put in"
+msgstr "Versé"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Appliquer les meilleurs paramètres à la stratégie du graphique"
 
@@ -6559,6 +6616,9 @@ msgstr "Ventes au détail réelles, annuel"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Prix indiens en temps réel avec un compte Upstox. Créez une app sur upstox.com/developer et collez son jeton d'accès (valable jusqu'au lendemain matin)."
+
+msgid "Realised gain"
+msgstr "Gain réalisé"
 
 msgid "Realized"
 msgstr "Réalisé"
@@ -7370,6 +7430,9 @@ msgstr "Formes"
 msgid "Share buybacks"
 msgstr "Rachats d'actions"
 
+msgid "Share of the risk"
+msgstr "Part du risque"
+
 msgid "Shares, average"
 msgstr "Actions, moyenne"
 
@@ -7532,6 +7595,9 @@ msgstr "Argent"
 
 msgid "Silver, $ an ounce"
 msgstr "Argent, $ l'once"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "Depuis la première opération, sans compter les versements ni les retraits comme gains. Hors dividendes."
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "Depuis {0} : de {1} à {2} ; au-dessus de {3}% des valeurs"
@@ -8099,6 +8165,9 @@ msgstr "Ce prix n'est pas valide."
 msgid "That watchlist has no symbols."
 msgstr "Cette liste n'a aucun symbole."
 
+msgid "That's more than you held on that day."
+msgstr "C'est plus que ce que vous déteniez ce jour-là."
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "Cela fait {0} combinaisons par fenêtre, plus que les {1} de la grille. Resserrez les plages ou utilisez Aléatoire ou Bayésienne."
@@ -8223,6 +8292,9 @@ msgstr "Le dernier téléchargement a échoué"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr "La courbe commence demain"
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "L'aperçu des marchés et l'onglet Indices ont des graphiques : performance, meilleurs et pires, rotation, corrélation, valorisation et plus. Choisissez-en un à côté de la carte de chaleur."
 
@@ -8241,6 +8313,9 @@ msgstr "La quantité est arrondie à l’inférieur ; 0 pour aucune."
 #, message
 msgid "The reply isn't a news feed."
 msgstr "La réponse n'est pas un flux d'actualités."
+
+msgid "The same money in the S&P 500"
+msgstr "La même somme dans le S&P 500"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "Pareil, et il démarre aussi à l'ouverture de votre session, pour que les alertes continuent après un redémarrage."
@@ -8793,6 +8868,15 @@ msgstr "Royaume-Uni, taux directeur"
 msgid "United States"
 msgstr "États-Unis"
 
+msgid "Units"
+msgstr "Unités"
+
+msgid "Units and prices in {0}"
+msgstr "Unités et prix en {0}"
+
+msgid "Unrealised gain"
+msgstr "Gain latent"
+
 msgid "Unrealized"
 msgstr "Latent"
 
@@ -9201,6 +9285,9 @@ msgstr "Ce qui quitte cet ordinateur : le titre de l'avis, son texte court, sa p
 msgid "What was here is saved in the backups folder."
 msgstr "L'existant est conservé dans le dossier de sauvegarde."
 
+msgid "What was sold, the oldest units first"
+msgstr "Ce qui a été vendu, les unités les plus anciennes d'abord"
+
 msgid "What's new"
 msgstr "Nouveautés"
 
@@ -9409,6 +9496,9 @@ msgstr "Année au {0}"
 
 msgid "Yearly"
 msgstr "Annuel"
+
+msgid "Yearly return on your money"
+msgstr "Rendement annuel de votre argent"
 
 msgid "Years"
 msgstr "Années"

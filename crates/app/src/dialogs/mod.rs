@@ -57,6 +57,8 @@ pub enum Modal {
     /// A paper account's name, starting capital and commission (new, or
     /// the one in use).
     PaperAccount(Box<paper_account::PaperAccountForm>),
+    /// A purchase or a sale of the person's own portfolio.
+    Holding(Box<crate::research::portfolio::TradeForm>),
     WhatsNew(Box<crate::whatsnew::Card>),
     Index(Box<crate::indices::IndexEditor>),
     /// "Clear the price cache?" (Settings → General).
@@ -273,6 +275,7 @@ impl App {
                     Modal::Providers(p) => p.show(ui, self, &t),
                     Modal::StrategyProps(p) => p.show(ui, self, &t),
                     Modal::PaperAccount(f) => f.show(ui, self, &t),
+                    Modal::Holding(f) => f.show(ui, self, &t),
                     Modal::Index(e) => e.show(ui, self, &t),
                     Modal::ClearCache => clear_cache(ui, self, &t),
                     Modal::SaveChanges(then) => save_changes(ui, self, &t, *then),

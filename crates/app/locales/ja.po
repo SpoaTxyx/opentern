@@ -457,6 +457,9 @@ msgstr "アクティブアドレス"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "まずチャートにストラテジーを追加してください。ストラテジーは strategy(…) で始まるスクリプトです。"
 
+msgid "Add a trade"
+msgstr "取引を追加"
+
 msgid "Add alert at {0}"
 msgstr "{0} にアラートを追加"
 
@@ -492,6 +495,9 @@ msgstr "ウォッチリストに追加"
 
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "ウォッチリストに追加 (Shift+Enter)"
+
+msgid "Add what you own to see how it does"
+msgstr "保有しているものを追加すると推移が見られます"
 
 #, message
 msgid "Added {file} to the chart."
@@ -840,6 +846,9 @@ msgstr "アベレージトゥルーレンジ (ATR)"
 msgid "Average cost of holders, $"
 msgstr "保有者の平均取得価格、$"
 
+msgid "Average paid"
+msgstr "平均取得価格"
+
 msgid "Average {0}"
 msgstr "平均 {0}"
 
@@ -1074,6 +1083,9 @@ msgstr "最良: {0}  →  {1} ({2})、{3}トレード"
 msgid "Beta"
 msgstr "ベータ"
 
+msgid "Beta to the S&P 500"
+msgstr "S&P 500に対するベータ"
+
 msgid "Bid to cover"
 msgstr "応札倍率"
 
@@ -1287,8 +1299,14 @@ msgstr "買い手と売り手の比 (テイカー)"
 msgid "By change"
 msgstr "変動順"
 
+msgid "By currency"
+msgstr "通貨別"
+
 msgid "By industry"
 msgstr "業種別"
+
+msgid "By type"
+msgstr "種類別"
 
 msgid "By weight"
 msgstr "ウェイト順"
@@ -2171,6 +2189,9 @@ msgstr "会社の全株式を数えます。"
 msgid "Counts only the shares the public can trade, as NSE does."
 msgstr "NSEと同じく、一般に取引できる株式だけを数えます。"
 
+msgid "Counts when each amount went in and out"
+msgstr "各金額の入出金の時期を考慮します"
+
 msgid "Create"
 msgstr "作成"
 
@@ -2391,6 +2412,9 @@ msgstr "決定はフランクフルト時間14:15、記者会見は14:45です�
 
 msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
 msgstr "奥行きのあるレイヤー、細い境界線、より鮮やかな緑。ダイアログ、メニュー、操作部もダークとライトで描き直しました。"
+
+msgid "Deepest fall"
+msgstr "最大の下落"
 
 msgid "Default"
 msgstr "既定"
@@ -2760,6 +2784,9 @@ msgstr "アラートを編集"
 
 msgid "Edit index"
 msgstr "指数を編集"
+
+msgid "Edit trade"
+msgstr "取引を編集"
 
 msgid "Efficiency"
 msgstr "効率"
@@ -3310,6 +3337,9 @@ msgstr "@BotFather から"
 msgid "From a file"
 msgstr "ファイルから"
 
+msgid "From a high to the low after it"
+msgstr "高値からその後の安値まで"
+
 msgid "Full Moon"
 msgstr "満月"
 
@@ -3352,6 +3382,12 @@ msgstr "GDP"
 
 msgid "GDP, quarterly"
 msgstr "GDP、前期比"
+
+msgid "Gain"
+msgstr "利益"
+
+msgid "Gain %"
+msgstr "利益 %"
 
 msgid "Gainers"
 msgstr "値上がり"
@@ -3717,8 +3753,14 @@ msgstr "価格が200日平均からどれだけ離れているか"
 msgid "How far the price is above or below its 50-day average"
 msgstr "価格が50日平均からどれだけ離れているか"
 
+msgid "How far today's holdings have moved for each 1% of the index, over the last year"
+msgstr "過去1年、指数の1%ごとに現在の保有がどれだけ動いたか"
+
 msgid "How much each one added to or took from the total move"
 msgstr "全体の動きにそれぞれがどれだけ寄与したか"
+
+msgid "How much the return swings in a year"
+msgstr "1年でリターンがどれだけ振れるか"
 
 msgid "How often"
 msgstr "頻度"
@@ -3965,6 +4007,9 @@ msgstr "イスタンブール"
 
 msgid "It can watch Binance and Coinbase spot prices and moves, ECB and Eurostat series, Coin Metrics BTC/ETH series, and scheduled macro events (central-bank decisions, big releases, and FRED calendar dates) with the notice before, at or after the event. FRED series, BGeometrics, DeFiLlama, stocks, indices, perpetuals, drawn lines, indicators and scripts stay only with the computer on, and each alert says which it is."
 msgstr "BinanceとCoinbaseのスポット価格と動き、ECBとEurostatの系列、Coin MetricsのBTC/ETH系列、そして予定されたマクロイベント（中央銀行の決定、大きな発表、FREDカレンダーの日付）を、イベントの前・同時・後に通知して監視できます。FREDの系列、BGeometrics、DeFiLlama、株式、指数、無期限先物、描画ライン、インジケーター、スクリプトはコンピューターがオンのときのみで、各アラートにそれが表示されます。"
+
+msgid "It closed at {0} that day. If it has split since, type the units and the price as they'd be after the split."
+msgstr "その日の終値は{0}でした。その後に株式分割があった場合は、分割後の数量と価格を入力してください。"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5317,6 +5362,9 @@ msgstr "該当する企業なし"
 msgid "No daily history for this symbol."
 msgstr "この銘柄の日足履歴はありません。"
 
+msgid "No daily prices for it"
+msgstr "日足の価格がありません"
+
 msgid "No dividends, splits or earnings"
 msgstr "配当・分割・決算はありません"
 
@@ -5472,6 +5520,9 @@ msgstr "無料枠を使わないため未確認 · 前回の同期 {date}"
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "無料枠を使わないため未確認 · 未同期"
+
+msgid "Not counted: {0}"
+msgstr "計算外: {0}"
 
 msgid "Not downloaded yet"
 msgstr "まだ取得していません"
@@ -6176,6 +6227,9 @@ msgstr "ポジションの平均価格"
 msgid "Position size"
 msgstr "ポジションサイズ"
 
+msgid "Positions"
+msgstr "ポジション"
+
 msgid "Positions {0}"
 msgstr "ポジション {0}"
 
@@ -6380,6 +6434,9 @@ msgstr "紫のリスト"
 msgid "Pushed it up most"
 msgstr "最も押し上げた銘柄"
 
+msgid "Put in"
+msgstr "投入額"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "最良の入力をチャートのストラテジーに適用"
 
@@ -6559,6 +6616,9 @@ msgstr "実質小売売上高、前年比"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
+
+msgid "Realised gain"
+msgstr "実現利益"
 
 msgid "Realized"
 msgstr "実現"
@@ -7370,6 +7430,9 @@ msgstr "図形"
 msgid "Share buybacks"
 msgstr "自社株買い"
 
+msgid "Share of the risk"
+msgstr "リスクの割合"
+
 msgid "Shares, average"
 msgstr "株式数、平均"
 
@@ -7532,6 +7595,9 @@ msgstr "銀"
 
 msgid "Silver, $ an ounce"
 msgstr "銀、$/オンス"
+
+msgid "Since the first trade, without counting money put in or taken out as a gain. Dividends aren't included."
+msgstr "最初の取引から。入出金は利益に数えません。配当は含みません。"
 
 msgid "Since {0}: from {1} to {2}; above {3}% of readings"
 msgstr "{0}から: {1}〜{2}。測定値の{3}%より上"
@@ -8099,6 +8165,9 @@ msgstr "その価格は無効です。"
 msgid "That watchlist has no symbols."
 msgstr "そのウォッチリストには銘柄がありません。"
 
+msgid "That's more than you held on that day."
+msgstr "その日の保有数を超えています。"
+
 #, message
 msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
 msgstr "期間あたり{0}通りで、グリッドの上限{1}を超えています。範囲を狭めるか、ランダムまたはベイズを使ってください。"
@@ -8223,6 +8292,9 @@ msgstr "前回のダウンロードに失敗しました"
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
 
+msgid "The line starts tomorrow"
+msgstr "線は明日から始まります"
+
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "マーケット概要と指数タブにチャートが加わりました: パフォーマンス、上昇・下落ランキング、ローテーション、相関、バリュエーションなど。ヒートマップの横から選べます。"
 
@@ -8241,6 +8313,9 @@ msgstr "数量はこの単位に切り下げます。0 で制限なし。"
 #, message
 msgid "The reply isn't a news feed."
 msgstr "応答はニュースフィードではありません。"
+
+msgid "The same money in the S&P 500"
+msgstr "同じ金額をS&P 500に"
 
 msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
 msgstr "同じ動作に加え、コンピューターへのログイン時にも起動するため、再起動後もアラートが続きます。"
@@ -8793,6 +8868,15 @@ msgstr "英国、政策金利"
 msgid "United States"
 msgstr "米国"
 
+msgid "Units"
+msgstr "数量"
+
+msgid "Units and prices in {0}"
+msgstr "数量と価格は{0}"
+
+msgid "Unrealised gain"
+msgstr "含み益"
+
 msgid "Unrealized"
 msgstr "未実現"
 
@@ -9201,6 +9285,9 @@ msgstr "このコンピューターから出るもの: 通知のタイトル、�
 msgid "What was here is saved in the backups folder."
 msgstr "以前の内容はバックアップフォルダーに保存されています。"
 
+msgid "What was sold, the oldest units first"
+msgstr "売却分、古い取得分から順に"
+
 msgid "What's new"
 msgstr "新機能"
 
@@ -9409,6 +9496,9 @@ msgstr "{0}までの年度"
 
 msgid "Yearly"
 msgstr "年次"
+
+msgid "Yearly return on your money"
+msgstr "資金の年間リターン"
 
 msgid "Years"
 msgstr "年次"
