@@ -20,6 +20,9 @@ msgstr "“{0}”不是有效的邮箱地址。"
 msgid "% of equity"
 msgstr "权益百分比"
 
+msgid "%-d %b"
+msgstr ""
+
 msgid "%-d %b %H:%M"
 msgstr "%-m月%-d日 %H:%M"
 
@@ -3112,6 +3115,9 @@ msgstr "斐波那契时间周期"
 msgid "Fibonacci"
 msgstr "斐波那契"
 
+msgid "Figure"
+msgstr "数值"
+
 msgid "Fill"
 msgstr "填充"
 
@@ -4907,6 +4913,9 @@ msgstr "更多图标"
 msgid "More scripts run"
 msgstr "支持更多脚本"
 
+msgid "More than twice its usual change"
+msgstr "超过平常变化的两倍"
+
 msgid "Mortgage rate, new loans"
 msgstr "房贷利率，新贷款"
 
@@ -5415,6 +5424,9 @@ msgstr "未请求，以保留免费额度 · 上次同步 {date}"
 
 msgid "Not asked, to save its free quota · never synced here"
 msgstr "未请求，以保留免费额度 · 从未在此同步"
+
+msgid "Not downloaded yet"
+msgstr "尚未下载"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -6152,6 +6164,9 @@ msgstr "请按键"
 msgid "Press release"
 msgstr "新闻发布"
 
+msgid "Previous"
+msgstr "前值"
+
 msgid "Previous bar"
 msgstr "上一根 K 线"
 
@@ -6295,6 +6310,9 @@ msgstr "财政收入占GDP"
 
 msgid "Public spending to GDP"
 msgstr "财政支出占GDP"
+
+msgid "Published"
+msgstr "已公布"
 
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "由纽约联储于纽约时间上午 9:00 左右公布，对应上一个工作日。"
@@ -8549,6 +8567,9 @@ msgstr "美国30年期"
 msgid "US 5 years"
 msgstr "美国5年期"
 
+msgid "US GDP"
+msgstr "美国GDP"
+
 msgid "US Markets"
 msgstr "美国市场"
 
@@ -8558,8 +8579,20 @@ msgstr "美国财政部"
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "美国国库曲线、国库券、盈亏平衡通胀率和利差（UST:），联邦总账、TGA 现金和预算（FD:）及近期投标，以及本地推导的 NY Fed 下行概率（NYFED:REC_PROB）；CME FedWatch、ICE MOVE 和 Cboe put/call 仍为手动或需许可"
 
+msgid "US bank lending survey"
+msgstr "美国银行贷款调查"
+
 msgid "US cities"
 msgstr "美国城市"
+
+msgid "US construction spending"
+msgstr "美国建筑支出"
+
+msgid "US consumer credit"
+msgstr "美国消费信贷"
+
+msgid "US consumer sentiment (Michigan)"
+msgstr "美国消费者信心 (密歇根)"
 
 msgid "US crude stocks, barrels"
 msgstr "美国原油库存，桶"
@@ -8567,14 +8600,47 @@ msgstr "美国原油库存，桶"
 msgid "US distillate stocks, barrels"
 msgstr "美国馏分油库存，桶"
 
+msgid "US durable goods and factory orders"
+msgstr "美国耐用品和工厂订单"
+
+msgid "US existing home sales"
+msgstr "美国二手房销售"
+
+msgid "US figures come from FRED, with a free key of yours."
+msgstr "美国数据来自FRED，需要你的免费密钥。"
+
+msgid "US foreign trade"
+msgstr "美国外贸"
+
 msgid "US gasoline stocks, barrels"
 msgstr "美国汽油库存，桶"
+
+msgid "US home prices (Case-Shiller)"
+msgstr "美国房价 (Case-Shiller)"
+
+msgid "US housing starts"
+msgstr "美国新屋开工"
+
+msgid "US import prices"
+msgstr "美国进口价格"
+
+msgid "US income and spending (PCE)"
+msgstr "美国收入与支出 (PCE)"
 
 msgid "US index futures"
 msgstr "美国股指期货"
 
+msgid "US industrial production"
+msgstr "美国工业产出"
+
 msgid "US inflation (CPI)"
 msgstr "美国通胀（CPI）"
+
+msgid "US job openings (JOLTS)"
+msgstr "美国职位空缺 (JOLTS)"
+
+msgid "US jobless claims"
+msgstr "美国申请失业金人数"
 
 msgid "US jobs report (Employment Situation)"
 msgstr "美国就业报告（Employment Situation）"
@@ -8585,8 +8651,20 @@ msgstr "美国大盘股"
 msgid "US macro and cycle"
 msgstr ""
 
+msgid "US money supply"
+msgstr "美国货币供应"
+
+msgid "US national activity (Chicago Fed)"
+msgstr "美国全国活动 (芝加哥联储)"
+
+msgid "US new home sales"
+msgstr "美国新房销售"
+
 msgid "US recessions"
 msgstr "美国衰退期"
+
+msgid "US retail sales"
+msgstr "美国零售销售"
 
 msgid "US states"
 msgstr "美国各州"
@@ -8788,6 +8866,9 @@ msgstr "正在使用电脑的代理：{u}"
 #, message
 msgid "Using {0}."
 msgstr "正在使用 {0}。"
+
+msgid "Usual change"
+msgstr "平常变化"
 
 msgid "Usual hours only: holidays are not included"
 msgstr "仅通常时间：不含节假日"

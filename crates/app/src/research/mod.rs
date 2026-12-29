@@ -4,10 +4,11 @@
 //! curves and a company's accounts. Reading the database happens on
 //! a background thread; the page draws the last thing read.
 
+mod calendar_page;
 pub(crate) mod company_page;
 mod curve_page;
 mod macro_page;
-mod news;
+pub(crate) mod news;
 pub mod recession;
 pub mod specs;
 
@@ -41,12 +42,14 @@ pub enum Page {
     Macro,
     Curve,
     Company,
+    /// What's about to be published, and what just was.
+    Calendar,
     /// Headlines from the Fed, the ECB and the CNMV.
     News,
 }
 
 impl Page {
-    pub const ALL: [Page; 9] = [
+    pub const ALL: [Page; 10] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -55,6 +58,7 @@ impl Page {
         Page::Macro,
         Page::Curve,
         Page::Company,
+        Page::Calendar,
         Page::News,
     ];
 
@@ -68,6 +72,7 @@ impl Page {
             Page::Macro => nt!("Macro"),
             Page::Curve => nt!("Yield curves"),
             Page::Company => nt!("Company"),
+            Page::Calendar => nt!("Calendar"),
             Page::News => nt!("News"),
         }
     }
@@ -80,7 +85,11 @@ pub struct Loaded {
     /// By chart symbol (`FRED:UNRATE`).
     pub readings: HashMap<&'static str, Reading>,
     /// Upcoming US release dates (FRED's calendar).
+    /// FRED's calendar for the releases the app follows, the last weeks'
+    /// included, oldest first.
     pub releases: Vec<opentern_data::fred::Release>,
+    /// When each series on a board was last downloaded (ms).
+    pub updated: HashMap<&'static str, i64>,
     pub curves: HashMap<curves::Kind, curves::Curve>,
 }
 
@@ -134,7 +143,17 @@ fn read(path: &std::path::Path, have: Option<(i64, i64)>) -> Option<Loaded> {
     Some(Loaded {
         stamp,
         readings,
-        releases: h.upcoming_releases(&today, 8),
+        releases: h
+            .upcoming_releases(&history::add_days(&today, -calendar_page::BACK_DAYS), 10_000)
+            .into_iter()
+            .filter(|r| calendar_page::followed(&r.name))
+            .collect(),
+        updated: specs::Board::ALL
+            .into_iter()
+            .flat_map(|b| b.groups())
+            .flat_map(|g| g.rows)
+            .map(|r| (r.id, h.updated_at(board::key(r.id))))
+            .collect(),
         curves: curves::Kind::ALL
             .into_iter()
             .map(|k| (k, curves::read(&h, k)))
@@ -212,6 +231,10 @@ impl App {
                 self.curve_page(&mut c, t);
             }
             Page::Company => self.company_page(&mut c, t),
+            Page::Calendar => {
+                self.research_poll(ui.ctx());
+                self.calendar_page(&mut c, t);
+            }
             Page::News => self.news_page(&mut c, t),
         }
         self.research_escape(&c);

@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+- **Calendario económico en Investigación**: lo que se publica en
+  los próximos dos meses y lo que salió en el último, cada informe
+  con sus series, el dato, el anterior y cuánto suele moverse. Un
+  punto señala un cambio de más del doble del habitual. No hay
+  previsiones: ninguna fuente gratuita las da. Un clic en la serie
+  abre su gráfico y en el informe, una alerta.
+- **El calendario de FRED ya se descarga**: su dirección llevaba
+  espacios y la petición no llegaba a salir. Además se cortaba en
+  las primeras mil fechas.
 - **Investigación tiene páginas nuevas**. *Macro*: tableros de
   EE. UU., zona euro, España, mundo y cripto con el último dato,
   su cambio, el de un año, dónde queda entre las lecturas de los
@@ -90,8 +99,9 @@
   divisas, materias primas y bitcoin arriba; debajo, lo que
   importa de un vistazo (cuántos valores suben, mejor y peor
   sector, qué empuja y qué frena), las bolsas comparadas, los
-  sectores, los que más se mueven y cuántos acompañan el
-  movimiento. Cada dato lleva a su página o a su gráfico.
+  sectores, los que más se mueven, cuántos acompañan el
+  movimiento y los últimos titulares oficiales. Cada dato
+  lleva a su página o a su gráfico.
 - **Más formas de ver los mercados**: «Mundo» compara 49
   índices, tipos, divisas, materias primas y criptomonedas en
   todos los periodos, en tabla o en gráficos; «Sectores» hace

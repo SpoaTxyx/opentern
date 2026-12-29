@@ -499,9 +499,15 @@ fn event_rows(board: Board, releases: &[opentern_data::fred::Release]) -> Vec<Ev
         })
         .collect();
     if us {
-        out.extend(releases.iter().map(|r| EventRow {
+        let today = opentern_data::history::today_utc(crate::alerts::now_ms());
+        // The CPI and the jobs report are above, with their hour.
+        let more = releases
+            .iter()
+            .filter(|r| r.date >= today && r.name != "Consumer Price Index" && r.name != "Employment Situation")
+            .take(8);
+        out.extend(more.map(|r| EventRow {
             when: day(&r.date),
-            what: r.name.clone(),
+            what: super::calendar_page::release_name(&r.name),
             tip: tr("FRED gives the date only, no hour.").to_string(),
             alert: (format!("FRED:{}", r.name), r.name.clone(), "FRED calendar".to_string()),
         }));
