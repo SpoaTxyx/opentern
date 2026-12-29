@@ -892,6 +892,11 @@ impl App {
                     self.research.board = b;
                 }
                 self.open_research(crate::research::Page::Macro);
+            } else if part == "company" || part == "company:quarters" {
+                self.research.company.quarterly = part.ends_with("quarters");
+                self.open_research(crate::research::Page::Company);
+            } else if part == "curve" {
+                self.open_research(crate::research::Page::Curve);
             } else if let Some(m) = part.strip_prefix("overview") {
                 // `overview`, `overview:india`, `overview:crypto:1M`,
                 // `overview:us:YTD:Finance` (a sector zoomed in).
@@ -929,6 +934,7 @@ impl App {
                 self.set_overview(true);
             } else if part == "side-menu" {
                 self.home.open_option(crate::home::Block::Markets, "stocks");
+                self.set_overview(true);
                 self.home.side_open = true;
             } else if part == "season-chart" {
                 self.seasonal.view = crate::seasonal::View::Chart;
@@ -3386,6 +3392,7 @@ impl App {
         self.poll_alerts();
         self.poll_backup(ctx);
         self.poll_overview(ctx);
+        self.poll_recessions(ctx);
         self.autosave(false);
         self.save_drawings(false);
     }

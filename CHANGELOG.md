@@ -2,14 +2,40 @@
 
 ## Sin publicar
 
+- **Investigación abre con un resumen**: índices, tipos,
+  divisas, materias primas y bitcoin arriba; debajo, lo que
+  importa de un vistazo (cuántos valores suben, mejor y peor
+  sector, qué empuja y qué frena), las bolsas comparadas, los
+  sectores, los que más se mueven y cuántos acompañan el
+  movimiento. Cada dato lleva a su página o a su gráfico.
+- **Más formas de ver los mercados**: «Mundo» compara 49
+  índices, tipos, divisas, materias primas y criptomonedas en
+  todos los periodos, en tabla o en gráficos; «Sectores» hace
+  lo mismo con los sectores o las acciones de un mercado;
+  «Gráficos» y «Mapa de calor» tienen su propia página.
+- **El menú lateral se esconde entero** con un botón y la
+  aplicación lo recuerda. Los nombres de los sectores salen
+  en tu idioma.
+- **La variación del día cuadra tras el cierre**: con la
+  bolsa recién cerrada, el mapa y las tablas medían dos
+  sesiones en vez de una. En los futuros, la lista usa la
+  variación del propio contrato (el gas marcaba −20 % al
+  cambiar de vencimiento).
+
 - **Dos niveles de pestañas arriba**: la primera fila tiene
   Inicio, Investigación y Gráficos; la segunda, las ventanas
   de la sección en la que estás. En Inicio: Resumen, Datos,
-  Laboratorio y Presets de pantalla. En Investigación: Mapa
-  del mercado, Macro y Mercados. En Gráficos, tus espacios de trabajo, como los dejaste. La barra del
-  gráfico (símbolo, intervalos, indicadores) sale solo en
+  Laboratorio y Presets de pantalla. En
+  Investigación, sus páginas y Mercados. En Gráficos, tus
+  espacios de trabajo, como los dejaste. La barra del gráfico (símbolo, intervalos, indicadores) sale solo en
   Gráficos, y los botones de la aplicación pasan a la primera
   fila. El menú lateral de un bloque sale solo en su sección.
+
+- **La línea de amplitud se adapta al ancho**: con la
+  ventana estrecha o la lista lateral abierta muestra solo
+  los datos que caben enteros, con lo importante primero
+  (avance, mediana y extremos de 52 semanas); el resto sale
+  al pasar el ratón por el icono de información.
 
 - **Arreglos al unir las piezas de datos**: las series del
   INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin
