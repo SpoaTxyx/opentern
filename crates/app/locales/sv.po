@@ -1427,6 +1427,12 @@ msgstr "Orderbok"
 msgid "Borders"
 msgstr "Kanter"
 
+msgid "Borrowed from brokers"
+msgstr "Lånat av mäklare"
+
+msgid "Borrowed in repo"
+msgstr "Lånat i repo"
+
 msgid "Bot token"
 msgstr "Bot-token"
 
@@ -4074,6 +4080,12 @@ msgstr "Fonder"
 msgid "Funds, daily change"
 msgstr "Fonder, daglig förändring"
 
+msgid "Funds, in Treasuries"
+msgstr "Fonder, i Treasuries"
+
+msgid "Funds, lent in repo"
+msgstr "Fonder, i repo"
+
 msgid "Futures"
 msgstr "Terminer"
 
@@ -4195,6 +4207,9 @@ msgstr "Rutnät (alla kombinationer)"
 msgid "Gross"
 msgstr "Brutto"
 
+msgid "Gross assets"
+msgstr "Bruttotillgångar"
+
 msgid "Gross loss"
 msgstr "Bruttoförlust"
 
@@ -4272,6 +4287,9 @@ msgstr "Värmekarta"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "Tunga skript fryser inte appen"
+
+msgid "Hedge funds, by quarter"
+msgstr "Hedgefonder, per kvartal"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
@@ -5195,6 +5213,9 @@ msgstr "Nivåformat"
 msgid "Leverage"
 msgstr "Hävstång"
 
+msgid "Leverage, ten largest"
+msgstr "Hävstång, tio största"
+
 msgid "Liabilities"
 msgstr "Skulder"
 
@@ -5882,6 +5903,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "Penningmarknadsfonder"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6139,6 +6163,9 @@ msgstr "Nettoresultat (varje körning)"
 
 msgid "Net Volume"
 msgstr "Nettovolym"
+
+msgid "Net assets"
+msgstr "Nettotillgångar"
 
 msgid "Net foreign position to GDP"
 msgstr "Nettoställning mot utlandet, andel av BNP"
@@ -8041,6 +8068,30 @@ msgstr "Ersätt och starta om"
 msgid "Replay"
 msgstr "Repris"
 
+msgid "Repo and money market funds"
+msgstr "Repo och penningmarknadsfonder"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "Reporänta, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "Reporänta, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "Reporänta, trepart"
+
+msgid "Repo volume, cleared"
+msgstr "Repovolym, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "Repovolym, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "Repovolym, trepart"
+
 msgid "Republic Day"
 msgstr "Republikens dag"
 
@@ -8139,6 +8190,18 @@ msgstr "Avkastning på eget kapital"
 
 msgid "Return on initial capital"
 msgstr "Avkastning på startkapital"
+
+msgid "Return, credit"
+msgstr "Avkastning, kredit"
+
+msgid "Return, equity"
+msgstr "Avkastning, aktier"
+
+msgid "Return, macro"
+msgstr "Avkastning, makro"
+
+msgid "Return, multi-strategy"
+msgstr "Avkastning, multi"
 
 msgid "Returns"
 msgstr "Avkastning"
@@ -10007,6 +10070,12 @@ msgstr "Transaktioner"
 msgid "Transport and insurance"
 msgstr "Transport och försäkring"
 
+msgid "Treasuries not delivered"
+msgstr "Ej levererade Treasuries"
+
+msgid "Treasuries sold short"
+msgstr "Blankade Treasuries"
+
 msgid "Treasury cash account"
 msgstr "Finansdepartementets kassa"
 
@@ -10786,6 +10855,9 @@ msgstr "Välkommen"
 
 msgid "Went up"
 msgstr "Steg"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11749,7 +11821,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

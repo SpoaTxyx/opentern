@@ -38,6 +38,7 @@ fn main() {
         h.register_growthepie_catalog(),
         h.register_japan_catalog(),
         h.register_psd_catalog(),
+        h.register_ofr_catalog(),
     ];
     for r in registered {
         r.expect("register");

@@ -1011,6 +1011,21 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "ofr-monitors",
+        "OFR hedge funds and repo",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries",
+        "United States",
+        Timing::Scheduled,
+        "Free, no key",
+        "Repo daily; hedge funds each quarter, some three months late.",
+        "Free to use and keep, citing the Office of Financial Research.",
+        false,
+        true,
+    ),
+    src(
         "gpr",
         "Geopolitical Risk Index",
         Block::MacroUs,
@@ -1695,7 +1710,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 84);
+        assert_eq!(CATALOG.len(), 85);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -2014,6 +2029,7 @@ mod tests {
             "boj",
             "mof-japan",
             "usda-psd",
+            "ofr-monitors",
             "fhfa",
             "mivau",
             "sec-form-d",

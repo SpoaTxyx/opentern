@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- **Fondos de cobertura y préstamos a un día**: cuánto tienen, cuánto deben
+  y cuánto ganan los grandes fondos de cobertura de EE. UU. cada trimestre
+  desde 2013; y los tipos y volúmenes diarios de los préstamos con bonos
+  como garantía (repo), los fondos monetarios y los bonos que no se
+  entregan a tiempo. De la Oficina de Investigación Financiera de EE. UU.,
+  sin clave. Están en *Macro* → Estados Unidos y en los gráficos
+  (`HFM:NET_ASSETS`, `STFM:DVP_RATE`).
 - **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
   palma, azúcar, café y algodón se produce, se consume y queda en reserva
   cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en

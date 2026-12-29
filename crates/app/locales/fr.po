@@ -1427,6 +1427,12 @@ msgstr "Carnet"
 msgid "Borders"
 msgstr "Bordures"
 
+msgid "Borrowed from brokers"
+msgstr "Dette aux courtiers"
+
+msgid "Borrowed in repo"
+msgstr "Dette en repo"
+
 msgid "Bot token"
 msgstr "Jeton du bot"
 
@@ -4074,6 +4080,12 @@ msgstr "Fonds"
 msgid "Funds, daily change"
 msgstr "Fonds, variation quotidienne"
 
+msgid "Funds, in Treasuries"
+msgstr "Fonds, en Treasuries"
+
+msgid "Funds, lent in repo"
+msgstr "Fonds, en repo"
+
 msgid "Futures"
 msgstr "Contrats à terme"
 
@@ -4195,6 +4207,9 @@ msgstr "Grille (toutes les combinaisons)"
 msgid "Gross"
 msgstr "Brut"
 
+msgid "Gross assets"
+msgstr "Actif brut"
+
 msgid "Gross loss"
 msgstr "Perte brute"
 
@@ -4272,6 +4287,9 @@ msgstr "Carte thermique"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "Les scripts lourds ne figent plus l'app"
+
+msgid "Hedge funds, by quarter"
+msgstr "Hedge funds, par trimestre"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
@@ -5195,6 +5213,9 @@ msgstr "Format des niveaux"
 msgid "Leverage"
 msgstr "Levier"
 
+msgid "Leverage, ten largest"
+msgstr "Levier, dix premiers"
+
 msgid "Liabilities"
 msgstr "Passif"
 
@@ -5882,6 +5903,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "Fonds monétaires"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6139,6 +6163,9 @@ msgstr "P&L net (chaque essai)"
 
 msgid "Net Volume"
 msgstr "Volume net"
+
+msgid "Net assets"
+msgstr "Actif net"
 
 msgid "Net foreign position to GDP"
 msgstr "Position extérieure nette sur PIB"
@@ -8041,6 +8068,30 @@ msgstr "Remplacer et redémarrer"
 msgid "Replay"
 msgstr "Relecture"
 
+msgid "Repo and money market funds"
+msgstr "Repo et fonds monétaires"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "Taux repo, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "Taux repo, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "Taux repo, tripartite"
+
+msgid "Repo volume, cleared"
+msgstr "Volume repo, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "Volume repo, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "Volume repo, tripartite"
+
 msgid "Republic Day"
 msgstr "Jour de la République"
 
@@ -8139,6 +8190,18 @@ msgstr "Rentabilité des capitaux propres"
 
 msgid "Return on initial capital"
 msgstr "Rendement sur capital initial"
+
+msgid "Return, credit"
+msgstr "Rendement, crédit"
+
+msgid "Return, equity"
+msgstr "Rendement, actions"
+
+msgid "Return, macro"
+msgstr "Rendement, macro"
+
+msgid "Return, multi-strategy"
+msgstr "Rendement, multi"
 
 msgid "Returns"
 msgstr "Rendements"
@@ -10007,6 +10070,12 @@ msgstr "Transactions"
 msgid "Transport and insurance"
 msgstr "Transport et assurance"
 
+msgid "Treasuries not delivered"
+msgstr "Treasuries non livrés"
+
+msgid "Treasuries sold short"
+msgstr "Treasuries à découvert"
+
 msgid "Treasury cash account"
 msgstr "Trésorerie du Trésor"
 
@@ -10786,6 +10855,9 @@ msgstr "Bienvenue"
 
 msgid "Went up"
 msgstr "En hausse"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11749,7 +11821,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
