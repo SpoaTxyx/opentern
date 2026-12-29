@@ -1924,16 +1924,14 @@ pub(crate) fn breadth_strip(ui: &mut Ui, t: &Theme, board: &Board, period: Perio
                 .color(t.text3),
         );
     }
+    // Most telling first: what doesn't fit goes from the end into the
+    // info icon's tooltip.
     let mut parts = vec![
         trf!("{:.0}% advancing", b.pct_advancing()),
         trf!("median {}", pct(b.median)),
     ];
-    if b.size_weighted.is_finite() {
-        parts.push(trf!(
-            "equal-weighted {} vs size-weighted {}",
-            pct(b.equal_weight),
-            pct(b.size_weighted)
-        ));
+    if b.extremes_counted > 0 {
+        parts.push(trf!("52-week highs {} · lows {}", b.new_highs, b.new_lows));
     }
     if let Some(v) = share(b.above_sma50) {
         parts.push(trf!("{:.0}% above SMA50", v));
@@ -1941,14 +1939,42 @@ pub(crate) fn breadth_strip(ui: &mut Ui, t: &Theme, board: &Board, period: Perio
     if let Some(v) = share(b.above_sma200) {
         parts.push(trf!("{:.0}% above SMA200", v));
     }
-    if b.extremes_counted > 0 {
-        parts.push(trf!("52-week highs {} · lows {}", b.new_highs, b.new_lows));
+    if b.size_weighted.is_finite() {
+        parts.push(trf!(
+            "equal-weighted {} vs size-weighted {}",
+            pct(b.equal_weight),
+            pct(b.size_weighted)
+        ));
     }
-    ui.label(
-        egui::RichText::new(parts.join("  ·  "))
-            .font(theme::regular(12.0))
-            .color(t.text3),
-    );
+    const SEP: &str = "  ·  ";
+    let font = theme::regular(12.0);
+    let width = |s: &str| {
+        ui.painter()
+            .layout_no_wrap(s.to_string(), font.clone(), t.text3)
+            .size()
+            .x
+    };
+    let widths: Vec<f32> = parts.iter().map(|p| width(p)).collect();
+    let shown = parts_that_fit(&widths, width(SEP), 24.0, ui.available_width());
+    let hidden = parts.split_off(shown);
+    if !parts.is_empty() {
+        ui.label(egui::RichText::new(parts.join(SEP)).font(font).color(t.text3));
+    }
+    if !hidden.is_empty() {
+        ui.label(egui::RichText::new(ph::INFO).size(14.0).color(t.text3))
+            .on_hover_text(hidden.join("\n"));
+    }
+}
+
+/// How many of the parts, taken in order, fit in `room` with `sep`
+/// between them, keeping `more` free for the icon that holds the rest
+/// when some don't.
+fn parts_that_fit(widths: &[f32], sep: f32, more: f32, room: f32) -> usize {
+    let upto = |n: usize| widths[..n].iter().sum::<f32>() + sep * n.saturating_sub(1) as f32;
+    if upto(widths.len()) <= room {
+        return widths.len();
+    }
+    (0..widths.len()).rev().find(|&n| upto(n) + more <= room).unwrap_or(0)
 }
 
 /// −3% ▮▮▮▮▮▮▮ +3%, for the period's scale.
@@ -1993,6 +2019,20 @@ mod tests {
     /// Against real boards (network): the charts' numbers agree with the
     /// heatmap's and with each other. Prints the market's own move per
     /// period, to hold against the index (S&P 500, NIFTY 500).
+    #[test]
+    fn the_breadth_line_keeps_what_fits() {
+        let w = [50.0, 60.0, 70.0];
+        assert_eq!(
+            parts_that_fit(&w, 10.0, 20.0, 200.0),
+            3,
+            "all, with no icon to make room for"
+        );
+        assert_eq!(parts_that_fit(&w, 10.0, 20.0, 199.0), 2);
+        assert_eq!(parts_that_fit(&w, 10.0, 20.0, 139.0), 1, "the icon's room counts");
+        assert_eq!(parts_that_fit(&w, 10.0, 20.0, 60.0), 0);
+        assert_eq!(parts_that_fit(&[], 10.0, 20.0, 0.0), 0);
+    }
+
     #[test]
     #[ignore]
     fn live_market_charts_add_up() {
