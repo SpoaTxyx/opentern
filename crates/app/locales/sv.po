@@ -275,8 +275,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 veckor"
 
+msgid "52-week high"
+msgstr "52-veckorshögsta"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-veckors högsta {0} · lägsta {1}"
+
+msgid "52-week low"
+msgstr "52-veckorslägsta"
 
 msgid "6M return"
 msgstr "Avkastning 6M"
@@ -417,6 +423,9 @@ msgstr "Över sitt 200-dagarssnitt"
 
 msgid "Above their 50-day average"
 msgstr "Över sitt 50-dagarssnitt"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Över {0} % av de senaste tio åren"
 
 msgid "Absolute"
 msgstr "Absolut"
@@ -792,6 +801,9 @@ msgstr "På 52-veckorshögsta / -lägsta"
 msgid "At a glance"
 msgstr "I korthet"
 
+msgid "At an extreme"
+msgstr "Vid en ytterlighet"
+
 msgid "Athens"
 msgstr "Aten"
 
@@ -1061,6 +1073,9 @@ msgstr "Belgrad"
 
 msgid "Below"
 msgstr "Nedanför"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Under {0} % av de senaste tio åren"
 
 msgid "Berchtold's Day"
 msgstr "Berchtoldsdagen"
@@ -5248,6 +5263,9 @@ msgstr "Nytt konto"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Ny kanal skapad. Prenumerera på den i ntfy-appen; den gamla slutar fungera."
 
+msgid "New data"
+msgstr "Nya data"
+
 msgid "New folder"
 msgstr "Ny mapp"
 
@@ -5567,6 +5585,9 @@ msgstr "Inget nyare har kommit på ett tag"
 
 msgid "Nothing on the chart yet"
 msgstr "Inget i diagrammet än"
+
+msgid "Nothing out of the ordinary."
+msgstr "Inget ovanligt."
 
 msgid "Nothing to chart yet"
 msgstr "Inget att visa än"
@@ -8889,6 +8910,9 @@ msgstr "Tills jag stoppar det"
 msgid "Untitled"
 msgstr "Namnlös"
 
+msgid "Unusual moves"
+msgstr "Ovanliga rörelser"
+
 msgid "Up"
 msgstr "Upp"
 
@@ -9275,6 +9299,9 @@ msgstr "Vad handlar du?"
 
 msgid "What fired opens its chart"
 msgstr "Utlösta larm öppnar sitt diagram"
+
+msgid "What has changed"
+msgstr "Vad som har ändrats"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Vad som lämnar den här datorn: bara den minimala regeln för varje täckt mobilavisering (tillgång eller serie, villkor, nivå och tider), ntfy-kanalen, en series senaste offentliga värde och för en schemalagd händelse dess offentliga titel, källa, din tidszon och nästa datum. Cloudflare kommer att veta vilka tillgångar och nivåer du bevakar. Det får aldrig din portfölj, saldon, adresser, leverantörsnycklar (FRED-nyckeln lämnar aldrig), positionsstorlek, larmnamn eller meddelanden. Hemligheten skapas på den här datorn och förvaras i din nyckelring; klistra aldrig in den i en chatt."
@@ -9863,6 +9890,9 @@ msgstr "{0} symboler på {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} symboler på {took}; {1} kunde inte köras."
+
+msgid "{0} times its usual day"
+msgstr "{0} gånger en vanlig dag"
 
 msgid "{0} up"
 msgstr "{0} upp"

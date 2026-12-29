@@ -275,8 +275,14 @@ msgstr "50 SMA"
 msgid "52 weeks"
 msgstr "52周"
 
+msgid "52-week high"
+msgstr "52周新高"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "52周新高 {0} · 新低 {1}"
+
+msgid "52-week low"
+msgstr "52周新低"
 
 msgid "6M return"
 msgstr "6 个月收益"
@@ -417,6 +423,9 @@ msgstr "高于200日均线"
 
 msgid "Above their 50-day average"
 msgstr "高于50日均线"
+
+msgid "Above {0}% of its last ten years"
+msgstr "高于过去十年{0}%的读数"
 
 msgid "Absolute"
 msgstr "绝对值"
@@ -792,6 +801,9 @@ msgstr "处于52周高点 / 低点"
 msgid "At a glance"
 msgstr "一览"
 
+msgid "At an extreme"
+msgstr "处于极值"
+
 msgid "Athens"
 msgstr "雅典"
 
@@ -1061,6 +1073,9 @@ msgstr "贝尔格莱德"
 
 msgid "Below"
 msgstr "下方"
+
+msgid "Below {0}% of its last ten years"
+msgstr "低于过去十年{0}%的读数"
 
 msgid "Berchtold's Day"
 msgstr "贝希托尔德日"
@@ -5248,6 +5263,9 @@ msgstr "新建账户"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "已创建新频道。请在 ntfy 应用中订阅它；旧频道将停止工作。"
 
+msgid "New data"
+msgstr "新数据"
+
 msgid "New folder"
 msgstr "新建文件夹"
 
@@ -5567,6 +5585,9 @@ msgstr "已有一段时间没有更新的数据"
 
 msgid "Nothing on the chart yet"
 msgstr "图表上暂无内容"
+
+msgid "Nothing out of the ordinary."
+msgstr "没有异常情况。"
 
 msgid "Nothing to chart yet"
 msgstr "暂无可显示的内容"
@@ -8889,6 +8910,9 @@ msgstr "直到我停止"
 msgid "Untitled"
 msgstr "未命名"
 
+msgid "Unusual moves"
+msgstr "异常波动"
+
 msgid "Up"
 msgstr "上"
 
@@ -9275,6 +9299,9 @@ msgstr "你交易什么？"
 
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
+
+msgid "What has changed"
+msgstr "最新变化"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
@@ -9863,6 +9890,9 @@ msgstr "{took} 内 {0} 个品种。"
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{took} 内 {0} 个品种，{1} 个无法运行。"
+
+msgid "{0} times its usual day"
+msgstr "为平常单日的{0}倍"
 
 msgid "{0} up"
 msgstr "{0} 上涨"

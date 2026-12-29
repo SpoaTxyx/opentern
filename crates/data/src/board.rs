@@ -50,6 +50,8 @@ pub struct Reading {
     pub spark: Vec<f32>,
     /// The newest reading is older than its frequency explains.
     pub late: bool,
+    /// The series has a reading every day.
+    pub daily: bool,
 }
 
 const SPARK: usize = 64;
@@ -153,6 +155,7 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
         since: ten.first().map(|p| p.2.to_string()).unwrap_or_default(),
         spark,
         late: parse_date(today).is_some_and(|t| days(t) - day > allowed),
+        daily: frequency == "daily",
     })
 }
 

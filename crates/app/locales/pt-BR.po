@@ -275,8 +275,14 @@ msgstr "SMA 50"
 msgid "52 weeks"
 msgstr "52 semanas"
 
+msgid "52-week high"
+msgstr "Máxima de 52 semanas"
+
 msgid "52-week highs {0} · lows {1}"
 msgstr "máximas de 52 semanas {0} · mínimas {1}"
+
+msgid "52-week low"
+msgstr "Mínima de 52 semanas"
 
 msgid "6M return"
 msgstr "Retorno 6M"
@@ -417,6 +423,9 @@ msgstr "Acima da média de 200 dias"
 
 msgid "Above their 50-day average"
 msgstr "Acima da média de 50 dias"
+
+msgid "Above {0}% of its last ten years"
+msgstr "Acima de {0}% dos últimos dez anos"
 
 msgid "Absolute"
 msgstr "Absoluto"
@@ -792,6 +801,9 @@ msgstr "Na máxima / mínima de 52 semanas"
 msgid "At a glance"
 msgstr "Em resumo"
 
+msgid "At an extreme"
+msgstr "Em um extremo"
+
 msgid "Athens"
 msgstr "Atenas"
 
@@ -1061,6 +1073,9 @@ msgstr "Belgrado"
 
 msgid "Below"
 msgstr "Abaixo"
+
+msgid "Below {0}% of its last ten years"
+msgstr "Abaixo de {0}% dos últimos dez anos"
 
 msgid "Berchtold's Day"
 msgstr "Dia de Berchtold"
@@ -5248,6 +5263,9 @@ msgstr "Nova conta"
 msgid "New channel made. Subscribe to it in the ntfy app; the old one stops working."
 msgstr "Novo canal criado. Assine-o no aplicativo ntfy; o antigo para de funcionar."
 
+msgid "New data"
+msgstr "Dados novos"
+
 msgid "New folder"
 msgstr "Nova pasta"
 
@@ -5567,6 +5585,9 @@ msgstr "Nada mais recente chegou há algum tempo"
 
 msgid "Nothing on the chart yet"
 msgstr "Nada no gráfico ainda"
+
+msgid "Nothing out of the ordinary."
+msgstr "Nada fora do normal."
 
 msgid "Nothing to chart yet"
 msgstr "Nada para mostrar ainda"
@@ -8889,6 +8910,9 @@ msgstr "Até eu parar"
 msgid "Untitled"
 msgstr "Sem título"
 
+msgid "Unusual moves"
+msgstr "Movimentos fora do normal"
+
 msgid "Up"
 msgstr "Alta"
 
@@ -9275,6 +9299,9 @@ msgstr "O que você negocia?"
 
 msgid "What fired opens its chart"
 msgstr "O alerta disparado abre seu gráfico"
+
+msgid "What has changed"
+msgstr "O que mudou"
 
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "O que sai deste computador: apenas a regra mínima de cada alerta móvel coberto (ativo ou série, condição, nível e horários), o canal ntfy, a última leitura pública de uma série e, para um evento programado, seu título público, sua fonte, seu fuso horário e as próximas datas. A Cloudflare saberá quais ativos e níveis você acompanha. Ela nunca recebe sua carteira, saldos, endereços, chaves de provedores (a chave do FRED nunca sai), tamanho de posição, nomes de alertas ou mensagens. O segredo é criado neste computador e guardado no seu chaveiro; nunca o cole em um chat."
@@ -9863,6 +9890,9 @@ msgstr "{0} símbolos em {took}."
 #, message
 msgid "{0} symbols in {took}; {1} couldn't run."
 msgstr "{0} símbolos em {took}; {1} não rodaram."
+
+msgid "{0} times its usual day"
+msgstr "{0} vezes um dia normal"
 
 msgid "{0} up"
 msgstr "{0} sobem"

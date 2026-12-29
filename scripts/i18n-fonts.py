@@ -57,7 +57,8 @@ def main():
         if not src.exists():
             urllib.request.urlretrieve(BASE + url, src)
         for weight, label in ((400, "Regular"), (560, "Medium")):
-            font = TTFont(src)
+            # No build date inside, so the same texts give the same files.
+            font = TTFont(src, recalcTimestamp=False)
             axes = {a.axisTag: a.defaultValue for a in font["fvar"].axes}
             axes["wght"] = weight
             if "opsz" in axes:
