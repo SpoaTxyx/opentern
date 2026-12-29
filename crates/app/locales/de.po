@@ -278,6 +278,9 @@ msgstr "24h-Volumen"
 msgid "25 requests a day."
 msgstr ""
 
+msgid "25 requests a day; one or two are used."
+msgstr ""
+
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
@@ -352,9 +355,6 @@ msgstr "5 Jahre, in 5 Jahren"
 
 msgid "50 SMA"
 msgstr "SMA 50"
-
-msgid "500 requests a day; without revisions."
-msgstr ""
 
 msgid "52 weeks"
 msgstr "52 Wochen"
@@ -9705,11 +9705,11 @@ msgstr "Offene Stellen in den USA (JOLTS)"
 msgid "US jobless claims"
 msgstr "US-Arbeitslosenanträge"
 
-msgid "US jobs and inflation from the office that measures them"
-msgstr ""
-
 msgid "US jobs report (Employment Situation)"
 msgstr "US-Arbeitsmarktbericht (Employment Situation)"
+
+msgid "US jobs, wages and inflation from the office that measures them"
+msgstr ""
 
 msgid "US large caps"
 msgstr "US-Large-Caps"
@@ -11116,7 +11116,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} hat noch keine Punkte: Die Transformation {0} wird lokal aus {base_id} berechnet und braucht genug gespeicherte Historie ({1}). Die App lädt die Ursprungsreihe selbst herunter; braucht ihre Quelle einen kostenlosen Schlüssel, füge ihn unter Einstellungen → Datenanbieter hinzu."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE and BOC need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC and BLS need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

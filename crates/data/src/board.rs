@@ -66,6 +66,44 @@ pub fn key(symbol: &str) -> &str {
     symbol.strip_prefix("FRED:").unwrap_or(symbol)
 }
 
+/// The same figures from the office that publishes them, for a FRED
+/// series: what a board shows while there is no FRED key.
+pub fn stand_in(symbol: &str) -> Option<&'static str> {
+    Some(match symbol.strip_prefix("FRED:")? {
+        "CPIAUCSL" => "BLS:CPI",
+        "CPILFESL" => "BLS:CPI_CORE",
+        "CUSR0000SAH1" => "BLS:CPI_SHELTER",
+        "PPIFID" => "BLS:PPI",
+        "IR" => "BLS:IMPORT_PRICES",
+        "UNRATE" => "BLS:UNEMPLOYMENT",
+        "U6RATE" => "BLS:U6",
+        "CIVPART" => "BLS:PARTICIPATION",
+        "EMRATIO" => "BLS:EMPLOYMENT_RATIO",
+        "UEMPMEAN" => "BLS:WEEKS_UNEMPLOYED",
+        "PAYEMS" => "BLS:PAYROLLS",
+        "MANEMP" => "BLS:PAYROLLS_FACTORY",
+        "TEMPHELPS" => "BLS:PAYROLLS_TEMP",
+        "CES0500000003" => "BLS:EARNINGS",
+        "AWHAETP" => "BLS:HOURS",
+        "JTSJOL" => "BLS:OPENINGS",
+        "JTSQUR" => "BLS:QUITS",
+        "JTSLDR" => "BLS:LAYOFFS",
+        "DGS3MO" => "UST:3M",
+        "DGS2" => "UST:2Y",
+        "DGS5" => "UST:5Y",
+        "DGS10" => "UST:10Y",
+        "DGS30" => "UST:30Y",
+        "DFII5" => "UST:TIPS5Y",
+        "DFII10" => "UST:TIPS10Y",
+        "DFII30" => "UST:TIPS30Y",
+        "T10Y2Y" => "UST:2S10S",
+        "T10Y3M" => "UST:3M10Y",
+        "T5YIE" => "UST:BE5Y",
+        "T10YIE" => "UST:BE10Y",
+        _ => return None,
+    })
+}
+
 /// The chart symbol that draws what the board shows.
 pub fn chart_symbol(symbol: &str, view: View) -> String {
     match view {
@@ -161,6 +199,27 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_stand_in_is_the_same_kind_of_series() {
+        // Same rhythm and both percents or both not: a board's row is
+        // written the same whichever of the two it reads.
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = crate::history::History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_catalog().unwrap();
+        h.register_treasury_catalog().unwrap();
+        h.register_bls_catalog().unwrap();
+        let mut n = 0;
+        for s in crate::fred::CATALOG {
+            let Some(other) = super::stand_in(&format!("FRED:{}", s.id)) else {
+                continue;
+            };
+            n += 1;
+            assert!(!h.frequency(other).is_empty(), "{other} isn't a stored series");
+            assert_eq!(h.frequency(s.id), h.frequency(other), "{} and {other}", s.id);
+        }
+        assert_eq!(n, 30);
+    }
+
     use super::*;
 
     fn monthly(from: (i64, i64), values: impl IntoIterator<Item = f64>) -> Vec<Observation> {

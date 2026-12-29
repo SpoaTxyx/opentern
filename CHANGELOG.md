@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **EE. UU. sin clave de FRED**: el tablero de *Macro* se llena ya
+  solo con inflación, empleo, salarios y tipos del Tesoro, leídos de
+  las oficinas que los publican (BLS y Tesoro). Con la clave de FRED
+  se siguen viendo los de FRED. Hay además 25 series nuevas para los
+  gráficos, desde 1997 (`BLS:CPI`, `BLS:PAYROLLS`).
 - **Bancos de Inglaterra y Canadá**: 28 series nuevas sin clave. Del
   Reino Unido, el tipo oficial, el SONIA, la deuda a 5, 10 y 20 años,
   la inflación esperada, las hipotecas, el dinero y las reservas

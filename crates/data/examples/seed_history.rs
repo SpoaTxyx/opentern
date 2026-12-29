@@ -30,6 +30,7 @@ fn main() {
         h.register_deribit_catalog(),
         h.register_risk_catalog(),
         h.register_central_banks_catalog(),
+        h.register_bls_catalog(),
     ];
     for r in registered {
         r.expect("register");
