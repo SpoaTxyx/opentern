@@ -9,6 +9,10 @@
   entregan a tiempo. De la Oficina de Investigación Financiera de EE. UU.,
   sin clave. Están en *Macro* → Estados Unidos y en los gráficos
   (`HFM:NET_ASSETS`, `STFM:DVP_RATE`).
+- **Avisos de empresas**: la campana de *Empresa* → Directivos te avisa
+  cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
+  sus directivos compran o venden acciones, dicho con palabras
+  corrientes. Solo con el ordenador encendido.
 - **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
   palma, azúcar, café y algodón se produce, se consume y queda en reserva
   cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en

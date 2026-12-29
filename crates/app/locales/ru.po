@@ -3454,6 +3454,9 @@ msgstr "Руководитель"
 msgid "Executives"
 msgstr "Руководство"
 
+msgid "Executives' purchases and sales"
+msgstr "Покупки и продажи руководителей"
+
 msgid "Existing home sales"
 msgstr "Продажи вторичного жилья"
 
@@ -3643,6 +3646,9 @@ msgstr "Значение"
 
 msgid "Filed {date}: open it on the SEC's site"
 msgstr "Подано {date}: открыть на сайте SEC"
+
+msgid "Filings and executives' trades"
+msgstr "Отчёты и сделки руководителей"
 
 msgid "Fill"
 msgstr "Заливка"
@@ -9690,6 +9696,9 @@ msgstr "График обновляется, когда вы сохраняет�
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "В выборе цвета есть вкладка «Свой»: спектр, полоса оттенков, hex и RGB."
 
+msgid "The company's filings"
+msgstr "Отчёты компании"
+
 msgid "The curve downloads by itself, no key needed"
 msgstr "Кривая загружается сама, ключ не нужен"
 
@@ -11463,6 +11472,9 @@ msgstr "Бары {0} недоступны для этого символа."
 msgid "{0} bars aren't available for {1}."
 msgstr "Бары {0} недоступны для {1}."
 
+msgid "{0} bought {1}"
+msgstr "{0}: покупка на {1}"
+
 msgid "{0} contracts"
 msgstr "Контрактов: {0}"
 
@@ -11543,6 +11555,9 @@ msgstr "{0} за год"
 
 msgid "{0} since {1}"
 msgstr "{0} с {1}"
+
+msgid "{0} sold {1}"
+msgstr "{0}: продажа на {1}"
 
 msgid "{0} starts at {1}"
 msgstr "{0}: от {1}"

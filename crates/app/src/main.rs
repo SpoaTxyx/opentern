@@ -36,6 +36,7 @@ mod equity;
 mod external;
 mod favbar;
 mod feeds;
+mod filing_alerts;
 mod format;
 mod front;
 mod home;
