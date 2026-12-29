@@ -9183,6 +9183,10 @@ msgstr "El nivel parte de la base el primer día con precio de todos los compone
 msgid "The line starts tomorrow"
 msgstr "La línea empieza mañana"
 
+#, message
+msgid "The live connection closed."
+msgstr "Se cerró la conexión en directo."
+
 msgid "The main currencies against each other, and how they move"
 msgstr "Las principales divisas entre sí y cómo se mueven"
 
@@ -10978,6 +10982,10 @@ msgstr "{d} d {h} h"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} Fuera del índice."
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Reconectando…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

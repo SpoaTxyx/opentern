@@ -9183,6 +9183,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "Die Linie beginnt morgen"
 
+#, message
+msgid "The live connection closed."
+msgstr "Die Live-Verbindung wurde geschlossen."
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -10978,6 +10982,10 @@ msgstr "{d} T. {h} Std."
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} Nicht im Index."
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Verbindung wird wiederhergestellt…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

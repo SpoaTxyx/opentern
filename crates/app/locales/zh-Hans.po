@@ -9183,6 +9183,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "曲线从明天开始"
 
+#, message
+msgid "The live connection closed."
+msgstr "实时连接已断开。"
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -10978,6 +10982,10 @@ msgstr "{d}天{h}小时"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} 已移出指数。"
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} 正在重新连接…"
 
 #, message
 msgid "{fe} no longer trades {fd}"
