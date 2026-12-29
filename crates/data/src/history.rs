@@ -2004,7 +2004,7 @@ fn csv_field(text: &str) -> String {
     }
 }
 
-fn db_err(e: rusqlite::Error) -> Error {
+pub(crate) fn db_err(e: rusqlite::Error) -> Error {
     Error::Bad(format!("history database: {e}"))
 }
 

@@ -4,6 +4,7 @@
 //! a background thread; the page draws the last thing read.
 
 mod macro_page;
+mod news;
 pub mod specs;
 
 use crate::app::App;
@@ -27,15 +28,18 @@ pub enum Page {
     #[default]
     Map,
     Macro,
+    /// Headlines from the Fed, the ECB and the CNMV.
+    News,
 }
 
 impl Page {
-    pub const ALL: [Page; 2] = [Page::Map, Page::Macro];
+    pub const ALL: [Page; 3] = [Page::Map, Page::Macro, Page::News];
 
     pub fn title(self) -> &'static str {
         match self {
             Page::Map => nt!("Market map"),
             Page::Macro => nt!("Macro"),
+            Page::News => nt!("News"),
         }
     }
 
@@ -43,6 +47,7 @@ impl Page {
         match self {
             Page::Map => "map",
             Page::Macro => "macro",
+            Page::News => "news",
         }
     }
 
@@ -67,6 +72,7 @@ pub struct Research {
     pub board: specs::Board,
     /// Typed in the macro page's search.
     pub filter: String,
+    pub news: news::News,
     pub loaded: Option<Arc<Loaded>>,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
@@ -174,6 +180,7 @@ impl App {
                 self.research_poll(ui.ctx());
                 self.macro_page(&mut c, t);
             }
+            Page::News => self.news_page(&mut c, t),
         }
         // Esc: out of Research (the map has its own way back out).
         if self.research.page != Page::Map

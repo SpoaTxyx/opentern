@@ -1990,3 +1990,19 @@ fn weeks_and_months_from_days_through_the_hub() {
     }
     assert_eq!(failures, 0);
 }
+
+/// The Fed's, the ECB's and the CNMV's feeds answer and read. The CNMV's
+/// inside-information feed can be empty: it starts anew each session.
+#[test]
+#[ignore]
+fn official_news_feeds() {
+    use opentern_data::official_news::{FEEDS, Kind, fetch};
+    for f in &FEEDS {
+        let v = fetch(f).unwrap_or_else(|e| panic!("{}: {e}", f.url));
+        println!("{} · {}", v.len(), f.url);
+        for i in v.iter().take(2) {
+            println!("   {} | {} | {} | {}", i.time, i.who, i.title, i.link);
+        }
+        assert!(f.kind == Kind::Inside || !v.is_empty(), "{}", f.url);
+    }
+}
