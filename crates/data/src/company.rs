@@ -101,7 +101,7 @@ impl Item {
         }
     }
 
-    fn key(self) -> &'static str {
+    pub(crate) fn key(self) -> &'static str {
         match self {
             Item::Revenue => "revenue",
             Item::GrossProfit => "gross_profit",
@@ -124,12 +124,12 @@ impl Item {
         }
     }
 
-    fn from_key(s: &str) -> Option<Item> {
+    pub(crate) fn from_key(s: &str) -> Option<Item> {
         Item::ALL.into_iter().find(|i| i.key() == s)
     }
 
     /// The tags that carry the line, best first.
-    fn tags(self, ifrs: bool) -> &'static [&'static str] {
+    pub(crate) fn tags(self, ifrs: bool) -> &'static [&'static str] {
         match (self, ifrs) {
             (Item::Revenue, false) => &[
                 "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -621,7 +621,7 @@ pub fn folder(data_dir: &Path) -> PathBuf {
     data_dir.join("sec")
 }
 
-fn write(path: &Path, text: &str) {
+pub(crate) fn write(path: &Path, text: &str) {
     if let Some(d) = path.parent() {
         let _ = std::fs::create_dir_all(d);
     }

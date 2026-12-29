@@ -6,6 +6,7 @@
 
 mod calendar_page;
 pub(crate) mod company_page;
+mod compare;
 mod curve_page;
 mod macro_page;
 pub(crate) mod news;

@@ -31,6 +31,7 @@ pub mod europe;
 pub mod expr;
 pub mod feeds;
 pub mod fiscaldata;
+pub mod frames;
 pub mod fred;
 pub mod fundamentals;
 #[cfg(test)]

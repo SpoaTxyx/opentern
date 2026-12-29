@@ -25,16 +25,18 @@ pub(crate) const CONTACT: &str = "sec-contact";
 
 /// What the background thread brings: the list, a company, or why not.
 #[derive(Default)]
-struct Got {
+pub(super) struct Got {
     list: Option<Arc<Vec<Listed>>>,
     company: Option<(String, Result<Arc<Company>, String>)>,
+    /// Everyone's accounts, with the list they go with.
+    pub(super) all: Option<Result<(Arc<Vec<Listed>>, Arc<opentern_data::frames::All>), String>>,
 }
 
 #[derive(Default)]
 pub struct CompanyState {
     typed: String,
     pub quarterly: bool,
-    list: Option<Arc<Vec<Listed>>>,
+    pub(super) list: Option<Arc<Vec<Listed>>>,
     pub company: Option<Arc<Company>>,
     error: Option<String>,
     /// The ticker being loaded.
@@ -42,7 +44,10 @@ pub struct CompanyState {
     /// The chart's symbol when it was last followed.
     followed: Option<String>,
     contact: String,
-    slot: Arc<Mutex<Got>>,
+    pub(super) slot: Arc<Mutex<Got>>,
+    /// The table of every company, in the place of one's accounts.
+    pub comparing: bool,
+    pub compare: super::compare::Compare,
 }
 
 /// How a row is written.
@@ -135,16 +140,39 @@ impl App {
         let body = Rect::from_min_max(pos2(area.left() + 10.0, bar.bottom()), area.max);
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body));
         c.set_clip_rect(body.intersect(ui.clip_rect()));
+        if self.research.company.comparing {
+            self.compare_poll(ui.ctx());
+        }
         let s = &self.research.company;
-        if s.loading.is_some() {
+        let (loading, error) = if s.comparing {
+            (s.compare.loading, s.compare.error.clone())
+        } else {
+            (s.loading.is_some(), s.error.clone())
+        };
+        if loading {
             c.put(
                 Rect::from_center_size(body.center(), vec2(30.0, 30.0)),
                 egui::Spinner::new().size(22.0).color(t.text3),
             );
             return;
         }
-        if let Some(e) = s.error.clone() {
-            self.company_error(&mut c, t, &e);
+        if let Some(e) = error {
+            if self.company_error(&mut c, t, &e) {
+                // Either failed for the same reason: both start over.
+                let table = self.research.company.comparing || self.research.company.compare.error.is_some();
+                if table {
+                    self.compare_load(ui.ctx());
+                }
+                if !self.research.company.comparing || self.research.company.error.is_some() {
+                    let ticker = self.research.company.followed.clone();
+                    self.load_company(ui.ctx(), ticker.as_deref().unwrap_or("AAPL"));
+                }
+            }
+            return;
+        }
+        let s = &self.research.company;
+        if s.comparing {
+            self.compare_page(&mut c, t);
             return;
         }
         let Some(company) = s.company.clone() else {
@@ -316,8 +344,9 @@ impl App {
     }
 
     fn company_bar(&mut self, ui: &mut Ui, t: &Theme) {
+        let wide = if ui.available_width() < 720.0 { 170.0 } else { 220.0 };
         let s = &mut self.research.company;
-        let field = w::search_field(ui, t, &mut s.typed, tr("Company or ticker"), 220.0);
+        let field = w::search_field(ui, t, &mut s.typed, tr("Company or ticker"), wide);
         let hits: Vec<Listed> = match &s.list {
             Some(l) => company::find(l, &s.typed, 8).into_iter().cloned().collect(),
             None => Vec::new(),
@@ -341,6 +370,19 @@ impl App {
                 }
             });
         ui.add_space(8.0);
+        let views = [(false, tr("Accounts")), (true, tr("Compare"))];
+        w::segmented(ui, t, &mut s.comparing, &views);
+        ui.add_space(4.0);
+        if s.comparing {
+            self.compare_bar(ui, t);
+            if let Some(ticker) = pick {
+                let s = &mut self.research.company;
+                s.typed.clear();
+                s.comparing = false;
+                self.load_company(ui.ctx(), &ticker);
+            }
+            return;
+        }
         if s.company.as_ref().is_some_and(|c| !c.quarters.is_empty()) {
             let options = [(false, tr("Years")), (true, tr("Quarters"))];
             w::segmented(ui, t, &mut s.quarterly, &options);
@@ -361,7 +403,8 @@ impl App {
         }
     }
 
-    fn company_error(&mut self, ui: &mut Ui, t: &Theme, e: &str) {
+    /// Why there's nothing, and whether they asked to try again.
+    fn company_error(&mut self, ui: &mut Ui, t: &Theme, e: &str) -> bool {
         ui.add_space(ui.max_rect().height() * 0.25);
         w::empty_state(ui, t, ph::CLOUD_SLASH, &trm(e));
         let refused = e == opentern_data::sec::REFUSED;
@@ -394,15 +437,7 @@ impl App {
                 again = w::secondary(ui, tr("Try again")).clicked();
             }
         });
-        if again {
-            let ticker = self
-                .research
-                .company
-                .followed
-                .clone()
-                .unwrap_or_else(|| "AAPL".to_string());
-            self.load_company(ui.ctx(), &ticker);
-        }
+        again
     }
 
     /// Takes what arrived, and follows the chart to a new US stock.
@@ -411,6 +446,13 @@ impl App {
         let s = &mut self.research.company;
         if got.list.is_some() {
             s.list = got.list;
+        }
+        if let Some(r) = got.all {
+            s.compare.loading = false;
+            match r {
+                Ok((list, all)) => (s.list, s.compare.all) = (Some(list), Some(all)),
+                Err(e) => s.compare.error = Some(e),
+            }
         }
         if let Some((ticker, r)) = got.company
             && s.loading.as_deref() == Some(ticker.as_str())
