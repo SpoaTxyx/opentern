@@ -35,8 +35,9 @@ pub struct Reading {
     pub change: Option<f64>,
     /// Since the reading a year earlier.
     pub year: Option<f64>,
-    /// The share of the last ten years' readings at or below this one
-    /// (0-100).
+    /// The share of the last ten years' readings below this one, those
+    /// equal to it counting half (0-100): a rate that hardly ever leaves
+    /// zero stands in the middle there, not at the top.
     pub percentile: Option<f64>,
     /// The lowest and highest of those ten years.
     pub range: Option<(f64, f64)>,
@@ -99,8 +100,13 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
     let back = |months: i64| days(shift_months(ymd, -months));
 
     let ten = &pts[pts.partition_point(|p| p.0 <= back(120))..];
-    let percentile =
-        (ten.len() >= ENOUGH).then(|| 100.0 * ten.iter().filter(|p| p.1 <= value).count() as f64 / ten.len() as f64);
+    // Half of the ties count below, so a flag that is nearly always zero
+    // reads as the middle, not as a record.
+    let percentile = (ten.len() >= ENOUGH).then(|| {
+        let below = ten.iter().filter(|p| p.1 < value).count() as f64;
+        let same = ten.iter().filter(|p| p.1 == value).count() as f64;
+        100.0 * (below + same / 2.0) / ten.len() as f64
+    });
     let range = percentile.is_some().then(|| {
         ten.iter()
             .fold((f64::MAX, f64::MIN), |(lo, hi), p| (lo.min(p.1), hi.max(p.1)))
@@ -167,7 +173,7 @@ mod tests {
         let r = reading(&obs, "monthly", View::Level, "2026-01-15").unwrap();
         assert_eq!((r.date.as_str(), r.value), ("2025-12-01", 143.0));
         assert_eq!((r.change, r.year), (Some(1.0), Some(12.0)));
-        assert_eq!(r.percentile, Some(100.0));
+        assert!(r.percentile.unwrap() > 99.0);
         // Ten years ending at the reading, not the whole history.
         assert_eq!(r.since, "2016-01-01");
         assert_eq!(r.range, Some((24.0, 143.0)));
@@ -175,6 +181,10 @@ mod tests {
         assert_eq!(r.spark.last(), Some(&143.0));
         assert!(!r.late);
         assert!(reading(&obs, "monthly", View::Level, "2026-06-15").unwrap().late);
+        // Nearly always zero, and zero now: the middle, not the top.
+        let flag = monthly((2016, 1), (0..120).map(|i| f64::from(u8::from((50..54).contains(&i)))));
+        let r = reading(&flag, "monthly", View::Level, "2026-01-15").unwrap();
+        assert!((40.0..50.0).contains(&r.percentile.unwrap()), "{r:?}");
     }
 
     #[test]

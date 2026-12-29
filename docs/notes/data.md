@@ -903,7 +903,7 @@ duplicate), chartable and searchable as `CM:BTC_MVRV`,
 `BGEO:BTC_SOPR`, … through `history::FredSeries`, and usable
 as ratio legs. They are registered by
 `registry::onchain_catalog()`, deliberately not
-`macro_catalog`, so Research's macro strip stays macro.
+`macro_catalog`, so the macro catalogue stays macro.
 Terms checked 2026-12-22. Coin Metrics Community
 (`community-api.coinmetrics.io/v4`, no key, CC BY-NC 4.0 with
 attribution, local personal storage, 10 requests/6 s per IP):
@@ -1018,3 +1018,17 @@ three days (`history::update_housing`, thread `housing-update`):
 - The housing series are not in `macro_catalog` (Research's strip
   would list all of them), and only `.YOY` is offered in search.
 - All four allow storing and exporting with attribution.
+
+
+## Official headlines (`data/src/official_news.rs`)
+
+Research → News: RSS feeds of the Fed, the ECB and the CNMV, no key, read
+by `keep_updated` at launch and every 15 minutes (the CNMV's `ttl`). Only
+the headline, company, topic, time and link are stored, in `official_news`
+in `history.db`, for two years. The CNMV's two company feeds carry only
+the current session, so older days are whatever was stored while the app
+was open; an empty reply is normal, not an error. Its press notes all share
+one link: the `guid` is the key. The ECB's feed mixes press releases,
+speeches and interviews: the address tells them apart. Still:
+`OPENTERN_STILL=research-news`. `News::headlines(n)` gives another page the
+newest few, without the daily buyback notices.

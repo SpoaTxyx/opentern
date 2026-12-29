@@ -225,6 +225,8 @@ pub struct ChartStyle {
     pub scale_text: Option<Rgba>,
     pub scale_font: u8,
     pub watermark: bool,
+    /// US recessions shaded behind daily and longer bars.
+    pub recessions: bool,
     /// The app theme the colours above were set for; none until the chart
     /// is first shown (then they're the current theme's).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -353,6 +355,7 @@ impl Default for ChartStyle {
             scale_text: None,
             scale_font: 12,
             watermark: true,
+            recessions: true,
             top_margin: 10,
             bottom_margin: 8,
             right_margin: 10,

@@ -14,10 +14,12 @@ use crate::app::App;
 use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
-use crate::shell::{Mode, Tab, Widget};
+use crate::research::Page;
+use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, CornerRadius, Layout, Margin, Sense, Stroke, Ui, pos2, vec2};
+use opentern_data::world::Class;
 
 /// One of the four top-level blocks of the directory.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -55,6 +57,14 @@ impl Block {
             Block::Research => ph::GLOBE,
             Block::Data => ph::DATABASE,
             Block::Lab => ph::FLASK,
+        }
+    }
+
+    /// The section of the window's first row its doors belong to.
+    pub fn section(self) -> Section {
+        match self {
+            Block::Markets | Block::Research => Section::Research,
+            Block::Data | Block::Lab => Section::Home,
         }
     }
 
@@ -99,7 +109,14 @@ impl Status {
 enum Dest {
     ResearchUs,
     ResearchCrypto,
-    Research,
+    /// The world board, on one kind of market.
+    World(Class),
+    /// Research, on its macro page.
+    Macro,
+    /// Research, on the yield curves.
+    Curve,
+    /// Research, on a company's accounts.
+    Company,
     Providers,
     Indicators,
     Formula,
@@ -146,7 +163,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::BANK,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Curve,
     },
     OptionDef {
         id: "fx",
@@ -154,7 +171,7 @@ const MARKETS: &[OptionDef] = &[
         desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
         icon: ph::CURRENCY_DOLLAR,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::World(Class::Currencies),
     },
     OptionDef {
         id: "commodities",
@@ -164,7 +181,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::DIAMOND,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::World(Class::Commodities),
     },
     OptionDef {
         id: "options",
@@ -182,7 +199,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::ARROWS_LEFT_RIGHT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "real-estate",
@@ -209,7 +226,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Cycle database for the US, Spain and the euro area, with provenance"),
         icon: ph::PULSE,
         status: Status::Available,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "calendar",
@@ -217,7 +234,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Upcoming US data releases from FRED, beside the macro strip"),
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fundamentals",
@@ -225,7 +242,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("SEC filings for US companies: income, balance sheet and ratios"),
         icon: ph::RECEIPT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Company,
     },
 ];
 
@@ -299,11 +316,13 @@ pub enum View {
     Working { block: Option<Block>, id: &'static str },
 }
 
+const SIDE_KEY: &str = "side_menu";
+
 /// The directory's navigation state for this launch.
 #[derive(Clone, Copy, Debug)]
 pub struct HomeNav {
     pub view: View,
-    /// The working side menu is expanded (else a slim icon strip).
+    /// The working side menu shows (kept between launches).
     pub side_open: bool,
 }
 
@@ -329,6 +348,12 @@ impl HomeNav {
         nav
     }
 
+    /// The side menu as it was left.
+    pub fn with_side(mut self, store: &opentern_core::Store) -> HomeNav {
+        self.side_open = store.value(SIDE_KEY).as_deref() != Some("0");
+        self
+    }
+
     /// The full-page directory (Home or a block) has the screen.
     pub fn is_menu(&self) -> bool {
         matches!(self.view, View::Home | View::Section(_))
@@ -349,15 +374,6 @@ impl HomeNav {
             if find(b, id).is_some_and(|o| o.dest == Dest::RealEstate))
     }
 
-    /// Leaves a block's door for the plain screens, so the mode
-    /// selector goes where it says.
-    pub fn leave_door(&mut self) {
-        self.view = View::Working {
-            block: None,
-            id: "charts",
-        };
-    }
-
     /// The block whose side menu belongs beside the working screen.
     pub fn working_block(&self) -> Option<Block> {
         match self.view {
@@ -370,6 +386,11 @@ impl HomeNav {
         self.view = View::Home;
     }
 
+    /// A screen of its own, with no block's side menu.
+    pub fn show(&mut self, id: &'static str) {
+        self.view = View::Working { block: None, id };
+    }
+
     pub fn open_section(&mut self, block: Block) {
         self.view = View::Section(block);
     }
@@ -380,9 +401,14 @@ impl HomeNav {
 
     /// Leaving the directory for a screen reached some other way (the
     /// mode selector, a symbol pick, Settings): only the directory
-    /// itself is left behind, a working door keeps its side menu.
+    /// itself (or a page that covers the screen: a planned door's notice,
+    /// the presets) is left behind, a working door keeps its side menu.
     pub fn leave_menu(&mut self, id: &'static str) {
-        if self.is_menu() {
+        let presets = View::Working {
+            block: None,
+            id: "presets",
+        };
+        if self.is_menu() || self.is_planned() || self.view == presets {
             self.view = View::Working { block: None, id };
         }
     }
@@ -458,14 +484,21 @@ impl App {
             Dest::ResearchUs => {
                 self.overview.market = opentern_data::overview::Market::Us;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(Page::Front);
             }
             Dest::ResearchCrypto => {
                 self.overview.market = opentern_data::overview::Market::Crypto;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(Page::Front);
             }
-            Dest::Research => self.set_mode(Mode::Research),
+            Dest::World(class) => {
+                self.front.class = Some(class);
+                self.front.chart = None;
+                self.open_research(Page::World);
+            }
+            Dest::Macro => self.open_research(Page::Macro),
+            Dest::Company => self.open_research(Page::Company),
+            Dest::Curve => self.open_research(Page::Curve),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -498,6 +531,17 @@ impl App {
     /// Research: Home, a block, a planned notice or Real estate.
     pub(crate) fn directory_open(&self) -> bool {
         self.home.is_menu() || self.home.is_planned() || self.housing_open()
+    }
+
+    /// A block's directory; Research's doors are windows of its section,
+    /// so it opens there.
+    fn open_block(&mut self, block: Block) {
+        if block == Block::Research {
+            self.home.show("research");
+            self.go_section(Section::Research);
+        } else {
+            self.home.open_section(block);
+        }
     }
 
     /// Settings at `cat`, without the gear's toggle-off behaviour.
@@ -591,7 +635,7 @@ impl App {
             .collect();
         card_grid(ui, t, &blocks, 150.0, |i| picked = Some(blocks[i].0));
         if let Some(block) = picked {
-            self.home.open_section(block);
+            self.open_block(block);
         }
         ui.add_space(22.0);
 
@@ -687,11 +731,6 @@ impl App {
     }
 
     fn section_directory(&mut self, ui: &mut Ui, t: &Theme, block: Block) {
-        if w::secondary(ui, tr("← Home")).clicked() {
-            self.home.go_home();
-            return;
-        }
-        ui.add_space(12.0);
         ui.label(
             egui::RichText::new(tr(block.title()))
                 .font(theme::semibold(24.0))
@@ -753,11 +792,33 @@ impl App {
         });
     }
 
+    pub(crate) fn set_side_menu(&mut self, open: bool) {
+        self.home.side_open = open;
+        let _ = self.store.set_value(SIDE_KEY, if open { "1" } else { "0" });
+    }
+
+    /// Brings a hidden side menu back (and hides it), where the section
+    /// has one.
+    pub(crate) fn side_menu_toggle(&mut self, ui: &mut Ui, t: &Theme) {
+        let section = self.section();
+        if self.home.is_menu() || self.home.working_block().is_none_or(|b| b.section() != section) {
+            return;
+        }
+        let open = self.home.side_open;
+        let tip = if open {
+            tr("Hide this menu")
+        } else {
+            tr("Show this menu")
+        };
+        if w::bar_toggle(ui, t, Some(ph::SIDEBAR_SIMPLE), "", tip, open).clicked() {
+            self.set_side_menu(!open);
+        }
+    }
+
     /// The working side menu: the block's doors beside the screen, so
     /// switching doors never means going back through the directory.
-    /// Collapses to an icon strip, and Home is always one click away.
+    /// It hides whole, and Home is always one click away.
     pub(crate) fn home_side_menu(&mut self, ui: &mut Ui, t: &Theme, block: Block) {
-        let open = self.home.side_open;
         let current = match self.home.view {
             View::Working { id, .. } => id,
             _ => "",
@@ -765,37 +826,32 @@ impl App {
         ui.spacing_mut().item_spacing.y = 2.0;
         // Header: Home, the block's name, and the collapse toggle.
         ui.horizontal(|ui| {
-            if side_button(ui, t, ph::SQUARES_FOUR, open.then_some(tr("Home")), false)
+            // An icon alone: with its name it took the whole row, and the
+            // title and the button to hide the menu fell off the panel.
+            if side_button(ui, t, ph::SQUARES_FOUR, None, false)
                 .on_hover_text(tr("Home"))
                 .clicked()
             {
                 self.home.go_home();
             }
-            if open {
-                ui.label(
-                    egui::RichText::new(tr(block.title()))
-                        .font(theme::semibold(13.5))
-                        .color(t.text),
-                );
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if side_button(ui, t, ph::CARET_DOUBLE_LEFT, None, false)
-                        .on_hover_text(tr("Hide this menu"))
-                        .clicked()
-                    {
-                        self.home.side_open = false;
-                    }
-                });
-            } else if side_button(ui, t, ph::CARET_DOUBLE_RIGHT, None, false)
-                .on_hover_text(tr("Show this menu"))
-                .clicked()
-            {
-                self.home.side_open = true;
-            }
+            ui.label(
+                egui::RichText::new(tr(block.title()))
+                    .font(theme::semibold(13.5))
+                    .color(t.text),
+            );
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if side_button(ui, t, ph::CARET_DOUBLE_LEFT, None, false)
+                    .on_hover_text(tr("Hide this menu"))
+                    .clicked()
+                {
+                    self.set_side_menu(false);
+                }
+            });
         });
         ui.add_space(6.0);
         let mut picked = None;
         for opt in options(block) {
-            let label = open.then_some(tr(opt.title));
+            let label = Some(tr(opt.title));
             let resp = side_button(ui, t, opt.icon, label, opt.id == current);
             if resp.on_hover_text(tr(opt.title)).clicked()
                 && (opt.id != current || (opt.dest == Dest::RealEstate && !self.housing_open()))
@@ -808,15 +864,13 @@ impl App {
         }
         // The other blocks, one click away without going Home first.
         ui.add_space(10.0);
-        if open {
-            ui.label(egui::RichText::new(tr("Sections")).color(t.text3).size(11.0));
-        }
+        ui.label(egui::RichText::new(tr("Sections")).color(t.text3).size(11.0));
         let mut section = None;
         for b in Block::ALL {
             if b == block {
                 continue;
             }
-            let label = open.then_some(tr(b.title()));
+            let label = Some(tr(b.title()));
             if side_button(ui, t, b.icon(), label, false)
                 .on_hover_text(tr(b.title()))
                 .clicked()
@@ -825,7 +879,7 @@ impl App {
             }
         }
         if let Some(b) = section {
-            self.home.open_section(b);
+            self.open_block(b);
         }
     }
 }
@@ -932,10 +986,8 @@ fn card_grid<K>(
     }
 }
 
-/// The side menu's width, expanded or as an icon strip.
-pub fn side_width(open: bool) -> f32 {
-    if open { 212.0 } else { 48.0 }
-}
+/// The side menu's width.
+pub const SIDE_W: f32 = 212.0;
 
 /// The frame the side menu panel sits in.
 pub fn side_frame(t: &Theme) -> egui::Frame {
@@ -989,13 +1041,13 @@ mod tests {
         // screen behind it, not the planned placeholder.
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
-        assert_eq!(commodities.dest, Dest::Research);
+        assert_eq!(commodities.dest, Dest::World(Class::Commodities));
         // Options/derivatives are partial now (DVOL,
         // CryptoQuant Basic, COT): a real screen behind them.
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
-        assert_eq!(derivatives.dest, Dest::Research);
+        assert_eq!(derivatives.dest, Dest::Macro);
         nav.open_option(Block::Markets, "real-estate");
         assert!(nav.is_real_estate() && !nav.is_planned() && !nav.is_menu());
         nav.open_option(Block::Markets, "vehicles");

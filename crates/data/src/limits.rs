@@ -274,6 +274,11 @@ static INE: Service = Service::new("INE", 500);
 /// House price files, a couple at most every three days.
 static FHFA: Service = Service::new("FHFA", 1_000);
 static MIVAU: Service = Service::new("MIVAU", 1_000);
+/// Headline feeds: no published limits; a few small files every 15
+/// minutes at most, spaced a second.
+static FED: Service = Service::new("Federal Reserve", 1_000);
+static ECB_SITE: Service = Service::new("ECB", 1_000);
+static CNMV: Service = Service::new("CNMV", 1_000);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -331,6 +336,9 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "servicios.ine.es" => &INE,
         "www.fhfa.gov" => &FHFA,
         "cdn.mivau.gob.es" => &MIVAU,
+        "www.federalreserve.gov" => &FED,
+        "www.ecb.europa.eu" => &ECB_SITE,
+        "www.cnmv.es" => &CNMV,
         _ => other(h),
     }
 }

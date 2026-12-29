@@ -73,6 +73,33 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   `control::drive_tests::the_agent_reads_and_opens_the_market_overview`,
   data unit tests, and `live::overview_boards` (ignored, real services).
 
+## Research's pages: Summary, World, Sectors (29 Dec 2026)
+- `research::Page::ALL` is the second row's order (`shell.rs` reads it).
+  Research opens on `Page::Front`; the page isn't saved. Esc goes back a
+  step (`research_escape`: sector, all charts, Summary, out).
+- `front.rs` draws three pages. **Summary:** tiles, then cards laid out by
+  `rows_of` (`CARDS`, `CARDS_TWO` on two columns, one on a narrow window).
+  Charts on it are `analysis::on_card` in preview; a card's arrow opens the
+  page it sums up. **World:** `data/src/world.rs`'s `LIST` as a table or as
+  the overview's charts. **Sectors:** a market's sectors or stocks, every
+  period at once; columns drop by `Col::room` as the page narrows.
+- What a page shows about a market is a `Digest`, rebuilt only when the
+  board or period changes. "Pushed it up most" is points: a member's
+  change by its share of the market at the period's start.
+- Yields move in basis points (`Row::points`), never percent.
+- **1D:** Yahoo leaves the session's own bar empty for hours after the
+  close, so `overview::changes` measures from the close before the last
+  bar's day, empty or not (it used to span two sessions: DAX +1.98% for
+  +0.57%). World and the watchlist's futures use Yahoo's own day change:
+  futures' bars skip sessions and change contract (NG=F −20% on its roll,
+  −0.9% within the contract). Longer periods of a future still span rolls.
+- Sector names stay English in the data (they're keys); draw them with
+  `tr`. `front::SECTORS` lists them for the catalogs.
+- The side menu (`home.rs`) is open or hidden whole, saved as `side_menu`;
+  `side_menu_toggle` is at the left of the second row.
+- Stills: `research:front|world|table|stocks[:<market>][:<period>][:<kind>]`,
+  `side-menu`.
+
 ## Charts for markets and indices (Dec 2026)
 - `analysis.rs`: one module draws every chart from a `Set` (items biggest
   first, an optional `bench` the items belong to, `parts` when they add up
@@ -224,3 +251,31 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Custom indices, still open:** colour against the index's value
   instead of by rank (kept rank for now); caps if ever wanted.
 - Formula lexer accepts `&` in tickers (`NSE:M&M`).
+
+## Research pages (Dec 2026)
+
+`crates/app/src/research/`: `mod.rs` (the pages, what the background read
+brings), `specs.rs` (which series each macro board shows, and how),
+`macro_page.rs`, `curve_page.rs`, `company_page.rs`, `recession.rs`. Stills:
+`macro[:us|euro|spain|world|crypto]`, `curve`, `company[:quarters]`.
+
+- **Pages never query while drawing.** `research_poll` reads `history.db` on
+  its own thread every few seconds, and only when `History::stamp` moved.
+- A row is a `board::Reading` (`data/src/board.rs`): value, change, the
+  year's change, percentile over ten years (half of the ties count below, so
+  a flag that's nearly always 0 isn't a record) and `late` when the source
+  has gone quiet for its frequency. `View::Yoy` rows open the `.YOY` chart.
+- Curves come from `data/src/curves.rs`: a past curve is each tenor's last
+  value on or before that day, within a few days, or nothing.
+- **Company accounts** (`data/src/company.rs`, download in `sec.rs`): SEC
+  `companyfacts`, kept a day in `<data dir>/sec/`. Periods go by their start
+  and end dates, never by `fy`/`fp` (those are the filing's, not the
+  figure's); the latest filing wins; the fourth quarter is the year less the
+  other three, and the page says so. US GAAP first, then IFRS.
+- **The SEC answers 403 without a contact email in the User-Agent.** The
+  company page asks for one (`sec-contact`); never put one in the code.
+- Recessions: `FRED:USREC` months joined into spans, passed to every chart
+  through egui's temp data; `ChartStyle::recessions` turns them off.
+- For screenshots without network: `cargo run -p opentern-data --example
+  seed_history -- <new file>` fills a database with invented numbers, and
+  `OPENTERN_DATA_DIR` points the app at its folder.

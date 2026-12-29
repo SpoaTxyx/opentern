@@ -68,8 +68,9 @@ en Investigación. Prioridad de la primera versión: EE. UU. + cripto + macro.
   not endorsed or certified by the Federal Reserve Bank of St. Louis. Esto
   describe el uso previsto —personal y local—, no es una garantía jurídica:
   mandan los términos de FRED y la licencia de cada serie.
-- **Fundamentales de EE. UU.**: SEC EDGAR, sin clave; la SEC recibe tu IP y
-  la empresa consultada.
+- **Fundamentales de EE. UU.**: SEC EDGAR, sin clave; la SEC recibe tu IP, la
+  empresa consultada y el correo de contacto que exige a quien la consulta
+  (lo escribes tú en la página Empresa y solo se guarda en este ordenador).
 
 Sin cuenta, sin telemetría y sin puente con terceros: listas, layouts,
 alertas, índices propios y claves se quedan en tu PC.
@@ -141,10 +142,10 @@ programa nuevo sin firma; el código es abierto y puedes compilarlo tú.
   y sin telemetría.
 - Prueba tu **índice propio** (Índices → Nuevo índice) y un **ratio**
   escribiendo `AAPL/SPY` o `BTCUSDT/ETHUSDT` en el buscador. En
-  Investigación, la franja inferior muestra el panel macro con la
-  variación frente a la lectura anterior, la **curva de tipos** del
-  Tesoro (3M–30Y, con aviso si está invertida) y la ficha SEC del
-  símbolo de EE. UU. abierto. Qué funciones de terminal faltan y en qué
+  Investigación tienes el mapa de mercados, los **tableros macro**
+  (EE. UU., zona euro, España, mundo y cripto), las **curvas de
+  tipos** comparadas con las de otras fechas y las **cuentas de
+  empresas** de EE. UU. según la SEC. Qué funciones de terminal faltan y en qué
   orden: `docs/hoja-de-ruta-terminal.md`.
 
 ### Desinstalar
