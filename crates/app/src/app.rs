@@ -901,6 +901,8 @@ impl App {
                     crate::research::portfolio::sample(self);
                 }
                 self.open_research(crate::research::Page::Portfolio);
+            } else if part == "crypto-options" {
+                self.open_research(crate::research::Page::Options);
             } else if let Some(tab) = part.strip_prefix("vehicles") {
                 self.vehicles_still(tab.trim_start_matches(':'));
             } else if part == "research-calendar" {

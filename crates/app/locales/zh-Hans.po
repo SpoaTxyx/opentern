@@ -707,6 +707,9 @@ msgstr "全部已读"
 msgid "All exchanges"
 msgstr "全部交易所"
 
+msgid "All expiries"
+msgstr "所有到期日"
+
 msgid "All of the US"
 msgstr "全美"
 
@@ -1267,6 +1270,9 @@ msgstr "Binance 没有 {0} K 线"
 msgid "Bitcoin"
 msgstr "比特币"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "比特币和以太币期权：按到期日和价格看预期波动"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1554,6 +1560,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "标注气泡"
+
+msgid "Calls"
+msgstr "看涨期权"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "本月在此计算机上计数的调用：{calls}（每次调用的点数未公布；请与您的 CryptoQuant 账户比较）。"
@@ -2237,6 +2246,9 @@ msgstr "相关系数"
 msgid "Cost in Spain"
 msgstr "在西班牙的成本"
 
+msgid "Cost of protection"
+msgstr "保护成本"
+
 msgid "Costs"
 msgstr "成本"
 
@@ -2470,6 +2482,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "主流加密货币"
+
+msgid "Crypto options"
+msgstr "加密货币期权"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2740,6 +2755,13 @@ msgstr "先在您自己的免费 Cloudflare 账户中设置watcher（分步指�
 
 msgid "Depth"
 msgstr "深度"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit 的回复中没有期权。"
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit，截至 {0}"
 
 msgid "Derivatives"
 msgstr "期货类"
@@ -3264,17 +3286,35 @@ msgstr "1年预期 (密歇根)"
 msgid "Expected inflation"
 msgstr "预期通胀"
 
+msgid "Expected move"
+msgstr "预期波动"
+
+msgid "Expected move in 30 days"
+msgstr "未来 30 天预期波动"
+
+msgid "Expected move until then"
+msgstr "到期前预期波动"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10年预期 (克利夫兰联储)"
 
 msgid "Expected payoff"
 msgstr "期望收益"
 
+msgid "Expected volatility"
+msgstr "预期波动率"
+
+msgid "Expected volatility by expiry"
+msgstr "各到期日的预期波动率"
+
 msgid "Expired"
 msgstr "已过期"
 
 msgid "Expires"
 msgstr "到期"
+
+msgid "Expiry"
+msgstr "到期日"
 
 msgid "Explorer"
 msgstr "资源管理器"
@@ -4245,14 +4285,14 @@ msgstr "每一项对整体涨跌贡献或拖累了多少"
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "按期权预期的节奏，价格一年内会波动多少"
 
 msgid "How much the return swings in a year"
 msgstr "收益率一年内的波动"
@@ -5413,6 +5453,9 @@ msgstr "最大权益上涨"
 msgid "Max margin used"
 msgstr "最大已用保证金"
 
+msgid "Max pain"
+msgstr "最大痛点"
+
 msgid "Max value"
 msgstr "最大值"
 
@@ -6468,6 +6511,15 @@ msgstr "打开图表"
 msgid "Open chart in new window"
 msgstr "在新窗口中打开图表"
 
+msgid "Open contracts"
+msgstr "未平仓合约"
+
+msgid "Open contracts by price"
+msgstr "各价格的未平仓合约"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "每份看涨期权对应的未平仓看跌期权。低于 1 表示看涨期权更多"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7181,6 +7233,9 @@ msgstr "盈利窗口"
 msgid "Properties"
 msgstr "属性"
 
+msgid "Protection"
+msgstr "保护"
+
 msgid "Providers and APIs"
 msgstr "提供商与 API"
 
@@ -7237,6 +7292,12 @@ msgstr "投入"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "将最佳参数应用到图表策略"
+
+msgid "Puts"
+msgstr "看跌期权"
+
+msgid "Puts per call"
+msgstr "看跌/看涨比"
 
 msgid "Pyramiding"
 msgstr "金字塔加仓"
@@ -9183,6 +9244,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "曲线从明天开始"
 
+#, message
+msgid "The live connection closed."
+msgstr "实时连接已断开。"
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -9194,6 +9259,12 @@ msgstr "铅笔回来了"
 
 msgid "The port should be a number, usually 587 or 465."
 msgstr "端口应为数字，通常是 587 或 465。"
+
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "最大到期日的合约向持有人支付最少的价格"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "这些合约向持有人支付最少的价格"
 
 msgid "The proxy isn't answering"
 msgstr "代理没有响应"
@@ -9437,6 +9508,9 @@ msgstr "交易 {0} · {1}"
 
 msgid "Traded"
 msgstr "成交"
+
+msgid "Traded in 24 hours"
+msgstr "24 小时成交"
 
 msgid "Trades"
 msgstr "交易"
@@ -9852,6 +9926,9 @@ msgstr "上 / 下"
 msgid "Up Trend"
 msgstr "上升趋势"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "可能上涨也可能下跌。按这些价格，大约三次中有两次会留在此范围内"
+
 msgid "Up volume"
 msgstr "上涨成交量"
 
@@ -10098,6 +10175,15 @@ msgstr "波动率"
 msgid "Volatility Stop"
 msgstr "波动率止损"
 
+msgid "Volatility by price, {0}"
+msgstr "各价格的波动率，{0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "未来 30 天预期波动率"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "与价格距离相同的看跌期权波动率减去看涨期权波动率。高于 0 表示防范下跌比押注上涨更贵"
+
 msgid "Volume"
 msgstr "成交量"
 
@@ -10262,6 +10348,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "所涉及的币今天的价值"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""
@@ -10978,6 +11067,10 @@ msgstr "{d}天{h}小时"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} 已移出指数。"
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} 正在重新连接…"
 
 #, message
 msgid "{fe} no longer trades {fd}"
