@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- **Relacionar**: el buscador de series ya encuentra cualquier símbolo, no
+  solo los de tus listas.
 - **Mis paneles**: en *Macro*, tus propios paneles con los gráficos que
   elijas (acciones, monedas, tipos o datos económicos), todos en el mismo
   periodo. Hay plantillas de mercados, economía de EE. UU., España y el

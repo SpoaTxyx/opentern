@@ -701,4 +701,25 @@ mod tests {
         assert!(s.on && s.at == 1);
         assert_eq!(s.panels[1].ids, ["NASDAQ:AAA", "NASDAQ:BBB"], "once each");
     }
+
+    #[test]
+    fn a_symbol_found_in_the_search_goes_on_the_panel() {
+        use egui::{Event, Key, Modifiers};
+        let mut d = Driver::new("panel-search");
+        d.app.panel_still(None);
+        d.app.research.panels.panels[0].ids.clear();
+        d.texts();
+        d.app.panel_pick();
+        d.frame(vec![]);
+        for ch in "ETH".chars() {
+            d.frame(vec![Event::Text(ch.to_string())]);
+        }
+        d.wait(|a| match &a.modal {
+            Some(Modal::Relate(s)) => s.search.query == "ETH" && s.search.got == s.search.seq,
+            _ => false,
+        });
+        d.key(Key::Enter, Modifiers::NONE);
+        d.wait(|a| a.modal.is_none());
+        assert_eq!(d.app.research.panels.panels[0].ids, ["BINANCE:ETHUSDT"]);
+    }
 }

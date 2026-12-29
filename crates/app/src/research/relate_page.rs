@@ -151,7 +151,7 @@ pub(super) enum Slot {
 
 pub struct PickSeries {
     pub(super) slot: Slot,
-    pub(super) search: SymbolSearch,
+    pub(crate) search: SymbolSearch,
 }
 
 impl PickSeries {
