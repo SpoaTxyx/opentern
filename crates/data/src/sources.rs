@@ -741,6 +741,21 @@ pub const CATALOG: &[Source] = &[
         true,
     ),
     src(
+        "fama-french",
+        "Fama-French factors",
+        Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::Free,
+        "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe",
+        "US and European stocks",
+        Timing::Scheduled,
+        "Free, no key",
+        "Monthly, about five weeks late.",
+        "For your own charts only. Kept on this computer; its data can't be shared or exported.",
+        false,
+        true,
+    ),
+    src(
         "nyfed",
         "New York Fed",
         Block::MacroUs,
@@ -1635,7 +1650,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 80);
+        assert_eq!(CATALOG.len(), 81);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1949,6 +1964,7 @@ mod tests {
             "deribit",
             "fear-greed",
             "world-bank",
+            "fama-french",
             "fhfa",
             "mivau",
             "sec-form-d",

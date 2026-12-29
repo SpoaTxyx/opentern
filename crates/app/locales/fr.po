@@ -1826,6 +1826,12 @@ msgstr "ID du chat"
 msgid "Chatham Islands"
 msgstr "Îles Chatham"
 
+msgid "Cheap companies, Europe"
+msgstr "Sociétés bon marché, Europe"
+
+msgid "Cheap companies, US"
+msgstr "Sociétés bon marché, É.-U."
+
 msgid "Check every source"
 msgstr "Vérifier toutes les sources"
 
@@ -3683,6 +3689,9 @@ msgstr ""
 msgid "For personal, non-commercial use."
 msgstr ""
 
+msgid "For your own charts only. Kept on this computer; its data can't be shared or exported."
+msgstr ""
+
 msgid "Forecasting and measurement tools"
 msgstr "Outils de prévision et de mesure"
 
@@ -3910,6 +3919,12 @@ msgstr "Depuis un fichier"
 
 msgid "From a high to the low after it"
 msgstr "D'un sommet au creux suivant"
+
+msgid "Frugal companies, Europe"
+msgstr "Sociétés économes, Europe"
+
+msgid "Frugal companies, US"
+msgstr "Sociétés économes, É.-U."
 
 msgid "Full Moon"
 msgstr "Pleine lune"
@@ -5751,6 +5766,9 @@ msgstr "Graphiques mensuels partout"
 msgid "Monthly world prices of metals and food: gold, copper, wheat, coffee and more"
 msgstr ""
 
+msgid "Monthly, about five weeks late."
+msgstr ""
+
 msgid "Monthly, since 2010."
 msgstr ""
 
@@ -6964,6 +6982,12 @@ msgstr "Mot de passe enregistré dans votre trousseau"
 msgid "Past accounts can't be relied on"
 msgstr "Les comptes passés ne sont pas fiables"
 
+msgid "Past winners, Europe"
+msgstr "Gagnantes passées, Europe"
+
+msgid "Past winners, US"
+msgstr "Gagnantes passées, É.-U."
+
 msgid "Paste it anywhere."
 msgstr "Collez-la où vous voulez."
 
@@ -7358,6 +7382,12 @@ msgstr "Profit sur les pièces dépensées (SOPR)"
 
 msgid "Profitable"
 msgstr "Rentables"
+
+msgid "Profitable companies, Europe"
+msgstr "Sociétés rentables, Europe"
+
+msgid "Profitable companies, US"
+msgstr "Sociétés rentables, É.-U."
 
 msgid "Profitable trades"
 msgstr "Transactions rentables"
@@ -8710,6 +8740,12 @@ msgstr "Longueur lente"
 msgid "Slow length"
 msgstr "Longueur lente"
 
+msgid "Small companies, Europe"
+msgstr "Petites sociétés, Europe"
+
+msgid "Small companies, US"
+msgstr "Petites sociétés, É.-U."
+
 msgid "Small numbers: added (+) or pulled (−) in the last {win}"
 msgstr "Petits nombres : ajouté (+) ou retiré (−) sur les {win} dernières"
 
@@ -8965,6 +9001,9 @@ msgstr "Indice de momentum stochastique"
 
 msgid "Stochastic RSI"
 msgstr "RSI stochastique"
+
+msgid "Stock factors, 12 months"
+msgstr "Facteurs actions, 12 mois"
 
 msgid "Stock market to GDP"
 msgstr "Bourse rapportée au PIB"
@@ -10592,6 +10631,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
+msgstr ""
+
 msgid "Whit Monday"
 msgstr "Lundi de Pentecôte"
 
@@ -11407,7 +11449,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

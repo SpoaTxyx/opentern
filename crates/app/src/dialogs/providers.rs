@@ -218,6 +218,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Stock-market factors: no key, four small files a week.
+            let _ = std::thread::Builder::new().name("factors-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_factors();
+            });
             // The crypto fear and greed index: no key, one small request.
             let _ = std::thread::Builder::new().name("fear-greed-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_fear_greed();
@@ -343,6 +347,7 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "fama-french",
                     "fear-greed",
                     "world-bank",
                     "oecd-cli",

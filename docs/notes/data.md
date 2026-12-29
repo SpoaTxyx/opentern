@@ -1036,6 +1036,20 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Stock-market factors (`data/src/factors.rs`)
+
+`FF:`, keyless, four zips from Kenneth French's library at most once a week
+(`history::update_factors`, thread `factors-update`).
+
+- **None of the data may be in the repository, the installer or an
+  export**: the terms ban passing it on, "including in software that is
+  distributed". Tests use made-up figures.
+- The files give monthly returns; what's stored is their compounding from
+  100. A year of it isn't the file's own yearly figure (13.33 against our
+  12.83 for the US market in 2025): theirs subtracts two yearly returns,
+  ours compounds the monthly differences.
+- Europe's returns are in dollars.
+
 ## The World Bank's yearly figures (`data/src/world_bank.rs`)
 
 `WB:`, keyless, one request per indicator at most once a month

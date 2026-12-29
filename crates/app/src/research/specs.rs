@@ -517,6 +517,21 @@ const WORLD: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Stock factors, 12 months"),
+        rows: &[
+            yoy("FF:US_SIZE", nt!("Small companies, US")),
+            yoy("FF:US_VALUE", nt!("Cheap companies, US")),
+            yoy("FF:US_PROFIT", nt!("Profitable companies, US")),
+            yoy("FF:US_INVEST", nt!("Frugal companies, US")),
+            yoy("FF:US_MOMENTUM", nt!("Past winners, US")),
+            yoy("FF:EU_SIZE", nt!("Small companies, Europe")),
+            yoy("FF:EU_VALUE", nt!("Cheap companies, Europe")),
+            yoy("FF:EU_PROFIT", nt!("Profitable companies, Europe")),
+            yoy("FF:EU_INVEST", nt!("Frugal companies, Europe")),
+            yoy("FF:EU_MOMENTUM", nt!("Past winners, Europe")),
+        ],
+    },
+    Group {
         name: nt!("Risk and uncertainty"),
         rows: &[
             num("OFR:FSI", nt!("Financial stress (OFR)"), 2),
