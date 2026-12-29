@@ -14,6 +14,7 @@ use crate::defi;
 use crate::deribit;
 use crate::eia;
 use crate::europe;
+use crate::factors;
 use crate::fear_greed;
 use crate::fiscaldata;
 use crate::fred;
@@ -414,6 +415,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: Bank for International Settlements (BIS) statistics.",
             ),
         },
+        "FF" => provenance(
+            factors::SOURCE,
+            &sym.id,
+            Delay::Scheduled,
+            factors::UNITS,
+            factors::FREQUENCY,
+            "not adjusted",
+            factors::LICENCE,
+        ),
         "FNG" => provenance(
             fear_greed::SOURCE,
             &sym.id,
@@ -641,7 +651,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -986,6 +996,23 @@ pub fn bls_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The stock-market factors (`FF:US_VALUE`), for search, charts and
+/// ratio legs.
+pub fn factors_catalog() -> Vec<Instrument> {
+    factors::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
 /// The crypto fear and greed index (`FNG:CRYPTO`), for search,
 /// charts and ratio legs.
 pub fn fear_greed_catalog() -> Vec<Instrument> {
@@ -1056,6 +1083,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(oecd_catalog())
         .chain(world_bank_catalog())
         .chain(fear_greed_catalog())
+        .chain(factors_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -1352,6 +1380,7 @@ mod tests {
             .chain(oecd_catalog())
             .chain(world_bank_catalog())
             .chain(fear_greed_catalog())
+            .chain(factors_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {

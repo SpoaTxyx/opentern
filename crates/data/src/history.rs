@@ -25,6 +25,7 @@ use crate::defi;
 use crate::deribit;
 use crate::eia;
 use crate::europe;
+use crate::factors;
 use crate::fear_greed;
 use crate::fiscaldata;
 use crate::fred::{self, Observation};
@@ -725,6 +726,29 @@ impl History {
             )?;
         }
         sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the stock-market factors.
+    pub fn register_factors_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_factors_source(&tx)?;
+        for s in factors::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                factors::SOURCE,
+                factors::LICENCE,
+                factors::FREQUENCY,
+                factors::UNITS,
+                false,
+                factors::CATEGORY,
+                factors::NOTE,
+            )?;
+        }
+        let ids = factors::CATALOG.iter().map(|s| s.id).collect();
+        sync_od_catalog(&tx, ids, &["fama-french"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -2327,6 +2351,39 @@ fn seed_fear_greed_source(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows Kenneth French's `od_source`/`od_source_terms` rows: one's own
+/// use, never passed on.
+fn seed_factors_source(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('fama-french', 'Fama-French factors', 'Kenneth R. French', 'api_free_key',
+             'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html', 'public_no_key', 0, 'free', 'active',
+             NULL, 'fama-french', 'fama-french',
+             'Series FF: en history.db; factores de bolsa de EE. UU. y Europa, mensuales, en indice acumulado.',
+             '2026-12-29T00:00:00Z', '2026-12-29T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Uso propio, sin redistribuir (comprobado 2026-12-29)',
+                'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html', NULL, '2026-12-29T00:00:00Z',
+                'personal_only', 1, NULL, 1, 1, 0, 0, NULL, NULL,
+                'Copyright Eugene F. Fama and Kenneth R. French.',
+                'almacenamiento_local_sin_plazo',
+                'Cuatro ficheros sin clave por semana. Prohiben redistribuir los datos, tambien dentro de un programa: cada copia descarga los suyos.'
+         FROM od_source WHERE code = 'fama-french';",
+    )
+    .map_err(db_err)
+}
+
 /// One catalogue row into the legacy `series` table
 /// (insert or refresh), shared by the COT/BIS/Deribit
 /// registrations.
@@ -2403,7 +2460,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'BW:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'FHFA:%' OR ls.id LIKE 'MIVAU:%' OR ls.id LIKE 'DERIBIT:%' OR ls.id LIKE 'OFR:%' OR ls.id LIKE 'GPR:%' OR ls.id LIKE 'EPU:%' OR ls.id LIKE 'BOE:%' OR ls.id LIKE 'BOC:%' OR ls.id LIKE 'BLS:%' OR ls.id LIKE 'OECD:%' OR ls.id LIKE 'WB:%' OR ls.id LIKE 'FNG:%' OR ls.id LIKE 'FF:%' OR ls.id LIKE 'BW:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -2424,11 +2481,12 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
                      WHEN src.code = 'deribit' THEN 'personal_only'
                      WHEN src.code = 'fear-greed' THEN 'personal_only'
+                     WHEN src.code = 'fama-french' THEN 'personal_only'
                      WHEN src.code = 'manual' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
                      WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank') THEN 0 ELSE 1 END,
-                CASE WHEN src.code IN ('fred', 'defillama', 'fear-greed') THEN NULL ELSE 1 END,
+                CASE WHEN src.code IN ('fred', 'defillama', 'fear-greed', 'fama-french') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
                      WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis', 'fhfa', 'mivau', 'ofr', 'gpr', 'epu', 'boe', 'boc', 'bls', 'oecd-cli', 'world-bank') THEN 1 ELSE 0 END,
@@ -2470,6 +2528,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'OECD:%' THEN 'oecd-cli'
                      WHEN ls.id LIKE 'WB:%' THEN 'world-bank'
                      WHEN ls.id LIKE 'FNG:%' THEN 'fear-greed'
+                     WHEN ls.id LIKE 'FF:%' THEN 'fama-french'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -2603,7 +2662,7 @@ impl FredSeries {
                     "{shown} has no stored data yet. The app downloads it by itself \
                      (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
                      Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
-                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
+                     US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
                 ),
             }));
         }
@@ -3437,6 +3496,39 @@ pub fn update_deribit() -> Result<usize> {
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
     h.record_sync("deribit", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the stock-market factors (no key): four small files, each
+/// at most once a week. The index is compounded again from the first
+/// month, since past months are revised. Runs on the caller's thread.
+pub fn update_factors() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_factors_catalog()?;
+    let now = crate::provider::now_ms();
+    let mut done = 0;
+    let mut asked = false;
+    let mut error: Option<String> = None;
+    for file in factors::File::ALL {
+        let own = factors::CATALOG.iter().filter(|s| s.file == file);
+        let newest = own.map(|s| h.updated_at(s.id)).max();
+        if now - newest.unwrap_or(0) < 7 * 24 * 3_600_000 {
+            continue;
+        }
+        asked = true;
+        match factors::fetch(file) {
+            Ok(found) => {
+                for (s, obs) in found {
+                    h.store(s.id, &obs, now)?;
+                    done += 1;
+                }
+            }
+            Err(e) => error = error.or(Some(e.to_string())),
+        }
+    }
+    if asked {
+        h.record_sync("fama-french", error.is_none(), error.as_deref());
+    }
     Ok(done)
 }
 
@@ -4686,6 +4778,18 @@ mod tests {
     }
 
     #[test]
+    fn factors_are_stored_but_left_out_of_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_factors_catalog().unwrap();
+        h.register_factors_catalog().unwrap();
+        assert_eq!(h.series_count(), factors::CATALOG.len());
+        h.store("FF:US_VALUE", &[obs("2026-10-01", 101.0, None)], 100).unwrap();
+        assert_eq!(h.latest("FF:US_VALUE").unwrap().value, 101.0);
+        assert!(!h.export_csv().unwrap().contains("FF:"));
+    }
+
+    #[test]
     fn fear_and_greed_is_stored_but_left_out_of_exports() {
         let dir = tempfile::tempdir().unwrap();
         let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
@@ -4748,7 +4852,7 @@ mod tests {
     fn sources_updating_at_once_all_register() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("history.db");
-        let registrations: [fn(&mut History) -> Result<()>; 12] = [
+        let registrations: [fn(&mut History) -> Result<()>; 13] = [
             History::register_catalog,
             History::register_housing_catalog,
             History::register_onchain_catalog,
@@ -4761,6 +4865,7 @@ mod tests {
             History::register_oecd_catalog,
             History::register_world_bank_catalog,
             History::register_fear_greed_catalog,
+            History::register_factors_catalog,
         ];
         std::thread::scope(|s| {
             for register in registrations {
@@ -4786,6 +4891,7 @@ mod tests {
             "OECD:ES_CLI",
             "WB:ES_MARKET_CAP",
             "FNG:CRYPTO",
+            "FF:US_VALUE",
         ] {
             let n: i64 = h
                 .conn()

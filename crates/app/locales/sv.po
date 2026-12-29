@@ -1847,6 +1847,12 @@ msgstr "Chatt-id"
 msgid "Chatham Islands"
 msgstr "Chathamöarna"
 
+msgid "Cheap companies, Europe"
+msgstr "Billiga bolag, Europa"
+
+msgid "Cheap companies, US"
+msgstr "Billiga bolag, USA"
+
 msgid "Check every source"
 msgstr "Kontrollera alla källor"
 
@@ -3713,6 +3719,9 @@ msgstr ""
 msgid "For personal, non-commercial use."
 msgstr ""
 
+msgid "For your own charts only. Kept on this computer; its data can't be shared or exported."
+msgstr ""
+
 msgid "Forecasting and measurement tools"
 msgstr "Prognos- och mätverktyg"
 
@@ -3940,6 +3949,12 @@ msgstr "Från en fil"
 
 msgid "From a high to the low after it"
 msgstr "Från en topp till botten efter den"
+
+msgid "Frugal companies, Europe"
+msgstr "Sparsamma bolag, Europa"
+
+msgid "Frugal companies, US"
+msgstr "Sparsamma bolag, USA"
 
 msgid "Full Moon"
 msgstr "Fullmåne"
@@ -5784,6 +5799,9 @@ msgstr "Månadsdiagram överallt"
 msgid "Monthly world prices of metals and food: gold, copper, wheat, coffee and more"
 msgstr ""
 
+msgid "Monthly, about five weeks late."
+msgstr ""
+
 msgid "Monthly, since 2010."
 msgstr ""
 
@@ -7009,6 +7027,12 @@ msgstr "Lösenordet sparat i din nyckelring"
 msgid "Past accounts can't be relied on"
 msgstr "Tidigare räkenskaper är inte tillförlitliga"
 
+msgid "Past winners, Europe"
+msgstr "Tidigare vinnare, Europa"
+
+msgid "Past winners, US"
+msgstr "Tidigare vinnare, USA"
+
 msgid "Paste it anywhere."
 msgstr "Klistra in den var som helst."
 
@@ -7403,6 +7427,12 @@ msgstr "Vinst på använda mynt (SOPR)"
 
 msgid "Profitable"
 msgstr "Lönsamma"
+
+msgid "Profitable companies, Europe"
+msgstr "Lönsamma bolag, Europa"
+
+msgid "Profitable companies, US"
+msgstr "Lönsamma bolag, USA"
 
 msgid "Profitable trades"
 msgstr "Lönsamma affärer"
@@ -8758,6 +8788,12 @@ msgstr "Långsam längd"
 msgid "Slow length"
 msgstr "Långsam längd"
 
+msgid "Small companies, Europe"
+msgstr "Små bolag, Europa"
+
+msgid "Small companies, US"
+msgstr "Små bolag, USA"
+
 msgid "Small numbers: added (+) or pulled (−) in the last {win}"
 msgstr "Små tal: tillagt (+) eller borttaget (−) de senaste {win}"
 
@@ -9013,6 +9049,9 @@ msgstr "Stokastiskt momentumindex"
 
 msgid "Stochastic RSI"
 msgstr "Stokastisk RSI"
+
+msgid "Stock factors, 12 months"
+msgstr "Aktiefaktorer, 12 mån"
 
 msgid "Stock market to GDP"
 msgstr "Börsvärde mot BNP"
@@ -10652,6 +10691,9 @@ msgstr ""
 msgid "Which goes first"
 msgstr "Vilken går före"
 
+msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
+msgstr ""
+
 msgid "Whit Monday"
 msgstr "Annandag pingst"
 
@@ -11485,7 +11527,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
