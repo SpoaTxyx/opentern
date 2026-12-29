@@ -36,6 +36,7 @@ fn main() {
         h.register_fear_greed_catalog(),
         h.register_factors_catalog(),
         h.register_growthepie_catalog(),
+        h.register_japan_catalog(),
     ];
     for r in registered {
         r.expect("register");

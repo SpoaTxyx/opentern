@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Japón**: el tipo a un día, los rendimientos de su deuda pública de 1 a
+  40 años (diarios desde 1974), el yen real, los precios industriales y de
+  servicios, la encuesta Tankan, la inflación que esperan sus empresas y el
+  balance de su banco central. Del Banco de Japón y su Ministerio de
+  Finanzas, sin clave. Están en *Macro* → Mundo y en los gráficos
+  (`JGB:10Y`, `BOJ:CALL`).
 - **Redes de Ethereum**: cuánto se usan cada día Ethereum y diez redes
   ligadas a él (Base, Arbitrum, Optimism, Polygon…): transacciones,
   direcciones activas, comisiones y lo que cada red se queda. Datos de
