@@ -274,6 +274,8 @@ static DERIBIT: Service = Service::new("Deribit", 500);
 static OFR: Service = Service::new("Office of Financial Research", 1_000);
 static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
+/// 60 downloads an hour; one every three days is used.
+static OECD: Service = Service::new("OECD", 1_000);
 /// 25 requests a day per connection without a key; one or two are used.
 static BLS: Service = Service::new("BLS", 1_000);
 /// Two central banks' own data: no published numeric limit; three
@@ -345,6 +347,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "stats.bis.org" | "data.bis.org" => &BIS,
         "www.deribit.com" => &DERIBIT,
         "api.bls.gov" => &BLS,
+        "sdmx.oecd.org" => &OECD,
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,
         "www.financialresearch.gov" => &OFR,

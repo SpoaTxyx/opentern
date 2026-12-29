@@ -53,6 +53,7 @@ mod limits;
 mod lists;
 pub mod nyfed;
 pub mod oanda;
+pub mod oecd;
 pub mod official_news;
 pub mod oi;
 pub mod okx;

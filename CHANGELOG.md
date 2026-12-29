@@ -8,6 +8,10 @@
   si la venta estaba pactada de antemano. Al lado, los últimos
   comunicados de la empresa a la SEC, dichos con palabras corrientes;
   un clic abre el original.
+- **Ciclo económico por país**: indicadores adelantados de la OCDE de 21
+  países y regiones, y confianza de empresas y consumidores de
+  11, sin clave. 100 es la tendencia de largo plazo. Están en *Macro* →
+  Mundo y España, y en los gráficos (`OECD:ES_CLI`, `OECD:US_CCI`).
 - **EE. UU. sin clave de FRED**: el tablero de *Macro* se llena ya
   solo con inflación, empleo, salarios y tipos del Tesoro, leídos de
   las oficinas que los publican (BLS y Tesoro). Con la clave de FRED

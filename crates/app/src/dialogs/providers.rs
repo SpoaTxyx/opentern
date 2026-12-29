@@ -218,6 +218,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // The OECD's cycle gauges: no key, one request every three days.
+            let _ = std::thread::Builder::new().name("oecd-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_oecd();
+            });
             // US jobs and prices (BLS): no key, one request at most
             // twice a day.
             let _ = std::thread::Builder::new().name("bls-update".into()).spawn(|| {
@@ -331,6 +335,7 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "oecd-cli",
                     "bls",
                     "boe",
                     "boc",

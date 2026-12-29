@@ -155,6 +155,13 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "oecd-cli" => How::Ask(
+            |_, today| {
+                let from = crate::history::add_days(today, -200);
+                crate::oecd::fetch(&from[..7]).map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
+            },
+            Some(MONTHLY),
+        ),
         "boe" => How::Ask(|_, today| central_bank(Bank::England, today), Some(DAILY)),
         "boc" => How::Ask(|_, today| central_bank(Bank::Canada, today), Some(DAILY)),
         "ofr" => How::Ask(|_, _| gauges(crate::risk::File::Stress), Some(DAILY)),
