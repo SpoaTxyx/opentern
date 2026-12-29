@@ -213,6 +213,10 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Official headlines (Fed, ECB, CNMV): no key. They keep
+            // being read while the app is open, because the CNMV's
+            // company feeds only carry the current session.
+            opentern_data::official_news::keep_updated();
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -307,6 +311,9 @@ impl App {
                     "deribit",
                     "fhfa",
                     "mivau",
+                    "fed-news",
+                    "ecb-news",
+                    "cnmv",
                 ]
                 .iter()
                 .map(|id| {

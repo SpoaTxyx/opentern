@@ -73,6 +73,33 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   `control::drive_tests::the_agent_reads_and_opens_the_market_overview`,
   data unit tests, and `live::overview_boards` (ignored, real services).
 
+## Research's pages: Summary, World, Sectors (29 Dec 2026)
+- `research::Page::ALL` is the second row's order (`shell.rs` reads it).
+  Research opens on `Page::Front`; the page isn't saved. Esc goes back a
+  step (`research_escape`: sector, all charts, Summary, out).
+- `front.rs` draws three pages. **Summary:** tiles, then cards laid out by
+  `rows_of` (`CARDS`, `CARDS_TWO` on two columns, one on a narrow window).
+  Charts on it are `analysis::on_card` in preview; a card's arrow opens the
+  page it sums up. **World:** `data/src/world.rs`'s `LIST` as a table or as
+  the overview's charts. **Sectors:** a market's sectors or stocks, every
+  period at once; columns drop by `Col::room` as the page narrows.
+- What a page shows about a market is a `Digest`, rebuilt only when the
+  board or period changes. "Pushed it up most" is points: a member's
+  change by its share of the market at the period's start.
+- Yields move in basis points (`Row::points`), never percent.
+- **1D:** Yahoo leaves the session's own bar empty for hours after the
+  close, so `overview::changes` measures from the close before the last
+  bar's day, empty or not (it used to span two sessions: DAX +1.98% for
+  +0.57%). World and the watchlist's futures use Yahoo's own day change:
+  futures' bars skip sessions and change contract (NG=F −20% on its roll,
+  −0.9% within the contract). Longer periods of a future still span rolls.
+- Sector names stay English in the data (they're keys); draw them with
+  `tr`. `front::SECTORS` lists them for the catalogs.
+- The side menu (`home.rs`) is open or hidden whole, saved as `side_menu`;
+  `side_menu_toggle` is at the left of the second row.
+- Stills: `research:front|world|table|stocks[:<market>][:<period>][:<kind>]`,
+  `side-menu`.
+
 ## Charts for markets and indices (Dec 2026)
 - `analysis.rs`: one module draws every chart from a `Set` (items biggest
   first, an optional `bench` the items belong to, `parts` when they add up

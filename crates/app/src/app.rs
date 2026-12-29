@@ -139,6 +139,7 @@ pub struct App {
     /// The market overview's state (`overview.rs`).
     pub overview: crate::overview::Overview,
     pub research: crate::research::Research,
+    pub front: crate::front::Front,
     /// The home directory's navigation (starts at Home each launch).
     pub home: crate::home::HomeNav,
     /// The Real estate page (`housing.rs`).
@@ -376,6 +377,7 @@ impl App {
         // Before any chart opens: a saved chart may be on a custom index.
         let indices = crate::indices::Indices::load(&store);
         let overview = crate::overview::Overview::load(&store);
+        let home = crate::home::HomeNav::for_launch(headless()).with_side(&store);
         let research = crate::research::Research::load(&store);
         opentern_data::sec::set_contact(store.value(crate::research::company_page::CONTACT));
         crate::format::load_numbers(store.value(crate::format::NUMBERS_KEY).as_deref());
@@ -427,7 +429,8 @@ impl App {
             indices,
             overview,
             research,
-            home: crate::home::HomeNav::for_launch(headless()),
+            front: Default::default(),
+            home,
             housing: Default::default(),
             presets: Default::default(),
             presets_ui: Default::default(),
@@ -889,6 +892,8 @@ impl App {
                 self.seasonal.years = n.parse().ok();
             } else if let Some(h) = part.strip_prefix("overview-hover:") {
                 self.overview.still_hover = Some(h.to_string());
+            } else if part == "research-news" {
+                self.open_research(crate::research::Page::News);
             } else if let Some(b) = part.strip_prefix("macro") {
                 // `macro`, `macro:spain`: the macro page on a board.
                 if let Some(b) = crate::research::specs::Board::from_key(b.trim_start_matches(':')) {
@@ -911,7 +916,34 @@ impl App {
                     self.overview.period = p;
                 }
                 self.overview.sector = bits.next().map(str::to_string);
+                self.research.page = crate::research::Page::Map;
                 self.set_overview(true);
+            } else if let Some(p) = part.strip_prefix("research:") {
+                // `research:front|world|table|stocks`, then
+                // `:<market>:<period>` or `:<kind>` for the world.
+                use crate::research::Page;
+                let mut bits = p.split(':');
+                let page = bits.next().unwrap_or_default();
+                self.research.page = match page {
+                    "world" => Page::World,
+                    "table" | "stocks" => Page::Table,
+                    _ => Page::Front,
+                };
+                self.front.stocks = page == "stocks";
+                for b in bits {
+                    if let Some(m) = opentern_data::overview::Market::from_key(b) {
+                        self.overview.market = m;
+                    } else if let Some(p) = opentern_data::overview::Period::from_label(b) {
+                        self.overview.period = p;
+                    } else if let Some(c) = opentern_data::world::Class::from_key(b) {
+                        self.front.class = Some(c);
+                    }
+                }
+                self.set_overview(true);
+            } else if part == "side-menu" {
+                self.home.open_option(crate::home::Block::Markets, "stocks");
+                self.set_overview(true);
+                self.home.side_open = true;
             } else if part == "season-chart" {
                 self.seasonal.view = crate::seasonal::View::Chart;
             } else if part == "index-compare" {
@@ -925,6 +957,7 @@ impl App {
                 // Every chart picker on `c` (the heatmap's has no Map).
                 if c != crate::analysis::Chart::Map {
                     self.overview.chart = Some(c);
+                    self.research.page = crate::research::Page::Charts;
                 }
                 self.indices.view = crate::indices::View::of(Some(c));
             } else if let Some(y) = part
@@ -2827,6 +2860,7 @@ impl App {
                 e @ (Event::Hotlist { .. } | Event::News { .. }) => self.side_event(e),
                 Event::Overview { seq, market, result } => self.overview_event(seq, market, result),
                 Event::OverviewPrices { seq, market, result } => self.overview_prices(seq, market, result),
+                Event::World { seq, result } => self.world_event(seq, result),
                 Event::Fundamentals { symbol, result, .. } => self.indices_fundamentals(&symbol, result),
                 Event::Peek { quotes, .. } => {
                     if let Some(s) = self.modal.as_mut().and_then(Modal::search_mut) {

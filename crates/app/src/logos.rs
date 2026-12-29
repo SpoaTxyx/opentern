@@ -973,6 +973,7 @@ fn badge(s: &Symbol) -> Option<(Color32, &'static str)> {
             "INDIAVIX" => (rgb(0x2B3990), "VIX"),
             "DAX" | "GDAXI" => (rgb(0x1E1E1E), "40"),
             "FTSE" => (rgb(0x00205B), "100"),
+            "IBEX" => (rgb(0xAA151B), "35"),
             "N225" | "NI225" => (rgb(0xBC002D), "225"),
             _ => return None,
         }),

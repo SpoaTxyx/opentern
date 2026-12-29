@@ -11,6 +11,7 @@ use crate::app::App;
 use crate::i18n::{nt, tr, trf, trm};
 use crate::icons::ph;
 use crate::motion::{self, lerp_color, with_alpha};
+use crate::research::Page;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, Color32, CornerRadius, Id, Layout, Pos2, Rect, Sense, Stroke, Ui, pos2, vec2};
@@ -24,7 +25,7 @@ const REFRESH: Duration = Duration::from_secs(180);
 const RETRY: Duration = Duration::from_secs(30);
 /// Prices between boards, while the market trades (`Request::OverviewPrices`).
 const PRICES: Duration = Duration::from_secs(30);
-const HEADER_H: f32 = 44.0;
+pub(crate) const HEADER_H: f32 = 44.0;
 const SECTOR_H: f32 = 18.0;
 /// Space kept for the scrollbar when the map scrolls.
 const SCROLL_GAP: f32 = 14.0;
@@ -67,7 +68,7 @@ pub struct Overview {
 pub(crate) struct Drawn {
     pub tiles: Vec<(String, Rect)>,
     pub sectors: Vec<(String, Rect)>,
-    pub mode: Vec<(crate::shell::Mode, Rect)>,
+    pub sections: Vec<(crate::shell::Section, Rect)>,
 }
 
 impl Overview {
@@ -141,7 +142,7 @@ pub fn fill(t: &Theme, change: f64, period: Period) -> Color32 {
 }
 
 /// White on dark fills, the theme's text on light ones.
-fn ink(t: &Theme, fill: Color32) -> Color32 {
+pub(crate) fn ink(t: &Theme, fill: Color32) -> Color32 {
     let l = 0.2126 * fill.r() as f32 + 0.7152 * fill.g() as f32 + 0.0722 * fill.b() as f32;
     if l > 200.0 { t.text } else { Color32::WHITE }
 }
@@ -178,7 +179,7 @@ pub fn money(v: f64, currency: &str, market: Market) -> String {
     format!("{sign}{n}")
 }
 
-fn price(v: f64) -> String {
+pub(crate) fn price(v: f64) -> String {
     let d = if v >= 1.0 {
         2
     } else if v >= 0.01 {
@@ -621,9 +622,7 @@ impl App {
                     w::empty_state(&mut c, t, ph::CLOUD_SLASH, &trm(&e));
                     c.vertical_centered(|ui| {
                         if w::secondary(ui, tr("Try again")).clicked() {
-                            self.overview.errors.remove(&m);
-                            self.overview.failed.remove(&m);
-                            self.overview_fetch(m);
+                            self.overview_retry(m);
                         }
                     });
                 }
@@ -633,7 +632,8 @@ impl App {
             }
             return;
         };
-        if let Some(chart) = self.overview.chart {
+        if self.research.page == Page::Charts {
+            let chart = self.overview.chart.unwrap_or(Chart::All);
             let set = self.market_set(&board);
             let mut c = ui.new_child(egui::UiBuilder::new().max_rect(map.shrink2(vec2(4.0, 0.0))));
             c.set_clip_rect(map.intersect(ui.clip_rect()));
@@ -641,7 +641,7 @@ impl App {
             match analysis::show(&mut c, t, &set, chart, period, &mut self.overview.charts) {
                 Some(analysis::Out::Chart(c)) => {
                     self.overview.chart = Some(c);
-                    self.overview.from_all = true;
+                    self.overview.from_all = chart == Chart::All;
                     self.save_overview();
                 }
                 Some(analysis::Out::Open(key)) => match board.members.iter().find(|m| m.symbol.id == key) {
@@ -656,23 +656,43 @@ impl App {
                 Click::Sector(s) => self.overview.sector = Some(s),
             }
         }
-        // Esc: out of a sector, then out of the overview.
-        if self.modal.is_none()
-            && ui.input(|i| i.key_pressed(egui::Key::Escape))
-            && self.overview.sector.take().is_none()
+    }
+
+    /// Esc in Research: out of a sector, back to every chart, back to the
+    /// front page, then out to the charts.
+    pub(crate) fn research_escape(&mut self, ui: &Ui) {
+        if self.modal.is_some()
+            || ui.ctx().memory(|m| m.focused().is_some())
+            || !ui.input(|i| i.key_pressed(egui::Key::Escape))
         {
-            // A chart opened from All goes back to All; else out.
-            if self.overview.from_all && self.overview.chart.is_some_and(|c| c != Chart::All) {
-                self.overview.chart = Some(Chart::All);
-                self.overview.from_all = false;
-                self.save_overview();
-            } else {
-                self.set_overview(false);
-            }
+            return;
+        }
+        let page = self.research.page;
+        let zooms = matches!(page, Page::Table | Page::Charts | Page::Map);
+        if zooms && self.overview.sector.take().is_some() {
+            return;
+        }
+        if page == Page::Charts && self.overview.from_all && self.overview.chart.is_some_and(|c| c != Chart::All) {
+            self.overview.chart = Some(Chart::All);
+            self.overview.from_all = false;
+            self.save_overview();
+        } else if page == Page::World && self.front.chart.take().is_some() {
+        } else if page == Page::Front {
+            self.set_overview(false);
+        } else {
+            self.research.page = Page::Front;
         }
     }
 
-    fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {
+    /// Asks again for a market that didn't come.
+    pub(crate) fn overview_retry(&mut self, m: Market) {
+        self.overview.errors.remove(&m);
+        self.overview.failed.remove(&m);
+        self.overview_fetch(m);
+    }
+
+    /// The market's dropdown and what it holds, on every page about one.
+    pub(crate) fn overview_market(&mut self, ui: &mut Ui, t: &Theme) {
         ui.spacing_mut().item_spacing.x = 4.0;
         let mut market = self.overview.market;
         let widest = w::widest(
@@ -706,15 +726,12 @@ impl App {
             );
             ui.add_space(2.0);
         }
+    }
+
+    fn overview_header(&mut self, ui: &mut Ui, t: &Theme) {
+        self.overview_market(ui, t);
         w::vdivider(ui, t);
-        // The heatmap, or a chart in its place.
-        if map_button(ui, t, self.overview.chart.is_none(), 30.0, tr("Heatmap")).clicked()
-            && self.overview.chart.is_some()
-        {
-            self.overview.chart = None;
-            self.overview.from_all = false;
-            self.save_overview();
-        }
+        let charts = self.research.page == Page::Charts;
         // Stocks here have no valuation numbers.
         let offered = [
             Chart::All,
@@ -731,17 +748,21 @@ impl App {
             .map(|p| w::widest(ui, theme::medium(13.0), [tr(p.label())]).max(14.0) + 20.0)
             .sum();
         let room = ui.available_width() - chips - 64.0;
-        if analysis::picker(ui, t, "overview-chart", &mut self.overview.chart, &offered, room) {
-            self.overview.from_all = false;
-            self.save_overview();
+        let mut chart = charts.then(|| self.overview.chart.unwrap_or(Chart::All));
+        if charts {
+            if analysis::picker(ui, t, "overview-chart", &mut chart, &offered, room) {
+                self.overview.chart = chart;
+                self.overview.from_all = false;
+                self.save_overview();
+            }
+            w::vdivider(ui, t);
         }
-        w::vdivider(ui, t);
-        if analysis::periods(ui, t, &mut self.overview.period, self.overview.chart) {
+        if analysis::periods(ui, t, &mut self.overview.period, chart) {
             self.save_overview();
         }
         if let Some(s) = self.overview.sector.clone() {
             w::vdivider(ui, t);
-            let label = format!("{s}  {}", ph::X);
+            let label = format!("{}  {}", tr(&s), ph::X);
             if w::bar_button(ui, t, None, &label, tr("All sectors (Esc)"), false).clicked() {
                 self.overview.sector = None;
             }
@@ -922,7 +943,7 @@ impl App {
                     Some(c) => c[period.index()],
                     None => weighted(members, period, board.sizing),
                 };
-                let title = format!("{name} ›");
+                let title = format!("{} ›", crate::i18n::tr(name));
                 let text = crate::format::elide_to(&p, &title, &font, r.width() - 8.0);
                 let color = if hovered { t.text } else { t.text2 };
                 p.text(
@@ -1120,9 +1141,9 @@ impl App {
         );
         // Coins have no name apart from their ticker (shown above).
         let sub = if m.name.is_empty() || m.name.eq_ignore_ascii_case(&short(m)) {
-            m.sector.clone()
+            tr(&m.sector).to_string()
         } else if m.industry.is_empty() || m.industry == m.name {
-            format!("{} · {}", m.name, m.sector)
+            format!("{} · {}", m.name, tr(&m.sector))
         } else {
             format!("{} · {}", m.name, m.industry)
         };

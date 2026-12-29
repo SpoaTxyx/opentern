@@ -1,19 +1,21 @@
-//! Research's pages: the market map (`overview.rs`), and beside it the
-//! ones drawn from the local history database: the macro boards, the
-//! yield curves and a company's accounts. Reading the database happens on
+//! Research's pages: what matters at a glance, the world and a market's
+//! tables (`front.rs`), its charts and map (`overview.rs`), and the ones
+//! drawn from the local history database: the macro boards, the yield
+//! curves and a company's accounts. Reading the database happens on
 //! a background thread; the page draws the last thing read.
 
 pub(crate) mod company_page;
 mod curve_page;
 mod macro_page;
+mod news;
 pub mod recession;
 pub mod specs;
 
 use crate::app::App;
-use crate::i18n::{nt, tr};
+use crate::i18n::nt;
 use crate::theme::{self, Theme};
 use crate::widgets as w;
-use egui::{Align, Color32, Layout, Pos2, Rect, Stroke, Ui, pos2, vec2};
+use egui::{Color32, Pos2, Rect, Stroke, Ui};
 use opentern_data::board::{self, Reading};
 use opentern_data::curves;
 use opentern_data::history::{self, History};
@@ -22,44 +24,52 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-/// The row of page tabs over every Research page.
-pub const TABS_H: f32 = 44.0;
 /// How often an open page asks whether the database has something new.
 const CHECK: Duration = Duration::from_secs(60);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Page {
-    /// The heatmap and its charts.
+    /// What matters at a glance (`front.rs`): Research opens here.
     #[default]
+    Front,
+    World,
+    /// Sectors and stocks as a table.
+    Table,
+    Charts,
+    /// The heatmap.
     Map,
     Macro,
     Curve,
     Company,
+    /// Headlines from the Fed, the ECB and the CNMV.
+    News,
 }
 
 impl Page {
-    pub const ALL: [Page; 4] = [Page::Map, Page::Macro, Page::Curve, Page::Company];
+    pub const ALL: [Page; 9] = [
+        Page::Front,
+        Page::World,
+        Page::Table,
+        Page::Charts,
+        Page::Map,
+        Page::Macro,
+        Page::Curve,
+        Page::Company,
+        Page::News,
+    ];
 
     pub fn title(self) -> &'static str {
         match self {
-            Page::Map => nt!("Market map"),
+            Page::Front => nt!("Summary"),
+            Page::World => nt!("World"),
+            Page::Table => nt!("Sectors"),
+            Page::Charts => nt!("Charts"),
+            Page::Map => nt!("Heatmap"),
             Page::Macro => nt!("Macro"),
             Page::Curve => nt!("Yield curves"),
             Page::Company => nt!("Company"),
+            Page::News => nt!("News"),
         }
-    }
-
-    fn key(self) -> &'static str {
-        match self {
-            Page::Map => "map",
-            Page::Macro => "macro",
-            Page::Curve => "curve",
-            Page::Company => "company",
-        }
-    }
-
-    pub fn from_key(s: &str) -> Option<Page> {
-        Page::ALL.into_iter().find(|p| p.key() == s)
     }
 }
 
@@ -83,6 +93,7 @@ pub struct Research {
     pub curve: curve_page::CurveState,
     pub company: company_page::CompanyState,
     recessions: recession::Recessions,
+    pub news: news::News,
     pub loaded: Option<Arc<Loaded>>,
     slot: Arc<Mutex<Option<Loaded>>>,
     reading: Arc<std::sync::atomic::AtomicBool>,
@@ -96,14 +107,13 @@ impl Research {
             .and_then(|s| serde_json::from_str(&s).ok())
             .unwrap_or_default();
         Research {
-            page: v["page"].as_str().and_then(Page::from_key).unwrap_or_default(),
             board: v["board"].as_str().and_then(specs::Board::from_key).unwrap_or_default(),
             ..Default::default()
         }
     }
 
     fn json(&self) -> String {
-        serde_json::json!({ "page": self.page.key(), "board": self.board.key() }).to_string()
+        serde_json::json!({ "board": self.board.key() }).to_string()
     }
 }
 
@@ -141,7 +151,6 @@ impl App {
     /// Opens a Research page.
     pub(crate) fn open_research(&mut self, page: Page) {
         self.research.page = page;
-        self.save_research();
         self.set_mode(crate::shell::Mode::Research);
     }
 
@@ -182,33 +191,18 @@ impl App {
         ctx.request_repaint_after(CHECK);
     }
 
-    /// The row of page tabs.
-    fn research_tabs(&mut self, ui: &mut Ui, t: &Theme, head: Rect) {
-        let mut c = ui.new_child(
-            egui::UiBuilder::new()
-                .max_rect(head.shrink2(vec2(10.0, 0.0)))
-                .layout(Layout::left_to_right(Align::Center)),
-        );
-        c.set_clip_rect(head.intersect(ui.clip_rect()));
-        let mut page = self.research.page;
-        let tabs = Page::ALL.map(|p| (p, tr(p.title())));
-        if tabs_or_menu(&mut c, t, "research-page", &mut page, &tabs, head.width() - 20.0) {
-            self.research.page = page;
-            self.save_research();
-        }
-    }
-
-    /// Research mode's area: the page tabs, then the page.
+    /// Research mode's area: the page picked in the window's second row
+    /// (`shell.rs`).
     pub(crate) fn research_area(&mut self, ui: &mut Ui, t: &Theme) {
         let area = ui.max_rect();
         ui.painter().rect_filled(area, 0, t.bg);
-        let head = Rect::from_min_size(area.min, vec2(area.width(), TABS_H));
-        self.research_tabs(ui, t, head);
-        let body = Rect::from_min_max(pos2(area.left(), head.bottom()), area.max);
-        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body));
-        c.set_clip_rect(body.intersect(ui.clip_rect()));
+        let mut c = ui.new_child(egui::UiBuilder::new().max_rect(area));
+        c.set_clip_rect(area.intersect(ui.clip_rect()));
         match self.research.page {
-            Page::Map => self.research_page(&mut c, t),
+            Page::Front => self.front_page(&mut c, t),
+            Page::World => self.world_page(&mut c, t),
+            Page::Table => self.table_page(&mut c, t),
+            Page::Charts | Page::Map => self.research_page(&mut c, t),
             Page::Macro => {
                 self.research_poll(ui.ctx());
                 self.macro_page(&mut c, t);
@@ -218,15 +212,9 @@ impl App {
                 self.curve_page(&mut c, t);
             }
             Page::Company => self.company_page(&mut c, t),
+            Page::News => self.news_page(&mut c, t),
         }
-        // Esc: out of Research (the map has its own way back out).
-        if self.research.page != Page::Map
-            && self.modal.is_none()
-            && ui.ctx().memory(|m| m.focused().is_none())
-            && ui.input(|i| i.key_pressed(egui::Key::Escape))
-        {
-            self.set_overview(false);
-        }
+        self.research_escape(&c);
     }
 }
 

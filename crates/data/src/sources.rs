@@ -1120,14 +1120,44 @@ pub const CATALOG: &[Source] = &[
         Block::Europe,
         &[Category::TradFi, Category::Macro],
         CostClass::Free,
-        "Spanish listed-company filings and relevant events",
+        "News headlines: Spanish listed companies' inside information and other relevant facts, and the CNMV's press notes",
         "Spanish listed companies",
-        Timing::Historical,
+        Timing::Scheduled,
         "Free, no key",
-        "Public portal/API (verify limits before use)",
-        "Public filings; reuse with attribution (verify terms)",
+        "Public RSS feeds, read every 15 minutes; the company feeds only carry the current session, so earlier days are the ones stored while the app was open",
+        "Private use is free; publishing must cite the CNMV and not alter the text. Only headline, time and link are stored",
         false,
+        true,
+    ),
+    src(
+        "fed-news",
+        "Federal Reserve news",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "News headlines: the Federal Reserve Board's press releases and speeches",
+        "United States",
+        Timing::Scheduled,
+        "Free, no key",
+        "Public RSS feeds, read every 15 minutes",
+        "Public domain unless marked; cite the Board. Only headline, time and link are stored",
         false,
+        true,
+    ),
+    src(
+        "ecb-news",
+        "ECB news",
+        Block::Europe,
+        &[Category::Macro],
+        CostClass::Free,
+        "News headlines: the ECB's press releases, speeches, interviews and press conferences",
+        "Euro area",
+        Timing::Scheduled,
+        "Free, no key",
+        "Public RSS feed, read every 15 minutes",
+        "Free use citing the ECB as the source. Only headline, time and link are stored",
+        false,
+        true,
     ),
     src(
         "sec",
@@ -1289,6 +1319,8 @@ const SYNONYMS: &[(&str, &[&str])] = &[
     ("probabilidad", &["probability"]),
     ("volatilidad", &["volatility"]),
     ("sentimiento", &["sentiment"]),
+    ("noticias", &["news"]),
+    ("titulares", &["headlines"]),
 ];
 
 impl Source {
@@ -1476,7 +1508,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 70);
+        assert_eq!(CATALOG.len(), 72);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
