@@ -921,6 +921,9 @@ msgstr "Se consulta como mucho dos veces al día."
 msgid "Asked at most twice a day; countries, every three days."
 msgstr "Se consulta como mucho dos veces al día; los países, cada tres días."
 
+msgid "Asked four times a day at most."
+msgstr "Se consulta cuatro veces al día como mucho."
+
 msgid "Asking price"
 msgstr "Precio pedido"
 
@@ -3413,6 +3416,9 @@ msgstr "Favoritos"
 msgid "Favourite bars styles"
 msgstr "Estilos de barras favoritos"
 
+msgid "Fear and greed, 0 to 100"
+msgstr "Miedo y codicia, 0-100"
+
 msgid "Feb"
 msgstr "feb"
 
@@ -3766,6 +3772,9 @@ msgstr "Uso libre citándolo: © Federal Reserve Bank of New York, según las co
 
 msgid "Free to use citing the OECD, except figures from third parties."
 msgstr "Uso libre citando a la OCDE, salvo las cifras de terceros."
+
+msgid "Free to use naming Alternative.me next to the figure. Kept on this computer and left out of exports."
+msgstr "Uso libre si Alternative.me aparece junto al dato. Se guarda en este ordenador y no sale al exportar."
 
 msgid "Free to use, citing Caldara and Iacoviello (CC BY)."
 msgstr "Uso libre, citando a Caldara e Iacoviello (CC BY)."
@@ -8280,6 +8289,9 @@ msgstr "Enviado. Revisa tu bandeja de entrada."
 msgid "Sent. Check your phone."
 msgstr "Enviado. Mira tu móvil."
 
+msgid "Sentiment (Alternative.me)"
+msgstr "Ánimo (Alternative.me)"
+
 msgid "Seoul"
 msgstr "Seúl"
 
@@ -9280,6 +9292,9 @@ msgstr "Las principales divisas entre sí y cómo se mueven"
 
 msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
 msgstr "El resumen del mercado y la pestaña Índices tienen gráficos: rendimiento, ganadores y perdedores, rotación, correlación, valoración y más. Elige uno junto al mapa de calor."
+
+msgid "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018"
+msgstr "El ánimo del mercado cripto en un número al día, de miedo extremo (0) a codicia extrema (100), desde 2018"
 
 msgid "The pencil is back"
 msgstr "Vuelve el lápiz"
@@ -11236,8 +11251,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS and OECD need none)."
-msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS y OECD no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD and FNG need none)."
+msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD y FNG no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"

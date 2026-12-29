@@ -32,6 +32,7 @@ fn main() {
         h.register_central_banks_catalog(),
         h.register_bls_catalog(),
         h.register_oecd_catalog(),
+        h.register_fear_greed_catalog(),
     ];
     for r in registered {
         r.expect("register");

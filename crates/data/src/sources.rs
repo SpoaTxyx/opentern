@@ -471,6 +471,21 @@ pub const CATALOG: &[Source] = &[
         false,
     ),
     src(
+        "fear-greed",
+        "Crypto Fear & Greed",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "The mood of the crypto market in one number a day, from extreme fear (0) to extreme greed (100), since 2018",
+        "Crypto sentiment",
+        Timing::Scheduled,
+        "Free, no key",
+        "Asked four times a day at most.",
+        "Free to use naming Alternative.me next to the figure. Kept on this computer and left out of exports.",
+        false,
+        true,
+    ),
+    src(
         "deribit",
         "Deribit DVOL",
         Block::Crypto,
@@ -1620,7 +1635,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 79);
+        assert_eq!(CATALOG.len(), 80);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1932,6 +1947,7 @@ mod tests {
             "cftc-cot",
             "bis",
             "deribit",
+            "fear-greed",
             "fhfa",
             "mivau",
             "sec-form-d",
