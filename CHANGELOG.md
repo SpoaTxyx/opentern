@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **BIS: datos aunque su API esté caída**: las series `BIS:`
+  (crédito, vivienda, tipos de cambio efectivos, tipos
+  oficiales) se toman de los ficheros completos que publica
+  el propio BIS cuando su API no responde.
+
 - **Comprobar todas las fuentes**: en Ajustes → Proveedores de
   datos, un botón pregunta una vez a cada fuente que usa la
   aplicación y dice cuáles responden, de qué fecha es su último

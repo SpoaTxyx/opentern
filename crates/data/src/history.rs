@@ -91,7 +91,7 @@ impl History {
         }
         let existed = std::fs::metadata(path).map(|m| m.len() > 0).unwrap_or(false);
         let mut conn = Connection::open(path).map_err(|e| Error::Bad(e.to_string()))?;
-        conn.busy_timeout(std::time::Duration::from_secs(5))
+        conn.busy_timeout(std::time::Duration::from_secs(30))
             .map_err(|e| Error::Bad(e.to_string()))?;
         let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.pragma_update(None, "foreign_keys", "ON");
@@ -2744,7 +2744,8 @@ pub fn update_cot() -> Result<usize> {
 /// Updates the BIS catalogue (no key) if stale: one small
 /// spaced CSV request per series, whole history each
 /// time (quarterly/monthly, a few hundred rows), at most
-/// once a day. A failure on one series is recorded and
+/// once a day. While the API is down, from the BIS's bulk
+/// files instead (six, 3 MB in all). A failure on one series is recorded and
 /// does not stop the rest. Runs on the caller's thread.
 pub fn update_bis() -> Result<usize> {
     let mut h = History::open()?;
@@ -2755,13 +2756,37 @@ pub fn update_bis() -> Result<usize> {
     }
     let mut done = 0;
     let mut error: Option<String> = None;
-    for s in bis::CATALOG {
-        match bis::fetch(s) {
+    let mut left: Vec<&'static bis::Series> = Vec::new();
+    for (i, s) in bis::CATALOG.iter().enumerate() {
+        match bis::fetch_api(s) {
             Ok(obs) if !obs.is_empty() => {
                 h.store(s.id, &obs, now)?;
                 done += 1;
             }
-            Ok(_) => error = Some(format!("BIS returned no observations for {}", s.key)),
+            Ok(_) => left.push(s),
+            // The API is down: the rest comes from the bulk files.
+            Err(_) => {
+                left.extend(&bis::CATALOG[i..]);
+                break;
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    let mut flows: Vec<&str> = left.iter().map(|s| s.flow).collect();
+    flows.sort_unstable();
+    flows.dedup();
+    for flow in flows {
+        let wanted: Vec<&'static bis::Series> = left.iter().copied().filter(|s| s.flow == flow).collect();
+        match bis::fetch_bulk(flow, &wanted) {
+            Ok(got) => {
+                for (id, obs) in &got {
+                    h.store(id, obs, now)?;
+                    done += 1;
+                }
+                if let Some(s) = wanted.iter().find(|s| !got.iter().any(|(id, _)| *id == s.id)) {
+                    error = Some(format!("BIS returned no observations for {}", s.key));
+                }
+            }
             Err(e) => error = Some(e.to_string()),
         }
         std::thread::sleep(std::time::Duration::from_millis(500));

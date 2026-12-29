@@ -242,7 +242,7 @@ fn europe(id: &str) -> Result<Got> {
     first(crate::europe::CATALOG.iter().find(|s| s.id == id), crate::europe::fetch)
 }
 
-fn first<S>(s: Option<&S>, fetch: impl Fn(&S) -> Result<Vec<Observation>>) -> Result<Got> {
+fn first<S>(s: Option<&'static S>, fetch: impl Fn(&'static S) -> Result<Vec<Observation>>) -> Result<Got> {
     s.map_or(Ok(Got::default()), |s| fetch(s).map(|o| dated(&o)))
 }
 

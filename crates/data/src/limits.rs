@@ -321,7 +321,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.imf.org" => &IMF,
         "api.cryptoquant.com" => &CRYPTOQUANT,
         "publicreporting.cftc.gov" => &CFTC,
-        "stats.bis.org" => &BIS,
+        "stats.bis.org" | "data.bis.org" => &BIS,
         "www.deribit.com" => &DERIBIT,
         _ => other(h),
     }

@@ -2020,3 +2020,38 @@ fn every_european_series_loads() {
     }
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
+
+/// Fills a new, temporary local history from every source that needs no key,
+/// and says which of its series came back empty.
+#[test]
+#[ignore = "network"]
+fn every_free_series_fills_the_local_history() {
+    use opentern_data::history::{self, History};
+    let dir = std::env::temp_dir().join(format!("opentern-live-history-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    // The only test in this file that writes to the data dir.
+    unsafe { std::env::set_var("OPENTERN_DATA_DIR", &dir) };
+    type Sync = fn() -> opentern_data::provider::Result<usize>;
+    let all: [(&str, Sync); 9] = [
+        ("europe", history::update_europe),
+        ("coinmetrics", history::update_coinmetrics),
+        ("defillama", history::update_defillama),
+        ("treasury", history::update_treasury),
+        ("fiscaldata", history::update_fiscaldata),
+        ("imf", history::update_imf),
+        ("cot", history::update_cot),
+        ("bis", history::update_bis),
+        ("deribit", history::update_deribit),
+    ];
+    // Made here first, then all at once, as the app does at launch.
+    drop(History::open().unwrap());
+    std::thread::scope(|t| {
+        for (id, sync) in all {
+            t.spawn(move || {
+                let at = std::time::Instant::now();
+                println!("{id:<12} {:?} {} s", sync(), at.elapsed().as_secs());
+            });
+        }
+    });
+    println!("history: {}", dir.join("history.db").display());
+}
