@@ -51,6 +51,11 @@
   trimestres de cualquier empresa que presente cuentas a la SEC,
   con márgenes, ratios y, si hay precio, su valoración. La franja
   de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **Qué ha cambiado, en el resumen**: los precios que se mueven
+  mucho más que en un día normal o marcan máximo o mínimo de 52
+  semanas, los datos que han llegado en los últimos tres días y
+  las series que están por encima o por debajo de casi todos sus
+  últimos diez años. Un clic abre el gráfico.
 - **España y Europa en Investigación**. El selector de mercado
   ofrece ahora los mercados españoles (75 empresas del Mercado
   Continuo) y los europeos (las 150 mayores empresas cotizadas en
