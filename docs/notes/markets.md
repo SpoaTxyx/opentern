@@ -368,7 +368,7 @@ brings), `specs.rs` (which series each macro board shows, and how),
   round the market's history, so close events stay close; under 5% with 5
   times or more is `Term::clear`. Shares the series with Relate
   (`relate_want`).
-- **Relate** (`relate_page.rs`, still `relate[:<A>+<B>]`; sums in
+- **Relationships** (`Page::Relate`; `relate_page.rs`, still `relate[:<A>+<B>]`; sums in
   `engine/src/relate.rs`): any two symbols through `Request::Fetch` on
   days, put on months or weeks. Changes are compared, never levels; rates
   (`is_rate`) by points and the rest by share. A lag counts as clear only

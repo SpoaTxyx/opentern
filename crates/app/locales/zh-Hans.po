@@ -822,6 +822,9 @@ msgstr "K 线仍在形成时策略下的订单，现在会等待并成交，与 
 msgid "An update no longer sits at 100%. A slow or dropped connection picks up where it stopped, and if it can't finish you'll see why and can try again."
 msgstr "更新不会再停在 100%。缓慢或中断的连接会从中断处继续；如果无法完成，您会看到原因并可以重试。"
 
+msgid "Analysis"
+msgstr "分析"
+
 msgid "Anchor Period"
 msgstr "锚定周期"
 
@@ -2387,6 +2390,9 @@ msgstr "相关系数"
 msgid "Correlation by how far apart"
 msgstr "按间隔的相关性"
 
+msgid "Correlations"
+msgstr "相关性"
+
 msgid "Cost in Spain"
 msgstr "在西班牙的成本"
 
@@ -3217,6 +3223,9 @@ msgstr "经济政策不确定性"
 
 msgid "Economic sentiment (100 is average)"
 msgstr "经济景气 (100为平均)"
+
+msgid "Economy"
+msgstr "经济"
 
 msgid "Edit alert"
 msgstr "编辑警报"
@@ -6963,9 +6972,6 @@ msgstr "Optimism，交易数"
 msgid "Optimize"
 msgstr "优化"
 
-msgid "Options"
-msgstr "期权"
-
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "或显示全部K线：在策略报告中用常规和百分比旁的开关选择。"
 
@@ -7953,8 +7959,8 @@ msgstr "常规"
 msgid "Rel volume"
 msgstr "相对成交量"
 
-msgid "Relate"
-msgstr "关联"
+msgid "Relationships"
+msgstr "关系"
 
 msgid "Relative Strength Index"
 msgstr "相对强弱指数 (RSI)"
