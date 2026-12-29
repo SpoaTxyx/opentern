@@ -122,6 +122,9 @@ msgstr ""
 msgid "1 hour before the event"
 msgstr ""
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr ""
+
 msgid "1 minute"
 msgstr ""
 
@@ -424,6 +427,9 @@ msgstr ""
 
 #, message
 msgid "A market order has no price to move."
+msgstr ""
+
+msgid "A relation that lasts is alike in both halves of the years compared"
 msgstr ""
 
 msgid "A shared limit per internet connection."
@@ -982,6 +988,9 @@ msgid "At a glance"
 msgstr ""
 
 msgid "At an extreme"
+msgstr ""
+
+msgid "At once"
 msgstr ""
 
 msgid "Athens"
@@ -1548,6 +1557,9 @@ msgstr ""
 msgid "Buyers over sellers (taker)"
 msgstr ""
 
+msgid "By chance, up to {0}"
+msgstr ""
+
 msgid "By change"
 msgstr ""
 
@@ -1752,6 +1764,15 @@ msgid "Change any shortcut in Settings → Keyboard shortcuts: press the pencil,
 msgstr ""
 
 msgid "Change in %"
+msgstr ""
+
+msgid "Change in a month"
+msgstr ""
+
+msgid "Change in a week"
+msgstr ""
+
+msgid "Change in a year"
 msgstr ""
 
 msgid "Change interval"
@@ -2170,6 +2191,9 @@ msgstr ""
 msgid "Compare symbol"
 msgstr ""
 
+msgid "Compared"
+msgstr ""
+
 msgid "Completions in the Script Editor"
 msgstr ""
 
@@ -2331,6 +2355,9 @@ msgid "Correlation"
 msgstr ""
 
 msgid "Correlation Coefficient"
+msgstr ""
+
+msgid "Correlation by how far apart"
 msgstr ""
 
 msgid "Cost in Spain"
@@ -3374,6 +3401,9 @@ msgid "Everything else came in, but this computer can't save these scripts: {0}.
 msgstr ""
 
 msgid "Exact prices and dates for drawings"
+msgstr ""
+
+msgid "Examples"
 msgstr ""
 
 msgid "Exchange"
@@ -4547,6 +4577,9 @@ msgid "In a pane of its own, below"
 msgstr ""
 
 msgid "In euros"
+msgstr ""
+
+msgid "In the first half and in the second"
 msgstr ""
 
 msgid "In-sample P&L"
@@ -6044,6 +6077,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr ""
+
 msgid "Net P&L"
 msgstr ""
 
@@ -6237,6 +6273,9 @@ msgstr ""
 msgid "No bars came back."
 msgstr ""
 
+msgid "No clear relation"
+msgstr ""
+
 msgid "No closed trades yet."
 msgstr ""
 
@@ -6255,6 +6294,9 @@ msgid "No daily history for this symbol."
 msgstr ""
 
 msgid "No daily prices for it"
+msgstr ""
+
+msgid "No data for it"
 msgstr ""
 
 msgid "No dividends, splits or earnings"
@@ -6650,6 +6692,9 @@ msgid "Once per bar"
 msgstr ""
 
 msgid "Once per bar close"
+msgstr ""
+
+msgid "One against the other"
 msgstr ""
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
@@ -7822,6 +7867,9 @@ msgid "Regular"
 msgstr ""
 
 msgid "Rel volume"
+msgstr ""
+
+msgid "Relate"
 msgstr ""
 
 msgid "Relative Strength Index"
@@ -9215,6 +9263,9 @@ msgstr ""
 msgid "Supply in profit"
 msgstr ""
 
+msgid "Swap them"
+msgstr ""
+
 msgid "Swatches"
 msgstr ""
 
@@ -9538,6 +9589,9 @@ msgstr ""
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr ""
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr ""
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr ""
 
@@ -9631,6 +9685,9 @@ msgid "The webhook URL should start with https://"
 msgstr ""
 
 msgid "The {n} largest"
+msgstr ""
+
+msgid "Their dates overlap too little to compare them"
 msgstr ""
 
 msgid "Theme"
@@ -10715,6 +10772,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr ""
+
 msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
 msgstr ""
 
@@ -11226,6 +11286,9 @@ msgstr ""
 msgid "{0} flat"
 msgstr ""
 
+msgid "{0} goes first"
+msgstr ""
+
 msgid "{0} h {1} min"
 msgstr ""
 
@@ -11244,6 +11307,9 @@ msgid "{0} left"
 msgstr ""
 
 msgid "{0} min"
+msgstr ""
+
+msgid "{0} months"
 msgstr ""
 
 msgid "{0} more"
@@ -11271,6 +11337,9 @@ msgstr ""
 msgid "{0} since a year earlier"
 msgstr ""
 
+msgid "{0} since {1}"
+msgstr ""
+
 msgid "{0} starts at {1}"
 msgstr ""
 
@@ -11289,6 +11358,9 @@ msgid "{0} times its usual day"
 msgstr ""
 
 msgid "{0} up"
+msgstr ""
+
+msgid "{0} weeks"
 msgstr ""
 
 #, message
@@ -11329,6 +11401,12 @@ msgstr ""
 
 #, message
 msgid "{0}, base {1}."
+msgstr ""
+
+msgid "{0}, by {1}"
+msgstr ""
+
+msgid "{0}, with {1} moved {2} later"
 msgstr ""
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."

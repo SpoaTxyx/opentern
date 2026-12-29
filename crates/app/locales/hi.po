@@ -122,6 +122,9 @@ msgstr "1 घंटा बाद"
 msgid "1 hour before the event"
 msgstr "घटना से 1 घंटा पहले"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1 यानी हमेशा साथ, −1 यानी हमेशा उल्टा और 0 यानी कोई संबंध नहीं। धूसर तब, जब यह महज़ संयोग से भी आ सकता है"
+
 msgid "1 minute"
 msgstr "1 मिनट"
 
@@ -425,6 +428,9 @@ msgstr "तीन टैब में लाइव ऑर्डर बुक: Bo
 #, message
 msgid "A market order has no price to move."
 msgstr "मार्केट ऑर्डर में बदलने के लिए कोई भाव नहीं होता।"
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "टिकने वाला संबंध तुलना के सालों के दोनों हिस्सों में एक जैसा होता है"
 
 msgid "A shared limit per internet connection."
 msgstr ""
@@ -983,6 +989,9 @@ msgstr "एक नज़र में"
 
 msgid "At an extreme"
 msgstr "चरम पर"
+
+msgid "At once"
+msgstr "एक साथ"
 
 msgid "Athens"
 msgstr "एथेंस"
@@ -1548,6 +1557,9 @@ msgstr "शेयर बायबैक"
 msgid "Buyers over sellers (taker)"
 msgstr ""
 
+msgid "By chance, up to {0}"
+msgstr "संयोग से, {0} तक"
+
 msgid "By change"
 msgstr "बदलाव के अनुसार"
 
@@ -1753,6 +1765,15 @@ msgstr "सेटिंग्स → कीबोर्ड शॉर्टकट
 
 msgid "Change in %"
 msgstr "% में बदलाव"
+
+msgid "Change in a month"
+msgstr "एक महीने में बदलाव"
+
+msgid "Change in a week"
+msgstr "एक हफ़्ते में बदलाव"
+
+msgid "Change in a year"
+msgstr "एक साल में बदलाव"
 
 msgid "Change interval"
 msgstr "अंतराल बदलें"
@@ -2170,6 +2191,9 @@ msgstr "तुलना करें या सिंबल जोड़ें"
 msgid "Compare symbol"
 msgstr "सिंबल की तुलना"
 
+msgid "Compared"
+msgstr "तुलना की गई अवधि"
+
 msgid "Completions in the Script Editor"
 msgstr "स्क्रिप्ट एडिटर में कम्प्लीशन"
 
@@ -2332,6 +2356,9 @@ msgstr "सहसंबंध"
 
 msgid "Correlation Coefficient"
 msgstr "सहसंबंध गुणांक"
+
+msgid "Correlation by how far apart"
+msgstr "दूरी के हिसाब से सहसंबंध"
 
 msgid "Cost in Spain"
 msgstr "स्पेन में लागत"
@@ -3375,6 +3402,9 @@ msgstr "बाकी सब आ गया, पर यह कंप्यूट�
 
 msgid "Exact prices and dates for drawings"
 msgstr "ड्रॉइंग के लिए सटीक भाव और तारीख"
+
+msgid "Examples"
+msgstr "उदाहरण"
 
 msgid "Exchange"
 msgstr "एक्सचेंज"
@@ -4548,6 +4578,9 @@ msgstr "नीचे अपने अलग पेन में"
 
 msgid "In euros"
 msgstr "यूरो में"
+
+msgid "In the first half and in the second"
+msgstr "पहले हिस्से में और दूसरे में"
 
 msgid "In-sample P&L"
 msgstr "इन-सैंपल लाभ-हानि"
@@ -6044,6 +6077,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr "कोई नहीं, दोनों साथ चलते हैं"
+
 msgid "Net P&L"
 msgstr "शुद्ध लाभ-हानि"
 
@@ -6237,6 +6273,9 @@ msgstr "अभी कोई अलर्ट नहीं"
 msgid "No bars came back."
 msgstr "कोई बार नहीं आया।"
 
+msgid "No clear relation"
+msgstr "कोई साफ़ संबंध नहीं"
+
 msgid "No closed trades yet."
 msgstr "अभी कोई बंद ट्रेड नहीं।"
 
@@ -6256,6 +6295,9 @@ msgstr "इस सिंबल का दैनिक इतिहास नह�
 
 msgid "No daily prices for it"
 msgstr "इसकी दैनिक कीमतें नहीं हैं"
+
+msgid "No data for it"
+msgstr "इसका डेटा नहीं है"
 
 msgid "No dividends, splits or earnings"
 msgstr "कोई डिविडेंड, स्प्लिट या नतीजे नहीं"
@@ -6651,6 +6693,9 @@ msgstr "प्रति बार एक बार"
 
 msgid "Once per bar close"
 msgstr "बार बंद होने पर एक बार"
+
+msgid "One against the other"
+msgstr "एक के सामने दूसरा"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "एक अलर्ट, एक क्षण: पहले एक सूचना और बाद में दूसरी के लिए, दूसरा अलर्ट बनाएँ।"
@@ -7823,6 +7868,9 @@ msgstr "सामान्य"
 
 msgid "Rel volume"
 msgstr "सापेक्ष वॉल्यूम"
+
+msgid "Relate"
+msgstr "संबंध"
 
 msgid "Relative Strength Index"
 msgstr "सापेक्ष शक्ति सूचकांक (RSI)"
@@ -9215,6 +9263,9 @@ msgstr "सुपरट्रेंड"
 msgid "Supply in profit"
 msgstr "लाभ में कॉइन"
 
+msgid "Swap them"
+msgstr "आपस में बदलें"
+
 msgid "Swatches"
 msgstr "स्वॉच"
 
@@ -9538,6 +9589,9 @@ msgstr "इक्विटी चार्ट पहले ट्रेड स�
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "ड्रॉइंग के टूलबार की आँख उसे कुछ ही अंतरालों पर दिखाती है, ताकि 4h पर बना ज़ोन 15 मिनट के चार्ट पर न दिखे।"
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "वह दूरी जिस पर दोनों सबसे ज़्यादा मिलते हैं। यह उस महीने से गिनी जाती है जिसका आँकड़ा है, और ज़्यादातर आँकड़े हफ़्तों बाद छपते हैं। पहले चलने का मतलब यह नहीं कि वह दूसरे का कारण है"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "गेटवे URL https://localhost:5000 जैसा होना चाहिए"
 
@@ -9632,6 +9686,9 @@ msgstr "वेबहुक URL https:// से शुरू होना चा�
 
 msgid "The {n} largest"
 msgstr "सबसे बड़े {n}"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "तुलना के लिए दोनों की तारीखें बहुत कम मिलती हैं"
 
 msgid "Theme"
 msgstr "थीम"
@@ -10715,6 +10772,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr "कौन पहले चलता है"
+
 msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
 msgstr ""
 
@@ -11226,6 +11286,9 @@ msgstr "{0} के नतीजे"
 msgid "{0} flat"
 msgstr "{0} स्थिर"
 
+msgid "{0} goes first"
+msgstr "{0} पहले चलता है"
+
 msgid "{0} h {1} min"
 msgstr "{0} घं {1} मि"
 
@@ -11245,6 +11308,9 @@ msgstr "{0} बाकी"
 
 msgid "{0} min"
 msgstr "{0} मिनट"
+
+msgid "{0} months"
+msgstr "{0} महीने"
 
 msgid "{0} more"
 msgstr "{0} और"
@@ -11271,6 +11337,9 @@ msgstr "{took} में {0} रन।"
 msgid "{0} since a year earlier"
 msgstr "{0} एक वर्ष में"
 
+msgid "{0} since {1}"
+msgstr "{0}, {1} से"
+
 msgid "{0} starts at {1}"
 msgstr "{0} {1} से शुरू होता है"
 
@@ -11290,6 +11359,9 @@ msgstr "आम दिन से {0} गुना"
 
 msgid "{0} up"
 msgstr "{0} ऊपर"
+
+msgid "{0} weeks"
+msgstr "{0} हफ़्ते"
 
 #, message
 msgid "{0} windows in {took}."
@@ -11330,6 +11402,12 @@ msgstr "{0}% अपारदर्शिता"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, आधार {1}।"
+
+msgid "{0}, by {1}"
+msgstr "{0}, {1} पहले"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}, {1} को {2} आगे खिसकाकर"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: Yahoo के पास यह सिंबल नहीं रहा; नाम बदला या डीलिस्ट हुआ हो सकता है। यह अंतिम भाव पर गिना जाता है। संपादित करें से बदलें।"

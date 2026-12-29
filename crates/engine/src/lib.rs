@@ -8,6 +8,7 @@ pub mod events;
 pub mod holdings;
 pub mod paper;
 pub mod quant;
+pub mod relate;
 pub mod report;
 
 pub use broker::{

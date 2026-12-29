@@ -122,6 +122,9 @@ msgstr "Через 1 час"
 msgid "1 hour before the event"
 msgstr "За 1 час до события"
 
+msgid "1 is always together, −1 always opposite and 0 unrelated. Grey when chance alone could give it"
+msgstr "1 — всегда вместе, −1 — всегда наоборот, 0 — без связи. Серым, если это могла дать случайность"
+
 msgid "1 minute"
 msgstr "1 минута"
 
@@ -425,6 +428,9 @@ msgstr "Живой стакан на трёх вкладках: Book, Delta и D
 #, message
 msgid "A market order has no price to move."
 msgstr "У рыночной заявки нет цены, которую можно сдвинуть."
+
+msgid "A relation that lasts is alike in both halves of the years compared"
+msgstr "Устойчивая связь похожа в обеих половинах сравниваемых лет"
 
 msgid "A shared limit per internet connection."
 msgstr ""
@@ -983,6 +989,9 @@ msgstr "Коротко"
 
 msgid "At an extreme"
 msgstr "На крайних значениях"
+
+msgid "At once"
+msgstr "Одновременно"
 
 msgid "Athens"
 msgstr "Афины"
@@ -1548,6 +1557,9 @@ msgstr "Обратный выкуп"
 msgid "Buyers over sellers (taker)"
 msgstr "Покупатели к продавцам (тейкеры)"
 
+msgid "By chance, up to {0}"
+msgstr "Случайно — до {0}"
+
 msgid "By change"
 msgstr "По изменению"
 
@@ -1753,6 +1765,15 @@ msgstr "Измените любую комбинацию в Настройки �
 
 msgid "Change in %"
 msgstr "Изменение в %"
+
+msgid "Change in a month"
+msgstr "Изменение за месяц"
+
+msgid "Change in a week"
+msgstr "Изменение за неделю"
+
+msgid "Change in a year"
+msgstr "Изменение за год"
 
 msgid "Change interval"
 msgstr "Сменить интервал"
@@ -2170,6 +2191,9 @@ msgstr "Сравнить или добавить символ"
 msgid "Compare symbol"
 msgstr "Сравнить символ"
 
+msgid "Compared"
+msgstr "Сравнено"
+
 msgid "Completions in the Script Editor"
 msgstr "Автодополнение в редакторе скриптов"
 
@@ -2332,6 +2356,9 @@ msgstr "Корреляция"
 
 msgid "Correlation Coefficient"
 msgstr "Коэффициент корреляции"
+
+msgid "Correlation by how far apart"
+msgstr "Корреляция по сдвигу"
 
 msgid "Cost in Spain"
 msgstr "Стоимость в Испании"
@@ -3375,6 +3402,9 @@ msgstr "Остальное импортировано, но этот компь�
 
 msgid "Exact prices and dates for drawings"
 msgstr "Точные цены и даты для рисунков"
+
+msgid "Examples"
+msgstr "Примеры"
 
 msgid "Exchange"
 msgstr "Биржа"
@@ -4548,6 +4578,9 @@ msgstr "В отдельной панели ниже"
 
 msgid "In euros"
 msgstr "В евро"
+
+msgid "In the first half and in the second"
+msgstr "В первой половине и во второй"
 
 msgid "In-sample P&L"
 msgstr "P&L в выборке"
@@ -6044,6 +6077,9 @@ msgstr ""
 msgid "Needs an account and its market-data subscriptions"
 msgstr ""
 
+msgid "Neither, they move at once"
+msgstr "Ни один, движутся одновременно"
+
 msgid "Net P&L"
 msgstr "Чистая P&L"
 
@@ -6237,6 +6273,9 @@ msgstr "Оповещений пока нет"
 msgid "No bars came back."
 msgstr "Бары не получены."
 
+msgid "No clear relation"
+msgstr "Явной связи нет"
+
 msgid "No closed trades yet."
 msgstr "Закрытых сделок пока нет."
 
@@ -6256,6 +6295,9 @@ msgstr "Нет дневной истории по этому символу."
 
 msgid "No daily prices for it"
 msgstr "Нет дневных цен"
+
+msgid "No data for it"
+msgstr "Нет данных"
 
 msgid "No dividends, splits or earnings"
 msgstr "Нет дивидендов, сплитов и отчётности"
@@ -6651,6 +6693,9 @@ msgstr "Раз за бар"
 
 msgid "Once per bar close"
 msgstr "Раз при закрытии бара"
+
+msgid "One against the other"
+msgstr "Одно против другого"
 
 msgid "One alert, one moment: for a notice before and another after, create a second alert."
 msgstr "Одно оповещение — один момент: для уведомления до и ещё одного после создайте второе оповещение."
@@ -7823,6 +7868,9 @@ msgstr "Обычный"
 
 msgid "Rel volume"
 msgstr "Отн. объём"
+
+msgid "Relate"
+msgstr "Связь рядов"
 
 msgid "Relative Strength Index"
 msgstr "Индекс относительной силы (RSI)"
@@ -9215,6 +9263,9 @@ msgstr "Супертренд"
 msgid "Supply in profit"
 msgstr "Монеты в прибыли"
 
+msgid "Swap them"
+msgstr "Поменять местами"
+
 msgid "Swatches"
 msgstr "Образцы"
 
@@ -9538,6 +9589,9 @@ msgstr "График капитала начинается с первой сд�
 msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
 msgstr "Глаз на панели рисунка показывает его только на некоторых интервалах: зона, нарисованная на 4h, не появится на 15-минутном графике."
 
+msgid "The gap at which they look most alike. It counts from the month each figure is about, and most are published weeks later. That one goes first doesn't mean that it causes the other"
+msgstr "Сдвиг, при котором они больше всего похожи. Отсчёт идёт от месяца, к которому относится каждая цифра, а публикуют её обычно через несколько недель. То, что один ряд идёт впереди, не значит, что он причина другого"
+
 msgid "The gateway URL should look like https://localhost:5000"
 msgstr "URL шлюза должен быть вида https://localhost:5000"
 
@@ -9632,6 +9686,9 @@ msgstr "URL вебхука должен начинаться с https://"
 
 msgid "The {n} largest"
 msgstr "Крупнейшие: {n}"
+
+msgid "Their dates overlap too little to compare them"
+msgstr "Их даты почти не пересекаются, сравнить нельзя"
 
 msgid "Theme"
 msgstr "Тема"
@@ -10715,6 +10772,9 @@ msgstr ""
 msgid "Where the app's data comes from. Green means connected or ready to use; the date is its last download."
 msgstr ""
 
+msgid "Which goes first"
+msgstr "Что идёт впереди"
+
 msgid "Which kinds of shares are winning: small, cheap, profitable or rising ones, in the US and Europe"
 msgstr ""
 
@@ -11226,6 +11286,9 @@ msgstr "Отчётность {0}"
 msgid "{0} flat"
 msgstr "без изменений: {0}"
 
+msgid "{0} goes first"
+msgstr "{0} впереди"
+
 msgid "{0} h {1} min"
 msgstr "{0} ч {1} мин"
 
@@ -11245,6 +11308,9 @@ msgstr "осталось {0}"
 
 msgid "{0} min"
 msgstr "{0} мин"
+
+msgid "{0} months"
+msgstr "{0} мес."
 
 msgid "{0} more"
 msgstr "ещё {0}"
@@ -11271,6 +11337,9 @@ msgstr "Прогонов: {0}, за {took}."
 msgid "{0} since a year earlier"
 msgstr "{0} за год"
 
+msgid "{0} since {1}"
+msgstr "{0} с {1}"
+
 msgid "{0} starts at {1}"
 msgstr "{0}: от {1}"
 
@@ -11290,6 +11359,9 @@ msgstr "В {0} раза больше обычного дня"
 
 msgid "{0} up"
 msgstr "растут: {0}"
+
+msgid "{0} weeks"
+msgstr "{0} нед."
 
 #, message
 msgid "{0} windows in {took}."
@@ -11330,6 +11402,12 @@ msgstr "Непрозрачность {0}%"
 #, message
 msgid "{0}, base {1}."
 msgstr "{0}, база {1}."
+
+msgid "{0}, by {1}"
+msgstr "{0}, на {1}"
+
+msgid "{0}, with {1} moved {2} later"
+msgstr "{0}, {1} со сдвигом на {2} вперёд"
 
 msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
 msgstr "{0}: у Yahoo больше нет этого символа; возможно, переименован или снят с торгов. Учитывается по последней цене. Замените через «Изменить»."
