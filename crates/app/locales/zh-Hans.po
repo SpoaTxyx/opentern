@@ -1861,9 +1861,6 @@ msgstr "连接已中断，正在重试"
 msgid "Connection refused"
 msgstr "连接被拒绝"
 
-msgid "Connections and keys"
-msgstr "连接与密钥"
-
 msgid "Connors RSI"
 msgstr "康纳斯 RSI"
 
@@ -2290,9 +2287,6 @@ msgstr "青色"
 msgid "Cyan list"
 msgstr "青色列表"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "美国、ES 和欧元区的周期数据库，附来源"
-
 msgid "C|ohlc"
 msgstr "收="
 
@@ -2331,9 +2325,6 @@ msgstr "虚线"
 
 msgid "Data"
 msgstr "数据"
-
-msgid "Data calendar"
-msgstr "数据日历"
 
 msgid "Data modification"
 msgstr "数据调整"
@@ -4602,12 +4593,6 @@ msgstr "MVRV，短期持有者"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "经济与周期"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "经济与周期、数据日历和公司基本面"
-
 #, message
 msgid "Made {name}."
 msgstr "已创建 {name}。"
@@ -4917,9 +4902,6 @@ msgstr "资金流量指数"
 
 msgid "Money and credit"
 msgstr "货币与信贷"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "美国私营公司和基金向 SEC 申报的融资金额"
 
 msgid "Monte Carlo"
 msgstr "蒙特卡洛"
@@ -6236,9 +6218,6 @@ msgstr "价量趋势"
 msgid "Price alerts on the price scale"
 msgstr "价格刻度上的价格警报"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "价格与数据提醒，也发送到你的手机"
-
 msgid "Price cache"
 msgstr "价格缓存"
 
@@ -6963,9 +6942,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "刻度"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "美国公司的 SEC 报告：利润、报表和比率"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP：来自全美交易所的价格，不只是 IEX"
 
@@ -7226,9 +7202,6 @@ msgstr "秒"
 msgid "Secret key"
 msgstr "私密密钥"
 
-msgid "Sections"
-msgstr "板块"
-
 msgid "Sectors"
 msgstr "板块"
 
@@ -7417,9 +7390,6 @@ msgstr "空头持仓"
 
 msgid "Short {0}"
 msgstr "空头 {0}"
-
-msgid "Shortcuts"
-msgstr "快捷方式"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "快捷键在指针处绘图"
@@ -8411,6 +8381,9 @@ msgstr "明天"
 msgid "Tone"
 msgstr "提示音"
 
+msgid "Tools"
+msgstr "工具"
+
 msgid "Top"
 msgstr "顶部"
 
@@ -8828,9 +8801,6 @@ msgstr "涨跌长度"
 msgid "Upcoming"
 msgstr "即将到来"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FRED 即将发布的美国数据，在经济条旁边"
-
 msgid "Update available"
 msgstr "有可用更新"
 
@@ -9194,9 +9164,6 @@ msgstr "你交易什么？"
 msgid "What fired opens its chart"
 msgstr "触发的警报可打开其图表"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "连接了什么、上次同步时间，以及只在这台电脑上的密钥"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "离开这台电脑的内容：仅每个包含移动提醒的最小规则（资产或序列、条件、水平和时间）、ntfy频道、序列的最新公开读数，以及预定日程的公开标题、来源、您的时区和下一次日期。Cloudflare将知道您监控的资产和水平。它绝不会收到您的投资组合、余额、地址、提供商密钥（FRED密钥永不离开）、仓位大小、提醒名称或消息。密钥在此电脑上创建并保存在您的钥匙串中；不要将其粘贴到聊天中。"
 
@@ -9453,9 +9420,6 @@ msgstr "你的邮箱"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "你的常用图表样式。它适用于整个应用中的所有图表"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "你的布局和当前代码，保持你离开时的样子"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10005,9 +9969,6 @@ msgstr "{n}{plus} 年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "在图表的 {n} 根 K 线上，从 {combos} 种组合中运行 {p} 次。"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total} 个中已开 {ready} 个"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
