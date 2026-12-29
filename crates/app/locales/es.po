@@ -176,6 +176,9 @@ msgstr "SMA 50"
 msgid "52-week highs {0} · lows {1}"
 msgstr "máximos de 52 semanas {0} · mínimos {1}"
 
+msgid "52-week range"
+msgstr "Rango de 52 semanas"
+
 msgid "6M return"
 msgstr "Rentabilidad 6M"
 
@@ -306,6 +309,12 @@ msgstr "Acerca de {0}"
 
 msgid "Above"
 msgstr "Encima"
+
+msgid "Above their 200-day average"
+msgstr "Por encima de su media de 200 días"
+
+msgid "Above their 50-day average"
+msgstr "Por encima de su media de 50 días"
 
 msgid "Absolute"
 msgstr "Absoluto"
@@ -636,8 +645,17 @@ msgstr "Ventas"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "Ventas añadidas (+) o retiradas (−) en los últimos {win}"
 
+msgid "Asset by asset"
+msgstr "Activo por activo"
+
 msgid "Assets"
 msgstr "Activos"
+
+msgid "At a 52-week high / low"
+msgstr "En máximo / mínimo de 52 semanas"
+
+msgid "At a glance"
+msgstr "De un vistazo"
 
 msgid "Athens"
 msgstr "Atenas"
@@ -888,6 +906,15 @@ msgstr "Día de Berchtold"
 msgid "Berlin"
 msgstr "Berlín"
 
+msgid "Best"
+msgstr "Mejor"
+
+msgid "Best sector"
+msgstr "Mejor sector"
+
+msgid "Best stock market"
+msgstr "Mejor bolsa"
+
 msgid "Best: {0}  →  {1} ({2}), {3} trades"
 msgstr "Mejor: {0}  →  {1} ({2}), {3} operaciones"
 
@@ -1058,6 +1085,12 @@ msgstr "Rentabilidad de comprar y mantener"
 
 msgid "Buy order filled."
 msgstr "Orden de compra ejecutada."
+
+msgid "By change"
+msgstr "Por variación"
+
+msgid "By weight"
+msgstr "Por peso"
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1468,6 +1501,9 @@ msgstr "Coinbase no tiene barras de {0}"
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "Coinbase, Kraken, Bitfinex, Gemini, OANDA y los índices personalizados ya tienen gráficos mensuales, creados a partir de sus barras diarias."
 
+msgid "Coins"
+msgstr "Monedas"
+
 msgid "Collapse panel"
 msgstr "Contraer panel"
 
@@ -1598,6 +1634,9 @@ msgstr "Copiado en {name}."
 msgid "Copied."
 msgstr "Copiado."
 
+msgid "Copper"
+msgstr "Cobre"
+
 msgid "Coppock Curve"
 msgstr "Curva de Coppock"
 
@@ -1624,6 +1663,9 @@ msgstr "Copiar toma de beneficios"
 
 msgid "Copy this chart"
 msgstr "Copiar este gráfico"
+
+msgid "Corn"
+msgstr "Maíz"
 
 msgid "Corpus Christi"
 msgstr "Corpus Christi"
@@ -1873,6 +1915,9 @@ msgstr "Divisas"
 msgid "Currency"
 msgstr "Divisa"
 
+msgid "Currency or commodity that moved most"
+msgstr "Divisa o materia prima que más se movió"
+
 msgid "Cursors"
 msgstr "Cursores"
 
@@ -2054,6 +2099,9 @@ msgstr "Se eliminó {f}."
 msgid "Delta"
 msgstr ""
 
+msgid "Demo"
+msgstr "Demo"
+
 msgid "Denver"
 msgstr "Denver"
 
@@ -2110,6 +2158,9 @@ msgstr ""
 
 msgid "Diwali Laxmi Pujan"
 msgstr ""
+
+msgid "Dollar index"
+msgstr "Índice dólar"
 
 msgid "Don't save"
 msgstr "No guardar"
@@ -2483,6 +2534,9 @@ msgstr "Cada símbolo de {0}"
 msgid "Every time"
 msgstr "Cada vez"
 
+msgid "Everything"
+msgstr "Todo"
+
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Todo lo demás se importó, pero este equipo no puede guardar estos scripts: {0}. Cámbiales el nombre en el otro dispositivo y exporta de nuevo."
@@ -2841,6 +2895,9 @@ msgstr "Añade texto a una línea de tendencia, una línea o un rectángulo con 
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook y la mayoría de proveedores piden una contraseña de aplicación: créala en los ajustes de seguridad de tu cuenta."
 
+msgid "Gold"
+msgstr "Oro"
+
 msgid "Good Friday"
 msgstr "Viernes Santo"
 
@@ -2930,6 +2987,9 @@ msgstr "Los scripts pesados ya no congelan la app"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
+
+msgid "Held it back most"
+msgstr "El que más lo frenó"
 
 msgid "Helsinki"
 msgstr "Helsinki"
@@ -3065,6 +3125,9 @@ msgstr "Horas"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "Índices de precios de vivienda y comparables de España y EE. UU., previsto"
+
+msgid "How broad the move is"
+msgstr "Cuántos acompañan el movimiento"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "Cuánto se movieron juntos día a día en el periodo, de −1 a 1"
@@ -4022,6 +4085,9 @@ msgstr "Longitud de la mediana"
 msgid "Median P&L"
 msgstr "PyG mediana"
 
+msgid "Median change"
+msgstr "Variación mediana"
+
 msgid "Median max drawdown"
 msgstr "Mediana del drawdown máximo"
 
@@ -4168,6 +4234,9 @@ msgstr "Mover arriba"
 msgid "Moved to {0}."
 msgstr "Movido a {0}."
 
+msgid "Movers"
+msgstr "Los que más se mueven"
+
 msgid "Moving Average Adaptive"
 msgstr "Media móvil adaptativa"
 
@@ -4294,6 +4363,9 @@ msgstr "Día de la Fundación Nacional"
 
 msgid "National Liberation Day"
 msgstr "Día de la Liberación Nacional"
+
+msgid "Natural gas"
+msgstr "Gas natural"
 
 msgid "Net P&L"
 msgstr "PyG neta"
@@ -5226,6 +5298,9 @@ msgstr "Previsto"
 msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
 msgstr "Previsto: aún no hay una fuente gratuita conectada, así que aquí no hay nada que mostrar. Aparecerá en este directorio cuando llegue."
 
+msgid "Platinum"
+msgstr "Platino"
+
 msgid "Play"
 msgstr "Reproducir"
 
@@ -5345,6 +5420,9 @@ msgstr "Precios"
 msgid "Prices and position size"
 msgstr "Precios y tamaño de la posición"
 
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "Los precios llegan con el retraso de cada fuente. Las variaciones se miden desde el último cierre anterior al periodo. Los tipos se mueven en puntos básicos (pb): 100 pb son un 1 %."
+
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "Con el mercado cerrado, los precios se piden cada 5 minutos, y Opentern se frena cuando Yahoo limita las solicitudes."
 
@@ -5396,6 +5474,9 @@ msgstr "Morado"
 
 msgid "Purple list"
 msgstr "Lista morada"
+
+msgid "Pushed it up most"
+msgstr "El que más lo impulsó"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Llevar los mejores parámetros a la estrategia del gráfico"
@@ -5495,6 +5576,9 @@ msgstr "Ordenados por su cambio en el periodo"
 
 msgid "Rate Of Change"
 msgstr "Tasa de cambio"
+
+msgid "Rates and volatility"
+msgstr "Tipos y volatilidad"
 
 msgid "Ratio avg win / avg loss"
 msgstr "Ratio ganancia media / pérdida media"
@@ -5824,6 +5908,9 @@ msgstr "Haz clic derecho en la escala de precios para ajustarla a las velas, as�
 msgid "Rises and falls"
 msgstr "Subidas y bajadas"
 
+msgid "Rising"
+msgstr "Suben"
+
 msgid "Risk"
 msgstr "Riesgo"
 
@@ -6112,6 +6199,12 @@ msgstr "Clave secreta"
 msgid "Sections"
 msgstr "Apartados"
 
+msgid "Sectors"
+msgstr "Sectores"
+
+msgid "Sectors, every period"
+msgstr "Sectores, todos los periodos"
+
 msgid "Secure connection failed"
 msgstr "Falló la conexión segura"
 
@@ -6392,6 +6485,9 @@ msgstr "Etiquetas de señal"
 msgid "Signal line"
 msgstr "Línea de señal"
 
+msgid "Silver"
+msgstr "Plata"
+
 msgid "Singapore"
 msgstr "Singapur"
 
@@ -6615,6 +6711,9 @@ msgstr "Índice de momento estocástico"
 msgid "Stochastic RSI"
 msgstr "RSI estocástico"
 
+msgid "Stock markets"
+msgstr "Bolsas"
+
 msgid "Stockholm"
 msgstr "Estocolmo"
 
@@ -6702,6 +6801,9 @@ msgstr "Ajustes de la estrategia: capital, tamaño de orden, comisión, deslizam
 msgid "Style"
 msgstr "Estilo"
 
+msgid "Summary"
+msgstr "Resumen"
+
 msgid "Summer Bank Holiday"
 msgstr "Festivo bancario de verano"
 
@@ -6779,6 +6881,9 @@ msgstr "Tabla"
 
 msgid "Taipei"
 msgstr "Taipéi"
+
+msgid "Taiwan"
+msgstr "Taiwán"
 
 msgid "Taiwan Restoration Day"
 msgstr "Día de la Restitución de Taiwán"
@@ -7359,6 +7464,18 @@ msgstr "Escribe en cualquier sitio"
 msgid "UO"
 msgstr ""
 
+msgid "US 10 years"
+msgstr "EE. UU. 10 años"
+
+msgid "US 3 months"
+msgstr "EE. UU. 3 meses"
+
+msgid "US 30 years"
+msgstr "EE. UU. 30 años"
+
+msgid "US 5 years"
+msgstr "EE. UU. 5 años"
+
 msgid "US Markets"
 msgstr "Mercados de EE. UU."
 
@@ -7791,6 +7908,9 @@ msgstr "Lo que había está en la carpeta de copias de seguridad."
 msgid "What's new"
 msgstr "Novedades"
 
+msgid "Wheat"
+msgstr "Trigo"
+
 msgid "When OpenDesk Terminal is closed"
 msgstr "Cuando OpenDesk Terminal está cerrado"
 
@@ -7892,6 +8012,18 @@ msgstr "Espacios"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "Los espacios funcionan como las pestañas de un navegador: cada uno tiene su propio diseño, con sus propios dibujos. Uno nuevo empieza vacío, y el guardado automático se puede desactivar en el menú de diseños."
+
+msgid "World"
+msgstr "Mundo"
+
+msgid "Worst"
+msgstr "Peor"
+
+msgid "Worst sector"
+msgstr "Peor sector"
+
+msgid "Worst stock market"
+msgstr "Peor bolsa"
 
 msgid "XABCD pattern"
 msgstr "Patrón XABCD"
@@ -8262,11 +8394,17 @@ msgstr "{0} más"
 msgid "{0} more trades"
 msgstr "{0} operaciones más"
 
+msgid "{0} of {1}"
+msgstr "{0} de {1}"
+
 msgid "{0} per contract"
 msgstr "{0} por contrato"
 
 msgid "{0} per order"
 msgstr "{0} por orden"
+
+msgid "{0} pts"
+msgstr "{0} p. p."
 
 #, message
 msgid "{0} runs in {took}."

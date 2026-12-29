@@ -176,6 +176,9 @@ msgstr "50 SMA"
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-सप्ताह उच्च {0} · निम्न {1}"
 
+msgid "52-week range"
+msgstr "52 सप्ताह की सीमा"
+
 msgid "6M return"
 msgstr "6 माह रिटर्न"
 
@@ -306,6 +309,12 @@ msgstr "{0} के बारे में"
 
 msgid "Above"
 msgstr "ऊपर"
+
+msgid "Above their 200-day average"
+msgstr "अपने 200-दिन के औसत से ऊपर"
+
+msgid "Above their 50-day average"
+msgstr "अपने 50-दिन के औसत से ऊपर"
 
 msgid "Absolute"
 msgstr "निरपेक्ष"
@@ -636,8 +645,17 @@ msgstr "आस्क"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "पिछले {win} में जोड़े (+) या हटाए (−) गए आस्क"
 
+msgid "Asset by asset"
+msgstr "हर एसेट अलग-अलग"
+
 msgid "Assets"
 msgstr ""
+
+msgid "At a 52-week high / low"
+msgstr "52 सप्ताह के उच्च / निम्न पर"
+
+msgid "At a glance"
+msgstr "एक नज़र में"
 
 msgid "Athens"
 msgstr "एथेंस"
@@ -888,6 +906,15 @@ msgstr "बेर्श्टोल्ड दिवस"
 msgid "Berlin"
 msgstr "बर्लिन"
 
+msgid "Best"
+msgstr "सबसे अच्छा"
+
+msgid "Best sector"
+msgstr "सबसे अच्छा सेक्टर"
+
+msgid "Best stock market"
+msgstr "सबसे अच्छा शेयर बाज़ार"
+
 msgid "Best: {0}  →  {1} ({2}), {3} trades"
 msgstr "सर्वोत्तम: {0}  →  {1} ({2}), {3} ट्रेड"
 
@@ -1058,6 +1085,12 @@ msgstr "खरीदें और रखें रिटर्न"
 
 msgid "Buy order filled."
 msgstr "खरीद ऑर्डर भरा गया।"
+
+msgid "By change"
+msgstr "बदलाव के अनुसार"
+
+msgid "By weight"
+msgstr "वज़न के अनुसार"
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1468,6 +1501,9 @@ msgstr "Coinbase के पास {0} बार नहीं हैं"
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "Coinbase, Kraken, Bitfinex, Gemini, OANDA और कस्टम सूचकांकों के अब मासिक चार्ट हैं, जो उनके दैनिक बार से बनते हैं।"
 
+msgid "Coins"
+msgstr "कॉइन"
+
 msgid "Collapse panel"
 msgstr "पैनल समेटें"
 
@@ -1598,6 +1634,9 @@ msgstr "{name} में कॉपी हुआ।"
 msgid "Copied."
 msgstr "कॉपी हो गया।"
 
+msgid "Copper"
+msgstr "तांबा"
+
 msgid "Coppock Curve"
 msgstr "कॉपॉक कर्व"
 
@@ -1624,6 +1663,9 @@ msgstr "टेक प्रॉफ़िट कॉपी करें"
 
 msgid "Copy this chart"
 msgstr "यह चार्ट कॉपी करें"
+
+msgid "Corn"
+msgstr "मक्का"
 
 msgid "Corpus Christi"
 msgstr "कॉर्पस क्रिस्टी"
@@ -1873,6 +1915,9 @@ msgstr "मुद्राएँ"
 msgid "Currency"
 msgstr "मुद्रा"
 
+msgid "Currency or commodity that moved most"
+msgstr "सबसे ज़्यादा हिली मुद्रा या कमोडिटी"
+
 msgid "Cursors"
 msgstr "कर्सर"
 
@@ -2054,6 +2099,9 @@ msgstr "{f} हटाई गई।"
 msgid "Delta"
 msgstr "डेल्टा"
 
+msgid "Demo"
+msgstr "डेमो"
+
 msgid "Denver"
 msgstr "डेनवर"
 
@@ -2110,6 +2158,9 @@ msgstr "दिवाली बलिप्रतिपदा"
 
 msgid "Diwali Laxmi Pujan"
 msgstr "दिवाली लक्ष्मी पूजन"
+
+msgid "Dollar index"
+msgstr "डॉलर इंडेक्स"
 
 msgid "Don't save"
 msgstr "सेव न करें"
@@ -2483,6 +2534,9 @@ msgstr "{0} का हर सिंबल"
 msgid "Every time"
 msgstr "हर बार"
 
+msgid "Everything"
+msgstr "सब कुछ"
+
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "बाकी सब आ गया, पर यह कंप्यूटर ये स्क्रिप्ट नहीं सहेज सकता: {0}। दूसरे डिवाइस पर नाम बदलकर फिर निर्यात करें।"
@@ -2841,6 +2895,9 @@ msgstr "ट्रेंड लाइन, लाइन या रेक्टे�
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook और अधिकतर सेवाओं में ऐप पासवर्ड चाहिए: अपने खाते की सुरक्षा सेटिंग्स में बनाएँ।"
 
+msgid "Gold"
+msgstr "सोना"
+
 msgid "Good Friday"
 msgstr "गुड फ़्राइडे"
 
@@ -2930,6 +2987,9 @@ msgstr "भारी स्क्रिप्ट्स अब ऐप को न�
 
 msgid "Heikin Ashi"
 msgstr "हाइकिन आशी"
+
+msgid "Held it back most"
+msgstr "सबसे ज़्यादा रोका"
 
 msgid "Helsinki"
 msgstr "हेलसिंकी"
@@ -3065,6 +3125,9 @@ msgstr "घंटे"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "स्पेन और अमेरिका के लिए घर-मूल्य सूचकांक और तुलनीय, नियोजित"
+
+msgid "How broad the move is"
+msgstr "चाल कितनी व्यापक है"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "अवधि में उनकी दैनिक चालें कितनी साथ चलीं, −1 से 1 तक"
@@ -4022,6 +4085,9 @@ msgstr "माध्यिका लंबाई"
 msgid "Median P&L"
 msgstr "माध्यिका लाभ-हानि"
 
+msgid "Median change"
+msgstr "माध्यिका बदलाव"
+
 msgid "Median max drawdown"
 msgstr "माध्यिका अधिकतम ड्रॉडाउन"
 
@@ -4168,6 +4234,9 @@ msgstr "ऊपर ले जाएँ"
 msgid "Moved to {0}."
 msgstr "{0} में ले जाया गया।"
 
+msgid "Movers"
+msgstr "सबसे ज़्यादा हिले"
+
 msgid "Moving Average Adaptive"
 msgstr "अनुकूली मूविंग एवरेज"
 
@@ -4294,6 +4363,9 @@ msgstr "राष्ट्र स्थापना दिवस"
 
 msgid "National Liberation Day"
 msgstr "राष्ट्रीय मुक्ति दिवस"
+
+msgid "Natural gas"
+msgstr "प्राकृतिक गैस"
 
 msgid "Net P&L"
 msgstr "शुद्ध लाभ-हानि"
@@ -5226,6 +5298,9 @@ msgstr "नियोजित"
 msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
 msgstr "नियोजित: अभी कोई मुफ़्त स्रोत नहीं जुड़ा है, इसलिए यहाँ दिखाने को कुछ नहीं है। जब यह आएगा तो इस निर्देशिका में दिखेगा।"
 
+msgid "Platinum"
+msgstr "प्लैटिनम"
+
 msgid "Play"
 msgstr "चलाएँ"
 
@@ -5345,6 +5420,9 @@ msgstr "भाव"
 msgid "Prices and position size"
 msgstr "भाव और पोज़िशन का आकार"
 
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "कीमतें उतनी ही देर से आती हैं जितनी हर स्रोत देता है। बदलाव अवधि शुरू होने से पहले के आख़िरी बंद से गिने जाते हैं। यील्ड बेसिस पॉइंट (bp) में बदलती है: 100 bp यानी 1%।"
+
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "बाज़ार बंद रहने पर भाव हर 5 मिनट में माँगे जाते हैं, और Yahoo के अनुरोध सीमित करने पर Opentern रुककर चलता है।"
 
@@ -5396,6 +5474,9 @@ msgstr "बैंगनी"
 
 msgid "Purple list"
 msgstr "बैंगनी सूची"
+
+msgid "Pushed it up most"
+msgstr "सबसे ज़्यादा ऊपर ले गया"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "सर्वोत्तम इनपुट चार्ट की स्ट्रैटेजी पर लगाएँ"
@@ -5495,6 +5576,9 @@ msgstr "अवधि में बदलाव के क्रम में"
 
 msgid "Rate Of Change"
 msgstr "परिवर्तन दर"
+
+msgid "Rates and volatility"
+msgstr "दरें और वोलैटिलिटी"
 
 msgid "Ratio avg win / avg loss"
 msgstr "औसत लाभ / औसत हानि अनुपात"
@@ -5824,6 +5908,9 @@ msgstr "प्राइस स्केल पर राइट-क्लिक �
 msgid "Rises and falls"
 msgstr "उतार-चढ़ाव"
 
+msgid "Rising"
+msgstr "बढ़त में"
+
 msgid "Risk"
 msgstr "जोखिम"
 
@@ -6112,6 +6199,12 @@ msgstr "गुप्त कुंजी"
 msgid "Sections"
 msgstr "खंड"
 
+msgid "Sectors"
+msgstr "सेक्टर"
+
+msgid "Sectors, every period"
+msgstr "सेक्टर, हर अवधि"
+
 msgid "Secure connection failed"
 msgstr "सुरक्षित कनेक्शन विफल"
 
@@ -6392,6 +6485,9 @@ msgstr "सिग्नल लेबल"
 msgid "Signal line"
 msgstr "सिग्नल लाइन"
 
+msgid "Silver"
+msgstr "चांदी"
+
 msgid "Singapore"
 msgstr "सिंगापुर"
 
@@ -6615,6 +6711,9 @@ msgstr "स्टोकेस्टिक मोमेंटम इंडेक�
 msgid "Stochastic RSI"
 msgstr "स्टोकेस्टिक RSI"
 
+msgid "Stock markets"
+msgstr "शेयर बाज़ार"
+
 msgid "Stockholm"
 msgstr "स्टॉकहोम"
 
@@ -6702,6 +6801,9 @@ msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी
 msgid "Style"
 msgstr "शैली"
 
+msgid "Summary"
+msgstr "सारांश"
+
 msgid "Summer Bank Holiday"
 msgstr "ग्रीष्म बैंक अवकाश"
 
@@ -6779,6 +6881,9 @@ msgstr "तालिका"
 
 msgid "Taipei"
 msgstr "ताइपे"
+
+msgid "Taiwan"
+msgstr "ताइवान"
 
 msgid "Taiwan Restoration Day"
 msgstr "ताइवान पुनर्स्थापना दिवस"
@@ -7359,6 +7464,18 @@ msgstr "कहीं भी टाइप करें"
 msgid "UO"
 msgstr ""
 
+msgid "US 10 years"
+msgstr "US 10 साल"
+
+msgid "US 3 months"
+msgstr "US 3 महीने"
+
+msgid "US 30 years"
+msgstr "US 30 साल"
+
+msgid "US 5 years"
+msgstr "US 5 साल"
+
 msgid "US Markets"
 msgstr "अमेरिकी बाज़ार"
 
@@ -7791,6 +7908,9 @@ msgstr "पहले जो था वह बैकअप फ़ोल्डर 
 msgid "What's new"
 msgstr "नया क्या है"
 
+msgid "Wheat"
+msgstr "गेहूं"
+
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
 
@@ -7892,6 +8012,18 @@ msgstr "वर्कस्पेस"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "वर्कस्पेस अब ब्राउज़र के टैब की तरह काम करते हैं: हर एक का अपना लेआउट और अपनी ड्रॉइंग होती हैं। नया वर्कस्पेस खाली शुरू होता है, और लेआउट मेन्यू में ऑटोसेव बंद किया जा सकता है।"
+
+msgid "World"
+msgstr "दुनिया"
+
+msgid "Worst"
+msgstr "सबसे खराब"
+
+msgid "Worst sector"
+msgstr "सबसे खराब सेक्टर"
+
+msgid "Worst stock market"
+msgstr "सबसे खराब शेयर बाज़ार"
 
 msgid "XABCD pattern"
 msgstr "XABCD पैटर्न"
@@ -8262,11 +8394,17 @@ msgstr "{0} और"
 msgid "{0} more trades"
 msgstr "{0} और ट्रेड"
 
+msgid "{0} of {1}"
+msgstr "{1} में से {0}"
+
 msgid "{0} per contract"
 msgstr "{0} प्रति कॉन्ट्रैक्ट"
 
 msgid "{0} per order"
 msgstr "{0} प्रति ऑर्डर"
+
+msgid "{0} pts"
+msgstr "{0} अंक"
 
 #, message
 msgid "{0} runs in {took}."

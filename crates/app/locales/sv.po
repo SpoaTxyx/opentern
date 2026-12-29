@@ -176,6 +176,9 @@ msgstr "SMA 50"
 msgid "52-week highs {0} · lows {1}"
 msgstr "52-veckors högsta {0} · lägsta {1}"
 
+msgid "52-week range"
+msgstr "52-veckorsintervall"
+
 msgid "6M return"
 msgstr "Avkastning 6M"
 
@@ -306,6 +309,12 @@ msgstr "Om {0}"
 
 msgid "Above"
 msgstr "Ovanför"
+
+msgid "Above their 200-day average"
+msgstr "Över sitt 200-dagarssnitt"
+
+msgid "Above their 50-day average"
+msgstr "Över sitt 50-dagarssnitt"
 
 msgid "Absolute"
 msgstr "Absolut"
@@ -636,8 +645,17 @@ msgstr "Säljbud"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "Säljbud tillagda (+) eller borttagna (−) de senaste {win}"
 
+msgid "Asset by asset"
+msgstr "Tillgång för tillgång"
+
 msgid "Assets"
 msgstr ""
+
+msgid "At a 52-week high / low"
+msgstr "På 52-veckorshögsta / -lägsta"
+
+msgid "At a glance"
+msgstr "I korthet"
 
 msgid "Athens"
 msgstr "Aten"
@@ -888,6 +906,15 @@ msgstr "Berchtoldsdagen"
 msgid "Berlin"
 msgstr "Berlin"
 
+msgid "Best"
+msgstr "Bäst"
+
+msgid "Best sector"
+msgstr "Bästa sektor"
+
+msgid "Best stock market"
+msgstr "Bästa börs"
+
 msgid "Best: {0}  →  {1} ({2}), {3} trades"
 msgstr "Bäst: {0}  →  {1} ({2}), {3} affärer"
 
@@ -1058,6 +1085,12 @@ msgstr "Avkastning för köp och behåll"
 
 msgid "Buy order filled."
 msgstr "Köpordern utförd."
+
+msgid "By change"
+msgstr "Efter förändring"
+
+msgid "By weight"
+msgstr "Efter vikt"
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1468,6 +1501,9 @@ msgstr "Coinbase har inga {0}-staplar"
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "Coinbase, Kraken, Bitfinex, Gemini, OANDA och egna index har nu månadsdiagram, byggda från deras dagliga staplar."
 
+msgid "Coins"
+msgstr "Mynt"
+
 msgid "Collapse panel"
 msgstr "Fäll ihop panelen"
 
@@ -1598,6 +1634,9 @@ msgstr "Kopierat till {name}."
 msgid "Copied."
 msgstr "Kopierat."
 
+msgid "Copper"
+msgstr "Koppar"
+
 msgid "Coppock Curve"
 msgstr "Coppock-kurva"
 
@@ -1624,6 +1663,9 @@ msgstr "Kopiera ta hem vinst"
 
 msgid "Copy this chart"
 msgstr "Kopiera detta diagram"
+
+msgid "Corn"
+msgstr "Majs"
 
 msgid "Corpus Christi"
 msgstr "Kristi lekamens fest"
@@ -1873,6 +1915,9 @@ msgstr "Valutor"
 msgid "Currency"
 msgstr "Valuta"
 
+msgid "Currency or commodity that moved most"
+msgstr "Valuta eller råvara som rörde sig mest"
+
 msgid "Cursors"
 msgstr "Markörer"
 
@@ -2054,6 +2099,9 @@ msgstr "Tog bort {f}."
 msgid "Delta"
 msgstr ""
 
+msgid "Demo"
+msgstr "Demo"
+
 msgid "Denver"
 msgstr "Denver"
 
@@ -2110,6 +2158,9 @@ msgstr ""
 
 msgid "Diwali Laxmi Pujan"
 msgstr ""
+
+msgid "Dollar index"
+msgstr "Dollarindex"
 
 msgid "Don't save"
 msgstr "Spara inte"
@@ -2483,6 +2534,9 @@ msgstr "Varje symbol i {0}"
 msgid "Every time"
 msgstr "Varje gång"
 
+msgid "Everything"
+msgstr "Allt"
+
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Allt annat importerades, men den här datorn kan inte spara dessa skript: {0}. Byt namn på dem på den andra enheten och exportera igen."
@@ -2841,6 +2895,9 @@ msgstr "Ge en trendlinje, en linje eller en rektangel text med T:et i dess fält
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook och de flesta leverantörer kräver ett applösenord: skapa ett i kontots säkerhetsinställningar."
 
+msgid "Gold"
+msgstr "Guld"
+
 msgid "Good Friday"
 msgstr "Långfredagen"
 
@@ -2930,6 +2987,9 @@ msgstr "Tunga skript fryser inte appen"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
+
+msgid "Held it back most"
+msgstr "Höll emot mest"
 
 msgid "Helsinki"
 msgstr "Helsingfors"
@@ -3065,6 +3125,9 @@ msgstr "Timmar"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "Bostadsprisindex och jämförelser för Spanien och USA, planerat"
+
+msgid "How broad the move is"
+msgstr "Hur bred rörelsen är"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "Hur nära deras dagliga rörelser följde varandra under perioden, från −1 till 1"
@@ -4022,6 +4085,9 @@ msgstr "Medianlängd"
 msgid "Median P&L"
 msgstr "Medianresultat"
 
+msgid "Median change"
+msgstr "Medianförändring"
+
 msgid "Median max drawdown"
 msgstr "Median av största nedgång"
 
@@ -4168,6 +4234,9 @@ msgstr "Flytta uppåt"
 msgid "Moved to {0}."
 msgstr "Flyttat till {0}."
 
+msgid "Movers"
+msgstr "Störst rörelser"
+
 msgid "Moving Average Adaptive"
 msgstr "Adaptivt glidande medelvärde"
 
@@ -4294,6 +4363,9 @@ msgstr "Nationens grundande"
 
 msgid "National Liberation Day"
 msgstr "Nationella befrielsedagen"
+
+msgid "Natural gas"
+msgstr "Naturgas"
 
 msgid "Net P&L"
 msgstr "Nettoresultat"
@@ -5226,6 +5298,9 @@ msgstr "Planerat"
 msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
 msgstr "Planerat: ingen gratis källa är inkopplad ännu, så det finns inget att visa här. Det dyker upp i den här katalogen när det landar."
 
+msgid "Platinum"
+msgstr "Platina"
+
 msgid "Play"
 msgstr "Spela"
 
@@ -5345,6 +5420,9 @@ msgstr "Priser"
 msgid "Prices and position size"
 msgstr "Priser och positionsstorlek"
 
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "Priserna är så fördröjda som varje källa ger dem. Förändringar räknas från sista stängningen före perioden. Räntor rör sig i baspunkter (bp): 100 bp är 1 %."
+
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "När marknaden är stängd hämtas priser var 5:e minut, och Opentern backar när Yahoo begränsar förfrågningar."
 
@@ -5396,6 +5474,9 @@ msgstr "Lila"
 
 msgid "Purple list"
 msgstr "Lila lista"
+
+msgid "Pushed it up most"
+msgstr "Lyfte mest"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Använd bästa indata i diagrammets strategi"
@@ -5495,6 +5576,9 @@ msgstr "Rangordnade efter förändring under perioden"
 
 msgid "Rate Of Change"
 msgstr "Förändringstakt"
+
+msgid "Rates and volatility"
+msgstr "Räntor och volatilitet"
 
 msgid "Ratio avg win / avg loss"
 msgstr "Kvot medelvinst / medelförlust"
@@ -5824,6 +5908,9 @@ msgstr "Högerklicka på prisskalan för att anpassa den efter ljusen, så att e
 msgid "Rises and falls"
 msgstr "Upp- och nedgångar"
 
+msgid "Rising"
+msgstr "Stiger"
+
 msgid "Risk"
 msgstr "Risk"
 
@@ -6112,6 +6199,12 @@ msgstr "Hemlig nyckel"
 msgid "Sections"
 msgstr "Avsnitt"
 
+msgid "Sectors"
+msgstr "Sektorer"
+
+msgid "Sectors, every period"
+msgstr "Sektorer, alla perioder"
+
 msgid "Secure connection failed"
 msgstr "Säker anslutning misslyckades"
 
@@ -6392,6 +6485,9 @@ msgstr "Signaletiketter"
 msgid "Signal line"
 msgstr "Signallinje"
 
+msgid "Silver"
+msgstr "Silver"
+
 msgid "Singapore"
 msgstr ""
 
@@ -6615,6 +6711,9 @@ msgstr "Stokastiskt momentumindex"
 msgid "Stochastic RSI"
 msgstr "Stokastisk RSI"
 
+msgid "Stock markets"
+msgstr "Börser"
+
 msgid "Stockholm"
 msgstr "Stockholm"
 
@@ -6702,6 +6801,9 @@ msgstr "Strategiinställningar: kapital, orderstorlek, courtage, glidning och ma
 msgid "Style"
 msgstr "Stil"
 
+msgid "Summary"
+msgstr "Sammanfattning"
+
 msgid "Summer Bank Holiday"
 msgstr "Brittisk sommarhelgdag"
 
@@ -6779,6 +6881,9 @@ msgstr "Tabell"
 
 msgid "Taipei"
 msgstr ""
+
+msgid "Taiwan"
+msgstr "Taiwan"
 
 msgid "Taiwan Restoration Day"
 msgstr "Taiwans återlämnande"
@@ -7359,6 +7464,18 @@ msgstr "Skriv var som helst"
 msgid "UO"
 msgstr ""
 
+msgid "US 10 years"
+msgstr "USA 10 år"
+
+msgid "US 3 months"
+msgstr "USA 3 månader"
+
+msgid "US 30 years"
+msgstr "USA 30 år"
+
+msgid "US 5 years"
+msgstr "USA 5 år"
+
 msgid "US Markets"
 msgstr "USA-marknader"
 
@@ -7791,6 +7908,9 @@ msgstr "Det som fanns är sparat i mappen för säkerhetskopior."
 msgid "What's new"
 msgstr "Nyheter"
 
+msgid "Wheat"
+msgstr "Vete"
+
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
 
@@ -7892,6 +8012,18 @@ msgstr "Arbetsytor"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "Arbetsytor fungerar som flikar i en webbläsare: var och en har sin egen layout, med sina egna ritningar. En ny börjar tom, och automatisk sparning kan stängas av i layoutmenyn."
+
+msgid "World"
+msgstr "Världen"
+
+msgid "Worst"
+msgstr "Sämst"
+
+msgid "Worst sector"
+msgstr "Sämsta sektor"
+
+msgid "Worst stock market"
+msgstr "Sämsta börs"
 
 msgid "XABCD pattern"
 msgstr "XABCD-mönster"
@@ -8262,11 +8394,17 @@ msgstr "{0} till"
 msgid "{0} more trades"
 msgstr "{0} affärer till"
 
+msgid "{0} of {1}"
+msgstr "{0} av {1}"
+
 msgid "{0} per contract"
 msgstr "{0} per kontrakt"
 
 msgid "{0} per order"
 msgstr "{0} per order"
+
+msgid "{0} pts"
+msgstr "{0} pe"
 
 #, message
 msgid "{0} runs in {took}."

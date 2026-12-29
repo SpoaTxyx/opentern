@@ -57,6 +57,7 @@ pub mod transform;
 pub mod treasury;
 pub mod twelvedata;
 pub mod upstox;
+pub mod world;
 pub mod yahoo;
 
 pub use creds::Credentials;

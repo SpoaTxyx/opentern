@@ -411,14 +411,29 @@ impl App {
         }
 
         // While working inside a block, its doors stay beside the
-        // screen in a collapsible side menu.
-        if let Some(block) = self.home.working_block() {
+        // screen, until it's hidden (`side_menu_toggle` brings it back).
+        let sk = motion::toggle(
+            ui.ctx(),
+            Id::new("side-menu-open"),
+            self.home.side_open,
+            motion::STANDARD,
+        );
+        if let Some(block) = self.home.working_block().filter(|_| sk > 0.001) {
             egui::Panel::left("home-side-menu")
-                .exact_size(crate::home::side_width(self.home.side_open))
+                .exact_size(crate::home::SIDE_W * sk)
                 .resizable(false)
                 .show_separator_line(false)
                 .frame(crate::home::side_frame(&t))
-                .show(ui, |ui| self.home_side_menu(ui, &t, block));
+                .show(ui, |ui| {
+                    ui.set_opacity(sk);
+                    // At full width while it slides, as the toolbar.
+                    let r = ui.max_rect();
+                    let wd = crate::home::SIDE_W - 16.0;
+                    let full = Rect::from_min_size(pos2(r.right() - wd, r.top()), vec2(wd, r.height()));
+                    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(full));
+                    child.set_clip_rect(r.intersect(ui.clip_rect()));
+                    self.home_side_menu(&mut child, &t, block)
+                });
         }
 
         egui::CentralPanel::no_frame()
@@ -445,7 +460,7 @@ impl App {
                 } else if self.settings.is_some() {
                     self.settings_page(ui, &t);
                 } else if ov {
-                    self.research_page(ui, &t);
+                    self.research_area(ui, &t);
                 } else {
                     self.chart_grid(ui, &t)
                 }
@@ -717,6 +732,7 @@ impl App {
                 // The mode selector: Research / Charts, sharing the
                 // symbol, watchlists and layout underneath.
                 let mode = self.mode();
+                self.side_menu_toggle(ui, t);
                 let mut drawn_modes = Vec::new();
                 for m in Mode::ALL {
                     let resp = w::bar_toggle(

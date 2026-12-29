@@ -205,6 +205,7 @@ const NAMES: &[(&str, &str)] = &[
     ("series/src/study.rs", "name"),
     ("data/src/overview.rs", "label"),
     ("data/src/sources.rs", "label"),
+    ("data/src/world.rs", "label"),
     ("data/src/overview.rs", "universe"),
     ("core/src/calendar.rs", "name"),
     ("core/src/calendar.rs", "label"),

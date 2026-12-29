@@ -1385,7 +1385,7 @@ fn binance_pair(base: &str) -> Symbol {
 
 /// Daily Binance closes per pair, kept an hour (the map refreshes far
 /// more often than a daily close changes).
-fn binance_closes(pairs: &[String]) -> HashMap<String, (Vec<i64>, Vec<f64>)> {
+pub(crate) fn binance_closes(pairs: &[String]) -> HashMap<String, (Vec<i64>, Vec<f64>)> {
     type Kept = HashMap<String, (i64, Vec<i64>, Vec<f64>)>;
     static KEPT: Mutex<Option<Kept>> = Mutex::new(None);
     let now = provider::now_ms();
@@ -1671,7 +1671,7 @@ fn hash(s: &str) -> u64 {
 }
 
 /// A steady number in [0, 1) from a key.
-fn unit(s: &str, salt: u64) -> f64 {
+pub(crate) fn unit(s: &str, salt: u64) -> f64 {
     let h = hash(s) ^ salt.wrapping_mul(0x9E3779B97F4A7C15);
     let h = h ^ (h >> 31);
     (h.wrapping_mul(0xBF58476D1CE4E5B9) >> 11) as f64 / (1u64 << 53) as f64

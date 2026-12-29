@@ -545,6 +545,23 @@ fn draw(
     }
 }
 
+/// One chart inside a card of another page, drawn as All draws its cards;
+/// a click on an item gives its key.
+pub(crate) fn on_card(
+    ui: &mut Ui,
+    t: &Theme,
+    set: &Set,
+    chart: Chart,
+    period: Period,
+    st: &mut ChartState,
+    rect: Rect,
+) -> Option<String> {
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("analysis-preview"), true));
+    let out = draw(ui, t, set, chart, period, st, rect);
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new("analysis-preview"), false));
+    out
+}
+
 /// While All draws its cards: charts drop their legends and pickers, keep
 /// to what fits, and leave clicks to the card.
 fn preview(ui: &Ui) -> bool {
@@ -680,11 +697,11 @@ fn entrance(ui: &Ui, what: impl std::hash::Hash + std::fmt::Debug) -> f32 {
     ))
 }
 
-fn pct(v: f64) -> String {
+pub(crate) fn pct(v: f64) -> String {
     crate::format::signed_pct(v)
 }
 
-fn up_down(t: &Theme, v: f64) -> Color32 {
+pub(crate) fn up_down(t: &Theme, v: f64) -> Color32 {
     if !v.is_finite() {
         t.text2
     } else if v >= 0.0 {

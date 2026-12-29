@@ -1511,14 +1511,19 @@ mod tests {
             d.screen = vec2(1000.0, 640.0);
             d.app.layout.overview = true;
             d.app.overview.chart = chart;
+            d.app.research.page = if chart.is_some() {
+                crate::research::Page::Charts
+            } else {
+                crate::research::Page::Map
+            };
             for _ in 0..5 {
                 d.frame(vec![]);
             }
             let all = d.all_texts();
             let at = |name: &str| all.iter().filter(|(t, _)| t == name).map(|x| x.1).collect::<Vec<_>>();
-            let picker = if chart.is_some() { "Leaders" } else { "Charts" };
-            let heads: Vec<Rect> = ["US Markets", picker]
+            let heads: Vec<Rect> = ["US Markets"]
                 .iter()
+                .chain(chart.is_some().then_some(&"Leaders"))
                 .map(|n| *at(n).first().unwrap_or_else(|| panic!("{n} not drawn: {all:?}")))
                 .collect();
             // The period buttons on the same row.
@@ -1555,6 +1560,8 @@ mod tests {
         assert!(d.app.layout.overview);
         assert_eq!(d.app.mode(), crate::shell::Mode::Research);
         d.wait(|a| a.overview.boards.contains_key(&Market::Us));
+        d.app.research.page = crate::research::Page::Map;
+        d.frame(vec![]);
         d.frame(vec![]);
         let tiles = d.app.overview.drawn.borrow().tiles.clone();
         assert!(tiles.len() > 400, "{} tiles", tiles.len());
@@ -1640,8 +1647,144 @@ mod tests {
             }
         }
         d.frame(vec![]);
+        // Esc: back to the summary, then out.
+        d.key(Key::Escape, Modifiers::NONE);
+        assert!(d.app.layout.overview);
+        assert_eq!(d.app.research.page, crate::research::Page::Front);
         d.key(Key::Escape, Modifiers::NONE);
         assert!(!d.app.layout.overview);
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn research_opens_on_the_summary_and_leads_everywhere() {
+        use crate::research::Page;
+        use opentern_data::overview::Market;
+        let mut d = Driver::new("research-front");
+        d.app.set_overview(true);
+        assert_eq!(d.app.research.page, Page::Front);
+        d.wait(|a| a.overview.boards.contains_key(&Market::Us) && a.front.world.is_some());
+        for _ in 0..3 {
+            d.frame(vec![]);
+        }
+        let at = |d: &Driver, key: &str| {
+            let f = &d.app.front.drawn;
+            f.iter().find(|x| x.0.starts_with(key)).map(|x| x.1)
+        };
+        let tab = |d: &mut Driver, name: &str| {
+            let r = d.text_rect(name).unwrap_or_else(|| panic!("the {name} tab"));
+            d.click(r.center());
+            d.frame(vec![]);
+        };
+        assert!(d.app.front.drawn.iter().filter(|x| x.0.starts_with("tile:")).count() >= 10);
+        // The best sector's fact opens its stocks.
+        let r = at(&d, "fact:Best sector").expect("the fact");
+        d.click(r.center());
+        d.frame(vec![]);
+        assert_eq!(d.app.research.page, Page::Table);
+        let sector = d.app.overview.sector.clone().expect("zoomed");
+        let rows = d.app.front.drawn.iter().filter(|x| x.0.starts_with("row:")).count();
+        assert!(rows > 5, "{rows} rows");
+        // Esc: all sectors, then the summary.
+        d.key(Key::Escape, Modifiers::NONE);
+        assert!(d.app.overview.sector.is_none());
+        d.frame(vec![]);
+        // A heading sorts: the best sector of the day comes first.
+        let r = at(&d, "head:1D").expect("the heading");
+        d.click(r.center());
+        d.frame(vec![]);
+        assert_eq!(at(&d, "row:"), at(&d, &format!("row:{sector}")));
+        d.key(Key::Escape, Modifiers::NONE);
+        assert_eq!(d.app.research.page, Page::Front);
+        // The world: every kind, one kind, and a click opens the chart.
+        tab(&mut d, "World");
+        assert_eq!(d.app.research.page, Page::World);
+        d.app.front.class = Some(opentern_data::world::Class::Commodities);
+        d.frame(vec![]);
+        d.frame(vec![]);
+        assert!(at(&d, "row:SP:SPX").is_none());
+        for c in [crate::analysis::Chart::All, crate::analysis::Chart::Correlation] {
+            d.app.front.chart = Some(c);
+            d.frame(vec![]);
+            d.frame(vec![]);
+        }
+        d.app.front.chart = None;
+        d.frame(vec![]);
+        d.frame(vec![]);
+        let r = at(&d, "row:COMEX:GC1!").expect("gold's row");
+        d.click(r.center());
+        assert_eq!(d.app.mode(), crate::shell::Mode::Charts);
+        assert_eq!(d.app.chart.symbol.id, "COMEX:GC1!");
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn research_pages_fit_the_smallest_window() {
+        use crate::research::Page;
+        let mut d = Driver::new("research-small");
+        d.screen = vec2(1000.0, 640.0);
+        let doors = crate::home::options(crate::home::Block::Markets);
+        d.app.open_home_option(crate::home::Block::Markets, &doors[0]);
+        d.wait(|a| !a.overview.boards.is_empty() && a.front.world.is_some());
+        for page in Page::ALL {
+            d.app.research.page = page;
+            for _ in 0..4 {
+                d.frame(vec![]);
+            }
+            // The menu on the left, the lists on the right: every tab and
+            // whatever a click opens stays between them.
+            for p in Page::ALL {
+                assert!(d.text_rect(p.title()).is_some(), "{page:?}: no {} tab", p.title());
+            }
+            for (key, r) in &d.app.front.drawn {
+                assert!(r.left() >= 200.0 && r.right() <= 1000.0, "{page:?}: {key} at {r:?}");
+            }
+        }
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
+    fn the_side_menu_hides_whole_and_comes_back() {
+        let mut d = Driver::new("side-menu");
+        let doors = crate::home::options(crate::home::Block::Markets);
+        d.app.open_home_option(crate::home::Block::Markets, &doors[0]);
+        d.frame(vec![]);
+        d.frame(vec![]);
+        // The drawing toolbar slides away first.
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        let titles = d.text_rects("Markets");
+        let title = *titles
+            .iter()
+            .find(|r| r.left() < crate::home::SIDE_W)
+            .expect("the title");
+        // The button that hides it is inside the panel, beside the title.
+        let hide = d.text_rects(crate::icons::ph::CARET_DOUBLE_LEFT);
+        let hide = *hide
+            .iter()
+            .find(|r| (r.center().y - title.center().y).abs() < 6.0)
+            .expect("the button");
+        assert!(
+            hide.right() < crate::home::SIDE_W && hide.left() > title.right(),
+            "{hide:?} {title:?}"
+        );
+        d.click(hide.center());
+        assert!(!d.app.home.side_open);
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        assert!(d.text_rect("Currencies").is_none(), "gone whole");
+        // Remembered, and the button above brings it back.
+        let nav = crate::home::HomeNav::default().with_side(&d.app.store);
+        assert!(!nav.side_open);
+        let show = d.text_rect(crate::icons::ph::SIDEBAR_SIMPLE).expect("the way back");
+        d.click(show.center());
+        assert!(d.app.home.side_open);
+        for _ in 0..60 {
+            d.frame(vec![]);
+        }
+        assert!(d.text_rect("Currencies").is_some());
         assert_eq!(d.app.panics, 0);
     }
 

@@ -102,6 +102,10 @@ pub enum Request {
         market: crate::overview::Market,
         keys: Vec<String>,
     },
+    /// The world board: indices, rates, currencies, commodities, coins.
+    World {
+        seq: u64,
+    },
     /// A perpetual future's funding rate (`….P` symbols).
     Funding {
         symbol: Symbol,
@@ -195,6 +199,11 @@ pub enum Event {
         seq: u64,
         market: crate::overview::Market,
         result: Result<HashMap<String, crate::overview::Price>, String>,
+    },
+    /// The answer to a `Request::World`.
+    World {
+        seq: u64,
+        result: Result<crate::world::World, String>,
     },
     /// Part of the answer to a `Request::Peek`: (id, last, previous close).
     Peek {
@@ -385,6 +394,13 @@ fn manager(dir: PathBuf, demo: bool, rx: Receiver<Request>, out: Out) {
                 let _ = std::thread::Builder::new().name("data-overview".into()).spawn(move || {
                     let result = crate::overview::prices(market, &keys, demo).map_err(|e| e.to_string());
                     out.send(Event::OverviewPrices { seq, market, result });
+                });
+            }
+            Request::World { seq } => {
+                let out = out.clone();
+                let _ = std::thread::Builder::new().name("data-world".into()).spawn(move || {
+                    let result = crate::world::world(demo).map_err(|e| e.to_string());
+                    out.send(Event::World { seq, result });
                 });
             }
             Request::News { seq, symbol } => {

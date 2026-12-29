@@ -14,10 +14,12 @@ use crate::app::App;
 use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
+use crate::research::Page;
 use crate::shell::{Mode, Tab, Widget};
 use crate::theme::{self, Theme};
 use crate::widgets as w;
 use egui::{Align, Align2, CornerRadius, Layout, Margin, Sense, Stroke, Ui, pos2, vec2};
+use opentern_data::world::Class;
 
 /// One of the four top-level blocks of the directory.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -100,6 +102,8 @@ enum Dest {
     ResearchUs,
     ResearchCrypto,
     Research,
+    /// The world board, on one kind of market.
+    World(Class),
     Providers,
     Indicators,
     Formula,
@@ -153,7 +157,7 @@ const MARKETS: &[OptionDef] = &[
         desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
         icon: ph::CURRENCY_DOLLAR,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::World(Class::Currencies),
     },
     OptionDef {
         id: "commodities",
@@ -163,7 +167,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::DIAMOND,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::World(Class::Commodities),
     },
     OptionDef {
         id: "options",
@@ -298,11 +302,13 @@ pub enum View {
     Working { block: Option<Block>, id: &'static str },
 }
 
+const SIDE_KEY: &str = "side_menu";
+
 /// The directory's navigation state for this launch.
 #[derive(Clone, Copy, Debug)]
 pub struct HomeNav {
     pub view: View,
-    /// The working side menu is expanded (else a slim icon strip).
+    /// The working side menu shows (kept between launches).
     pub side_open: bool,
 }
 
@@ -326,6 +332,12 @@ impl HomeNav {
             };
         }
         nav
+    }
+
+    /// The side menu as it was left.
+    pub fn with_side(mut self, store: &opentern_core::Store) -> HomeNav {
+        self.side_open = store.value(SIDE_KEY).as_deref() != Some("0");
+        self
     }
 
     /// The full-page directory (Home or a block) has the screen.
@@ -442,14 +454,25 @@ impl App {
             Dest::ResearchUs => {
                 self.overview.market = opentern_data::overview::Market::Us;
                 self.overview.sector = None;
+                self.research.page = Page::Front;
                 self.set_mode(Mode::Research);
             }
             Dest::ResearchCrypto => {
                 self.overview.market = opentern_data::overview::Market::Crypto;
                 self.overview.sector = None;
+                self.research.page = Page::Front;
                 self.set_mode(Mode::Research);
             }
-            Dest::Research => self.set_mode(Mode::Research),
+            Dest::Research => {
+                self.research.page = Page::Map;
+                self.set_mode(Mode::Research);
+            }
+            Dest::World(class) => {
+                self.front.class = Some(class);
+                self.front.chart = None;
+                self.research.page = Page::World;
+                self.set_mode(Mode::Research);
+            }
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -720,11 +743,32 @@ impl App {
         });
     }
 
+    pub(crate) fn set_side_menu(&mut self, open: bool) {
+        self.home.side_open = open;
+        let _ = self.store.set_value(SIDE_KEY, if open { "1" } else { "0" });
+    }
+
+    /// Brings a hidden side menu back (and hides it), where the section
+    /// has one.
+    pub(crate) fn side_menu_toggle(&mut self, ui: &mut Ui, t: &Theme) {
+        if self.home.working_block().is_none() || self.home.is_menu() {
+            return;
+        }
+        let open = self.home.side_open;
+        let tip = if open {
+            tr("Hide this menu")
+        } else {
+            tr("Show this menu")
+        };
+        if w::bar_toggle(ui, t, Some(ph::SIDEBAR_SIMPLE), "", tip, open).clicked() {
+            self.set_side_menu(!open);
+        }
+    }
+
     /// The working side menu: the block's doors beside the screen, so
     /// switching doors never means going back through the directory.
-    /// Collapses to an icon strip, and Home is always one click away.
+    /// It hides whole, and Home is always one click away.
     pub(crate) fn home_side_menu(&mut self, ui: &mut Ui, t: &Theme, block: Block) {
-        let open = self.home.side_open;
         let current = match self.home.view {
             View::Working { id, .. } => id,
             _ => "",
@@ -732,37 +776,32 @@ impl App {
         ui.spacing_mut().item_spacing.y = 2.0;
         // Header: Home, the block's name, and the collapse toggle.
         ui.horizontal(|ui| {
-            if side_button(ui, t, ph::SQUARES_FOUR, open.then_some(tr("Home")), false)
+            // An icon alone: with its name it took the whole row, and the
+            // title and the button to hide the menu fell off the panel.
+            if side_button(ui, t, ph::SQUARES_FOUR, None, false)
                 .on_hover_text(tr("Home"))
                 .clicked()
             {
                 self.home.go_home();
             }
-            if open {
-                ui.label(
-                    egui::RichText::new(tr(block.title()))
-                        .font(theme::semibold(13.5))
-                        .color(t.text),
-                );
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if side_button(ui, t, ph::CARET_DOUBLE_LEFT, None, false)
-                        .on_hover_text(tr("Hide this menu"))
-                        .clicked()
-                    {
-                        self.home.side_open = false;
-                    }
-                });
-            } else if side_button(ui, t, ph::CARET_DOUBLE_RIGHT, None, false)
-                .on_hover_text(tr("Show this menu"))
-                .clicked()
-            {
-                self.home.side_open = true;
-            }
+            ui.label(
+                egui::RichText::new(tr(block.title()))
+                    .font(theme::semibold(13.5))
+                    .color(t.text),
+            );
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if side_button(ui, t, ph::CARET_DOUBLE_LEFT, None, false)
+                    .on_hover_text(tr("Hide this menu"))
+                    .clicked()
+                {
+                    self.set_side_menu(false);
+                }
+            });
         });
         ui.add_space(6.0);
         let mut picked = None;
         for opt in options(block) {
-            let label = open.then_some(tr(opt.title));
+            let label = Some(tr(opt.title));
             let resp = side_button(ui, t, opt.icon, label, opt.id == current);
             if resp.on_hover_text(tr(opt.title)).clicked() && opt.id != current {
                 picked = Some(opt);
@@ -773,15 +812,13 @@ impl App {
         }
         // The other blocks, one click away without going Home first.
         ui.add_space(10.0);
-        if open {
-            ui.label(egui::RichText::new(tr("Sections")).color(t.text3).size(11.0));
-        }
+        ui.label(egui::RichText::new(tr("Sections")).color(t.text3).size(11.0));
         let mut section = None;
         for b in Block::ALL {
             if b == block {
                 continue;
             }
-            let label = open.then_some(tr(b.title()));
+            let label = Some(tr(b.title()));
             if side_button(ui, t, b.icon(), label, false)
                 .on_hover_text(tr(b.title()))
                 .clicked()
@@ -897,10 +934,8 @@ fn card_grid<K>(
     }
 }
 
-/// The side menu's width, expanded or as an icon strip.
-pub fn side_width(open: bool) -> f32 {
-    if open { 212.0 } else { 48.0 }
-}
+/// The side menu's width.
+pub const SIDE_W: f32 = 212.0;
 
 /// The frame the side menu panel sits in.
 pub fn side_frame(t: &Theme) -> egui::Frame {
@@ -954,7 +989,7 @@ mod tests {
         // screen behind it, not the planned placeholder.
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
-        assert_eq!(commodities.dest, Dest::Research);
+        assert_eq!(commodities.dest, Dest::World(Class::Commodities));
         // Options/derivatives are partial now (DVOL,
         // CryptoQuant Basic, COT): a real screen behind them.
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);

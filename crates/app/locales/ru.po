@@ -176,6 +176,9 @@ msgstr "SMA 50"
 msgid "52-week highs {0} · lows {1}"
 msgstr "максимумы 52 недель {0} · минимумы {1}"
 
+msgid "52-week range"
+msgstr "Диапазон за 52 недели"
+
 msgid "6M return"
 msgstr "Доходность 6М"
 
@@ -306,6 +309,12 @@ msgstr "О {0}"
 
 msgid "Above"
 msgstr "Над линией"
+
+msgid "Above their 200-day average"
+msgstr "Выше 200-дневной средней"
+
+msgid "Above their 50-day average"
+msgstr "Выше 50-дневной средней"
 
 msgid "Absolute"
 msgstr "Абсолютное"
@@ -636,8 +645,17 @@ msgstr "Аски"
 msgid "Asks added (+) or pulled (−) in the last {win}"
 msgstr "Аски, добавленные (+) или снятые (−) за последние {win}"
 
+msgid "Asset by asset"
+msgstr "По активам"
+
 msgid "Assets"
 msgstr ""
+
+msgid "At a 52-week high / low"
+msgstr "На максимуме / минимуме за 52 недели"
+
+msgid "At a glance"
+msgstr "Коротко"
 
 msgid "Athens"
 msgstr "Афины"
@@ -888,6 +906,15 @@ msgstr "День Берхтольда"
 msgid "Berlin"
 msgstr "Берлин"
 
+msgid "Best"
+msgstr "Лучший"
+
+msgid "Best sector"
+msgstr "Лучший сектор"
+
+msgid "Best stock market"
+msgstr "Лучшая биржа"
+
 msgid "Best: {0}  →  {1} ({2}), {3} trades"
 msgstr "Лучший: {0}  →  {1} ({2}), сделок: {3}"
 
@@ -1058,6 +1085,12 @@ msgstr "Доходность «купить и держать»"
 
 msgid "Buy order filled."
 msgstr "Заявка на покупку исполнена."
+
+msgid "By change"
+msgstr "По изменению"
+
+msgid "By weight"
+msgstr "По весу"
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1468,6 +1501,9 @@ msgstr "У Coinbase нет баров {0}"
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "У Coinbase, Kraken, Bitfinex, Gemini, OANDA и своих индексов теперь есть месячные графики, построенные из дневных баров."
 
+msgid "Coins"
+msgstr "Монеты"
+
 msgid "Collapse panel"
 msgstr "Свернуть панель"
 
@@ -1598,6 +1634,9 @@ msgstr "Скопировано в {name}."
 msgid "Copied."
 msgstr "Скопировано."
 
+msgid "Copper"
+msgstr "Медь"
+
 msgid "Coppock Curve"
 msgstr "Кривая Коппока"
 
@@ -1624,6 +1663,9 @@ msgstr "Копировать тейк-профит"
 
 msgid "Copy this chart"
 msgstr "Копировать этот график"
+
+msgid "Corn"
+msgstr "Кукуруза"
 
 msgid "Corpus Christi"
 msgstr "Праздник Тела Христова"
@@ -1873,6 +1915,9 @@ msgstr "Валюты"
 msgid "Currency"
 msgstr "Валюта"
 
+msgid "Currency or commodity that moved most"
+msgstr "Валюта или товар с самым большим движением"
+
 msgid "Cursors"
 msgstr "Курсоры"
 
@@ -2054,6 +2099,9 @@ msgstr "{f}: удалено."
 msgid "Delta"
 msgstr "Дельта"
 
+msgid "Demo"
+msgstr "Демо"
+
 msgid "Denver"
 msgstr "Денвер"
 
@@ -2110,6 +2158,9 @@ msgstr ""
 
 msgid "Diwali Laxmi Pujan"
 msgstr ""
+
+msgid "Dollar index"
+msgstr "Индекс доллара"
 
 msgid "Don't save"
 msgstr "Не сохранять"
@@ -2483,6 +2534,9 @@ msgstr "Каждый символ в {0}"
 msgid "Every time"
 msgstr "Каждый раз"
 
+msgid "Everything"
+msgstr "Всё"
+
 #, message
 msgid "Everything else came in, but this computer can't save these scripts: {0}. Rename them on the other device and export again."
 msgstr "Остальное импортировано, но этот компьютер не может сохранить эти скрипты: {0}. Переименуйте их на другом устройстве и экспортируйте снова."
@@ -2841,6 +2895,9 @@ msgstr "Добавьте текст к линии тренда, линии ил�
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook и большинство служб требуют пароль приложения: создайте его в настройках безопасности своей учётной записи."
 
+msgid "Gold"
+msgstr "Золото"
+
 msgid "Good Friday"
 msgstr "Страстная пятница"
 
@@ -2930,6 +2987,9 @@ msgstr "Тяжёлые скрипты больше не замораживают
 
 msgid "Heikin Ashi"
 msgstr "Хейкен-Аши"
+
+msgid "Held it back most"
+msgstr "Сильнее всего тянул вниз"
 
 msgid "Helsinki"
 msgstr "Хельсинки"
@@ -3065,6 +3125,9 @@ msgstr "Часы"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "Индексы цен на жильё и аналоги для Испании и США, запланировано"
+
+msgid "How broad the move is"
+msgstr "Насколько широко движение"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "Насколько согласованно шли их дневные движения за период, от −1 до 1"
@@ -4022,6 +4085,9 @@ msgstr "Длина медианы"
 msgid "Median P&L"
 msgstr "Медианная P&L"
 
+msgid "Median change"
+msgstr "Медианное изменение"
+
 msgid "Median max drawdown"
 msgstr "Медианная макс. просадка"
 
@@ -4168,6 +4234,9 @@ msgstr "Переместить вверх"
 msgid "Moved to {0}."
 msgstr "Перемещено в {0}."
 
+msgid "Movers"
+msgstr "Лидеры движения"
+
 msgid "Moving Average Adaptive"
 msgstr "Адаптивная скользящая средняя"
 
@@ -4294,6 +4363,9 @@ msgstr "День основания государства"
 
 msgid "National Liberation Day"
 msgstr "День национального освобождения"
+
+msgid "Natural gas"
+msgstr "Природный газ"
 
 msgid "Net P&L"
 msgstr "Чистая P&L"
@@ -5226,6 +5298,9 @@ msgstr "Запланировано"
 msgid "Planned: no free source is wired in yet, so there is nothing to show here. It will appear in this directory when it lands."
 msgstr "Запланировано: бесплатный источник ещё не подключён, поэтому здесь нечего показать. Появится в этом каталоге, когда будет готово."
 
+msgid "Platinum"
+msgstr "Платина"
+
 msgid "Play"
 msgstr "Воспроизвести"
 
@@ -5345,6 +5420,9 @@ msgstr "Цены"
 msgid "Prices and position size"
 msgstr "Цены и размер позиции"
 
+msgid "Prices are as delayed as each source gives them. Changes run from the last close before the period began. Yields move in basis points (bp): 100 bp is 1%."
+msgstr "Цены приходят с задержкой своего источника. Изменения считаются от последнего закрытия перед началом периода. Доходности меняются в базисных пунктах (б. п.): 100 б. п. — это 1 %."
+
 msgid "Prices are asked for every 5 minutes while a market is closed, and Opentern backs off when Yahoo limits requests."
 msgstr "Пока рынок закрыт, цены запрашиваются раз в 5 минут, а когда Yahoo ограничивает запросы, Opentern делает паузу."
 
@@ -5396,6 +5474,9 @@ msgstr "Фиолетовый"
 
 msgid "Purple list"
 msgstr "Фиолетовый список"
+
+msgid "Pushed it up most"
+msgstr "Сильнее всего тянул вверх"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Применить лучшие параметры к стратегии на графике"
@@ -5495,6 +5576,9 @@ msgstr "По изменению за период"
 
 msgid "Rate Of Change"
 msgstr "Скорость изменения"
+
+msgid "Rates and volatility"
+msgstr "Ставки и волатильность"
 
 msgid "Ratio avg win / avg loss"
 msgstr "Средняя прибыль / средний убыток"
@@ -5824,6 +5908,9 @@ msgstr "Щёлкните правой кнопкой по шкале цен, ч�
 msgid "Rises and falls"
 msgstr "Рост и падение"
 
+msgid "Rising"
+msgstr "Растут"
+
 msgid "Risk"
 msgstr "Риск"
 
@@ -6112,6 +6199,12 @@ msgstr "Секретный ключ"
 msgid "Sections"
 msgstr "Разделы"
 
+msgid "Sectors"
+msgstr "Секторы"
+
+msgid "Sectors, every period"
+msgstr "Секторы, все периоды"
+
 msgid "Secure connection failed"
 msgstr "Ошибка защищённого соединения"
 
@@ -6392,6 +6485,9 @@ msgstr "Метки сигналов"
 msgid "Signal line"
 msgstr "Сигнальная линия"
 
+msgid "Silver"
+msgstr "Серебро"
+
 msgid "Singapore"
 msgstr "Сингапур"
 
@@ -6615,6 +6711,9 @@ msgstr "Стохастический индекс импульса"
 msgid "Stochastic RSI"
 msgstr "Стохастический RSI"
 
+msgid "Stock markets"
+msgstr "Фондовые рынки"
+
 msgid "Stockholm"
 msgstr "Стокгольм"
 
@@ -6702,6 +6801,9 @@ msgstr "Настройки стратегии: капитал, размер за
 msgid "Style"
 msgstr "Стиль"
 
+msgid "Summary"
+msgstr "Сводка"
+
 msgid "Summer Bank Holiday"
 msgstr "Летний банковский выходной"
 
@@ -6779,6 +6881,9 @@ msgstr "Таблица"
 
 msgid "Taipei"
 msgstr "Тайбэй"
+
+msgid "Taiwan"
+msgstr "Тайвань"
 
 msgid "Taiwan Restoration Day"
 msgstr "День возвращения Тайваня"
@@ -7359,6 +7464,18 @@ msgstr "Печатайте где угодно"
 msgid "UO"
 msgstr ""
 
+msgid "US 10 years"
+msgstr "США 10 лет"
+
+msgid "US 3 months"
+msgstr "США 3 месяца"
+
+msgid "US 30 years"
+msgstr "США 30 лет"
+
+msgid "US 5 years"
+msgstr "США 5 лет"
+
 msgid "US Markets"
 msgstr "Рынки США"
 
@@ -7791,6 +7908,9 @@ msgstr "Прежние данные сохранены в папке резер�
 msgid "What's new"
 msgstr "Что нового"
 
+msgid "Wheat"
+msgstr "Пшеница"
+
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
 
@@ -7892,6 +8012,18 @@ msgstr "Рабочие области"
 
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "Рабочие области работают как вкладки браузера: у каждой свой макет со своими рисунками. Новая начинается с чистого листа, а автосохранение можно выключить в меню макетов."
+
+msgid "World"
+msgstr "Мир"
+
+msgid "Worst"
+msgstr "Худший"
+
+msgid "Worst sector"
+msgstr "Худший сектор"
+
+msgid "Worst stock market"
+msgstr "Худшая биржа"
 
 msgid "XABCD pattern"
 msgstr "Паттерн XABCD"
@@ -8262,11 +8394,17 @@ msgstr "ещё {0}"
 msgid "{0} more trades"
 msgstr "Ещё сделок: {0}"
 
+msgid "{0} of {1}"
+msgstr "{0} из {1}"
+
 msgid "{0} per contract"
 msgstr "{0} за контракт"
 
 msgid "{0} per order"
 msgstr "{0} за заявку"
+
+msgid "{0} pts"
+msgstr "{0} п. п."
 
 #, message
 msgid "{0} runs in {took}."
