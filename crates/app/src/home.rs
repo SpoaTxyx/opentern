@@ -16,6 +16,7 @@ use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
 use crate::research::Page;
 use crate::research::company_page::View as CompanyView;
+use crate::research::relate_page::Mode as RelateMode;
 use crate::research::specs::Board;
 use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
@@ -533,6 +534,10 @@ impl App {
                 self.research.board = b;
                 self.follow(Link::Research(crate::research::Page::Macro));
             }
+            Link::Relate(m) => {
+                self.research.relate.mode = m;
+                self.follow(Link::Research(crate::research::Page::Relate));
+            }
             Link::Company(v) => {
                 self.research.company.view = v;
                 self.follow(Link::Research(crate::research::Page::Company));
@@ -615,7 +620,12 @@ impl App {
                 title: tr("Analysis"),
                 icon: ph::FUNCTION,
                 head: None,
-                rows: pages(Topic::Analysis).collect(),
+                rows: pages(Topic::Analysis)
+                    .chain([
+                        (tr("Correlations").to_string(), Link::Relate(RelateMode::Together)),
+                        (tr("What came next").to_string(), Link::Relate(RelateMode::After)),
+                    ])
+                    .collect(),
             },
             LinkGroup {
                 title: tr("Markets"),
@@ -877,7 +887,8 @@ enum Topic {
     Companies,
     Economy,
     Analysis,
-    /// Listed by its own parts instead (Macro's boards, Company's tabs).
+    /// Listed by its own parts instead (Macro's boards, the tabs of
+    /// Company and Relationships).
     Parts,
 }
 
@@ -886,10 +897,10 @@ impl Topic {
         use crate::research::Page as P;
         match p {
             P::Front | P::World | P::Table | P::Map | P::Charts | P::Calendar | P::News => Topic::Today,
-            P::Macro | P::Company => Topic::Parts,
+            P::Macro | P::Company | P::Relate => Topic::Parts,
             P::Rounds => Topic::Companies,
             P::Curve => Topic::Economy,
-            P::Portfolio | P::Options | P::Relate => Topic::Analysis,
+            P::Portfolio | P::Options => Topic::Analysis,
         }
     }
 }
@@ -902,6 +913,7 @@ enum Link {
     Research(crate::research::Page),
     Board(Board),
     Company(CompanyView),
+    Relate(RelateMode),
     Door(Block, &'static OptionDef),
     Workspace(usize),
     NewWorkspace,

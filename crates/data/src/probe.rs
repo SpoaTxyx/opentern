@@ -156,6 +156,13 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "ofr-monitors" => How::Ask(
+            |_, _| {
+                crate::ofr::fetch(crate::ofr::Monitor::Funding)
+                    .map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
+            },
+            Some(DAILY),
+        ),
         "usda-psd" => How::Ask(
             |_, _| {
                 crate::psd::fetch(crate::psd::File::Cotton)

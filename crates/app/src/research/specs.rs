@@ -254,6 +254,36 @@ const US: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Repo and money market funds"),
+        rows: &[
+            pct("STFM:DVP_RATE", nt!("Repo rate, cleared (DVP)")),
+            pct("STFM:GCF_RATE", nt!("Repo rate, dealers (GCF)")),
+            pct("STFM:TRIPARTY_RATE", nt!("Repo rate, tri-party")),
+            big("STFM:DVP_VOLUME", nt!("Repo volume, cleared"), "$", 1.0),
+            big("STFM:GCF_VOLUME", nt!("Repo volume, dealers"), "$", 1.0),
+            big("STFM:TRIPARTY_VOLUME", nt!("Repo volume, tri-party"), "$", 1.0),
+            big("STFM:FAILS_TREASURY", nt!("Treasuries not delivered"), "$", 1.0),
+            big("STFM:MMF_ASSETS", nt!("Money market funds"), "$", 1.0),
+            big("STFM:MMF_TREASURY", nt!("Funds, in Treasuries"), "$", 1.0),
+            big("STFM:MMF_REPO", nt!("Funds, lent in repo"), "$", 1.0),
+        ],
+    },
+    Group {
+        name: nt!("Hedge funds, by quarter"),
+        rows: &[
+            big("HFM:NET_ASSETS", nt!("Net assets"), "$", 1.0),
+            big("HFM:GROSS_ASSETS", nt!("Gross assets"), "$", 1.0),
+            big("HFM:REPO_DEBT", nt!("Borrowed in repo"), "$", 1.0),
+            big("HFM:BROKER_DEBT", nt!("Borrowed from brokers"), "$", 1.0),
+            num("HFM:TOP10_LEVERAGE", nt!("Leverage, ten largest"), 1),
+            big("HFM:TREASURY_SHORT", nt!("Treasuries sold short"), "$", 1.0),
+            pct("HFM:EQUITY_RETURN", nt!("Return, equity")),
+            pct("HFM:MACRO_RETURN", nt!("Return, macro")),
+            pct("HFM:CREDIT_RETURN", nt!("Return, credit")),
+            pct("HFM:MULTI_RETURN", nt!("Return, multi-strategy")),
+        ],
+    },
+    Group {
         name: nt!("Public accounts and trade"),
         rows: &[
             big("FD:DEBT_TOTAL", nt!("Federal debt"), "$", 1.0),

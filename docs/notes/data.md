@@ -1036,6 +1036,22 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## Hedge funds and US short-term funding (`data/src/ofr.rs`)
+
+`HFM:` and `STFM:`, keyless, one request per monitor
+(`history::update_ofr`, thread `ofr-update`). The stress index (`OFR:`) is
+another file, in `risk.rs`.
+
+- `/metadata/mnemonics` lists every code; `/series/multifull?mnemonics=`
+  takes several. The two monitors have their own base (`/v1`, `/hf/v1`).
+- The repo codes end in `-P` (preliminary, up to date) or `-F` (final, half a
+  year behind): the first are used and asked for whole.
+- Some repo series are all null because they can't be disclosed
+  (`REPO-GCF_AR_OO-P`), and the dealers' repo totals (`NYPD-PD_RP_TOT-A`)
+  stopped in 2021. Sponsored repo comes every few weeks: left out.
+- `TRIV1` is tri-party without the Fed, so it doesn't jump with its reverse
+  repo.
+
 ## World harvests (`data/src/psd.rs`)
 
 `PSD:`, keyless, five zips (`history::update_psd`, thread

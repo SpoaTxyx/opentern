@@ -7,14 +7,31 @@
   directivos, a comparar empresas y a la economía de cada zona.
 - **Las ventanas de Investigación, por uso**: las de cada día van
   primero y las demás, en «Más». *Gráficos* se llama ahora
-  *Rendimiento*, para no confundirla con la sección Gráficos.
+  *Rendimiento*, para no confundirla con la sección Gráficos, y
+  *Relacionar*, *Relaciones*.
 
+- **Fondos de cobertura y préstamos a un día**: cuánto tienen, cuánto deben
+  y cuánto ganan los grandes fondos de cobertura de EE. UU. cada trimestre
+  desde 2013; y los tipos y volúmenes diarios de los préstamos con bonos
+  como garantía (repo), los fondos monetarios y los bonos que no se
+  entregan a tiempo. De la Oficina de Investigación Financiera de EE. UU.,
+  sin clave. Están en *Macro* → Estados Unidos y en los gráficos
+  (`HFM:NET_ASSETS`, `STFM:DVP_RATE`).
+- **Avisos de empresas**: la campana de *Empresa* → Directivos te avisa
+  cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
+  sus directivos compran o venden acciones, dicho con palabras
+  corrientes. Solo con el ordenador encendido.
 - **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
   palma, azúcar, café y algodón se produce, se consume y queda en reserva
   cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en
   EE. UU. Del Departamento de Agricultura de EE. UU., sin clave; la campaña
   en curso es su previsión. Están en *Macro* → Mundo y en los gráficos
   (`PSD:WHEAT_STOCKS_USE`, `PSD:US_CORN_GROWN`).
+- **Qué pasó después**: en *Relaciones*, elige algo que ocurra (la bolsa
+  cae un 10 % en un mes, el VIX pasa de 30, la curva se invierte) y un
+  mercado, y verás qué hizo después cada vez: la mediana frente a lo
+  habitual, la peor y la mejor, todas las fechas y si la diferencia
+  puede ser solo azar.
 - **Japón**: el tipo a un día, los rendimientos de su deuda pública de 1 a
   40 años (diarios desde 1974), el yen real, los precios industriales y de
   servicios, la encuesta Tankan, la inflación que esperan sus empresas y el
@@ -26,7 +43,7 @@
   direcciones activas, comisiones y lo que cada red se queda. Datos de
   growthepie, sin clave y desde 2020. Están en *Macro* → Cripto y en los
   gráficos (`GTP:BASE_TX`, `GTP:ETH_FEES`).
-- **Correlaciones**: en Investigación, elige dos series cualesquiera
+- **Relaciones**: en Investigación, elige dos series cualesquiera
   (acciones, monedas, materias primas o datos económicos) y verás si se
   mueven juntas, cuál va delante y cuántos meses, y si eso es más que
   casualidad. Con gráficos de las dos, de la correlación según la

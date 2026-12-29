@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr "3 个月"
+
 msgid "3-month Treasury"
 msgstr "3个月美国国债"
 
@@ -382,6 +385,9 @@ msgstr "52周新高 {0} · 新低 {1}"
 
 msgid "52-week low"
 msgstr "52周新低"
+
+msgid "6 months"
+msgstr "6 个月"
 
 msgid "60 downloads an hour."
 msgstr ""
@@ -649,6 +655,9 @@ msgstr "阿德莱德"
 
 msgid "Adjust prices for dividends"
 msgstr "按股息调整价格"
+
+msgid "After"
+msgstr "之后"
 
 msgid "After drawing"
 msgstr "绘制之后"
@@ -1421,6 +1430,12 @@ msgstr "盘口"
 msgid "Borders"
 msgstr "边框"
 
+msgid "Borrowed from brokers"
+msgstr "向经纪商借款"
+
+msgid "Borrowed in repo"
+msgstr "回购借款"
+
 msgid "Bot token"
 msgstr "机器人令牌"
 
@@ -1571,6 +1586,9 @@ msgstr "按货币"
 
 msgid "By industry"
 msgstr "按行业"
+
+msgid "By luck"
+msgstr "偶然"
 
 msgid "By type"
 msgstr "按类型"
@@ -3445,6 +3463,9 @@ msgstr "高管"
 msgid "Executives"
 msgstr "高管"
 
+msgid "Executives' purchases and sales"
+msgstr "高管买卖"
+
 msgid "Existing home sales"
 msgstr "二手房销售"
 
@@ -3634,6 +3655,9 @@ msgstr "数值"
 
 msgid "Filed {date}: open it on the SEC's site"
 msgstr "{date} 提交：在 SEC 网站打开"
+
+msgid "Filings and executives' trades"
+msgstr "公告和高管交易"
 
 msgid "Fill"
 msgstr "填充"
@@ -4025,6 +4049,9 @@ msgstr "从文件"
 msgid "From a high to the low after it"
 msgstr "从高点到之后的低点"
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr "从条件开始成立的那天算起，且距上一次至少一个月。月度数据大约从公布时算起"
+
 msgid "Frugal companies, Europe"
 msgstr "低投资公司，欧洲"
 
@@ -4067,6 +4094,12 @@ msgstr "基金"
 
 msgid "Funds, daily change"
 msgstr "基金，日变化"
+
+msgid "Funds, in Treasuries"
+msgstr "基金，持有美债"
+
+msgid "Funds, lent in repo"
+msgstr "基金，回购"
 
 msgid "Futures"
 msgstr "期货"
@@ -4189,6 +4222,9 @@ msgstr "网格（所有组合）"
 msgid "Gross"
 msgstr "毛利"
 
+msgid "Gross assets"
+msgstr "总资产"
+
 msgid "Gross loss"
 msgstr "总亏损"
 
@@ -4225,6 +4261,12 @@ msgstr "小时"
 msgid "HV"
 msgstr ""
 
+msgid "Half the times"
+msgstr "半数情况"
+
+msgid "Half the times it did better and half worse"
+msgstr "一半的情况更好，一半更差"
+
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -4260,6 +4302,9 @@ msgstr "热力图"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "繁重的脚本不再卡住应用"
+
+msgid "Hedge funds, by quarter"
+msgstr "对冲基金，按季度"
 
 msgid "Heikin Ashi"
 msgstr "平均 K 线"
@@ -4506,6 +4551,9 @@ msgstr "收益率一年内的波动"
 
 msgid "How often"
 msgstr "频率"
+
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
+msgstr "把同样的日子移到其他日期时，得到同样罕见结果的频率。低于 5% 且至少五次时，中位数以颜色显示"
 
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
 msgstr ""
@@ -4785,6 +4833,9 @@ msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
 msgstr ""
+
+msgid "It hasn't happened in the years there are"
+msgstr "现有年份中没有发生过"
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
 msgstr ""
@@ -5176,6 +5227,9 @@ msgstr "价位格式"
 
 msgid "Leverage"
 msgstr "杠杆"
+
+msgid "Leverage, ten largest"
+msgstr "杠杆，前十大"
 
 msgid "Liabilities"
 msgstr "负债"
@@ -5729,6 +5783,12 @@ msgstr "中位数长度"
 msgid "Median P&L"
 msgstr "盈亏中位数"
 
+msgid "Median a month later"
+msgstr "一个月后的中位数"
+
+msgid "Median a year later"
+msgstr "一年后的中位数"
+
 msgid "Median abroad"
 msgstr "国外中位价"
 
@@ -5857,6 +5917,9 @@ msgstr ""
 
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
+
+msgid "Money market funds"
+msgstr "货币市场基金"
 
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
@@ -6115,6 +6178,9 @@ msgstr "净盈亏（每次运行）"
 
 msgid "Net Volume"
 msgstr "净成交量"
+
+msgid "Net assets"
+msgstr "净资产"
 
 msgid "Net foreign position to GDP"
 msgstr "对外净头寸占GDP"
@@ -6905,9 +6971,6 @@ msgstr "Optimism，交易数"
 
 msgid "Optimize"
 msgstr "优化"
-
-msgid "Options"
-msgstr "期权"
 
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
 msgstr "或显示全部K线：在策略报告中用常规和百分比旁的开关选择。"
@@ -7896,6 +7959,9 @@ msgstr "常规"
 msgid "Rel volume"
 msgstr "相对成交量"
 
+msgid "Relationships"
+msgstr "关系"
+
 msgid "Relative Strength Index"
 msgstr "相对强弱指数 (RSI)"
 
@@ -8014,6 +8080,30 @@ msgstr "替换并重启"
 msgid "Replay"
 msgstr "回放"
 
+msgid "Repo and money market funds"
+msgstr "回购与货币市场基金"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "回购利率，DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "回购利率，GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "回购利率，三方"
+
+msgid "Repo volume, cleared"
+msgstr "回购量，DVP"
+
+msgid "Repo volume, dealers"
+msgstr "回购量，GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "回购量，三方"
+
 msgid "Republic Day"
 msgstr "共和国日"
 
@@ -8112,6 +8202,18 @@ msgstr "净资产收益率"
 
 msgid "Return on initial capital"
 msgstr "初始资金收益率"
+
+msgid "Return, credit"
+msgstr "回报，信贷"
+
+msgid "Return, equity"
+msgstr "回报，股票"
+
+msgid "Return, macro"
+msgstr "回报，宏观"
+
+msgid "Return, multi-strategy"
+msgstr "回报，多策略"
 
 msgid "Returns"
 msgstr "收益"
@@ -9600,6 +9702,9 @@ msgstr "在那里保存后图表会重新加载"
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "取色器新增“自定义”标签：色谱、色相条、hex 和 RGB。"
 
+msgid "The company's filings"
+msgstr "公司公告"
+
 msgid "The curve downloads by itself, no key needed"
 msgstr "曲线自动下载，无需密钥"
 
@@ -9618,6 +9723,9 @@ msgstr "数据服务正在限制请求，{min} 分钟后重试。"
 #, message
 msgid "The data service refused the key. Check it in Settings → Data providers."
 msgstr "数据服务拒绝了密钥。请在 设置 → 数据提供商 中检查。"
+
+msgid "The day"
+msgstr "当天"
 
 msgid "The download came through damaged. Try again."
 msgstr "下载的文件已损坏。请重试。"
@@ -9642,6 +9750,9 @@ msgstr "上次下载失败"
 
 msgid "The last eight quarters. Without investors' names or valuations."
 msgstr ""
+
+msgid "The last time"
+msgstr "上一次"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -9830,6 +9941,12 @@ msgstr "超时"
 msgid "Timeframe"
 msgstr "时间周期"
 
+msgid "Times"
+msgstr "次数"
+
+msgid "Times it happened"
+msgstr "发生次数"
+
 msgid "Timezone"
 msgstr "时区"
 
@@ -9850,6 +9967,9 @@ msgstr "今天"
 
 msgid "Today's weight in the index"
 msgstr "今日在指数中的权重"
+
+msgid "Together"
+msgstr "一起"
 
 msgid "Tokelau"
 msgstr "托克劳"
@@ -9964,6 +10084,12 @@ msgstr "交易数"
 
 msgid "Transport and insurance"
 msgstr "运输与保险"
+
+msgid "Treasuries not delivered"
+msgstr "未交割美债"
+
+msgid "Treasuries sold short"
+msgstr "做空美债"
 
 msgid "Treasury cash account"
 msgstr "财政部现金账户"
@@ -10478,6 +10604,9 @@ msgstr "正在使用电脑的代理：{u}"
 msgid "Using {0}."
 msgstr "正在使用 {0}。"
 
+msgid "Usual"
+msgstr "通常"
+
 msgid "Usual change"
 msgstr "平常变化"
 
@@ -10739,8 +10868,17 @@ msgstr "加权方式"
 msgid "Welcome"
 msgstr "你好"
 
+msgid "Went up"
+msgstr "上涨"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
+
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
+
+msgid "What came next"
+msgstr "之后发生了什么"
 
 msgid "What do you trade?"
 msgstr "你交易什么？"
@@ -10789,6 +10927,9 @@ msgstr "小麦，美国"
 
 msgid "Wheat, world"
 msgstr "小麦，全球"
+
+msgid "When"
+msgstr "当"
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -11170,8 +11311,17 @@ msgstr "如 波段配置"
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr "等权重 {0} 对 规模权重 {1}"
 
+msgid "falls at least"
+msgstr "至少下跌"
+
 msgid "from"
 msgstr "从"
+
+msgid "goes above"
+msgstr "升破"
+
+msgid "goes below"
+msgstr "跌破"
 
 msgid "high"
 msgstr "最高"
@@ -11191,8 +11341,20 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr "一天内"
+
 msgid "in a minute"
 msgstr "一分钟内"
+
+msgid "in a month"
+msgstr "一个月内"
+
+msgid "in a week"
+msgstr "一周内"
+
+msgid "in a year"
+msgstr "一年内"
 
 msgid "in use"
 msgstr "使用中"
@@ -11245,6 +11407,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr "至少上涨"
+
 msgid "rows: {n}"
 msgstr "行数：{n}"
 
@@ -11265,6 +11430,9 @@ msgstr "较 SMA 200 %"
 
 msgid "vs SMA 50 %"
 msgstr "较 SMA 50 %"
+
+msgid "what did it do:"
+msgstr "表现如何："
 
 msgid "yearly change calculated here"
 msgstr "同比在此计算"
@@ -11310,6 +11478,9 @@ msgstr "此品种没有 {0} K 线。"
 msgid "{0} bars aren't available for {1}."
 msgstr "{1} 没有 {0} K 线。"
 
+msgid "{0} bought {1}"
+msgstr "{0} 买入 {1}"
+
 msgid "{0} contracts"
 msgstr "{0} 张合约"
 
@@ -11318,6 +11489,12 @@ msgstr "{0} 副本"
 
 msgid "{0} days"
 msgstr "{0} 天"
+
+msgid "{0} days after"
+msgstr "{0} 天后"
+
+msgid "{0} days before"
+msgstr "{0} 天前"
 
 msgid "{0} dividend"
 msgstr "{0} 股息"
@@ -11385,6 +11562,9 @@ msgstr "{0} 较上年"
 msgid "{0} since {1}"
 msgstr "{0}，自 {1} 年"
 
+msgid "{0} sold {1}"
+msgstr "{0} 卖出 {1}"
+
 msgid "{0} starts at {1}"
 msgstr "{0}从 {1} 起"
 
@@ -11450,6 +11630,9 @@ msgstr "{0}，基点 {1}。"
 
 msgid "{0}, by {1}"
 msgstr "{0}，早 {1}"
+
+msgid "{0}, from a month before to a year after"
+msgstr "{0}，从前一个月到后一年"
 
 msgid "{0}, with {1} moved {2} later"
 msgstr "{0}，{1} 后移 {2}"
@@ -11655,11 +11838,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} 还没有数据。在 设置 → 数据提供商 中填写你的免费密钥后会自动下载。"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} 还没有数据。会自动下载,首次需要几分钟。"
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"

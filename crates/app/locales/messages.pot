@@ -296,6 +296,9 @@ msgstr ""
 msgid "250 requests a day, on some symbols."
 msgstr ""
 
+msgid "3 months"
+msgstr ""
+
 msgid "3-month Treasury"
 msgstr ""
 
@@ -381,6 +384,9 @@ msgid "52-week highs {0} · lows {1}"
 msgstr ""
 
 msgid "52-week low"
+msgstr ""
+
+msgid "6 months"
 msgstr ""
 
 msgid "60 downloads an hour."
@@ -648,6 +654,9 @@ msgid "Adelaide"
 msgstr ""
 
 msgid "Adjust prices for dividends"
+msgstr ""
+
+msgid "After"
 msgstr ""
 
 msgid "After drawing"
@@ -1421,6 +1430,12 @@ msgstr ""
 msgid "Borders"
 msgstr ""
 
+msgid "Borrowed from brokers"
+msgstr ""
+
+msgid "Borrowed in repo"
+msgstr ""
+
 msgid "Bot token"
 msgstr ""
 
@@ -1570,6 +1585,9 @@ msgid "By currency"
 msgstr ""
 
 msgid "By industry"
+msgstr ""
+
+msgid "By luck"
 msgstr ""
 
 msgid "By type"
@@ -3445,6 +3463,9 @@ msgstr ""
 msgid "Executives"
 msgstr ""
 
+msgid "Executives' purchases and sales"
+msgstr ""
+
 msgid "Existing home sales"
 msgstr ""
 
@@ -3633,6 +3654,9 @@ msgid "Figure"
 msgstr ""
 
 msgid "Filed {date}: open it on the SEC's site"
+msgstr ""
+
+msgid "Filings and executives' trades"
 msgstr ""
 
 msgid "Fill"
@@ -4025,6 +4049,9 @@ msgstr ""
 msgid "From a high to the low after it"
 msgstr ""
 
+msgid "From the day it starts to hold, and at least a month after the last one. Monthly figures count from about when they come out"
+msgstr ""
+
 msgid "Frugal companies, Europe"
 msgstr ""
 
@@ -4066,6 +4093,12 @@ msgid "Funds"
 msgstr ""
 
 msgid "Funds, daily change"
+msgstr ""
+
+msgid "Funds, in Treasuries"
+msgstr ""
+
+msgid "Funds, lent in repo"
 msgstr ""
 
 msgid "Futures"
@@ -4189,6 +4222,9 @@ msgstr ""
 msgid "Gross"
 msgstr ""
 
+msgid "Gross assets"
+msgstr ""
+
 msgid "Gross loss"
 msgstr ""
 
@@ -4225,6 +4261,12 @@ msgstr ""
 msgid "HV"
 msgstr ""
 
+msgid "Half the times"
+msgstr ""
+
+msgid "Half the times it did better and half worse"
+msgstr ""
+
 msgid "Half-yearly accounts of 111 Spanish listed companies since 2016: revenue, profit, cash, debt and margins"
 msgstr ""
 
@@ -4259,6 +4301,9 @@ msgid "Heatmap"
 msgstr ""
 
 msgid "Heavy scripts don't freeze the app"
+msgstr ""
+
+msgid "Hedge funds, by quarter"
 msgstr ""
 
 msgid "Heikin Ashi"
@@ -4505,6 +4550,9 @@ msgid "How much the return swings in a year"
 msgstr ""
 
 msgid "How often"
+msgstr ""
+
+msgid "How often the same days, moved to other dates, give something as unusual. Under 5% with five times or more, the median is in colour"
 msgstr ""
 
 msgid "How unclear economic policy is, measured from newspapers, worldwide and in 20 countries"
@@ -4784,6 +4832,9 @@ msgid "It has no data to connect to, only its website."
 msgstr ""
 
 msgid "It has no official licence, so it's never the only source for something important."
+msgstr ""
+
+msgid "It hasn't happened in the years there are"
 msgstr ""
 
 msgid "It is a fork of Opentern, also MIT licensed; the original copyright notice is kept in the LICENSE file."
@@ -5175,6 +5226,9 @@ msgid "Levels format"
 msgstr ""
 
 msgid "Leverage"
+msgstr ""
+
+msgid "Leverage, ten largest"
 msgstr ""
 
 msgid "Liabilities"
@@ -5729,6 +5783,12 @@ msgstr ""
 msgid "Median P&L"
 msgstr ""
 
+msgid "Median a month later"
+msgstr ""
+
+msgid "Median a year later"
+msgstr ""
+
 msgid "Median abroad"
 msgstr ""
 
@@ -5856,6 +5916,9 @@ msgid "Money going in and out of each Bitcoin and Ethereum ETF, on its website"
 msgstr ""
 
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
+msgstr ""
+
+msgid "Money market funds"
 msgstr ""
 
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
@@ -6114,6 +6177,9 @@ msgid "Net P&L (every run)"
 msgstr ""
 
 msgid "Net Volume"
+msgstr ""
+
+msgid "Net assets"
 msgstr ""
 
 msgid "Net foreign position to GDP"
@@ -6904,9 +6970,6 @@ msgid "Optimism, transactions"
 msgstr ""
 
 msgid "Optimize"
-msgstr ""
-
-msgid "Options"
 msgstr ""
 
 msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
@@ -7896,6 +7959,9 @@ msgstr ""
 msgid "Rel volume"
 msgstr ""
 
+msgid "Relationships"
+msgstr ""
+
 msgid "Relative Strength Index"
 msgstr ""
 
@@ -8014,6 +8080,30 @@ msgstr ""
 msgid "Replay"
 msgstr ""
 
+msgid "Repo and money market funds"
+msgstr ""
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr ""
+
+msgid "Repo rate, dealers (GCF)"
+msgstr ""
+
+msgid "Repo rate, tri-party"
+msgstr ""
+
+msgid "Repo volume, cleared"
+msgstr ""
+
+msgid "Repo volume, dealers"
+msgstr ""
+
+msgid "Repo volume, tri-party"
+msgstr ""
+
 msgid "Republic Day"
 msgstr ""
 
@@ -8111,6 +8201,18 @@ msgid "Return on equity"
 msgstr ""
 
 msgid "Return on initial capital"
+msgstr ""
+
+msgid "Return, credit"
+msgstr ""
+
+msgid "Return, equity"
+msgstr ""
+
+msgid "Return, macro"
+msgstr ""
+
+msgid "Return, multi-strategy"
 msgstr ""
 
 msgid "Returns"
@@ -9600,6 +9702,9 @@ msgstr ""
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr ""
 
+msgid "The company's filings"
+msgstr ""
+
 msgid "The curve downloads by itself, no key needed"
 msgstr ""
 
@@ -9617,6 +9722,9 @@ msgstr ""
 
 #, message
 msgid "The data service refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "The day"
 msgstr ""
 
 msgid "The download came through damaged. Try again."
@@ -9641,6 +9749,9 @@ msgid "The last download failed"
 msgstr ""
 
 msgid "The last eight quarters. Without investors' names or valuations."
+msgstr ""
+
+msgid "The last time"
 msgstr ""
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
@@ -9830,6 +9941,12 @@ msgstr ""
 msgid "Timeframe"
 msgstr ""
 
+msgid "Times"
+msgstr ""
+
+msgid "Times it happened"
+msgstr ""
+
 msgid "Timezone"
 msgstr ""
 
@@ -9849,6 +9966,9 @@ msgid "Today"
 msgstr ""
 
 msgid "Today's weight in the index"
+msgstr ""
+
+msgid "Together"
 msgstr ""
 
 msgid "Tokelau"
@@ -9963,6 +10083,12 @@ msgid "Transactions"
 msgstr ""
 
 msgid "Transport and insurance"
+msgstr ""
+
+msgid "Treasuries not delivered"
+msgstr ""
+
+msgid "Treasuries sold short"
 msgstr ""
 
 msgid "Treasury cash account"
@@ -10478,6 +10604,9 @@ msgstr ""
 msgid "Using {0}."
 msgstr ""
 
+msgid "Usual"
+msgstr ""
+
 msgid "Usual change"
 msgstr ""
 
@@ -10739,7 +10868,16 @@ msgstr ""
 msgid "Welcome"
 msgstr ""
 
+msgid "Went up"
+msgstr ""
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
+
 msgid "What a crypto wallet holds, by its address"
+msgstr ""
+
+msgid "What came next"
 msgstr ""
 
 msgid "What do you trade?"
@@ -10788,6 +10926,9 @@ msgid "Wheat, US"
 msgstr ""
 
 msgid "Wheat, world"
+msgstr ""
+
+msgid "When"
 msgstr ""
 
 msgid "When OpenDesk Terminal is closed"
@@ -11170,7 +11311,16 @@ msgstr ""
 msgid "equal-weighted {0} vs size-weighted {1}"
 msgstr ""
 
+msgid "falls at least"
+msgstr ""
+
 msgid "from"
+msgstr ""
+
+msgid "goes above"
+msgstr ""
+
+msgid "goes below"
 msgstr ""
 
 msgid "high"
@@ -11191,7 +11341,19 @@ msgstr ""
 msgid "https://…"
 msgstr ""
 
+msgid "in a day"
+msgstr ""
+
 msgid "in a minute"
+msgstr ""
+
+msgid "in a month"
+msgstr ""
+
+msgid "in a week"
+msgstr ""
+
+msgid "in a year"
 msgstr ""
 
 msgid "in use"
@@ -11245,6 +11407,9 @@ msgstr ""
 msgid "real-time"
 msgstr ""
 
+msgid "rises at least"
+msgstr ""
+
 msgid "rows: {n}"
 msgstr ""
 
@@ -11264,6 +11429,9 @@ msgid "vs SMA 200 %"
 msgstr ""
 
 msgid "vs SMA 50 %"
+msgstr ""
+
+msgid "what did it do:"
 msgstr ""
 
 msgid "yearly change calculated here"
@@ -11310,6 +11478,9 @@ msgstr ""
 msgid "{0} bars aren't available for {1}."
 msgstr ""
 
+msgid "{0} bought {1}"
+msgstr ""
+
 msgid "{0} contracts"
 msgstr ""
 
@@ -11317,6 +11488,12 @@ msgid "{0} copy"
 msgstr ""
 
 msgid "{0} days"
+msgstr ""
+
+msgid "{0} days after"
+msgstr ""
+
+msgid "{0} days before"
 msgstr ""
 
 msgid "{0} dividend"
@@ -11385,6 +11562,9 @@ msgstr ""
 msgid "{0} since {1}"
 msgstr ""
 
+msgid "{0} sold {1}"
+msgstr ""
+
 msgid "{0} starts at {1}"
 msgstr ""
 
@@ -11449,6 +11629,9 @@ msgid "{0}, base {1}."
 msgstr ""
 
 msgid "{0}, by {1}"
+msgstr ""
+
+msgid "{0}, from a month before to a year after"
 msgstr ""
 
 msgid "{0}, with {1} moved {2} later"
@@ -11655,11 +11838,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr ""
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"

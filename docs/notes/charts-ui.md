@@ -955,7 +955,7 @@ with the chart, and closing it shows the page again. Home's *Data* window *is*
 Settings at the providers, so closing that goes Home (`leave_closed_door`). The
 widget panel (watchlist and friends) shows beside every page. Home's page is a
 map by subject: `Topic::of` puts each `research::Page` on a card (a new page
-doesn't compile without one), Macro's boards and Company's tabs are listed
-themselves, and market doors appear there on their own; a new tool needs a line
+doesn't compile without one), the parts of Macro, Company and Relationships are
+listed themselves, and market doors appear there on their own; a new tool needs a line
 in `App::home_links`. `research::Page::ALL` is the second row's order, the
 everyday windows first, since a narrow window puts the last ones under "More".

@@ -5,6 +5,7 @@
 use super::{Done, footer_rule, frame_icon};
 use crate::alerts::{TELEGRAM_CHAT, TELEGRAM_TOKEN, line_condition, now_ms};
 use crate::app::App;
+use crate::filing_alerts::What;
 use crate::i18n::{nt, tr, trf, trl, trm};
 use crate::icons::ph;
 use crate::sound::{Repeat, Tone};
@@ -872,7 +873,7 @@ impl AlertForm {
             quiet(ui, tr("Set up mobile notifications in Settings → Notifications."));
         }
         if self.alert.mobile {
-            mobile_options(ui, t, &mut self.alert, full);
+            mobile_options(ui, t, &mut self.alert, full, true);
             // Honest coverage: what the external watcher can read
             // from a public source, and what stays on this computer.
             let mut probe = self.alert.clone();
@@ -1142,7 +1143,7 @@ impl AlertForm {
 /// The mobile notice's own settings, shown while Mobile is on: how
 /// loudly it arrives, the quiet time between repeats, and when around
 /// the event it is sent.
-fn mobile_options(ui: &mut Ui, t: &Theme, alert: &mut Alert, full: f32) {
+fn mobile_options(ui: &mut Ui, t: &Theme, alert: &mut Alert, full: f32, when: bool) {
     use crate::widgets::pair;
     ui.add_space(6.0);
     let priority = &mut alert.priority;
@@ -1173,6 +1174,9 @@ fn mobile_options(ui: &mut Ui, t: &Theme, alert: &mut Alert, full: f32) {
         (tr("Mobile priority"), &mut priority_field),
         (tr("Quiet between repeats"), &mut cooldown_field),
     );
+    if !when {
+        return;
+    }
     ui.add_space(4.0);
     let offset = &mut alert.offset_mins;
     crate::widgets::stacked(ui, t, tr("Send the mobile notice"), full, |ui| {
@@ -1223,6 +1227,8 @@ pub struct SeriesAlertForm {
     alert: Alert,
     series: String,
     label: String,
+    /// A company's filings: which company, and what to watch.
+    sec: Option<(u64, What)>,
     coverage: Coverage,
     /// 0 level, 1 new value, 2 stale.
     kind: usize,
@@ -1239,11 +1245,13 @@ impl SeriesAlertForm {
             alert: Alert {
                 symbol: String::new(),
                 tf: "1D".into(),
-                mobile: true,
+                // Asked for only where it can be sent.
+                mobile: crate::filing_alerts::parse(series).is_none() || crate::mobile::ready(&app.store),
                 freq: Freq::OncePerBar,
                 ..Alert::default()
             },
             series: series.to_string(),
+            sec: crate::filing_alerts::parse(series),
             label: label.to_string(),
             coverage: crate::external::series_coverage(series),
             kind: 1,
@@ -1290,6 +1298,7 @@ impl SeriesAlertForm {
         let coverage = crate::external::series_coverage(&series);
         SeriesAlertForm {
             alert: a,
+            sec: crate::filing_alerts::parse(&series),
             series,
             label,
             coverage,
@@ -1324,9 +1333,12 @@ impl SeriesAlertForm {
         use crate::widgets::{field, pair, stacked};
         let full = ui.available_width();
         ui.label(
-            egui::RichText::new(format!("{} ({})", self.label, self.series))
-                .font(crate::theme::medium(13.5))
-                .color(t.text),
+            egui::RichText::new(match self.sec {
+                Some(_) => self.label.clone(),
+                None => format!("{} ({})", self.label, self.series),
+            })
+            .font(crate::theme::medium(13.5))
+            .color(t.text),
         );
         ui.label(
             egui::RichText::new(match self.coverage {
@@ -1338,7 +1350,19 @@ impl SeriesAlertForm {
         );
         ui.add_space(8.0);
         let kind = &mut self.kind;
+        let sec = &mut self.sec;
         stacked(ui, t, tr("Watch"), full, |ui| {
+            if let Some((_, what)) = sec {
+                crate::widgets::combo("series-alert-filings")
+                    .width(full)
+                    .selected_text(what.label())
+                    .show_ui(ui, |ui| {
+                        for w in What::ALL {
+                            crate::widgets::option_value(ui, what, w, w.label());
+                        }
+                    });
+                return;
+            }
             crate::widgets::combo("series-alert-kind")
                 .width(full)
                 .selected_text(kind_name(*kind))
@@ -1386,12 +1410,17 @@ impl SeriesAlertForm {
         ui.add_space(4.0);
         let freq = &mut self.alert.freq;
         stacked(ui, t, tr("Trigger"), full, |ui| {
+            let filings = self.sec.is_some();
+            let name = |f: Freq| match filings {
+                true => crate::filing_alerts::freq_label(f),
+                false => tr(f.name()),
+            };
             crate::widgets::combo("series-alert-freq")
                 .width(full)
-                .selected_text(tr(freq.name()))
+                .selected_text(name(*freq))
                 .show_ui(ui, |ui| {
                     for f in [Freq::Once, Freq::OncePerBar] {
-                        crate::widgets::option_value(ui, freq, f, tr(f.name()));
+                        crate::widgets::option_value(ui, freq, f, name(f));
                     }
                 });
         });
@@ -1418,7 +1447,7 @@ impl SeriesAlertForm {
             );
         }
         if self.alert.mobile {
-            mobile_options(ui, t, &mut self.alert, full);
+            mobile_options(ui, t, &mut self.alert, full, self.sec.is_none());
         }
     }
 
@@ -1461,6 +1490,12 @@ impl SeriesAlertForm {
         let mut a = self.alert.clone();
         a.symbol = String::new();
         a.list = None;
+        let mut series = self.series.clone();
+        if let Some((cik, what)) = self.sec {
+            series = crate::filing_alerts::series(cik, what);
+            // Told as soon as it's out.
+            a.offset_mins = 0;
+        }
         a.condition = match self.kind {
             0 => {
                 let value: f64 = self
@@ -1487,7 +1522,7 @@ impl SeriesAlertForm {
                 coverage: self.coverage,
             },
             _ => Condition::NewValue {
-                series: self.series.clone(),
+                series,
                 label: self.label.clone(),
                 coverage: self.coverage,
             },
@@ -1707,7 +1742,7 @@ impl EventAlertForm {
             );
         }
         if self.alert.mobile {
-            mobile_options(ui, t, &mut self.alert, full);
+            mobile_options(ui, t, &mut self.alert, full, true);
             quiet(
                 ui,
                 tr("One alert, one moment: for a notice before and another after, create a second alert.").to_string(),

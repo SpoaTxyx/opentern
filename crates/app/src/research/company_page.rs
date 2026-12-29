@@ -440,6 +440,15 @@ impl App {
                 self.open_symbol_synced(opentern_core::Symbol::bare(&symbol));
             }
         }
+        let s = &self.research.company;
+        if s.view == View::Filings
+            && let Some((cik, name)) = s.company.as_ref().map(|c| (c.cik, c.name.clone()))
+            && w::tool_button(ui, t, ph::BELL, tr("Create alert"), false, 28.0).clicked()
+        {
+            use crate::filing_alerts::{What, series};
+            let id = series(cik, What::Both);
+            self.open_series_alert_dialog(&id, &name, None, opentern_engine::alerts::Coverage::PcOnly);
+        }
         if let Some(ticker) = pick {
             self.research.company.typed.clear();
             self.load_company(ui.ctx(), &ticker);

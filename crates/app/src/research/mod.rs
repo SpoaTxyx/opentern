@@ -4,11 +4,12 @@
 //! curves and a company's accounts. Reading the database happens on
 //! a background thread; the page draws the last thing read.
 
+mod after_page;
 mod calendar_page;
 pub(crate) mod company_page;
 mod compare;
 mod curve_page;
-mod filings_page;
+pub(crate) mod filings_page;
 mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
@@ -97,7 +98,7 @@ impl Page {
             Page::Calendar => nt!("Calendar"),
             Page::Portfolio => nt!("Portfolio"),
             Page::Options => nt!("Crypto options"),
-            Page::Relate => nt!("Correlations"),
+            Page::Relate => nt!("Relationships"),
             Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }
@@ -155,6 +156,7 @@ pub struct Research {
     pub portfolio: portfolio::Portfolio,
     pub options: options_page::Options,
     pub relate: relate_page::Relate,
+    pub after: after_page::After,
     pub loaded: Option<Arc<Loaded>>,
     /// The newest reading seen of each series.
     pub seen: Seen,
