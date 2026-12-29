@@ -195,6 +195,10 @@ fn tell(store: &mut Store, a: &Alert, what: What, f: &Filings, now: i64) -> Opti
     if more > 0 {
         s = format!("{s} · +{more}");
     }
+    let own = a.message.trim();
+    if !own.is_empty() {
+        s = format!("{own}: {s}");
+    }
     Some(s)
 }
 
@@ -268,6 +272,9 @@ mod tests {
             "and the old one isn't news"
         );
         assert_eq!(look(&a, &f, now + 2 * day), None);
+        a.message = "Sell half".into();
+        f.latest.insert(0, filing("e", "2.02"));
+        assert_eq!(look(&a, &f, now + 2 * day).as_deref(), Some("Sell half: Results (8-K)"));
         a.condition = Condition::NewValue {
             series: series(8, What::Trades),
             label: "Other".into(),

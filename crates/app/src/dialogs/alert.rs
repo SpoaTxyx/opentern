@@ -1245,7 +1245,8 @@ impl SeriesAlertForm {
             alert: Alert {
                 symbol: String::new(),
                 tf: "1D".into(),
-                mobile: true,
+                // Asked for only where it can be sent.
+                mobile: crate::filing_alerts::parse(series).is_none() || crate::mobile::ready(&app.store),
                 freq: Freq::OncePerBar,
                 ..Alert::default()
             },
