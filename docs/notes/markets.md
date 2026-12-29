@@ -358,7 +358,7 @@ brings), `specs.rs` (which series each macro board shows, and how),
   codes P and S; 4/A left out. When 80 or the list itself cuts it short,
   `since` says from when it counts, and `unread` how many failed. Never run
   against the SEC (it refuses the build machine).
-- **Relate** (`relate_page.rs`, still `relate[:<A>+<B>]`; sums in
+- **Correlations** (`Page::Relate`; `relate_page.rs`, still `relate[:<A>+<B>]`; sums in
   `engine/src/relate.rs`): any two symbols through `Request::Fetch` on
   days, put on months or weeks. Changes are compared, never levels; rates
   (`is_rate`) by points and the rest by share. A lag counts as clear only

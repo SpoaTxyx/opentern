@@ -15,6 +15,7 @@ use crate::dialogs::Modal;
 use crate::i18n::{date, nt, tr};
 use crate::icons::ph;
 use crate::research::Page;
+use crate::research::company_page::View as CompanyView;
 use crate::research::specs::Board;
 use crate::shell::{Mode, Section, Tab, Widget};
 use crate::theme::{self, Theme};
@@ -161,7 +162,7 @@ const MARKETS: &[OptionDef] = &[
     },
     OptionDef {
         id: "options",
-        title: nt!("Options"),
+        title: nt!("Crypto options"),
         desc: nt!("Bitcoin and Ether options: how much movement they expect, by expiry and by price"),
         icon: ph::PERCENT,
         status: Status::Partial,
@@ -528,6 +529,14 @@ impl App {
                 self.home.show("research");
                 self.open_research(p);
             }
+            Link::Board(b) => {
+                self.research.board = b;
+                self.follow(Link::Research(crate::research::Page::Macro));
+            }
+            Link::Company(v) => {
+                self.research.company.view = v;
+                self.follow(Link::Research(crate::research::Page::Company));
+            }
             Link::Door(b, o) => self.open_home_option(b, o),
             Link::Workspace(i) => {
                 self.go_section(Section::Charts);
@@ -543,12 +552,29 @@ impl App {
         }
     }
 
-    /// The whole app at a glance: every section's windows, each a click
-    /// away.
-    fn home_links(&self) -> [LinkGroup; 4] {
-        let research = crate::research::Page::ALL
+    /// The whole app at a glance: every window by subject, each a click
+    /// away. The order is the reading order in one column; `home_directory`
+    /// lays them out in more.
+    fn home_links(&self) -> [LinkGroup; 7] {
+        use crate::research::Page as P;
+        let pages = |topic: Topic| {
+            P::ALL
+                .into_iter()
+                .filter(move |p| Topic::of(*p) == topic)
+                .map(|p| (tr(p.title()).to_string(), Link::Research(p)))
+        };
+        let economy = Board::ALL
             .into_iter()
-            .map(|p| (tr(p.title()).to_string(), Link::Research(p)));
+            .map(|b| (tr(b.label()).to_string(), Link::Board(b)))
+            .chain(pages(Topic::Economy));
+        let companies = [
+            ("Accounts", CompanyView::Accounts),
+            ("Executives", CompanyView::Filings),
+            ("Compare", CompanyView::Compare),
+        ]
+        .into_iter()
+        .map(|(name, v)| (tr(name).to_string(), Link::Company(v)))
+        .chain(pages(Topic::Companies));
         let door = |b: Block| {
             options(b)
                 .iter()
@@ -568,10 +594,28 @@ impl App {
             ]);
         [
             LinkGroup {
-                title: tr("Research"),
+                title: tr("Today"),
                 icon: ph::GLOBE,
                 head: Some(Link::Section(Section::Research)),
-                rows: research.collect(),
+                rows: pages(Topic::Today).collect(),
+            },
+            LinkGroup {
+                title: tr("Companies"),
+                icon: ph::RECEIPT,
+                head: Some(Link::Research(P::Company)),
+                rows: companies.collect(),
+            },
+            LinkGroup {
+                title: tr("Economy"),
+                icon: ph::BANK,
+                head: Some(Link::Research(P::Macro)),
+                rows: economy.collect(),
+            },
+            LinkGroup {
+                title: tr("Analysis"),
+                icon: ph::FUNCTION,
+                head: None,
+                rows: pages(Topic::Analysis).collect(),
             },
             LinkGroup {
                 title: tr("Markets"),
@@ -657,17 +701,25 @@ impl App {
         };
         let card_w = (width - gap * (cols as f32 - 1.0)) / cols as f32;
         let mut picked = None;
-        for chunk in groups.chunks(cols) {
-            let rows = chunk.iter().map(|g| g.rows.len()).max().unwrap_or(0);
-            let height = 58.0 + rows as f32 * LINK_H;
-            ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = gap;
-                for g in chunk {
-                    let (r, _) = ui.allocate_exact_size(vec2(card_w, height), Sense::hover());
-                    picked = picked.or(link_card(ui, t, r, g));
-                }
-            });
-            ui.add_space(gap);
+        // Which cards stack in each column, evened out by their rows.
+        let stacks: &[&[usize]] = match cols {
+            4 => &[&[0, 1], &[2, 3], &[4], &[5, 6]],
+            2 => &[&[0, 1, 4], &[2, 3, 5, 6]],
+            _ => &[&[0, 1, 2, 3, 4, 5, 6]],
+        };
+        let tall = |g: &LinkGroup| 58.0 + g.rows.len() as f32 * LINK_H;
+        let height = stacks
+            .iter()
+            .map(|c| c.iter().map(|i| tall(&groups[*i]) + gap).sum::<f32>())
+            .fold(0.0, f32::max);
+        let (all, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
+        for (k, stack) in stacks.iter().enumerate() {
+            let mut at = all.min + vec2(k as f32 * (card_w + gap), 0.0);
+            for g in stack.iter().map(|i| &groups[*i]) {
+                let r = Rect::from_min_size(at, vec2(card_w, tall(g)));
+                picked = picked.or(link_card(ui, t, r, g));
+                at.y += r.height() + gap;
+            }
         }
         if let Some(to) = picked {
             self.follow(to);
@@ -818,12 +870,38 @@ impl App {
     }
 }
 
+/// The card of Home a Research page is on.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Topic {
+    Today,
+    Companies,
+    Economy,
+    Analysis,
+    /// Listed by its own parts instead (Macro's boards, Company's tabs).
+    Parts,
+}
+
+impl Topic {
+    fn of(p: crate::research::Page) -> Topic {
+        use crate::research::Page as P;
+        match p {
+            P::Front | P::World | P::Table | P::Map | P::Charts | P::Calendar | P::News => Topic::Today,
+            P::Macro | P::Company => Topic::Parts,
+            P::Rounds => Topic::Companies,
+            P::Curve => Topic::Economy,
+            P::Portfolio | P::Options | P::Relate => Topic::Analysis,
+        }
+    }
+}
+
 /// Where one of Home's links leads.
 #[derive(Clone, Copy)]
 enum Link {
     Section(Section),
     Block(Block),
     Research(crate::research::Page),
+    Board(Board),
+    Company(CompanyView),
     Door(Block, &'static OptionDef),
     Workspace(usize),
     NewWorkspace,
@@ -1120,7 +1198,16 @@ mod tests {
         let mut d = crate::drive::Driver::new("home-menu");
         d.app.home = HomeNav::default();
         let texts = d.texts();
-        for want in ["Welcome", "Markets", "Yield curves", "Tools", "Indicators", "Madrid"] {
+        for want in [
+            "Welcome",
+            "Markets",
+            "Yield curves",
+            "Executives",
+            "Private rounds",
+            "Tools",
+            "Indicators",
+            "Madrid",
+        ] {
             assert!(texts.iter().any(|x| x.contains(want)), "Home shows {want}");
         }
         d.app.home.open_section(Block::Markets);

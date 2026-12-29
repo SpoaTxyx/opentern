@@ -221,8 +221,12 @@ impl Page {
         match section {
             Section::Home => vec![Page::Home, Page::Data, Page::Lab, Page::Presets],
             Section::Research => {
-                let views = crate::research::Page::ALL.into_iter().map(Page::View);
-                views.chain([Page::Markets]).collect()
+                let mut all: Vec<Page> = crate::research::Page::ALL.into_iter().map(Page::View).collect();
+                // The markets' own menu, right after the everyday windows.
+                let own = Page::View(crate::research::Page::Portfolio);
+                let at = all.iter().position(|p| *p == own).map_or(all.len(), |i| i + 1);
+                all.insert(at, Page::Markets);
+                all
             }
             Section::Charts => Vec::new(),
         }

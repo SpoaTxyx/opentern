@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+- **Inicio, por temas**: *Hoy*, *Empresas*, *Economía*, *Análisis*,
+  *Mercados*, *Gráficos* y *Herramientas*. Se llega de un clic a los
+  directivos, a comparar empresas y a la economía de cada zona.
+- **Las ventanas de Investigación, por uso**: las de cada día van
+  primero y las demás, en «Más». *Gráficos* se llama ahora
+  *Rendimiento*, para no confundirla con la sección Gráficos.
+
 - **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
   palma, azúcar, café y algodón se produce, se consume y queda en reserva
   cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en
@@ -19,7 +26,7 @@
   direcciones activas, comisiones y lo que cada red se queda. Datos de
   growthepie, sin clave y desde 2020. Están en *Macro* → Cripto y en los
   gráficos (`GTP:BASE_TX`, `GTP:ETH_FEES`).
-- **Relacionar**: en Investigación, elige dos series cualesquiera
+- **Correlaciones**: en Investigación, elige dos series cualesquiera
   (acciones, monedas, materias primas o datos económicos) y verás si se
   mueven juntas, cuál va delante y cuántos meses, y si eso es más que
   casualidad. Con gráficos de las dos, de la correlación según la
