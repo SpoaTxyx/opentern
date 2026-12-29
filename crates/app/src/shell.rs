@@ -210,17 +210,21 @@ enum Page {
     Data,
     Lab,
     Presets,
-    Map,
+    /// The directory of markets.
     Markets,
-    Macro,
+    /// One of Research's own pages (`research::Page`).
+    View(crate::research::Page),
 }
 
 impl Page {
-    fn of(section: Section) -> &'static [Page] {
+    fn of(section: Section) -> Vec<Page> {
         match section {
-            Section::Home => &[Page::Home, Page::Data, Page::Lab, Page::Presets],
-            Section::Research => &[Page::Map, Page::Markets, Page::Macro],
-            Section::Charts => &[],
+            Section::Home => vec![Page::Home, Page::Data, Page::Lab, Page::Presets],
+            Section::Research => {
+                let views = crate::research::Page::ALL.into_iter().map(Page::View);
+                views.chain([Page::Markets]).collect()
+            }
+            Section::Charts => Vec::new(),
         }
     }
 
@@ -230,9 +234,8 @@ impl Page {
             Page::Data => nt!("Data"),
             Page::Lab => nt!("Lab"),
             Page::Presets => nt!("Screen presets"),
-            Page::Map => nt!("Market map"),
             Page::Markets => nt!("Markets"),
-            Page::Macro => nt!("Macro and fundamentals"),
+            Page::View(v) => v.title(),
         }
     }
 }
@@ -784,8 +787,8 @@ impl App {
                         ui.horizontal_centered(|ui| {
                             ui.spacing_mut().item_spacing.x = 4.0;
                             for p in Page::of(section) {
-                                if window_tab(ui, t, tr(p.title()), now == Some(*p)).clicked() {
-                                    go = Some(*p);
+                                if window_tab(ui, t, tr(p.title()), now == Some(p)).clicked() {
+                                    go = Some(p);
                                 }
                             }
                         });
@@ -803,17 +806,20 @@ impl App {
         if self.presets_open() {
             return Some(Page::Presets);
         }
+        let view = Page::View(self.research.page);
         let of = |b| match b {
             Block::Markets => Page::Markets,
-            Block::Research => Page::Macro,
+            Block::Research => view,
             Block::Data => Page::Data,
             Block::Lab => Page::Lab,
         };
         match self.home.view {
             View::Home => Some(Page::Home),
             View::Section(b) => Some(of(b)),
-            View::Working { block: Some(b), .. } if b.section() == self.section() => Some(of(b)),
-            View::Working { .. } => (self.section() == Section::Research).then_some(Page::Map),
+            View::Working { block: Some(b), .. } if self.home.is_planned() || self.section() == Section::Home => {
+                Some(of(b))
+            }
+            View::Working { .. } => (self.section() == Section::Research).then_some(view),
         }
     }
 
@@ -825,12 +831,12 @@ impl App {
             Page::Data => self.home.open_section(Block::Data),
             Page::Lab => self.home.open_section(Block::Lab),
             Page::Presets => self.open_presets(),
-            Page::Map => {
-                self.home.show("research");
-                self.set_mode(Mode::Research);
-            }
             Page::Markets => self.home.open_section(Block::Markets),
-            Page::Macro => self.home.open_section(Block::Research),
+            Page::View(v) => {
+                // Picked by name, not through a market's door.
+                self.home.show("research");
+                self.open_research(v);
+            }
         }
     }
 

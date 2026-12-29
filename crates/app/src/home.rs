@@ -492,6 +492,17 @@ impl App {
         }
     }
 
+    /// A block's directory; Research's doors are windows of its section,
+    /// so it opens there.
+    fn open_block(&mut self, block: Block) {
+        if block == Block::Research {
+            self.home.show("research");
+            self.go_section(Section::Research);
+        } else {
+            self.home.open_section(block);
+        }
+    }
+
     /// Settings at `cat`, without the gear's toggle-off behaviour.
     pub(crate) fn show_settings(&mut self, cat: crate::settings::Cat) {
         self.home.leave_menu("settings");
@@ -579,7 +590,7 @@ impl App {
             .collect();
         card_grid(ui, t, &blocks, 150.0, |i| picked = Some(blocks[i].0));
         if let Some(block) = picked {
-            self.home.open_section(block);
+            self.open_block(block);
         }
         ui.add_space(22.0);
 
@@ -806,7 +817,7 @@ impl App {
             }
         }
         if let Some(b) = section {
-            self.home.open_section(b);
+            self.open_block(b);
         }
     }
 }

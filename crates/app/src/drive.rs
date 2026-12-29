@@ -4820,6 +4820,10 @@ mod formula_tests {
             "{r:?}"
         );
         assert!(!bar(&mut d), "the chart's bar is only in Charts");
+        // Research's own pages are its windows too.
+        let at = second_row(&mut d, "Macro");
+        d.click(at);
+        assert_eq!(d.app.research.page, crate::research::Page::Macro);
         // Its windows switch in place; a market's door is still Research.
         let at = second_row(&mut d, "Markets");
         d.click(at);
