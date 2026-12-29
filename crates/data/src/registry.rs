@@ -5,8 +5,11 @@
 //! Macro series from the FRED catalogue register alongside traded
 //! assets, so Research and the chart legend read one truth.
 
+use crate::bis;
+use crate::cot;
 use crate::cryptoquant;
 use crate::defi;
+use crate::deribit;
 use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
@@ -325,6 +328,66 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "CryptoQuant data, CC BY-NC 4.0, internal non-commercial use with attribution; no export or redistribution.",
             ),
         },
+        "COT" => match cot::series(&sym.id) {
+            Some(s) => provenance(
+                "CFTC COT",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "CFTC COT",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders.",
+            ),
+        },
+        "BIS" => match bis::series(&sym.id) {
+            Some(s) => provenance(
+                "BIS",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "BIS",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Source: Bank for International Settlements (BIS) statistics.",
+            ),
+        },
+        "DERIBIT" => match deribit::series(&sym.id) {
+            Some(s) => provenance(
+                "Deribit DVOL",
+                &format!("{} · {}", s.id, s.category),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                &format!("Source: {}. {} {}", s.source, s.licence, s.note),
+            ),
+            None => provenance(
+                "Deribit DVOL",
+                &sym.id,
+                Delay::Scheduled,
+                "",
+                "",
+                "",
+                "Deribit market data, personal use only: stored locally, no export or redistribution.",
+            ),
+        },
         "LLAMA" => match defi::llama_series(&sym.id) {
             Some(s) => provenance(
                 "DeFiLlama",
@@ -462,7 +525,20 @@ pub fn instrument_for(sym: &Symbol) -> Instrument {
         } else if sym.id == nyfed::REC_PROB_ID
             || matches!(
                 sym.exchange(),
-                "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
+                "FRED"
+                    | "ECB"
+                    | "ESTAT"
+                    | "CM"
+                    | "BGEO"
+                    | "LLAMA"
+                    | "EIA"
+                    | "UST"
+                    | "FD"
+                    | "IMF"
+                    | "CQ"
+                    | "COT"
+                    | "BIS"
+                    | "DERIBIT"
             )
         {
             InstrumentKind::MacroSeries
@@ -634,6 +710,57 @@ pub fn fiscal_catalog() -> Vec<Instrument> {
 /// kept apart from `macro_catalog` like bonds and energy.
 pub fn commodities_catalog() -> Vec<Instrument> {
     imf::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The CFTC COT positioning series (`COT:ES_NETPCT`, …),
+/// for search, charts and ratio legs.
+pub fn cot_catalog() -> Vec<Instrument> {
+    cot::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The BIS global series (`BIS:TC_ES`, `BIS:GAP_US`, …),
+/// for search, charts and ratio legs.
+pub fn bis_catalog() -> Vec<Instrument> {
+    bis::CATALOG
+        .iter()
+        .map(|s| {
+            let sym = Symbol::bare(s.id);
+            Instrument {
+                id: sym.id.clone(),
+                name: s.name.to_string(),
+                kind: InstrumentKind::MacroSeries,
+                provenance: provenance_for(&sym),
+            }
+        })
+        .collect()
+}
+
+/// The Deribit DVOL series (`DERIBIT:BTC_DVOL`,
+/// `DERIBIT:ETH_DVOL`), for search, charts and ratio legs.
+pub fn deribit_catalog() -> Vec<Instrument> {
+    deribit::CATALOG
         .iter()
         .map(|s| {
             let sym = Symbol::bare(s.id);
@@ -836,5 +963,31 @@ mod tests {
         assert_eq!(ratio.provider, "Formula");
         assert!(ratio.endpoint.contains("NYFED:REC_PROB (NY Fed)"));
         assert!(ratio.endpoint.contains("UST:3M10Y (US Treasury)"));
+    }
+
+    #[test]
+    fn cot_bis_deribit_catalogs_register_with_provenance() {
+        let cat = cot_catalog();
+        assert_eq!(cat.len(), 12);
+        let es = cat.iter().find(|i| i.id == "COT:ES_NETPCT").unwrap();
+        assert_eq!(es.provenance.provider, "CFTC COT");
+        assert!(es.provenance.detail().contains("Public domain"));
+        assert!(es.provenance.detail().contains("Tuesday"));
+        let cat = bis_catalog();
+        assert_eq!(cat.len(), 19);
+        let tc = cat.iter().find(|i| i.id == "BIS:TC_ES").unwrap();
+        assert_eq!(tc.provenance.provider, "BIS");
+        assert!(tc.provenance.detail().contains("citing the BIS"));
+        let cat = deribit_catalog();
+        assert_eq!(cat.len(), 2);
+        let dvol = cat.iter().find(|i| i.id == "DERIBIT:BTC_DVOL").unwrap();
+        assert_eq!(dvol.provenance.provider, "Deribit DVOL");
+        assert_eq!(dvol.provenance.units, "percent");
+        assert!(dvol.provenance.detail().contains("no export"));
+        // Ratio legs keep their own provenance.
+        let p = provenance_for(&Symbol::bare("COT:ES_NETPCT/BIS:TC_US"));
+        assert_eq!(p.delay, Delay::Scheduled);
+        assert!(p.endpoint.contains("COT:ES_NETPCT (CFTC COT)"));
+        assert!(p.endpoint.contains("BIS:TC_US (BIS)"));
     }
 }

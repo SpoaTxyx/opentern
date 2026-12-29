@@ -188,6 +188,18 @@ impl App {
             let _ = std::thread::Builder::new().name("imf-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_imf();
             });
+            // CFTC COT positioning, BIS global statistics and
+            // Deribit DVOL need no key either and update
+            // themselves the same way into history.db.
+            let _ = std::thread::Builder::new().name("cot-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_cot();
+            });
+            let _ = std::thread::Builder::new().name("bis-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_bis();
+            });
+            let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_deribit();
+            });
             // EIA energy series run only with the user's free
             // key (without one, nothing runs and the catalogue
             // says NoKey, not an error). They land in history.db.
@@ -277,6 +289,9 @@ impl App {
                     "fiscaldata",
                     "imf",
                     "cryptoquant",
+                    "cftc-cot",
+                    "bis",
+                    "deribit",
                 ]
                 .iter()
                 .map(|id| {

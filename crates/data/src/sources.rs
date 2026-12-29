@@ -460,12 +460,87 @@ pub const CATALOG: &[Source] = &[
         Block::Crypto,
         &[Category::Crypto],
         CostClass::Paid,
-        "Crypto asset profiles, research and market data (ex-Messari)",
+        "Blockworks Intel (ex-Messari) crypto asset profiles, research and market data; manual web links only here",
         "Crypto assets",
         Timing::Delayed,
-        "Entry plan has no Full API (business licence); Pro about $375/month (partial API), full API by sales",
-        "Entry plan: no Full API endpoints; API access is a business licence; checked 2026-12-28",
-        "Business licence; storage/redistribution per contract; not zero-cost personal use, so not wired",
+        "Free account is read-only web, no CSV/API; Pro $4,500/year, full API by sales; $100/30-day trial credits are temporary",
+        "No usable free API; not wired in and nothing stored",
+        "Internal business use with deletion when the contract ends: no adapter, no local storage, manual links only",
+        true,
+        false,
+    ),
+    src(
+        "deribit",
+        "Deribit DVOL",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "BTC/ETH DVOL 30-day implied volatility index, daily close in % since 2021, as DERIBIT: series in the local history database",
+        "Crypto options",
+        Timing::Scheduled,
+        "Free, no key",
+        "Public API, two calls at most twice a day",
+        "Market data for personal use only: local storage, no export or redistribution",
+        false,
+        true,
+    ),
+    src(
+        "coinalyze",
+        "Coinalyze",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
+        "Multi-exchange derivatives: funding, open interest, liquidations, long/short (queued, not wired in yet)",
+        "Crypto derivatives",
+        Timing::Delayed,
+        "Free API with your own key",
+        "40 requests/minute on the free key (checked 2026-12-28)",
+        "Personal use only, no export; next crypto piece after CryptoQuant",
+        true,
+        false,
+    ),
+    src(
+        "zerion",
+        "Zerion API",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::PaidWithFree,
+        "Wallet/DeFi positions and token data by address (not wired in)",
+        "Crypto wallets and DeFi",
+        Timing::RealTime,
+        "Developer plan free, 2,000 requests/day (checked 2026-12-28)",
+        "Licence forbids archiving: live display only, and queried addresses would leave this computer to Zerion",
+        "No local storage allowed; if ever wired in, off by default with the address disclosure said plainly",
+        true,
+        false,
+    ),
+    src(
+        "checkonchain",
+        "Checkonchain",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "On-chain charts and metrics for Bitcoin (manual web link only)",
+        "Bitcoin on-chain",
+        Timing::Delayed,
+        "Web subscription; no free API or CSV download",
+        "No API/CSV: not wired in; its metrics are already replicated by Coin Metrics and BGeometrics here",
+        "Manual link only; nothing scraped or stored",
+        true,
+        false,
+    ),
+    src(
+        "chainalysis",
+        "Chainalysis",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Paid,
+        "Enterprise blockchain analytics and KYT/compliance (not wired in)",
+        "Crypto compliance",
+        Timing::Delayed,
+        "Enterprise contracts; no free tier",
+        "No usable free API for a personal terminal",
+        "Paid licence only; manual link, nothing stored",
         true,
         false,
     ),
@@ -715,14 +790,14 @@ pub const CATALOG: &[Source] = &[
         Block::MacroUs,
         &[Category::Macro, Category::TradFi],
         CostClass::Free,
-        "Weekly futures positioning by trader category (Commitments of Traders)",
-        "US futures (rates, FX, commodities, equity indices)",
+        "Weekly speculative net positioning as % of open interest for 12 futures (indices, 10Y, FX, BTC, VIX, gold, silver, WTI, natgas) as COT: series in the local history database",
+        "US futures (rates, FX, commodities, equity indices, bitcoin)",
         Timing::Scheduled,
         "Free, no key",
-        "Tuesday positions, Friday release; Socrata API, token optional",
-        "US government data: reuse with attribution, local storage allowed",
+        "Tuesday positions, Friday 15:30 ET release; Socrata API without token, two paged datasets at most once a day",
+        "Public domain: copy, derive and export with CFTC attribution",
         false,
-        false,
+        true,
     ),
     src(
         "us-treasury",
@@ -811,6 +886,141 @@ pub const CATALOG: &[Source] = &[
         "Free web data; full TRACE feeds are subscription",
         "Published files/API with delays; no live dark-pool feed",
         "Free non-commercial web data; data feeds need an agreement (verify)",
+        false,
+        false,
+    ),
+    src(
+        "bis",
+        "BIS statistics",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Private credit % of GDP, credit-to-GDP gap, debt service, real house prices, real effective exchange rates and JP/GB/CN policy rates as BIS: series in the local history database",
+        "Global macro (Spain, US, China, Japan, Germany, euro area)",
+        Timing::Scheduled,
+        "Free, no key",
+        "SDMX REST v2, one small CSV per series at most once a day; quarterly/monthly, published in arrears",
+        "Use without restriction citing the BIS; local storage and export with attribution",
+        false,
+        true,
+    ),
+    src(
+        "usda-wasde",
+        "USDA WASDE",
+        Block::MacroUs,
+        &[Category::Macro, Category::TradFi],
+        CostClass::Free,
+        "Agricultural supply/demand: ending stocks and stocks-to-use for corn, soy and wheat (queued, not wired in yet)",
+        "Agriculture",
+        Timing::Scheduled,
+        "Free, no key for the WASDE CSV history",
+        "Monthly report; consolidated CSV since 2010, one request a month would do",
+        "US government data: store and export with USDA attribution",
+        false,
+        false,
+    ),
+    src(
+        "world-bank",
+        "World Bank WDI",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Annual structural indicators by country: market cap/GDP, credit, reserves, public debt (queued, not wired in yet)",
+        "Global macro, annual",
+        Timing::Historical,
+        "Free, no key",
+        "Indicators API v2; annual data 1-2 years in arrears, context not cycle",
+        "CC BY 4.0 with attribution (third-party indicators excluded)",
+        false,
+        false,
+    ),
+    src(
+        "oecd-cli",
+        "OECD CLI",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Composite leading indicators, monthly, Spain/G7/China (queued, not wired in yet)",
+        "Global macro cycle",
+        Timing::Scheduled,
+        "Free, no key",
+        "SDMX API, 60 downloads/hour; cache locally as the OECD itself recommends",
+        "Reuse with OECD citation; check third-party metadata before exporting",
+        false,
+        false,
+    ),
+    src(
+        "bls",
+        "BLS",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Primary US employment, CPI, PPI and JOLTS (queued: would replace the FRED grey area for those series)",
+        "US macro",
+        Timing::Scheduled,
+        "Free key (v1 keyless: 25 queries/day; v2 key: 500/day)",
+        "Monthly releases; latest vintage only, no ALFRED revisions",
+        "Public domain with BLS citation; exportable",
+        true,
+        false,
+    ),
+    src(
+        "bea",
+        "BEA",
+        Block::MacroUs,
+        &[Category::Macro],
+        CostClass::Free,
+        "Primary US GDP, PCE/core PCE prices, personal income and saving (queued, not wired in yet)",
+        "US macro",
+        Timing::Scheduled,
+        "Free key required",
+        "100 requests/minute; latest vintage only",
+        "Reuse with the BEA API notice; exportable with attribution",
+        true,
+        false,
+    ),
+    src(
+        "occ-putcall",
+        "OCC put/call",
+        Block::StocksForex,
+        &[Category::TradFi],
+        CostClass::Free,
+        "Daily cleared options volume and put/call ratios (queued with caution, not wired in yet)",
+        "US options",
+        Timing::Scheduled,
+        "Free batch CSV, no key",
+        "One request a day would do; terms tension between the batch page and the web terms",
+        "Personal use only if ever wired in: local storage, no export or redistribution",
+        false,
+        false,
+    ),
+    src(
+        "ici-flows",
+        "ICI fund/ETF flows",
+        Block::StocksForex,
+        &[Category::TradFi, Category::Macro],
+        CostClass::PaidWithFree,
+        "Weekly estimated US fund and ETF flows by category (queued with caution, not wired in yet)",
+        "US funds and ETFs",
+        Timing::Scheduled,
+        "Weekly notes and history file free on the web; full statistics are subscription",
+        "Weekly estimates, revised; XLS history",
+        "Copyright ICI, no clear storage/export licence: personal only, no export, if ever wired in",
+        false,
+        false,
+    ),
+    src(
+        "mempool-space",
+        "mempool.space",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "Bitcoin fees, mempool backlog, difficulty and Lightning statistics (queued, not wired in yet)",
+        "Bitcoin network",
+        Timing::RealTime,
+        "Free, no key",
+        "No published limit; prudent sync a few calls a day; fees/mempool have no history, only own snapshots",
+        "No express data licence: personal local use with attribution, no export, if ever wired in",
         false,
         false,
     ),
@@ -1176,7 +1386,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 50);
+        assert_eq!(CATALOG.len(), 64);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1205,6 +1415,20 @@ mod tests {
             "cnmv",
             "finnhub",
             "massive",
+            "bis",
+            "deribit",
+            "coinalyze",
+            "zerion",
+            "checkonchain",
+            "chainalysis",
+            "usda-wasde",
+            "world-bank",
+            "oecd-cli",
+            "mempool-space",
+            "occ-putcall",
+            "ici-flows",
+            "bls",
+            "bea",
             "eodhd",
             "fmp",
             "alphavantage",
@@ -1223,13 +1447,35 @@ mod tests {
             "ibkr",
             "ice-move",
             "cboe-putcall",
+            "checkonchain",
+            "chainalysis",
         ] {
             assert_eq!(source(id).unwrap().cost_class, CostClass::Paid, "{id}");
         }
-        for id in ["dexscreener", "defillama", "ine", "bde", "cftc-cot"] {
+        for id in [
+            "dexscreener",
+            "defillama",
+            "ine",
+            "bde",
+            "cftc-cot",
+            "bis",
+            "deribit",
+            "usda-wasde",
+            "bls",
+            "bea",
+        ] {
             assert_eq!(source(id).unwrap().cost_class, CostClass::Free, "{id}");
         }
-        for id in ["coinmarketcap", "cryptoquant", "bgeometrics", "finnhub", "eodhd"] {
+        for id in [
+            "coinmarketcap",
+            "cryptoquant",
+            "bgeometrics",
+            "finnhub",
+            "eodhd",
+            "coinalyze",
+            "zerion",
+            "ici-flows",
+        ] {
             assert_eq!(source(id).unwrap().cost_class, CostClass::PaidWithFree, "{id}");
         }
         // Every category and cost class has rows to filter to.
@@ -1436,6 +1682,45 @@ mod tests {
             );
         }
         assert!(source("coinmarketcap").unwrap().licence.contains("amber"));
+        // COT, BIS and Deribit: implemented, no key, sync
+        // state real; DVOL is personal-only with no export.
+        for id in ["cftc-cot", "bis", "deribit"] {
+            let s = source(id).unwrap();
+            assert!(s.implemented && !s.needs_key, "{id}");
+            assert_eq!(state(s, false, None, 0, None), State::ReadyNoKey, "{id}");
+            assert!(
+                matches!(state(s, false, None, 0, Some("503")), State::Error { .. }),
+                "{id}"
+            );
+        }
+        assert!(source("cftc-cot").unwrap().licence.contains("Public domain"));
+        assert!(source("bis").unwrap().licence.contains("citing the BIS"));
+        assert!(source("deribit").unwrap().licence.contains("no export"));
+        // Queued honest rows: never connected, key or not.
+        for id in [
+            "coinalyze",
+            "zerion",
+            "checkonchain",
+            "chainalysis",
+            "usda-wasde",
+            "world-bank",
+            "oecd-cli",
+            "mempool-space",
+            "occ-putcall",
+            "ici-flows",
+            "bls",
+            "bea",
+        ] {
+            let s = source(id).unwrap();
+            assert!(!s.implemented, "{id}");
+            assert_eq!(
+                state(s, true, Some(Ok(())), 999, None),
+                State::NotImplemented { key_saved: true },
+                "{id}"
+            );
+        }
+        assert!(source("zerion").unwrap().limits.contains("addresses would leave"));
+        assert!(source("blockworks").unwrap().licence.contains("deletion"));
         // Nor does a catalogued paid provider, key or not.
         for id in ["glassnode", "dune", "finnhub"] {
             let s = source(id).unwrap();

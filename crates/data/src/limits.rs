@@ -260,6 +260,15 @@ static IMF: Service = Service::new("IMF", 1_000);
 /// (credits per call unpublished); ten grouped calls at most
 /// once a day, spaced the full 6 seconds the minute allows.
 static CRYPTOQUANT: Service = Service::new("CryptoQuant", 6_000);
+/// No key, no published numeric limit; two datasets paged
+/// at most once a day, spaced 1s.
+static CFTC: Service = Service::new("CFTC", 1_000);
+/// No key, no published quota; one small CSV per series
+/// at most once a day, spaced 1s.
+static BIS: Service = Service::new("BIS", 1_000);
+/// Public DVOL endpoint, no key; two calls at most twice
+/// a day, spaced 500ms.
+static DERIBIT: Service = Service::new("Deribit", 500);
 
 /// The host and port of a URL ("https://api.bybit.com/v5/…" →
 /// "api.bybit.com").
@@ -311,6 +320,9 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "api.fiscaldata.treasury.gov" => &FISCALDATA,
         "api.imf.org" => &IMF,
         "api.cryptoquant.com" => &CRYPTOQUANT,
+        "publicreporting.cftc.gov" => &CFTC,
+        "stats.bis.org" => &BIS,
+        "www.deribit.com" => &DERIBIT,
         _ => other(h),
     }
 }

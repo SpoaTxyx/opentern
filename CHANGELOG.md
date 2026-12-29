@@ -103,6 +103,33 @@
   Cboe. La puerta Bonos del menú sigue parcial y lleva a
   Investigación.
 
+- **Posicionamiento, crédito global y volatilidad cripto:
+  CFTC COT, BIS y Deribit DVOL**: sin claves, el
+  posicionamiento neto especulativo semanal de 12 futuros
+  (S&P 500, Nasdaq-100, bono 10 años, euro, yen, dólar,
+  bitcoin, VIX, oro, plata, WTI y gas natural) como % del
+  open interest (`COT:ES_NETPCT`…), derivado en este
+  ordenador desde los conteos del informe Commitments of
+  Traders de la CFTC (posiciones del martes, publicación
+  el viernes; dominio público con atribución); 19 series
+  del BIS (`BIS:TC_ES`, `BIS:GAP_US`, `BIS:DSR_ES`,
+  `BIS:HOUSE_ES`, `BIS:REER_USD`, `BIS:POLICY_JP`…):
+  crédito privado sobre PIB, brecha crédito/PIB, servicio
+  de la deuda, vivienda real, tipo de cambio efectivo
+  real y tipos oficiales de Japón, Reino Unido y China,
+  trimestrales/mensuales por SDMX, reutilizables citando
+  al BIS; y el DVOL de Deribit (`DERIBIT:BTC_DVOL`,
+  `DERIBIT:ETH_DVOL`), volatilidad implícita a 30 días
+  diaria en % desde 2021, solo uso personal en la base
+  local, sin exportar. Todo buscable, graficable y pata
+  de ratio en `history.db`. El catálogo de proveedores
+  pasa a 61 fichas con la cola honesta siguiente (USDA
+  WASDE, Banco Mundial, OCDE CLI, BLS, BEA, OCC put/call,
+  flujos ICI, mempool.space, Coinalyze, Zerion,
+  Checkonchain y Chainalysis, ninguna conectada todavía)
+  y la ficha de Blockworks actualizada. Las puertas
+  Opciones y Derivados del menú pasan a parciales.
+
 - **Deuda, caja, presupuesto y subastas: Fiscal Data**:
   sin clave ni cuenta, la deuda federal diaria (total, en
   manos del público e intragubernamental, desde 1993), la

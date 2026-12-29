@@ -16,8 +16,11 @@
 //! computer, for their own analysis. It is not shared, published or
 //! redistributed; the CSV export is for the owner's own use.
 
+use crate::bis;
+use crate::cot;
 use crate::cryptoquant;
 use crate::defi;
+use crate::deribit;
 use crate::eia;
 use crate::europe;
 use crate::fiscaldata;
@@ -540,6 +543,73 @@ impl History {
             .map_err(db_err)?;
         }
         sync_od_catalog(&tx, nyfed::CATALOG.iter().map(|s| s.id).collect(), &["nyfed"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the CFTC COT catalogue the same way,
+    /// seeding its `od_source` and terms rows first.
+    pub fn register_cot_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_cot_sources(&tx)?;
+        for s in cot::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, cot::CATALOG.iter().map(|s| s.id).collect(), &["cftc-cot"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the BIS catalogue the same way.
+    pub fn register_bis_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_bis_sources(&tx)?;
+        for s in bis::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, bis::CATALOG.iter().map(|s| s.id).collect(), &["bis"])?;
+        tx.commit().map_err(db_err)
+    }
+
+    /// Registers the Deribit DVOL catalogue the same way.
+    pub fn register_deribit_catalog(&mut self) -> Result<()> {
+        let tx = self.conn.transaction().map_err(db_err)?;
+        seed_deribit_sources(&tx)?;
+        for s in deribit::CATALOG {
+            insert_series_row(
+                &tx,
+                s.id,
+                s.name,
+                s.source,
+                s.licence,
+                s.frequency,
+                s.units,
+                s.adjusted,
+                s.category,
+                s.note,
+            )?;
+        }
+        sync_od_catalog(&tx, deribit::CATALOG.iter().map(|s| s.id).collect(), &["deribit"])?;
         tx.commit().map_err(db_err)
     }
 
@@ -1489,6 +1559,145 @@ fn seed_nyfed_sources(tx: &rusqlite::Transaction) -> Result<()> {
     .map_err(db_err)
 }
 
+/// Sows the CFTC COT `od_source`/`od_source_terms` rows.
+/// Public-domain government data: storage, derivation
+/// and personal export allowed with attribution.
+fn seed_cot_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('cftc-cot', 'CFTC COT', 'U.S. Commodity Futures Trading Commission', 'api_free_key',
+             'https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm', 'public_no_key', 0, 'free', 'active',
+             NULL, 'cftc-cot', 'cftc-cot',
+             '12 series COT: en history.db legacy; posicionamiento neto especulativo semanal como % del open interest (leveraged funds TFF, managed money Disaggregated), derivado en local desde los conteos publicados.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Dominio publico con atribucion CFTC (comprobado 2026-12-28)',
+                'https://www.cftc.gov/WebPolicy/index.htm', NULL, '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders.',
+                'almacenamiento_local_sin_plazo',
+                'Socrata publicreporting.cftc.gov sin clave ni token; dos datasets paginados y espaciados como mucho una vez al dia. Posiciones del martes, publicacion viernes 15:30 ET; fecha guardada = martes. Indices consolidados mini+micro con historico desde 2010.'
+         FROM od_source WHERE code = 'cftc-cot';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the BIS `od_source`/`od_source_terms` rows. BIS
+/// statistics are usable without restriction citing the
+/// BIS: storage and personal export allowed.
+fn seed_bis_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('bis', 'BIS statistics', 'Bank for International Settlements', 'api_free_key',
+             'https://data.bis.org/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'bis', 'bis',
+             '19 series BIS: en history.db legacy; credito privado/PIB, credit gap, DSR, vivienda real, REER y tipos oficiales JP/GB/CN, trimestral/mensual SDMX sin clave.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Uso sin restricciones citando al BIS (comprobado 2026-12-28)',
+                'https://data.bis.org/help/legal', NULL, '2026-12-28T00:00:00Z',
+                'open_official', 0, 1, 1, 1, 1, 1, NULL, NULL,
+                'Source: Bank for International Settlements (BIS) statistics.',
+                'almacenamiento_local_sin_plazo',
+                'SDMX REST v2 sin clave, una peticion CSV pequena por serie como mucho una vez al dia, espaciadas; version de dataflow 1.0 y 2.0 si la primera responde vacia. Trimestral fechado al primer mes del trimestre.'
+         FROM od_source WHERE code = 'bis';",
+    )
+    .map_err(db_err)
+}
+
+/// Sows the Deribit `od_source`/`od_source_terms` rows.
+/// Market data for personal use only: local storage,
+/// never exported or redistributed.
+fn seed_deribit_sources(tx: &rusqlite::Transaction) -> Result<()> {
+    if od_schema_version(tx).as_deref() != Some("1.1") {
+        return Ok(());
+    }
+    tx.execute_batch(
+        "INSERT OR IGNORE INTO od_source
+            (code, name, provider, source_kind, homepage_url, access_kind, requires_key,
+             cost_class, status, plan_b, app_catalog_code, legacy_sync_code, notes,
+             created_at, updated_at)
+         VALUES
+            ('deribit', 'Deribit DVOL', 'Deribit', 'api_free_key',
+             'https://docs.deribit.com/', 'public_no_key', 0, 'free', 'active',
+             NULL, 'deribit', 'deribit',
+             '2 series DERIBIT: en history.db legacy; DVOL BTC/ETH diario en % desde 2021-03, uso personal, sin exportar.',
+             '2026-12-28T00:00:00Z', '2026-12-28T00:00:00Z');
+         INSERT OR IGNORE INTO od_source_terms
+            (source_id, version_label, terms_url, effective_at, checked_at, licence_class,
+             personal_only, store_allowed, display_allowed, derived_allowed, export_allowed,
+             redistribute_allowed, benchmark_allowed, ai_training_allowed, attribution_text,
+             retention_note, notes)
+         SELECT id, 'Market data solo uso personal (comprobado 2026-12-28)',
+                'https://docs.deribit.com/', NULL, '2026-12-28T00:00:00Z',
+                'personal_only', 1, 1, 1, 1, 0, 0, NULL, NULL,
+                'Source: Deribit DVOL index.',
+                'almacenamiento_local_sin_plazo',
+                'API publica sin clave, dos llamadas como mucho dos veces al dia. Agregar/revender/publicar/reenviar exige aprobacion escrita: personal_only, sin exportar ni redistribuir.'
+         FROM od_source WHERE code = 'deribit';",
+    )
+    .map_err(db_err)
+}
+
+/// One catalogue row into the legacy `series` table
+/// (insert or refresh), shared by the COT/BIS/Deribit
+/// registrations.
+#[allow(clippy::too_many_arguments)]
+fn insert_series_row(
+    tx: &rusqlite::Transaction,
+    id: &str,
+    name: &str,
+    source: &str,
+    licence: &str,
+    frequency: &str,
+    units: &str,
+    adjusted: bool,
+    category: &str,
+    note: &str,
+) -> Result<()> {
+    tx.execute(
+        "INSERT INTO series (id, name, source, licence, frequency, units, adjusted, category, note)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+         ON CONFLICT(id) DO UPDATE SET name=?2, source=?3, licence=?4,
+             frequency=?5, units=?6, adjusted=?7, category=?8, note=?9",
+        params![
+            id,
+            name,
+            source,
+            licence,
+            frequency,
+            units,
+            adjusted as i64,
+            category,
+            note
+        ],
+    )
+    .map_err(db_err)?;
+    Ok(())
+}
+
 /// Marks the catalogue's series `active` in `od_series` (creating
 /// rows the catalogue backfill could not, e.g. on a fresh database;
 /// a series created here backfills any legacy observations it
@@ -1528,7 +1737,7 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                        OR ls.id LIKE 'INE:%' OR ls.id LIKE 'BDE:%'
                        OR ls.id LIKE 'CM:%' OR ls.id LIKE 'BGEO:%'
                        OR ls.id LIKE 'LLAMA:%' OR ls.id LIKE 'EIA:%' OR ls.id LIKE 'UST:%'
-                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' THEN ls.id
+                       OR ls.id LIKE 'FD:%' OR ls.id LIKE 'IMF:%' OR ls.id LIKE 'CQ:%' OR ls.id LIKE 'NYFED:%' OR ls.id LIKE 'COT:%' OR ls.id LIKE 'BIS:%' OR ls.id LIKE 'DERIBIT:%' THEN ls.id
                      ELSE 'FRED:' || ls.id END,
                 ls.name,
                 (SELECT id FROM od_metric WHERE code = 'observation_value'),
@@ -1547,15 +1756,16 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN src.code = 'defillama' THEN 'personal_noncommercial'
                      WHEN src.code = 'imf' THEN 'personal_only'
                      WHEN src.code = 'cryptoquant' THEN 'personal_noncommercial'
+                     WHEN src.code = 'deribit' THEN 'personal_only'
                      ELSE 'open_official' END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 1
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 0 ELSE 1 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 0 ELSE 1 END,
                 CASE WHEN src.code IN ('fred', 'defillama') THEN NULL ELSE 1 END,
                 1,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
                 CASE WHEN ls.id = 'ECB:EURIBOR12M' THEN 0
-                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed') THEN 1 ELSE 0 END,
+                     WHEN src.code IN ('ecb', 'eurostat', 'ine', 'bde', 'eia', 'us-treasury', 'fiscaldata', 'nyfed', 'cftc-cot', 'bis') THEN 1 ELSE 0 END,
                 ls.licence,
                 (SELECT id FROM od_retention_policy WHERE code = 'macro_long'),
                 'active', ls.note, ls.id, ls.source, ls.category, ls.licence,
@@ -1577,6 +1787,9 @@ fn sync_od_catalog(tx: &rusqlite::Transaction, ids: Vec<&str>, source_codes: &[&
                      WHEN ls.id LIKE 'IMF:%' THEN 'imf'
                      WHEN ls.id LIKE 'CQ:%' THEN 'cryptoquant'
                      WHEN ls.id LIKE 'NYFED:%' THEN 'nyfed'
+                     WHEN ls.id LIKE 'COT:%' THEN 'cftc-cot'
+                     WHEN ls.id LIKE 'BIS:%' THEN 'bis'
+                     WHEN ls.id LIKE 'DERIBIT:%' THEN 'deribit'
                      ELSE 'fred' END
              WHERE ls.id = ?1
              ON CONFLICT(legacy_series_id) DO UPDATE SET
@@ -1689,8 +1902,8 @@ impl FredSeries {
             return Err(Error::Bad(format!(
                 "{shown} has no stored data yet. The app downloads it by itself \
                  (FRED, BGeometrics, EIA and CryptoQuant need your free key in \
-                 Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama \
-                 and US Treasury need none)."
+                 Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, \
+                 US Treasury, CFTC COT, BIS and Deribit need none)."
             )));
         }
         Ok(bars)
@@ -2304,6 +2517,103 @@ pub fn update_cryptoquant(key: &str) -> Result<usize> {
     if attempted > 0 {
         h.record_sync("cryptoquant", error.is_none(), error.as_deref());
     }
+    Ok(done)
+}
+
+/// Updates the CFTC COT catalogue (no key) if stale: two
+/// spaced, paged dataset requests (TFF + Disaggregated),
+/// the whole history the first time and a 90-day overlap
+/// after that. Weekly data, so at most once a day. A
+/// failure on one dataset is recorded and does not stop
+/// the other. Runs on the caller's thread.
+pub fn update_cot() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_cot_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("COT:ES_NETPCT") < 24 * 3_600_000 {
+        return Ok(0);
+    }
+    let from = h
+        .latest("COT:ES_NETPCT")
+        .map(|o| add_days(&o.date, -90))
+        .unwrap_or_default();
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for dataset in cot::DATASETS {
+        match cot::fetch(dataset, &from) {
+            Ok(grouped) if !grouped.is_empty() => {
+                for (id, obs) in &grouped {
+                    if !obs.is_empty() {
+                        h.store(id, obs, now)?;
+                    }
+                }
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("CFTC returned no observations for {dataset}")),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(1_000));
+    }
+    h.record_sync("cftc-cot", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the BIS catalogue (no key) if stale: one small
+/// spaced CSV request per series, whole history each
+/// time (quarterly/monthly, a few hundred rows), at most
+/// once a day. A failure on one series is recorded and
+/// does not stop the rest. Runs on the caller's thread.
+pub fn update_bis() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_bis_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("BIS:TC_ES") < 24 * 3_600_000 {
+        return Ok(0);
+    }
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in bis::CATALOG {
+        match bis::fetch(s) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("BIS returned no observations for {}", s.key)),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    h.record_sync("bis", error.is_none(), error.as_deref());
+    Ok(done)
+}
+
+/// Updates the Deribit DVOL catalogue (no key) if stale:
+/// two calls (BTC, ETH), the whole history since the
+/// 2021 launch the first time and a 30-day overlap after
+/// that, at most twice a day. Runs on the caller's
+/// thread.
+pub fn update_deribit() -> Result<usize> {
+    let mut h = History::open()?;
+    h.register_deribit_catalog()?;
+    let now = crate::provider::now_ms();
+    if now - h.updated_at("DERIBIT:BTC_DVOL") < STALE_MS {
+        return Ok(0);
+    }
+    let mut done = 0;
+    let mut error: Option<String> = None;
+    for s in deribit::CATALOG {
+        let from = h.latest(s.id).map(|o| add_days(&o.date, -30)).unwrap_or_default();
+        match deribit::fetch(s, &from) {
+            Ok(obs) if !obs.is_empty() => {
+                h.store(s.id, &obs, now)?;
+                done += 1;
+            }
+            Ok(_) => error = Some(format!("Deribit returned no observations for {}", s.currency)),
+            Err(e) => error = Some(e.to_string()),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+    h.record_sync("deribit", error.is_none(), error.as_deref());
     Ok(done)
 }
 
@@ -3126,5 +3436,51 @@ mod tests {
         assert!(csv.contains("NYFED:REC_PROB,2027-10-01,12.4"), "{csv}");
         assert!(csv.contains("Federal Reserve Bank of New York"), "{csv}");
         assert!(csv.contains("Terms of Use at newyorkfed.org"), "{csv}");
+    }
+
+    #[test]
+    fn cot_bis_export_with_attribution_and_dvol_never_exports() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut h = History::open_at(&dir.path().join("history.db")).unwrap();
+        h.register_cot_catalog().unwrap();
+        h.register_cot_catalog().unwrap();
+        h.register_bis_catalog().unwrap();
+        h.register_deribit_catalog().unwrap();
+        assert_eq!(
+            h.series_count(),
+            cot::CATALOG.len() + bis::CATALOG.len() + deribit::CATALOG.len()
+        );
+        h.store("COT:ES_NETPCT", &[obs("2026-12-15", -10.0, None)], 100)
+            .unwrap();
+        h.store("BIS:TC_ES", &[obs("2024-10-01", 124.0, None)], 100).unwrap();
+        h.store("DERIBIT:BTC_DVOL", &[obs("2026-12-17", 47.0, None)], 100)
+            .unwrap();
+        let row = |id: &str| -> (String, String, i64, i64, i64) {
+            h.conn()
+                .query_row(
+                    "SELECT src.code, s.licence_class, s.personal_only,
+                            s.export_allowed, s.redistribute_allowed
+                     FROM od_series s JOIN od_source src ON src.id = s.source_id
+                     WHERE s.legacy_series_id = ?1",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+                )
+                .unwrap()
+        };
+        assert_eq!(
+            row("COT:ES_NETPCT"),
+            ("cftc-cot".into(), "open_official".into(), 0, 1, 1)
+        );
+        assert_eq!(row("BIS:TC_ES"), ("bis".into(), "open_official".into(), 0, 1, 1));
+        assert_eq!(
+            row("DERIBIT:BTC_DVOL"),
+            ("deribit".into(), "personal_only".into(), 1, 0, 0)
+        );
+        let csv = h.export_csv().unwrap();
+        assert!(csv.contains("COT:ES_NETPCT,2026-12-15,-10,"), "{csv}");
+        assert!(csv.contains("Commodity Futures Trading Commission"), "{csv}");
+        assert!(csv.contains("BIS:TC_ES,2024-10-01,124,"), "{csv}");
+        assert!(csv.contains("Bank for International Settlements"), "{csv}");
+        assert!(!csv.contains("DERIBIT:"), "{csv}");
     }
 }

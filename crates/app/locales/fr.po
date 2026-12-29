@@ -741,6 +741,9 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
+msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
+msgstr "Volatilité implicite DVOL BTC/ETH (DERIBIT:) dans la base locale ; les chaînes d'options restent planifiées"
+
 msgid "Back to alerts"
 msgstr "Retour aux alertes"
 
@@ -1897,8 +1900,8 @@ msgstr ""
 msgid "Daily"
 msgstr "Quotidien"
 
-msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:); perpetual prices stay on the exchange symbols"
-msgstr "Funding, open interest et liquidations quotidiens BTC/ETH de CryptoQuant Basic avec votre clé gratuite (CQ:) ; les prix des perpétuels restent sur les symboles des exchanges"
+msgid "Daily BTC/ETH funding, open interest and liquidations from CryptoQuant Basic with your free key (CQ:), and weekly CFTC COT speculative positioning (COT:) for indices, rates, FX, energy, metals and bitcoin; perpetual prices stay on the exchange symbols"
+msgstr ""
 
 msgid "Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"
 msgstr "Fixings de référence quotidiens de la BCE pour les principales paires, croisements dérivés localement ; pas des prix négociables"
@@ -4868,9 +4871,6 @@ msgstr ""
 
 msgid "Optimize"
 msgstr "Optimiser"
-
-msgid "Option chains and volatility, once a free source is wired in"
-msgstr "Chaînes d'options et volatilité, quand une source gratuite sera branchée"
 
 msgid "Options"
 msgstr "Options"
@@ -8451,8 +8451,8 @@ msgid "{ready} of {total} doors open"
 msgstr "{ready} portes ouvertes sur {total}"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama and US Treasury need none)."
-msgstr "{shown} n'a pas encore de données stockées. L'application les télécharge elle-même (FRED, BGeometrics, EIA et CryptoQuant ont besoin de votre clé gratuite dans Paramètres → Fournisseurs de données ; BCE, Eurostat, Coin Metrics, DeFiLlama et le Trésor américain n'en ont pas besoin)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
+msgstr "{shown} n'a pas encore de données stockées. L'application les télécharge elle-même (FRED, BGeometrics, EIA et CryptoQuant ont besoin de votre clé gratuite dans Paramètres → Fournisseurs de données ; BCE, Eurostat, Coin Metrics, DeFiLlama, le Trésor américain, CFTC COT, BIS et Deribit n'en ont pas besoin)."
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -732,7 +732,20 @@ pub(crate) fn provider_for(sym: &Symbol, demo: bool) -> Arc<dyn Provider> {
     if sym.id == crate::nyfed::REC_PROB_ID
         || matches!(
             sym.exchange(),
-            "FRED" | "ECB" | "ESTAT" | "CM" | "BGEO" | "LLAMA" | "EIA" | "UST" | "FD" | "IMF" | "CQ"
+            "FRED"
+                | "ECB"
+                | "ESTAT"
+                | "CM"
+                | "BGEO"
+                | "LLAMA"
+                | "EIA"
+                | "UST"
+                | "FD"
+                | "IMF"
+                | "CQ"
+                | "COT"
+                | "BIS"
+                | "DERIBIT"
         )
     {
         // A macro series charts from the local historical database
@@ -2434,6 +2447,24 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
             ..Symbol::bare(&i.id)
         }));
         known.extend(crate::registry::commodities_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::cot_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::bis_catalog().into_iter().map(|i| Symbol {
+            description: i.name,
+            kind: opentern_core::AssetKind::Index,
+            timezone: "UTC".into(),
+            ..Symbol::bare(&i.id)
+        }));
+        known.extend(crate::registry::deribit_catalog().into_iter().map(|i| Symbol {
             description: i.name,
             kind: opentern_core::AssetKind::Index,
             timezone: "UTC".into(),
