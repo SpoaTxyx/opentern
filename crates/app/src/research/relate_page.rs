@@ -94,10 +94,10 @@ const EXAMPLES: [(&str, &str); 6] = [
 ];
 
 #[derive(Default)]
-struct Series {
-    points: Vec<(i64, f64)>,
+pub(super) struct Series {
+    pub points: Vec<(i64, f64)>,
     error: Option<String>,
-    asked: Option<Instant>,
+    pub asked: Option<Instant>,
     waiting: bool,
 }
 
@@ -113,43 +113,92 @@ struct Work {
 
 #[derive(Default)]
 pub struct Relate {
+    pub mode: Mode,
     ready: bool,
     a: String,
     b: String,
     change: Change,
     /// The lag clicked, in place of the strongest.
     lag: Option<i64>,
-    series: HashMap<String, Series>,
+    pub(super) series: HashMap<String, Series>,
     seq: u64,
-    version: u64,
+    pub(super) version: u64,
     work: Option<(u64, Arc<Work>)>,
 }
 
-/// Picking one of the two.
+/// The page's two ways of looking at two series.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Mode {
+    /// How they move together, and which goes first.
+    #[default]
+    Together,
+    /// What one did after something happened to the other
+    /// (`after_page.rs`).
+    After,
+}
+
+/// Which of the page's series is being picked.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Slot {
+    First,
+    Second,
+    /// What the other page watches, and the market it follows after.
+    Watched,
+    Market,
+}
+
 pub struct PickSeries {
-    second: bool,
-    search: SymbolSearch,
+    pub(super) slot: Slot,
+    pub(super) search: SymbolSearch,
 }
 
 impl PickSeries {
     pub fn show(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
         let done = self.search.show(ui, app, t);
         if let Some(s) = self.search.picked.take() {
-            let r = &mut app.research.relate;
-            if self.second {
-                r.b = s.id
-            } else {
-                r.a = s.id
+            match self.slot {
+                Slot::First => app.research.relate.a = s.id,
+                Slot::Second => app.research.relate.b = s.id,
+                Slot::Watched => app.research.after.watch(s.id),
+                Slot::Market => app.research.after.market = s.id,
             }
-            app.relate_changed();
+            match self.slot {
+                Slot::First | Slot::Second => app.relate_changed(),
+                Slot::Watched | Slot::Market => app.after_changed(),
+            }
             return Done::Close;
         }
         done
     }
 }
 
+/// The page's bar, in two rows when it's narrower than `one`, and what's
+/// left under it.
+pub(super) fn bar(ui: &mut Ui, one: f32, mut add: impl FnMut(&mut Ui, bool)) -> Rect {
+    let area = ui.max_rect();
+    let rows = if area.width() < one { 2 } else { 1 };
+    let bar = Rect::from_min_size(area.min, vec2(area.width(), BAR_H * rows as f32));
+    let row = |ui: &mut Ui, k: usize| {
+        let r = Rect::from_min_size(bar.min + vec2(0.0, BAR_H * k as f32), vec2(bar.width(), BAR_H));
+        let mut c = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(r.shrink2(vec2(10.0, 0.0)))
+                .layout(Layout::left_to_right(Align::Center)),
+        );
+        c.set_clip_rect(bar.intersect(ui.clip_rect()));
+        c
+    };
+    let mut c = row(ui, 0);
+    add(&mut c, true);
+    if rows == 2 {
+        c = row(ui, 1);
+    }
+    add(&mut c, false);
+    Rect::from_min_max(pos2(area.left() + 10.0, bar.bottom()), area.max)
+}
+
 /// A series on the macro boards, with the board and the group it's in.
-fn on_board(id: &str) -> Option<(Board, &'static Group, &'static Row)> {
+pub(super) fn on_board(id: &str) -> Option<(Board, &'static Group, &'static Row)> {
     Board::ALL.into_iter().find_map(|b| {
         b.groups().iter().find_map(|g| {
             let is = |r: &&Row| r.id == id || opentern_data::board::stand_in(r.id) == Some(id);
@@ -160,7 +209,7 @@ fn on_board(id: &str) -> Option<(Board, &'static Group, &'static Row)> {
 
 /// A series' name: the macro boards', with the place it's about (or its
 /// group, where the name is the place), or its ticker.
-fn name(id: &str) -> String {
+pub(super) fn name(id: &str) -> String {
     match on_board(id) {
         Some((b, g, r)) => {
             let place = matches!(b, Board::Us | Board::Euro | Board::Spain);
@@ -172,7 +221,7 @@ fn name(id: &str) -> String {
 
 /// Whether it's a rate, which moves by points: unemployment going from
 /// 4 % to 5 % is 1 more, not 25 %.
-fn is_rate(id: &str) -> bool {
+pub(super) fn is_rate(id: &str) -> bool {
     use opentern_data::board::View;
     id.starts_with("UST:")
         || on_board(id).is_some_and(|(_, _, r)| matches!(r.unit, Unit::Pct | Unit::Fine) && r.view != View::Yoy)
@@ -188,7 +237,7 @@ fn span(change: Change, n: i64) -> String {
     }
 }
 
-fn two(v: f64) -> String {
+pub(super) fn two(v: f64) -> String {
     let s = format!("{v:.2}");
     match s.strip_prefix('-') {
         Some("0.00") => "0.00".into(),
@@ -202,6 +251,31 @@ impl Relate {
     pub fn still(&mut self, pair: &str) {
         if let Some((a, b)) = pair.split_once('+') {
             (self.a, self.b) = (a.to_string(), b.to_string());
+        }
+    }
+
+    /// The wait for the series, or why one of them won't come.
+    pub(super) fn waiting(&self, ui: &mut Ui, t: &Theme, ids: &[String; 2]) {
+        let body = ui.max_rect();
+        let failed = ids.iter().find_map(|id| {
+            let e = self.series.get(id)?.error.as_ref()?;
+            Some(if e.contains(id.as_str()) {
+                trm(e).to_string()
+            } else {
+                format!("{}: {}", name(id), trm(e))
+            })
+        });
+        match failed {
+            Some(e) => {
+                let side = ((body.width() - 560.0) / 2.0).max(10.0);
+                let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body.shrink2(vec2(side, 0.0))));
+                c.add_space(body.height() * 0.3);
+                w::empty_state(&mut c, t, ph::PLUGS, &e);
+            }
+            None => {
+                let at = Rect::from_center_size(body.center(), vec2(30.0, 30.0));
+                ui.put(at, egui::Spinner::new().size(22.0).color(t.text3));
+            }
         }
     }
 
@@ -265,9 +339,10 @@ impl App {
         let _ = self.store.set_value(KEPT, &kept.to_string());
     }
 
-    fn relate_want(&mut self) {
+    /// Asks for the series' whole histories, for both ways.
+    pub(super) fn relate_want(&mut self, ids: [String; 2]) {
         let r = &mut self.research.relate;
-        for id in [r.a.clone(), r.b.clone()] {
+        for id in ids {
             let e = r.series.entry(id.clone()).or_default();
             let wait = if e.waiting || e.points.is_empty() { RETRY } else { AGAIN };
             if e.asked.is_some_and(|at| at.elapsed() < wait) {
@@ -302,41 +377,26 @@ impl App {
 
     pub(super) fn relate_page(&mut self, ui: &mut Ui, t: &Theme) {
         self.relate_load();
-        self.relate_want();
-        let area = ui.max_rect();
-        let bar = Rect::from_min_size(area.min, vec2(area.width(), BAR_H));
-        let mut c = ui.new_child(
-            egui::UiBuilder::new()
-                .max_rect(bar.shrink2(vec2(10.0, 0.0)))
-                .layout(Layout::left_to_right(Align::Center)),
-        );
-        c.set_clip_rect(bar.intersect(ui.clip_rect()));
-        self.relate_bar(&mut c, t);
-        let body = Rect::from_min_max(pos2(area.left() + 10.0, bar.bottom()), area.max);
+        if self.research.relate.mode == Mode::After {
+            self.after_page(ui, t);
+            return;
+        }
+        let r = &self.research.relate;
+        self.relate_want([r.a.clone(), r.b.clone()]);
+        let body = bar(ui, 860.0, |ui, first| {
+            if first {
+                self.relate_mode(ui, t);
+                self.relate_examples(ui);
+            } else {
+                self.relate_bar(ui, t);
+            }
+        });
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(body));
         c.set_clip_rect(body.intersect(ui.clip_rect()));
         let r = &mut self.research.relate;
         let Some(work) = r.work() else {
-            let failed = [&r.a, &r.b].into_iter().find_map(|id| {
-                let e = r.series.get(id)?.error.as_ref()?;
-                Some(if e.contains(id.as_str()) {
-                    trm(e).to_string()
-                } else {
-                    format!("{}: {}", name(id), trm(e))
-                })
-            });
-            match failed {
-                Some(e) => {
-                    let side = ((body.width() - 560.0) / 2.0).max(10.0);
-                    let mut c = c.new_child(egui::UiBuilder::new().max_rect(body.shrink2(vec2(side, 0.0))));
-                    c.add_space(body.height() * 0.3);
-                    w::empty_state(&mut c, t, ph::PLUGS, &e);
-                }
-                None => {
-                    let at = Rect::from_center_size(body.center(), vec2(30.0, 30.0));
-                    c.put(at, egui::Spinner::new().size(22.0).color(t.text3));
-                }
-            }
+            let ids = [r.a.clone(), r.b.clone()];
+            r.waiting(&mut c, t, &ids);
             return;
         };
         let Some(best) = work.best else {
@@ -357,12 +417,36 @@ impl App {
             .show(&mut c, |ui| self.relate_body(ui, t, &work, best));
     }
 
+    /// Which of its two ways the page shows.
+    pub(super) fn relate_mode(&mut self, ui: &mut Ui, t: &Theme) {
+        let options = [(Mode::Together, tr("Together")), (Mode::After, tr("What came next"))];
+        w::segmented(ui, t, &mut self.research.relate.mode, &options);
+        ui.add_space(4.0);
+    }
+
+    fn relate_examples(&mut self, ui: &mut Ui) {
+        let mut example = None;
+        w::combo("relate-examples")
+            .selected_text(tr("Examples"))
+            .width(110.0)
+            .show_ui(ui, |ui| {
+                for (i, (a, b)) in EXAMPLES.iter().enumerate() {
+                    w::option_value(ui, &mut example, Some(i), format!("{} · {}", name(a), name(b)));
+                }
+            });
+        if let Some(i) = example {
+            let r = &mut self.research.relate;
+            (r.a, r.b) = (EXAMPLES[i].0.into(), EXAMPLES[i].1.into());
+            self.relate_changed();
+        }
+    }
+
     fn relate_bar(&mut self, ui: &mut Ui, t: &Theme) {
         let r = &mut self.research.relate;
         let colors = [t.accent, color(t, 0)];
         let mut changed = false;
         let mut pick = None;
-        let max = ((ui.available_width() - 330.0) / 2.0).clamp(70.0, 200.0);
+        let max = ((ui.available_width() - 250.0) / 2.0).clamp(70.0, 200.0);
         for (second, col) in [(false, colors[0]), (true, colors[1])] {
             let id = if second { &r.b } else { &r.a };
             let full = name(id);
@@ -391,25 +475,12 @@ impl App {
                 }
             });
         changed |= was != r.change;
-        let mut example = None;
-        w::combo("relate-examples")
-            .selected_text(tr("Examples"))
-            .width(110.0)
-            .show_ui(ui, |ui| {
-                for (i, (a, b)) in EXAMPLES.iter().enumerate() {
-                    w::option_value(ui, &mut example, Some(i), format!("{} · {}", name(a), name(b)));
-                }
-            });
-        if let Some(i) = example {
-            (r.a, r.b) = (EXAMPLES[i].0.into(), EXAMPLES[i].1.into());
-            changed = true;
-        }
         if changed {
             self.relate_changed();
         }
         if let Some(second) = pick {
             self.modal = Some(Modal::Relate(Box::new(PickSeries {
-                second,
+                slot: if second { Slot::Second } else { Slot::First },
                 search: SymbolSearch::for_input(),
             })));
         }
@@ -504,7 +575,7 @@ impl App {
     }
 }
 
-fn title(ui: &Ui, t: &Theme, r: Rect, s: &str) {
+pub(super) fn title(ui: &Ui, t: &Theme, r: Rect, s: &str) {
     let at = pos2(r.left() + 14.0, r.top() + HEAD_H / 2.0 + 1.0);
     super::clipped(
         ui,
@@ -519,7 +590,7 @@ fn title(ui: &Ui, t: &Theme, r: Rect, s: &str) {
 
 /// A change for reading: a percent. Rates and balances change by
 /// differences, and those are percent points or plain numbers.
-fn moved_text(v: f64, share: bool) -> String {
+pub(super) fn moved_text(v: f64, share: bool) -> String {
     let v = if share { v * 100.0 } else { v };
     let s = if v.abs() >= 1000.0 {
         crate::format::compact(v)
@@ -544,7 +615,7 @@ fn scale(v: impl Iterator<Item = f64>, n: f64) -> Option<(f64, f64, f64)> {
 }
 
 /// Round ends that leave four round steps between them.
-fn in_four(v: impl Iterator<Item = f64>) -> Option<(f64, f64)> {
+pub(super) fn in_four(v: impl Iterator<Item = f64>) -> Option<(f64, f64)> {
     let (lo, hi) = v.fold((f64::MAX, f64::MIN), |(a, b), x| (a.min(x), b.max(x)));
     if lo > hi {
         return None;

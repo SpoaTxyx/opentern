@@ -15,6 +15,11 @@
   EE. UU. Del Departamento de Agricultura de EE. UU., sin clave; la campaña
   en curso es su previsión. Están en *Macro* → Mundo y en los gráficos
   (`PSD:WHEAT_STOCKS_USE`, `PSD:US_CORN_GROWN`).
+- **Qué pasó después**: en *Relacionar*, elige algo que ocurra (la bolsa
+  cae un 10 % en un mes, el VIX pasa de 30, la curva se invierte) y un
+  mercado, y verás qué hizo después cada vez: la mediana frente a lo
+  habitual, la peor y la mejor, todas las fechas y si la diferencia
+  puede ser solo azar.
 - **Japón**: el tipo a un día, los rendimientos de su deuda pública de 1 a
   40 años (diarios desde 1974), el yen real, los precios industriales y de
   servicios, la encuesta Tankan, la inflación que esperan sus empresas y el
