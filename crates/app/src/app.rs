@@ -892,6 +892,12 @@ impl App {
                 self.seasonal.years = n.parse().ok();
             } else if let Some(h) = part.strip_prefix("overview-hover:") {
                 self.overview.still_hover = Some(h.to_string());
+            } else if part == "portfolio" || part == "portfolio:trades" {
+                self.research.portfolio.trades = part.ends_with("trades");
+                if self.demo {
+                    crate::research::portfolio::sample(self);
+                }
+                self.open_research(crate::research::Page::Portfolio);
             } else if part == "research-calendar" {
                 self.open_research(crate::research::Page::Calendar);
             } else if let Some(tab) = part.strip_prefix("rounds") {
@@ -2938,6 +2944,8 @@ impl App {
             self.seasonal_fetched(seq, symbol, result);
         } else if seq >= crate::onboarding::SEQ_BASE {
             self.onboarding_fetched(symbol, result);
+        } else if seq >= crate::research::portfolio::SEQ_BASE {
+            self.portfolio_fetched(symbol, result);
         } else if seq >= crate::feeds::SEQ_BASE {
             self.feed_fetched(seq, result);
         } else if seq >= 1 << 41 {

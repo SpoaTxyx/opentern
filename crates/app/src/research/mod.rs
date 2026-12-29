@@ -11,6 +11,7 @@ mod curve_page;
 mod macro_page;
 pub(crate) use macro_page::{day, moved, written};
 pub(crate) mod news;
+pub(crate) mod portfolio;
 pub mod recession;
 mod rounds;
 pub mod specs;
@@ -48,6 +49,8 @@ pub enum Page {
     Company,
     /// What's about to be published, and what just was.
     Calendar,
+    /// The person's own holdings.
+    Portfolio,
     /// Money raised privately, from Form D (`rounds.rs`).
     Rounds,
     /// Headlines from the Fed, the ECB and the CNMV.
@@ -55,7 +58,7 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 11] = [
+    pub const ALL: [Page; 12] = [
         Page::Front,
         Page::World,
         Page::Table,
@@ -65,6 +68,7 @@ impl Page {
         Page::Curve,
         Page::Company,
         Page::Calendar,
+        Page::Portfolio,
         Page::Rounds,
         Page::News,
     ];
@@ -80,6 +84,7 @@ impl Page {
             Page::Curve => nt!("Yield curves"),
             Page::Company => nt!("Company"),
             Page::Calendar => nt!("Calendar"),
+            Page::Portfolio => nt!("Portfolio"),
             Page::Rounds => nt!("Private rounds"),
             Page::News => nt!("News"),
         }
@@ -112,6 +117,7 @@ pub struct Research {
     recessions: recession::Recessions,
     pub news: news::News,
     pub rounds: rounds::Rounds,
+    pub portfolio: portfolio::Portfolio,
     pub loaded: Option<Arc<Loaded>>,
     /// The newest reading seen of each series.
     pub seen: Seen,
@@ -254,6 +260,7 @@ impl App {
                 self.research_poll(ui.ctx());
                 self.calendar_page(&mut c, t);
             }
+            Page::Portfolio => self.portfolio_page(&mut c, t),
             Page::Rounds => self.rounds_page(&mut c, t),
             Page::News => self.news_page(&mut c, t),
         }

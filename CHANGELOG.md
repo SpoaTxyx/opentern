@@ -15,6 +15,14 @@
   `GPR:ES`); y la incertidumbre sobre la política económica, mundial,
   de 20 países y diaria en EE. UU. (`EPU:ES`). Están en los tableros
   de *Macro* (EE. UU., España y mundo) y en la búsqueda.
+- **Cartera**: en Investigación, escribe tus compras y ventas y
+  verás lo que valen, la ganancia realizada y sin realizar, la
+  rentabilidad, la volatilidad, la mayor caída, el reparto por
+  tipo y divisa y qué parte del riesgo pone cada posición, contra
+  el mismo dinero en el S&P 500. Todo en tu divisa, con el cambio
+  de cada día. Se guarda solo en este ordenador. No incluye
+  dividendos ni efectivo, y las ventas usan primero las unidades
+  más antiguas.
 - **Comparar empresas por sus cuentas**: en Investigación →
   Empresa, *Comparar* pone en una tabla las del S&P 500, por
   sectores, o todas las que presentan cuentas a la SEC en dólares:
