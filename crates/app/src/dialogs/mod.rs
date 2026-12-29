@@ -243,6 +243,7 @@ impl Modal {
             Modal::Symbol(s) => Some(s),
             Modal::Study(s) => s.picking.as_mut().map(|(_, s)| s.as_mut()),
             Modal::ConfirmInputs(s) => s.picking.as_mut().map(|(_, s)| s.as_mut()),
+            Modal::Relate(s) => Some(&mut s.search),
             _ => None,
         }
     }
