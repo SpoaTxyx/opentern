@@ -445,7 +445,7 @@ impl App {
                 } else if self.settings.is_some() {
                     self.settings_page(ui, &t);
                 } else if ov {
-                    self.research_page(ui, &t);
+                    self.research_area(ui, &t);
                 } else {
                     self.chart_grid(ui, &t)
                 }

@@ -100,6 +100,8 @@ enum Dest {
     ResearchUs,
     ResearchCrypto,
     Research,
+    /// Research, on its macro page.
+    Macro,
     Providers,
     Indicators,
     Formula,
@@ -145,7 +147,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::BANK,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fx",
@@ -153,7 +155,7 @@ const MARKETS: &[OptionDef] = &[
         desc: nt!("Daily ECB reference fixings for the main pairs, crosses derived locally; not tradable prices"),
         icon: ph::CURRENCY_DOLLAR,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "commodities",
@@ -163,7 +165,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::DIAMOND,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "options",
@@ -181,7 +183,7 @@ const MARKETS: &[OptionDef] = &[
         ),
         icon: ph::ARROWS_LEFT_RIGHT,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "real-estate",
@@ -208,7 +210,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Cycle database for the US, Spain and the euro area, with provenance"),
         icon: ph::PULSE,
         status: Status::Available,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "calendar",
@@ -216,7 +218,7 @@ const RESEARCH: &[OptionDef] = &[
         desc: nt!("Upcoming US data releases from FRED, beside the macro strip"),
         icon: ph::CALENDAR_DOTS,
         status: Status::Partial,
-        dest: Dest::Research,
+        dest: Dest::Macro,
     },
     OptionDef {
         id: "fundamentals",
@@ -442,14 +444,15 @@ impl App {
             Dest::ResearchUs => {
                 self.overview.market = opentern_data::overview::Market::Us;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(crate::research::Page::Map);
             }
             Dest::ResearchCrypto => {
                 self.overview.market = opentern_data::overview::Market::Crypto;
                 self.overview.sector = None;
-                self.set_mode(Mode::Research);
+                self.open_research(crate::research::Page::Map);
             }
-            Dest::Research => self.set_mode(Mode::Research),
+            Dest::Research => self.open_research(crate::research::Page::Map),
+            Dest::Macro => self.open_research(crate::research::Page::Macro),
             Dest::Providers => self.show_settings(crate::settings::Cat::Providers),
             Dest::Indicators => {
                 self.settings = None;
@@ -954,13 +957,13 @@ mod tests {
         // screen behind it, not the planned placeholder.
         let commodities = find(Block::Markets, "commodities").unwrap();
         assert_eq!(commodities.status, Status::Partial);
-        assert_eq!(commodities.dest, Dest::Research);
+        assert_eq!(commodities.dest, Dest::Macro);
         // Options/derivatives are partial now (DVOL,
         // CryptoQuant Basic, COT): a real screen behind them.
         assert_eq!(find(Block::Markets, "options").unwrap().status, Status::Partial);
         let derivatives = find(Block::Markets, "derivatives").unwrap();
         assert_eq!(derivatives.status, Status::Partial);
-        assert_eq!(derivatives.dest, Dest::Research);
+        assert_eq!(derivatives.dest, Dest::Macro);
         nav.open_option(Block::Markets, "vehicles");
         assert!(!nav.is_menu());
         assert!(nav.is_planned());
