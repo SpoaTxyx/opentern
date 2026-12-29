@@ -18,6 +18,7 @@ use crate::factors;
 use crate::fear_greed;
 use crate::fiscaldata;
 use crate::fred;
+use crate::growthepie;
 use crate::housing;
 use crate::hub::delayed_minutes;
 use crate::imf;
@@ -415,6 +416,15 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 "Source: Bank for International Settlements (BIS) statistics.",
             ),
         },
+        "GTP" => provenance(
+            growthepie::SOURCE,
+            &sym.id,
+            Delay::Scheduled,
+            growthepie::series(&sym.id).map_or("", |s| s.metric.units),
+            growthepie::FREQUENCY,
+            "not adjusted",
+            growthepie::LICENCE,
+        ),
         "FF" => provenance(
             factors::SOURCE,
             &sym.id,
@@ -651,7 +661,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 /// BDE: series fell through to Yahoo and never charted.
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
-    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF",
+    "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF", "GTP",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -996,6 +1006,20 @@ pub fn bls_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// The daily activity of Ethereum and its layer 2s (`GTP:BASE_TX`),
+/// for search, charts and ratio legs.
+pub fn growthepie_catalog() -> Vec<Instrument> {
+    growthepie::CATALOG
+        .iter()
+        .map(|s| Instrument {
+            id: s.id.clone(),
+            name: s.name.clone(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(&s.id)),
+        })
+        .collect()
+}
+
 /// The stock-market factors (`FF:US_VALUE`), for search, charts and
 /// ratio legs.
 pub fn factors_catalog() -> Vec<Instrument> {
@@ -1084,6 +1108,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(world_bank_catalog())
         .chain(fear_greed_catalog())
         .chain(factors_catalog())
+        .chain(growthepie_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -1093,6 +1118,8 @@ pub fn transform_catalog() -> Vec<Instrument> {
             || base.id.starts_with("OECD:")
             || (base.id.starts_with("WB:") && base.provenance.units.starts_with("percent"))
             || base.id == fear_greed::ID
+            // What a network keeps can go below zero.
+            || (base.id.starts_with("GTP:") && base.id.ends_with("_PROFIT"))
             || base.id.starts_with("OFR:")
             || base.id.ends_with("_YOY")
             || base.id == "BLS:PRODUCTIVITY"
@@ -1381,6 +1408,7 @@ mod tests {
             .chain(world_bank_catalog())
             .chain(fear_greed_catalog())
             .chain(factors_catalog())
+            .chain(growthepie_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {

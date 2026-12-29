@@ -471,6 +471,21 @@ pub const CATALOG: &[Source] = &[
         false,
     ),
     src(
+        "growthepie",
+        "growthepie",
+        Block::Crypto,
+        &[Category::Crypto],
+        CostClass::Free,
+        "How much Ethereum and its layer 2 networks are used: transactions, active addresses and fees, daily since 2020",
+        "Ethereum and its networks",
+        Timing::Scheduled,
+        "Free, no key",
+        "10 requests a minute. They plan a paid service in 2027 and access may change.",
+        "For personal use, naming growthepie. Kept on this computer and left out of exports.",
+        false,
+        true,
+    ),
+    src(
         "fear-greed",
         "Crypto Fear & Greed",
         Block::Crypto,
@@ -1650,7 +1665,7 @@ mod tests {
 
     #[test]
     fn catalogue_counts_and_cost_classes_are_honest() {
-        assert_eq!(CATALOG.len(), 81);
+        assert_eq!(CATALOG.len(), 82);
         // The providers Dani asked for on 2026-12-22 are in;
         // DEXTools is out by his explicit decision.
         for id in [
@@ -1965,6 +1980,7 @@ mod tests {
             "fear-greed",
             "world-bank",
             "fama-french",
+            "growthepie",
             "fhfa",
             "mivau",
             "sec-form-d",

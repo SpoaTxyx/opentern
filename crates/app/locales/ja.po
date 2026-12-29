@@ -161,6 +161,9 @@ msgstr "1年"
 msgid "1 year ago"
 msgstr "1年前"
 
+msgid "10 requests a minute. They plan a paid service in 2027 and access may change."
+msgstr ""
+
 msgid "10 requests a second."
 msgstr ""
 
@@ -879,6 +882,15 @@ msgstr "4月"
 msgid "April"
 msgstr "4月"
 
+msgid "Arbitrum, active addresses"
+msgstr "Arbitrum、アクティブアドレス"
+
+msgid "Arbitrum, fees"
+msgstr "Arbitrum、手数料"
+
+msgid "Arbitrum, transactions"
+msgstr "Arbitrum、取引数"
+
 msgid "Area"
 msgstr "エリア"
 
@@ -1214,6 +1226,15 @@ msgstr "基準線の期間"
 
 msgid "Base level"
 msgstr "基準レベル"
+
+msgid "Base, active addresses"
+msgstr "Base、アクティブアドレス"
+
+msgid "Base, fees"
+msgstr "Base、手数料"
+
+msgid "Base, transactions"
+msgstr "Base、取引数"
 
 msgid "Baseline"
 msgstr "ベースライン"
@@ -3252,6 +3273,12 @@ msgstr "イーサリアムの派生商品"
 msgid "Ethereum on-chain"
 msgstr "イーサリアムのオンチェーン"
 
+msgid "Ethereum, fees"
+msgstr "Ethereum、手数料"
+
+msgid "Ethereum, transactions"
+msgstr "Ethereum、取引数"
+
 msgid "Euro"
 msgstr "ユーロ"
 
@@ -3678,6 +3705,9 @@ msgid "For personal use, kept on this computer. Its data can't be shared or expo
 msgstr ""
 
 msgid "For personal use, kept on this computer. Its data can't be shared, sold or exported."
+msgstr ""
+
+msgid "For personal use, naming growthepie. Kept on this computer and left out of exports."
 msgstr ""
 
 msgid "For personal use. It doesn't allow storing its data, so it's only shown live."
@@ -4376,6 +4406,9 @@ msgid "How large speculators are positioned in futures: indices, bonds, currenci
 msgstr ""
 
 msgid "How many stocks or coins rise with the market, how many are above their average and at yearly highs"
+msgstr ""
+
+msgid "How much Ethereum and its layer 2 networks are used: transactions, active addresses and fees, daily since 2020"
 msgstr ""
 
 msgid "How much each one added to or took from the total move"
@@ -6020,6 +6053,9 @@ msgstr "純利益 (最大損失比 %)"
 msgid "Net profit ÷ max drawdown"
 msgstr "純利益 ÷ 最大ドローダウン"
 
+msgid "Networks (growthepie)"
+msgstr "ネットワーク（growthepie）"
+
 msgid "Never"
 msgstr "なし"
 
@@ -6770,6 +6806,12 @@ msgstr ""
 
 msgid "Operating margin"
 msgstr "営業利益率"
+
+msgid "Optimism, fees"
+msgstr "Optimism、手数料"
+
+msgid "Optimism, transactions"
+msgstr "Optimism、取引数"
 
 msgid "Optimize"
 msgstr "最適化"
@@ -11449,7 +11491,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

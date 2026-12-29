@@ -688,6 +688,21 @@ const CRYPTO: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Networks (growthepie)"),
+        rows: &[
+            big("GTP:ETH_TX", nt!("Ethereum, transactions"), "", 1.0),
+            big("GTP:BASE_TX", nt!("Base, transactions"), "", 1.0),
+            big("GTP:ARB_TX", nt!("Arbitrum, transactions"), "", 1.0),
+            big("GTP:OP_TX", nt!("Optimism, transactions"), "", 1.0),
+            big("GTP:BASE_ADDRESSES", nt!("Base, active addresses"), "", 1.0),
+            big("GTP:ARB_ADDRESSES", nt!("Arbitrum, active addresses"), "", 1.0),
+            big("GTP:ETH_FEES", nt!("Ethereum, fees"), "$", 1.0),
+            big("GTP:BASE_FEES", nt!("Base, fees"), "$", 1.0),
+            big("GTP:ARB_FEES", nt!("Arbitrum, fees"), "$", 1.0),
+            big("GTP:OP_FEES", nt!("Optimism, fees"), "$", 1.0),
+        ],
+    },
+    Group {
         name: nt!("DeFi and stablecoins"),
         rows: &[
             big("LLAMA:TVL", nt!("Locked in DeFi"), "$", 1.0),

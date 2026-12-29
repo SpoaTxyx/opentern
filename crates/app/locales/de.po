@@ -161,6 +161,9 @@ msgstr "1 Jahr"
 msgid "1 year ago"
 msgstr "Vor 1 Jahr"
 
+msgid "10 requests a minute. They plan a paid service in 2027 and access may change."
+msgstr ""
+
 msgid "10 requests a second."
 msgstr ""
 
@@ -879,6 +882,15 @@ msgstr "Apr"
 msgid "April"
 msgstr "April"
 
+msgid "Arbitrum, active addresses"
+msgstr "Arbitrum, aktive Adressen"
+
+msgid "Arbitrum, fees"
+msgstr "Arbitrum, Gebühren"
+
+msgid "Arbitrum, transactions"
+msgstr "Arbitrum, Transaktionen"
+
 msgid "Area"
 msgstr "Fläche"
 
@@ -1214,6 +1226,15 @@ msgstr "Länge der Basislinie"
 
 msgid "Base level"
 msgstr "Basisniveau"
+
+msgid "Base, active addresses"
+msgstr "Base, aktive Adressen"
+
+msgid "Base, fees"
+msgstr "Base, Gebühren"
+
+msgid "Base, transactions"
+msgstr "Base, Transaktionen"
 
 msgid "Baseline"
 msgstr "Basislinie"
@@ -3252,6 +3273,12 @@ msgstr "Ethereum-Derivate"
 msgid "Ethereum on-chain"
 msgstr "Ethereum On-Chain"
 
+msgid "Ethereum, fees"
+msgstr "Ethereum, Gebühren"
+
+msgid "Ethereum, transactions"
+msgstr "Ethereum, Transaktionen"
+
 msgid "Euro"
 msgstr "Euro"
 
@@ -3678,6 +3705,9 @@ msgid "For personal use, kept on this computer. Its data can't be shared or expo
 msgstr ""
 
 msgid "For personal use, kept on this computer. Its data can't be shared, sold or exported."
+msgstr ""
+
+msgid "For personal use, naming growthepie. Kept on this computer and left out of exports."
 msgstr ""
 
 msgid "For personal use. It doesn't allow storing its data, so it's only shown live."
@@ -4376,6 +4406,9 @@ msgid "How large speculators are positioned in futures: indices, bonds, currenci
 msgstr ""
 
 msgid "How many stocks or coins rise with the market, how many are above their average and at yearly highs"
+msgstr ""
+
+msgid "How much Ethereum and its layer 2 networks are used: transactions, active addresses and fees, daily since 2020"
 msgstr ""
 
 msgid "How much each one added to or took from the total move"
@@ -6020,6 +6053,9 @@ msgstr "Nettogewinn in % des größten Verlusts"
 msgid "Net profit ÷ max drawdown"
 msgstr "Nettogewinn ÷ max. Drawdown"
 
+msgid "Networks (growthepie)"
+msgstr "Netzwerke (growthepie)"
+
 msgid "Never"
 msgstr "Nie"
 
@@ -6770,6 +6806,12 @@ msgstr ""
 
 msgid "Operating margin"
 msgstr "Operative Marge"
+
+msgid "Optimism, fees"
+msgstr "Optimism, Gebühren"
+
+msgid "Optimism, transactions"
+msgstr "Optimism, Transaktionen"
 
 msgid "Optimize"
 msgstr "Optimieren"
@@ -11449,7 +11491,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} hat noch keine Punkte: Die Transformation {0} wird lokal aus {base_id} berechnet und braucht genug gespeicherte Historie ({1}). Die App lädt die Ursprungsreihe selbst herunter; braucht ihre Quelle einen kostenlosen Schlüssel, füge ihn unter Einstellungen → Datenanbieter hinzu."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

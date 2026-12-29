@@ -218,6 +218,11 @@ impl App {
             let _ = std::thread::Builder::new().name("deribit-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_deribit();
             });
+            // Ethereum and its layer 2s (growthepie): no key, one file at
+            // most twice a day; four the first time.
+            let _ = std::thread::Builder::new().name("growthepie-update".into()).spawn(|| {
+                let _ = opentern_data::history::update_growthepie();
+            });
             // Stock-market factors: no key, four small files a week.
             let _ = std::thread::Builder::new().name("factors-update".into()).spawn(|| {
                 let _ = opentern_data::history::update_factors();
@@ -347,6 +352,7 @@ impl App {
                     "cftc-cot",
                     "bis",
                     "deribit",
+                    "growthepie",
                     "fama-french",
                     "fear-greed",
                     "world-bank",

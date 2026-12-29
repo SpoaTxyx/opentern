@@ -161,6 +161,9 @@ msgstr "1 año"
 msgid "1 year ago"
 msgstr "Hace 1 año"
 
+msgid "10 requests a minute. They plan a paid service in 2027 and access may change."
+msgstr "10 consultas por minuto. Preparan un servicio de pago en 2027 y el acceso puede cambiar."
+
 msgid "10 requests a second."
 msgstr "10 consultas por segundo."
 
@@ -879,6 +882,15 @@ msgstr "abr"
 msgid "April"
 msgstr "abril"
 
+msgid "Arbitrum, active addresses"
+msgstr "Arbitrum, direcciones"
+
+msgid "Arbitrum, fees"
+msgstr "Arbitrum, comisiones"
+
+msgid "Arbitrum, transactions"
+msgstr "Arbitrum, transacciones"
+
 msgid "Area"
 msgstr "Área"
 
@@ -1214,6 +1226,15 @@ msgstr "Longitud de la línea base"
 
 msgid "Base level"
 msgstr "Nivel base"
+
+msgid "Base, active addresses"
+msgstr "Base, direcciones"
+
+msgid "Base, fees"
+msgstr "Base, comisiones"
+
+msgid "Base, transactions"
+msgstr "Base, transacciones"
 
 msgid "Baseline"
 msgstr "Línea base"
@@ -3252,6 +3273,12 @@ msgstr "Derivados de Ethereum"
 msgid "Ethereum on-chain"
 msgstr "Ethereum en cadena"
 
+msgid "Ethereum, fees"
+msgstr "Ethereum, comisiones"
+
+msgid "Ethereum, transactions"
+msgstr "Ethereum, transacciones"
+
 msgid "Euro"
 msgstr "Euro"
 
@@ -3679,6 +3706,9 @@ msgstr "Para uso personal, guardado en este ordenador. Sus datos no se pueden co
 
 msgid "For personal use, kept on this computer. Its data can't be shared, sold or exported."
 msgstr "Para uso personal, guardado en este ordenador. Sus datos no se pueden compartir, vender ni exportar."
+
+msgid "For personal use, naming growthepie. Kept on this computer and left out of exports."
+msgstr "Para uso personal, citando a growthepie. Se guarda en este ordenador y no sale al exportar."
 
 msgid "For personal use. It doesn't allow storing its data, so it's only shown live."
 msgstr "Para uso personal. No permite guardar sus datos, así que solo se muestran en directo."
@@ -4377,6 +4407,9 @@ msgstr "Cómo están posicionados los grandes especuladores en futuros: índices
 
 msgid "How many stocks or coins rise with the market, how many are above their average and at yearly highs"
 msgstr "Cuántas acciones o monedas acompañan al mercado, cuántas están sobre su media y en máximos del año"
+
+msgid "How much Ethereum and its layer 2 networks are used: transactions, active addresses and fees, daily since 2020"
+msgstr "Cuánto se usan Ethereum y sus redes de capa 2: transacciones, direcciones activas y comisiones, a diario desde 2020"
 
 msgid "How much each one added to or took from the total move"
 msgstr "Cuánto sumó o restó cada uno al movimiento total"
@@ -6020,6 +6053,9 @@ msgstr "Beneficio neto como % de la mayor pérdida"
 msgid "Net profit ÷ max drawdown"
 msgstr "Beneficio neto ÷ drawdown máximo"
 
+msgid "Networks (growthepie)"
+msgstr "Redes (growthepie)"
+
 msgid "Never"
 msgstr "Nunca"
 
@@ -6770,6 +6806,12 @@ msgstr "Beneficio operativo"
 
 msgid "Operating margin"
 msgstr "Margen operativo"
+
+msgid "Optimism, fees"
+msgstr "Optimism, comisiones"
+
+msgid "Optimism, transactions"
+msgstr "Optimism, transacciones"
 
 msgid "Optimize"
 msgstr "Optimizar"
@@ -11449,8 +11491,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF and FNG need none)."
-msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF y FNG no necesitan ninguna)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP and FNG need none)."
+msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP y FNG no necesitan ninguna)."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"
