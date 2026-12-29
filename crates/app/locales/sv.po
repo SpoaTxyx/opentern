@@ -707,6 +707,9 @@ msgstr "Allt är läst"
 msgid "All exchanges"
 msgstr "Alla börser"
 
+msgid "All expiries"
+msgstr "Alla förfall"
+
 msgid "All of the US"
 msgstr "Hela USA"
 
@@ -1267,6 +1270,9 @@ msgstr "Binance har inga {0}-staplar"
 msgid "Bitcoin"
 msgstr "Bitcoin"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "Optioner på Bitcoin och Ether: hur stor rörelse de väntar sig, per förfall och pris"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1560,6 +1566,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "Pratbubbla"
+
+msgid "Calls"
+msgstr "Köpoptioner"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "Anrop räknade på den här datorn den här månaden: {calls} (krediter per anrop publiceras inte; jämför med ditt CryptoQuant-konto)."
@@ -2246,6 +2255,9 @@ msgstr "Korrelationskoefficient"
 msgid "Cost in Spain"
 msgstr "Kostnad i Spanien"
 
+msgid "Cost of protection"
+msgstr "Kostnad för skydd"
+
 msgid "Costs"
 msgstr "Kostnader"
 
@@ -2479,6 +2491,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "Stora kryptovalutor"
+
+msgid "Crypto options"
+msgstr "Kryptooptioner"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2749,6 +2764,13 @@ msgstr "Distribuera först vakten i ditt eget kostnadsfria Cloudflare-konto (ste
 
 msgid "Depth"
 msgstr "Djup"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit svarade utan optioner."
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit, kl. {0}"
 
 msgid "Derivatives"
 msgstr "Derivat"
@@ -3273,17 +3295,35 @@ msgstr "Förväntad om 1 år (Michigan)"
 msgid "Expected inflation"
 msgstr "Förväntad inflation"
 
+msgid "Expected move"
+msgstr "Väntad rörelse"
+
+msgid "Expected move in 30 days"
+msgstr "Väntad rörelse på 30 dagar"
+
+msgid "Expected move until then"
+msgstr "Väntad rörelse fram till dess"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Förväntad över 10 år (Cleveland Fed)"
 
 msgid "Expected payoff"
 msgstr "Förväntat utfall"
 
+msgid "Expected volatility"
+msgstr "Väntad volatilitet"
+
+msgid "Expected volatility by expiry"
+msgstr "Väntad volatilitet per förfall"
+
 msgid "Expired"
 msgstr "Utgånget"
 
 msgid "Expires"
 msgstr "Upphör"
+
+msgid "Expiry"
+msgstr "Förfall"
 
 msgid "Explorer"
 msgstr "Utforskare"
@@ -4260,14 +4300,14 @@ msgstr "Hur mycket var och en lade till eller drog från hela rörelsen"
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "Hur mycket priset skulle svänga på ett år i den takt optionerna väntar sig"
 
 msgid "How much the return swings in a year"
 msgstr "Hur mycket avkastningen svänger på ett år"
@@ -5437,6 +5477,9 @@ msgstr "Största kapitaluppgång"
 msgid "Max margin used"
 msgstr "Mest använd marginal"
 
+msgid "Max pain"
+msgstr "Max pain"
+
 msgid "Max value"
 msgstr "Maxvärde"
 
@@ -6495,6 +6538,15 @@ msgstr "Öppna diagram"
 msgid "Open chart in new window"
 msgstr "Öppna diagrammet i nytt fönster"
 
+msgid "Open contracts"
+msgstr "Öppna kontrakt"
+
+msgid "Open contracts by price"
+msgstr "Öppna kontrakt per pris"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "Öppna säljoptioner för varje köpoption. Under 1 finns det fler köpoptioner"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7208,6 +7260,9 @@ msgstr "Lönsamma fönster"
 msgid "Properties"
 msgstr "Egenskaper"
 
+msgid "Protection"
+msgstr "Skydd"
+
 msgid "Providers and APIs"
 msgstr "Leverantörer och API:er"
 
@@ -7264,6 +7319,12 @@ msgstr "Insatt"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Använd bästa indata i diagrammets strategi"
+
+msgid "Puts"
+msgstr "Säljoptioner"
+
+msgid "Puts per call"
+msgstr "Säljoptioner per köpoption"
 
 msgid "Pyramiding"
 msgstr "Pyramidering"
@@ -9210,6 +9271,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "Linjen börjar i morgon"
 
+#, message
+msgid "The live connection closed."
+msgstr "Liveanslutningen stängdes."
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -9221,6 +9286,12 @@ msgstr "Pennan är tillbaka"
 
 msgid "The port should be a number, usually 587 or 465."
 msgstr "Porten ska vara ett tal, oftast 587 eller 465."
+
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "Priset där det största förfallets kontrakt skulle betala innehavarna minst"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "Priset där de här kontrakten skulle betala innehavarna minst"
 
 msgid "The proxy isn't answering"
 msgstr "Proxyn svarar inte"
@@ -9464,6 +9535,9 @@ msgstr "Affär {0} · {1}"
 
 msgid "Traded"
 msgstr "Handlat"
+
+msgid "Traded in 24 hours"
+msgstr "Omsatt på 24 timmar"
 
 msgid "Trades"
 msgstr "Affärer"
@@ -9879,6 +9953,9 @@ msgstr "Upp / ned"
 msgid "Up Trend"
 msgstr "Uppåtgående trend"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "Uppåt eller nedåt. Enligt de här priserna håller det sig inom det ungefär två gånger av tre"
+
 msgid "Up volume"
 msgstr "Uppåtvolym"
 
@@ -10125,6 +10202,15 @@ msgstr "Volatilitet"
 msgid "Volatility Stop"
 msgstr "Volatilitetsstopp"
 
+msgid "Volatility by price, {0}"
+msgstr "Volatilitet per pris, {0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "Väntad volatilitet på 30 dagar"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "Säljoptionernas volatilitet minus köpoptionernas på samma avstånd från priset. Över 0 kostar skydd mot ett fall mer än att satsa på en uppgång"
+
 msgid "Volume"
 msgstr "Volym"
 
@@ -10289,6 +10375,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "Vad mynten de omfattar är värda i dag"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""
@@ -11005,6 +11094,10 @@ msgstr "{d} d {h} h"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} Utelämnad ur indexet."
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Återansluter…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

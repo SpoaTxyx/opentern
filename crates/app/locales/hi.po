@@ -707,6 +707,9 @@ msgstr "सब देख लिया"
 msgid "All exchanges"
 msgstr "सभी एक्सचेंज"
 
+msgid "All expiries"
+msgstr "सभी समाप्ति तिथियाँ"
+
 msgid "All of the US"
 msgstr "पूरा अमेरिका"
 
@@ -1267,6 +1270,9 @@ msgstr "Binance के पास {0} बार नहीं हैं"
 msgid "Bitcoin"
 msgstr "बिटकॉइन"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "बिटकॉइन और ईथर के ऑप्शन: समाप्ति और कीमत के हिसाब से वे कितनी हलचल की उम्मीद करते हैं"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr ""
 
@@ -1560,6 +1566,9 @@ msgstr ""
 
 msgid "Callout"
 msgstr "कॉलआउट"
+
+msgid "Calls"
+msgstr "कॉल"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "इस महीने इस कंप्यूटर पर गिने गए कॉल: {calls} (प्रति कॉल क्रेडिट प्रकाशित नहीं हैं; अपने CryptoQuant खाते से तुलना करें)।"
@@ -2246,6 +2255,9 @@ msgstr "सहसंबंध गुणांक"
 msgid "Cost in Spain"
 msgstr "स्पेन में लागत"
 
+msgid "Cost of protection"
+msgstr "सुरक्षा की लागत"
+
 msgid "Costs"
 msgstr "लागत"
 
@@ -2479,6 +2491,9 @@ msgstr ""
 
 msgid "Crypto majors"
 msgstr "प्रमुख क्रिप्टो"
+
+msgid "Crypto options"
+msgstr "क्रिप्टो ऑप्शन"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr ""
@@ -2749,6 +2764,13 @@ msgstr "पहले अपने मुफ़्त Cloudflare खाते म
 
 msgid "Depth"
 msgstr "गहराई"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit के जवाब में कोई ऑप्शन नहीं था।"
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit, {0} तक"
 
 msgid "Derivatives"
 msgstr "डेरिवेटिव"
@@ -3273,16 +3295,34 @@ msgstr "1 वर्ष में अपेक्षित (मिशिगन)"
 msgid "Expected inflation"
 msgstr "अपेक्षित महंगाई"
 
+msgid "Expected move"
+msgstr "अपेक्षित हलचल"
+
+msgid "Expected move in 30 days"
+msgstr "30 दिनों में अपेक्षित हलचल"
+
+msgid "Expected move until then"
+msgstr "तब तक अपेक्षित हलचल"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "10 वर्ष में अपेक्षित (क्लीवलैंड फ़ेड)"
 
 msgid "Expected payoff"
 msgstr "अपेक्षित लाभ"
 
+msgid "Expected volatility"
+msgstr "अपेक्षित अस्थिरता"
+
+msgid "Expected volatility by expiry"
+msgstr "समाप्ति के हिसाब से अपेक्षित अस्थिरता"
+
 msgid "Expired"
 msgstr "समाप्त"
 
 msgid "Expires"
+msgstr "समाप्ति"
+
+msgid "Expiry"
 msgstr "समाप्ति"
 
 msgid "Explorer"
@@ -4260,14 +4300,14 @@ msgstr "कुल चाल में हर एक ने कितना ज�
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr ""
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr ""
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr ""
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr ""
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "ऑप्शन की उम्मीद की रफ़्तार से कीमत एक साल में कितनी ऊपर-नीचे होगी"
 
 msgid "How much the return swings in a year"
 msgstr "एक साल में रिटर्न कितना ऊपर-नीचे होता है"
@@ -5437,6 +5477,9 @@ msgstr "अधिकतम इक्विटी रन-अप"
 msgid "Max margin used"
 msgstr "अधिकतम इस्तेमाल मार्जिन"
 
+msgid "Max pain"
+msgstr "मैक्स पेन"
+
 msgid "Max value"
 msgstr "अधिकतम मान"
 
@@ -6495,6 +6538,15 @@ msgstr "चार्ट खोलें"
 msgid "Open chart in new window"
 msgstr "चार्ट नई विंडो में खोलें"
 
+msgid "Open contracts"
+msgstr "खुले कॉन्ट्रैक्ट"
+
+msgid "Open contracts by price"
+msgstr "कीमत के हिसाब से खुले कॉन्ट्रैक्ट"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "हर कॉल पर खुले पुट कॉन्ट्रैक्ट। 1 से कम हो तो कॉल ज़्यादा हैं"
+
 msgid "Open daily chart"
 msgstr ""
 
@@ -7208,6 +7260,9 @@ msgstr "लाभप्रद विंडो"
 msgid "Properties"
 msgstr "गुण"
 
+msgid "Protection"
+msgstr "सुरक्षा"
+
 msgid "Providers and APIs"
 msgstr "प्रदाता और API"
 
@@ -7264,6 +7319,12 @@ msgstr "लगाया गया"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "सर्वोत्तम इनपुट चार्ट की स्ट्रैटेजी पर लगाएँ"
+
+msgid "Puts"
+msgstr "पुट"
+
+msgid "Puts per call"
+msgstr "प्रति कॉल पुट"
 
 msgid "Pyramiding"
 msgstr "पिरामिडिंग"
@@ -9210,6 +9271,10 @@ msgstr ""
 msgid "The line starts tomorrow"
 msgstr "रेखा कल से शुरू होगी"
 
+#, message
+msgid "The live connection closed."
+msgstr "लाइव कनेक्शन बंद हो गया।"
+
 msgid "The main currencies against each other, and how they move"
 msgstr ""
 
@@ -9221,6 +9286,12 @@ msgstr "पेंसिल वापस आ गई"
 
 msgid "The port should be a number, usually 587 or 465."
 msgstr "पोर्ट संख्या होनी चाहिए, आमतौर पर 587 या 465।"
+
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "वह कीमत जिस पर सबसे बड़ी समाप्ति के कॉन्ट्रैक्ट अपने धारकों को सबसे कम देंगे"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "वह कीमत जिस पर ये कॉन्ट्रैक्ट अपने धारकों को सबसे कम देंगे"
 
 msgid "The proxy isn't answering"
 msgstr "प्रॉक्सी जवाब नहीं दे रहा"
@@ -9464,6 +9535,9 @@ msgstr "ट्रेड {0} · {1}"
 
 msgid "Traded"
 msgstr "ट्रेड हुआ"
+
+msgid "Traded in 24 hours"
+msgstr "24 घंटे में कारोबार"
 
 msgid "Trades"
 msgstr "ट्रेड"
@@ -9879,6 +9953,9 @@ msgstr "ऊपर / नीचे"
 msgid "Up Trend"
 msgstr "बढ़त का ट्रेंड"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "ऊपर या नीचे। इन कीमतों के हिसाब से यह तीन में से लगभग दो बार इसी दायरे में रहती है"
+
 msgid "Up volume"
 msgstr "बढ़त वॉल्यूम"
 
@@ -10125,6 +10202,15 @@ msgstr "अस्थिरता"
 msgid "Volatility Stop"
 msgstr "अस्थिरता स्टॉप"
 
+msgid "Volatility by price, {0}"
+msgstr "कीमत के हिसाब से अस्थिरता, {0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "30 दिनों में अपेक्षित अस्थिरता"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "कीमत से समान दूरी वाले पुट की अस्थिरता में से कॉल की अस्थिरता घटाकर। 0 से ऊपर हो तो गिरावट से सुरक्षा, बढ़त पर दाँव से महँगी है"
+
 msgid "Volume"
 msgstr "वॉल्यूम"
 
@@ -10289,6 +10375,9 @@ msgstr ""
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr ""
+
+msgid "What the coins they cover are worth today"
+msgstr "इनमें शामिल कॉइन की आज की कीमत"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr ""
@@ -11005,6 +11094,10 @@ msgstr "{d} दिन {h} घं"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} सूचकांक से बाहर रखा गया।"
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} फिर से कनेक्ट हो रहा है…"
 
 #, message
 msgid "{fe} no longer trades {fd}"

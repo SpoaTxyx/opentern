@@ -707,6 +707,9 @@ msgstr "Todo al día"
 msgid "All exchanges"
 msgstr "Todas las bolsas"
 
+msgid "All expiries"
+msgstr "Todos los vencimientos"
+
 msgid "All of the US"
 msgstr "Todo EE. UU."
 
@@ -1267,6 +1270,9 @@ msgstr "Binance no tiene barras de {0}"
 msgid "Bitcoin"
 msgstr "Bitcoin"
 
+msgid "Bitcoin and Ether options: how much movement they expect, by expiry and by price"
+msgstr "Opciones de Bitcoin y Ether: cuánto movimiento esperan, por vencimiento y por precio"
+
 msgid "Bitcoin and Ethereum on-chain, day by day: value against cost, active addresses, exchange flows and supply"
 msgstr "Bitcoin y Ethereum on-chain, día a día: valor frente a coste, direcciones activas, flujos con los exchanges y oferta"
 
@@ -1560,6 +1566,9 @@ msgstr "Calendario de próximos datos de EE. UU.: qué día sale cada cifra"
 
 msgid "Callout"
 msgstr "Globo"
+
+msgid "Calls"
+msgstr "Calls"
 
 msgid "Calls counted on this computer this month: {calls} (credits per call are not published; compare with your CryptoQuant account)."
 msgstr "Llamadas contadas en este ordenador este mes: {calls} (los créditos por llamada no están publicados; compáralo con tu cuenta de CryptoQuant)."
@@ -2246,6 +2255,9 @@ msgstr "Coeficiente de correlación"
 msgid "Cost in Spain"
 msgstr "Coste en España"
 
+msgid "Cost of protection"
+msgstr "Coste de protegerse"
+
 msgid "Costs"
 msgstr "Costes"
 
@@ -2479,6 +2491,9 @@ msgstr "Derivados cripto, día a día: financiación, interés abierto, liquidac
 
 msgid "Crypto majors"
 msgstr "Principales criptos"
+
+msgid "Crypto options"
+msgstr "Opciones cripto"
 
 msgid "Crypto perpetual prices, history and open interest"
 msgstr "Precios de perpetuos cripto, histórico e interés abierto"
@@ -2749,6 +2764,13 @@ msgstr "Despliega primero el vigilante en tu propia cuenta gratuita de Cloudflar
 
 msgid "Depth"
 msgstr "Profundidad"
+
+#, message
+msgid "Deribit answered with no options."
+msgstr "Deribit ha contestado sin opciones."
+
+msgid "Deribit, as of {0}"
+msgstr "Deribit, a las {0}"
 
 msgid "Derivatives"
 msgstr "Derivados"
@@ -3273,17 +3295,35 @@ msgstr "Esperada a 1 año (Michigan)"
 msgid "Expected inflation"
 msgstr "Inflación esperada"
 
+msgid "Expected move"
+msgstr "Movimiento esperado"
+
+msgid "Expected move in 30 days"
+msgstr "Movimiento esperado en 30 días"
+
+msgid "Expected move until then"
+msgstr "Movimiento esperado hasta entonces"
+
 msgid "Expected over 10 years (Cleveland Fed)"
 msgstr "Esperada a 10 años (Fed de Cleveland)"
 
 msgid "Expected payoff"
 msgstr "Beneficio esperado"
 
+msgid "Expected volatility"
+msgstr "Volatilidad esperada"
+
+msgid "Expected volatility by expiry"
+msgstr "Volatilidad esperada por vencimiento"
+
 msgid "Expired"
 msgstr "Caducada"
 
 msgid "Expires"
 msgstr "Caduca"
+
+msgid "Expiry"
+msgstr "Vencimiento"
 
 msgid "Explorer"
 msgstr "Explorador"
@@ -4260,14 +4300,14 @@ msgstr "Cuánto sumó o restó cada uno al movimiento total"
 msgid "How much movement is expected in US government bonds (MOVE, the volatility index of bonds)"
 msgstr "Cuánto movimiento se espera en los bonos de EE. UU. (MOVE, el índice de volatilidad de los bonos)"
 
-msgid "How much movement options expect from Bitcoin and Ethereum. Option chains are planned"
-msgstr "Cuánto movimiento esperan las opciones en Bitcoin y Ethereum. Las cadenas de opciones están previstas"
-
 msgid "How much movement the options market expects from Bitcoin and Ethereum (DVOL volatility), daily since 2021"
 msgstr "Cuánto movimiento espera el mercado de opciones en Bitcoin y Ethereum (volatilidad DVOL), diario desde 2021"
 
 msgid "How much stress there is in the financial markets, day by day since 2000, and which markets cause it"
 msgstr "Cuánta tensión hay en los mercados financieros, día a día desde 2000, y qué mercados la causan"
+
+msgid "How much the price would swing in a year at the pace options expect"
+msgstr "Cuánto oscilaría el precio en un año al ritmo que esperan las opciones"
 
 msgid "How much the return swings in a year"
 msgstr "Cuánto oscila la rentabilidad en un año"
@@ -5437,6 +5477,9 @@ msgstr "Run-up máximo del capital"
 msgid "Max margin used"
 msgstr "Margen máximo usado"
 
+msgid "Max pain"
+msgstr "Máximo dolor"
+
 msgid "Max value"
 msgstr "Valor máximo"
 
@@ -6495,6 +6538,15 @@ msgstr "Abrir gráfico"
 msgid "Open chart in new window"
 msgstr "Abrir el gráfico en una ventana nueva"
 
+msgid "Open contracts"
+msgstr "Contratos abiertos"
+
+msgid "Open contracts by price"
+msgstr "Contratos abiertos por precio"
+
+msgid "Open contracts to sell for each one to buy. Below 1, there are more calls"
+msgstr "Contratos abiertos para vender por cada uno para comprar. Por debajo de 1, hay más calls"
+
 msgid "Open daily chart"
 msgstr "Abrir gráfico diario"
 
@@ -7208,6 +7260,9 @@ msgstr "Ventanas rentables"
 msgid "Properties"
 msgstr "Propiedades"
 
+msgid "Protection"
+msgstr "Protección"
+
 msgid "Providers and APIs"
 msgstr "Proveedores y APIs"
 
@@ -7264,6 +7319,12 @@ msgstr "Aportado"
 
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Llevar los mejores parámetros a la estrategia del gráfico"
+
+msgid "Puts"
+msgstr "Puts"
+
+msgid "Puts per call"
+msgstr "Puts por cada call"
 
 msgid "Pyramiding"
 msgstr "Piramidación"
@@ -9210,6 +9271,10 @@ msgstr "El nivel parte de la base el primer día con precio de todos los compone
 msgid "The line starts tomorrow"
 msgstr "La línea empieza mañana"
 
+#, message
+msgid "The live connection closed."
+msgstr "Se cerró la conexión en directo."
+
 msgid "The main currencies against each other, and how they move"
 msgstr "Las principales divisas entre sí y cómo se mueven"
 
@@ -9221,6 +9286,12 @@ msgstr "Vuelve el lápiz"
 
 msgid "The port should be a number, usually 587 or 465."
 msgstr "El puerto debe ser un número, normalmente 587 o 465."
+
+msgid "The price at which the contracts of the largest expiry would pay their holders least"
+msgstr "El precio al que los contratos del mayor vencimiento pagarían menos a quienes los tienen"
+
+msgid "The price at which these contracts would pay their holders least"
+msgstr "El precio al que estos contratos pagarían menos a quienes los tienen"
 
 msgid "The proxy isn't answering"
 msgstr "El proxy no responde"
@@ -9464,6 +9535,9 @@ msgstr "Operación {0} · {1}"
 
 msgid "Traded"
 msgstr "Negociado"
+
+msgid "Traded in 24 hours"
+msgstr "Negociado en 24 horas"
 
 msgid "Trades"
 msgstr "Operaciones"
@@ -9879,6 +9953,9 @@ msgstr "Alcista / bajista"
 msgid "Up Trend"
 msgstr "Tendencia alcista"
 
+msgid "Up or down. By these prices it stays within it about two times in three"
+msgstr "Hacia arriba o hacia abajo. Según estos precios, se queda dentro unas dos de cada tres veces"
+
 msgid "Up volume"
 msgstr "Volumen alcista"
 
@@ -10125,6 +10202,15 @@ msgstr "Volatilidad"
 msgid "Volatility Stop"
 msgstr "Stop de volatilidad"
 
+msgid "Volatility by price, {0}"
+msgstr "Volatilidad por precio, {0}"
+
+msgid "Volatility expected in 30 days"
+msgstr "Volatilidad esperada en 30 días"
+
+msgid "Volatility of puts less that of calls equally far from the price. Above 0, protection against a fall costs more than a bet on a rise"
+msgstr "Volatilidad de las puts menos la de las calls a la misma distancia del precio. Por encima de 0, protegerse de una caída cuesta más que apostar por una subida"
+
 msgid "Volume"
 msgstr "Volumen"
 
@@ -10289,6 +10375,9 @@ msgstr "Lo que pagan EE. UU. y la zona euro por endeudarse a cada plazo, cómo c
 
 msgid "What the US pays to borrow at each term (yield curve), day by day, and expected inflation"
 msgstr "Lo que paga EE. UU. por endeudarse a cada plazo (curva de tipos), día a día, y la inflación esperada"
+
+msgid "What the coins they cover are worth today"
+msgstr "Lo que valen hoy las monedas que cubren"
 
 msgid "What the market expects the Fed to do at each meeting; opens on its website"
 msgstr "Qué espera el mercado que haga la Fed en cada reunión; se abre en su web"
@@ -11005,6 +11094,10 @@ msgstr "{d} d {h} h"
 #, message
 msgid "{e} Left out of the index."
 msgstr "{e} Fuera del índice."
+
+#, message
+msgid "{e} Reconnecting…"
+msgstr "{e} Reconectando…"
 
 #, message
 msgid "{fe} no longer trades {fd}"
