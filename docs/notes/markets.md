@@ -121,6 +121,23 @@ Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current:
   225 (29 Dec 2026); it differs on ex-dividend days, which Yahoo adjusts for.
 - Hours: `Venue::Madrid`, and `Venue::Frankfurt` for Europe.
 
+## What has changed (29 Dec 2026)
+- `changes.rs` works out the Summary's card from what the page has already
+  loaded; `front::draw_changes` draws it (a column with nothing to say gives
+  its room to the others).
+- **Unusual moves:** the world board and the picked market's stocks, their
+  day against their median day over 120
+  sessions (3 times or more), plus 52-week records. A median, so a crash or
+  a future's roll doesn't stretch it.
+- **New data:** the database can't tell when a reading was published (most
+  sources give no date, and `fetched_at` moves on every download), so the
+  workspace keeps the newest date seen of each series (`research_seen`). A
+  newer one is news for three days, the biggest move for the series
+  (`Reading::usual`) first; the first one seen never is, so a new
+  install starts with none. Daily series are left out.
+- **At an extreme:** `board::Reading::percentile` from 97 or to 3. Amounts
+  and indices shown as a level are left out: they only grow.
+
 ## Charts for markets and indices (Dec 2026)
 - `analysis.rs`: one module draws every chart from a `Set` (items biggest
   first, an optional `bench` the items belong to, `parts` when they add up
