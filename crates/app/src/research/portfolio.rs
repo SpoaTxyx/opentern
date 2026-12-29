@@ -1190,7 +1190,8 @@ impl TradeForm {
                     egui::DragValue::new(v)
                         .speed(0.1)
                         .range(0.0..=1e12)
-                        .max_decimals(places),
+                        .max_decimals(places)
+                        .custom_parser(|s| w::typed_number(s, None)),
                 );
             };
             form_row(ui, t, tr("Units"), |ui| number(ui, &mut self.qty, 8));
