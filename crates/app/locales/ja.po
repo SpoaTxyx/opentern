@@ -2094,6 +2094,9 @@ msgstr "カカオ、$/トン"
 msgid "Coffee, cents a pound"
 msgstr "コーヒー、セント/ポンド"
 
+msgid "Coffee, world"
+msgstr "コーヒー、世界"
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -2360,6 +2363,12 @@ msgstr "コア資本財受注、前年比"
 msgid "Corn"
 msgstr "コーン"
 
+msgid "Corn, US"
+msgstr "トウモロコシ、米国"
+
+msgid "Corn, world"
+msgstr "トウモロコシ、世界"
+
 msgid "Corpus Christi"
 msgstr "聖体の祝日"
 
@@ -2381,8 +2390,14 @@ msgstr "下落に備えるコスト"
 msgid "Costs"
 msgstr "コスト"
 
+msgid "Cotton, US"
+msgstr "綿花、米国"
+
 msgid "Cotton, cents a pound"
 msgstr "綿花、セント/ポンド"
+
+msgid "Cotton, world"
+msgstr "綿花、世界"
 
 msgid "Couldn't back up"
 msgstr "バックアップできませんでした"
@@ -2572,6 +2587,9 @@ msgstr "信用のトレンドとの差"
 
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
+
+msgid "Crop stocks, % of a year's use"
+msgstr "農産物在庫、年間消費比 %"
 
 msgid "Cross"
 msgstr "十字"
@@ -5895,9 +5913,6 @@ msgstr ""
 msgid "Monthly, about five weeks late."
 msgstr ""
 
-msgid "Monthly, since 2010."
-msgstr ""
-
 msgid "Monthly; bulk downloads aren't allowed."
 msgstr ""
 
@@ -7087,6 +7102,9 @@ msgstr ""
 msgid "Palm oil, $ a tonne"
 msgstr "パーム油、$/トン"
 
+msgid "Palm oil, world"
+msgstr "パーム油、世界"
+
 msgid "Pane above"
 msgstr "上のペイン"
 
@@ -8002,6 +8020,9 @@ msgstr "上でチェックした項目の既存データを削除します。先
 msgid "Rename"
 msgstr "名前を変更"
 
+msgid "Renewed once a month, with the WASDE report."
+msgstr ""
+
 msgid "Renko"
 msgstr "練行足"
 
@@ -8160,6 +8181,9 @@ msgstr "株式併合 1:{0}"
 
 msgid "Reykjavík"
 msgstr "レイキャビク"
+
+msgid "Rice, world"
+msgstr "米、世界"
 
 msgid "Riga"
 msgstr "リガ"
@@ -9020,6 +9044,12 @@ msgstr "韓国"
 msgid "Soybeans, $ a tonne"
 msgstr "大豆、$/トン"
 
+msgid "Soybeans, US"
+msgstr "大豆、米国"
+
+msgid "Soybeans, world"
+msgstr "大豆、世界"
+
 msgid "Spain"
 msgstr "スペイン"
 
@@ -9283,6 +9313,9 @@ msgstr "スタイル"
 
 msgid "Sugar, cents a pound"
 msgstr "砂糖、セント/ポンド"
+
+msgid "Sugar, world"
+msgstr "砂糖、世界"
 
 msgid "Summary"
 msgstr "概要"
@@ -10811,6 +10844,12 @@ msgstr "小麦"
 msgid "Wheat, $ a tonne"
 msgstr "小麦、$/トン"
 
+msgid "Wheat, US"
+msgstr "小麦、米国"
+
+msgid "Wheat, world"
+msgstr "小麦、世界"
+
 msgid "When"
 msgstr "条件"
 
@@ -10943,11 +10982,11 @@ msgstr "ワークスペースはブラウザのタブのように使えます。
 msgid "World"
 msgstr "世界"
 
+msgid "World and US crops (wheat, corn, rice, soy, palm oil, sugar, coffee, cotton): how much is grown, used and left over, since 1960"
+msgstr ""
+
 msgid "World and commodities"
 msgstr "世界と商品"
-
-msgid "World corn, soy and wheat: how much is grown, used and left over"
-msgstr ""
 
 msgid "Worst"
 msgstr "最低"
@@ -11725,7 +11764,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

@@ -6,6 +6,12 @@
   cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
   sus directivos compran o venden acciones, dicho con palabras
   corrientes. Solo con el ordenador encendido.
+- **Cosechas del mundo**: cuánto trigo, maíz, arroz, soja, aceite de
+  palma, azúcar, café y algodón se produce, se consume y queda en reserva
+  cada campaña desde 1960, en el mundo y (trigo, maíz, soja y algodón) en
+  EE. UU. Del Departamento de Agricultura de EE. UU., sin clave; la campaña
+  en curso es su previsión. Están en *Macro* → Mundo y en los gráficos
+  (`PSD:WHEAT_STOCKS_USE`, `PSD:US_CORN_GROWN`).
 - **Qué pasó después**: en *Relacionar*, elige algo que ocurra (la bolsa
   cae un 10 % en un mes, el VIX pasa de 30, la curva se invierte) y un
   mercado, y verás qué hizo después cada vez: la mediana frente a lo

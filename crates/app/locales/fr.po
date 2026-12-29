@@ -2094,6 +2094,9 @@ msgstr "Cacao, $ la tonne"
 msgid "Coffee, cents a pound"
 msgstr "Café, cents la livre"
 
+msgid "Coffee, world"
+msgstr "Café, monde"
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -2360,6 +2363,12 @@ msgstr "Commandes de biens d'équipement, annuel"
 msgid "Corn"
 msgstr "Maïs"
 
+msgid "Corn, US"
+msgstr "Maïs, É.-U."
+
+msgid "Corn, world"
+msgstr "Maïs, monde"
+
 msgid "Corpus Christi"
 msgstr "Fête-Dieu"
 
@@ -2381,8 +2390,14 @@ msgstr "Coût de la protection"
 msgid "Costs"
 msgstr "Coûts"
 
+msgid "Cotton, US"
+msgstr "Coton, É.-U."
+
 msgid "Cotton, cents a pound"
 msgstr "Coton, cents la livre"
+
+msgid "Cotton, world"
+msgstr "Coton, monde"
 
 msgid "Couldn't back up"
 msgstr "Sauvegarde impossible"
@@ -2572,6 +2587,9 @@ msgstr "Écart du crédit à sa tendance"
 
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
+
+msgid "Crop stocks, % of a year's use"
+msgstr "Stocks agricoles, % de l'usage annuel"
 
 msgid "Cross"
 msgstr "Croix"
@@ -5895,9 +5913,6 @@ msgstr ""
 msgid "Monthly, about five weeks late."
 msgstr ""
 
-msgid "Monthly, since 2010."
-msgstr ""
-
 msgid "Monthly; bulk downloads aren't allowed."
 msgstr ""
 
@@ -7087,6 +7102,9 @@ msgstr ""
 msgid "Palm oil, $ a tonne"
 msgstr "Huile de palme, $ la tonne"
 
+msgid "Palm oil, world"
+msgstr "Huile de palme, monde"
+
 msgid "Pane above"
 msgstr "Volet au-dessus"
 
@@ -8002,6 +8020,9 @@ msgstr "Supprime l'existant pour les éléments cochés ci-dessus. Une sauvegard
 msgid "Rename"
 msgstr "Renommer"
 
+msgid "Renewed once a month, with the WASDE report."
+msgstr ""
+
 msgid "Renko"
 msgstr "Renko"
 
@@ -8160,6 +8181,9 @@ msgstr "Regroupement 1:{0}"
 
 msgid "Reykjavík"
 msgstr "Reykjavik"
+
+msgid "Rice, world"
+msgstr "Riz, monde"
 
 msgid "Riga"
 msgstr "Riga"
@@ -9020,6 +9044,12 @@ msgstr "Corée du Sud"
 msgid "Soybeans, $ a tonne"
 msgstr "Soja, $ la tonne"
 
+msgid "Soybeans, US"
+msgstr "Soja, É.-U."
+
+msgid "Soybeans, world"
+msgstr "Soja, monde"
+
 msgid "Spain"
 msgstr "Espagne"
 
@@ -9283,6 +9313,9 @@ msgstr "Style"
 
 msgid "Sugar, cents a pound"
 msgstr "Sucre, cents la livre"
+
+msgid "Sugar, world"
+msgstr "Sucre, monde"
 
 msgid "Summary"
 msgstr "Résumé"
@@ -10811,6 +10844,12 @@ msgstr "Blé"
 msgid "Wheat, $ a tonne"
 msgstr "Blé, $ la tonne"
 
+msgid "Wheat, US"
+msgstr "Blé, É.-U."
+
+msgid "Wheat, world"
+msgstr "Blé, monde"
+
 msgid "When"
 msgstr "Quand"
 
@@ -10943,11 +10982,11 @@ msgstr "Les espaces fonctionnent comme les onglets d'un navigateur : chacun a sa
 msgid "World"
 msgstr "Monde"
 
+msgid "World and US crops (wheat, corn, rice, soy, palm oil, sugar, coffee, cotton): how much is grown, used and left over, since 1960"
+msgstr ""
+
 msgid "World and commodities"
 msgstr "Monde et matières premières"
-
-msgid "World corn, soy and wheat: how much is grown, used and left over"
-msgstr ""
 
 msgid "Worst"
 msgstr "Pire"
@@ -11725,7 +11764,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"

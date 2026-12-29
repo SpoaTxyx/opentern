@@ -1036,6 +1036,23 @@ most, monthly ones every three days.
   percent of articles, not an index; EPU levels don't compare across countries.
 - `OFR:` crosses zero, so it gets no percent-change variants.
 
+## World harvests (`data/src/psd.rs`)
+
+`PSD:`, keyless, five zips (`history::update_psd`, thread
+`harvests-update`). It took the place of the planned WASDE row: same
+figures, with history, and www.usda.gov answers programs with a 403.
+
+- The files have countries only, no world row: it's their sum. The European
+  Union is one row, and its members stop where it starts, so nothing is
+  counted twice (each year's opening stocks equal the last one's closing;
+  the only break is coffee's in 2002, in the source).
+- "Use" has another name per file: `Domestic Consumption`, `Domestic Use`
+  (cotton), `Total Disappearance` (sugar).
+- Stocks to use counts exports as use for a country and not for the world.
+- The date is 1 January of the year the marketing year starts; 2026 is
+  2026/27, a forecast rewritten each month.
+- `psd_oilseeds.csv` unpacks to 80 MB: read it by lines, never whole.
+
 ## Japan (`data/src/japan.rs`)
 
 `BOJ:` and `JGB:`, keyless (`history::update_japan`, thread `japan-update`).

@@ -2094,6 +2094,9 @@ msgstr "कोको, $ प्रति टन"
 msgid "Coffee, cents a pound"
 msgstr "कॉफ़ी, सेंट प्रति पाउंड"
 
+msgid "Coffee, world"
+msgstr "कॉफ़ी, विश्व"
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -2360,6 +2363,12 @@ msgstr ""
 msgid "Corn"
 msgstr "मक्का"
 
+msgid "Corn, US"
+msgstr "मक्का, अमेरिका"
+
+msgid "Corn, world"
+msgstr "मक्का, विश्व"
+
 msgid "Corpus Christi"
 msgstr "कॉर्पस क्रिस्टी"
 
@@ -2381,8 +2390,14 @@ msgstr "सुरक्षा की लागत"
 msgid "Costs"
 msgstr "लागत"
 
+msgid "Cotton, US"
+msgstr "कपास, अमेरिका"
+
 msgid "Cotton, cents a pound"
 msgstr "कपास, सेंट प्रति पाउंड"
+
+msgid "Cotton, world"
+msgstr "कपास, विश्व"
 
 msgid "Couldn't back up"
 msgstr "बैकअप नहीं हो सका"
@@ -2572,6 +2587,9 @@ msgstr ""
 
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
+
+msgid "Crop stocks, % of a year's use"
+msgstr "फसल भंडार, सालाना खपत का %"
 
 msgid "Cross"
 msgstr "क्रॉस"
@@ -5895,9 +5913,6 @@ msgstr ""
 msgid "Monthly, about five weeks late."
 msgstr ""
 
-msgid "Monthly, since 2010."
-msgstr ""
-
 msgid "Monthly; bulk downloads aren't allowed."
 msgstr ""
 
@@ -7087,6 +7102,9 @@ msgstr ""
 msgid "Palm oil, $ a tonne"
 msgstr "पाम तेल, $ प्रति टन"
 
+msgid "Palm oil, world"
+msgstr "पाम तेल, विश्व"
+
 msgid "Pane above"
 msgstr "ऊपर का पेन"
 
@@ -8002,6 +8020,9 @@ msgstr "ऊपर चुनी चीज़ों का मौजूदा ड�
 msgid "Rename"
 msgstr "नाम बदलें"
 
+msgid "Renewed once a month, with the WASDE report."
+msgstr ""
+
 msgid "Renko"
 msgstr "रेन्को"
 
@@ -8160,6 +8181,9 @@ msgstr "रिवर्स स्प्लिट 1:{0}"
 
 msgid "Reykjavík"
 msgstr "रेक्याविक"
+
+msgid "Rice, world"
+msgstr "चावल, विश्व"
 
 msgid "Riga"
 msgstr "रीगा"
@@ -9020,6 +9044,12 @@ msgstr "दक्षिण कोरिया"
 msgid "Soybeans, $ a tonne"
 msgstr "सोयाबीन, $ प्रति टन"
 
+msgid "Soybeans, US"
+msgstr "सोयाबीन, अमेरिका"
+
+msgid "Soybeans, world"
+msgstr "सोयाबीन, विश्व"
+
 msgid "Spain"
 msgstr "स्पेन"
 
@@ -9283,6 +9313,9 @@ msgstr "शैली"
 
 msgid "Sugar, cents a pound"
 msgstr "चीनी, सेंट प्रति पाउंड"
+
+msgid "Sugar, world"
+msgstr "चीनी, विश्व"
 
 msgid "Summary"
 msgstr "सारांश"
@@ -10811,6 +10844,12 @@ msgstr "गेहूं"
 msgid "Wheat, $ a tonne"
 msgstr "गेहूं, $ प्रति टन"
 
+msgid "Wheat, US"
+msgstr "गेहूँ, अमेरिका"
+
+msgid "Wheat, world"
+msgstr "गेहूँ, विश्व"
+
 msgid "When"
 msgstr "जब"
 
@@ -10943,11 +10982,11 @@ msgstr "वर्कस्पेस अब ब्राउज़र के ट�
 msgid "World"
 msgstr "दुनिया"
 
+msgid "World and US crops (wheat, corn, rice, soy, palm oil, sugar, coffee, cotton): how much is grown, used and left over, since 1960"
+msgstr ""
+
 msgid "World and commodities"
 msgstr "दुनिया और कमोडिटी"
-
-msgid "World corn, soy and wheat: how much is grown, used and left over"
-msgstr ""
 
 msgid "Worst"
 msgstr "सबसे खराब"
@@ -11725,7 +11764,7 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB and FNG need none)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
 msgstr ""
 
 msgid "{shown} of {total} sources"
