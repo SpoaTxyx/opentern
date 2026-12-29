@@ -200,7 +200,7 @@ fn coming(releases: &[Release], now: i64) -> Vec<Event> {
     let more: Vec<Event> = releases
         .iter()
         .filter(|r| r.date >= today && !official(r))
-        .filter_map(|r| event(r))
+        .filter_map(event)
         .collect();
     out.extend(more);
     out.sort_by(|a, b| (&a.date, &a.time, &a.name).cmp(&(&b.date, &b.time, &b.name)));
