@@ -6,10 +6,17 @@
   Inicio, Investigación y Gráficos; la segunda, las ventanas
   de la sección en la que estás. En Inicio: Resumen, Datos,
   Laboratorio y Presets de pantalla. En Investigación: Mapa
-  del mercado, Macro y Mercados. En Gráficos, tus espacios de trabajo, como los dejaste. La barra del
-  gráfico (símbolo, intervalos, indicadores) sale solo en
+  del mercado, Macro, Curvas, Empresa y Mercados. En
+  Gráficos, tus espacios de trabajo, como los dejaste. La
+  barra del gráfico (símbolo, intervalos, indicadores) sale solo en
   Gráficos, y los botones de la aplicación pasan a la primera
   fila. El menú lateral de un bloque sale solo en su sección.
+
+- **La línea de amplitud se adapta al ancho**: con la
+  ventana estrecha o la lista lateral abierta muestra solo
+  los datos que caben enteros, con lo importante primero
+  (avance, mediana y extremos de 52 semanas); el resto sale
+  al pasar el ratón por el icono de información.
 
 - **Arreglos al unir las piezas de datos**: las series del
   INE y del Banco de España (`INE:…`, `BDE:…`) abren por fin

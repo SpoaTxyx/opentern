@@ -100,8 +100,13 @@ pub fn reading(obs: &[Observation], frequency: &str, view: View, today: &str) ->
     let back = |months: i64| days(shift_months(ymd, -months));
 
     let ten = &pts[pts.partition_point(|p| p.0 <= back(120))..];
-    let percentile =
-        (ten.len() >= ENOUGH).then(|| 100.0 * ten.iter().filter(|p| p.1 <= value).count() as f64 / ten.len() as f64);
+    // Half of the ties count below, so a flag that is nearly always zero
+    // reads as the middle, not as a record.
+    let percentile = (ten.len() >= ENOUGH).then(|| {
+        let below = ten.iter().filter(|p| p.1 < value).count() as f64;
+        let same = ten.iter().filter(|p| p.1 == value).count() as f64;
+        100.0 * (below + same / 2.0) / ten.len() as f64
+    });
     let range = percentile.is_some().then(|| {
         ten.iter()
             .fold((f64::MAX, f64::MIN), |(lo, hi), p| (lo.min(p.1), hi.max(p.1)))

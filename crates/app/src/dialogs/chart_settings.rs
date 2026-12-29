@@ -736,6 +736,7 @@ fn canvas_tab(ui: &mut Ui, t: &Theme, s: &mut ChartStyle, max_right: u32) -> boo
             });
     });
     changed |= crate::widgets::checkbox(ui, &mut s.watermark, tr("Symbol watermark")).changed();
+    changed |= crate::widgets::checkbox(ui, &mut s.recessions, tr("US recessions")).changed();
     section(ui, t, tr("Margins"));
     for (id, label, margin, max, unit) in [
         ("margin-top", tr("Top"), &mut s.top_margin, 25, "%"),

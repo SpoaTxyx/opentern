@@ -657,7 +657,7 @@ fn all(ui: &mut Ui, t: &Theme, set: &Set, period: Period, st: &mut ChartState, r
 }
 
 /// The colour of the `k`th item (a line, a tail).
-fn color(t: &Theme, k: usize) -> Color32 {
+pub(crate) fn color(t: &Theme, k: usize) -> Color32 {
     let c = crate::chart::profile::SEASON_COLORS[k % crate::chart::profile::SEASON_COLORS.len()];
     let c = Color32::from_rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
     if t.dark { lerp_color(c, Color32::WHITE, 0.12) } else { c }

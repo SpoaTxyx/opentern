@@ -71,6 +71,9 @@ msgstr "%a %d %b '%y %H:%M"
 msgid "%a %d %b '%y %H:%M:%S"
 msgstr "%a %d %b '%y %H:%M:%S"
 
+msgid "%b %y"
+msgstr ""
+
 msgid "%b '%y"
 msgstr "%b '%y"
 
@@ -116,6 +119,9 @@ msgstr "1 minuto"
 msgid "1 month"
 msgstr "1 mês"
 
+msgid "1 month ago"
+msgstr ""
+
 msgid "1 more trade"
 msgstr "Mais 1 operação"
 
@@ -125,14 +131,62 @@ msgstr "1 script tem alterações não salvas. Salve-o para incluí-las."
 msgid "1 second"
 msgstr "1 segundo"
 
+msgid "1 series without data yet"
+msgstr ""
+
 msgid "1 symbol"
 msgstr "1 símbolo"
 
 msgid "1 week"
 msgstr "1 semana"
 
+msgid "1 week ago"
+msgstr ""
+
 msgid "1 workspace"
 msgstr "1 espaço"
+
+msgid "1 year"
+msgstr ""
+
+msgid "1 year ago"
+msgstr ""
+
+msgid "10 years"
+msgstr ""
+
+msgid "10 years minus 2 years"
+msgstr ""
+
+msgid "10 years minus 3 months"
+msgstr ""
+
+msgid "10 years, AAA issuers"
+msgstr ""
+
+msgid "10 years, all issuers"
+msgstr ""
+
+msgid "10-year Treasury"
+msgstr ""
+
+msgid "10-year bond"
+msgstr ""
+
+msgid "10-year breakeven"
+msgstr ""
+
+msgid "10-year minus 2-year"
+msgstr ""
+
+msgid "10-year minus 3-month"
+msgstr ""
+
+msgid "10-year real yield"
+msgstr ""
+
+msgid "12-month Euribor"
+msgstr ""
 
 msgid "15 minutes after"
 msgstr "15 minutos depois"
@@ -149,6 +203,12 @@ msgstr "Retorno 1A"
 msgid "1× is cash only. Below half the margin in use, every position is closed"
 msgstr "1× é só dinheiro. Abaixo da metade da margem em uso, todas as posições são fechadas"
 
+msgid "2 years, AAA issuers"
+msgstr ""
+
+msgid "2-year Treasury"
+msgstr ""
+
 msgid "200 SMA"
 msgstr "SMA 200"
 
@@ -161,14 +221,47 @@ msgstr "Volume 24h"
 msgid "24h volume"
 msgstr "Volume 24h"
 
+msgid "3-month Treasury"
+msgstr ""
+
 msgid "30 minutes after"
 msgstr "30 minutos depois"
 
 msgid "30 minutes before the event"
 msgstr "30 minutos antes do evento"
 
+msgid "30 years minus 5 years"
+msgstr ""
+
+msgid "30 years, AAA issuers"
+msgstr ""
+
+msgid "30-year Treasury"
+msgstr ""
+
+msgid "30-year mortgage rate"
+msgstr ""
+
+msgid "30-year real yield"
+msgstr ""
+
 msgid "3M return"
 msgstr "Retorno 3M"
+
+msgid "5 years ago"
+msgstr ""
+
+msgid "5-year Treasury"
+msgstr ""
+
+msgid "5-year breakeven"
+msgstr ""
+
+msgid "5-year real yield"
+msgstr ""
+
+msgid "5-year, 5 years ahead"
+msgstr ""
 
 msgid "50 SMA"
 msgstr "SMA 50"
@@ -295,6 +388,9 @@ msgstr "Período do ATR"
 msgid "AVG"
 msgstr "MÉD"
 
+msgid "Aaa spread over 10 years"
+msgstr ""
+
 msgid "About"
 msgstr "Sobre"
 
@@ -337,6 +433,9 @@ msgstr "Horizontal"
 msgid "Active"
 msgstr "Ativo"
 
+msgid "Active addresses"
+msgstr ""
+
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Adicione primeiro uma estratégia ao gráfico. Uma estratégia é um script que começa com strategy(…)."
 
@@ -376,9 +475,6 @@ msgstr "Adicionar à lista"
 msgid "Add to watchlist (Shift+Enter)"
 msgstr "Adicionar à lista (Shift+Enter)"
 
-msgid "Add your free FRED key in Settings → Data providers and the app will keep this database updated by itself."
-msgstr ""
-
 #, message
 msgid "Added {file} to the chart."
 msgstr "{file} adicionado ao gráfico."
@@ -401,6 +497,9 @@ msgstr "Após a operação {0}"
 msgid "Against market, stop and trailing fills; limits fill at their price"
 msgstr "Contra execuções a mercado, stop e móveis; limitadas executam no próprio preço"
 
+msgid "Against the same period a year before"
+msgstr ""
+
 msgid "Against {0}"
 msgstr "Frente a {0}"
 
@@ -415,9 +514,6 @@ msgstr "Linhas de alertas"
 
 msgid "Alert on this data"
 msgstr "Alerta sobre este dado"
-
-msgid "Alert on this event"
-msgstr "Alerta neste evento"
 
 msgid "Alert or line from the price scale"
 msgstr "Alerta ou linha a partir da escala de preços"
@@ -497,6 +593,9 @@ msgstr "Também com o computador desligado, com as datas sincronizadas por últi
 
 msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
 msgstr "Alt H, Alt V e as outras ferramentas de um ponto desenham onde o ponteiro está. Com o ímã ligado, o cursor em cruz pula para a abertura, a máxima, a mínima ou o fechamento."
+
+msgid "Aluminium, $ a tonne"
+msgstr ""
 
 msgid "Always show stats"
 msgstr "Sempre mostrar as estatísticas"
@@ -687,6 +786,9 @@ msgstr "Índice direcional médio (ADX)"
 msgid "Average True Range"
 msgstr "Amplitude verdadeira média (ATR)"
 
+msgid "Average cost of holders, $"
+msgstr ""
+
 msgid "Average {0}"
 msgstr "Média {0}"
 
@@ -747,6 +849,9 @@ msgstr ""
 msgid "BTC/ETH DVOL implied volatility (DERIBIT:) in the local database; option chains stay planned"
 msgstr "Volatilidade implícita DVOL BTC/ETH (DERIBIT:) na base local; cadeias de opções continuam planejadas"
 
+msgid "Baa spread over 10 years"
+msgstr ""
+
 msgid "Back to alerts"
 msgstr "Voltar aos alertas"
 
@@ -774,6 +879,9 @@ msgstr "Backup"
 msgid "Backup folder"
 msgstr "Pasta de backup"
 
+msgid "Bad loans"
+msgstr ""
+
 msgid "Bahrain"
 msgstr "Bahrein"
 
@@ -785,6 +893,9 @@ msgstr "Saldo"
 
 msgid "Balance of Power"
 msgstr "Balance of Power"
+
+msgid "Balance sheet"
+msgstr ""
 
 msgid "Bands Calculation Mode"
 msgstr "Modo de cálculo das bandas"
@@ -818,6 +929,12 @@ msgstr "Bandas e canais"
 
 msgid "Bangkok"
 msgstr "Bangkok"
+
+msgid "Bank reserves"
+msgstr ""
+
+msgid "Banks tightening loans, net"
+msgstr ""
 
 msgid "Bar change values"
 msgstr "Valores de variação da barra"
@@ -894,6 +1011,9 @@ msgstr "Melhor: {0}  →  {1} ({2}), {3} operações"
 msgid "Beta"
 msgstr "Beta"
 
+msgid "Bid to cover"
+msgstr ""
+
 msgid "Bids"
 msgstr "Compras"
 
@@ -903,6 +1023,18 @@ msgstr "Ofertas de compra adicionadas (+) ou retiradas (−) nos últimos {win}"
 #, message
 msgid "Binance has no {0} bars"
 msgstr "Binance não tem barras de {0}"
+
+msgid "Bitcoin"
+msgstr ""
+
+msgid "Bitcoin cycle"
+msgstr ""
+
+msgid "Bitcoin derivatives"
+msgstr ""
+
+msgid "Bitcoin on-chain"
+msgstr ""
 
 msgid "Bitfinex and Gemini"
 msgstr "Bitfinex e Gemini"
@@ -959,9 +1091,6 @@ msgstr "Bandas de Bollinger %B"
 msgid "Bonds and rates"
 msgstr "Títulos e taxas"
 
-msgid "Bonds: UST:10Y, UST:TIPS10Y, UST:BE10Y and UST:2S10S chart from the Treasury feed; FD:DEBT_TOTAL, FD:TGA and FD:DEFICIT chart federal debt, Treasury cash and the monthly budget from Fiscal Data. NYFED:REC_PROB is the NY Fed yield-curve recession probability 12 months ahead, derived locally from the monthly average UST:3M10Y spread and dated in the month it refers to (not an official forecast). CME FedWatch probabilities are not automated (scraping is prohibited and its API is paid), and ICE BofA MOVE and Cboe put/call are licensed or consent-only data, so none of them is stored or shown here."
-msgstr "Títulos: UST:10Y, UST:TIPS10Y, UST:BE10Y e UST:2S10S vêm do feed do Tesouro; FD:DEBT_TOTAL, FD:TGA e FD:DEFICIT mostram a dívida federal, o caixa do Tesouro e o orçamento mensal do Fiscal Data. NYFED:REC_PROB é a probabilidade de recessão em 12 meses do modelo de curva do NY Fed, derivada localmente da média mensal do spread UST:3M10Y e datada no mês a que se refere (não é uma previsão oficial). As probabilidades do CME FedWatch não são automatizadas (o scraping é proibido e a API é paga), e ICE BofA MOVE e o put/call da Cboe são dados licenciados ou mediante consentimento, então nenhum deles é guardado ou mostrado aqui."
-
 msgid "Book"
 msgstr "Livro"
 
@@ -1005,6 +1134,9 @@ msgstr "Ações brasileiras"
 msgid "Breadth · {0} · {1} (local approximation)"
 msgstr "Amplitude · {0} · {1} (aproximação local)"
 
+msgid "Brent crude, $"
+msgstr ""
+
 msgid "Bring forward"
 msgstr "Trazer para a frente"
 
@@ -1013,6 +1145,12 @@ msgstr "Trazer para o primeiro plano"
 
 msgid "Brisbane"
 msgstr "Brisbane"
+
+msgid "Broad dollar index"
+msgstr ""
+
+msgid "Broad unemployment (U-6)"
+msgstr ""
 
 msgid "Brush"
 msgstr "Pincel"
@@ -1023,10 +1161,16 @@ msgstr "Bruxelas"
 msgid "Buddha's Birthday"
 msgstr "Aniversário de Buda"
 
+msgid "Budget balance to GDP"
+msgstr ""
+
 msgid "Buenos Aires"
 msgstr "Buenos Aires"
 
 msgid "Build an equal-weighted index from your symbols, or chart A/B for any two of them, macro series included."
+msgstr ""
+
+msgid "Building permits"
 msgstr ""
 
 msgid "Built-in"
@@ -1047,6 +1191,12 @@ msgstr "Integrados"
 msgid "Bull Bear Power"
 msgstr "Bull Bear Power"
 
+msgid "Business borrowing cost"
+msgstr ""
+
+msgid "Business loans, yearly"
+msgstr ""
+
 msgid "Buy"
 msgstr "Comprar"
 
@@ -1058,6 +1208,9 @@ msgstr "Retorno de comprar e manter"
 
 msgid "Buy order filled."
 msgstr "Ordem de compra executada."
+
+msgid "Buyers over sellers (taker)"
+msgstr ""
 
 #, message
 msgid "Bybit has no {0} bars"
@@ -1092,6 +1245,9 @@ msgstr ""
 
 msgid "CPI"
 msgstr "IPC"
+
+msgid "CPI, yearly"
+msgstr ""
 
 msgid "CRSI"
 msgstr ""
@@ -1151,8 +1307,14 @@ msgstr "Candles"
 msgid "Canvas"
 msgstr "Tela"
 
+msgid "Capacity utilisation"
+msgstr ""
+
 msgid "Capital and size"
 msgstr "Capital e tamanho"
+
+msgid "Capital spending"
+msgstr ""
 
 msgid "Caracas"
 msgstr "Caracas"
@@ -1165,6 +1327,12 @@ msgstr "Casablanca"
 
 msgid "Cash"
 msgstr "Dinheiro"
+
+msgid "Cash flow"
+msgstr ""
+
+msgid "Cash from operations"
+msgstr ""
 
 msgid "Categories"
 msgstr "Categorias"
@@ -1328,6 +1496,18 @@ msgstr "Dia das Crianças"
 msgid "Chime"
 msgstr "Sino"
 
+msgid "China, credit gap to its trend"
+msgstr ""
+
+msgid "China, policy rate"
+msgstr ""
+
+msgid "China, private credit to GDP"
+msgstr ""
+
+msgid "China, private debt service"
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Escolha os níveis de um Fib em Níveis na barra dele e salve o estilo de qualquer desenho como modelo."
 
@@ -1412,6 +1592,9 @@ msgstr "Clique na borda esquerda de uma linha para marcar um símbolo com uma de
 msgid "Click an alert's card or its line in the history, and its chart opens in a new workspace, so the charts you're working on stay as they are."
 msgstr "Clique no cartão de um alerta ou na linha dele no histórico e o gráfico abre em um novo espaço, assim os gráficos em que você está trabalhando ficam como estão."
 
+msgid "Click for an alert"
+msgstr ""
+
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Clique no + junto à escala de preços para adicionar um alerta ou uma linha horizontal nesse preço."
 
@@ -1439,6 +1622,9 @@ msgstr "Fechado"
 msgid "Closed bars"
 msgstr "Só barras fechadas"
 
+msgid "Closed on {0}"
+msgstr ""
+
 #, message
 msgid "Closed {0}."
 msgstr "{0} fechada."
@@ -1455,6 +1641,12 @@ msgstr "Zerar"
 msgid "Close|price"
 msgstr "Fechamento"
 
+msgid "Cocoa, $ a tonne"
+msgstr ""
+
+msgid "Coffee, cents a pound"
+msgstr ""
+
 msgid "CoinGecko refused the key. Check it is a Demo key and save again."
 msgstr ""
 
@@ -1465,8 +1657,17 @@ msgstr ""
 msgid "Coinbase has no {0} bars"
 msgstr "Coinbase não tem barras de {0}"
 
+msgid "Coinbase premium"
+msgstr ""
+
+msgid "Coinbase premium, $"
+msgstr ""
+
 msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
 msgstr "Coinbase, Kraken, Bitfinex, Gemini, OANDA e os índices personalizados agora têm gráficos mensais, montados a partir das barras diárias."
+
+msgid "Coincident index, yearly"
+msgstr ""
 
 msgid "Collapse panel"
 msgstr "Recolher painel"
@@ -1501,6 +1702,9 @@ msgstr "Colunas"
 msgid "Coming of Age Day"
 msgstr "Dia da Maioridade"
 
+msgid "Coming up"
+msgstr ""
+
 msgid "Commission"
 msgstr "Comissão"
 
@@ -1510,13 +1714,13 @@ msgstr "Comissão paga"
 msgid "Commodities"
 msgstr "Commodities"
 
-msgid "Commodities: EIA:RWTC, EIA:RBRTE and EIA:RNGWHHD chart daily energy spot from the EIA; IMF:PGOLD, IMF:PCOPP and IMF:PWHEAMT chart monthly average metals and agriculture from the IMF (not daily quotes)."
-msgstr ""
-
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
 
-msgid "Company facts · SEC EDGAR"
+msgid "Company"
+msgstr ""
+
+msgid "Company or ticker"
 msgstr ""
 
 msgid "Compare"
@@ -1536,6 +1740,9 @@ msgstr "Autocompletar no Editor de scripts"
 
 msgid "Computed on this computer from the {0} members already loaded for the map ({1}). Advancers, decliners and the median use the picked period; the averages and 52-week highs/lows use the daily closes held for each member. It covers this universe only, not every listed stock, so it is not the official advance/decline line."
 msgstr "Calculado neste computador a partir dos {0} membros já carregados para o mapa ({1}). Altas, baixas e a mediana usam o período escolhido; as médias e as máximas/mínimas de 52 semanas usam os fechamentos diários guardados de cada membro. Cobre só este universo, não todas as ações listadas, por isso não é a linha oficial de avanços/declínios."
+
+msgid "Confidence"
+msgstr ""
 
 msgid "Confirm inputs"
 msgstr "Confirmar entradas"
@@ -1570,8 +1777,26 @@ msgstr "Dia da Constituição"
 msgid "Constitution Memorial Day"
 msgstr "Dia da Constituição"
 
+msgid "Construction spending, yearly"
+msgstr ""
+
+msgid "Construction, yearly"
+msgstr ""
+
+msgid "Consumer confidence"
+msgstr ""
+
+msgid "Consumer credit, yearly"
+msgstr ""
+
+msgid "Consumer sentiment (Michigan)"
+msgstr ""
+
 msgid "Continue"
 msgstr "Continuar"
+
+msgid "Continued jobless claims"
+msgstr ""
 
 msgid "Contracts"
 msgstr "Contratos"
@@ -1597,6 +1822,9 @@ msgstr "Copiado para {name}."
 
 msgid "Copied."
 msgstr "Copiado."
+
+msgid "Copper, $ a tonne"
+msgstr ""
 
 msgid "Coppock Curve"
 msgstr "Curva de Coppock"
@@ -1625,6 +1853,18 @@ msgstr "Copiar realizar lucro"
 msgid "Copy this chart"
 msgstr "Copiar este gráfico"
 
+msgid "Core CPI, yearly"
+msgstr ""
+
+msgid "Core CPI, yearly (INE)"
+msgstr ""
+
+msgid "Core PCE, yearly"
+msgstr ""
+
+msgid "Core capital goods orders, yearly"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Corpus Christi"
 
@@ -1636,6 +1876,9 @@ msgstr "Coeficiente de correlação"
 
 msgid "Costs"
 msgstr "Custos"
+
+msgid "Cotton, cents a pound"
+msgstr ""
 
 msgid "Couldn't back up"
 msgstr "Não foi possível fazer o backup"
@@ -1811,6 +2054,12 @@ msgstr "Criar alerta (Alt+A)"
 msgid "Create an alert"
 msgstr "Criar um alerta"
 
+msgid "Credit and stress"
+msgstr ""
+
+msgid "Credit gap to its trend"
+msgstr ""
+
 msgid "Credits used today: {used} of 800 (Basic, resets at midnight UTC). Index ETFs, daily:"
 msgstr ""
 
@@ -1847,6 +2096,9 @@ msgstr "Principais criptos"
 msgid "CryptoQuant Basic · crypto derivatives, daily (optional)"
 msgstr "CryptoQuant Basic · derivativos cripto, diário (opcional)"
 
+msgid "CryptoQuant and BGeometrics need a free key of yours; the rest download by themselves."
+msgstr ""
+
 #, message
 msgid "CryptoQuant answered 402: the Basic credits for this month look spent. The sync stops here; stored series stay available."
 msgstr "A CryptoQuant respondeu 402: os créditos Basic deste mês parecem esgotados. A sincronização para aqui; as séries armazenadas continuam disponíveis."
@@ -1870,8 +2122,26 @@ msgstr "Lucro acum."
 msgid "Currencies"
 msgstr "Moedas"
 
+msgid "Currencies (ECB reference)"
+msgstr ""
+
 msgid "Currency"
 msgstr "Moeda"
+
+msgid "Current account"
+msgstr ""
+
+msgid "Current account to GDP"
+msgstr ""
+
+msgid "Current assets"
+msgstr ""
+
+msgid "Current liabilities"
+msgstr ""
+
+msgid "Current ratio"
+msgstr ""
 
 msgid "Cursors"
 msgstr "Cursores"
@@ -1975,6 +2245,15 @@ msgstr "Data/hora"
 msgid "Days"
 msgstr "Dias"
 
+msgid "DeFi and stablecoins"
+msgstr ""
+
+msgid "Debt held by the public"
+msgstr ""
+
+msgid "Debt to GDP"
+msgstr ""
+
 msgid "Debug: step through the bars and see every variable"
 msgstr "Depurar: percorra as barras e veja cada variável"
 
@@ -2001,6 +2280,9 @@ msgstr "Aparência padrão"
 
 msgid "Defaults  {0}"
 msgstr "Padrões  {0}"
+
+msgid "Deficit of the month"
+msgstr ""
 
 msgid "Delete"
 msgstr "Excluir"
@@ -2099,8 +2381,14 @@ msgstr "Configurações de exibição"
 msgid "Dividend"
 msgstr "Dividendo"
 
+msgid "Dividend yield"
+msgstr ""
+
 msgid "Dividend {0} {1}\nEx-date {2}"
 msgstr "Dividendo {0} {1}\nData ex {2}"
+
+msgid "Dividends paid"
+msgstr ""
 
 msgid "Divisor"
 msgstr "Divisor"
@@ -2109,6 +2397,12 @@ msgid "Diwali Balipratipada"
 msgstr ""
 
 msgid "Diwali Laxmi Pujan"
+msgstr ""
+
+msgid "Dollar index"
+msgstr ""
+
+msgid "Dollar stablecoins"
 msgstr ""
 
 msgid "Don't save"
@@ -2156,9 +2450,6 @@ msgstr "Baixando {0}"
 
 msgid "Downloading {0} ({1}%)"
 msgstr "Baixando {0} ({1}%)"
-
-msgid "Downloads by itself into the local database; no key needed."
-msgstr ""
 
 msgid "Downtrend Highlighter"
 msgstr "Destaque de tendência de baixa"
@@ -2214,6 +2505,9 @@ msgstr "Dublin"
 msgid "Duplicate"
 msgstr "Duplicar"
 
+msgid "Durable goods orders, yearly"
+msgstr ""
+
 msgid "Dussehra"
 msgstr ""
 
@@ -2231,6 +2525,12 @@ msgstr ""
 
 msgid "EBITDA margin"
 msgstr "Margem EBITDA"
+
+msgid "ECB deposit rate"
+msgstr ""
+
+msgid "ECB main refinancing rate"
+msgstr ""
 
 msgid "ECB rate decision"
 msgstr "Decisão de juros do BCE"
@@ -2269,9 +2569,6 @@ msgstr ""
 msgid "EOM"
 msgstr ""
 
-msgid "EPS (diluted)"
-msgstr ""
-
 msgid "EPS estimate {0}"
 msgstr "LPA estimado {0}"
 
@@ -2305,6 +2602,9 @@ msgstr "Fechamento antecipado"
 msgid "Earnings"
 msgstr "Resultados"
 
+msgid "Earnings per share"
+msgstr ""
+
 msgid "Earnings {0}\nReported EPS {1}\nEstimate {2}"
 msgstr "Resultados {0}\nLPA divulgado {1}\nEstimativa {2}"
 
@@ -2315,6 +2615,12 @@ msgid "Easter Monday"
 msgstr "Segunda-feira de Páscoa"
 
 msgid "Economic calendar"
+msgstr ""
+
+msgid "Economic policy uncertainty"
+msgstr ""
+
+msgid "Economic sentiment (100 is average)"
 msgstr ""
 
 msgid "Edit alert"
@@ -2356,8 +2662,17 @@ msgstr "E-mail"
 msgid "Emperor Naruhito's Birthday"
 msgstr "Aniversário do imperador Naruhito"
 
+msgid "Employment to population"
+msgstr ""
+
 msgid "End of Year Holiday"
 msgstr "Feriado de fim de ano"
+
+msgid "Energy"
+msgstr ""
+
+msgid "Energy needs a free EIA key of yours; the rest download by themselves."
+msgstr ""
 
 msgid "Energy spot prices and weekly inventories from the EIA (EIA:); metals and agriculture as monthly IMF averages (IMF:), daily symbols on labelled Yahoo"
 msgstr ""
@@ -2426,6 +2741,21 @@ msgstr "Est. {0}"
 msgid "Estimate {0}"
 msgstr "Estimativa {0}"
 
+msgid "Ethereum derivatives"
+msgstr ""
+
+msgid "Ethereum on-chain"
+msgstr ""
+
+msgid "Euro"
+msgstr ""
+
+msgid "Euro area"
+msgstr ""
+
+msgid "Euro area, AAA"
+msgstr ""
+
 msgid "Euronext Paris"
 msgstr ""
 
@@ -2435,7 +2765,7 @@ msgstr "Europa"
 msgid "Europe macro"
 msgstr ""
 
-msgid "Europe macro · ECB, Eurostat, INE and Banco de España (no key)"
+msgid "Eurosystem balance sheet"
 msgstr ""
 
 msgid "Even trades"
@@ -2496,11 +2826,20 @@ msgstr "Preços e datas exatos para desenhos"
 msgid "Exchange"
 msgstr "Bolsa"
 
+msgid "Existing home sales"
+msgstr ""
+
 msgid "Exit {side}"
 msgstr "Saída {side}"
 
 msgid "Expand toolbar"
 msgstr "Expandir barra de ferramentas"
+
+msgid "Expected in 1 year (Michigan)"
+msgstr ""
+
+msgid "Expected over 10 years (Cleveland Fed)"
+msgstr ""
 
 msgid "Expected payoff"
 msgstr "Retorno esperado"
@@ -2531,6 +2870,9 @@ msgstr ""
 
 msgid "Exporting"
 msgstr "Exportando"
+
+msgid "Exports, yearly"
+msgstr ""
 
 msgid "Extend left"
 msgstr "Estender à esquerda"
@@ -2575,6 +2917,9 @@ msgstr "Fator"
 msgid "Family Day"
 msgstr "Dia da Família"
 
+msgid "Farming (monthly average)"
+msgstr ""
+
 msgid "Fast Length"
 msgstr "Período rápido"
 
@@ -2599,14 +2944,29 @@ msgstr "fev"
 msgid "February"
 msgstr "fevereiro"
 
+msgid "Fed balance sheet"
+msgstr ""
+
+msgid "Fed funds rate"
+msgstr ""
+
 msgid "Fed rate decision"
 msgstr "Decisão de juros do Fed"
 
 msgid "Fed rate decision (FOMC)"
 msgstr "Decisão de juros do Fed (FOMC)"
 
+msgid "Fed reverse repo"
+msgstr ""
+
+msgid "Federal debt"
+msgstr ""
+
 msgid "Feed"
 msgstr "Fonte"
+
+msgid "Fees, six chains, 30-day mean"
+msgstr ""
 
 msgid "Fetch and measure every symbol"
 msgstr "Buscar e medir todos os símbolos"
@@ -2641,9 +3001,6 @@ msgstr "Executar ordens no fechamento da barra"
 msgid "Fills"
 msgstr "Preenchimentos"
 
-msgid "Fills in once the FRED database updates."
-msgstr ""
-
 msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
 msgstr "Executa as ordens em barras passadas seguindo as barras menores dentro delas, como a lupa de barras do TradingView"
 
@@ -2653,14 +3010,26 @@ msgstr "Filtrar"
 msgid "Filters in symbol search"
 msgstr "Filtros na busca de símbolos"
 
+msgid "Financial conditions (Chicago Fed)"
+msgstr ""
+
+msgid "Financial conditions, adjusted"
+msgstr ""
+
+msgid "Financial stress (Kansas City Fed)"
+msgstr ""
+
+msgid "Financial stress (St. Louis Fed)"
+msgstr ""
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
 msgid "First trade"
 msgstr "Primeira operação"
 
-msgid "Fiscal Data did not answer; no auction results are shown rather than invented ones."
-msgstr "O Fiscal Data não respondeu; nenhum resultado de leilão é mostrado em vez de resultados inventados."
+msgid "Fiscal Data didn't answer"
+msgstr ""
 
 msgid "Fisher"
 msgstr "Fisher"
@@ -2734,6 +3103,12 @@ msgstr ""
 msgid "Free Demo key: coingecko.com → API. For market cap, dominance and rankings                  across coins (100 calls/minute, 10,000/month, attribution required). The                  adapter is not wired yet: saving the key only validates and keeps it in your                  keychain, ready for when it lands; nothing is fetched meanwhile."
 msgstr ""
 
+msgid "Free cash flow"
+msgstr ""
+
+msgid "Free cash yield"
+msgstr ""
+
 msgid "Free float"
 msgstr "Free float"
 
@@ -2792,14 +3167,23 @@ msgstr "Fundamentos: {e}"
 msgid "Funding"
 msgstr "Funding"
 
+msgid "Funding rate"
+msgstr ""
+
 msgid "Funds"
 msgstr "Fundos"
+
+msgid "Funds, daily change"
+msgstr ""
 
 msgid "Futures"
 msgstr "Futuros"
 
 msgid "GDP"
 msgstr "PIB"
+
+msgid "GDP, quarterly"
+msgstr ""
 
 msgid "Gainers"
 msgstr "Altas"
@@ -2823,6 +3207,12 @@ msgstr "Geral"
 msgid "Geometric shapes"
 msgstr "Formas geométricas"
 
+msgid "Germany 10 years"
+msgstr ""
+
+msgid "Germany, private credit to GDP"
+msgstr ""
+
 msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
 msgstr "Receba um alerta quando um preço se mover uma porcentagem em poucas barras, ou crie um alerta para cada símbolo de uma lista. Escolha Variação em % ou Cada símbolo em."
 
@@ -2840,6 +3230,12 @@ msgstr "Adicione texto a uma linha de tendência, uma linha ou um retângulo com
 
 msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
 msgstr "Gmail, Outlook e a maioria dos provedores exigem uma senha de app: crie uma nas configurações de segurança da sua conta."
+
+msgid "Gold"
+msgstr ""
+
+msgid "Gold, $ an ounce"
+msgstr ""
 
 msgid "Good Friday"
 msgstr "Sexta-feira Santa"
@@ -2898,6 +3294,9 @@ msgstr "Grupos de desenhos"
 msgid "Growing a grid copies your chart"
 msgstr "Aumentar a grade copia seu gráfico"
 
+msgid "Growth and activity"
+msgstr ""
+
 msgid "Growth and margins"
 msgstr "Crescimento e margens"
 
@@ -2916,6 +3315,9 @@ msgstr "Dia do Hangul"
 msgid "Harp"
 msgstr "Harpa"
 
+msgid "Hash rate, EH/s"
+msgstr ""
+
 msgid "Head"
 msgstr "Cabeça"
 
@@ -2930,6 +3332,12 @@ msgstr "Scripts pesados não travam mais o app"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
+
+msgid "Held by funds"
+msgstr ""
+
+msgid "Held on exchanges"
+msgstr ""
 
 msgid "Helsinki"
 msgstr "Helsinque"
@@ -2979,6 +3387,9 @@ msgstr "Alta"
 msgid "High-low"
 msgstr "Máxima-mínima"
 
+msgid "High-yield spread"
+msgstr ""
+
 msgid "Highlight big orders"
 msgstr "Destacar ordens grandes"
 
@@ -2987,6 +3398,9 @@ msgstr "Marca-texto"
 
 msgid "High|price"
 msgstr "Máxima"
+
+msgid "Hiring expectations (100 is average)"
+msgstr ""
 
 msgid "Histogram"
 msgstr "Histograma"
@@ -3030,6 +3444,21 @@ msgstr "Início"
 msgid "Home directory"
 msgstr "Diretório inicial"
 
+msgid "Home loans, yearly"
+msgstr ""
+
+msgid "Home prices (Case-Shiller), yearly"
+msgstr ""
+
+msgid "Home prices (FHFA), yearly"
+msgstr ""
+
+msgid "Home prices, yearly"
+msgstr ""
+
+msgid "Home sales"
+msgstr ""
+
 msgid "Hong Kong"
 msgstr ""
 
@@ -3060,11 +3489,35 @@ msgstr "Host não encontrado"
 msgid "Hotlists"
 msgstr "Destaques"
 
+msgid "Hourly earnings, yearly"
+msgstr ""
+
 msgid "Hours"
 msgstr "Horas"
 
 msgid "House-price indices and comparables for Spain and the US, planned"
 msgstr "Índices de preços de imóveis e comparáveis da Espanha e dos EUA, planejado"
+
+msgid "Household consumption, quarterly"
+msgstr ""
+
+msgid "Household debt service"
+msgstr ""
+
+msgid "Household deposits, yearly"
+msgstr ""
+
+msgid "Housing"
+msgstr ""
+
+msgid "Housing and consumer"
+msgstr ""
+
+msgid "Housing and public accounts"
+msgstr ""
+
+msgid "Housing starts"
+msgstr ""
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "O quanto os movimentos diários andaram juntos no período, de −1 a 1"
@@ -3135,6 +3588,9 @@ msgstr "Fim do Ramadã"
 msgid "If the computer was off, the notice can arrive up to 12 hours late and says so; after that it is skipped."
 msgstr "Se o computador estava desligado, o aviso pode chegar até 12 horas atrasado e diz isso; depois disso, é ignorado."
 
+msgid "Implied volatility (DVOL)"
+msgstr ""
+
 msgid "Import"
 msgstr "Importar"
 
@@ -3150,11 +3606,17 @@ msgstr "Importar de {0}"
 msgid "Import manual rows"
 msgstr "Importar linhas manuais"
 
+msgid "Import prices, yearly"
+msgstr ""
+
 msgid "Imported {n} manual rows. Search BW: to chart them."
 msgstr "{n} linhas manuais importadas. Pesquise BW: para graficá-las."
 
 msgid "Importing"
 msgstr "Importando"
+
+msgid "Imports, yearly"
+msgstr ""
 
 msgid "Improving"
 msgstr "Melhorando"
@@ -3170,6 +3632,9 @@ msgstr "L&P dentro da amostra"
 
 msgid "In-sample bars"
 msgstr "Barras dentro da amostra"
+
+msgid "Income statement"
+msgstr ""
 
 msgid "Increment"
 msgstr "Incremento"
@@ -3219,8 +3684,20 @@ msgstr "Indicadores, métricas e estratégias (/)"
 msgid "Indices"
 msgstr "Índices"
 
+msgid "Industrial confidence"
+msgstr ""
+
+msgid "Industrial production, yearly"
+msgstr ""
+
+msgid "Inflation"
+msgstr ""
+
 msgid "Initial capital"
 msgstr "Capital inicial"
+
+msgid "Initial jobless claims"
+msgstr ""
 
 msgid "Inputs"
 msgstr "Parâmetros"
@@ -3246,6 +3723,9 @@ msgstr ""
 msgid "Interactive Brokers"
 msgstr ""
 
+msgid "Interest on reserves"
+msgstr ""
+
 msgid "Interface language"
 msgstr ""
 
@@ -3255,13 +3735,22 @@ msgstr "Intervalo"
 msgid "Intervals"
 msgstr "Intervalos"
 
+msgid "Inventories to sales"
+msgstr ""
+
 msgid "Invert"
 msgstr "Inverter"
 
 msgid "Invert scale"
 msgstr "Inverter escala"
 
-msgid "Inverted curve · {date}"
+msgid "Investment, yearly"
+msgstr ""
+
+msgid "Investment-grade spread"
+msgstr ""
+
+msgid "Iron ore, $ a tonne"
 msgstr ""
 
 msgid "Istanbul"
@@ -3274,6 +3763,9 @@ msgid "It is a fork of Opentern, also MIT licensed; the original copyright notic
 msgstr ""
 
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
+msgstr ""
+
+msgid "It stays on this computer and only goes to sec.gov, with each request."
 msgstr ""
 
 msgid "Italic"
@@ -3294,6 +3786,12 @@ msgstr "janeiro"
 msgid "Japan Exchange Group"
 msgstr ""
 
+msgid "Japan, policy rate"
+msgstr ""
+
+msgid "Japan, private credit to GDP"
+msgstr ""
+
 msgid "Jaw"
 msgstr "Mandíbula"
 
@@ -3305,6 +3803,15 @@ msgstr "Deslocamento da mandíbula"
 
 msgid "Jerusalem"
 msgstr "Jerusalém"
+
+msgid "Job openings"
+msgstr ""
+
+msgid "Job vacancy rate"
+msgstr ""
+
+msgid "Jobs"
+msgstr ""
 
 msgid "Jobs report"
 msgstr "Relatório de emprego"
@@ -3424,6 +3931,9 @@ msgstr "Dia de Ação de Graças pelo Trabalho"
 msgid "Labour Day"
 msgstr "Dia do Trabalho"
 
+msgid "Labour cost, yearly"
+msgstr ""
+
 msgid "Lagging"
 msgstr "Ficando para trás"
 
@@ -3485,7 +3995,10 @@ msgstr "Última sincronização do vigia · {when} · {0} regras vigiadas fora"
 msgid "Later"
 msgstr "Depois"
 
-msgid "Latest release · {date}"
+msgid "Latest US Treasury auctions"
+msgstr ""
+
+msgid "Layoffs rate"
 msgstr ""
 
 msgid "Layout {n}"
@@ -3495,6 +4008,9 @@ msgid "Layouts"
 msgstr "Layouts"
 
 msgid "Layouts, drawings and indicators"
+msgstr ""
+
+msgid "Lead, $ a tonne"
 msgstr ""
 
 msgid "Leaders"
@@ -3550,6 +4066,9 @@ msgstr "Formato dos níveis"
 
 msgid "Leverage"
 msgstr "Alavancagem"
+
+msgid "Liabilities"
+msgstr ""
 
 msgid "Licence"
 msgstr ""
@@ -3611,6 +4130,9 @@ msgstr "Deslocamento dos lábios"
 msgid "Liquidity"
 msgstr ""
 
+msgid "Liquidity and dollar"
+msgstr ""
+
 msgid "Lisbon"
 msgstr "Lisboa"
 
@@ -3642,8 +4164,8 @@ msgstr "Lin. {line}, col. {col}      Espaços: {0}      UTF-8      {1}"
 msgid "Loaded {0} of {1}…"
 msgstr "{0} de {1} carregados…"
 
-msgid "Loading the latest settled auctions…"
-msgstr "Carregando os leilões liquidados mais recentes…"
+msgid "Loading"
+msgstr ""
 
 #, message
 msgid "Loading {0} symbols…"
@@ -3651,6 +4173,12 @@ msgstr "Carregando {0} símbolos…"
 
 msgid "Loading…"
 msgstr "Carregando…"
+
+msgid "Loan delinquency rate"
+msgstr ""
+
+msgid "Loans to households, yearly"
+msgstr ""
 
 msgid "Local"
 msgstr "Local"
@@ -3663,6 +4191,12 @@ msgstr "Bloquear"
 
 msgid "Lock all drawings"
 msgstr "Bloquear todos os desenhos"
+
+msgid "Locked in DeFi"
+msgstr ""
+
+msgid "Locked on Ethereum"
+msgstr ""
 
 msgid "Log"
 msgstr "Log"
@@ -3710,6 +4244,12 @@ msgid "Long {0}"
 msgstr "Comprado {0}"
 
 msgid "Long-term debt"
+msgstr ""
+
+msgid "Long-term debt to equity"
+msgstr ""
+
+msgid "Longs liquidated"
 msgstr ""
 
 msgid "Los Angeles"
@@ -3772,6 +4312,15 @@ msgstr "Ano Novo Lunar"
 msgid "L|ohlc"
 msgstr ""
 
+msgid "M1 money, yearly"
+msgstr ""
+
+msgid "M2 money, yearly"
+msgstr ""
+
+msgid "M3 money, yearly"
+msgstr ""
+
 msgid "MA"
 msgstr ""
 
@@ -3820,6 +4369,15 @@ msgstr "MINUTOS"
 msgid "MR"
 msgstr ""
 
+msgid "MVRV Z-score"
+msgstr ""
+
+msgid "MVRV, long-term holders"
+msgstr ""
+
+msgid "MVRV, short-term holders"
+msgstr ""
+
 msgid "Macro"
 msgstr ""
 
@@ -3857,6 +4415,9 @@ msgstr "Principal"
 msgid "Main chart"
 msgstr "Gráfico principal"
 
+msgid "Maize, $ a tonne"
+msgstr ""
+
 msgid "Majority Rule"
 msgstr "Regra da maioria"
 
@@ -3880,6 +4441,12 @@ msgstr "Manila"
 
 msgid "Manual record: paste CSV lines as BW:SERIES,YYYY-MM-DD,value,note and import. Duplicate series and date keep the last line."
 msgstr "Registro manual: cole linhas CSV como BW:SERIE,AAAA-MM-DD,valor,nota e importe. Série e data duplicadas mantêm a última linha."
+
+msgid "Manufacturing jobs, yearly"
+msgstr ""
+
+msgid "Manufacturing output, yearly"
+msgstr ""
 
 msgid "Map"
 msgstr "Mapa"
@@ -3913,6 +4480,9 @@ msgstr "Margem em uso {0}{unit} · Poder de compra {1}{unit}"
 
 msgid "Margins"
 msgstr "Margens"
+
+msgid "Margins and ratios"
+msgstr ""
 
 msgid "Marimba"
 msgstr "Marimba"
@@ -4037,6 +4607,9 @@ msgstr "Menus, diálogos e destaques surgem e somem com suavidade."
 msgid "Merge"
 msgstr "Mesclar"
 
+msgid "Metals (monthly average)"
+msgstr ""
+
 msgid "Method"
 msgstr "Método"
 
@@ -4100,8 +4673,14 @@ msgstr "seg"
 msgid "Monday"
 msgstr "segunda-feira"
 
+msgid "Monetary base, yearly"
+msgstr ""
+
 msgid "Money Flow Index"
 msgstr "Índice de fluxo de dinheiro"
+
+msgid "Money and credit"
+msgstr ""
 
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
@@ -4134,8 +4713,14 @@ msgstr "Mais logos"
 msgid "More scripts run"
 msgstr "Mais scripts funcionam"
 
+msgid "Mortgage rate, new loans"
+msgstr ""
+
 msgid "Moscow"
 msgstr "Moscou"
+
+msgid "Most come from FRED, with a free key of yours."
+msgstr ""
 
 msgid "Mountain Day"
 msgstr "Dia da Montanha"
@@ -4286,6 +4871,9 @@ msgstr "Nome"
 msgid "Nasdaq sent no earnings."
 msgstr "A Nasdaq não enviou resultados."
 
+msgid "Nasdaq-100"
+msgstr ""
+
 msgid "National Day"
 msgstr "Dia Nacional"
 
@@ -4298,6 +4886,18 @@ msgstr "Dia da Fundação Nacional"
 msgid "National Liberation Day"
 msgstr "Dia da Libertação Nacional"
 
+msgid "National activity (Chicago Fed)"
+msgstr ""
+
+msgid "National activity, 3 months (Chicago Fed)"
+msgstr ""
+
+msgid "Natural gas"
+msgstr ""
+
+msgid "Natural gas (Henry Hub), $"
+msgstr ""
+
 msgid "Net P&L"
 msgstr "L&P líquido"
 
@@ -4309,6 +4909,9 @@ msgstr "L&P líquido (todos os testes)"
 
 msgid "Net Volume"
 msgstr "Volume líquido"
+
+msgid "Net foreign position to GDP"
+msgstr ""
 
 msgid "Net income"
 msgstr ""
@@ -4358,6 +4961,9 @@ msgstr "Novo canal criado. Assine-o no aplicativo ntfy; o antigo para de funcion
 msgid "New folder"
 msgstr "Nova pasta"
 
+msgid "New home sales"
+msgstr ""
+
 msgid "New index"
 msgstr "Novo índice"
 
@@ -4366,6 +4972,9 @@ msgstr "Novo layout"
 
 msgid "New list"
 msgstr "Nova lista"
+
+msgid "New mortgages"
+msgstr ""
 
 msgid "New pane"
 msgstr "Novo painel"
@@ -4418,6 +5027,9 @@ msgstr "Próximo espaço"
 
 msgid "Next: {0} · {1}"
 msgstr "Próximo: {0} · {1}"
+
+msgid "Nickel, $ a tonne"
+msgstr ""
 
 msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
 msgstr "Nove idiomas além do inglês. Ele segue o do sistema; escolha outro em Configurações → Geral → Idioma."
@@ -4548,6 +5160,9 @@ msgstr "Nenhum script ainda. Aperte + para começar um."
 msgid "No section"
 msgstr "Sem seção"
 
+msgid "No series found"
+msgstr ""
+
 msgid "No sound player found"
 msgstr "Nenhum reprodutor de som encontrado"
 
@@ -4627,6 +5242,9 @@ msgstr "Nada carrega até ele voltar. Veja se ele está rodando, ou altere ou ap
 msgid "Nothing matches"
 msgstr "Nada encontrado"
 
+msgid "Nothing newer has arrived for a while"
+msgstr ""
+
 msgid "Nothing on the chart yet"
 msgstr "Nada no gráfico ainda"
 
@@ -4676,6 +5294,9 @@ msgstr "A OANDA recusou o token. Confira em Configurações → Provedores de da
 
 msgid "OANDA · forex and CFDs"
 msgstr "OANDA · forex e CFDs"
+
+msgid "OECD leading indicator"
+msgstr ""
 
 #, message
 msgid "OKX has no {0} bars"
@@ -4771,8 +5392,8 @@ msgstr "Só {here}"
 msgid "Opacity"
 msgstr "Opacidade"
 
-msgid "Open CME FedWatch by hand"
-msgstr "Abrir CME FedWatch manualmente"
+msgid "Open Data providers"
+msgstr ""
 
 msgid "Open Interest"
 msgstr "Contratos em aberto"
@@ -4782,9 +5403,6 @@ msgstr ""
 
 msgid "Open P&L"
 msgstr "L&P em aberto"
-
-msgid "Open a US stock to see its filed annual figures."
-msgstr ""
 
 msgid "Open a symbol in a new workspace"
 msgstr "Abrir um símbolo em novo espaço"
@@ -4905,6 +5523,9 @@ msgstr "Abertura"
 msgid "Operating income"
 msgstr ""
 
+msgid "Operating margin"
+msgstr ""
+
 msgid "Optimize"
 msgstr "Otimizar"
 
@@ -5005,6 +5626,9 @@ msgstr "Margem líquida"
 msgid "PCE inflation"
 msgstr "Inflação PCE"
 
+msgid "PCE, yearly"
+msgstr ""
+
 msgid "POC"
 msgstr ""
 
@@ -5021,6 +5645,9 @@ msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay
 msgstr "Pago entre comprados e vendidos ao fim da contagem. Positivo: comprados pagam vendidos."
 
 msgid "Paid, with a free plan"
+msgstr ""
+
+msgid "Palm oil, $ a tonne"
 msgstr ""
 
 msgid "Pane above"
@@ -5059,6 +5686,9 @@ msgstr ""
 msgid "Partial"
 msgstr "Parcial"
 
+msgid "Participation rate"
+msgstr ""
+
 msgid "Password"
 msgstr "Senha"
 
@@ -5093,11 +5723,17 @@ msgstr "Pausar"
 msgid "Pause alerts"
 msgstr "Pausar alertas"
 
+msgid "Payrolls, monthly change"
+msgstr ""
+
 msgid "Peace Memorial Day"
 msgstr "Dia da Paz"
 
 msgid "Pearson's R"
 msgstr "R de Pearson"
+
+msgid "People employed (EPA)"
+msgstr ""
 
 msgid "Per contract"
 msgstr "Por contrato"
@@ -5325,6 +5961,9 @@ msgstr "Etiqueta de preço"
 msgid "Price labels"
 msgstr "Etiquetas de preço"
 
+msgid "Price over that cost (MVRV)"
+msgstr ""
+
 msgid "Price over trailing earnings. For the index: total market cap over total earnings"
 msgstr "Preço sobre o lucro de doze meses. Para o índice: valor de mercado total sobre lucro total"
 
@@ -5334,6 +5973,15 @@ msgstr "Faixa de preço"
 msgid "Price scale"
 msgstr "Escala de preços"
 
+msgid "Price to book"
+msgstr ""
+
+msgid "Price to earnings"
+msgstr ""
+
+msgid "Price to sales"
+msgstr ""
+
 #, message
 msgid "Price {0} the line"
 msgstr "Preço {0} a linha"
@@ -5341,6 +5989,9 @@ msgstr "Preço {0} a linha"
 #, message
 msgid "Price {0} {1}"
 msgstr "Preço {0} {1}"
+
+msgid "Price, $"
+msgstr ""
 
 msgid "Prices"
 msgstr "Preços"
@@ -5358,6 +6009,15 @@ msgstr ""
 msgid "Prices since {0}"
 msgstr "Preços desde {0}"
 
+msgid "Private credit to GDP"
+msgstr ""
+
+msgid "Private debt service"
+msgstr ""
+
+msgid "Producer prices, yearly"
+msgstr ""
+
 msgid "Profit"
 msgstr "Lucro"
 
@@ -5369,6 +6029,9 @@ msgstr "O lucro e a perda até agora são mantidos"
 
 msgid "Profit factor"
 msgstr "Fator de lucro"
+
+msgid "Profit on coins spent (SOPR)"
+msgstr ""
 
 msgid "Profitable"
 msgstr "Lucrativas"
@@ -5391,8 +6054,20 @@ msgstr "Proxy"
 msgid "Proxy support"
 msgstr "Suporte a proxy"
 
+msgid "Public accounts and trade"
+msgstr ""
+
+msgid "Public revenue to GDP"
+msgstr ""
+
+msgid "Public spending to GDP"
+msgstr ""
+
 msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
 msgstr "Publicada pelo Fed de Nova York por volta das 9h, horário de Nova York, para o dia útil anterior."
+
+msgid "Puell multiple"
+msgstr ""
 
 msgid "Purple"
 msgstr "Roxo"
@@ -5424,6 +6099,9 @@ msgstr "Trimestre"
 msgid "Quarterly"
 msgstr "Trimestral"
 
+msgid "Quarters"
+msgstr ""
+
 msgid "Quicker chart controls"
 msgstr "Controles do gráfico mais rápidos"
 
@@ -5432,6 +6110,9 @@ msgstr "Silêncio entre repetições"
 
 msgid "Quieter when markets are shut"
 msgstr "Mais calmo com os mercados fechados"
+
+msgid "Quits rate"
+msgstr ""
 
 msgid "RBI rate decision"
 msgstr "Decisão de juros do RBI"
@@ -5499,6 +6180,15 @@ msgstr "Ordenados pela variação no período"
 msgid "Rate Of Change"
 msgstr "Taxa de variação"
 
+msgid "Rates and credit"
+msgstr ""
+
+msgid "Rates and credit by country"
+msgstr ""
+
+msgid "Rates and curve"
+msgstr ""
+
 msgid "Ratio avg win / avg loss"
 msgstr "Razão ganho médio / perda média"
 
@@ -5520,8 +6210,35 @@ msgstr ""
 msgid "Ready, no key · last sync {date}"
 msgstr ""
 
+msgid "Real GDP, yearly"
+msgstr ""
+
+msgid "Real consumption, yearly"
+msgstr ""
+
+msgid "Real disposable income, yearly"
+msgstr ""
+
+msgid "Real effective dollar"
+msgstr ""
+
+msgid "Real effective euro"
+msgstr ""
+
+msgid "Real effective yuan"
+msgstr ""
+
 msgid "Real estate"
 msgstr "Imóveis"
+
+msgid "Real estate loans, yearly"
+msgstr ""
+
+msgid "Real home prices, 2010 = 100"
+msgstr ""
+
+msgid "Real retail sales, yearly"
+msgstr ""
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Preços indianos em tempo real com uma conta Upstox. Crie um app em upstox.com/developer e cole o token de acesso (vale até a manhã seguinte)."
@@ -5538,8 +6255,20 @@ msgstr "Rebalanceamentos"
 msgid "Rebalancing…"
 msgstr "Rebalanceando…"
 
-msgid "Recent Treasury auctions · Fiscal Data"
-msgstr "Leilões recentes do Tesouro · Fiscal Data"
+msgid "Receipts of the month"
+msgstr ""
+
+msgid "Recession and cycle"
+msgstr ""
+
+msgid "Recession in 12 months, from the curve"
+msgstr ""
+
+msgid "Recession now (1 is yes)"
+msgstr ""
+
+msgid "Recession probability (Chauvet-Piger)"
+msgstr ""
 
 msgid "Reconnecting"
 msgstr "Reconectando"
@@ -5650,6 +6379,9 @@ msgstr "Remover indicadores"
 msgid "Remove section"
 msgstr "Remover seção"
 
+msgid "Remove the picked date"
+msgstr ""
+
 msgid "Remove {0} indicators"
 msgstr "Remover {0} indicadores"
 
@@ -5696,6 +6428,9 @@ msgid "Research"
 msgstr ""
 
 msgid "Research and charts in one window, in Spanish: markets, crypto, US macro and fundamentals, with every source and delay labelled."
+msgstr ""
+
+msgid "Research and development"
 msgstr ""
 
 msgid "Reset"
@@ -5758,6 +6493,12 @@ msgstr "Restaurar"
 msgid "Resyncing"
 msgstr "Ressincronizando"
 
+msgid "Retail sales, yearly"
+msgstr ""
+
+msgid "Retail trade, yearly"
+msgstr ""
+
 msgid "Return"
 msgstr "Retorno"
 
@@ -5766,6 +6507,9 @@ msgstr "Retorno sobre o drawdown máximo"
 
 msgid "Return on account size required"
 msgstr "Retorno sobre a conta necessária"
+
+msgid "Return on equity"
+msgstr ""
 
 msgid "Return on initial capital"
 msgstr "Retorno sobre o capital inicial"
@@ -5784,6 +6528,9 @@ msgstr ""
 
 msgid "Revenue growth"
 msgstr "Crescimento da receita"
+
+msgid "Revenue, six chains, 30-day mean"
+msgstr ""
 
 msgid "Revenue, year on year. For the index: the members' revenue together"
 msgstr "Receita ano a ano. Para o índice: a receita de todos os membros"
@@ -5829,6 +6576,9 @@ msgstr "Altas e baixas"
 
 msgid "Risk"
 msgstr "Risco"
+
+msgid "Risk premium over Germany, points"
+msgstr ""
 
 msgid "Risk/performance ratios"
 msgstr "Índices de risco/desempenho"
@@ -5878,10 +6628,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ESCALA"
 
-#, message
-msgid "SEC EDGAR has no company for {ticker}."
-msgstr ""
-
 msgid "SEC filings for US companies: income, balance sheet and ratios"
 msgstr "Relatórios SEC de empresas dos EUA: resultados, balanço e índices"
 
@@ -5924,6 +6670,18 @@ msgstr ""
 msgid "SMTP server"
 msgstr "Servidor SMTP"
 
+msgid "SOFR"
+msgstr ""
+
+msgid "SOPR, long-term holders"
+msgstr ""
+
+msgid "SOPR, short-term holders"
+msgstr ""
+
+msgid "Sahm rule (0.50 is the alarm)"
+msgstr ""
+
 msgid "Same % scale"
 msgstr "Mesma escala %"
 
@@ -5947,6 +6705,9 @@ msgstr "Salvar e adicionar ao gráfico ({0})"
 
 msgid "Save and sync"
 msgstr "Salvar e sincronizar"
+
+msgid "Save and try again"
+msgstr ""
 
 msgid "Save and update the chart ({0})"
 msgstr "Salvar e atualizar o gráfico ({0})"
@@ -6013,6 +6774,9 @@ msgstr "Salva tudo numa pasta que você escolher. Escolha uma que o OneDrive, o 
 msgid "Saving a backup"
 msgstr "Salvando um backup"
 
+msgid "Saving rate"
+msgstr ""
+
 msgid "Scale and more"
 msgstr "Escala e mais"
 
@@ -6033,9 +6797,6 @@ msgstr "Escalas e linhas"
 
 msgid "Scales text"
 msgstr "Texto das escalas"
-
-msgid "Scheduled macro events"
-msgstr "Eventos macro programados"
 
 msgid "Schiff"
 msgstr "Schiff"
@@ -6085,8 +6846,14 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
+msgid "Search for a company listed in the US"
+msgstr ""
+
 msgid "Search lists"
 msgstr "Buscar listas"
+
+msgid "Search series"
+msgstr ""
 
 msgid "Search shows prices"
 msgstr "A busca mostra preços"
@@ -6169,6 +6936,9 @@ msgstr "Enviar para o plano de fundo"
 msgid "Sending"
 msgstr "Enviando"
 
+msgid "Sent to exchanges"
+msgstr ""
+
 msgid "Sent. Check Telegram."
 msgstr "Enviado. Confira o Telegram."
 
@@ -6186,6 +6956,9 @@ msgstr "set"
 
 msgid "September"
 msgstr "setembro"
+
+msgid "Services output, yearly"
+msgstr ""
 
 msgid "Session"
 msgstr "Sessão"
@@ -6244,11 +7017,20 @@ msgstr ""
 msgid "Shapes"
 msgstr "Formas"
 
+msgid "Share buybacks"
+msgstr ""
+
+msgid "Shares, average"
+msgstr ""
+
 msgid "Sharpe"
 msgstr "Sharpe"
 
 msgid "Sharpe ratio"
 msgstr "Índice de Sharpe"
+
+msgid "Shelter, yearly"
+msgstr ""
 
 msgid "Shift and Ctrl while drawing"
 msgstr "Shift e Ctrl ao desenhar"
@@ -6285,6 +7067,9 @@ msgstr "Atalhos"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Atalhos desenham no ponteiro"
+
+msgid "Shorts liquidated"
+msgstr ""
 
 msgid "Show"
 msgstr "Mostrar"
@@ -6395,6 +7180,15 @@ msgstr "Rótulos de sinal"
 msgid "Signal line"
 msgstr "Linha de sinal"
 
+msgid "Silver"
+msgstr ""
+
+msgid "Silver, $ an ounce"
+msgstr ""
+
+msgid "Since {0}: from {1} to {2}; above {3}% of readings"
+msgstr ""
+
 msgid "Singapore"
 msgstr "Singapura"
 
@@ -6501,7 +7295,19 @@ msgstr ""
 msgid "Source: EODHD Free · European stocks/ETFs only · personal use · fetched at {time} · end-of-day bars, IBEX 35 via ETFs, not the official index"
 msgstr ""
 
+msgid "Source: SEC EDGAR, the company's own filings."
+msgstr ""
+
+msgid "Source: SEC EDGAR, the company's own filings. The fourth quarter is worked out here: the year less the other three."
+msgstr ""
+
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
+msgstr ""
+
+msgid "Soybeans, $ a tonne"
+msgstr ""
+
+msgid "Spain"
 msgstr ""
 
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
@@ -6516,8 +7322,14 @@ msgstr "Horário especial"
 msgid "Special session"
 msgstr "Sessão especial"
 
+msgid "Speculators' net position, % of contracts"
+msgstr ""
+
 msgid "Speed: time per bar (click to change)"
 msgstr "Velocidade: tempo por barra (clique para mudar)"
+
+msgid "Spending of the month"
+msgstr ""
 
 msgid "Split"
 msgstr "Desdobramento"
@@ -6705,6 +7517,9 @@ msgstr "Configurações da estratégia: capital, tamanho da ordem, comissão, sl
 msgid "Style"
 msgstr "Estilo"
 
+msgid "Sugar, cents a pound"
+msgstr ""
+
 msgid "Summer Bank Holiday"
 msgstr "Feriado bancário de verão"
 
@@ -6716,6 +7531,9 @@ msgstr "domingo"
 
 msgid "Supertrend"
 msgstr "Supertrend"
+
+msgid "Supply in profit"
+msgstr ""
 
 msgid "Swatches"
 msgstr "Amostras"
@@ -6768,6 +7586,9 @@ msgstr "Sistema ({0})"
 msgid "São Paulo"
 msgstr ""
 
+msgid "TARGET balance"
+msgstr ""
+
 msgid "THIS LAYOUT"
 msgstr "ESTE LAYOUT"
 
@@ -6794,6 +7615,9 @@ msgstr "Fazer uma captura (Alt+S)"
 
 msgid "Take profit"
 msgstr "Realizar lucro"
+
+msgid "Taken from exchanges"
+msgstr ""
 
 msgid "Tallinn"
 msgstr "Tallinn"
@@ -6845,6 +7669,9 @@ msgstr "Modelos"
 
 msgid "Templates that keep the text"
 msgstr "Modelos que mantêm o texto"
+
+msgid "Temporary help, yearly"
+msgstr ""
 
 msgid "Tentative until confirmed at the previous meeting. October 2027 is a strategy meeting with no decision."
 msgstr "Provisório até ser confirmado na reunião anterior. Outubro de 2027 é uma reunião de estratégia sem decisão."
@@ -6918,6 +7745,10 @@ msgstr "O Fed de Nova York não enviou taxas."
 msgid "The New York Fed's rates didn't load."
 msgstr "As taxas do Fed de Nova York não carregaram."
 
+#, message
+msgid "The SEC has no accounts for {0}."
+msgstr ""
+
 msgid "The account was reset."
 msgstr "A conta foi redefinida."
 
@@ -6941,6 +7772,9 @@ msgstr "O gráfico recarrega quando você salva lá"
 
 msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
 msgstr "O seletor de cores tem uma aba Personalizado: um espectro, uma barra de matiz, e hex e RGB."
+
+msgid "The curve downloads by itself, no key needed"
+msgstr ""
 
 #, message
 msgid "The data service answered with an error ({c})."
@@ -7047,6 +7881,9 @@ msgstr "Já existe algo chamado {name} aí."
 msgid "There's no free order book for this market. Crypto exchanges have one."
 msgstr "Não há livro de ofertas gratuito para este mercado. As corretoras de cripto têm."
 
+msgid "They download by themselves, no key needed."
+msgstr ""
+
 msgid "Third-party licenses"
 msgstr ""
 
@@ -7119,6 +7956,9 @@ msgstr "Tempo gráfico"
 msgid "Timezone"
 msgstr "Fuso horário"
 
+msgid "Tin, $ a tonne"
+msgstr ""
+
 msgid "Tiradentes"
 msgstr ""
 
@@ -7182,6 +8022,9 @@ msgstr "Operar"
 msgid "Trade #"
 msgstr "Operação nº"
 
+msgid "Trade balance"
+msgstr ""
+
 msgid "Trade is on: click a bid to buy there, an ask to sell there. Paper trading only."
 msgstr "Operar está ligado: clique numa compra para comprar ali, numa venda para vender ali. Só simulado."
 
@@ -7226,6 +8069,12 @@ msgstr "Stop móvel"
 
 msgid "Trailing twelve months. For the index: weighted by revenue"
 msgstr "Últimos doze meses. Para o índice: ponderado pela receita"
+
+msgid "Transactions"
+msgstr ""
+
+msgid "Treasury cash account"
+msgstr ""
 
 msgid "Trend"
 msgstr "Tendência"
@@ -7365,10 +8214,19 @@ msgstr ""
 msgid "US Markets"
 msgstr "Mercados dos EUA"
 
+msgid "US Treasury"
+msgstr ""
+
 msgid "US Treasury curve, bills, breakevens and spreads (UST:), federal debt, TGA cash and budget (FD:) with recent auctions, and the NY Fed recession probability derived locally (NYFED:REC_PROB); CME FedWatch, ICE MOVE and Cboe put/call stay manual or licensed"
 msgstr "Curva do Tesouro dos EUA, bills, breakevens e spreads (UST:), dívida federal, caixa TGA e orçamento (FD:) com leilões recentes, e a probabilidade de recessão do NY Fed derivada localmente (NYFED:REC_PROB); CME FedWatch, ICE MOVE e o put/call da Cboe continuam manuais ou licenciados"
 
-msgid "US Treasury yield curve · FRED (H.15)"
+msgid "US crude stocks, barrels"
+msgstr ""
+
+msgid "US distillate stocks, barrels"
+msgstr ""
+
+msgid "US gasoline stocks, barrels"
 msgstr ""
 
 msgid "US index futures"
@@ -7386,20 +8244,38 @@ msgstr "Grandes empresas dos EUA"
 msgid "US macro and cycle"
 msgstr ""
 
-msgid "US macro · FRED (official releases)"
+msgid "US recessions"
 msgstr ""
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
 
+msgid "US, after inflation"
+msgstr ""
+
 msgid "USA"
 msgstr "EUA"
+
+msgid "USDC"
+msgstr ""
+
+msgid "USDC share of stablecoins"
+msgstr ""
+
+msgid "USDT"
+msgstr ""
+
+msgid "USDT share of stablecoins"
+msgstr ""
 
 msgid "Ultimate Oscillator"
 msgstr "Oscilador definitivo"
 
 msgid "Undo"
 msgstr "Desfazer"
+
+msgid "Unemployment rate"
+msgstr ""
 
 msgid "Unexpected reply from the watcher"
 msgstr "Resposta inesperada do vigia"
@@ -7410,8 +8286,17 @@ msgstr "Desagrupar"
 msgid "Union Budget session"
 msgstr "Sessão do orçamento da União"
 
+msgid "United Kingdom, policy rate"
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
 msgid "Unrealized"
 msgstr "Não realizado"
+
+msgid "Unrealized profit (NUPL)"
+msgstr ""
 
 msgid "Until I stop it"
 msgstr "Até eu parar"
@@ -7445,9 +8330,6 @@ msgstr "Próximos"
 
 msgid "Upcoming US data releases from FRED, beside the macro strip"
 msgstr "Próximas divulgações de dados dos EUA do FRED, ao lado da faixa macro"
-
-msgid "Upcoming US releases · FRED calendar"
-msgstr ""
 
 msgid "Update available"
 msgstr "Atualização disponível"
@@ -7590,6 +8472,9 @@ msgstr ""
 msgid "VI -"
 msgstr ""
 
+msgid "VIX"
+msgstr ""
+
 msgid "VWAP"
 msgstr ""
 
@@ -7619,6 +8504,9 @@ msgstr "Valores"
 
 msgid "Vancouver"
 msgstr "Vancouver"
+
+msgid "Vehicle sales"
+msgstr ""
 
 msgid "Vehicles"
 msgstr "Veículos"
@@ -7689,6 +8577,12 @@ msgstr ""
 msgid "WMA Length"
 msgstr "Período da WMA"
 
+msgid "WTI crude"
+msgstr ""
+
+msgid "WTI crude, $"
+msgstr ""
+
 msgid "Waiting at this price"
 msgstr "Aguardando neste preço"
 
@@ -7758,8 +8652,17 @@ msgstr "Semana"
 msgid "Weekly"
 msgstr "Semanal"
 
+msgid "Weekly economic index"
+msgstr ""
+
+msgid "Weekly hours"
+msgstr ""
+
 msgid "Weeks"
 msgstr "Semanas"
+
+msgid "Weeks unemployed, average"
+msgstr ""
 
 msgid "Weight"
 msgstr "Peso"
@@ -7793,6 +8696,9 @@ msgstr "O que havia está salvo na pasta de backups."
 
 msgid "What's new"
 msgstr "Novidades"
+
+msgid "Wheat, $ a tonne"
+msgstr ""
 
 msgid "When OpenDesk Terminal is closed"
 msgstr ""
@@ -7896,6 +8802,9 @@ msgstr "Espaços"
 msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
 msgstr "Os espaços funcionam como as abas de um navegador: cada um tem seu próprio layout, com seus próprios desenhos. Um novo começa vazio, e o salvamento automático pode ser desligado no menu de layouts."
 
+msgid "World and commodities"
+msgstr ""
+
 msgid "XABCD pattern"
 msgstr "Padrão XABCD"
 
@@ -7973,8 +8882,20 @@ msgstr "Ano"
 msgid "Yearly"
 msgstr "Anual"
 
+msgid "Years"
+msgstr ""
+
+msgid "Yen"
+msgstr ""
+
 msgid "Yes, reset"
 msgstr "Sim, redefinir"
+
+msgid "Yield"
+msgstr ""
+
+msgid "Yield curves"
+msgstr ""
 
 msgid "Your Fib levels and drawing templates"
 msgstr "Seus níveis de Fib e modelos de desenho"
@@ -7993,6 +8914,9 @@ msgstr "O proxy do seu computador ({u}) não responde: conectando diretamente"
 
 msgid "Your computer's proxy isn't answering"
 msgstr "O proxy do seu computador não está respondendo"
+
+msgid "Your email"
+msgstr ""
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Seu estilo de gráfico padrão. Vale para todos os gráficos do app"
@@ -8018,6 +8942,9 @@ msgstr "Seu proxy não está respondendo"
 msgid "Your watchlists, layouts, drawings, alerts and scripts stay."
 msgstr "Suas listas, layouts, desenhos, alertas e scripts ficam."
 
+msgid "Youth unemployment"
+msgstr ""
+
 msgid "Zero"
 msgstr "Zero"
 
@@ -8026,6 +8953,9 @@ msgstr "Linha zero"
 
 msgid "Zig Zag"
 msgstr "Zig Zag"
+
+msgid "Zinc, $ a tonne"
+msgstr ""
 
 msgid "Zoom in"
 msgstr "Ampliar"
@@ -8054,11 +8984,17 @@ msgstr "barras"
 msgid "below"
 msgstr "abaixo"
 
+msgid "bp"
+msgstr ""
+
 msgid "buy"
 msgstr "compra"
 
 msgid "by"
 msgstr "passo"
+
+msgid "change calculated here"
+msgstr ""
 
 msgid "close"
 msgstr "fechamento"
@@ -8177,6 +9113,9 @@ msgstr "vs. SMA 200 %"
 msgid "vs SMA 50 %"
 msgstr "vs. SMA 50 %"
 
+msgid "yearly change calculated here"
+msgstr ""
+
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\nSem preço novo há {1}"
 
@@ -8274,6 +9213,9 @@ msgstr "{0} por ordem"
 #, message
 msgid "{0} runs in {took}."
 msgstr "{0} testes em {took}."
+
+msgid "{0} since a year earlier"
+msgstr ""
 
 msgid "{0} starts at {1}"
 msgstr "{0} começa em {1}"
@@ -8374,9 +9316,6 @@ msgstr "{combos} combinações: demais para testar todas. Use Aleatória ou Baye
 msgid "{count} others"
 msgstr "Outros {count}"
 
-msgid "{date} · {desc} · high yield {high_yield} · bid-to-cover {bid_to_cover}"
-msgstr "{date} · {desc} · rendimento máximo {high_yield} · bid-to-cover {bid_to_cover}"
-
 #, message
 msgid "{dir} already has a {0}."
 msgstr "{dir} já tem {0}."
@@ -8438,6 +9377,9 @@ msgstr "{label}: evento programado"
 
 msgid "{left} left"
 msgstr "faltam {left}"
+
+msgid "{missing} series without data yet"
+msgstr ""
 
 msgid "{mm} min"
 msgstr "{mm} min"
@@ -8543,6 +9485,12 @@ msgstr "{state} · {0} · disparou {1}×"
 msgid "{study}: any alert() call"
 msgstr "{study}: qualquer chamada alert()"
 
+msgid "{s} bp"
+msgstr ""
+
+msgid "{s} bp, inverted"
+msgstr ""
+
 msgid "{text}\n{0}\nEarlier prices adjusted"
 msgstr "{text}\n{0}\nPreços anteriores ajustados"
 
@@ -8583,4 +9531,7 @@ msgid "{w} windows × {p} runs on the chart's {n} bars."
 msgstr "{w} janelas × {p} testes nas {n} barras do gráfico."
 
 msgid "{w}px"
+msgstr ""
+
+msgid "€STR overnight"
 msgstr ""
