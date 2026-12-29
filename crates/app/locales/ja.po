@@ -1430,6 +1430,12 @@ msgstr "板"
 msgid "Borders"
 msgstr "枠線"
 
+msgid "Borrowed from brokers"
+msgstr "ブローカー借入"
+
+msgid "Borrowed in repo"
+msgstr "レポ借入"
+
 msgid "Bot token"
 msgstr "ボットのトークン"
 
@@ -4086,6 +4092,12 @@ msgstr "ファンド"
 msgid "Funds, daily change"
 msgstr "ファンド、日次変化"
 
+msgid "Funds, in Treasuries"
+msgstr "MMF、米国債"
+
+msgid "Funds, lent in repo"
+msgstr "MMF、レポ"
+
 msgid "Futures"
 msgstr "先物"
 
@@ -4207,6 +4219,9 @@ msgstr "グリッド (全組み合わせ)"
 msgid "Gross"
 msgstr "売上総利益"
 
+msgid "Gross assets"
+msgstr "総資産"
+
 msgid "Gross loss"
 msgstr "総損失"
 
@@ -4284,6 +4299,9 @@ msgstr "ヒートマップ"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "重いスクリプトでアプリが止まらない"
+
+msgid "Hedge funds, by quarter"
+msgstr "ヘッジファンド、四半期"
 
 msgid "Heikin Ashi"
 msgstr "平均足"
@@ -5207,6 +5225,9 @@ msgstr "水準の形式"
 msgid "Leverage"
 msgstr "レバレッジ"
 
+msgid "Leverage, ten largest"
+msgstr "レバレッジ、上位10"
+
 msgid "Liabilities"
 msgstr "負債"
 
@@ -5894,6 +5915,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "MMF"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6154,6 +6178,9 @@ msgstr "純損益 (全実行)"
 
 msgid "Net Volume"
 msgstr "純出来高"
+
+msgid "Net assets"
+msgstr "純資産"
 
 msgid "Net foreign position to GDP"
 msgstr "対外純資産の対GDP比"
@@ -8062,6 +8089,30 @@ msgstr "置き換えて再起動"
 msgid "Replay"
 msgstr "リプレイ"
 
+msgid "Repo and money market funds"
+msgstr "レポとMMF"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "レポ金利、DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "レポ金利、GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "レポ金利、三者間"
+
+msgid "Repo volume, cleared"
+msgstr "レポ取引高、DVP"
+
+msgid "Repo volume, dealers"
+msgstr "レポ取引高、GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "レポ取引高、三者間"
+
 msgid "Republic Day"
 msgstr "共和国記念日"
 
@@ -8160,6 +8211,18 @@ msgstr "自己資本利益率"
 
 msgid "Return on initial capital"
 msgstr "初期資金比リターン"
+
+msgid "Return, credit"
+msgstr "収益率、クレジット"
+
+msgid "Return, equity"
+msgstr "収益率、株式"
+
+msgid "Return, macro"
+msgstr "収益率、マクロ"
+
+msgid "Return, multi-strategy"
+msgstr "収益率、マルチ"
 
 msgid "Returns"
 msgstr "リターン"
@@ -10034,6 +10097,12 @@ msgstr "取引数"
 msgid "Transport and insurance"
 msgstr "輸送と保険"
 
+msgid "Treasuries not delivered"
+msgstr "未受渡しの米国債"
+
+msgid "Treasuries sold short"
+msgstr "米国債ショート"
+
 msgid "Treasury cash account"
 msgstr "財務省の手元資金"
 
@@ -10816,6 +10885,9 @@ msgstr "ようこそ"
 
 msgid "Went up"
 msgstr "上昇"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11781,11 +11853,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} 行の準備完了、{bad} 行が不正"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} のデータはまだありません。設定 → データプロバイダーに無料キーを入力すると、自動でダウンロードされます。"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} のデータはまだありません。自動でダウンロードされます。初回は数分かかります。"
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"

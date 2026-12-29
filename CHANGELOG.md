@@ -6,6 +6,13 @@
   elijas (acciones, monedas, tipos o datos económicos), todos en el mismo
   periodo. Hay plantillas de mercados, economía de EE. UU., España y el
   euro, y cripto; los gráficos se arrastran para ordenarlos.
+- **Fondos de cobertura y préstamos a un día**: cuánto tienen, cuánto deben
+  y cuánto ganan los grandes fondos de cobertura de EE. UU. cada trimestre
+  desde 2013; y los tipos y volúmenes diarios de los préstamos con bonos
+  como garantía (repo), los fondos monetarios y los bonos que no se
+  entregan a tiempo. De la Oficina de Investigación Financiera de EE. UU.,
+  sin clave. Están en *Macro* → Estados Unidos y en los gráficos
+  (`HFM:NET_ASSETS`, `STFM:DVP_RATE`).
 - **Avisos de empresas**: la campana de *Empresa* → Directivos te avisa
   cuando una empresa de EE. UU. publica un comunicado en la SEC o cuando
   sus directivos compran o venden acciones, dicho con palabras

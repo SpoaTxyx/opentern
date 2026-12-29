@@ -1430,6 +1430,12 @@ msgstr "Libro"
 msgid "Borders"
 msgstr "Bordes"
 
+msgid "Borrowed from brokers"
+msgstr "Deuda con brókeres"
+
+msgid "Borrowed in repo"
+msgstr "Deuda en repo"
+
 msgid "Bot token"
 msgstr "Token del bot"
 
@@ -4086,6 +4092,12 @@ msgstr "Fondos"
 msgid "Funds, daily change"
 msgstr "Fondos, variación diaria"
 
+msgid "Funds, in Treasuries"
+msgstr "Fondos, en deuda"
+
+msgid "Funds, lent in repo"
+msgstr "Fondos, en repo"
+
 msgid "Futures"
 msgstr "Futuros"
 
@@ -4207,6 +4219,9 @@ msgstr "Cuadrícula (todas las combinaciones)"
 msgid "Gross"
 msgstr "Bruto"
 
+msgid "Gross assets"
+msgstr "Activos brutos"
+
 msgid "Gross loss"
 msgstr "Pérdida bruta"
 
@@ -4284,6 +4299,9 @@ msgstr "Mapa de calor"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "Los scripts pesados ya no congelan la app"
+
+msgid "Hedge funds, by quarter"
+msgstr "Fondos de cobertura, por trimestre"
 
 msgid "Heikin Ashi"
 msgstr "Heikin Ashi"
@@ -5207,6 +5225,9 @@ msgstr "Formato de niveles"
 msgid "Leverage"
 msgstr "Apalancamiento"
 
+msgid "Leverage, ten largest"
+msgstr "Apalancamiento, top 10"
+
 msgid "Liabilities"
 msgstr "Pasivo"
 
@@ -5894,6 +5915,9 @@ msgstr "Dinero que entra y sale de cada ETF de Bitcoin y Ethereum, en su web"
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr "Dinero depositado en DeFi, stablecoins, y comisiones e ingresos de protocolos y cadenas, día a día"
 
+msgid "Money market funds"
+msgstr "Fondos monetarios"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr "Dinero captado por empresas y fondos privados de EE. UU.: quién, cuánto y de cuántos inversores"
 
@@ -6154,6 +6178,9 @@ msgstr "PyG neta (todas las pruebas)"
 
 msgid "Net Volume"
 msgstr "Volumen neto"
+
+msgid "Net assets"
+msgstr "Patrimonio neto"
 
 msgid "Net foreign position to GDP"
 msgstr "Posición exterior neta sobre el PIB"
@@ -8062,6 +8089,30 @@ msgstr "Reemplazar y reiniciar"
 msgid "Replay"
 msgstr "Repetición"
 
+msgid "Repo and money market funds"
+msgstr "Repo y fondos monetarios"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr "El repo, a diario; los fondos de cobertura, cada trimestre y con unos tres meses de retraso."
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "Tipo repo, DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "Tipo repo, GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "Tipo repo, tripartito"
+
+msgid "Repo volume, cleared"
+msgstr "Volumen repo, DVP"
+
+msgid "Repo volume, dealers"
+msgstr "Volumen repo, GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "Volumen repo, tripartito"
+
 msgid "Republic Day"
 msgstr "Día de la República"
 
@@ -8160,6 +8211,18 @@ msgstr "Rentabilidad sobre el patrimonio"
 
 msgid "Return on initial capital"
 msgstr "Rentabilidad sobre el capital inicial"
+
+msgid "Return, credit"
+msgstr "Rentabilidad, crédito"
+
+msgid "Return, equity"
+msgstr "Rentabilidad, bolsa"
+
+msgid "Return, macro"
+msgstr "Rentabilidad, macro"
+
+msgid "Return, multi-strategy"
+msgstr "Rentabilidad, multi"
 
 msgid "Returns"
 msgstr "Rentabilidades"
@@ -10034,6 +10097,12 @@ msgstr "Transacciones"
 msgid "Transport and insurance"
 msgstr "Transporte y seguro"
 
+msgid "Treasuries not delivered"
+msgstr "Bonos sin entregar"
+
+msgid "Treasuries sold short"
+msgstr "Deuda vendida en corto"
+
 msgid "Treasury cash account"
 msgstr "Caja del Tesoro"
 
@@ -10816,6 +10885,9 @@ msgstr "Bienvenido"
 
 msgid "Went up"
 msgstr "Subió"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr "Qué tienen, deben y ganan los fondos de cobertura de EE. UU.; préstamos a un día con bonos como garantía (repo), fondos monetarios y entregas fallidas"
 
 msgid "What a crypto wallet holds, by its address"
 msgstr "Qué contiene una cartera cripto, por su dirección"
@@ -11781,12 +11853,16 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} filas listas, {bad} líneas malas"
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} todavía no tiene datos. Se descarga solo cuando pones tu clave gratuita en Ajustes → Proveedores de datos."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
-msgstr "{shown} todavía no tiene datos guardados. La aplicación los descarga sola (FRED, BGeometrics, EIA y CryptoQuant necesitan tu clave gratuita en Ajustes → Proveedores de datos; BCE, Eurostat, Coin Metrics, DeFiLlama, Tesoro de EE. UU., CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD y FNG no necesitan ninguna)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} todavía no tiene datos. Se descarga solo; la primera vez tarda unos minutos."
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgstr "{shown} aún no tiene puntos: la transformación {0} se calcula en este ordenador a partir de {base_id} y necesita suficiente histórico guardado ({1}). La app descarga sola la serie de origen; si su fuente usa una clave gratuita, añádela en Ajustes → Proveedores de datos."
 
 msgid "{shown} of {total} sources"
 msgstr "{shown} de {total} fuentes"

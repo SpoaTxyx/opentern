@@ -1430,6 +1430,12 @@ msgstr "盘口"
 msgid "Borders"
 msgstr "边框"
 
+msgid "Borrowed from brokers"
+msgstr "向经纪商借款"
+
+msgid "Borrowed in repo"
+msgstr "回购借款"
+
 msgid "Bot token"
 msgstr "机器人令牌"
 
@@ -4086,6 +4092,12 @@ msgstr "基金"
 msgid "Funds, daily change"
 msgstr "基金，日变化"
 
+msgid "Funds, in Treasuries"
+msgstr "基金，持有美债"
+
+msgid "Funds, lent in repo"
+msgstr "基金，回购"
+
 msgid "Futures"
 msgstr "期货"
 
@@ -4207,6 +4219,9 @@ msgstr "网格（所有组合）"
 msgid "Gross"
 msgstr "毛利"
 
+msgid "Gross assets"
+msgstr "总资产"
+
 msgid "Gross loss"
 msgstr "总亏损"
 
@@ -4284,6 +4299,9 @@ msgstr "热力图"
 
 msgid "Heavy scripts don't freeze the app"
 msgstr "繁重的脚本不再卡住应用"
+
+msgid "Hedge funds, by quarter"
+msgstr "对冲基金，按季度"
 
 msgid "Heikin Ashi"
 msgstr "平均 K 线"
@@ -5207,6 +5225,9 @@ msgstr "价位格式"
 msgid "Leverage"
 msgstr "杠杆"
 
+msgid "Leverage, ten largest"
+msgstr "杠杆，前十大"
+
 msgid "Liabilities"
 msgstr "负债"
 
@@ -5894,6 +5915,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr "货币市场基金"
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6154,6 +6178,9 @@ msgstr "净盈亏（每次运行）"
 
 msgid "Net Volume"
 msgstr "净成交量"
+
+msgid "Net assets"
+msgstr "净资产"
 
 msgid "Net foreign position to GDP"
 msgstr "对外净头寸占GDP"
@@ -8062,6 +8089,30 @@ msgstr "替换并重启"
 msgid "Replay"
 msgstr "回放"
 
+msgid "Repo and money market funds"
+msgstr "回购与货币市场基金"
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr "回购利率，DVP"
+
+msgid "Repo rate, dealers (GCF)"
+msgstr "回购利率，GCF"
+
+msgid "Repo rate, tri-party"
+msgstr "回购利率，三方"
+
+msgid "Repo volume, cleared"
+msgstr "回购量，DVP"
+
+msgid "Repo volume, dealers"
+msgstr "回购量，GCF"
+
+msgid "Repo volume, tri-party"
+msgstr "回购量，三方"
+
 msgid "Republic Day"
 msgstr "共和国日"
 
@@ -8160,6 +8211,18 @@ msgstr "净资产收益率"
 
 msgid "Return on initial capital"
 msgstr "初始资金收益率"
+
+msgid "Return, credit"
+msgstr "回报，信贷"
+
+msgid "Return, equity"
+msgstr "回报，股票"
+
+msgid "Return, macro"
+msgstr "回报，宏观"
+
+msgid "Return, multi-strategy"
+msgstr "回报，多策略"
 
 msgid "Returns"
 msgstr "收益"
@@ -10034,6 +10097,12 @@ msgstr "交易数"
 msgid "Transport and insurance"
 msgstr "运输与保险"
 
+msgid "Treasuries not delivered"
+msgstr "未交割美债"
+
+msgid "Treasuries sold short"
+msgstr "做空美债"
+
 msgid "Treasury cash account"
 msgstr "财政部现金账户"
 
@@ -10816,6 +10885,9 @@ msgstr "你好"
 
 msgid "Went up"
 msgstr "上涨"
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
+msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
 msgstr ""
@@ -11781,11 +11853,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} 还没有数据。在 设置 → 数据提供商 中填写你的免费密钥后会自动下载。"
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} 还没有数据。会自动下载,首次需要几分钟。"
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"

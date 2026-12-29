@@ -25,6 +25,7 @@ use crate::imf;
 use crate::japan;
 use crate::nyfed;
 use crate::oecd;
+use crate::ofr;
 use crate::onchain;
 use crate::psd;
 use crate::risk;
@@ -438,6 +439,18 @@ fn provenance_depth(sym: &Symbol, depth: usize) -> Provenance {
                 japan::BOJ_LICENCE,
             ),
         },
+        "HFM" | "STFM" => match ofr::series(&sym.id) {
+            Some(s) => provenance(
+                ofr::SOURCE,
+                &format!("{} · {}", s.id, s.code),
+                Delay::Scheduled,
+                s.units,
+                s.frequency,
+                "not seasonally adjusted",
+                s.monitor.licence(),
+            ),
+            None => provenance(ofr::SOURCE, &sym.id, Delay::Scheduled, "", "", "", ""),
+        },
         "PSD" => provenance(
             psd::SOURCE,
             &sym.id,
@@ -702,7 +715,7 @@ fn yahoo(sym: &Symbol) -> Provenance {
 const LOCAL_SERIES: &[&str] = &[
     "FRED", "ECB", "ESTAT", "INE", "BDE", "CM", "BGEO", "LLAMA", "BW", "EIA", "UST", "FD", "IMF", "CQ", "COT", "BIS",
     "DERIBIT", "FHFA", "MIVAU", "OFR", "GPR", "EPU", "BOE", "BOC", "BLS", "OECD", "WB", "FNG", "FF", "GTP", "BOJ",
-    "JGB", "PSD",
+    "JGB", "PSD", "HFM", "STFM",
 ];
 
 /// Whether a symbol's points come from the local history database.
@@ -1047,6 +1060,20 @@ pub fn bls_catalog() -> Vec<Instrument> {
         .collect()
 }
 
+/// Hedge funds (`HFM:NET_ASSETS`) and US short-term funding
+/// (`STFM:DVP_RATE`), for search, charts and ratio legs.
+pub fn ofr_catalog() -> Vec<Instrument> {
+    ofr::CATALOG
+        .iter()
+        .map(|s| Instrument {
+            id: s.id.into(),
+            name: s.name.into(),
+            kind: InstrumentKind::MacroSeries,
+            provenance: provenance_for(&Symbol::bare(s.id)),
+        })
+        .collect()
+}
+
 /// The world's harvests (`PSD:WHEAT_STOCKS_USE`), for search, charts
 /// and ratio legs.
 pub fn psd_catalog() -> Vec<Instrument> {
@@ -1180,6 +1207,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
         .chain(growthepie_catalog())
         .chain(japan_catalog())
         .chain(psd_catalog())
+        .chain(ofr_catalog())
         .chain(housing_catalog());
     let mut out = Vec::new();
     for base in bases {
@@ -1195,6 +1223,7 @@ pub fn transform_catalog() -> Vec<Instrument> {
             // What a network keeps can go below zero.
             || (base.id.starts_with("GTP:") && base.id.ends_with("_PROFIT"))
             || base.id.starts_with("OFR:")
+            || (base.id.starts_with("HFM:") && base.id.ends_with("_RETURN"))
             || base.id.ends_with("_YOY")
             || base.id == "BLS:PRODUCTIVITY"
             || base.id.starts_with("BIS:GAP_");
@@ -1485,6 +1514,7 @@ mod tests {
             .chain(growthepie_catalog())
             .chain(japan_catalog())
             .chain(psd_catalog())
+            .chain(ofr_catalog())
             .chain(housing_catalog())
             .chain(transform_catalog());
         for i in all {

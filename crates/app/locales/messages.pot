@@ -1430,6 +1430,12 @@ msgstr ""
 msgid "Borders"
 msgstr ""
 
+msgid "Borrowed from brokers"
+msgstr ""
+
+msgid "Borrowed in repo"
+msgstr ""
+
 msgid "Bot token"
 msgstr ""
 
@@ -4086,6 +4092,12 @@ msgstr ""
 msgid "Funds, daily change"
 msgstr ""
 
+msgid "Funds, in Treasuries"
+msgstr ""
+
+msgid "Funds, lent in repo"
+msgstr ""
+
 msgid "Futures"
 msgstr ""
 
@@ -4207,6 +4219,9 @@ msgstr ""
 msgid "Gross"
 msgstr ""
 
+msgid "Gross assets"
+msgstr ""
+
 msgid "Gross loss"
 msgstr ""
 
@@ -4283,6 +4298,9 @@ msgid "Heatmap"
 msgstr ""
 
 msgid "Heavy scripts don't freeze the app"
+msgstr ""
+
+msgid "Hedge funds, by quarter"
 msgstr ""
 
 msgid "Heikin Ashi"
@@ -5207,6 +5225,9 @@ msgstr ""
 msgid "Leverage"
 msgstr ""
 
+msgid "Leverage, ten largest"
+msgstr ""
+
 msgid "Liabilities"
 msgstr ""
 
@@ -5894,6 +5915,9 @@ msgstr ""
 msgid "Money held in DeFi, stablecoins, and the fees and revenue of protocols and chains, day by day"
 msgstr ""
 
+msgid "Money market funds"
+msgstr ""
+
 msgid "Money raised by private US companies and funds: who, how much and from how many investors"
 msgstr ""
 
@@ -6153,6 +6177,9 @@ msgid "Net P&L (every run)"
 msgstr ""
 
 msgid "Net Volume"
+msgstr ""
+
+msgid "Net assets"
 msgstr ""
 
 msgid "Net foreign position to GDP"
@@ -8062,6 +8089,30 @@ msgstr ""
 msgid "Replay"
 msgstr ""
 
+msgid "Repo and money market funds"
+msgstr ""
+
+msgid "Repo daily; hedge funds each quarter, some three months late."
+msgstr ""
+
+msgid "Repo rate, cleared (DVP)"
+msgstr ""
+
+msgid "Repo rate, dealers (GCF)"
+msgstr ""
+
+msgid "Repo rate, tri-party"
+msgstr ""
+
+msgid "Repo volume, cleared"
+msgstr ""
+
+msgid "Repo volume, dealers"
+msgstr ""
+
+msgid "Repo volume, tri-party"
+msgstr ""
+
 msgid "Republic Day"
 msgstr ""
 
@@ -8159,6 +8210,18 @@ msgid "Return on equity"
 msgstr ""
 
 msgid "Return on initial capital"
+msgstr ""
+
+msgid "Return, credit"
+msgstr ""
+
+msgid "Return, equity"
+msgstr ""
+
+msgid "Return, macro"
+msgstr ""
+
+msgid "Return, multi-strategy"
 msgstr ""
 
 msgid "Returns"
@@ -10034,6 +10097,12 @@ msgstr ""
 msgid "Transport and insurance"
 msgstr ""
 
+msgid "Treasuries not delivered"
+msgstr ""
+
+msgid "Treasuries sold short"
+msgstr ""
+
 msgid "Treasury cash account"
 msgstr ""
 
@@ -10815,6 +10884,9 @@ msgid "Welcome"
 msgstr ""
 
 msgid "Went up"
+msgstr ""
+
+msgid "What US hedge funds own, owe and earn; overnight loans against bonds (repo), money market funds and failed deliveries"
 msgstr ""
 
 msgid "What a crypto wallet holds, by its address"
@@ -11781,11 +11853,15 @@ msgid "{rows} rows ready, {bad} bad lines"
 msgstr ""
 
 #, message
-msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD and FNG need none)."
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr ""
+
+#, message
+msgid "{shown} has no points yet: the {0} transformation is derived locally from {base_id} and needs enough stored history ({1}). The app downloads the origin series by itself; if its source uses a free key, add it in Settings → Data providers."
 msgstr ""
 
 msgid "{shown} of {total} sources"
