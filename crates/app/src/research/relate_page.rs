@@ -613,7 +613,10 @@ pub(super) fn title(ui: &Ui, t: &Theme, r: Rect, s: &str) {
 /// differences, and those are percent points or plain numbers.
 pub(super) fn moved_text(v: f64, share: bool) -> String {
     let v = if share { v * 100.0 } else { v };
-    let s = if v.abs() >= 1000.0 {
+    let s = if share && v.abs() >= 1000.0 {
+        // "1,090%", not "1.09K%".
+        crate::format::grouped(v, 0)
+    } else if v.abs() >= 1000.0 {
         crate::format::compact(v)
     } else if v.abs() >= 10.0 || v == 0.0 {
         format!("{v:.0}")
