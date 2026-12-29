@@ -158,6 +158,29 @@ impl World {
     pub fn row(&self, id: &str) -> Option<&Row> {
         self.rows.iter().find(|r| r.symbol.id == id)
     }
+
+    /// Fills what didn't come this time (one source busy, the other not)
+    /// with the board before, and takes that one's time, so an older price
+    /// never passes for a new one. Not from a board over a day old. Whether
+    /// anything was filled.
+    pub fn fill_from(&mut self, before: &World) -> bool {
+        if before.demo != self.demo || self.at - before.at > 86_400_000 {
+            return false;
+        }
+        let gone: Vec<Row> = before
+            .rows
+            .iter()
+            .filter(|r| self.row(&r.symbol.id).is_none())
+            .cloned()
+            .collect();
+        if gone.is_empty() {
+            return false;
+        }
+        self.rows.extend(gone);
+        self.rows.sort_by_key(|r| LIST.iter().position(|x| x.1 == r.symbol.id));
+        self.at = before.at;
+        true
+    }
 }
 
 /// Where the last price sits between a year's lowest and highest close,
