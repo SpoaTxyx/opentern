@@ -276,6 +276,8 @@ static GPR: Service = Service::new("Geopolitical Risk Index", 1_000);
 static EPU: Service = Service::new("Economic Policy Uncertainty", 1_000);
 /// No published limit; asked a few times a day at most.
 static FEAR_GREED: Service = Service::new("Alternative.me", 1_000);
+/// No published limit; eight requests a month are used.
+static WORLD_BANK: Service = Service::new("World Bank", 1_000);
 /// 60 downloads an hour; one every three days is used.
 static OECD: Service = Service::new("OECD", 1_000);
 /// 25 requests a day per connection without a key; one or two are used.
@@ -350,6 +352,7 @@ pub(crate) fn service(url: &str) -> &'static Service {
         "www.deribit.com" => &DERIBIT,
         "api.bls.gov" => &BLS,
         "sdmx.oecd.org" => &OECD,
+        "api.worldbank.org" => &WORLD_BANK,
         "api.alternative.me" => &FEAR_GREED,
         "www.bankofengland.co.uk" => &BOE,
         "www.bankofcanada.ca" => &BOC,

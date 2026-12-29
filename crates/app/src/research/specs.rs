@@ -503,6 +503,20 @@ const WORLD: &[Group] = &[
         ],
     },
     Group {
+        name: nt!("Stock market to GDP"),
+        rows: &[
+            pct("WB:WORLD_MARKET_CAP", nt!("World")),
+            pct("WB:US_MARKET_CAP", nt!("United States")),
+            pct("WB:CN_MARKET_CAP", nt!("China")),
+            pct("WB:JP_MARKET_CAP", nt!("Japan")),
+            pct("WB:DE_MARKET_CAP", nt!("Germany")),
+            pct("WB:ES_MARKET_CAP", nt!("Spain")),
+            pct("WB:CA_MARKET_CAP", nt!("Canada")),
+            pct("WB:KR_MARKET_CAP", nt!("South Korea")),
+            pct("WB:IN_MARKET_CAP", nt!("India")),
+        ],
+    },
+    Group {
         name: nt!("Risk and uncertainty"),
         rows: &[
             num("OFR:FSI", nt!("Financial stress (OFR)"), 2),

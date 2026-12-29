@@ -74,6 +74,7 @@ pub mod treasury;
 pub mod twelvedata;
 pub mod upstox;
 pub mod world;
+pub mod world_bank;
 pub mod yahoo;
 
 pub use creds::Credentials;
