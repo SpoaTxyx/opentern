@@ -369,6 +369,11 @@ fn texts() -> Texts {
     ] {
         add(&mut all, m, true);
     }
+    for s in opentern_data::sources::CATALOG {
+        for text in [s.gives, s.cost, s.limits, s.licence] {
+            add(&mut all, text, false);
+        }
+    }
     // Built-in indicators (the bundled Pine ones too).
     for b in crate::sources::BUNDLED {
         add(&mut all, b.name, false);
@@ -564,6 +569,12 @@ fn holes(s: &str) -> Vec<&str> {
 
 #[test]
 fn every_translation_keeps_its_holes_and_lines() {
+    // The data providers' own texts are kept in English and Spanish: every
+    // one in Spanish, in English for the other languages (not counted there).
+    let providers: HashSet<&str> = opentern_data::sources::CATALOG
+        .iter()
+        .flat_map(|s| [s.gives, s.cost, s.limits, s.licence])
+        .collect();
     for l in Lang::ALL.into_iter().skip(1) {
         let es = entries(l.source());
         let mut seen = HashSet::new();
@@ -582,8 +593,13 @@ fn every_translation_keeps_its_holes_and_lines() {
             );
         }
         // Abbreviations and names stay as they are; a page of English doesn't.
-        let done = es.iter().filter(|e| !e.text.is_empty()).count();
-        assert!(done * 100 >= es.len() * 90, "{}: {done} of {}", l.code(), es.len());
+        let (own, rest): (Vec<_>, Vec<_>) = es.iter().partition(|e| providers.contains(e.key));
+        let done = rest.iter().filter(|e| !e.text.is_empty()).count();
+        assert!(done * 100 >= rest.len() * 90, "{}: {done} of {}", l.code(), rest.len());
+        if l.code() == "es" {
+            let missing: Vec<_> = own.iter().filter(|e| e.text.is_empty()).map(|e| e.key).collect();
+            assert!(missing.is_empty(), "providers' texts without Spanish: {missing:?}");
+        }
     }
 }
 

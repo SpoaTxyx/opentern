@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+- **Mercados y proveedores, en lenguaje llano**: cada ficha dice
+  en una línea qué da, y debajo cuánto cuesta, su límite y su
+  licencia, todo en español y sin códigos internos. El buscador de
+  fuentes entiende esas mismas palabras. *Opciones* y *Derivados*
+  abren el tablero donde están sus datos.
+
 - **Las ventanas que no caben van a «Más»**: con la ventana
   estrecha, las de la segunda fila que no caben enteras se
   abren desde ese botón, y la que está abierta siempre se ve.
