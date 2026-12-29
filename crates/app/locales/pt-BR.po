@@ -1867,9 +1867,6 @@ msgstr "A conexão caiu, tentando de novo"
 msgid "Connection refused"
 msgstr "Conexão recusada"
 
-msgid "Connections and keys"
-msgstr "Conexões e chaves"
-
 msgid "Connors RSI"
 msgstr "RSI de Connors"
 
@@ -2296,9 +2293,6 @@ msgstr "Ciano"
 msgid "Cyan list"
 msgstr "Lista ciano"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "Base de ciclo dos EUA, Espanha e zona do euro, com procedência"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2337,9 +2331,6 @@ msgstr "Tracejada"
 
 msgid "Data"
 msgstr "Dados"
-
-msgid "Data calendar"
-msgstr "Calendário de dados"
 
 msgid "Data modification"
 msgstr "Modificação de dados"
@@ -3486,6 +3477,9 @@ msgstr "HORAS"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "Semestres"
+
 msgid "Halifax"
 msgstr "Halifax"
 
@@ -4614,12 +4608,6 @@ msgstr "MVRV, detentores de curto prazo"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Macro e ciclo"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Macro e ciclo, calendário de dados e fundamentos de empresas"
-
 #, message
 msgid "Made {name}."
 msgstr "{name} criada."
@@ -4932,9 +4920,6 @@ msgstr "Índice de fluxo de dinheiro"
 
 msgid "Money and credit"
 msgstr "Moeda e crédito"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "Dinheiro captado por empresas e fundos privados nos EUA, conforme declarado à SEC"
 
 msgid "Monte Carlo"
 msgstr "Monte Carlo"
@@ -6254,9 +6239,6 @@ msgstr "Tendência preço-volume"
 msgid "Price alerts on the price scale"
 msgstr "Alertas de preço na régua de preço"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Alertas de preço e de dados, também no seu celular"
-
 msgid "Price cache"
 msgstr "Cache de preços"
 
@@ -6981,9 +6963,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ESCALA"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "Relatórios SEC de empresas dos EUA: resultados, balanço e índices"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: preços de todas as bolsas dos EUA, não só IEX"
 
@@ -7208,8 +7187,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "Busque uma empresa listada nos EUA"
+msgid "Search for a company listed in the US or Spain"
+msgstr "Busque uma empresa listada nos EUA ou na Espanha"
 
 msgid "Search headlines"
 msgstr "Buscar manchetes"
@@ -7243,9 +7222,6 @@ msgstr "Segundos"
 
 msgid "Secret key"
 msgstr "Chave secreta"
-
-msgid "Sections"
-msgstr "Seções"
 
 msgid "Sectors"
 msgstr "Setores"
@@ -7435,9 +7411,6 @@ msgstr "Posição vendida"
 
 msgid "Short {0}"
 msgstr "Vendido {0}"
-
-msgid "Shortcuts"
-msgstr "Atalhos"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Atalhos desenham no ponteiro"
@@ -7662,6 +7635,9 @@ msgstr "Fonte"
 
 msgid "Source code"
 msgstr "Código-fonte"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "Fonte: CNMV, relatórios semestrais da própria empresa. Num banco, a receita é a margem bruta; numa seguradora, os prêmios ganhos."
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8134,6 +8110,14 @@ msgstr "São {combos} combinações, mais que as {MAX_GRID} da grade. Reduza as 
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "O + ao lado do indicador adiciona outro, até 15, cada um com sua coluna e suas configurações. Pesquise na lista e oculte as colunas que não precisar."
 
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "A CNMV não tem contas de {0}."
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "Não é possível ler o relatório da CNMV."
+
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "O Calendário lista decisões de juros, inflação, emprego e PIB ao lado dos feriados de mercado, com uma contagem regressiva até o próximo. Escolha seus mercados no canto superior direito."
 
@@ -8424,6 +8408,9 @@ msgstr "Amanhã"
 
 msgid "Tone"
 msgstr "Toque"
+
+msgid "Tools"
+msgstr "Ferramentas"
 
 msgid "Top"
 msgstr "Superior"
@@ -8842,9 +8829,6 @@ msgstr "Período UpDown"
 msgid "Upcoming"
 msgstr "Próximos"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Próximas divulgações de dados dos EUA do FRED, ao lado da faixa macro"
-
 msgid "Update available"
 msgstr "Atualização disponível"
 
@@ -9208,9 +9192,6 @@ msgstr "O que você negocia?"
 msgid "What fired opens its chart"
 msgstr "O alerta disparado abre seu gráfico"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "O que está conectado, quando sincronizou por último, e suas chaves só neste PC"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "O que sai deste computador: apenas a regra mínima de cada alerta móvel coberto (ativo ou série, condição, nível e horários), o canal ntfy, a última leitura pública de uma série e, para um evento programado, seu título público, sua fonte, seu fuso horário e as próximas datas. A Cloudflare saberá quais ativos e níveis você acompanha. Ela nunca recebe sua carteira, saldos, endereços, chaves de provedores (a chave do FRED nunca sai), tamanho de posição, nomes de alertas ou mensagens. O segredo é criado neste computador e guardado no seu chaveiro; nunca o cole em um chat."
 
@@ -9470,9 +9451,6 @@ msgstr "Seu e-mail"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Seu estilo de gráfico padrão. Vale para todos os gráficos do app"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Seu layout e símbolo ativo, como você os deixou"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10022,9 +10000,6 @@ msgstr "{n}{plus} anos"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} testes de {combos} combinações nas {n} barras do gráfico."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} de {total} portas abertas"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} linhas prontas, {bad} linhas ruins"

@@ -228,7 +228,7 @@ struct TRow {
 }
 
 /// What a click on the page opens.
-enum Go {
+pub(crate) enum Go {
     Symbol(Symbol),
     Sector(String),
     Table(bool),
@@ -1208,7 +1208,27 @@ impl App {
         Some(d)
     }
 
-    fn front_go(&mut self, go: Go) {
+    /// The first of the summary's prices in one row, for Home.
+    pub(crate) fn price_tiles(&mut self, ui: &mut Ui, t: &Theme) -> Option<Go> {
+        self.front.drawn.clear();
+        let (gap, h) = (8.0, 74.0);
+        let width = ui.available_width();
+        let n = ((width / 140.0) as usize).clamp(2, TILES.len());
+        let (all, _) = ui.allocate_exact_size(vec2(width, h), Sense::hover());
+        let world = self.front.world.clone();
+        let wd = (width - gap * (n as f32 - 1.0)) / n as f32;
+        let mut go = None;
+        for (k, id) in TILES.iter().take(n).enumerate() {
+            let r = Rect::from_min_size(all.min + vec2(k as f32 * (wd + gap), 0.0), vec2(wd, h));
+            let row = world.as_ref().and_then(|x| x.row(id));
+            if self.tile(ui, t, r, id, row, Period::Day) {
+                go = row.map(|x| Go::Symbol(x.symbol.clone()));
+            }
+        }
+        go
+    }
+
+    pub(crate) fn front_go(&mut self, go: Go) {
         use crate::research::Page;
         match go {
             Go::Symbol(s) => self.open_symbol_synced(s),
@@ -1239,7 +1259,7 @@ impl App {
     }
 
     /// Where the prices came from and when, at the right of a header.
-    fn world_stamp(&self, ui: &mut Ui, t: &Theme) {
+    pub(crate) fn world_stamp(&self, ui: &mut Ui, t: &Theme) {
         let f = &self.front;
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.spacing_mut().item_spacing.x = 6.0;

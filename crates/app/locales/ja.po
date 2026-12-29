@@ -1867,9 +1867,6 @@ msgstr "接続が切れました。もう一度試しています"
 msgid "Connection refused"
 msgstr "接続が拒否されました"
 
-msgid "Connections and keys"
-msgstr "接続とキー"
-
 msgid "Connors RSI"
 msgstr "コナーズRSI"
 
@@ -2296,9 +2293,6 @@ msgstr "シアン"
 msgid "Cyan list"
 msgstr "シアンのリスト"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "米国・スペイン・ユーロエリアのサイクルデータベース（出所付き）"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2337,9 +2331,6 @@ msgstr "破線"
 
 msgid "Data"
 msgstr "データ"
-
-msgid "Data calendar"
-msgstr "データカレンダー"
 
 msgid "Data modification"
 msgstr "データの調整"
@@ -3486,6 +3477,9 @@ msgstr "時間"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "半期"
+
 msgid "Halifax"
 msgstr "ハリファックス"
 
@@ -4614,12 +4608,6 @@ msgstr "MVRV、短期保有者"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "マクロとサイクル"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "マクロとサイクル、データカレンダー、企業ファンダメンタルズ"
-
 #, message
 msgid "Made {name}."
 msgstr "{name}を作成しました。"
@@ -4932,9 +4920,6 @@ msgstr "マネーフローインデックス"
 
 msgid "Money and credit"
 msgstr "通貨と信用"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "米国の非公開企業とファンドの調達額（SECへの届出）"
 
 msgid "Monte Carlo"
 msgstr "モンテカルロ"
@@ -6254,9 +6239,6 @@ msgstr "価格出来高トレンド"
 msgid "Price alerts on the price scale"
 msgstr "価格スケールに価格アラート"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "価格とデータのアラート、スマホにも"
-
 msgid "Price cache"
 msgstr "価格キャッシュ"
 
@@ -6981,9 +6963,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "スケール"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "米国企業のSEC報告書：損益・バランスシート・比率"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: IEXだけでなく全米取引所の価格"
 
@@ -7208,8 +7187,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "米国上場の企業を検索"
+msgid "Search for a company listed in the US or Spain"
+msgstr "米国またはスペイン上場の企業を検索"
 
 msgid "Search headlines"
 msgstr "見出しを検索"
@@ -7243,9 +7222,6 @@ msgstr "秒"
 
 msgid "Secret key"
 msgstr "シークレットキー"
-
-msgid "Sections"
-msgstr "セクション"
 
 msgid "Sectors"
 msgstr "セクター"
@@ -7435,9 +7411,6 @@ msgstr "売りポジション"
 
 msgid "Short {0}"
 msgstr "ショート {0}"
-
-msgid "Shortcuts"
-msgstr "ショートカット"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "ショートカットはポインターの位置に描画"
@@ -7662,6 +7635,9 @@ msgstr "ソース"
 
 msgid "Source code"
 msgstr "ソースコード"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "出典: CNMV、企業自身の半期報告書。銀行の売上高は総収益、保険会社は保険料収入です。"
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8134,6 +8110,14 @@ msgstr "{combos}通りで、グリッドの上限{MAX_GRID}を超えています
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "インジケーターの横の + で追加できます(最大15個)。それぞれに列と設定があります。リストを検索し、不要な列は非表示にできます。"
 
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "CNMV に {0} の決算はありません。"
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "CNMV の報告書を読み取れません。"
+
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "カレンダーに政策金利発表、インフレ、雇用、GDP の発表が市場の休場日と並んで表示され、次の発表までのカウントダウンも出ます。右上で市場を選べます。"
 
@@ -8161,7 +8145,7 @@ msgstr "SECの応答に決算がありません。"
 
 #, message
 msgid "The SEC asks for a contact email before it answers."
-msgstr "SECは応答の前に連絡先メールアドレスを求めています。"
+msgstr "SECは応答の前にメールアドレスを求めています。"
 
 #, message
 msgid "The SEC has no accounts for {0}."
@@ -8424,6 +8408,9 @@ msgstr "明日"
 
 msgid "Tone"
 msgstr "トーン"
+
+msgid "Tools"
+msgstr "ツール"
 
 msgid "Top"
 msgstr "上"
@@ -8842,9 +8829,6 @@ msgstr "UpDown 期間"
 msgid "Upcoming"
 msgstr "今後の予定"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "FREDの今後の米国データ発表、マクロ帯の隣に"
-
 msgid "Update available"
 msgstr "更新があります"
 
@@ -9208,9 +9192,6 @@ msgstr "何を取引しますか?"
 msgid "What fired opens its chart"
 msgstr "発動したアラートからチャートへ"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "接続、最終同期時刻、キーはこのPCのみ"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "このコンピューターから出るもの: 対象のモバイルアラートの最小限のルール（資産または系列、条件、レベル、タイミング）、ntfyチャンネル、系列の最新の公開値、そして予定されたイベントについてはその公開タイトル、出典、あなたのタイムゾーン、今後の日付のみです。Cloudflareは、あなたが監視している資産とレベルを知ることになります。ポートフォリオ、残高、アドレス、プロバイダーのキー（FREDキーは決して出ません）、ポジションサイズ、アラート名、メッセージを受け取ることは決してありません。シークレットはこのコンピューターで作成され、キーチェーンに保管されます。チャットに貼り付けないでください。"
 
@@ -9470,9 +9451,6 @@ msgstr "メールアドレス"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "レイアウトとアクティブシンボル、残したままに"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10022,9 +10000,6 @@ msgstr "{n}{plus}年"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
-
-msgid "{ready} of {total} doors open"
-msgstr "{total}件中{ready}件が開いています"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} 行の準備完了、{bad} 行が不正"

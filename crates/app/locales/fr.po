@@ -1867,9 +1867,6 @@ msgstr "Connexion coupée, nouvelle tentative"
 msgid "Connection refused"
 msgstr "Connexion refusée"
 
-msgid "Connections and keys"
-msgstr "Connexions et clés"
-
 msgid "Connors RSI"
 msgstr "RSI de Connors"
 
@@ -2296,9 +2293,6 @@ msgstr "Cyan"
 msgid "Cyan list"
 msgstr "Liste cyan"
 
-msgid "Cycle database for the US, Spain and the euro area, with provenance"
-msgstr "Base de cycle pour les États-Unis, l'Espagne et la zone euro, avec provenance"
-
 msgid "C|ohlc"
 msgstr ""
 
@@ -2337,9 +2331,6 @@ msgstr "Tirets"
 
 msgid "Data"
 msgstr "Données"
-
-msgid "Data calendar"
-msgstr "Calendrier des données"
 
 msgid "Data modification"
 msgstr "Modification des données"
@@ -3486,6 +3477,9 @@ msgstr "HEURES"
 msgid "HV"
 msgstr ""
 
+msgid "Half-years"
+msgstr "Semestres"
+
 msgid "Halifax"
 msgstr "Halifax"
 
@@ -4614,12 +4608,6 @@ msgstr "MVRV, détenteurs de court terme"
 msgid "Macro"
 msgstr ""
 
-msgid "Macro and cycle"
-msgstr "Macro et cycle"
-
-msgid "Macro and cycle, the data calendar and company fundamentals"
-msgstr "Macro et cycle, calendrier des données et fondamentaux des entreprises"
-
 #, message
 msgid "Made {name}."
 msgstr "{name} créé."
@@ -4932,9 +4920,6 @@ msgstr "Money Flow Index"
 
 msgid "Money and credit"
 msgstr "Monnaie et crédit"
-
-msgid "Money raised by private companies and funds in the US, as filed with the SEC"
-msgstr "Fonds levés par des entreprises et fonds privés aux États-Unis, tels que déclarés à la SEC"
 
 msgid "Monte Carlo"
 msgstr "Monte-Carlo"
@@ -6254,9 +6239,6 @@ msgstr "Price Volume Trend"
 msgid "Price alerts on the price scale"
 msgstr "Alertes de prix sur l'échelle de prix"
 
-msgid "Price and data alerts, also to your phone"
-msgstr "Alertes de prix et de données, aussi sur votre téléphone"
-
 msgid "Price cache"
 msgstr "Cache des prix"
 
@@ -6981,9 +6963,6 @@ msgstr ""
 msgid "SCALE"
 msgstr "ÉCHELLE"
 
-msgid "SEC filings for US companies: income, balance sheet and ratios"
-msgstr "Rapports SEC des entreprises américaines : résultats, bilan et ratios"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP : prix de toutes les bourses américaines, pas seulement IEX"
 
@@ -7208,8 +7187,8 @@ msgstr ""
 msgid "Search (1 credit)"
 msgstr ""
 
-msgid "Search for a company listed in the US"
-msgstr "Cherchez une entreprise cotée aux États-Unis"
+msgid "Search for a company listed in the US or Spain"
+msgstr "Cherchez une entreprise cotée aux États-Unis ou en Espagne"
 
 msgid "Search headlines"
 msgstr "Chercher dans les titres"
@@ -7243,9 +7222,6 @@ msgstr "Secondes"
 
 msgid "Secret key"
 msgstr "Clé secrète"
-
-msgid "Sections"
-msgstr "Sections"
 
 msgid "Sectors"
 msgstr "Secteurs"
@@ -7435,9 +7411,6 @@ msgstr "Position courte"
 
 msgid "Short {0}"
 msgstr "Court {0}"
-
-msgid "Shortcuts"
-msgstr "Raccourcis"
 
 msgid "Shortcuts draw at the pointer"
 msgstr "Les raccourcis dessinent au pointeur"
@@ -7662,6 +7635,9 @@ msgstr "Source"
 
 msgid "Source code"
 msgstr "Code source"
+
+msgid "Source: CNMV, the company's own half-yearly reports. For a bank, revenue is its gross income; for an insurer, its earned premiums."
+msgstr "Source : CNMV, les rapports semestriels de l'entreprise. Pour une banque, le chiffre d'affaires est son produit brut ; pour un assureur, ses primes acquises."
 
 msgid "Source: DexScreener · live snapshot fetched at {time} · not stored"
 msgstr ""
@@ -8134,6 +8110,14 @@ msgstr "Cela fait {combos} combinaisons, plus que les {MAX_GRID} de la grille. R
 msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
 msgstr "Le + à côté de l'indicateur en ajoute un autre, jusqu'à 15, chacun avec sa colonne et ses réglages. Cherchez dans la liste et masquez les colonnes inutiles."
 
+#, message
+msgid "The CNMV has no accounts for {0}."
+msgstr "La CNMV n'a pas de comptes pour {0}."
+
+#, message
+msgid "The CNMV's report can't be read."
+msgstr "Le rapport de la CNMV est illisible."
+
 msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
 msgstr "Le Calendrier liste les décisions de taux, l'inflation, l'emploi et le PIB à côté des jours fériés des marchés, avec un compte à rebours jusqu'à la prochaine publication. Choisissez vos marchés en haut à droite."
 
@@ -8424,6 +8408,9 @@ msgstr "Demain"
 
 msgid "Tone"
 msgstr "Tonalité"
+
+msgid "Tools"
+msgstr "Outils"
 
 msgid "Top"
 msgstr "Haut"
@@ -8842,9 +8829,6 @@ msgstr "Longueur UpDown"
 msgid "Upcoming"
 msgstr "À venir"
 
-msgid "Upcoming US data releases from FRED, beside the macro strip"
-msgstr "Prochaines publications de données américaines de FRED, près de la bande macro"
-
 msgid "Update available"
 msgstr "Mise à jour disponible"
 
@@ -9208,9 +9192,6 @@ msgstr "Que négociez-vous ?"
 msgid "What fired opens its chart"
 msgstr "Une alerte déclenchée ouvre son graphique"
 
-msgid "What is connected, when it last synced, and your keys on this PC only"
-msgstr "Ce qui est connecté, sa dernière synchronisation, et vos clés sur ce PC seulement"
-
 msgid "What leaves this computer: only the minimal rule of each covered mobile alert (asset or series, condition, level and timing), the ntfy channel, a series' last public reading, and for a scheduled event its public title, source, your timezone and the next occurrence dates. Cloudflare will know which assets and levels you watch. It never receives your portfolio, balances, addresses, provider keys (the FRED key never leaves), position size, alert names or messages. The secret is made on this computer and kept in your keychain; never paste it in a chat."
 msgstr "Ce qui quitte cet ordinateur : seulement la règle minimale de chaque alerte mobile couverte (actif ou série, condition, niveau et horaires), le canal ntfy, la dernière lecture publique d'une série et, pour un événement programmé, son titre public, sa source, votre fuseau horaire et les prochaines dates. Cloudflare saura quels actifs et niveaux vous surveillez. Il ne reçoit jamais votre portefeuille, vos soldes, vos adresses, vos clés de fournisseurs (la clé FRED ne part jamais), la taille de vos positions, les noms d'alertes ni vos messages. Le secret est créé sur cet ordinateur et gardé dans votre trousseau ; ne le collez jamais dans un chat."
 
@@ -9470,9 +9451,6 @@ msgstr "Votre e-mail"
 
 msgid "Your go-to chart style. It applies to all charts across the app"
 msgstr "Votre style de graphique habituel. Il s’applique à tous les graphiques de l’app"
-
-msgid "Your layout and active symbol, as you left them"
-msgstr "Votre disposition et votre symbole actif, comme vous les avez laissés"
 
 msgid "Your own index and ratios"
 msgstr ""
@@ -10022,9 +10000,6 @@ msgstr "{n}{plus} ans"
 
 msgid "{p} runs of {combos} combinations on the chart's {n} bars."
 msgstr "{p} essais de {combos} combinaisons sur les {n} barres du graphique."
-
-msgid "{ready} of {total} doors open"
-msgstr "{ready} portes ouvertes sur {total}"
 
 msgid "{rows} rows ready, {bad} bad lines"
 msgstr "{rows} lignes prêtes, {bad} lignes incorrectes"
