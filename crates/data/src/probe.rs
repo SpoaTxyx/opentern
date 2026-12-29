@@ -18,6 +18,7 @@ use crate::check::{Keyed, Problem, problem};
 use crate::creds::Credentials;
 use crate::fred::Observation;
 use crate::history::{History, add_days, today_utc};
+use crate::official_news::{self, Outlet};
 use crate::provider::{Error, Provider, Result, now_ms};
 use crate::sources::{CATALOG, Source};
 
@@ -96,6 +97,8 @@ enum How {
 const DAILY: i64 = 10;
 const WEEKLY: i64 = 25;
 const MONTHLY: i64 = 130;
+/// Press releases: August goes by with few.
+const QUIET: i64 = 45;
 
 fn how(id: &str) -> Option<How> {
     Some(match id {
@@ -225,11 +228,15 @@ fn how(id: &str) -> Option<How> {
         "eurostat" => How::Ask(|_, _| europe("ESTAT:HICP_EA"), Some(MONTHLY)),
         "ine" => How::Ask(|_, _| europe("INE:CORE_CPI"), Some(MONTHLY)),
         "bde" => How::Ask(|_, _| europe("BDE:NPL"), Some(MONTHLY)),
+        "fed-news" => How::Ask(|_, _| headlines(Outlet::Fed), Some(QUIET)),
+        "ecb-news" => How::Ask(|_, _| headlines(Outlet::Ecb), Some(QUIET)),
+        "cnmv" => How::Ask(|_, _| headlines(Outlet::Cnmv), Some(QUIET)),
+        // Without the contact the company page asks for, the SEC may refuse.
         "sec" => How::Ask(
             |_, _| {
-                crate::sec::lookup("AAPL").map(|f| Got {
+                crate::sec::get("https://www.sec.gov/files/company_tickers_exchange.json", None).map(|v| Got {
                     latest: None,
-                    rows: [f.revenue, f.net_income, f.assets, f.equity].iter().flatten().count(),
+                    rows: crate::company::parse_list(&v).len(),
                 })
             },
             None,
@@ -240,6 +247,20 @@ fn how(id: &str) -> Option<How> {
 
 fn europe(id: &str) -> Result<Got> {
     first(crate::europe::CATALOG.iter().find(|s| s.id == id), crate::europe::fetch)
+}
+
+/// A publisher's press releases (the CNMV's company feeds are empty before
+/// the first notice of the day).
+fn headlines(outlet: Outlet) -> Result<Got> {
+    let mut feeds = official_news::FEEDS.iter();
+    let feed = feeds.find(|f| f.outlet == outlet && f.kind == official_news::Kind::Press);
+    let Some(feed) = feed else {
+        return Ok(Got::default());
+    };
+    official_news::fetch(feed).map(|v| Got {
+        latest: v.iter().map(|i| i.time).max().map(today_utc),
+        rows: v.len(),
+    })
 }
 
 fn first<S>(s: Option<&S>, fetch: impl Fn(&S) -> Result<Vec<Observation>>) -> Result<Got> {

@@ -49,6 +49,7 @@ impl Outlet {
 pub enum Kind {
     Press,
     Speech,
+    Interview,
     /// A listed company's inside information (it can move the price).
     Inside,
     /// A listed company's other relevant information.
@@ -56,12 +57,13 @@ pub enum Kind {
 }
 
 impl Kind {
-    const ALL: [Kind; 4] = [Kind::Press, Kind::Speech, Kind::Inside, Kind::Company];
+    const ALL: [Kind; 5] = [Kind::Press, Kind::Speech, Kind::Interview, Kind::Inside, Kind::Company];
 
     fn key(self) -> &'static str {
         match self {
             Kind::Press => "press",
             Kind::Speech => "speech",
+            Kind::Interview => "interview",
             Kind::Inside => "inside",
             Kind::Company => "company",
         }
@@ -231,6 +233,15 @@ fn web_link(s: &str) -> Option<String> {
     Some(format!("https://{}", rest.replacen("//", "/", 1)))
 }
 
+/// The ECB's feed mixes what it publishes; the address says which it is.
+fn kind_of(feed: &Feed, link: &str) -> Kind {
+    match feed.outlet {
+        Outlet::Ecb if link.contains("/press/key/") => Kind::Speech,
+        Outlet::Ecb if link.contains("/press/inter/") => Kind::Interview,
+        _ => feed.kind,
+    }
+}
+
 /// Reads one feed. `None` when it isn't a feed at all (an error page); a
 /// feed with nothing in it is an empty list.
 pub fn parse(xml: &str, feed: &Feed) -> Option<Vec<Item>> {
@@ -251,7 +262,7 @@ pub fn parse(xml: &str, feed: &Feed) -> Option<Vec<Item>> {
         let mut item = Item {
             key,
             outlet: feed.outlet,
-            kind: feed.kind,
+            kind: kind_of(feed, &link),
             who: String::new(),
             title,
             topic: String::new(),
@@ -446,6 +457,12 @@ mod tests {
         assert_eq!(v.len(), 1);
         assert_eq!(v[0].title, "A \u{201c}digital\u{201d} euro");
         assert_eq!(v[0].link, "https://www.ecb.europa.eu/press/a.en.html");
+        let ecb = feed(Outlet::Ecb, Kind::Press);
+        assert_eq!(
+            kind_of(ecb, "https://www.ecb.europa.eu/press/inter/date/x"),
+            Kind::Interview
+        );
+        assert_eq!(kind_of(ecb, "https://www.ecb.europa.eu/press/pr/date/x"), Kind::Press);
         assert_eq!(
             unescape("a &amp;lt; b & c &#x2019; &bogus; &#99999999;"),
             "a &lt; b & c \u{2019} &bogus; &#99999999;"

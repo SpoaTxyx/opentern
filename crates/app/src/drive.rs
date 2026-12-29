@@ -4865,6 +4865,50 @@ mod formula_tests {
         assert_eq!(d.app.panics, 0);
     }
 
+    #[test]
+    fn official_headlines_show_and_filter() {
+        use opentern_data::official_news::{Item, Kind, Outlet};
+        let mut d = Driver::new("official-news");
+        d.screen = vec2(1000.0, 640.0);
+        let now = opentern_data::provider_now_ms();
+        let item = |outlet, kind, title: &str, topic: &str| Item {
+            key: title.into(),
+            outlet,
+            kind,
+            who: if topic.is_empty() { "" } else { "EJEMPLO, S.A." }.into(),
+            title: title.into(),
+            topic: topic.into(),
+            link: "https://example.com".into(),
+            time: now,
+        };
+        let items = [
+            item(Outlet::Fed, Kind::Speech, "Opening remarks", ""),
+            item(Outlet::Cnmv, Kind::Inside, "Oferta de compra", "Ofertas"),
+            item(
+                Outlet::Cnmv,
+                Kind::Company,
+                "Recompra diaria",
+                "Programas de recompra de acciones",
+            ),
+        ];
+        let mut h = opentern_data::history::History::open_at(&d.app.history_path()).unwrap();
+        h.store_news(&items, now).unwrap();
+        drop(h);
+        d.app.open_research(crate::research::Page::News);
+        d.wait(|a| a.research.news.items.is_some());
+        let shows = |d: &mut Driver, s: &str| d.all_texts().iter().any(|(t, _)| t == s);
+        assert!(shows(&mut d, "Opening remarks") && shows(&mut d, "Inside information"));
+        assert!(!shows(&mut d, "Recompra diaria"), "buybacks are hidden until asked for");
+        let at = d.text_rects("CNMV")[0].center();
+        d.click(at);
+        assert_eq!(d.app.research.news.outlet, Some(Outlet::Cnmv));
+        assert!(!shows(&mut d, "Opening remarks"));
+        let at = d.text_rects("Buybacks")[0].center();
+        d.click(at);
+        assert!(shows(&mut d, "Recompra diaria"));
+        assert_eq!(d.app.panics, 0);
+    }
+
     fn second_row(d: &mut Driver, name: &str) -> Pos2 {
         let rows = crate::shell::SECTIONS_H..crate::shell::HEAD_H;
         d.text_rects(name)

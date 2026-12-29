@@ -2005,6 +2005,7 @@ fn official_news_feeds() {
         }
         assert!(f.kind == Kind::Inside || !v.is_empty(), "{}", f.url);
     }
+}
 
 /// Settings → Data providers → "Check every source", without keys: each
 /// source gets an outcome. Which ones answer depends on the network.

@@ -23,7 +23,7 @@ const WIDEST: f32 = 1100.0;
 /// How many headlines the page holds.
 const KEEP: usize = 1500;
 /// How often an open page looks for new ones, and until there are any.
-const CHECK: Duration = Duration::from_secs(60);
+const CHECK: Duration = Duration::from_secs(20);
 const CHECK_EMPTY: Duration = Duration::from_secs(4);
 
 #[derive(Default)]
@@ -43,7 +43,7 @@ fn outlet_name(o: Outlet) -> &'static str {
     match o {
         Outlet::Fed => nt!("Federal Reserve"),
         Outlet::Ecb => nt!("ECB"),
-        Outlet::Cnmv => nt!("CNMV"),
+        Outlet::Cnmv => "CNMV",
     }
 }
 
@@ -51,6 +51,7 @@ fn kind_name(k: Kind) -> &'static str {
     match k {
         Kind::Press => nt!("Press release"),
         Kind::Speech => nt!("Speech"),
+        Kind::Interview => nt!("Interview"),
         Kind::Inside => nt!("Inside information"),
         Kind::Company => nt!("Relevant information"),
     }
@@ -139,7 +140,9 @@ pub(super) fn headline(ui: &mut Ui, t: &Theme, r: Rect, i: &Item) -> bool {
     let about = match i.kind {
         Kind::Inside => format!("{} · {}", tr(outlet_name(i.outlet)), i.who),
         Kind::Company => format!("{} · {} · {}", tr(outlet_name(i.outlet)), i.who, i.topic),
-        Kind::Press | Kind::Speech => format!("{} · {}", tr(outlet_name(i.outlet)), tr(kind_name(i.kind))),
+        Kind::Press | Kind::Speech | Kind::Interview => {
+            format!("{} · {}", tr(outlet_name(i.outlet)), tr(kind_name(i.kind)))
+        }
     };
     let cut2 = clipped(
         ui,

@@ -6,8 +6,8 @@
 mod company_page;
 mod curve_page;
 mod macro_page;
-pub mod recession;
 mod news;
+pub mod recession;
 pub mod specs;
 
 use crate::app::App;
