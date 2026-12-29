@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+- **Factores de bolsa**: qué tipo de acciones va ganando en EE. UU. y
+  Europa (pequeñas, baratas, rentables, poco inversoras y las que ya
+  subían), de la biblioteca de Kenneth French, sin clave y desde 1963 y
+  1990. Están en *Macro* → Mundo y en los gráficos (`FF:US_VALUE`).
 - **Banco Mundial**: 143 series anuales de 19 países y regiones, sin
   clave y algunas desde 1960: tamaño de la bolsa sobre el PIB, PIB y
   crecimiento, crédito, reservas, exportaciones y balanza por cuenta

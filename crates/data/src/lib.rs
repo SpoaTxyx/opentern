@@ -32,6 +32,7 @@ pub mod eia;
 pub mod eodhd;
 pub mod europe;
 pub mod expr;
+pub mod factors;
 pub mod fear_greed;
 pub mod feeds;
 pub mod fiscaldata;

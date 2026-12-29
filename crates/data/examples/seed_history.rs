@@ -34,6 +34,7 @@ fn main() {
         h.register_oecd_catalog(),
         h.register_world_bank_catalog(),
         h.register_fear_greed_catalog(),
+        h.register_factors_catalog(),
     ];
     for r in registered {
         r.expect("register");

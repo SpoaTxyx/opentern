@@ -156,6 +156,13 @@ fn how(id: &str) -> Option<How> {
             },
             Some(MONTHLY),
         ),
+        "fama-french" => How::Ask(
+            |_, _| {
+                crate::factors::fetch(crate::factors::File::Us)
+                    .map(|all| groups(all.into_iter().map(|(s, o)| (s.id, o))))
+            },
+            Some(MONTHLY),
+        ),
         "fear-greed" => How::Ask(
             |_, _| crate::fear_greed::fetch(7).map(|o| groups([(crate::fear_greed::ID, o)])),
             Some(DAILY),
