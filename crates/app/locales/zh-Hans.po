@@ -11836,8 +11836,12 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} 还没有数据。会自动下载,首次需要几分钟。"
+
+#, message
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} 还没有数据。在 设置 → 数据提供商 中填写你的免费密钥后会自动下载。"
 
 msgid "{shown} of {total} sources"
 msgstr ""

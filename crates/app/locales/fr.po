@@ -11836,8 +11836,12 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} n'a pas encore de points : la transformation {0} est calculée localement à partir de {base_id} et demande assez d'historique stocké ({1}). L'application télécharge elle-même la série d'origine ; si sa source utilise une clé gratuite, ajoutez-la dans Réglages → Fournisseurs de données."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} n’a pas encore de données. Le téléchargement se fait tout seul ; la première fois prend quelques minutes."
+
+#, message
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} n’a pas encore de données. Le téléchargement se fait tout seul une fois votre clé gratuite saisie dans Paramètres → Fournisseurs de données."
 
 msgid "{shown} of {total} sources"
 msgstr ""

@@ -11836,8 +11836,12 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr ""
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA, MIVAU, OFR, GPR, EPU, BOE, BOC, BLS, OECD, WB, FF, GTP, BOJ, JGB, PSD, HFM, STFM and FNG need none)."
-msgstr ""
+msgid "{shown} has no data yet. It downloads by itself; the first time takes a few minutes."
+msgstr "{shown} में अभी डेटा नहीं है। यह अपने आप डाउनलोड होता है; पहली बार कुछ मिनट लगते हैं।"
+
+#, message
+msgid "{shown} has no data yet. It downloads by itself once your free key is in Settings → Data providers."
+msgstr "{shown} में अभी डेटा नहीं है। सेटिंग्स → डेटा प्रदाता में आपकी मुफ़्त कुंजी डालने पर यह अपने आप डाउनलोड होता है।"
 
 msgid "{shown} of {total} sources"
 msgstr ""
