@@ -234,7 +234,7 @@ fn how(id: &str) -> Option<How> {
         "fed-news" => How::Ask(|_, _| headlines(Outlet::Fed), Some(QUIET)),
         "ecb-news" => How::Ask(|_, _| headlines(Outlet::Ecb), Some(QUIET)),
         "cnmv" => How::Ask(|_, _| headlines(Outlet::Cnmv), Some(QUIET)),
-        // Without the contact the company page asks for, the SEC refuses.
+        // Without the contact the company page asks for, the SEC may refuse.
         "sec" => How::Ask(
             |_, _| {
                 crate::company::fetch_list(crate::sec::contact().as_deref()).map(|l| Got {

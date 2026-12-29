@@ -2,6 +2,23 @@
 
 ## Sin publicar
 
+- **Investigación tiene páginas nuevas**. *Macro*: tableros de
+  EE. UU., zona euro, España, mundo y cripto con el último dato,
+  su cambio, el de un año, dónde queda entre las lecturas de los
+  últimos diez años y su línea; un clic abre el gráfico. *Curvas
+  de tipos*: la del Tesoro, la real y la de la zona euro contra
+  la de hace una semana, un mes, un año o cinco, la tabla en puntos
+  básicos, las pendientes con sus inversiones sombreadas y las
+  últimas subastas. *Empresa*: diez años de cuentas y los últimos
+  trimestres de cualquier empresa que presente cuentas a la SEC,
+  con márgenes, ratios y, si hay precio, su valoración. La franja
+  de macro y SEC bajo el mapa desaparece: ese sitio es del mapa.
+- **La SEC pide un correo de contacto** a cada programa que la
+  consulta y rechaza a quien no lo da. La página de empresa lo
+  pide una vez; se guarda en este ordenador y solo va a sec.gov.
+- **Recesiones de EE. UU. sombreadas** en los gráficos de velas
+  diarias o mayores, con las fechas de la serie `FRED:USREC`
+  (necesita tu clave de FRED). Se quitan en Ajustes del gráfico.
 - **La curva del Tesoro sale antes**: en una instalación nueva
   se descargan primero los dos últimos años y después el resto
   desde 1990. Las subastas de letras muestran su rentabilidad.
@@ -113,6 +130,22 @@
 - **Sincronizar ya no bloquea la base local**: copiar una serie
   diaria larga al esquema nuevo tardaba alrededor de medio minuto
   cada vez, y ahora es inmediato.
+
+- **Comprobar todas las fuentes**: en Ajustes → Proveedores de
+  datos, un botón pregunta una vez a cada fuente que usa la
+  aplicación y dice cuáles responden, de qué fecha es su último
+  dato y qué falla en las demás. El informe se copia o se guarda
+  en un archivo y no lleva claves, cuentas, direcciones, rutas ni
+  precios. A EODHD, BGeometrics y CryptoQuant no se les pregunta,
+  para no gastar su cuota gratuita: se muestra su última
+  sincronización.
+
+- **Eurostat y Banco de España vuelven a descargar**: las
+  series `ESTAT:` y `BDE:` no bajaban nada, porque la
+  aplicación pedía los datos en un formato que esos servicios
+  rechazan. También carga el balance semanal del BCE
+  (`ECB:BALANCE`), que quedaba vacío, y se espera más al BCE
+  cuando responde despacio.
 
 - **La línea de amplitud se adapta al ancho**: con la
   ventana estrecha o la lista lateral abierta muestra solo
