@@ -1118,8 +1118,8 @@ fn split_csv(line: &str) -> Vec<String> {
     out
 }
 
-/// A period as its first day: `2026-12-17`, `2026-12` and `2026-Q4`
-/// all become a `YYYY-MM-DD` date the history database can order.
+/// A period as its first day: `2026-12-17`, `2026-12`, `2026-Q4` and
+/// `2026-W51` (ISO week, its Monday) all become a `YYYY-MM-DD` date the history database can order.
 fn period_date(p: &str) -> Option<String> {
     let p = p.trim();
     if p.len() == 10 && p.as_bytes()[4] == b'-' {
@@ -1137,6 +1137,11 @@ fn period_date(p: &str) -> Option<String> {
             _ => return None,
         };
         return Some(format!("{y}-{month}-01"));
+    }
+    if let Some((y, w)) = p.split_once("-W") {
+        let monday =
+            jiff::civil::ISOWeekDate::new(y.parse().ok()?, w.parse().ok()?, jiff::civil::Weekday::Monday).ok()?;
+        return Some(monday.date().to_string());
     }
     None
 }
@@ -1179,9 +1184,23 @@ pub fn parse_sdmx_csv(text: &str) -> Vec<Observation> {
 /// the period into the previous month. Secret/suppressed rows
 /// (`Secreto`) and missing values are skipped, never stored as zero.
 pub fn parse_tempus3(text: &str) -> Vec<Observation> {
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(text) else {
-        return Vec::new();
+    serde_json::from_str::<serde_json::Value>(text)
+        .map(|v| tempus3_rows(&v))
+        .unwrap_or_default()
+}
+
+/// Parses a Tempus3 `DATOS_TABLA` reply, an array of those
+/// objects, into each series' observations by its `COD`.
+pub fn parse_tempus3_table(text: &str) -> std::collections::HashMap<String, Vec<Observation>> {
+    let Ok(serde_json::Value::Array(all)) = serde_json::from_str(text) else {
+        return Default::default();
     };
+    all.iter()
+        .filter_map(|v| Some((v.get("COD")?.as_str()?.to_string(), tempus3_rows(v))))
+        .collect()
+}
+
+fn tempus3_rows(v: &serde_json::Value) -> Vec<Observation> {
     let Some(rows) = v.get("Data").and_then(|d| d.as_array()) else {
         return Vec::new();
     };
@@ -1299,6 +1318,14 @@ pub fn fetch(s: &Series) -> Result<Vec<Observation>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The ECB dates its weekly balance sheet by ISO week.
+    #[test]
+    fn weeks_start_on_their_monday() {
+        assert_eq!(period_date("2026-W51").as_deref(), Some("2026-12-14"));
+        assert_eq!(period_date("1999-W01").as_deref(), Some("1999-01-04"));
+        assert_eq!(period_date("2026-W60"), None);
+    }
 
     #[test]
     fn parses_ecb_csv_by_header_and_skips_empty() {

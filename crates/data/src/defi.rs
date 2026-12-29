@@ -181,12 +181,6 @@ pub const LLAMA_CATALOG: &[Series] = &[
         "https://api.llama.fi/summary/fees/tether?dataType=dailyRevenue",
     ),
     llama(
-        "LLAMA:HOLDER_TETHER",
-        "Tether holders revenue, daily (DeFiLlama)",
-        "Daily holders revenue of Tether as DeFiLlama models it (api.llama.fi/summary/fees/tether, dataType=dailyHoldersRevenue). Stored daily, personal only; methodology is DeFiLlama's, not the protocol's accounts.",
-        "https://api.llama.fi/summary/fees/tether?dataType=dailyHoldersRevenue",
-    ),
-    llama(
         "LLAMA:FEE_CIRCLE",
         "Circle USDC fees, daily (DeFiLlama)",
         "Daily fees of Circle USDC as DeFiLlama models it (api.llama.fi/summary/fees/circle-usdc, dataType=dailyFees). Stored daily, personal only; methodology is DeFiLlama's, not the protocol's accounts.",
@@ -197,12 +191,6 @@ pub const LLAMA_CATALOG: &[Series] = &[
         "Circle USDC revenue, daily (DeFiLlama)",
         "Daily revenue of Circle USDC as DeFiLlama models it (api.llama.fi/summary/fees/circle-usdc, dataType=dailyRevenue). Stored daily, personal only; methodology is DeFiLlama's, not the protocol's accounts.",
         "https://api.llama.fi/summary/fees/circle-usdc?dataType=dailyRevenue",
-    ),
-    llama(
-        "LLAMA:HOLDER_CIRCLE",
-        "Circle USDC holders revenue, daily (DeFiLlama)",
-        "Daily holders revenue of Circle USDC as DeFiLlama models it (api.llama.fi/summary/fees/circle-usdc, dataType=dailyHoldersRevenue). Stored daily, personal only; methodology is DeFiLlama's, not the protocol's accounts.",
-        "https://api.llama.fi/summary/fees/circle-usdc?dataType=dailyHoldersRevenue",
     ),
     llama(
         "LLAMA:FEE_HYPERLIQUID",
@@ -928,7 +916,7 @@ mod tests {
 
     #[test]
     fn catalogue_is_small_honest_and_keyless() {
-        assert_eq!(LLAMA_CATALOG.len(), 75);
+        assert_eq!(LLAMA_CATALOG.len(), 73);
         for s in LLAMA_CATALOG {
             assert!(s.id.starts_with("LLAMA:"), "{}", s.id);
             assert!(matches!(s.units, "US dollars" | "percent"), "{}", s.id);

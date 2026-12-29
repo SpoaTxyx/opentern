@@ -134,6 +134,9 @@ msgstr "1 vecka"
 msgid "1 workspace"
 msgstr "1 arbetsyta"
 
+msgid "1 year"
+msgstr "1 år"
+
 msgid "15 minutes after"
 msgstr "15 minuter efter"
 
@@ -169,6 +172,9 @@ msgstr "30 minuter före händelsen"
 
 msgid "3M return"
 msgstr "Avkastning 3M"
+
+msgid "5 years"
+msgstr "5 år"
 
 msgid "50 SMA"
 msgstr "SMA 50"
@@ -555,6 +561,18 @@ msgstr "Förankrad volymprofil"
 msgid "Annotation tools"
 msgstr "Anteckningsverktyg"
 
+msgid "Answers"
+msgstr "Svarar"
+
+msgid "Answers · latest data {date}"
+msgstr "Svarar · senaste data {date}"
+
+msgid "Answers, but its latest data is old: {date}"
+msgstr "Svarar, men senaste data är gamla: {date}"
+
+msgid "Answers, but with no data"
+msgstr "Svarar, men utan data"
+
 msgid "Any alert() call"
 msgstr "Valfritt alert()-anrop"
 
@@ -584,6 +602,9 @@ msgstr "Använd på alla diagram"
 
 msgid "Apply to all charts in current workspace"
 msgstr "Använd på alla diagram i aktuell arbetsyta"
+
+msgid "Appraised value, not sale prices, quarterly"
+msgstr "Värderat pris, inte försäljningspris, kvartalsvis"
 
 msgid "Apr"
 msgstr "apr"
@@ -1298,6 +1319,9 @@ msgstr "Chatt-id"
 msgid "Chatham Islands"
 msgstr "Chathamöarna"
 
+msgid "Check every source"
+msgstr "Kontrollera alla källor"
+
 msgid "Check for updates"
 msgstr "Sök efter uppdateringar"
 
@@ -1309,6 +1333,9 @@ msgstr "Kontrollerar"
 
 msgid "Checking the download"
 msgstr "Kontrollerar nedladdningen"
+
+msgid "Checking {done} of {total}"
+msgstr "Kontrollerar {done} av {total}"
 
 msgid "Chg%"
 msgstr "Förä.%"
@@ -1613,6 +1640,9 @@ msgstr "Kopiera bild"
 msgid "Copy price {0}"
 msgstr "Kopiera priset {0}"
 
+msgid "Copy report"
+msgstr "Kopiera rapport"
+
 msgid "Copy secret"
 msgstr "Kopiera hemligheten"
 
@@ -1643,6 +1673,9 @@ msgstr "Kunde inte säkerhetskopiera"
 #, message
 msgid "Couldn't back up: {e}"
 msgstr "Kunde inte säkerhetskopiera: {e}"
+
+msgid "Couldn't be reached"
+msgstr "Gick inte att nå"
 
 msgid "Couldn't check for updates right now. Try again later."
 msgstr "Det gick inte att söka efter uppdateringar just nu. Försök igen senare."
@@ -2053,6 +2086,9 @@ msgstr "Tog bort {f}."
 
 msgid "Delta"
 msgstr ""
+
+msgid "Demo mode asks no one"
+msgstr "Demoläget frågar ingen"
 
 msgid "Denver"
 msgstr "Denver"
@@ -2653,6 +2689,9 @@ msgstr "Filter"
 msgid "Filters in symbol search"
 msgstr "Filter i symbolsökningen"
 
+msgid "Find a place"
+msgstr "Sök en plats"
+
 msgid "First OpenDesk Terminal"
 msgstr ""
 
@@ -3063,8 +3102,8 @@ msgstr "Topplistor"
 msgid "Hours"
 msgstr "Timmar"
 
-msgid "House-price indices and comparables for Spain and the US, planned"
-msgstr "Bostadsprisindex och jämförelser för Spanien och USA, planerat"
+msgid "House prices and rents by region and province in Spain, and by state and metro area in the US"
+msgstr "Bostadspriser och hyror per region och provins i Spanien och per delstat och storstadsområde i USA"
 
 msgid "How closely their daily moves went together over the period, from −1 to 1"
 msgstr "Hur nära deras dagliga rörelser följde varandra under perioden, från −1 till 1"
@@ -3276,8 +3315,16 @@ msgstr ""
 msgid "It is not affiliated with Bloomberg, TradingView or OpenBB."
 msgstr ""
 
+#, message
+msgid "It turned the request away (error 403)."
+msgstr "Den avvisade förfrågan (fel 403)."
+
 msgid "Italic"
 msgstr "Kursiv"
+
+#, message
+msgid "Its answer couldn't be read."
+msgstr "Svaret gick inte att läsa."
 
 msgid "JSON"
 msgstr ""
@@ -3459,6 +3506,9 @@ msgstr "Största vinstaffär, % av bruttovinst"
 
 msgid "Last"
 msgstr "Senast"
+
+msgid "Last 10 years"
+msgstr "Senaste 10 åren"
 
 msgid "Last backup {when}"
 msgstr "Senaste säkerhetskopian {when}"
@@ -4507,6 +4557,9 @@ msgstr "Inga öppna positioner."
 msgid "No pairs found for that search."
 msgstr ""
 
+msgid "No place by that name"
+msgstr "Ingen plats med det namnet"
+
 msgid "No presets yet"
 msgstr "Inga förinställningar ännu"
 
@@ -4588,6 +4641,15 @@ msgstr "Norfolkön"
 
 msgid "Normal"
 msgstr "Normal"
+
+msgid "Not asked, to save its free quota · last sync failed: {e}"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · senaste synkningen misslyckades: {e}"
+
+msgid "Not asked, to save its free quota · last sync {date}"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · senaste synkningen {date}"
+
+msgid "Not asked, to save its free quota · never synced here"
+msgstr "Inte tillfrågad, för att spara gratiskvoten · aldrig synkad här"
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
@@ -5214,11 +5276,17 @@ msgstr "Pivåben"
 msgid "Pivots timeframe"
 msgstr "Pivåernas tidsram"
 
+msgid "Place"
+msgstr "Plats"
+
 msgid "Placed"
 msgstr "Lagd"
 
 msgid "Placement"
 msgstr "Placering"
+
+msgid "Places rising, 1 year"
+msgstr "Platser som stiger, 1 år"
 
 msgid "Planned"
 msgstr "Planerat"
@@ -5559,6 +5627,9 @@ msgstr "Gör om"
 msgid "Refresh"
 msgstr "Uppdatera"
 
+msgid "Refused the key"
+msgstr "Avvisade nyckeln"
+
 msgid "Regenerate channel"
 msgstr "Skapa kanalen på nytt"
 
@@ -5664,6 +5735,9 @@ msgstr "Byt namn"
 
 msgid "Renko"
 msgstr "Renko"
+
+msgid "Rent index, yearly"
+msgstr "Hyresindex, årligt"
 
 msgid "Reopen closed workspace"
 msgstr "Öppna stängd arbetsyta igen"
@@ -5921,6 +5995,12 @@ msgstr ""
 msgid "SMTP server"
 msgstr "SMTP-server"
 
+msgid "Sale price index, quarterly"
+msgstr "Försäljningsprisindex, kvartalsvis"
+
+msgid "Sale price index, seasonally adjusted, quarterly"
+msgstr "Försäljningsprisindex, säsongsrensat, kvartalsvis"
+
 msgid "Same % scale"
 msgstr "Samma %-skala"
 
@@ -5974,6 +6054,9 @@ msgstr "Spara layout"
 
 msgid "Save links"
 msgstr "Spara länkar"
+
+msgid "Save report"
+msgstr "Spara rapport"
 
 msgid "Save template as"
 msgstr "Spara mall som"
@@ -6501,6 +6584,18 @@ msgstr ""
 msgid "Source: Twelve Data Basic · US stocks/ETFs only · internal/personal use · fetched at {time} · daily bars, not a consolidated real-time feed"
 msgstr ""
 
+msgid "Spain"
+msgstr "Spanien"
+
+msgid "Spain · rents"
+msgstr "Spanien · hyror"
+
+msgid "Spain · sale prices"
+msgstr "Spanien · försäljningspriser"
+
+msgid "Spain · €/m²"
+msgstr "Spanien · €/m²"
+
 msgid "Spanish by default. ES / EN in the top bar switches at once, keeping your layout and symbol; the choice is remembered."
 msgstr ""
 
@@ -6698,6 +6793,9 @@ msgstr "Strategiinställningar → Stil kan stänga av affärslänkarna och linj
 
 msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr "Strategiinställningar: kapital, orderstorlek, courtage, glidning och marginal"
+
+msgid "Strongest, 1 year"
+msgstr "Starkast, 1 år"
 
 msgid "Style"
 msgstr "Stil"
@@ -6969,6 +7067,9 @@ msgstr "Gateway-URL:en ska se ut som https://localhost:5000"
 
 msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
 msgstr "Installationskommandot försöker igen när en anslutning bryts och laddar ned någon annanstans när den tillfälliga mappen är full."
+
+msgid "The last download failed"
+msgstr "Den senaste hämtningen misslyckades"
 
 msgid "The level starts at the base on the first day every member has a price. A member with no price on a day counts at its last close. Changing the members or the weighting starts a new segment scaled so the level does not jump. Prices are split-adjusted; dividends are not included."
 msgstr ""
@@ -7368,6 +7469,9 @@ msgstr "US Treasury-kurva, bills, breakevens och spreadar (UST:), federal skuld,
 msgid "US Treasury yield curve · FRED (H.15)"
 msgstr ""
 
+msgid "US cities"
+msgstr "Städer i USA"
+
 msgid "US index futures"
 msgstr "Terminer på amerikanska index"
 
@@ -7385,6 +7489,9 @@ msgstr ""
 
 msgid "US macro · FRED (official releases)"
 msgstr ""
+
+msgid "US states"
+msgstr "USA:s delstater"
 
 msgid "US stocks today, index ETFs (SPY/QQQ/DIA/IWM) and daily Twelve Data bars, with the market map and watchlists"
 msgstr ""
@@ -7689,6 +7796,9 @@ msgstr "WMA-längd"
 msgid "Waiting at this price"
 msgstr "Väntar på det här priset"
 
+msgid "Waiting for the first download"
+msgstr "Väntar på den första hämtningen"
+
 msgid "Waiting to buy"
 msgstr "Väntar på köp"
 
@@ -7736,6 +7846,9 @@ msgstr "Bevakningslistor"
 
 msgid "Weakening"
 msgstr "Försvagas"
+
+msgid "Weakest, 1 year"
+msgstr "Svagast, 1 år"
 
 msgid "Webhook"
 msgstr "Webhook"
@@ -7811,6 +7924,9 @@ msgstr "När du sparar en ritmall, kryssa i Behåll text så kommer texten tillb
 
 msgid "Whit Monday"
 msgstr "Annandag pingst"
+
+msgid "Whole country, 1 year"
+msgstr "Hela landet, 1 år"
 
 msgid "Why an alert didn't arrive"
 msgstr "Varför ett larm inte kom fram"
@@ -8129,6 +8245,12 @@ msgstr "om {m} min"
 msgid "in {n} days"
 msgstr "om {n} dagar"
 
+msgid "last sync failed: {e}"
+msgstr "senaste synkningen misslyckades: {e}"
+
+msgid "last sync {date}"
+msgstr "senaste synkningen {date}"
+
 msgid "log"
 msgstr "log"
 
@@ -8155,6 +8277,9 @@ msgstr ""
 
 msgid "real-time"
 msgstr ""
+
+msgid "rows: {n}"
+msgstr "rader: {n}"
 
 msgid "sell"
 msgstr "sälj"
@@ -8409,6 +8534,9 @@ msgstr "{file} är inget skript"
 msgid "{file} isn't in the scripts folder"
 msgstr "{file} finns inte i skriptmappen"
 
+msgid "{good} working · {bad} failing · {warn} to look at · {none} without a key"
+msgstr "{good} fungerar · {bad} misslyckas · {warn} att se över · {none} utan nyckel"
+
 msgid "{here} and above"
 msgstr "{here} och uppåt"
 
@@ -8518,8 +8646,8 @@ msgid "{shown} has no points yet: the {0} transformation is derived locally from
 msgstr "{shown} har inga punkter än: transformationen {0} beräknas lokalt från {base_id} och kräver tillräckligt med lagrad historik ({1}). Appen laddar ner ursprungsserien själv; om källan använder en gratisnyckel, lägg till den i Inställningar → Dataleverantörer."
 
 #, message
-msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS and Deribit need none)."
-msgstr "{shown} har ännu inga lagrade data. Appen laddar ner dem själv (FRED, BGeometrics, EIA och CryptoQuant behöver din gratisnyckel i Inställningar → Dataleverantörer; ECB, Eurostat, Coin Metrics, DeFiLlama, USA:s finansdepartement, CFTC COT, BIS och Deribit behöver ingen)."
+msgid "{shown} has no stored data yet. The app downloads it by itself (FRED, BGeometrics, EIA and CryptoQuant need your free key in Settings → Data providers; ECB, Eurostat, Coin Metrics, DeFiLlama, US Treasury, CFTC COT, BIS, Deribit, FHFA and MIVAU need none)."
+msgstr ""
 
 msgid "{shown} of {total} sources"
 msgstr ""
@@ -8568,6 +8696,9 @@ msgstr "{title} {0} priset"
 
 msgid "{unsaved} scripts have unsaved changes. Save them to include them."
 msgstr "{unsaved} skript har osparade ändringar. Spara dem för att ta med dem."
+
+msgid "{up} of {total}"
+msgstr "{up} av {total}"
 
 #, message
 msgid "{what} placed."

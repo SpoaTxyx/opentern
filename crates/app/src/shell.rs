@@ -316,7 +316,7 @@ impl App {
         let ov = self.overview_open();
         // The home directory (and a planned door's notice) takes nearly
         // the whole window: no widget panel, bottom panel or toolbar.
-        let menu = self.home.is_menu() || self.home.is_planned() || self.presets_open();
+        let menu = self.directory_open() || self.presets_open();
         // Maximized, the bottom panel takes the chart's place too (and the
         // range bar's): everything under the top bar.
         let full = self.layout.panel_max && self.layout.tab.is_some();
@@ -725,10 +725,13 @@ impl App {
                         Some(m.icon()),
                         if compact { "" } else { tr(m.title()) },
                         m.tip(),
-                        mode == m && !self.home.is_menu() && !self.home.is_planned(),
+                        mode == m && !self.directory_open(),
                     );
                     drawn_modes.push((m, resp.rect));
                     if resp.clicked() {
+                        if self.housing_open() {
+                            self.home.leave_door();
+                        }
                         self.set_mode(m);
                     }
                 }
@@ -753,7 +756,7 @@ impl App {
                 });
                 // The chart's own controls stand down in Research
                 // (search stays: picking a symbol opens its chart).
-                if self.overview_open() || self.home.is_menu() || self.home.is_planned() || self.presets_open() {
+                if self.overview_open() || self.directory_open() || self.presets_open() {
                     ui.disable();
                 }
                 if show("compare") {

@@ -37,6 +37,7 @@ mod favbar;
 mod feeds;
 mod format;
 mod home;
+mod housing;
 mod i18n;
 mod icons;
 mod indices;

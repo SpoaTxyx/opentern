@@ -93,7 +93,7 @@ impl Keyed {
     }
 }
 
-fn problem(e: Error) -> Problem {
+pub(crate) fn problem(e: Error) -> Problem {
     match e {
         Error::Offline => Problem::Unreachable,
         Error::Bad(m) if m == KEY_REFUSED => Problem::Refused,
